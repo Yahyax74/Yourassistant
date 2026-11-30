@@ -13,6 +13,16 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .calsel{margin:10px 0}.calsel .seg button small{opacity:.6}
 .ccnum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.ccnum input{width:100px}.ccin{display:flex;gap:6px}html .ccin select,html[data-theme] .ccin select{min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--chipline,var(--line));border-radius:10px;padding:0 8px;font:inherit}html .ccin input,html[data-theme] .ccin input{background:var(--card);color:var(--ink)}
 .ccres{margin-top:14px;padding:12px;border-radius:12px;background:var(--chip)}.big2{font-size:34px;font-weight:700}.big2 span{font-size:16px;font-weight:500;color:var(--muted)}
+.calsel .seg{max-width:100%}
+.calsel .seg button{flex:1 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.calsel .seg button small{white-space:nowrap}
+.ccnum{flex-wrap:wrap}
+.ccnum>span:first-child{min-width:0;flex:1 1 140px}
+.ccin{flex:0 0 auto;min-width:0}
+.ccin input{max-width:100%}
+.ccin select{max-width:100%}
+.big2{overflow-wrap:anywhere}
+.ccres{overflow-wrap:anywhere}
 </style></head><body>
 <title>Ward Log</title><meta name="theme-color" content="#0F766E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ward Log"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
