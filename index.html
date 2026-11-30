@@ -23,6 +23,10 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .ccin select{max-width:100%}
 .big2{overflow-wrap:anywhere}
 .ccres{overflow-wrap:anywhere}
+#lkshade{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#lkshade.hide{display:none}
+#lkshade .lkbox{max-width:340px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+#lkshade input{width:100%;min-height:48px;font-size:20px;letter-spacing:.25em;text-align:center;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;margin:8px 0}
 </style></head><body>
 <title>Ward Log</title><meta name="theme-color" content="#0F766E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ward Log"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
@@ -4209,7 +4213,7 @@ function renderLog(){
 function appearHTML(){
   var t=document.documentElement.getAttribute("data-theme")||"light",f=document.documentElement.getAttribute("data-fs")||"";
   function g(a,o,cur){return '<div class="seg">'+o.map(function(x){return '<button type="button" data-xact="'+a+'" data-v="'+x[0]+'" class="'+(cur===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}
-  return '<div class="card"><h2>Appearance</h2><div class="lbl" style="margin-top:0">Theme</div>'+g("theme",[["light","Light"],["dark","Dark"],["auto","Match phone"]],t)+'<div class="lbl">Text size</div>'+g("fs",[["","Normal"],["large","Large"]],f)+'</div>';
+  return lockHTML()+'<div class="card"><h2>Appearance</h2><div class="lbl" style="margin-top:0">Theme</div>'+g("theme",[["light","Light"],["dark","Dark"],["auto","Match phone"]],t)+'<div class="lbl">Text size</div>'+g("fs",[["","Normal"],["large","Large"]],f)+'</div>';
 }
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleString("en-GB"):"never";
@@ -5470,6 +5474,63 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.calc==="unit"){CS.v[t.dataset.k+"_u"]=t.value;try{localStorage.setItem("wl_u_"+CS.id+"_"+t.dataset.k,t.value)}catch(e){}var c=calcById(CS.id),r=document.getElementById("ccres");if(r)r.innerHTML=calcResHTML(c,calcScore(c))}});
 
+/* app lock */
+var LK=(function(){try{return JSON.parse(localStorage.getItem("wardlog.lock")||"null")}catch(e){return null}})();
+function lkOn(){return !!(LK&&LK.on&&LK.pin)}
+function lkSave(){try{localStorage.setItem("wardlog.lock",JSON.stringify(LK))}catch(e){}}
+function lkShade(){
+  var d=document.getElementById("lkshade");
+  if(!d){
+    d=document.createElement("div");d.id="lkshade";d.setAttribute("role","dialog");d.setAttribute("aria-label","Ward Log is locked");
+    d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">Ward Log is locked</h2><p class="small muted" style="margin:0 0 6px">Enter your PIN to open it.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button></div>';
+    document.body.appendChild(d);
+    document.getElementById("lkgo").addEventListener("click",lkTry);
+    document.getElementById("lkin").addEventListener("keydown",function(e){if(e.key==="Enter")lkTry()});
+  }
+  d.classList.remove("hide");document.body.style.overflow="hidden";
+  setTimeout(function(){var i=document.getElementById("lkin");if(i){i.value="";i.focus()}},60);
+}
+function lkTry(){
+  var i=document.getElementById("lkin"),e=document.getElementById("lkerr");
+  if(!i)return;
+  if(i.value===LK.pin){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
+  else{if(e)e.textContent="That PIN is not right.";i.value="";i.focus()}
+}
+var lkT=null,lkWasHidden=false;
+function lkLocked(){var d=document.getElementById("lkshade");return !!(d&&!d.classList.contains("hide"))}
+function lkResetIdle(){clearTimeout(lkT);if(!lkOn())return;lkT=setTimeout(function(){if(!lkLocked())lkShade()},5*60*1000)}
+function lockHTML(){
+  var h='<div class="card"><h2>App lock</h2>';
+  if(!lkOn()){
+    h+='<p class="small muted" style="margin-top:0">A PIN hides the screen when you leave the app and after five minutes idle. It does not encrypt the notes: anyone with the phone\'s files can still read them. If you forget the PIN, the only way back in is to clear this site\'s data, which deletes the cases, so keep a backup.</p>';
+    h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkset" type="button">Turn on lock</button></div>';
+  }else{
+    h+='<p class="small muted" style="margin-top:0">The lock is on. It hides the screen when you leave the app and after five minutes idle. It does not encrypt the notes.</p>';
+    h+='<div class="lbl">Current PIN</div><input id="lkold" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<div class="lbl">New PIN, or leave empty to turn the lock off</div><input id="lknew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkchg" type="button">Save</button></div>';
+  }
+  return h+'</div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
+  if(a==="lkset"){var p=document.getElementById("lkpin"),v=p?String(p.value).replace(/\D/g,""):"";
+    if(v.length<4){toast("Use 4 to 8 digits");return}
+    LK={on:true,pin:v};lkSave();toast("Lock is on");renderBk();lkResetIdle()}
+  else if(a==="lkchg"){var o=document.getElementById("lkold"),n=document.getElementById("lknew");
+    if(!o||String(o.value)!==String(LK.pin)){toast("Current PIN is not right");return}
+    var nv=n?String(n.value).replace(/\D/g,""):"";
+    if(!nv){LK=null;try{localStorage.removeItem("wardlog.lock")}catch(e){}toast("Lock is off");renderBk();clearTimeout(lkT);return}
+    if(nv.length<4){toast("Use 4 to 8 digits");return}
+    LK={on:true,pin:nv};lkSave();toast("PIN changed");renderBk()}
+});
+["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){lkResetIdle()},{passive:true})});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden"){lkWasHidden=true}
+  else{if(lkWasHidden&&lkOn())lkShade();lkWasHidden=false;lkResetIdle()}
+});
+if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
