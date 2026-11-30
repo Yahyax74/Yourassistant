@@ -5390,6 +5390,39 @@ var CALCS=[
  src:[["Medscape, maintenance fluid calculations","https://reference.medscape.com/calculator/526/maintenance-fluid-calculations"],["University of Texas Medical Branch, Holliday-Segar and the 4-2-1 rule","https://www.utmb.edu/Pedi_Ed/CoreV2/Fluids/Fluids4.html"]],
  note:"Both sources print the same 4-2-1 and per-day numbers. The rule was derived in 1957 for children and is widely used in adults as well."}
 
+,
+{id:"ldl",grp:"Calculations and conversions",name:"LDL cholesterol (Friedewald) and non-HDL",use:"Estimated LDL cholesterol and non-HDL cholesterol from a lipid panel.",n:[
+ {k:"tc",t:"Total cholesterol",u:[["mg/dL",1],["mmol/L",38.67]],lo:40,hi:700,soft:[90,400]},
+ {k:"hdl",t:"HDL cholesterol",u:[["mg/dL",1],["mmol/L",38.67]],lo:5,hi:150,soft:[15,100]},
+ {k:"tg",t:"Triglycerides",u:[["mg/dL",1],["mmol/L",88.57]],lo:10,hi:2500,soft:[40,400]}],
+ fn:function(){var tc=cnum("tc"),hdl=cnum("hdl"),tg=cnum("tg");if(!isFinite(tc)||!isFinite(hdl)||!isFinite(tg))return null;var l=tc-hdl-tg/5;return l>0?l:null},
+ dec:0,runit:"mg/dL",
+ band:function(s){var tc=cnum("tc"),hdl=cnum("hdl"),tg=cnum("tg");var t="LDL cholesterol "+s.toFixed(0)+" mg/dL. Non-HDL cholesterol "+(tc-hdl).toFixed(0)+" mg/dL.";if(tg>400)t+=" Triglycerides are over 400 mg/dL, so this estimate is not reliable; a direct or Martin-Hopkins LDL is preferred.";return t},
+ work:function(s){var tc=cnum("tc"),hdl=cnum("hdl"),tg=cnum("tg");return "= "+tc+" - "+hdl+" - ("+tg+" / 5) = "+s.toFixed(0)+" mg/dL. Non-HDL = "+tc+" - "+hdl+" = "+(tc-hdl).toFixed(0)+" mg/dL"},
+ info:["Friedewald: LDL cholesterol = total cholesterol - HDL cholesterol - triglycerides / 5, all in mg/dL.","Non-HDL cholesterol = total cholesterol - HDL cholesterol, and it needs no triglyceride limit.","The estimate assumes a fasting sample and is unreliable when triglycerides are above 400 mg/dL. Quest and UR Medicine both moved to newer equations for that reason.","Numbers only. Targets and treatment are decisions for the treating team and are not shown here."],
+ src:[["UR Medicine Labs, LDL cholesterol calculation (Friedewald and NIH equations)","https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/urmc-labs/clinical/about-us/documents/lipid-panel-ldl-cholesterol-calculation.pdf"],["Quest Diagnostics, LDL cholesterol calculation FAQ","https://www.questdiagnostics.com/healthcare-professionals/clinical-education-center/faq/faq164"],["StatPearls (NIH), Friedewald equation","https://www.ncbi.nlm.nih.gov/books/NBK500010/"]],
+ note:"Both lab sources print the same equation and the same 400 mg/dL triglyceride limit. Unit conversions are the ones in this app's converter (Labcorp and Quest SI tables)."},
+{id:"feurea",grp:"Calculations and conversions",name:"Fractional excretion of urea (FEUrea)",use:"An adjunct in acute kidney injury, including patients on diuretics.",n:[
+ {k:"scr",t:"Serum creatinine",u:[["mg/dL",1],["micromol/L",1/88.4]],lo:0.2,hi:25,soft:[0.4,8]},
+ {k:"ucr",t:"Urine creatinine",u:[["mg/dL",1],["micromol/L",1/88.4]],lo:1,hi:600,soft:[20,300]},
+ {k:"sur",t:"Serum urea",u:[["mg/dL as nitrogen",1],["mg/dL as urea",1/2.14],["mmol/L",2.8]],lo:2,hi:400,soft:[7,80]},
+ {k:"uur",t:"Urine urea",u:[["mg/dL as nitrogen",1],["mg/dL as urea",1/2.14],["mmol/L",2.8]],lo:10,hi:8000,soft:[200,2500]}],
+ fn:function(){var scr=cnum("scr"),ucr=cnum("ucr"),sur=cnum("sur"),uur=cnum("uur");if(!isFinite(scr)||!isFinite(ucr)||!isFinite(sur)||!isFinite(uur)||sur<=0||ucr<=0)return null;return scr*uur/(sur*ucr)*100},
+ dec:0,runit:"%",
+ band:function(s){return s<35?"Under 35%: the pattern is described as pre-renal.":s>50?"Over 50%: the pattern is described as intrinsic kidney disease.":"35% to 50%: the value falls in neither band."},
+ work:function(s){var scr=cnum("scr"),ucr=cnum("ucr"),sur=cnum("sur"),uur=cnum("uur");return "= ("+scr.toFixed(2)+" x "+uur.toFixed(0)+") / ("+sur.toFixed(0)+" x "+ucr.toFixed(0)+") x 100 = "+s.toFixed(0)+" %"},
+ info:["Formula: FEUrea = serum creatinine x urine urea / (serum urea x urine creatinine), as a percentage.","Urea comes from labs in two forms, as nitrogen (BUN) and as urea. 1 mg of urea nitrogen is 2.14 mg of urea, and 1 mmol/L of urea is 2.8 mg/dL of urea nitrogen, so pick the form the lab printed.","The 35% and 50% limits are the commonly printed ones. Studies disagree: a cirrhosis cohort found different cut-offs, and larger studies found FEUrea only modestly accurate, not better than FENa overall.","An adjunct only. It does not separate pre-renal states caused by heart or liver disease from true volume depletion, and it says nothing about treatment."],
+ src:[["MDCalc Scholastica, fractional excretion of urea review","https://mdcalc.scholasticahq.com/article/168414-fractional-excretion-of-urea-feurea"],["PMC, fractional excretion of urea in cirrhosis with acute kidney injury","https://pmc.ncbi.nlm.nih.gov/articles/PMC6033653/"]],
+ note:"The two sources agree on the formula. MDCalc prints the 35% and 50% limits and says accuracy is modest; the cirrhosis study reports its own cut-offs, which is why the bands here are described and not given as a diagnosis."},
+{id:"ckd",grp:"Calculations and conversions",name:"CKD GFR category (G1 to G5)",use:"Puts an eGFR value into the KDIGO GFR category.",n:[
+ {k:"g",t:"eGFR (mL/min/1.73 m2)",lo:1,hi:200,soft:[5,150]}],
+ fn:function(){var g=cnum("g");return isFinite(g)?g:null},
+ dec:0,runit:"mL/min/1.73 m2",
+ band:function(s){var t=s>=90?"G1: normal or high (90 or more)":s>=60?"G2: mildly decreased (60 to 89)":s>=45?"G3a: mildly to moderately decreased (45 to 59)":s>=30?"G3b: moderately to severely decreased (30 to 44)":s>=15?"G4: severely decreased (15 to 29)":"G5: kidney failure (under 15)";return t+". The category alone is not a diagnosis: CKD needs the finding to last 3 months or more, and the albuminuria category (A1 to A3) is a separate axis."},
+ info:["The GFR categories are G1 90 or more, G2 60 to 89, G3a 45 to 59, G3b 30 to 44, G4 15 to 29 and G5 under 15, all in mL/min/1.73 m2.","This tool does not calculate eGFR. Enter the number your lab reported.","CKD is the GFR category plus the albuminuria category, present for 3 months or more. G1 and G2 only count as CKD when there is other evidence of kidney damage.","No treatment advice and no dosing guidance is shown here."],
+ src:[["NIDDK (NIH), identify and evaluate patients with CKD","https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd"],["KDIGO 2012 clinical practice guideline for CKD (GFR categories)","https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf"]],
+ note:"NIDDK and KDIGO print the same GFR bands. Both add the 3-month qualifier and treat albuminuria as a separate category."}
+
 ];
 var CS={id:"",v:{},fromCase:false};
 function calcById(id){for(var i=0;i<CALCS.length;i++)if(CALCS[i].id===id)return CALCS[i]}
