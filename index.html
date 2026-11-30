@@ -5127,6 +5127,14 @@ var CALCS=[
  band:function(s){return "Mortality in the original data: "+(s<=2?"0 to 3%":s<=4?"about 15%":s<=6?"about 40%":"nearly 100%")},max:11,
  src:[["UCSF Hospital Handbook, acute pancreatitis","https://hospitalhandbook.ucsf.edu/08-acute-pancreatitis/08-acute-pancreatitis"],["StatPearls (NIH), Ranson criteria","https://www.ncbi.nlm.nih.gov/books/NBK482345/"]],
  note:"Not for gallstone pancreatitis (it has different cut-offs). StatPearls writes the BUN rise as 5 mg/dL or more; UCSF and the original write over 5. Over 5 is used here. Mortality figures are old and the score can only be completed at 48 hours."},
+{id:"sirs",name:"SIRS criteria",use:"The four SIRS criteria. Two or more meets the definition.",f:[
+ {k:"t",t:"Temperature over 38 C or under 36 C",p:1},
+ {k:"h",t:"Heart rate over 90 per minute",p:1},
+ {k:"r",t:"Respiratory rate over 20 per minute, or PaCO2 under 32 mmHg",p:1},
+ {k:"w",t:"White cells over 12,000 or under 4,000 per µL, or over 10% bands",p:1}],
+ band:function(s){return s>=2?"2 or more: meets the SIRS definition":"Fewer than 2: does not meet the SIRS definition"},max:4,
+ src:[["StatPearls (NIH), systemic inflammatory response syndrome","https://www.ncbi.nlm.nih.gov/books/NBK547669/"],["Cleveland Clinic, SIRS","https://my.clevelandclinic.org/health/diseases/25132-sirs-systemic-inflammatory-response-syndrome"]],
+ note:"SIRS is a definition, not a diagnosis. It does not say the cause is infection, and it is not a sepsis score; qSOFA and SOFA are separate tools in this app."},
 {id:"uc",grp:"Calculations and conversions",name:"Unit converter (common labs)",use:"Change a lab value between the units you are given and the units you think in.",s:[
  {k:"a",t:"Test",o:[["Glucose",0],["Creatinine",1],["Total cholesterol",2],["LDL cholesterol",3],["HDL cholesterol",4],["Triglycerides",5],["Calcium",6]]},
  {k:"d",t:"Direction",o:[["mg/dL to SI",0],["SI to mg/dL",1]]}],
