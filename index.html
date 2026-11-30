@@ -2837,7 +2837,7 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function blank(){return {id:"",tasks:[],date:today(),tag:"",age:"",sex:"",setting:"Ward",cc:"",ccOther:"",chk:[],qa:{},hs:{},cu:{},pcs:{},dn:"",du:"Days",pm:{},ps:{},meds:"",fh:"",fht:"",pl:"",pi:"",v:{},vn:false,ru:"mg/dL",plan:[],fu:[],outcome:"",dx:"",role:"",status:"Open",notes:"",ddx:["","",""],fdx:"",lp:"",rd:[]}}
+function blank(){return {id:"",tasks:[],date:today(),tag:"",tags:"",age:"",sex:"",setting:"Ward",cc:"",ccOther:"",chk:[],qa:{},hs:{},cu:{},pcs:{},dn:"",du:"Days",pm:{},ps:{},meds:"",fh:"",fht:"",pl:"",pi:"",v:{},vn:false,ru:"mg/dL",plan:[],fu:[],outcome:"",dx:"",role:"",status:"Open",notes:"",ddx:["","",""],fdx:"",lp:"",rd:[]}}
 function ccLabel(c){return c.cc==="Other"?(c.ccOther||"Other"):(c.cc||"")}
 function fmtDate(s){var d=new Date(s+"T00:00:00");if(isNaN(d))return s||"";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
@@ -3449,6 +3449,7 @@ function renderAdd0(){
   '<div class="card t-pat"><h2>'+(edit?"Edit case":"New case")+'</h2>'+
     '<div class="grid2"><div><label>Bed / code</label><input data-f="tag" value="'+esc(d.tag)+'" placeholder="e.g. B12 or your own code" autocomplete="off"></div>'+
     '<div><label>Date</label><input type="date" data-f="date" value="'+esc(d.date)+'"></div></div>'+
+    '<div style="margin-top:10px"><label>Tags</label><input data-f="tags" value="'+esc(d.tags||"")+'" placeholder="teaching, M&amp;M, for presentation" autocomplete="off"></div>'+
     '<p class="hint">No patient names or file numbers. Use a bed number or a code only you understand.</p>'+
     '<div class="grid2" style="margin-top:10px"><div><label>Age</label><input type="number" inputmode="decimal" step="any" min="0" data-f="age" value="'+esc(d.age)+'" placeholder="years (e.g. 0.5)"></div>'+
     '<div><label>Sex</label>'+seg("sex",["M","F"],d.sex)+'</div></div>'+
@@ -4091,6 +4092,7 @@ function renderList(){
   if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match.":"No cases yet. Add your first one from New case.")+'</div>';return}
   el.innerHTML=list.map(function(c){
     var meta2=[c.age?c.age+"y":"",c.sex,c.setting].filter(Boolean).join(" · "), st=gstats(c), q=qaText(c), pills="";
+    String(c.tags||"").split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,4).forEach(function(t){pills+='<span class="pill">#'+esc(t)+'</span>'});
     if(c.role)pills+='<span class="pill acc">'+esc(c.role)+'</span>';if(c.sv&&c.role!=="Observed")pills+='<span class="pill">'+esc(c.sv)+'</span>';
     pills+='<span class="pill">'+esc(meta2)+'</span>';
     if(durText(c))pills+='<span class="pill">'+esc(durText(c))+'</span>';
@@ -4160,7 +4162,7 @@ function filtered(){
     if(filter!=="All"&&c.status!==filter)return false;
     if(lbF==="none"){if((c.lbk||[]).some(function(k){return lbById(k.l)}))return false}else if(lbF&&!(c.lbk||[]).some(function(k){return k.l===lbF}))return false;
     if(!s)return true;
-    return [c.tag,c.dx,ccLabel(c),c.notes,c.setting,c.role,c.outcome,(c.plan||[]).join(" "),(c.fu||[]).map(function(f){return f.t}).join(" "),qaText(c).pos.join(" "),qaText(c).neg.join(" "),(c.cu&&c.cu.R?Object.keys(c.cu.R).join(" "):""),c.meds,c.pl,c.pi,c.fht,(c.ddx||[]).join(" "),c.fdx,c.lp,(c.rd||[]).map(function(r){return r.t}).join(" "),Object.keys(c.pm||{}).join(" "),Object.keys(c.ps||{}).join(" ")].join(" ").toLowerCase().indexOf(s)>-1;
+    return [c.tag,(c.tags||""),c.dx,ccLabel(c),c.notes,c.setting,c.role,c.outcome,(c.plan||[]).join(" "),(c.fu||[]).map(function(f){return f.t}).join(" "),qaText(c).pos.join(" "),qaText(c).neg.join(" "),(c.cu&&c.cu.R?Object.keys(c.cu.R).join(" "):""),c.meds,c.pl,c.pi,c.fht,(c.ddx||[]).join(" "),c.fdx,c.lp,(c.rd||[]).map(function(r){return r.t}).join(" "),Object.keys(c.pm||{}).join(" "),Object.keys(c.ps||{}).join(" ")].join(" ").toLowerCase().indexOf(s)>-1;
   }).sort(function(a,b){
     if(sortBy==="old"&&a.date!==b.date)return a.date<b.date?-1:1;
     if(sortBy==="open"&&a.status!==b.status)return a.status==="Open"?-1:1;
