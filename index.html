@@ -240,6 +240,11 @@ ul.tl li{margin:3px 0;font-size:14px}
 .lbbody .kv>div{padding:7px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .lbbody .kv>div:nth-last-child(-n+2){border-bottom:0}
 .lbbody .kv>div:nth-child(odd){background:var(--chip);font-weight:600;font-size:13px}
+.lbglance{border-left:4px solid var(--acc)}
+.lbglance .glgrp{margin:2px 0 8px}
+.lbglance .glgrp b{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lbglance ul{margin:0;padding-left:18px}
+.lbglance li{font-size:13.5px;margin:2px 0;overflow-wrap:anywhere}
 .lbcall{border-radius:10px;padding:9px 11px;margin:0 0 9px;font-size:14px;overflow-wrap:anywhere}
 .lbcall b.t{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
 .lbcall.flag{background:#FDECEA;border:1px solid #F3C2BC;color:#8C2418}
@@ -4945,6 +4950,28 @@ function myCasesHTML(e){
   return '<div class="card" style="margin-top:12px"><h2>My cases with this topic ('+m.length+')</h2>'+(m.length?m.map(function(c){
     return '<div class="trow"><div class="tx"><b>'+esc(caseLabel(c))+'</b><small>'+esc(fmtDate(c.date))+(c.dx?" · "+esc(c.dx):"")+(c.status==="Open"?" · open":"")+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(c.id)+'">Open</button></div>'}).join(""):'<div class="small muted">None yet. A case shows here when its diagnosis, final diagnosis or differential matches this topic.</div>')+'</div>';
 }
+var ATAGLANCE={"ch1-01":1,"ch1-14":1};
+function libGlance(e){
+  if(!ATAGLANCE[e.id])return "";
+  var RED=/red flag|never miss/i,FST=/first aid|initial assessment|emergency treatment|first step/i;
+  function grab(re,n){
+    var out=[];
+    (e.s||[]).forEach(function(sec){
+      if(!re.test(sec.h||""))return;
+      (sec.b||[]).forEach(function(b){
+        if(out.length>=n)return;
+        if(b.t==="list"||b.t==="ul"||b.t==="ol")(b.x||[]).forEach(function(i){if(out.length<n&&typeof i.x==="string")out.push(i.x)});
+        else if(typeof b.x==="string"&&b.t!=="h"&&b.t!=="src")out.push(b.x);
+      });
+    });
+    return out;
+  }
+  function cut(t){t=String(t).replace(/\s+/g," ").trim();return t.length>150?t.slice(0,147).replace(/[ ,;.:]+$/,"")+"\u2026":t}
+  var rf=grab(RED,3).filter(function(t){return String(t).replace(/\*\*|\{\{|\}\}/g,"").trim()}),fs=grab(FST,3).filter(function(t){return String(t).replace(/\*\*|\{\{|\}\}/g,"").trim()});
+  if(!rf.length&&!fs.length)return "";
+  function grp(title,items){if(!items.length)return "";return '<div class="glgrp"><b>'+title+'</b><ul>'+items.map(function(t){return '<li dir="auto">'+lfmt(cut(t))+'</li>'}).join("")+'</ul></div>'}
+  return '<div class="card lbglance"><h2>At a glance</h2>'+grp("Red flags",rf)+grp("First steps",fs)+'<p class="hint" style="margin:6px 0 0">Taken word for word from the sections below, shortened only. Nothing added.</p></div>';
+}
 function libEntry(e){
   var back=lib.from==="add"?'<button type="button" class="btn" data-libback="add">&larr; Back to case</button>':"";
   var secs=(e.s||[]);
@@ -4952,6 +4979,7 @@ function libEntry(e){
   '<article class="lbent"><span class="lbcat">'+(e.num?String(e.num).padStart(2,"0")+" &middot; ":"")+esc(e.cat||"Topic")+'</span><h2 dir="auto">'+esc(e.t)+"</h2>"+
   (e.ar?'<p class="lbar" dir="rtl">'+esc(e.ar)+"</p>":"")+
   (e.al&&e.al.length?'<p class="lbal" dir="auto">Also: '+e.al.map(esc).join(" &middot; ")+"</p>":"")+
+  libGlance(e)+
   ((e.intro&&e.intro.length)?'<div class="lbintro">'+e.intro.map(libBlock).join("")+"</div>":"")+
   (secs.length>1?'<div class="lbtoc">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div>":"")+
   secs.map(function(s,i){return '<details class="card lbsec" id="lbs'+i+'"'+(i===0?" open":"")+'><summary dir="auto">'+esc(s.h)+'</summary><div class="lbbody">'+(s.b||[]).map(libBlock).join("")+"</div></details>"}).join("")+"</article>"+myCasesHTML(e);
