@@ -5423,6 +5423,27 @@ var CALCS=[
  src:[["NIDDK (NIH), identify and evaluate patients with CKD","https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd"],["KDIGO 2012 clinical practice guideline for CKD (GFR categories)","https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf"]],
  note:"NIDDK and KDIGO print the same GFR bands. Both add the 3-month qualifier and treat albuminuria as a separate category."}
 
+,
+{id:"rcri",name:"Revised Cardiac Risk Index (RCRI)",use:"Cardiac risk before non-urgent major non-cardiac surgery. One point per factor.",f:[
+ {k:"s",t:"High-risk surgery: intraperitoneal, intrathoracic, or suprainguinal vascular",p:1},
+ {k:"i",t:"History of ischaemic heart disease (previous infarction, positive exercise test, chest pain from ischaemia, nitrates, or pathological Q waves)",p:1},
+ {k:"h",t:"History of heart failure (pulmonary oedema, bilateral crackles or third heart sound, paroxysmal nocturnal dyspnoea, or pulmonary vascular redistribution on x-ray)",p:1},
+ {k:"c",t:"History of cerebrovascular disease (previous transient ischaemic attack or stroke)",p:1},
+ {k:"n",t:"On insulin before surgery",p:1},
+ {k:"r",t:"Creatinine over 2 mg/dL (176.8 micromol/L) before surgery",p:1}],
+ band:function(s){var cls=s===0?"Class I":s===1?"Class II":s===2?"Class III":"Class IV";return "Score "+s+" of 6, "+cls+" (the score itself is the class). Estimates for each class differ between the original 1999 study and later pooled updates, so no percentage is printed here."},max:6,
+ src:[["MDCalc Scholastica, updated review of the revised cardiac risk index","https://mdcalc.scholasticahq.com/article/154409-updated-review-of-revised-cardiac-risk-index"],["PMC, revised cardiac risk index review (table of the six factors)","https://pmc.ncbi.nlm.nih.gov/articles/PMC11130950/"]],
+ note:"Both sources print the same six factors, each worth one point. The original study also excluded urgent surgery, so it is for planned operations."},
+{id:"bishop",name:"Bishop score (cervix before induction)",use:"Cervical favourability from five examination findings.",s:[
+ {k:"d",t:"Dilatation",o:[["Closed",0],["1 to 2 cm",1],["3 to 4 cm",2],["5 to 6 cm",3]]},
+ {k:"e",t:"Effacement",o:[["0 to 30%",0],["40 to 50%",1],["60 to 70%",2],["80% or more",3]]},
+ {k:"st",t:"Station",o:[["-3",0],["-2",1],["-1 or 0",2],["+1 or +2",3]]},
+ {k:"c",t:"Consistency",o:[["Firm",0],["Medium",1],["Soft",2]]},
+ {k:"p",t:"Position",o:[["Posterior",0],["Mid position",1],["Anterior",2]]}],
+ band:function(s){return "Total "+s+" of 13. A score of 8 or more is usually described as a favourable cervix and under 8 as unfavourable. The cut-off is a description, not a decision rule, and no induction method is suggested here."},max:13,
+ src:[["NCBI Bookshelf, Nursing Health Promotion, Bishop score table","https://www.ncbi.nlm.nih.gov/books/NBK615337/table/ch10.tab8/?report=objectonly"],["StatPearls (NIH), Bishop score","https://www.ncbi.nlm.nih.gov/books/NBK470368/"]],
+ note:"Both sources give the same five parameters and the same 0 to 13 total. Consistency and position have no 3-point option, which is why the maximum is 13."}
+
 ];
 var CS={id:"",v:{},fromCase:false};
 function calcById(id){for(var i=0;i<CALCS.length;i++)if(CALCS[i].id===id)return CALCS[i]}
