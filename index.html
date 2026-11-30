@@ -241,6 +241,19 @@ ul.tl li{margin:3px 0;font-size:14px}
 .lbbody .kv>div:nth-last-child(-n+2){border-bottom:0}
 .lbbody .kv>div:nth-child(odd){background:var(--chip);font-weight:600;font-size:13px}
 .lbglance{border-left:4px solid var(--acc)}
+.lbglance .glhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.lbglance .glhead h2{margin:0;font-size:15px;letter-spacing:.4px;text-transform:uppercase}
+.lbglance .glchev{margin-left:auto;color:var(--muted);font-size:13px}
+.lbglance.closed .glbody{display:none}
+.lbglance .glgrp{margin:10px 0 0}
+.lbglance .glt{display:block;background:none;border:0;padding:0;font:inherit;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.lbglance ul{margin:2px 0 0;padding-left:18px}
+.lbglance li{font-size:13.5px;margin:3px 0;overflow-wrap:anywhere}
+.lbglance .glmore{border:0;background:none;color:var(--acc);font:inherit;font-size:12.5px;padding:0 3px;cursor:pointer;text-decoration:underline}
+.gljump{display:flex;gap:8px;align-items:center;margin:2px 0 10px;overflow-x:auto}
+.gljump .gljl{flex:0 0 auto;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.gljump .gljr{display:flex;gap:6px;flex:0 0 auto}
+.gljump .chip{white-space:nowrap}
 .lbglance .glgrp{margin:2px 0 8px}
 .lbglance .glgrp b{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .lbglance ul{margin:0;padding-left:18px}
@@ -4950,27 +4963,80 @@ function myCasesHTML(e){
   return '<div class="card" style="margin-top:12px"><h2>My cases with this topic ('+m.length+')</h2>'+(m.length?m.map(function(c){
     return '<div class="trow"><div class="tx"><b>'+esc(caseLabel(c))+'</b><small>'+esc(fmtDate(c.date))+(c.dx?" · "+esc(c.dx):"")+(c.status==="Open"?" · open":"")+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(c.id)+'">Open</button></div>'}).join(""):'<div class="small muted">None yet. A case shows here when its diagnosis, final diagnosis or differential matches this topic.</div>')+'</div>';
 }
-var ATAGLANCE={"ch1-01":1,"ch1-14":1};
-function libGlance(e){
-  if(!ATAGLANCE[e.id])return "";
-  var RED=/red flag|never miss/i,FST=/first aid|initial assessment|emergency treatment|first step/i;
-  function grab(re,n){
-    var out=[];
-    (e.s||[]).forEach(function(sec){
-      if(!re.test(sec.h||""))return;
-      (sec.b||[]).forEach(function(b){
-        if(out.length>=n)return;
-        if(b.t==="list"||b.t==="ul"||b.t==="ol")(b.x||[]).forEach(function(i){if(out.length<n&&typeof i.x==="string")out.push(i.x)});
-        else if(typeof b.x==="string"&&b.t!=="h"&&b.t!=="src")out.push(b.x);
-      });
-    });
-    return out;
+var ATAGLANCE_IDS={"ch1-01":1,"ch1-12":1,"ch2-01":1,"ch2-03":1};
+function libPlain(x){return String(x).replace(/\*\*|\{\{|\}\}/g,"").replace(/\s+/g," ").trim()}
+function libVisibleWords(e){
+  var n=0;
+  function walk(o){
+    if(typeof o==="string"){n+=o.split(/\s+/).filter(Boolean).length;return}
+    if(Array.isArray(o)){o.forEach(walk);return}
+    if(o&&typeof o==="object"){["x","h","l"].forEach(function(k){if(o[k]!==undefined)walk(o[k])})}
   }
-  function cut(t){t=String(t).replace(/\s+/g," ").trim();return t.length>150?t.slice(0,147).replace(/[ ,;.:]+$/,"")+"\u2026":t}
-  var rf=grab(RED,3).filter(function(t){return String(t).replace(/\*\*|\{\{|\}\}/g,"").trim()}),fs=grab(FST,3).filter(function(t){return String(t).replace(/\*\*|\{\{|\}\}/g,"").trim()});
-  if(!rf.length&&!fs.length)return "";
-  function grp(title,items){if(!items.length)return "";return '<div class="glgrp"><b>'+title+'</b><ul>'+items.map(function(t){return '<li dir="auto">'+lfmt(cut(t))+'</li>'}).join("")+'</ul></div>'}
-  return '<div class="card lbglance"><h2>At a glance</h2>'+grp("Red flags",rf)+grp("First steps",fs)+'<p class="hint" style="margin:6px 0 0">Taken word for word from the sections below, shortened only. Nothing added.</p></div>';
+  (e.s||[]).forEach(function(sec){walk(sec.b||[])});
+  return n;
+}
+function libSecItems(sec,max){
+  var out=[];
+  ((sec&&sec.b)||[]).forEach(function(b){
+    if(out.length>=max)return;
+    var t=b.t;
+    if(t==="list"||t==="ul"||t==="ol")(b.x||[]).forEach(function(i){if(out.length<max&&i&&typeof i.x==="string"&&libPlain(i.x))out.push(i.x)});
+    else if(t==="p"&&typeof b.x==="string"&&libPlain(b.x))out.push(b.x);
+  });
+  return out;
+}
+function libGroups(e){
+  var secs=e.s||[],g={},order=["Red flags","First steps","Management","Key points","Investigations"];
+  function first(rx,max){
+    for(var i=0;i<secs.length;i++){
+      if(rx.test(secs[i].h||"")){var it=libSecItems(secs[i],max);if(it.length)return {sec:i,items:it}}
+    }
+    return null;
+  }
+  var r=first(/red flag|never miss|indications of (referral|admission|immediate)/i,3);if(r)g["Red flags"]=r;
+  var f=first(/first aid|initial assessment|emergency treatment|first step/i,3);if(f)g["First steps"]=f;
+  if(!f){var m=first(/er management|management|home treatment/i,3);if(m)g["Management"]=m}
+  var k=first(/diagnosis|definition|presentation/i,2);if(k)g["Key points"]=k;
+  var iv=first(/investigations/i,3);if(iv)g["Investigations"]=iv;
+  var out=order.filter(function(n){return !!g[n]}).map(function(n){return {t:n,sec:g[n].sec,items:g[n].items}});
+  while(out.length>3){
+    var dropped=false;
+    ["Key points","Investigations"].forEach(function(n){
+      if(!dropped&&out.some(function(o){return o.t===n})){out=out.filter(function(o){return o.t!==n});dropped=true}
+    });
+    if(!dropped)break;
+  }
+  return out;
+}
+function libCut(t){
+  var p=libPlain(t);
+  if(p.length<=150)return {cut:p,trunc:false};
+  var s=p.slice(0,150),i=s.lastIndexOf(" ");
+  if(i>60)s=s.slice(0,i);
+  return {cut:s.replace(/[ ,;.:]+$/,"")+"\u2026",trunc:true};
+}
+function libGlance(e){
+  if(!ATAGLANCE_IDS[e.id])return "";
+  var gs=libGroups(e);if(!gs.length)return "";
+  var closed=false;try{closed=localStorage.getItem("wardlog.glcard")==="0"}catch(x){}
+  var body=gs.map(function(g){
+    return '<div class="glgrp"><button type="button" class="glt" data-libsec="'+g.sec+'">'+esc(g.t)+'</button><ul>'+g.items.map(function(raw){
+      var c=libCut(raw);
+      return '<li dir="auto"><span class="glcut">'+lfmt(c.cut)+'</span><span class="glfull" hidden>'+lfmt(raw)+'</span>'+(c.trunc?' <button type="button" class="glmore" data-glm="1">more</button>':"")+"</li>";
+    }).join("")+"</ul></div>";
+  }).join("");
+  return '<div class="card lbglance'+(closed?" closed":"")+'" id="lbglance"><button type="button" class="glhead" data-gltog="1"><h2>At a glance</h2><span class="glchev" aria-hidden="true">&#9662;</span></button><div class="glbody">'+body+'<p class="hint" style="margin:6px 0 0">word for word, shortened only</p></div></div>';
+}
+function libJump(e){
+  var secs=e.s||[];if(secs.length<3)return "";
+  return '<div class="gljump"><span class="gljl">Jump to</span><div class="gljr">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div></div>";
+}
+function libOpenSet(e){
+  var secs=e.s||[],out={};
+  if(!ATAGLANCE_IDS[e.id]){out[0]=1;return out}
+  if(libVisibleWords(e)<=600){secs.forEach(function(_,i){out[i]=1});return out}
+  libGroups(e).forEach(function(g){out[g.sec]=1});
+  return out;
 }
 function libEntry(e){
   var back=lib.from==="add"?'<button type="button" class="btn" data-libback="add">&larr; Back to case</button>':"";
@@ -4980,9 +5046,10 @@ function libEntry(e){
   (e.ar?'<p class="lbar" dir="rtl">'+esc(e.ar)+"</p>":"")+
   (e.al&&e.al.length?'<p class="lbal" dir="auto">Also: '+e.al.map(esc).join(" &middot; ")+"</p>":"")+
   libGlance(e)+
+  (ATAGLANCE_IDS[e.id]?libJump(e):"")+
   ((e.intro&&e.intro.length)?'<div class="lbintro">'+e.intro.map(libBlock).join("")+"</div>":"")+
-  (secs.length>1?'<div class="lbtoc">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div>":"")+
-  secs.map(function(s,i){return '<details class="card lbsec" id="lbs'+i+'"'+(i===0?" open":"")+'><summary dir="auto">'+esc(s.h)+'</summary><div class="lbbody">'+(s.b||[]).map(libBlock).join("")+"</div></details>"}).join("")+"</article>"+myCasesHTML(e);
+  (!ATAGLANCE_IDS[e.id]&&secs.length>1?'<div class="lbtoc">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div>":"")+
+  secs.map(function(s,i){return '<details class="card lbsec" id="lbs'+i+'"'+(libOpenSet(e)[i]?" open":"")+'><summary dir="auto">'+esc(s.h)+'</summary><div class="lbbody">'+(s.b||[]).map(libBlock).join("")+"</div></details>"}).join("")+"</article>"+myCasesHTML(e);
 }
 function libList(){
   var q=lnorm(lib.q),cats=[],seen={};
@@ -5014,6 +5081,12 @@ document.addEventListener("click",function(e){
   if(t.dataset.libexp!==undefined){document.querySelectorAll(".lbsec").forEach(function(s){s.open=t.dataset.libexp==="1"});return}
   if(t.dataset.libcat!==undefined){lib.cat=t.dataset.libcat;renderLib();return}
   if(t.dataset.libsec!==undefined){var s=document.getElementById("lbs"+t.dataset.libsec);if(s){s.open=true;var y=s.getBoundingClientRect().top+window.scrollY-100;window.scrollTo({top:y,behavior:"smooth"})}}
+});
+document.addEventListener("click",function(e){
+  var m=e.target.closest&&e.target.closest("[data-glm]");
+  if(m){var li=m.closest("li");if(li){var on=!li.classList.contains("open");li.classList.toggle("open",on);var c=li.querySelector(".glcut"),f=li.querySelector(".glfull");if(c)c.hidden=on;if(f)f.hidden=!on;m.textContent=on?"less":"more"}e.preventDefault();return}
+  var t=e.target.closest&&e.target.closest("[data-gltog]");
+  if(t){var card=document.getElementById("lbglance");if(card){card.classList.toggle("closed");try{localStorage.setItem("wardlog.glcard",card.classList.contains("closed")?"0":"1")}catch(x){}}e.preventDefault();return}
 });
 document.addEventListener("pointerdown",function(e){var bx=$("#lbpick");if(bx&&!bx.classList.contains("hide")&&!e.target.closest("#lbpick,[data-libgo]"))bx.classList.add("hide")},true);
 document.addEventListener("input",function(e){
