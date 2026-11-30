@@ -247,17 +247,15 @@ ul.tl li{margin:3px 0;font-size:14px}
 .lbglance.closed .glbody{display:none}
 .lbglance .glgrp{margin:10px 0 0}
 .lbglance .glt{display:block;background:none;border:0;padding:0;font:inherit;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.lbglance ul{margin:2px 0 0;padding-left:18px}
-.lbglance li{font-size:13.5px;margin:3px 0;overflow-wrap:anywhere}
-.lbglance .glmore{border:0;background:none;color:var(--acc);font:inherit;font-size:12.5px;padding:0 3px;cursor:pointer;text-decoration:underline}
+.lbglance ul{margin:2px 0 0;padding-left:0;list-style:none}
+.lbglance li{display:flex;direction:ltr;gap:7px;align-items:flex-start;font-size:13.5px;margin:3px 0;overflow-wrap:anywhere}
+.lbglance li::before{content:"\2022";flex:0 0 auto;color:var(--muted)}
+.lbglance li>span{flex:0 1 auto;min-width:0}
+.lbglance .glmore{flex:0 0 auto;white-space:nowrap;border:0;background:none;color:var(--acc);font:inherit;font-size:12.5px;padding:0 3px;cursor:pointer;text-decoration:underline}
 .gljump{display:flex;gap:8px;align-items:center;margin:2px 0 10px;overflow-x:auto}
 .gljump .gljl{flex:0 0 auto;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .gljump .gljr{display:flex;gap:6px;flex:0 0 auto}
 .gljump .chip{white-space:nowrap}
-.lbglance .glgrp{margin:2px 0 8px}
-.lbglance .glgrp b{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.lbglance ul{margin:0;padding-left:18px}
-.lbglance li{font-size:13.5px;margin:2px 0;overflow-wrap:anywhere}
 .lbcall{border-radius:10px;padding:9px 11px;margin:0 0 9px;font-size:14px;overflow-wrap:anywhere}
 .lbcall b.t{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
 .lbcall.flag{background:#FDECEA;border:1px solid #F3C2BC;color:#8C2418}
@@ -5022,10 +5020,32 @@ function libGroups(e){
   if(out.length===1&&out[0].t!=="Management")return [];
   return out;
 }
-function libCut(t){
+function libTidy(t){
   var p=libPlain(t);
+  if(p.indexOf("&")<0)return p;
+  var segs=p.split("&").map(function(x){return x.trim()}).filter(Boolean),out=[];
+  segs.forEach(function(seg,i){
+    var k=seg.toLowerCase(),dup=false;
+    for(var j=0;j<segs.length;j++){
+      if(j===i)continue;
+      var o=segs[j].toLowerCase();
+      if(o===k){if(j<i)dup=true;continue;}
+      if(o.indexOf(k)===0&&o.length>k.length)dup=true;
+    }
+    if(!dup)out.push(seg);
+  });
+  return out.join(" & ");
+}
+function libCut(t){
+  var p=libTidy(t);
   if(p.length<=150)return {cut:p,trunc:false};
-  var s=p.slice(0,150),i=s.lastIndexOf(" ");
+  var s=p.slice(0,150),i=-1;
+  [["\u2192",70],[";",70],["\u00b7",70]].forEach(function(m){
+    if(i>0)return;
+    var k=s.lastIndexOf(m[0]);
+    if(k>m[1])i=k;
+  });
+  if(i<0)i=s.lastIndexOf(" ");
   if(i>60)s=s.slice(0,i);
   return {cut:s.replace(/[ ,;.:]+$/,"")+"\u2026",trunc:true};
 }
@@ -5035,7 +5055,7 @@ function libGlance(e){
   var body=gs.map(function(g){
     return '<div class="glgrp"><button type="button" class="glt" data-libsec="'+g.sec+'">'+esc(g.t)+'</button><ul>'+g.items.map(function(raw){
       var c=libCut(raw);
-      return '<li dir="auto"><span class="glcut">'+lfmt(c.cut)+'</span><span class="glfull" hidden>'+lfmt(raw)+'</span>'+(c.trunc?' <button type="button" class="glmore" data-glm="1">more</button>':"")+"</li>";
+      return '<li><span class="gltx" dir="auto"><span class="glcut">'+lfmt(c.cut)+'</span><span class="glfull" hidden>'+lfmt(raw)+'</span>'+(c.trunc?' <button type="button" class="glmore" data-glm="1">more</button>':"")+"</span></li>";
     }).join("")+"</ul></div>";
   }).join("");
   return '<div class="card lbglance'+(closed?" closed":"")+'" id="lbglance"><button type="button" class="glhead" data-gltog="1"><h2>At a glance</h2><span class="glchev" aria-hidden="true">&#9662;</span></button><div class="glbody">'+body+'<p class="hint" style="margin:6px 0 0">word for word, shortened only</p></div></div>';
