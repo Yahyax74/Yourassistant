@@ -5030,7 +5030,6 @@ function libCut(t){
   return {cut:s.replace(/[ ,;.:]+$/,"")+"\u2026",trunc:true};
 }
 function libGlance(e){
-  if(!ATAGLANCE_IDS[e.id])return "";
   var gs=libGroups(e);if(!gs.length)return "";
   var closed=false;try{closed=localStorage.getItem("wardlog.glcard")==="0"}catch(x){}
   var body=gs.map(function(g){
@@ -5047,7 +5046,6 @@ function libJump(e){
 }
 function libOpenSet(e){
   var secs=e.s||[],out={};
-  if(!ATAGLANCE_IDS[e.id]){out[0]=1;return out}
   if(libVisibleWords(e)<=600){secs.forEach(function(_,i){out[i]=1});return out}
   libGroups(e).forEach(function(g){out[g.sec]=1});
   return out;
@@ -5059,10 +5057,9 @@ function libEntry(e){
   '<article class="lbent"><span class="lbcat">'+(e.num?String(e.num).padStart(2,"0")+" &middot; ":"")+esc(e.cat||"Topic")+'</span><h2 dir="auto">'+esc(e.t)+"</h2>"+
   (e.ar?'<p class="lbar" dir="rtl">'+esc(e.ar)+"</p>":"")+
   (e.al&&e.al.length?'<p class="lbal" dir="auto">Also: '+e.al.map(esc).join(" &middot; ")+"</p>":"")+
-  libGlance(e)+
-  (ATAGLANCE_IDS[e.id]?libJump(e):"")+
+  libGlance(e)+(secs.length>=3?libJump(e):"")+
   ((e.intro&&e.intro.length)?'<div class="lbintro">'+e.intro.map(libBlock).join("")+"</div>":"")+
-  (!ATAGLANCE_IDS[e.id]&&secs.length>1?'<div class="lbtoc">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div>":"")+
+  (secs.length===2?'<div class="lbtoc">'+secs.map(function(s,i){return '<button type="button" class="chip sm" data-libsec="'+i+'">'+esc(s.h)+"</button>"}).join("")+"</div>":"")+
   secs.map(function(s,i){return '<details class="card lbsec" id="lbs'+i+'"'+(libOpenSet(e)[i]?" open":"")+'><summary dir="auto">'+esc(s.h)+'</summary><div class="lbbody">'+(s.b||[]).map(libBlock).join("")+"</div></details>"}).join("")+"</article>"+myCasesHTML(e);
 }
 function libList(){
