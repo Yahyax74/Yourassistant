@@ -4977,16 +4977,11 @@ var MELD_CB={k:"dl",t:"Dialysis 2 or more times in the last week"};
 var UCF=[
  ["Glucose",1/18.02,"mg/dL","mmol/L"],
  ["Creatinine",88.4,"mg/dL","µmol/L"],
- ["Blood urea nitrogen (BUN)",1/2.8,"mg/dL","mmol/L"],
  ["Total cholesterol",1/38.61,"mg/dL","mmol/L"],
  ["LDL cholesterol",1/38.61,"mg/dL","mmol/L"],
  ["HDL cholesterol",1/38.61,"mg/dL","mmol/L"],
  ["Triglycerides",1/88.5,"mg/dL","mmol/L"],
- ["Total bilirubin",17.1,"mg/dL","µmol/L"],
- ["Calcium",1/4,"mg/dL","mmol/L"],
- ["Albumin",10,"g/dL","g/L"],
- ["Haemoglobin",10,"g/dL","g/L"],
- ["Uric acid",59,"mg/dL","µmol/L"]
+ ["Calcium",1/4,"mg/dL","mmol/L"]
 ];
 
 var CALCS=[
@@ -5133,16 +5128,16 @@ var CALCS=[
  src:[["UCSF Hospital Handbook, acute pancreatitis","https://hospitalhandbook.ucsf.edu/08-acute-pancreatitis/08-acute-pancreatitis"],["StatPearls (NIH), Ranson criteria","https://www.ncbi.nlm.nih.gov/books/NBK482345/"]],
  note:"Not for gallstone pancreatitis (it has different cut-offs). StatPearls writes the BUN rise as 5 mg/dL or more; UCSF and the original write over 5. Over 5 is used here. Mortality figures are old and the score can only be completed at 48 hours."},
 {id:"uc",grp:"Calculations and conversions",name:"Unit converter (common labs)",use:"Change a lab value between the units you are given and the units you think in.",s:[
- {k:"a",t:"Test",o:[["Glucose",0],["Creatinine",1],["Blood urea nitrogen (BUN)",2],["Total cholesterol",3],["LDL cholesterol",4],["HDL cholesterol",5],["Triglycerides",6],["Total bilirubin",7],["Calcium",8],["Albumin",9],["Haemoglobin",10],["Uric acid",11]]},
+ {k:"a",t:"Test",o:[["Glucose",0],["Creatinine",1],["Total cholesterol",2],["LDL cholesterol",3],["HDL cholesterol",4],["Triglycerides",5],["Calcium",6]]},
  {k:"d",t:"Direction",o:[["mg/dL to SI",0],["SI to mg/dL",1]]}],
  n:[{k:"v",t:"Value",lo:0.0001,hi:100000,soft:[0.1,5000]}],
  fn:function(){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);if(isNaN(a)||isNaN(d))return null;var x=cnum("v");if(!isFinite(x)||x<=0)return null;var f=UCF[a][1];return d===0?x*f:x/f},
  dec:function(s){return s<1?3:(s<10?2:1)},
  runit:function(){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);if(isNaN(a)||isNaN(d))return "";return d===0?UCF[a][3]:UCF[a][2]},
  band:function(s){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);var x=parseFloat(CS.v.v);if(isNaN(a)||isNaN(d)||!isFinite(x))return "";var from=d===0?UCF[a][2]:UCF[a][3],to=d===0?UCF[a][3]:UCF[a][2];var dg=s<1?3:(s<10?2:1);return x+" "+from+" = "+s.toFixed(dg)+" "+to+" ("+UCF[a][0]+")"},
- info:["The factor for each test comes from the Labcorp SI unit conversion table. Glucose is also checked against the ADA Standards of Care (126 mg/dL = 7.0 mmol/L).","Conversion only. No result here is a normal range or a decision."],
- src:[["Labcorp, SI unit conversion table","https://www.labcorp.com/test-menu/resources/si-unit-conversion-table"],["ADA Standards of Care 2024 (glucose unit pairs)","https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/"]],
- note:"Factors: glucose 18.02, creatinine 88.4, BUN 2.8, cholesterol 38.61, triglycerides 88.5, bilirubin 17.1, calcium 4, albumin and haemoglobin 10, uric acid 59. Lab ranges differ slightly between laboratories."},
+ info:["Every factor here is printed the same way in two independent US laboratory tables, Labcorp and Quest Diagnostics. Glucose is also checked against the ADA Standards of Care (126 mg/dL = 7.0 mmol/L).","Only tests with a confirmed factor are listed. Others are added when a second table is checked.","Conversion only. No result here is a normal range or a decision."],
+ src:[["Labcorp, SI unit conversion table","https://www.labcorp.com/test-menu/resources/si-unit-conversion-table"],["Quest Diagnostics, SI units conversion table","https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf"],["ADA Standards of Care 2024 (glucose unit pairs)","https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/"]],
+ note:"Factors: glucose 18.02, creatinine 88.4, cholesterol 38.61, triglycerides 88.5, calcium 4. The Labcorp and Quest tables give the same factor for every test shown here. BUN, bilirubin, albumin, haemoglobin and uric acid are left out until a second table confirms their factors. Lab ranges differ slightly between laboratories."},
 {id:"ccca",grp:"Calculations and conversions",name:"Corrected calcium (low albumin)",use:"Adjusts a measured calcium when the albumin is low.",n:[
  {k:"ca",t:"Serum calcium",u:[["mg/dL",1],["mmol/L",4]],lo:1,hi:30,soft:[5,15]},
  {k:"al",t:"Serum albumin",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
@@ -5210,8 +5205,8 @@ var CALCS=[
  band:function(s){return "Adult band: "+(s<18.5?"underweight":(s<25?"healthy weight":(s<30?"overweight":(s<35?"obesity class 1":(s<40?"obesity class 2":"obesity class 3")))))},
  work:function(s){var w=cnum("w"),h=cnum("h");return "= "+w.toFixed(1)+" / ("+ (h/100).toFixed(2)+" x "+(h/100).toFixed(2)+") = "+s.toFixed(1)},
  info:["Formula: BMI = weight in kg / (height in metres squared).","Adult bands: under 18.5 underweight, 18.5 to under 25 healthy weight, 25 to under 30 overweight, 30 and over obesity (classes 1, 2 and 3 at 30, 35 and 40).","BMI is a population measure. It says nothing about body composition, oedema or ascites."],
- src:[["CDC, adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"]],
- note:"The bands are the CDC adult bands. No BMI tool is used for children here."},
+ src:[["CDC, adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"],["NIH, National Heart, Lung, and Blood Institute, BMI categories","https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmi_dis.htm"]],
+ note:"The CDC and the NIH/NHLBI give the same adult bands. No BMI tool is used for children here."},
 {id:"bsa",grp:"Calculations and conversions",name:"Body surface area (Mosteller)",use:"Surface area from height and weight.",n:[
  {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:0.5,hi:500,soft:[3,250]},
  {k:"h",t:"Height",u:[["cm",1],["in",2.54]],lo:30,hi:250,soft:[45,215]}],
