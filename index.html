@@ -5249,6 +5249,29 @@ var CALCS=[
  info:["Formula (Winters): expected PaCO2 = 1.5 x bicarbonate + 8, with a range of plus or minus 2 mmHg.","Enter the measured PaCO2 to see whether the breathing response fits. A value outside the range suggests a mixed disorder.","It applies to a metabolic acidosis. It does not say why the acidosis is there."],
  src:[["Merck Manual, Winters formula calculator","https://www.merckmanuals.com/professional/multimedia/clinical-calculator/winters-formula-for-expected-pco2"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
  note:"Both sources print the same formula and the same plus or minus 2 mmHg."}
+,
+{id:"fwd",grp:"Calculations and conversions",name:"Free water deficit (high sodium)",use:"How much water is missing when the sodium is high. Volume only, no rate.",n:[
+ {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:2,hi:400,soft:[30,200]},
+ {k:"na",t:"Sodium (mmol/L)",lo:140.5,hi:200,soft:[145,180],bmsg:"The free water deficit only applies when the sodium is above 140 mmol/L."}],
+ s:[{k:"tb",t:"Total body water",o:[["Adult male 0.6",0.6],["Adult female 0.5",0.5],["Elderly male 0.5",0.5],["Elderly female 0.45",0.45],["Child 0.6",0.6]]}],
+ fn:function(){var w=cnum("w"),na=cnum("na"),tb=parseFloat(CS.v.tb);if(!isFinite(w)||!isFinite(na)||!isFinite(tb)||na<=140)return null;return tb*w*(na/140-1)},
+ dec:1,runit:"L",
+ band:function(s){var tb=parseFloat(CS.v.tb);return "Free water deficit "+s.toFixed(1)+" L, with total body water taken as "+tb+" of body weight and 140 mmol/L as the ideal sodium."},
+ work:function(s){var w=cnum("w"),na=cnum("na"),tb=parseFloat(CS.v.tb);return "= "+tb+" x "+w.toFixed(1)+" x ("+na+" / 140 - 1) = "+s.toFixed(1)+" L"},
+ info:["Formula: free water deficit = fraction of body water x weight in kg x (current sodium / 140 - 1).","The body water fraction is a choice: adult male 0.6, adult female 0.5, elderly male 0.5, elderly female 0.45, child 0.6.","This is a volume only. Rapid correction can cause cerebral oedema. The rate, the fluid and the monitoring are decisions for the treating team, and no rate or time plan is shown here.","The equation is known to underestimate body water and free water loss in dehydrated patients."],
+ src:[["StatPearls (NIH), hypernatremia (free water deficit)","https://www.ncbi.nlm.nih.gov/books/NBK441960/"],["MDCalc Scholastica, updated free water deficit in hypernatremia","https://mdcalc.scholasticahq.com/article/169695-updated-free-water-deficit-in-hypernatremia"]],
+ note:"The two sources give the same formula and differ only in the fractions offered for older patients, which is why the fraction is a choice."},
+{id:"aa",grp:"Calculations and conversions",name:"A-a oxygen gradient",use:"Alveolar to arterial oxygen difference, from an arterial blood gas.",n:[
+ {k:"f",t:"FiO2 (0.21 to 1.0)",lo:0.21,hi:1,soft:[0.21,1]},
+ {k:"pc",t:"PaCO2 (mmHg)",lo:5,hi:150,soft:[15,90]},
+ {k:"po",t:"PaO2 (mmHg)",lo:10,hi:600,soft:[40,500]}],
+ fn:function(){var f=cnum("f"),pc=cnum("pc"),po=cnum("po");if(!isFinite(f)||!isFinite(pc)||!isFinite(po))return null;return f*(760-47)-pc/0.8-po},
+ dec:0,runit:"mmHg",
+ band:function(s){return "A-a gradient "+s.toFixed(0)+" mmHg at sea level. The expected gradient rises with age, and the sources do not give one agreed cut-off, so none is printed here."},
+ work:function(s){var f=cnum("f"),pc=cnum("pc"),po=cnum("po");return "= "+f+" x (760 - 47) - "+pc+"/0.8 - "+po+" = "+s.toFixed(0)+" mmHg"},
+ info:["Formula: alveolar oxygen = FiO2 x (760 - 47) - PaCO2 / 0.8, then A-a gradient = alveolar oxygen - measured PaO2.","760 is the atmospheric pressure at sea level in mmHg and 47 is water vapour pressure at body temperature. The calculation assumes sea level; at altitude the alveolar oxygen is lower and the number will be wrong.","A normal gradient does not rule out hypoxaemia from hypoventilation, and the gradient rises with age and with a higher FiO2."],
+ src:[["StatPearls (NIH), alveolar gas equation and A-a gradient","https://www.ncbi.nlm.nih.gov/books/NBK482316/"],["LITFL, A-a gradient","https://litfl.com/a-a-gradient/"]],
+ note:"Both sources give the same short form of the alveolar gas equation. The age rule for the expected gradient was not printed in a form that could be quoted, so no expected value is shown."}
 
 ];
 var CS={id:"",v:{},fromCase:false};
