@@ -5272,6 +5272,38 @@ var CALCS=[
  info:["Formula: alveolar oxygen = FiO2 x (760 - 47) - PaCO2 / 0.8, then A-a gradient = alveolar oxygen - measured PaO2.","760 is the atmospheric pressure at sea level in mmHg and 47 is water vapour pressure at body temperature. The calculation assumes sea level; at altitude the alveolar oxygen is lower and the number will be wrong.","A normal gradient does not rule out hypoxaemia from hypoventilation, and the gradient rises with age and with a higher FiO2."],
  src:[["StatPearls (NIH), alveolar gas equation and A-a gradient","https://www.ncbi.nlm.nih.gov/books/NBK482316/"],["LITFL, A-a gradient","https://litfl.com/a-a-gradient/"]],
  note:"Both sources give the same short form of the alveolar gas equation. The age rule for the expected gradient was not printed in a form that could be quoted, so no expected value is shown."}
+,
+{id:"qtc",grp:"Calculations and conversions",name:"QTc (Bazett and Fridericia)",use:"Corrects the QT interval for the heart rate. Both common formulas are shown.",n:[
+ {k:"qt",t:"QT interval (ms)",lo:150,hi:800,soft:[300,520]},
+ {k:"hr",t:"Heart rate (beats per minute)",lo:20,hi:250,soft:[40,150]}],
+ fn:function(){var qt=cnum("qt"),hr=cnum("hr");if(!isFinite(qt)||!isFinite(hr)||hr<=0)return null;var rr=60/hr;return qt/Math.sqrt(rr)},
+ dec:0,runit:"ms",
+ band:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;var fr=qt/Math.cbrt(rr);return "Bazett "+s.toFixed(0)+" ms, Fridericia "+fr.toFixed(0)+" ms. Bazett over-corrects above 100 beats per minute; Fridericia is less reliable at high rates. No prolonged or normal label is given, because the sources do not agree on one cut-off for every patient."},
+ work:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;return "RR = 60 / "+hr+" = "+rr.toFixed(3)+" s; Bazett = "+qt+" / square root of "+rr.toFixed(3)+" = "+s.toFixed(0)+" ms; Fridericia = "+qt+" / cube root of "+rr.toFixed(3)+" = "+(qt/Math.cbrt(rr)).toFixed(0)+" ms"},
+ info:["Bazett: QTc = QT / square root of RR. Fridericia: QTc = QT / cube root of RR. RR in seconds = 60 / heart rate.","Both formulas are shown because neither is right at every rate. At rates above 100, Bazett over-corrects; Fridericia is the better of the two outside 60 to 100 in the sources quoted.","No cut-off is printed. Whether a QTc is too long depends on the patient, the drug and the trend, and that judgement is the treating team's."],
+ src:[["ACEP, QTc: so many formulae, but which one to use","https://www.acep.org/toxicology/newsroom/feb2021/qtc-so-many-formulae-but-which-one-to-use"],["LITFL, QT interval and QTc formulas","https://litfl.com/qt-interval-ecg-library/"]],
+ note:"QT must be measured in the same lead and the same way each time. The sources name several formulas; only Bazett and Fridericia are calculated here."},
+{id:"fena",grp:"Calculations and conversions",name:"Fractional excretion of sodium (FENa)",use:"The share of filtered sodium that is excreted, in an oliguric picture.",n:[
+ {k:"un",t:"Urine sodium (mmol/L)",lo:1,hi:300,soft:[5,150]},
+ {k:"sn",t:"Serum sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
+ {k:"uc",t:"Urine creatinine (same unit as serum)",lo:1,hi:40000,soft:[10,3000]},
+ {k:"sc",t:"Serum creatinine (same unit as urine)",lo:0.1,hi:4000,soft:[0.4,15]}],
+ fn:function(){var un=cnum("un"),sn=cnum("sn"),uc=cnum("uc"),sc=cnum("sc");if(!isFinite(un)||!isFinite(sn)||!isFinite(uc)||!isFinite(sc)||sn<=0||uc<=0)return null;return (un*sc)/(sn*uc)*100},
+ dec:2,runit:"%",
+ band:function(s){return "FENa "+s.toFixed(2)+"%. No single cut-off separates the causes, and it is unreliable on diuretics, in chronic kidney disease and when the urine output is not low."},
+ work:function(s){var un=cnum("un"),sn=cnum("sn"),uc=cnum("uc"),sc=cnum("sc");return "= ("+un+" x "+sc+") / ("+sn+" x "+uc+") x 100 = "+s.toFixed(2)+" %"},
+ info:["Formula: FENa = (urine sodium x serum creatinine) / (serum sodium x urine creatinine) x 100.","The two creatinine values must be in the same unit; they then cancel. Sodium must be in mmol/L on both sides.","It is best used in oliguric acute kidney injury without diuretics. It is unreliable on diuretics, in chronic kidney disease, in obstruction and in glomerular disease, and no single value proves a cause."],
+ src:[["Merck Manual, fractional excretion of sodium calculator","https://www.merckmanuals.com/professional/multimedia/clinical-calculator/fractional-excretion-of-sodium"],["MDCalc Scholastica, fractional excretion of sodium, updated review","https://mdcalc.scholasticahq.com/article/143123-fractional-excretion-of-sodium-fena-updated"],["PMC, FENa: an imperfect tool for a flawed question","https://pmc.ncbi.nlm.nih.gov/articles/PMC9269665/"]],
+ note:"The third source is a review of the test's limits and is why no cut-off is printed."},
+{id:"maint",grp:"Calculations and conversions",name:"Maintenance fluids (4-2-1 rule)",use:"Hourly and daily maintenance volume from weight.",n:[
+ {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:1,hi:300,soft:[3,120]}],
+ fn:function(){var w=cnum("w");if(!isFinite(w)||w<=0)return null;return w<=10?4*w:(w<=20?40+2*(w-10):60+(w-20))},
+ dec:0,runit:"mL/h",
+ band:function(s){var w=cnum("w");var day=w<=10?100*w:(w<=20?1000+50*(w-10):1500+20*(w-20));return s.toFixed(0)+" mL per hour, "+day.toFixed(0)+" mL per day, by the 4-2-1 rule (Holliday-Segar). Reference volume only: the fluid type, the rate and any adjustment are the treating team's decision. For children, the AAP advises isotonic maintenance fluid."},
+ work:function(s){var w=cnum("w");return w<=10?("= 4 x "+w.toFixed(1)+" = "+s.toFixed(0)+" mL/h"):(w<=20?("= 40 + 2 x ("+w.toFixed(1)+" - 10) = "+s.toFixed(0)+" mL/h"):("= 60 + 1 x ("+w.toFixed(1)+" - 20) = "+s.toFixed(0)+" mL/h"))},
+ info:["Per hour: 4 mL/kg for the first 10 kg, 2 mL/kg for the next 10 kg, 1 mL/kg above 20 kg. Per day: 100 mL/kg, then 50 mL/kg, then 20 mL/kg.","This is a reference volume for a patient who needs maintenance fluid. It is not right for resuscitation, for ongoing losses, or for heart, kidney or liver failure without adjustment.","No fluid type is shown here. The AAP advises isotonic maintenance fluid in children; the choice and the rate are the treating team's."],
+ src:[["Medscape, maintenance fluid calculations","https://reference.medscape.com/calculator/526/maintenance-fluid-calculations"],["University of Texas Medical Branch, Holliday-Segar and the 4-2-1 rule","https://www.utmb.edu/Pedi_Ed/CoreV2/Fluids/Fluids4.html"]],
+ note:"Both sources print the same 4-2-1 and per-day numbers. The rule was derived in 1957 for children and is widely used in adults as well."}
 
 ];
 var CS={id:"",v:{},fromCase:false};
