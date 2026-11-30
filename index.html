@@ -5127,6 +5127,14 @@ var CALCS=[
  band:function(s){return "Mortality in the original data: "+(s<=2?"0 to 3%":s<=4?"about 15%":s<=6?"about 40%":"nearly 100%")},max:11,
  src:[["UCSF Hospital Handbook, acute pancreatitis","https://hospitalhandbook.ucsf.edu/08-acute-pancreatitis/08-acute-pancreatitis"],["StatPearls (NIH), Ranson criteria","https://www.ncbi.nlm.nih.gov/books/NBK482345/"]],
  note:"Not for gallstone pancreatitis (it has different cut-offs). StatPearls writes the BUN rise as 5 mg/dL or more; UCSF and the original write over 5. Over 5 is used here. Mortality figures are old and the score can only be completed at 48 hours."},
+{id:"cage",name:"CAGE questions (alcohol)",use:"Four questions about drinking. Two or more is a positive screen.",f:[
+ {k:"c",t:"Ever felt you should cut down on your drinking",p:1},
+ {k:"a",t:"People have annoyed you by criticising your drinking",p:1},
+ {k:"g",t:"Ever felt bad or guilty about your drinking",p:1},
+ {k:"e",t:"Ever had a drink first thing in the morning to steady nerves or a hangover",p:1}],
+ band:function(s){return s>=2?"2 or more: a positive screen. Take an alcohol history.":"Under 2: the screen is negative, which does not rule out a problem"},max:4,
+ src:[["StatPearls (NIH), CAGE questionnaire","https://www.ncbi.nlm.nih.gov/books/NBK549783/"],["AAFP, screening for alcohol and drug use (CAGE)","https://www.aafp.org/afp/2003/0401/p1529.pdf"]],
+ note:"The questions are about lifetime experience, not the last week. The AAFP source puts sensitivity at 60 to 90% when two or more questions are positive. A negative screen does not exclude a problem."},
 {id:"tbsa",name:"Burn surface area (rule of nines, adult)",use:"Adds up the burned areas as a percentage of body surface, for an adult.",f:[
  {k:"h",t:"Head and neck (9%)",p:9},
  {k:"ra",t:"Right arm (9%)",p:9},
