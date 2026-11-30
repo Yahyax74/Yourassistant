@@ -5460,6 +5460,27 @@ var CALCS=[
  src:[["SAEM, paediatric emergency medicine curriculum, head injury (PECARN criteria both age groups)","https://www.saem.org/about-saem/academies-interest-groups-affiliates2/cdem/for-students/online-education/peds-em-curriculum/head-injury"],["Queensland Paediatric Clinical Guidelines, head injury (PECARN algorithm and definitions)","https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/head-injury"]],
  note:"Both sources print the same criteria and split them at 2 years. The rule applies only to GCS 14 to 15. Some items belong to one age group only, which is why the age choice matters."}
 
+,
+{id:"nexus",name:"NEXUS low-risk criteria (cervical spine)",use:"Blunt trauma: whether the neck can be cleared without imaging by this rule. Tick every criterion that is PRESENT.",f:[
+ {k:"m",t:"Posterior midline cervical tenderness",p:1},
+ {k:"a",t:"Abnormal alertness (GCS under 15, disorientation, cannot remember three objects at five minutes, or a delayed or inappropriate response)",p:1},
+ {k:"i",t:"Evidence of intoxication",p:1},
+ {k:"n",t:"Focal neurological deficit",p:1},
+ {k:"d",t:"Painful distracting injury",p:1}],
+ band:function(s){return s===0?"All five criteria met: low risk by NEXUS. The rule is an aid; clearance is the treating team's decision.":"At least one criterion present: not low risk by NEXUS. The rule says nothing about which images or how soon."},max:5,
+ src:[["WakeMed, NEXUS low-risk criteria (with the original study figures)","https://www.wakemed.org/sites/default/files/hg_features/mercury_standard_layout/3037a2eaa594258b78ce165fe7a2110c.pdf"],["2 Minute Medicine, Canadian C-Spine Rule versus NEXUS (NEXUS table)","https://www.2minutemedicine.com/canadian-c-spine-rules-superior-to-nexus-low-risk-criteria-for-detecting-cervical-spine-injuries-classics-series/"],["Radiopaedia, NEXUS criteria","https://radiopaedia.org/articles/nexus-criteria"]],
+ note:"Both sources print the same five criteria. The original study reported 99.6% sensitivity. Radiopaedia and the comparison study both note the Canadian C-Spine Rule performed better in head-to-head studies, and that NEXUS may be less reliable over age 65."},
+{id:"pedwt",grp:"Calculations and conversions",name:"Paediatric weight estimate (age based)",use:"Estimated weight when a child cannot be weighed. An estimate only.",n:[
+ {k:"age",t:"Age (years)",lo:1,hi:12,soft:[1,12],bmsg:"This estimate is for children from 1 to 12 years old."}],
+ s:[{k:"f",t:"Formula",o:[["APLS, 2 x (age + 4)",0],["Luscombe and Owens, 3 x age + 7",1]]}],
+ fn:function(){var a=cnum("age");if(!isFinite(a))return null;var f=parseInt(CS.v.f,10)||0;return f?3*a+7:2*(a+4)},
+ dec:1,runit:"kg",
+ band:function(s){var f=parseInt(CS.v.f,10)||0,a=cnum("age");var t="Estimated weight "+s.toFixed(1)+" kg by "+(f?"Luscombe and Owens":"the APLS formula")+".";if(!f&&a>5)t+=" The APLS manual uses this formula for ages 1 to 5, and Luscombe and Owens for 6 to 12.";if(!f)t+=" Studies find APLS tends to underestimate weight, which matters if the estimate is used for fluids or drugs.";else t+=" Luscombe and Owens was derived from over 17,000 children and is more accurate from 6 to 12 years.";return t},
+ work:function(s){var a=cnum("age"),f=parseInt(CS.v.f,10)||0;return f?"= 3 x "+a+" + 7 = "+s.toFixed(1)+" kg":"= 2 x ("+a+" + 4) = "+s.toFixed(1)+" kg"},
+ info:["APLS: weight in kg = 2 x (age in years + 4), taught for children aged 1 to 10.","Luscombe and Owens: weight in kg = 3 x age + 7, derived from over 17,000 children and more accurate from 6 to 12 years.","The APLS manual now uses the original formula for ages 1 to 5 and Luscombe and Owens for 6 to 12, with a separate formula under 1 year that this tool does not cover.","This is an estimate. It is not a measured weight, and no dose or fluid volume is calculated here."],
+ src:[["PMC, is the APLS formula applicable (formulas and their accuracy)","https://pmc.ncbi.nlm.nih.gov/articles/PMC3506443/"],["PMC, age-based weight estimation formulas compared","https://pmc.ncbi.nlm.nih.gov/articles/PMC4834587/"]],
+ note:"Both sources print the APLS formula the same way and note it underestimates weight. Luscombe and Owens and the 1-to-5 versus 6-to-12 split come from the APLS manual as described in the first source."}
+
 ];
 var CS={id:"",v:{},fromCase:false};
 function calcById(id){for(var i=0;i<CALCS.length;i++)if(CALCS[i].id===id)return CALCS[i]}
