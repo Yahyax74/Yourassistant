@@ -5444,6 +5444,22 @@ var CALCS=[
  src:[["NCBI Bookshelf, Nursing Health Promotion, Bishop score table","https://www.ncbi.nlm.nih.gov/books/NBK615337/table/ch10.tab8/?report=objectonly"],["StatPearls (NIH), Bishop score","https://www.ncbi.nlm.nih.gov/books/NBK470368/"]],
  note:"Both sources give the same five parameters and the same 0 to 13 total. Consistency and position have no 3-point option, which is why the maximum is 13."}
 
+,
+{id:"pecarn",name:"PECARN head injury rule (children, GCS 14 to 15)",use:"Which children with a minor head injury have a very low risk of a serious brain injury. Two age groups.",s:[
+ {k:"age",t:"Age group",o:[["Under 2 years",0],["2 years or older",1]]}],
+ cb:{k:"hi",t:"Any high-risk feature present: GCS 14 or less, or other signs of altered mental status (agitation, drowsiness, repetitive questioning, slow response), or a palpable or obvious skull fracture, or signs of basilar skull fracture"},
+ f:[
+ {k:"s",t:"Scalp haematoma: occipital, parietal or temporal (under 2 years only)",p:1},
+ {k:"l",t:"Loss of consciousness (any for 2 years and older, over 5 seconds under 2 years)",p:1},
+ {k:"v",t:"Vomiting (2 years and older only)",p:1},
+ {k:"e",t:"Severe headache (2 years and older only)",p:1},
+ {k:"n",t:"Not acting normally according to the parent (under 2 years only)",p:1},
+ {k:"m",t:"Severe mechanism: vehicle crash with ejection, death of another passenger or rollover; pedestrian or cyclist without a helmet struck by a vehicle; fall over 0.9 m under 2 years or over 1.5 m at 2 years and older; head struck by a high-impact object",p:1}],
+ band:function(s){if(CS.v.hi)return "A high-risk feature is present: this rule does not apply as a low-risk result.";return s===0?"No risk feature: very low risk of a serious brain injury by this rule. It is a decision aid, not a decision, and imaging or observation is the treating team's call.":"At least one risk feature: not low risk by this rule. The rule itself does not say what to do next, and nothing about imaging or observation is decided here."},
+ nomax:true,
+ src:[["SAEM, paediatric emergency medicine curriculum, head injury (PECARN criteria both age groups)","https://www.saem.org/about-saem/academies-interest-groups-affiliates2/cdem/for-students/online-education/peds-em-curriculum/head-injury"],["Queensland Paediatric Clinical Guidelines, head injury (PECARN algorithm and definitions)","https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/head-injury"]],
+ note:"Both sources print the same criteria and split them at 2 years. The rule applies only to GCS 14 to 15. Some items belong to one age group only, which is why the age choice matters."}
+
 ];
 var CS={id:"",v:{},fromCase:false};
 function calcById(id){for(var i=0;i<CALCS.length;i++)if(CALCS[i].id===id)return CALCS[i]}
