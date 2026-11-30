@@ -80,6 +80,12 @@ nav button.on{color:var(--acc);font-weight:600}
 .item .top{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
 .item .top .sp{flex:1}
 .item .dx{font-weight:600;margin:3px 0 4px}
+.sfrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sfrow button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:6px 11px;cursor:pointer;min-height:36px}
+.sfchip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--chip);border-radius:99px;overflow:hidden}
+.sfchip button{border:0;background:none;padding:6px 4px 6px 11px}
+.sfchip .sfx{padding:6px 9px 6px 2px;color:var(--muted);font-size:15px;line-height:1}
+.sfrow .sfadd{background:none;border-style:dashed;color:var(--muted)}
 .pill{display:inline-block;font-size:11.5px;border-radius:6px;padding:2px 7px;background:var(--chip);color:var(--muted);margin-right:4px}
 .pill.acc{background:var(--acc-soft);color:var(--acc)}
 .st{border:0;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
@@ -2842,6 +2848,9 @@ function ccLabel(c){return c.cc==="Other"?(c.ccOther||"Other"):(c.cc||"")}
 function fmtDate(s){var d=new Date(s+"T00:00:00");if(isNaN(d))return s||"";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
 var draft=blank(), tab="add", filter="All", q="";
+var SF_KEY="wardlog.savedf", savedF=(function(){try{var a=JSON.parse(localStorage.getItem(SF_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}})();
+function sfSave(){try{localStorage.setItem(SF_KEY,JSON.stringify(savedF))}catch(e){}}
+function sfAutoName(){var p=[];if(q)p.push(q);if(filter!=="All")p.push(filter.toLowerCase());if(lbF)p.push("logbook");if(sortBy==="old")p.push("oldest first");if(sortBy==="cc")p.push("A to Z");return p.join(" · ")||"My view"}
 
 function showWarn(){
   var w=$("#warn");
@@ -3325,6 +3334,13 @@ document.addEventListener("click",function(e){
 });
 
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-tab-go]");if(g)setTab(g.dataset.tabGo)});
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-sf],[data-sfdel],[data-sfadd]");if(!t)return;
+  if(t.dataset.sfadd){var nm=null;try{nm=window.prompt("Name this view",sfAutoName())}catch(x){nm=null}if(nm===null){nm=sfAutoName()}nm=String(nm).trim().slice(0,28)||sfAutoName();savedF.push({id:"sf"+Date.now(),name:nm,q:q,filter:filter,sortBy:sortBy,lbF:lbF});sfSave();renderCases();return}
+  if(t.dataset.sfdel){savedF=savedF.filter(function(f){return f.id!==t.dataset.sfdel});sfSave();renderCases();return}
+  var f=savedF.filter(function(x){return x.id===t.dataset.sf})[0];
+  if(f){q=f.q||"";filter=f.filter||"All";sortBy=f.sortBy||"new";lbF=f.lbF||"";renderCases();window.scrollTo(0,0)}
+});
 /* ---------- In-app QR scanner (camera frames stay on the device and are never stored or sent) ---------- */
 var scan={stream:null,raf:0,det:null,on:false,last:0};
 function scanStop(){
@@ -4183,6 +4199,7 @@ function renderCases(){
    '<input type="search" id="csearch" placeholder="Search code, diagnosis, notes" value="'+esc(q)+'">'+
    '<div style="margin-top:8px">'+seg("filter",["All","Open","Closed"],filter)+'</div>'+
    '<label class="lbf">Sort<select id="sortsel">'+[["new","Newest first"],["old","Oldest first"],["open","Open first"],["cc","Complaint A to Z"]].map(function(o){return '<option value="'+o[0]+'"'+(sortBy===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
+   (savedF.length||q||filter!=="All"||lbF||sortBy!=="new"?'<div class="sfrow">'+savedF.map(function(f){return '<span class="sfchip"><button type="button" data-sf="'+esc(f.id)+'">'+esc(f.name)+'</button><button type="button" class="sfx" data-sfdel="'+esc(f.id)+'" aria-label="Remove saved view">×</button></span>'}).join('')+'<button type="button" class="sfadd" data-sfadd="1">+ Save this view</button></div>':'')+
    (LB.logbooks.length?'<label class="lbf">Logbook<select id="lbfsel"><option value="">All cases</option><option value="none"'+(lbF==="none"?" selected":"")+'>Not counted anywhere</option>'+LB.logbooks.map(function(l){return '<option value="'+l.id+'"'+(lbF===l.id?" selected":"")+'>Counts in '+esc(l.name)+'</option>'}).join("")+'</select></label>':'')+'</div>'+
    '<div id="clist"></div>';
   renderList();
