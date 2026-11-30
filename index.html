@@ -4975,13 +4975,23 @@ function libVisibleWords(e){
   (e.s||[]).forEach(function(sec){walk(sec.b||[])});
   return n;
 }
+function libUsable(t){
+  var raw=String(t).replace(/\s+/g," ").trim(),p=libPlain(t);
+  if(!p)return false;
+  if(/^\*\*[^*]+\*\*$/.test(raw))return false;
+  if(/^\{\{.*\}\}$/.test(raw))return false;
+  if(/^\(.*\)$/.test(p))return false;
+  if(/^\[[^\]]*\]$/.test(p))return false;
+  if(/[:\uff1a]\s*$/.test(p)&&p.length<90)return false;
+  return true;
+}
 function libSecItems(sec,max){
   var out=[];
   ((sec&&sec.b)||[]).forEach(function(b){
     if(out.length>=max)return;
     var t=b.t;
-    if(t==="list"||t==="ul"||t==="ol")(b.x||[]).forEach(function(i){if(out.length<max&&i&&typeof i.x==="string"&&libPlain(i.x))out.push(i.x)});
-    else if(t==="p"&&typeof b.x==="string"&&libPlain(b.x))out.push(b.x);
+    if(t==="list"||t==="ul"||t==="ol")(b.x||[]).forEach(function(i){if(out.length<max&&i&&typeof i.x==="string"&&libUsable(i.x))out.push(i.x)});
+    else if(t==="p"&&typeof b.x==="string"&&libUsable(b.x))out.push(b.x);
   });
   return out;
 }
@@ -4989,7 +4999,9 @@ function libGroups(e){
   var secs=e.s||[],g={},order=["Red flags","First steps","Management","Key points","Investigations"];
   function first(rx,max){
     for(var i=0;i<secs.length;i++){
-      if(rx.test(secs[i].h||"")){var it=libSecItems(secs[i],max);if(it.length)return {sec:i,items:it}}
+      var h=secs[i].h||"";
+      if(/head ct|head computed/i.test(h))continue;
+      if(rx.test(h)){var it=libSecItems(secs[i],max);if(it.length)return {sec:i,items:it}}
     }
     return null;
   }
@@ -5006,6 +5018,8 @@ function libGroups(e){
     });
     if(!dropped)break;
   }
+  if(!out.length)return [];
+  if(out.length===1&&out[0].t!=="Management")return [];
   return out;
 }
 function libCut(t){
