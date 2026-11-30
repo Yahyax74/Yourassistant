@@ -4974,6 +4974,21 @@ function lg(x,lo,hi){x=Math.max(lo,x);if(hi!==undefined)x=Math.min(hi,x);return 
 function meldI(){var b=cnum("b"),i=cnum("i"),c=cnum("c");if(!(b>0)||!(i>0)||!(c>0))return null;var cr=cb("dl")?4:Math.min(4,Math.max(1,c));return 9.57*Math.log(cr)+3.78*Math.log(Math.max(1,b))+11.2*Math.log(Math.max(1,i))+6.43}
 var MELD_N=[{k:"b",t:"Bilirubin",u:U_BIL},{k:"i",t:"INR"},{k:"c",t:"Creatinine",u:U_CR}];
 var MELD_CB={k:"dl",t:"Dialysis 2 or more times in the last week"};
+var UCF=[
+ ["Glucose",1/18.02,"mg/dL","mmol/L"],
+ ["Creatinine",88.4,"mg/dL","µmol/L"],
+ ["Blood urea nitrogen (BUN)",1/2.8,"mg/dL","mmol/L"],
+ ["Total cholesterol",1/38.61,"mg/dL","mmol/L"],
+ ["LDL cholesterol",1/38.61,"mg/dL","mmol/L"],
+ ["HDL cholesterol",1/38.61,"mg/dL","mmol/L"],
+ ["Triglycerides",1/88.5,"mg/dL","mmol/L"],
+ ["Total bilirubin",17.1,"mg/dL","µmol/L"],
+ ["Calcium",1/4,"mg/dL","mmol/L"],
+ ["Albumin",10,"g/dL","g/L"],
+ ["Haemoglobin",10,"g/dL","g/L"],
+ ["Uric acid",59,"mg/dL","µmol/L"]
+];
+
 var CALCS=[
 {id:"curb",name:"CURB-65",use:"Pneumonia severity: 30-day death risk band.",f:[
  {k:"c",t:"Confusion (new disorientation in person, place or time; or abbreviated mental test 8 or less)",p:1},
@@ -5116,7 +5131,130 @@ var CALCS=[
  {k:"h",t:"Haematocrit fall over 10%",p:1},{k:"u",t:"BUN rise over 5 mg/dL despite fluids",p:1},{k:"c",t:"Calcium under 8 mg/dL (2.0 mmol/L)",p:1},{k:"o",t:"PaO2 under 60 mmHg",p:1},{k:"d",t:"Base deficit over 4 mEq/L",p:1},{k:"q",t:"Fluid sequestration over 6 L",p:1}],
  band:function(s){return "Mortality in the original data: "+(s<=2?"0 to 3%":s<=4?"about 15%":s<=6?"about 40%":"nearly 100%")},max:11,
  src:[["UCSF Hospital Handbook, acute pancreatitis","https://hospitalhandbook.ucsf.edu/08-acute-pancreatitis/08-acute-pancreatitis"],["StatPearls (NIH), Ranson criteria","https://www.ncbi.nlm.nih.gov/books/NBK482345/"]],
- note:"Not for gallstone pancreatitis (it has different cut-offs). StatPearls writes the BUN rise as 5 mg/dL or more; UCSF and the original write over 5. Over 5 is used here. Mortality figures are old and the score can only be completed at 48 hours."}
+ note:"Not for gallstone pancreatitis (it has different cut-offs). StatPearls writes the BUN rise as 5 mg/dL or more; UCSF and the original write over 5. Over 5 is used here. Mortality figures are old and the score can only be completed at 48 hours."},
+{id:"uc",grp:"Calculations and conversions",name:"Unit converter (common labs)",use:"Change a lab value between the units you are given and the units you think in.",s:[
+ {k:"a",t:"Test",o:[["Glucose",0],["Creatinine",1],["Blood urea nitrogen (BUN)",2],["Total cholesterol",3],["LDL cholesterol",4],["HDL cholesterol",5],["Triglycerides",6],["Total bilirubin",7],["Calcium",8],["Albumin",9],["Haemoglobin",10],["Uric acid",11]]},
+ {k:"d",t:"Direction",o:[["mg/dL to SI",0],["SI to mg/dL",1]]}],
+ n:[{k:"v",t:"Value",lo:0.0001,hi:100000,soft:[0.1,5000]}],
+ fn:function(){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);if(isNaN(a)||isNaN(d))return null;var x=cnum("v");if(!isFinite(x)||x<=0)return null;var f=UCF[a][1];return d===0?x*f:x/f},
+ dec:function(s){return s<1?3:(s<10?2:1)},
+ runit:function(){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);if(isNaN(a)||isNaN(d))return "";return d===0?UCF[a][3]:UCF[a][2]},
+ band:function(s){var a=parseInt(CS.v.a,10),d=parseInt(CS.v.d,10);var x=parseFloat(CS.v.v);if(isNaN(a)||isNaN(d)||!isFinite(x))return "";var from=d===0?UCF[a][2]:UCF[a][3],to=d===0?UCF[a][3]:UCF[a][2];var dg=s<1?3:(s<10?2:1);return x+" "+from+" = "+s.toFixed(dg)+" "+to+" ("+UCF[a][0]+")"},
+ info:["The factor for each test comes from the Labcorp SI unit conversion table. Glucose is also checked against the ADA Standards of Care (126 mg/dL = 7.0 mmol/L).","Conversion only. No result here is a normal range or a decision."],
+ src:[["Labcorp, SI unit conversion table","https://www.labcorp.com/test-menu/resources/si-unit-conversion-table"],["ADA Standards of Care 2024 (glucose unit pairs)","https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/"]],
+ note:"Factors: glucose 18.02, creatinine 88.4, BUN 2.8, cholesterol 38.61, triglycerides 88.5, bilirubin 17.1, calcium 4, albumin and haemoglobin 10, uric acid 59. Lab ranges differ slightly between laboratories."},
+{id:"ccca",grp:"Calculations and conversions",name:"Corrected calcium (low albumin)",use:"Adjusts a measured calcium when the albumin is low.",n:[
+ {k:"ca",t:"Serum calcium",u:[["mg/dL",1],["mmol/L",4]],lo:1,hi:30,soft:[5,15]},
+ {k:"al",t:"Serum albumin",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
+ s:[{k:"nm",t:"Normal albumin used",o:[["4.0 g/dL",4],["4.4 g/dL",4.4]]}],
+ fn:function(){var ca=cnum("ca"),al=cnum("al"),nm=parseFloat(CS.v.nm);if(!isFinite(ca)||!isFinite(al)||!isFinite(nm))return null;return ca+0.8*(nm-al)},
+ dec:1,runit:"mg/dL",
+ band:function(s){return "Corrected calcium "+s.toFixed(1)+" mg/dL. A common reference range is 8.8 to 10.4 mg/dL. Ionised calcium is the better test when it is available."},
+ work:function(){var ca=cnum("ca"),al=cnum("al"),nm=parseFloat(CS.v.nm);return "= "+ca.toFixed(1)+" + 0.8 x ("+nm+" - "+al.toFixed(1)+") = "+(ca+0.8*(nm-al)).toFixed(1)+" mg/dL"},
+ info:["Formula: corrected calcium = measured calcium + 0.8 x (normal albumin - measured albumin), in mg/dL.","Inputs: any calcium result, the albumin from the same sample, and the normal albumin your laboratory uses (4.0 g/dL is the MSD default; 4.4 g/dL is used by some).","It is an estimate. It is least reliable in kidney disease and in very low albumin."],
+ src:[["MSD Manual, calcium correction in hypoalbuminemia","https://www.msdmanuals.com/professional/multimedia/clinical-calculator/calcium-correction-in-hypoalbuminemia"],["StatPearls (NIH), hypocalcemia","https://www.ncbi.nlm.nih.gov/books/NBK557683/"]],
+ note:"The 0.8 factor is the one MSD and StatPearls print. Some units use 0.8 x (4.0 - albumin) in mmol/L terms with a 0.25 factor; this tool converts mmol/L input to mg/dL first."},
+{id:"ccna",grp:"Calculations and conversions",name:"Sodium corrected for high glucose",use:"Estimates the sodium before the glucose rose.",n:[
+ {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
+ {k:"gl",t:"Glucose",u:[["mg/dL",1],["mmol/L",18.02]],lo:20,hi:2000,soft:[60,600]}],
+ s:[{k:"fc",t:"Correction factor",o:[["1.6 per 100 mg/dL (classic)",1.6],["2.4 per 100 mg/dL (Hillier)",2.4]]}],
+ fn:function(){var na=cnum("na"),gl=cnum("gl"),fc=parseFloat(CS.v.fc);if(!isFinite(na)||!isFinite(gl)||!isFinite(fc))return null;return na+fc*(gl-100)/100},
+ dec:1,runit:"mmol/L",
+ band:function(s){var fc=parseFloat(CS.v.fc);return "Corrected sodium "+s.toFixed(1)+" mmol/L using "+(fc===2.4?"2.4":"1.6")+" per 100 mg/dL of glucose. Only meaningful when the glucose is raised."},
+ work:function(){var na=cnum("na"),gl=cnum("gl"),fc=parseFloat(CS.v.fc);return "= "+na+" + "+fc+" x ("+gl.toFixed(0)+" - 100) / 100 = "+(na+fc*(gl-100)/100).toFixed(1)+" mmol/L"},
+ info:["Formula: corrected sodium = measured sodium + factor x (glucose - 100) / 100, with glucose in mg/dL.","Two factors are offered. 1.6 is the classic figure. Hillier found a mean fall of 2.4 mmol/L per 100 mg/dL of glucose, and that fits better when the glucose is over 400 mg/dL.","This is an estimate of the sodium before the glucose rose, not a target and not a guide to fluids."],
+ src:[["Hillier, hyponatremia: correction factor for hyperglycemia (PubMed)","https://pubmed.ncbi.nlm.nih.gov/10225241/"],["MDCalc Scholastica, sodium correction for hyperglycemia","https://mdcalc.scholasticahq.com/article/168418-sodium-correction-for-hyperglycemia"]],
+ note:"The two sources give different factors, so both are shown and neither is hidden. Hillier is a single study."},
+{id:"ag",grp:"Calculations and conversions",name:"Anion gap",use:"Anion gap, with the albumin correction and optional potassium.",n:[
+ {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
+ {k:"cl",t:"Chloride (mmol/L)",lo:40,hi:160,soft:[80,125]},
+ {k:"hc",t:"Bicarbonate (mmol/L)",lo:1,hi:60,soft:[10,35]},
+ {k:"k",t:"Potassium (mmol/L), optional",lo:1,hi:10,soft:[2.5,6]},
+ {k:"al",t:"Albumin (g/dL), optional",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
+ fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc))return null;var k=cnum("k");return na-cl-hc+(isFinite(k)?k:0)},
+ dec:0,runit:"mmol/L",
+ band:function(s){var al=cnum("al");var t="Anion gap "+s.toFixed(0)+" mmol/L. Common reference is about 4 to 12 mmol/L, and it is analyser specific.";if(isFinite(al))t+=" Corrected for albumin: "+(s+2.5*(4-al)).toFixed(0)+" mmol/L.";return t},
+ work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc"),k=cnum("k"),al=cnum("al");var w="= "+na+" - "+cl+" - "+hc+(isFinite(k)?" + "+k:"")+" = "+s.toFixed(0);if(isFinite(al))w+="; corrected = "+s.toFixed(0)+" + 2.5 x (4 - "+al.toFixed(1)+") = "+(s+2.5*(4-al)).toFixed(0);return w},
+ info:["Formula: anion gap = sodium - chloride - bicarbonate. Add potassium only if your laboratory includes it; the reference range shifts by about 4 mmol/L.","Albumin correction: add 2.5 mmol/L for every 1 g/dL the albumin is below 4 g/dL. Without it a high anion gap can be missed when the albumin is low.","Inputs are in mmol/L. The reference range is analyser specific, so use your own laboratory range where you have it."],
+ src:[["StatPearls (NIH), anion gap","https://www.ncbi.nlm.nih.gov/books/NBK539757/"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
+ note:"NEJM writes the gap without potassium; StatPearls writes it with. Potassium is optional here for that reason. Normal ranges quoted in the sources differ (4 to 12, 8 to 12, and up to 13)."},
+{id:"dg",grp:"Calculations and conversions",name:"Delta gap and delta ratio",use:"In a high anion gap acidosis: is there a second acid-base problem?",n:[
+ {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
+ {k:"cl",t:"Chloride (mmol/L)",lo:40,hi:160,soft:[80,125]},
+ {k:"hc",t:"Bicarbonate (mmol/L)",lo:1,hi:23.9,soft:[5,20],bmsg:"The delta ratio needs a bicarbonate under 24 mmol/L. Above that there is no high anion gap acidosis to compare."},
+ {k:"al",t:"Albumin (g/dL), optional",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
+ fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc)||hc>=24)return null;var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);return (ag-12)/(24-hc)},
+ dec:2,
+ band:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);var dg=(ag-12)-(24-hc);var t="Delta ratio "+s.toFixed(2)+": "+(s<1?"a second, non anion gap acidosis":(s<=2?"a pure high anion gap acidosis":"a metabolic alkalosis as well, or a high bicarbonate before the illness"));t+=". Delta gap "+dg.toFixed(0)+" mmol/L: "+(dg>5?"a metabolic alkalosis as well":(dg<-5?"a non anion gap acidosis as well":"within the usual -5 to 5, so no second disorder is suggested"));return t},
+ work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);return "Anion gap "+ag.toFixed(0)+", so ("+ag.toFixed(0)+" - 12) / (24 - "+hc+") = "+s.toFixed(2)+"; delta gap = "+(ag-12)+" - (24 - "+hc+") = "+((ag-12)-(24-hc)).toFixed(0)},
+ info:["Delta gap = anion gap - 12. Delta ratio = (anion gap - 12) / (24 - bicarbonate).","Ratio under 1: a non anion gap acidosis is also present. 1 to 2: a pure high anion gap acidosis. Over 2: a metabolic alkalosis is also present, or the bicarbonate was already high.","Delta gap over 5 mmol/L points the same way as a ratio over 2; under -5 mmol/L the same way as a ratio under 1.","The 12 used as the baseline gap is a common reference. If your laboratory range is different, the ratio shifts a little."],
+ src:[["StatPearls (NIH), anion gap and delta ratio","https://www.ncbi.nlm.nih.gov/books/NBK448090/"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
+ note:"The ratio and the delta gap are read together. Neither is a diagnosis."},
+{id:"osm",grp:"Calculations and conversions",name:"Serum osmolality and osmolar gap",use:"Calculated osmolality, and the gap against a measured osmolality.",n:[
+ {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
+ {k:"gl",t:"Glucose",u:[["mg/dL",1],["mmol/L",18.02]],lo:10,hi:3000,soft:[50,600]},
+ {k:"bu",t:"BUN",u:[["mg/dL",1],["mmol/L",2.8]],lo:1,hi:300,soft:[5,100]},
+ {k:"mo",t:"Measured osmolality (mOsm/kg), optional",lo:100,hi:500,soft:[250,350]}],
+ fn:function(){var na=cnum("na"),gl=cnum("gl"),bu=cnum("bu");if(!isFinite(na)||!isFinite(gl)||!isFinite(bu))return null;return 2*na+gl/18+bu/2.8},
+ dec:0,runit:"mOsm/kg",
+ band:function(s){var t="Calculated osmolality "+s.toFixed(0)+" mOsm/kg. Plasma is usually 275 to 295 mOsm/kg.";var mo=cnum("mo");if(isFinite(mo)){var g=mo-s;t+=" Osmolar gap "+(g>0?"+":"")+g.toFixed(0)+" mOsm/kg. A gap over 15 is usually treated as raised; most gaps fall between -10 and +10."}return t},
+ work:function(s){var na=cnum("na"),gl=cnum("gl"),bu=cnum("bu");var w="= 2 x "+na+" + "+gl.toFixed(0)+"/18 + "+bu.toFixed(0)+"/2.8 = "+s.toFixed(0);var mo=cnum("mo");if(isFinite(mo))w+="; gap = "+mo.toFixed(0)+" - "+s.toFixed(0)+" = "+(mo-s).toFixed(0);return w},
+ info:["Formula: calculated osmolality = 2 x sodium + glucose/18 + BUN/2.8, all in mg/dL.","Osmolar gap = measured osmolality - calculated osmolality. A gap over 15 is usually treated as raised; about 97% of gaps fall between -10 and +10.","Some laboratories add a 1.15 multiplier to the glucose term. That version is not used here; the plain formula is the one both sources print first."],
+ src:[["Medscape, osmolal gap calculator","https://reference.medscape.com/calculator/171/osmolal-gap"],["University of Iowa, pathology handbook, osmolality gap","https://www.healthcare.uiowa.edu/path_handbook/Appendix/Chem/OSMO_GAP.html"]],
+ note:"The measured osmolality has to come from your laboratory, on the same sample. The gap is a screen, not a diagnosis."},
+{id:"bmi",grp:"Calculations and conversions",name:"Body mass index",use:"Weight for height, with the usual adult bands.",n:[
+ {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:2,hi:500,soft:[25,300]},
+ {k:"h",t:"Height",u:[["cm",1],["in",2.54]],lo:50,hi:250,soft:[120,220]}],
+ fn:function(){var w=cnum("w"),h=cnum("h");if(!isFinite(w)||!isFinite(h)||h<=0)return null;return w/Math.pow(h/100,2)},
+ dec:1,runit:"kg/m²",
+ band:function(s){return "Adult band: "+(s<18.5?"underweight":(s<25?"healthy weight":(s<30?"overweight":(s<35?"obesity class 1":(s<40?"obesity class 2":"obesity class 3")))))},
+ work:function(s){var w=cnum("w"),h=cnum("h");return "= "+w.toFixed(1)+" / ("+ (h/100).toFixed(2)+" x "+(h/100).toFixed(2)+") = "+s.toFixed(1)},
+ info:["Formula: BMI = weight in kg / (height in metres squared).","Adult bands: under 18.5 underweight, 18.5 to under 25 healthy weight, 25 to under 30 overweight, 30 and over obesity (classes 1, 2 and 3 at 30, 35 and 40).","BMI is a population measure. It says nothing about body composition, oedema or ascites."],
+ src:[["CDC, adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"]],
+ note:"The bands are the CDC adult bands. No BMI tool is used for children here."},
+{id:"bsa",grp:"Calculations and conversions",name:"Body surface area (Mosteller)",use:"Surface area from height and weight.",n:[
+ {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:0.5,hi:500,soft:[3,250]},
+ {k:"h",t:"Height",u:[["cm",1],["in",2.54]],lo:30,hi:250,soft:[45,215]}],
+ fn:function(){var w=cnum("w"),h=cnum("h");if(!isFinite(w)||!isFinite(h))return null;return Math.sqrt(h*w/3600)},
+ dec:2,runit:"m²",
+ band:function(s){return "Mosteller estimate of body surface area "+s.toFixed(2)+" m²."},
+ work:function(s){var w=cnum("w"),h=cnum("h");return "= square root of ("+h.toFixed(0)+" x "+w.toFixed(1)+" / 3600) = "+s.toFixed(2)+" m²"},
+ info:["Formula (Mosteller): body surface area = square root of (height in cm x weight in kg / 3600).","The Du Bois formula is also widely used: 0.007184 x height^0.725 x weight^0.425. Only Mosteller is calculated here.","This is a number for charts and dosing tables that are written per m². It is not a dose."],
+ src:[["cancercalc, body surface area (Mosteller)","https://www.cancercalc.com/BSA.php"],["StatPearls (NIH), body surface area (Mosteller and Du Bois)","https://www.ncbi.nlm.nih.gov/books/NBK559005/"]],
+ note:"Mosteller RD, simplified calculation of body-surface area, N Engl J Med 1987."},
+{id:"ibw",grp:"Calculations and conversions",name:"Ideal body weight (Devine)",use:"Ideal weight from height, for dosing that is written per kg.",n:[
+ {k:"h",t:"Height",u:[["cm",1],["in",2.54]],lo:152.4,hi:250,soft:[155,215],bmsg:"The Devine formula is only defined for a height of 60 inches (152.4 cm) or more."}],
+ s:[{k:"sx",t:"Sex",o:[["Male",0],["Female",1]]}],
+ fn:function(){var h=cnum("h"),sx=parseInt(CS.v.sx,10);if(!isFinite(h)||isNaN(sx))return null;var inch=h/2.54;if(inch<60)return null;return (sx?45.5:50)+2.3*(inch-60)},
+ dec:1,runit:"kg",
+ band:function(s){return "Ideal body weight "+s.toFixed(1)+" kg by the Devine formula."},
+ work:function(s){var h=cnum("h"),sx=parseInt(CS.v.sx,10);var inch=h/2.54;return "= "+(sx?45.5:50)+" + 2.3 x ("+inch.toFixed(1)+" - 60) = "+s.toFixed(1)+" kg"},
+ info:["Formula (Devine): men 50 kg + 2.3 kg for each inch over 60 inches; women 45.5 kg + 2.3 kg for each inch over 60 inches.","It needs a height of at least 60 inches (152.4 cm). Below that the formula does not apply, and this tool does not give a result.","It is used for dosing that is written per kg in people who are above their ideal weight. It is not a target weight."],
+ src:[["StatPearls (NIH), ideal body weight","https://www.ncbi.nlm.nih.gov/books/NBK557608/"],["AAP, ideal body weight calculation","https://publications.aap.org/pediatriccare/drug-monograph/18/6347/Ideal-Body-Weight-Calculation"]],
+ note:"The formula overestimates at tall heights and underestimates at short heights, as StatPearls notes."},
+{id:"cg",grp:"Calculations and conversions",name:"Cockcroft-Gault creatinine clearance",use:"Estimated creatinine clearance from age, weight and creatinine.",n:[
+ {k:"age",t:"Age (years)",lo:18,hi:120,soft:[18,100]},
+ {k:"w",t:"Weight",u:[["kg",1],["lb",0.45359237]],lo:20,hi:400,soft:[35,200]},
+ {k:"cr",t:"Serum creatinine",u:[["mg/dL",1],["µmol/L",1/88.4]],lo:0.2,hi:20,soft:[0.4,8]}],
+ s:[{k:"sx",t:"Sex",o:[["Male",0],["Female",1]]}],
+ fn:function(){var a=cnum("age"),w=cnum("w"),cr=cnum("cr"),sx=parseInt(CS.v.sx,10);if(!isFinite(a)||!isFinite(w)||!isFinite(cr)||cr<=0||isNaN(sx))return null;return ((140-a)*w)/(72*cr)*(sx?0.85:1)},
+ dec:1,runit:"mL/min",
+ band:function(s){return "Estimated creatinine clearance "+s.toFixed(1)+" mL/min. The equation is from 1976 and uses total body weight; it is not for patients on dialysis."},
+ work:function(s){var a=cnum("age"),w=cnum("w"),cr=cnum("cr"),sx=parseInt(CS.v.sx,10);return "= (140 - "+a+") x "+w.toFixed(1)+" / (72 x "+cr.toFixed(2)+")"+(sx?" x 0.85":"")+" = "+s.toFixed(1)+" mL/min"},
+ info:["Formula: creatinine clearance = (140 - age) x weight in kg / (72 x serum creatinine), multiplied by 0.85 for women. Creatinine in mg/dL.","This is creatinine clearance, not eGFR. Dosing tables written as CrCl use this equation.","Weight choice changes the result. Total body weight is used here; some protocols use ideal or adjusted weight.","Not for dialysis patients, and least reliable at extremes of weight and in unstable kidney function."],
+ src:[["StatPearls (NIH), renal failure drug dose adjustments","https://www.ncbi.nlm.nih.gov/books/NBK560512/"],["MDCalc Scholastica, updated review of the Cockcroft-Gault equation","https://mdcalc.scholasticahq.com/article/154678-updated-review-of-creatinine-clearance-cockcroft-gault-equation"],["University of Colorado, renal dose adjustment protocol","https://medschool.cuanschutz.edu/docs/librariesprovider74/trauma-and-acute-care-surgery-pdfs/sticu-protocols/renal-dose-adjustment-per-pharmacy.pdf"]],
+ note:"The National Kidney Foundation now recommends race-agnostic eGFR rather than Cockcroft-Gault for medication decisions, while many dosing tables are still written for CrCl. Both are shown in the app; the choice is the prescriber's."},
+{id:"win",grp:"Calculations and conversions",name:"Winters formula (expected PaCO2)",use:"In a metabolic acidosis: the PaCO2 you would expect if it is the only problem.",n:[
+ {k:"hc",t:"Bicarbonate (mmol/L)",lo:2,hi:50,soft:[5,30]},
+ {k:"pc",t:"Measured PaCO2 (mmHg), optional",lo:5,hi:150,soft:[15,80]}],
+ fn:function(){var hc=cnum("hc");if(!isFinite(hc))return null;return 1.5*hc+8},
+ dec:0,runit:"mmHg",
+ band:function(s){var lo=s-2,hi=s+2;var t="Expected PaCO2 "+s.toFixed(0)+" mmHg, range "+lo.toFixed(0)+" to "+hi.toFixed(0)+". ";var pc=cnum("pc");if(isFinite(pc)){t+=pc>=lo&&pc<=hi?"The measured PaCO2 is inside the expected range, so a single metabolic acidosis fits.":"The measured PaCO2 is outside the expected range, so a second, respiratory disorder is likely."}return t},
+ work:function(s){var hc=cnum("hc");return "= 1.5 x "+hc+" + 8 = "+s.toFixed(0)+" mmHg, so "+ (s-2).toFixed(0)+" to "+(s+2).toFixed(0)},
+ info:["Formula (Winters): expected PaCO2 = 1.5 x bicarbonate + 8, with a range of plus or minus 2 mmHg.","Enter the measured PaCO2 to see whether the breathing response fits. A value outside the range suggests a mixed disorder.","It applies to a metabolic acidosis. It does not say why the acidosis is there."],
+ src:[["Merck Manual, Winters formula calculator","https://www.merckmanuals.com/professional/multimedia/clinical-calculator/winters-formula-for-expected-pco2"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
+ note:"Both sources print the same formula and the same plus or minus 2 mmHg."}
+
 ];
 var CS={id:"",v:{},fromCase:false};
 function calcById(id){for(var i=0;i<CALCS.length;i++)if(CALCS[i].id===id)return CALCS[i]}
@@ -5131,7 +5269,7 @@ function calcScore(c){
 }
 function calcText(c){
   var s=calcScore(c);if(s===null)return "";
-  var line=c.name+": "+s+(!c.nomax&&c.max?" of "+c.max:"");
+  var _f=calcFmt(c,s);var line=c.name+": "+_f.t+(_f.u?" "+_f.u:"")+(!c.nomax&&c.max?" of "+c.max:"");
   if(c.band&&c.id!=="cha"&&c.id!=="sofa")line+=" ("+c.band(s)+")";
   var bits=[];
   (c.f||[]).forEach(function(x){if(x.k&&CS.v[x.k])bits.push(x.t.split(" (")[0])});
@@ -5144,24 +5282,53 @@ function calcHTML(){
   var h="";
   if(!CS.id){
     h+='<p class="hint" style="margin:0 0 10px">Aids only. They do not give treatment advice. Everything is worked out on this device. Each one is a draft until you approve it.</p>';
-    CALCS.forEach(function(c){if(c.hold)return;h+='<button type="button" class="calcrow" data-calc="open" data-id="'+c.id+'"><b>'+esc(c.name)+'</b><small>'+esc(c.use)+'</small><span class="dr">Draft</span></button>'});
+    var _g={};CALCS.forEach(function(c){if(c.hold)return;var g=c.grp||"";if(!_g[g]){_g[g]=1;if(g)h+='<div class="small" style="margin:14px 0 6px"><b>'+esc(g)+'</b></div>'}h+='<button type="button" class="calcrow" data-calc="open" data-id="'+c.id+'"><b>'+esc(c.name)+'</b><small>'+esc(c.use)+'</small><span class="dr">Draft</span></button>'});
     return h;
   }
   var c=calcById(CS.id);
+  (c.n||[]).forEach(function(x){if(x.u&&CS.v[x.k+"_u"]===undefined){var st=null;try{st=localStorage.getItem("wl_u_"+c.id+"_"+x.k)}catch(e){}if(st!==null&&st!=="")CS.v[x.k+"_u"]=st}});
   h+='<button type="button" class="btn mini" data-calc="list">&larr; All calculators</button>';
   h+='<div class="card" style="margin-top:10px"><h2>'+esc(c.name)+' <span class="dr">Draft, unreviewed</span></h2><div class="small muted">'+esc(c.use)+'</div>';
   (c.n||[]).forEach(function(x){h+='<label class="ccnum"><span>'+esc(x.t)+'</span><span class="ccin"><input type="number" inputmode="decimal" step="any" min="0" data-calc="num" data-k="'+x.k+'" value="'+esc(CS.v[x.k]===undefined?"":CS.v[x.k])+'" aria-label="'+esc(x.t)+'">'+(x.u?'<select data-calc="unit" data-k="'+x.k+'" aria-label="Unit">'+x.u.map(function(u,i){return '<option value="'+i+'"'+((parseInt(CS.v[x.k+"_u"]||0,10)||0)===i?" selected":"")+'>'+esc(u[0])+'</option>'}).join("")+'</select>':"")+'</span></label>'});
   (c.f||[]).forEach(function(x){if(x.h){h+='<div class="small" style="margin:10px 0 4px"><b>'+esc(x.h)+'</b></div>';return}h+='<button type="button" class="lbreq'+(CS.v[x.k]?" on":"")+'" data-calc="tog" data-k="'+x.k+'" aria-pressed="'+(CS.v[x.k]?"true":"false")+'"><span class="ck">'+(CS.v[x.k]?"✓":"")+'</span><span class="tx">'+esc(x.t)+(x.p?' <small>'+(x.p>0?"+":"")+x.p+'</small>':'')+'</span></button>'});
-  (c.s||[]).forEach(function(x){h+='<div class="calsel"><div class="small"><b>'+esc(x.t)+'</b></div><div class="seg">'+x.o.map(function(o,i){var on=String(CS.v[x.k])===String(o[1])&&CS.v[x.k]!==undefined&&CS.v[x.k]!=="";return '<button type="button" class="'+(on?"on":"")+'" data-calc="sel" data-k="'+x.k+'" data-p="'+o[1]+'" aria-pressed="'+on+'">'+esc(o[0])+(c.id==="cp"||c.id==="meld3"||c.id==="egfr"?"":' <small>'+o[1]+'</small>')+'</button>'}).join("")+'</div></div>'});
+  (c.s||[]).forEach(function(x){h+='<div class="calsel"><div class="small"><b>'+esc(x.t)+'</b></div><div class="seg">'+x.o.map(function(o,i){var on=String(CS.v[x.k])===String(o[1])&&CS.v[x.k]!==undefined&&CS.v[x.k]!=="";return '<button type="button" class="'+(on?"on":"")+'" data-calc="sel" data-k="'+x.k+'" data-p="'+o[1]+'" aria-pressed="'+on+'">'+esc(o[0])+((c.grp||c.id==="cp"||c.id==="meld3"||c.id==="egfr")?"":' <small>'+o[1]+'</small>')+'</button>'}).join("")+'</div></div>'});
   if(c.cb)h+='<button type="button" class="lbreq'+(CS.v[c.cb.k]?" on":"")+'" data-calc="tog" data-k="'+c.cb.k+'" aria-pressed="'+(CS.v[c.cb.k]?"true":"false")+'"><span class="ck">'+(CS.v[c.cb.k]?"✓":"")+'</span><span class="tx">'+esc(c.cb.t)+'</span></button>';
   h+='<div class="ccres" id="ccres">'+calcResHTML(c,calcScore(c))+'</div></div>';
+  if(c.info)h+='<div class="card"><h2>How it works</h2>'+c.info.map(function(t){return '<div class="small" style="margin-bottom:6px">'+esc(t)+'</div>'}).join("")+'</div>';
   h+='<div class="card"><h2>Sources</h2>'+c.src.map(function(x){return '<div class="small"><a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a><br><span class="muted" style="word-break:break-all">'+esc(x[1])+'</span></div>'}).join('<div style="height:6px"></div>')+'<div class="small muted" style="margin-top:8px">Criteria and points re-written in our own words from the sources above. Checked '+CK+'. Check against your own reference before relying on it.'+(c.note?"<br>"+esc(c.note):"")+'</div></div>';
   return h;
 }
-function calcResHTML(c,s){
-  if(s===null)return '<div class="small muted">Fill in every field to see the result.</div>';
-  return '<div class="big2">'+s+(!c.nomax&&c.max?'<span> / '+c.max+'</span>':'')+'</div><div>'+esc(c.band(s))+'</div><div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+(CS.fromCase?'<button type="button" class="btn" data-calc="addnote">Add to case notes</button>':'')+'<button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="copy">Copy result</button></div>';
+function calcCheck(c){
+  var v=CS.v,block="",soft="";
+  (c.n||[]).forEach(function(n){
+    var raw=v[n.k];if(raw===undefined||raw==="")return;
+    var x=cnum(n.k);if(!isFinite(x))return;
+    var nm=n.t.replace(/ \(.*/,"");
+    if(n.lo!==undefined&&x<n.lo)block=n.bmsg||("Check "+nm+": that value is outside what the formula can take.");
+    if(n.hi!==undefined&&x>n.hi)block=n.bmsg||("Check "+nm+": that value is outside what the formula can take.");
+    if(!block&&n.soft&&(x<n.soft[0]||x>n.soft[1]))soft="Unusual "+nm.toLowerCase()+". Check the value and the unit.";
+  });
+  return {block:block,soft:soft};
 }
+function calcFmt(c,s){
+  var d=(typeof c.dec==="function")?c.dec(s):c.dec;
+  var t=(d===undefined||d===null)?String(s):(+s).toFixed(d);
+  var u=(typeof c.runit==="function")?c.runit():(c.runit||"");
+  return {t:t,u:u};
+}
+function calcResHTML(c,s){
+  var ch=calcCheck(c),out="";
+  if(ch.block)return '<div class="small" style="color:#b3261e">'+esc(ch.block)+'</div>';
+  if(ch.soft)out+='<div class="small" style="color:#8a5a00;margin-bottom:6px">'+esc(ch.soft)+'</div>';
+  if(s===null)return out+'<div class="small muted">Fill in every field to see the result.</div>';
+  var f=calcFmt(c,s);
+  out+='<div class="big2">'+esc(f.t)+(f.u?'<span style="font-size:.5em;opacity:.75"> '+esc(f.u)+'</span>':"")+(!c.nomax&&c.max?'<span> / '+c.max+'</span>':"")+'</div><div>'+esc(c.band(s))+'</div>';
+  if(c.work){var w=c.work(s);if(w)out+='<div class="small muted" style="margin-top:6px">'+esc(w)+'</div>'}
+  out+='<div class="small muted" style="margin-top:8px">Aid only, no treatment advice. Draft, checked '+CK+'.</div>';
+  out+='<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+(CS.fromCase?'<button type="button" class="btn" data-calc="addnote">Add to case notes</button>':'')+'<button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="copy">Copy result</button></div>';
+  return out;
+}
+
 function calcOpen(fromCase){
   var sh=document.getElementById("ccsheet");
   if(!sh){sh=document.createElement("div");sh.id="ccsheet";sh.className="sheet hide";sh.setAttribute("role","dialog");sh.setAttribute("aria-label","Calculators");sh.innerHTML='<div class="sheethead"><b>Calculators</b><button class="btn mini" data-calc="close">Done</button></div><div class="sheetbody" id="ccbody"></div>';document.body.appendChild(sh)}
@@ -5193,7 +5360,7 @@ document.addEventListener("input",function(e){
   if(t.dataset.calc==="num")CS.v[t.dataset.k]=t.value;else CS.v[t.dataset.k+"_u"]=t.value;
   var c=calcById(CS.id),r=document.getElementById("ccres");if(r)r.innerHTML=calcResHTML(c,calcScore(c));
 });
-document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.calc==="unit"){CS.v[t.dataset.k+"_u"]=t.value;var c=calcById(CS.id),r=document.getElementById("ccres");if(r)r.innerHTML=calcResHTML(c,calcScore(c))}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.calc==="unit"){CS.v[t.dataset.k+"_u"]=t.value;try{localStorage.setItem("wl_u_"+CS.id+"_"+t.dataset.k,t.value)}catch(e){}var c=calcById(CS.id),r=document.getElementById("ccres");if(r)r.innerHTML=calcResHTML(c,calcScore(c))}});
 
 applyDir(document);
 })();
