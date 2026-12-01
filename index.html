@@ -55,7 +55,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .bk{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z%27/%3E%3Cpath d=%27M4 21V5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z%27/%3E%3Cpath d=%27M4 21V5%27/%3E%3C/svg%3E") center/contain no-repeat}
 #ccres .row{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#ccres .row .btn{width:100%;margin:0;white-space:nowrap;font-size:13px;padding:11px 6px;min-height:44px}#ccres .row .btn:only-child{grid-column:1/3}
 </style></head><body>
-<title>Ward Log</title><meta name="theme-color" content="#0F766E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ward Log"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>YourLog</title><meta name="theme-color" content="#0F766E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YourLog"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
   color-scheme:light;
@@ -369,7 +369,7 @@ details.card>summary h2 .bdg{margin-left:0}
 nav button{font-size:11px}
 </style>
 <header>
-  <div><h1>Ward Log</h1><div class="sub">Internal Medicine</div></div>
+  <div><h1>YourLog</h1><div class="sub">Internal Medicine</div></div>
   <div class="sp"></div>
   <div class="cnt" id="ncount"></div>
 </header>
@@ -3322,7 +3322,7 @@ function hoPreview(c){
   if((c.rd||[]).length)extra+='<h2 style="margin-top:12px">Reading list</h2><div class="sumtext">'+c.rd.map(function(r){return esc(r.t)}).join("<br>")+'</div>';
   if(c.notes)extra+='<h2 style="margin-top:12px">Notes</h2><div class="sumtext" style="white-space:pre-wrap">'+esc(c.notes)+'</div>';
   hoSheet('<div class="sheethead"><b>Case from a colleague</b><button class="btn mini" data-xact="hocancel">Cancel</button></div><div class="sheetbody">'+
-   (isStandalone()?'':'<div class="card" style="background:var(--acc-soft)"><h2>Using the installed app?</h2><p class="small" style="margin:0 0 8px">To add this case: copy the link, open Ward Log, Backup > Receive a handover, paste it. Or scan the QR code in the app.</p><button class="btn s mini" data-xact="hocopyraw">Copy link</button></div>')+
+   (isStandalone()?'':'<div class="card" style="background:var(--acc-soft)"><h2>Using the installed app?</h2><p class="small" style="margin:0 0 8px">To add this case: copy the link, open YourLog, Backup > Receive a handover, paste it. Or scan the QR code in the app.</p><button class="btn s mini" data-xact="hocopyraw">Copy link</button></div>')+
    '<div class="card"><h2>Included</h2><div class="chips">'+((c.inc||[]).length?c.inc.map(function(n){return '<span class="chip sm">'+esc(n)+'</span>'}).join(""):'<span class="small muted">Not stated</span>')+'</div></div>'+
    '<div class="card"><h2>Preview</h2>'+extra+'<div class="sumtext" style="white-space:pre-wrap;margin-top:'+(extra?'8':'0')+'px">'+esc(txt)+'</div>'+(c.note?'<h2 style="margin-top:12px">Handover note</h2><div class="sumtext">'+esc(c.note)+'</div>':"")+
    '<p class="hint">Nothing is saved until you press Add. Check that the text contains no patient name or number.</p></div>'+
@@ -3342,9 +3342,9 @@ function hoAdd(){
 }
 function hoFromText(t){
   var lm=String(t||"").match(/#l=([A-Za-z0-9_-]+)/);
-  if(lm){hoDecode(lm[1]).then(function(o){var r=lbhClean(o);if(!r){toast("Not a Ward Log logbook");return}lbhView(r)}).catch(function(){toast("Link damaged or incomplete")});return}
+  if(lm){hoDecode(lm[1]).then(function(o){var r=lbhClean(o);if(!r){toast("Not a YourLog logbook");return}lbhView(r)}).catch(function(){toast("Link damaged or incomplete")});return}
   var m=String(t||"").match(/#h=([A-Za-z0-9_-]+)/);if(!m){toast("No handover link found");return}
-  hoDecode(m[1]).then(function(o){var c=hoClean(o);if(!c){toast("Not a Ward Log handover");return}hoPreview(c)}).catch(function(){toast("Link damaged or incomplete")});
+  hoDecode(m[1]).then(function(o){var c=hoClean(o);if(!c){toast("Not a YourLog handover");return}hoPreview(c)}).catch(function(){toast("Link damaged or incomplete")});
 }
 function hoCheckHash(){
   if(location.hash.indexOf("#l=")===0){window._hoRaw=location.href;hoFromText(location.hash);try{history.replaceState(null,"",hoBase())}catch(e){}}
@@ -3358,7 +3358,7 @@ document.addEventListener("click",function(e){
   else if(a==="hocancel"){window._hoIn=null;hoClose()}
   else if(a==="hocreate")hoCreate();
   else if(a==="hocopy"){copyText(window._hoUrl||"").then(function(ok){toast(ok?"Link copied":"Copy failed")})}
-  else if(a==="hoshare"){navigator.share({title:"Ward Log case",url:window._hoUrl}).catch(function(){})}
+  else if(a==="hoshare"){navigator.share({title:"YourLog case",url:window._hoUrl}).catch(function(){})}
   else if(a==="hoadd")hoAdd();
   else if(a==="lbhcreate")lbhCreate();
   else if(a==="lbhprint")lbhPrint();
@@ -3391,7 +3391,7 @@ function scanDecodeCanvas(cv){
 }
 function scanHandle(text){
   if(!text)return false;
-  if(text.indexOf("#h=")<0&&text.indexOf("#l=")<0){scanSay("This QR code is not a Ward Log handover.",true);return false}
+  if(text.indexOf("#h=")<0&&text.indexOf("#l=")<0){scanSay("This QR code is not a YourLog handover.",true);return false}
   scanClose();hoFromText(text);return true;
 }
 function scanLoop(){
@@ -3470,7 +3470,7 @@ function mdLogbook(){
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
   if(a==="printlog")printLogbook();
-  else if(a==="exportmd"){if(!cases.length){toast("No cases yet");return}download("ward-log-"+stamp()+".md",mdLogbook(),"text/markdown");toast("Text file downloaded")}
+  else if(a==="exportmd"){if(!cases.length){toast("No cases yet");return}download("yourlog-"+stamp()+".md",mdLogbook(),"text/markdown");toast("Text file downloaded")}
 });
 
 function updateCount(){$("#ncount").textContent=cases.length+(cases.length===1?" case":" cases")}
@@ -4793,7 +4793,7 @@ function exportCSV(){
   var rows=cases.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(c){
     var st=gstats(c), q=qaText(c);
     return [c.date,c.tag,c.age,c.sex,c.setting,ccLabel(c),c.dx,c.role,c.status,c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),(c.fu||[]).map(function(f){return f.d+": "+f.t}).join(" | "),c.notes,durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sumText(c),c.sv||"",c.sn||"",c.rn||"",c.ln||""].map(csvCell).join(",")});
-  download("ward-log-"+stamp()+".csv","﻿"+head.join(",")+"\r\n"+rows.join("\r\n"),"text/csv;charset=utf-8");
+  download("yourlog-"+stamp()+".csv","﻿"+head.join(",")+"\r\n"+rows.join("\r\n"),"text/csv;charset=utf-8");
 }
 function importFile(file){
   var r=new FileReader();
@@ -5215,7 +5215,7 @@ document.addEventListener("click",function(e){
   else if(act==="ccclear"){draft.cc="";draft.ccOther="";var ow=$("#ccotherwrap");ow.classList.add("hide");var oi2=ow.querySelector("input");if(oi2)oi2.value="";draft.chk=[];draft.qa={};draft.hs={};draft.cu={};renderCC();renderGuide();renderFindings()}
   else if(act==="cancel"){SAFE.clearDraft();draft=blank();ccq="";openGroup="";setTab("cases")}
   else if(act==="del")deleteCase();
-  else if(act==="exp-json"){download("ward-log-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
+  else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
   else if(act==="wipe"){
@@ -6420,8 +6420,8 @@ function lkSave(){try{localStorage.setItem("wardlog.lock",JSON.stringify(LK))}ca
 function lkShade(){
   var d=document.getElementById("lkshade");
   if(!d){
-    d=document.createElement("div");d.id="lkshade";d.setAttribute("role","dialog");d.setAttribute("aria-label","Ward Log is locked");
-    d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">Ward Log is locked</h2><p class="small muted" style="margin:0 0 6px">Enter PIN.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button></div>';
+    d=document.createElement("div");d.id="lkshade";d.setAttribute("role","dialog");d.setAttribute("aria-label","YourLog is locked");
+    d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">YourLog is locked</h2><p class="small muted" style="margin:0 0 6px">Enter PIN.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button></div>';
     document.body.appendChild(d);
     document.getElementById("lkgo").addEventListener("click",lkTry);
     document.getElementById("lkin").addEventListener("keydown",function(e){if(e.key==="Enter")lkTry()});
@@ -6473,7 +6473,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v68";(function(){
+<script>var APPV="v69";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
