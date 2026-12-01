@@ -29,6 +29,11 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 #lkshade input{width:100%;min-height:48px;font-size:20px;letter-spacing:.25em;text-align:center;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;margin:8px 0}
 
 .cpbr{flex-basis:100%;height:0}
+.blk{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,3),auto);grid-auto-columns:max-content;gap:6px;justify-items:start;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.blk::-webkit-scrollbar{display:none}.blk .chip{white-space:nowrap}
+.blk.fr{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.blk.fl{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px);mask-image:linear-gradient(to right,transparent,#000 30px)}
+.blk.fl.fr{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
 .strip{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .strip::-webkit-scrollbar{display:none}.strip .chip{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
 .strip.ov{-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent);padding-right:24px}
@@ -3730,17 +3735,13 @@ function cpChip(x){
 }
 function cpChips(items,gname,fid){
   items=items.filter(function(x){return x.normal}).concat(items.filter(function(x){return !x.normal}));
-  var vis=items.filter(function(x){return x.tier!==2||cpMore[gname]||(draft.qa||{})[cpq(x.id)]});
-  var hid=items.length-vis.length, rows=[], cur=null;
-  vis.forEach(function(x){var r=x.row||"";if(!cur||cur.r!==r){cur={r:r,l:[]};rows.push(cur)}cur.l.push(x)});
-  var h=rows.map(function(rw){var c=rw.l.map(cpChip).join("");return rw.r?'<div class="strip">'+c+'</div>':'<div class="chips cpch">'+c+'</div>'}).join("");
-  var t2=items.filter(function(x){return x.tier===2}).length, tail='';
-  if(hid>0)tail+='<button type="button" class="chip sm oth" data-cpmore="'+esc(gname)+'">+ '+hid+' more</button>';
-  else if(t2&&cpMore[gname])tail+='<button type="button" class="chip sm oth" data-cpmore="'+esc(gname)+'">Less</button>';
-  if(fid)tail+=cuChips(fid)+othBtn(fid);
-  return h+(tail?'<div class="chips cpch">'+tail+'</div>':'')+(fid?orow(fid):'');
+  var c=items.map(cpChip).join(""), n=items.length;
+  if(fid)c+=cuChips(fid)+othBtn(fid),n+=1;
+  return '<div class="blk" style="--r:'+Math.max(1,Math.min(3,n))+'">'+c+'</div>'+(fid?orow(fid):'');
 }
-function cpStrips(){document.querySelectorAll(".strip").forEach(function(s){s.classList.toggle("ov",s.scrollWidth>s.clientWidth+2)})}
+function cpStrips(){document.querySelectorAll(".blk").forEach(function(s){
+  var ov=s.scrollWidth>s.clientWidth+2, l=s.scrollLeft>3, r=s.scrollLeft+s.clientWidth<s.scrollWidth-3;
+  s.classList.toggle("ov",ov);s.classList.toggle("fl",ov&&l);s.classList.toggle("fr",ov&&r)})}
 var CPLIB={dx_acs:["ch1-04"],dx_angina:["ch1-04"],dx_gord:["ch1-03"],dx_upper:["ch1-02","ch2-08","ch2-11"]};
 function cpLibByName(name){
   var n=lsq(name),out=[];
@@ -3753,7 +3754,7 @@ function cpReadBtn(ids){
 }
 function cpHist(){
   var el=$("#hist"); if(!el)return;
-  var h='<p class="hint" style="margin:0 0 6px">Tap = yes. Tap again = no. Tap again = clear. Swipe a line sideways for more choices. Use + Other for anything not listed.</p>';
+  var h='<p class="hint" style="margin:0 0 6px">Tap = yes. Tap again = no. Tap again = clear. Swipe a block sideways for more choices. Use + Other for anything not listed.</p>';
   CP2.HG.slice(0,7).forEach(function(g){
     h+='<div class="lbl xl">'+esc(g)+'</div>';
     if(g==="Onset and course")h+='<div class="cpnum"><label>Hours since onset</label><input type="number" inputmode="decimal" step="any" min="0" data-cpn="cph" value="'+esc((draft.v||{}).cph||"")+'" placeholder="e.g. 3"></div>';
@@ -5170,6 +5171,7 @@ document.addEventListener("click",function(e){
   if(d.cpl!==undefined){cpPlanTap(d.cpl);return}
   if(d.cpread!==undefined){var ids=d.cpread.split(",");if(ids.length===1)openLib(ids[0],"add");else{var fb={dataset:{lib:d.cpread},getBoundingClientRect:function(){return el.getBoundingClientRect()}};libPick(fb)}return}
 });
+document.addEventListener("scroll",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("blk"))cpStrips()},true);
 document.addEventListener("input",function(e){
   var t=e.target; if(!t||!t.dataset)return;
   if(t.dataset.cpn){draft.v=draft.v||{};draft.v[t.dataset.cpn]=t.value;cpRefresh();return}
