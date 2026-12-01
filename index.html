@@ -5816,29 +5816,28 @@ var CALCS=[
  info:["Formula: corrected sodium = measured sodium + factor x (glucose - 100) / 100, with glucose in mg/dL.","Two factors are offered. 1.6 is the classic figure. Hillier found a mean fall of 2.4 mmol/L per 100 mg/dL of glucose, and that fits better when the glucose is over 400 mg/dL.","This is an estimate of the sodium before the glucose rose, not a target and not a guide to fluids."],
  src:[["Hillier, hyponatremia: correction factor for hyperglycemia (PubMed)","https://pubmed.ncbi.nlm.nih.gov/10225241/"],["MDCalc Scholastica, sodium correction for hyperglycemia","https://mdcalc.scholasticahq.com/article/168418-sodium-correction-for-hyperglycemia"]],
  note:"The two sources give different factors, so both are shown and neither is hidden. Hillier is a single study."},
-{id:"ag",grp:"Calculations and conversions",name:"Anion gap",use:"Anion gap, with the albumin correction and optional potassium.",n:[
+{id:"ag",grp:"Calculations and conversions",name:"Anion gap",use:"Anion gap (sodium minus chloride minus bicarbonate), with the albumin correction.",n:[
  {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
  {k:"cl",t:"Chloride (mmol/L)",lo:40,hi:160,soft:[80,125]},
  {k:"hc",t:"Bicarbonate (mmol/L)",lo:1,hi:60,soft:[10,35]},
- {k:"k",t:"Potassium (mmol/L), optional",lo:1,hi:10,soft:[2.5,6]},
- {k:"al",t:"Albumin (g/dL), optional",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
- fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc))return null;var k=cnum("k");return na-cl-hc+(isFinite(k)?k:0)},
+ {k:"al",t:"Albumin, optional",u:[["g/L",0.1],["g/dL",1]],lo:0.3,hi:7,soft:[1,5.5]}],
+ fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc))return null;return na-cl-hc},
  dec:0,runit:"mmol/L",
- band:function(s){var al=cnum("al");var t="Anion gap "+s.toFixed(0)+" mmol/L. Common reference is about 4 to 12 mmol/L, and it is analyser specific.";if(isFinite(al))t+=" Corrected for albumin: "+(s+2.5*(4-al)).toFixed(0)+" mmol/L.";return t},
- work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc"),k=cnum("k"),al=cnum("al");var w="= "+na+" - "+cl+" - "+hc+(isFinite(k)?" + "+k:"")+" = "+s.toFixed(0);if(isFinite(al))w+="; corrected = "+s.toFixed(0)+" + 2.5 x (4 - "+al.toFixed(1)+") = "+(s+2.5*(4-al)).toFixed(0);return w},
- info:["Formula: anion gap = sodium - chloride - bicarbonate. Add potassium only if your laboratory includes it; the reference range shifts by about 4 mmol/L.","Albumin correction: add 2.5 mmol/L for every 1 g/dL the albumin is below 4 g/dL. Without it a high anion gap can be missed when the albumin is low.","Inputs are in mmol/L. The reference range is analyser specific, so use your own laboratory range where you have it."],
+ band:function(s){var al=cnum("al");var t="Anion gap "+s.toFixed(0)+" mmol/L. Use your laboratory range.";if(isFinite(al))t+=" Corrected for albumin: "+(s+0.25*(40-al*10)).toFixed(0)+" mmol/L.";return t},
+ work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc"),al=cnum("al");var w="= "+na+" - "+cl+" - "+hc+" = "+s.toFixed(0);if(isFinite(al))w+="; corrected = "+s.toFixed(0)+" + 0.25 x (40 - "+(al*10).toFixed(0)+") = "+(s+0.25*(40-al*10)).toFixed(0);return w},
+ info:["Formula: anion gap = sodium - chloride - bicarbonate (no potassium).","Albumin correction: add 0.25 x (40 - albumin in g/L). Without it a high anion gap can be missed when the albumin is low.","Inputs are in mmol/L. The reference range is analyser specific, so use your own laboratory range where you have it."],
  src:[["StatPearls (NIH), anion gap","https://www.ncbi.nlm.nih.gov/books/NBK539757/"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
- note:"NEJM writes the gap without potassium; StatPearls writes it with. Potassium is optional here for that reason. Normal ranges quoted in the sources differ (4 to 12, 8 to 12, and up to 13)."},
-{id:"dg",grp:"Calculations and conversions",name:"Delta gap and delta ratio",use:"In a high anion gap acidosis: is there a second acid-base problem?",n:[
+ note:"Calculated without potassium. Normal ranges quoted in the sources differ, so none is applied here."},
+{id:"dg",ns:1,grp:"Calculations and conversions",name:"Delta gap and delta ratio",use:"In a high anion gap acidosis: is there a second acid-base problem?",n:[
  {k:"na",t:"Sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
  {k:"cl",t:"Chloride (mmol/L)",lo:40,hi:160,soft:[80,125]},
  {k:"hc",t:"Bicarbonate (mmol/L)",lo:1,hi:23.9,soft:[5,20],bmsg:"The delta ratio needs a bicarbonate under 24 mmol/L. Above that there is no high anion gap acidosis to compare."},
- {k:"al",t:"Albumin (g/dL), optional",u:[["g/dL",1],["g/L",0.1]],lo:0.3,hi:7,soft:[1,5.5]}],
- fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc)||hc>=24)return null;var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);return (ag-12)/(24-hc)},
+ {k:"al",t:"Albumin, optional",u:[["g/L",0.1],["g/dL",1]],lo:0.3,hi:7,soft:[1,5.5]}],
+ fn:function(){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");if(!isFinite(na)||!isFinite(cl)||!isFinite(hc)||hc>=24)return null;var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+0.25*(40-al*10);return (ag-12)/(24-hc)},
  dec:2,
- band:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);var dg=(ag-12)-(24-hc);var t="Delta ratio "+s.toFixed(2)+": "+(s<1?"a second, non anion gap acidosis":(s<=2?"a pure high anion gap acidosis":"a metabolic alkalosis as well, or a high bicarbonate before the illness"));t+=". Delta gap "+dg.toFixed(0)+" mmol/L: "+(dg>5?"a metabolic alkalosis as well":(dg<-5?"a non anion gap acidosis as well":"within the usual -5 to 5, so no second disorder is suggested"));return t},
- work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+2.5*(4-al);return "Anion gap "+ag.toFixed(0)+", so ("+ag.toFixed(0)+" - 12) / (24 - "+hc+") = "+s.toFixed(2)+"; delta gap = "+(ag-12)+" - (24 - "+hc+") = "+((ag-12)-(24-hc)).toFixed(0)},
- info:["Delta gap = anion gap - 12. Delta ratio = (anion gap - 12) / (24 - bicarbonate).","Ratio under 1: a non anion gap acidosis is also present. 1 to 2: a pure high anion gap acidosis. Over 2: a metabolic alkalosis is also present, or the bicarbonate was already high.","Delta gap over 5 mmol/L points the same way as a ratio over 2; under -5 mmol/L the same way as a ratio under 1.","The 12 used as the baseline gap is a common reference. If your laboratory range is different, the ratio shifts a little."],
+ band:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+0.25*(40-al*10);var dg=(ag-12)-(24-hc);var t="Delta ratio "+s.toFixed(2)+": "+(s<1?"a second, non anion gap acidosis":(s<=2?"a pure high anion gap acidosis":"a metabolic alkalosis as well, or a high bicarbonate before the illness"));t+=". Delta gap "+dg.toFixed(0)+" mmol/L: "+(dg>5?"a metabolic alkalosis as well":(dg<-5?"a non anion gap acidosis as well":"within the usual -5 to 5, so no second disorder is suggested"));return t},
+ work:function(s){var na=cnum("na"),cl=cnum("cl"),hc=cnum("hc");var ag=na-cl-hc;var al=cnum("al");if(isFinite(al))ag=ag+0.25*(40-al*10);return "Anion gap "+ag.toFixed(0)+", so ("+ag.toFixed(0)+" - 12) / (24 - "+hc+") = "+s.toFixed(2)+"; delta gap = "+(ag-12)+" - (24 - "+hc+") = "+((ag-12)-(24-hc)).toFixed(0)},
+ info:["Delta gap = anion gap - 12. Delta ratio = (anion gap - 12) / (24 - bicarbonate).","Ratio under 1: a non anion gap acidosis is also present. 1 to 2: a pure high anion gap acidosis. Over 2: a metabolic alkalosis is also present, or the bicarbonate was already high.","Delta gap over 5 mmol/L points the same way as a ratio over 2; under -5 mmol/L the same way as a ratio under 1.","The baseline gap of 12 is tied to a potassium-included gap in the source, so this calculator is flagged Check source. If your laboratory range is different, the ratio shifts."],
  src:[["StatPearls (NIH), anion gap and delta ratio","https://www.ncbi.nlm.nih.gov/books/NBK448090/"],["NEJM review, physiological approach to acid-base disorders (Berend 2014)","https://icu.smhs.gwu.edu/sites/g/files/zaskib1161/files/2025-01/physiological_approach_to_assessment_of-acid-base-distrubances.pdf"]],
  note:"The ratio and the delta gap are read together. Neither is a diagnosis."},
 {id:"osm",grp:"Calculations and conversions",name:"Serum osmolality and osmolar gap",use:"Calculated osmolality, and the gap against a measured osmolality.",n:[
@@ -5929,16 +5928,19 @@ var CALCS=[
  src:[["StatPearls (NIH), alveolar gas equation and A-a gradient","https://www.ncbi.nlm.nih.gov/books/NBK482316/"],["LITFL, A-a gradient","https://litfl.com/a-a-gradient/"]],
  note:"Both sources give the same short form of the alveolar gas equation. The age rule for the expected gradient was not printed in a form that could be quoted, so no expected value is shown."}
 ,
-{id:"qtc",grp:"Calculations and conversions",name:"QTc (Bazett and Fridericia)",use:"Corrects the QT interval for the heart rate. Both common formulas are shown.",n:[
+{id:"qtc",grp:"Calculations and conversions",name:"QTc (Bazett, Fridericia, Framingham)",use:"Corrects the QT interval for the heart rate with three formulas, with sex-specific ranges.",n:[
  {k:"qt",t:"QT interval (ms)",lo:150,hi:800,soft:[300,520]},
  {k:"hr",t:"Heart rate (beats per minute)",lo:20,hi:250,soft:[40,150]}],
+ s:[{k:"sx",t:"Sex",o:[["Female",0],["Male",1]]}],
  fn:function(){var qt=cnum("qt"),hr=cnum("hr");if(!isFinite(qt)||!isFinite(hr)||hr<=0)return null;var rr=60/hr;return qt/Math.sqrt(rr)},
  dec:0,runit:"ms",
- band:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;var fr=qt/Math.cbrt(rr);return "Bazett "+s.toFixed(0)+" ms, Fridericia "+fr.toFixed(0)+" ms. Bazett over-corrects above 100 beats per minute; Fridericia is less reliable at high rates. No prolonged or normal label is given, because the sources do not agree on one cut-off for every patient."},
- work:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;return "RR = 60 / "+hr+" = "+rr.toFixed(3)+" s; Bazett = "+qt+" / square root of "+rr.toFixed(3)+" = "+s.toFixed(0)+" ms; Fridericia = "+qt+" / cube root of "+rr.toFixed(3)+" = "+(qt/Math.cbrt(rr)).toFixed(0)+" ms"},
- info:["Bazett: QTc = QT / square root of RR. Fridericia: QTc = QT / cube root of RR. RR in seconds = 60 / heart rate.","Both formulas are shown because neither is right at every rate. At rates above 100, Bazett over-corrects; Fridericia is the better of the two outside 60 to 100 in the sources quoted.","No cut-off is printed. Whether a QTc is too long depends on the patient, the drug and the trend, and that judgement is the treating team's."],
- src:[["ACEP, QTc: so many formulae, but which one to use","https://www.acep.org/toxicology/newsroom/feb2021/qtc-so-many-formulae-but-which-one-to-use"],["LITFL, QT interval and QTc formulas","https://litfl.com/qt-interval-ecg-library/"]],
- note:"QT must be measured in the same lead and the same way each time. The sources name several formulas; only Bazett and Fridericia are calculated here."},
+ band:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;var fr=qt/Math.cbrt(rr),fm=qt+154*(1-rr);var sx=CS.v.sx;var has=sx!==undefined&&sx!=="";var male=String(sx)==="1";
+  function lab(v){if(!has)return "";var t=male?(v>=470?"prolonged":v>=450?"borderline":"normal"):(v>=480?"prolonged":v>=460?"borderline":"normal");if(v>=500)t+=", 500 or more: raised risk of ventricular arrhythmia";return " ("+t+")"}
+  return "Bazett "+s.toFixed(0)+" ms"+lab(s)+"; Fridericia "+fr.toFixed(0)+" ms"+lab(fr)+"; Framingham "+fm.toFixed(0)+" ms"+lab(fm)+"."+(has?"":" Pick the sex to see the range.")+" Bazett over-corrects at high heart rates."},
+ work:function(s){var qt=cnum("qt"),hr=cnum("hr");var rr=60/hr;return "RR = 60 / "+hr+" = "+rr.toFixed(3)+" s; Bazett = "+qt+" / square root of RR; Fridericia = "+qt+" / cube root of RR; Framingham = "+qt+" + 154 x (1 - "+rr.toFixed(3)+") = "+(qt+154*(1-rr)).toFixed(0)+" ms"},
+ info:["Bazett: QTc = QT / square root of RR. Fridericia: QTc = QT / cube root of RR. Framingham: QTc = QT + 154 x (1 - RR). RR in seconds = 60 / heart rate.","Ranges: female under 460 normal, 460 to 479 borderline, 480 or more prolonged. Male under 450 normal, 450 to 469 borderline, 470 or more prolonged. 500 or more carries a raised arrhythmia risk. The ranges are for post-puberty to 65 years.","Fridericia and Framingham correct best; Bazett over-corrects at high heart rates.","ESC 2022 long QT diagnosis: 480 or more, or 460 or more with unexplained arrhythmic syncope."],
+ src:[["Canadian Journal of Cardiology 2023, QT interval","https://onlinecjc.ca/article/S0828-282X(23)00520-2/fulltext"],["Vandenberk, JAHA 2016, QT correction formulas","https://www.ahajournals.org/doi/full/10.1161/jaha.116.003264"]],
+ note:"Measure QT in the same lead and the same way each time."},
 {id:"fena",grp:"Calculations and conversions",name:"Fractional excretion of sodium (FENa)",use:"The share of filtered sodium that is excreted, in an oliguric picture.",n:[
  {k:"un",t:"Urine sodium (mmol/L)",lo:1,hi:300,soft:[5,150]},
  {k:"sn",t:"Serum sodium (mmol/L)",lo:80,hi:200,soft:[110,160]},
@@ -5986,10 +5988,11 @@ var CALCS=[
  src:[["MDCalc Scholastica, fractional excretion of urea review","https://mdcalc.scholasticahq.com/article/168414-fractional-excretion-of-urea-feurea"],["PMC, fractional excretion of urea in cirrhosis with acute kidney injury","https://pmc.ncbi.nlm.nih.gov/articles/PMC6033653/"]],
  note:"The two sources agree on the formula. MDCalc prints the 35% and 50% limits and says accuracy is modest; the cirrhosis study reports its own cut-offs, which is why the bands here are described and not given as a diagnosis."},
 {id:"ckd",grp:"Calculations and conversions",name:"CKD GFR category (G1 to G5)",use:"Puts an eGFR value into the KDIGO GFR category.",n:[
- {k:"g",t:"eGFR (mL/min/1.73 m2)",lo:1,hi:200,soft:[5,150]}],
+ {k:"g",t:"eGFR (mL/min/1.73 m2)",lo:1,hi:200,soft:[5,150]},
+ {k:"acr",t:"Albuminuria (ACR, mg/g), optional",lo:0,hi:20000,soft:[0,5000]}],
  fn:function(){var g=cnum("g");return isFinite(g)?g:null},
  dec:0,runit:"mL/min/1.73 m2",
- band:function(s){var t=s>=90?"G1: normal or high (90 or more)":s>=60?"G2: mildly decreased (60 to 89)":s>=45?"G3a: mildly to moderately decreased (45 to 59)":s>=30?"G3b: moderately to severely decreased (30 to 44)":s>=15?"G4: severely decreased (15 to 29)":"G5: kidney failure (under 15)";return t+". The category alone is not a diagnosis: CKD needs the finding to last 3 months or more, and the albuminuria category (A1 to A3) is a separate axis."},
+ band:function(s){var t=s>=90?"G1: normal or high (90 or more)":s>=60?"G2: mildly decreased (60 to 89)":s>=45?"G3a: mildly to moderately decreased (45 to 59)":s>=30?"G3b: moderately to severely decreased (30 to 44)":s>=15?"G4: severely decreased (15 to 29)":"G5: kidney failure (under 15)";var ac=cnum("acr");var a=isFinite(ac)?(ac>300?"A3: severely increased (over 300 mg/g)":ac>=30?"A2: moderately increased (30 to 300 mg/g)":"A1: normal to mildly increased (under 30 mg/g)"):"";return t+(a?". Albuminuria "+a:". Add the albuminuria (ACR) for the second axis")+". The category alone is not a diagnosis: CKD needs the finding to last 3 months or more."},
  info:["The GFR categories are G1 90 or more, G2 60 to 89, G3a 45 to 59, G3b 30 to 44, G4 15 to 29 and G5 under 15, all in mL/min/1.73 m2.","This tool does not calculate eGFR. Enter the number your lab reported.","CKD is the GFR category plus the albuminuria category, present for 3 months or more. G1 and G2 only count as CKD when there is other evidence of kidney damage.","No treatment advice and no dosing guidance is shown here."],
  src:[["NIDDK (NIH), identify and evaluate patients with CKD","https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd"],["KDIGO 2012 clinical practice guideline for CKD (GFR categories)","https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf"]],
  note:"NIDDK and KDIGO print the same GFR bands. Both add the 3-month qualifier and treat albuminuria as a separate category."}
@@ -6470,7 +6473,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v67";(function(){
+<script>var APPV="v68";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
