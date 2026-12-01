@@ -5587,7 +5587,7 @@ var CALCS=[
  {k:"r",t:"Respiratory rate 30 or more per minute",p:1},
  {k:"b",t:"Systolic BP under 90 or diastolic 60 or less (mmHg)",p:1},
  {k:"a",t:"Age 65 or more",p:1}],
- band:function(s){return s<=1?"Low risk band (under 3% 30-day mortality)":s===2?"Intermediate risk band (3 to 15%)":"High risk band (over 15%)"},max:5,
+ band:function(s){var m=["0.7%","3.2%","13%","17%","41.5%","57%"][s];return "30-day mortality about "+m+". "+(s>=3?"Severe: admit urgently.":s===2?"Consider hospital care.":"Usually suitable for community care.")},max:5,
  src:[["ATS, Annals of ATS (CURB-65 criteria)","https://www.atsjournals.org/doi/full/10.1513/AnnalsATS.201906-459OC"],["NICE quality standard QS110","https://www.nice.org.uk/guidance/qs110/chapter/Quality-statement-1-Mortality-risk-assessment"],["RCEMLearning, risk stratification","https://www.rcemlearning.co.uk/modules/community-acquired-pneumonia-in-adults/lessons/clinical-assessment-31/topic/risk-stratification/"]],
  note:"Age: 65 scores 1 (NICE, RCEM; the ATS/IDSA text writes over 65). The ATS/IDSA guideline prefers a different score and gives no CURB-65 bands; the bands are from NICE."},
 {id:"qsofa",name:"qSOFA",use:"Bedside prompt in suspected infection: higher risk of a poor outcome.",f:[
@@ -5631,7 +5631,7 @@ var CALCS=[
  {k:"b",t:"Bedridden 3 or more days, or major surgery in the last 12 weeks",p:1},
  {k:"t",t:"Tenderness along the deep veins",p:1},
  {k:"e",t:"Entire leg swollen",p:1},
- {k:"w",t:"Calf swelling over 3 cm larger than the other leg (10 cm below the tibial tuberosity)",p:1},
+ {k:"w",t:"Calf swelling 3 cm or more larger than the other leg (10 cm below the tibial tuberosity)",p:1},
  {k:"o",t:"Pitting oedema in the symptomatic leg only",p:1},
  {k:"v",t:"Collateral superficial veins (not varicose)",p:1},
  {k:"d",t:"Previously documented DVT",p:1},
@@ -6423,7 +6423,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v61";(function(){
+<script>var APPV="v62";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
