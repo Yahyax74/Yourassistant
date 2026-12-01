@@ -2876,7 +2876,7 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function blank(){return {id:"",tasks:[],date:today(),tag:"",tags:"",age:"",sex:"",setting:"Ward",cc:"",ccOther:"",chk:[],qa:{},hs:{},cu:{},pcs:{},dn:"",du:"Days",pm:{},ps:{},meds:"",fh:"",fht:"",pl:"",pi:"",v:{},vn:false,ru:"mg/dL",plan:[],fu:[],outcome:"",dx:"",role:"",status:"Open",notes:"",ddx:["","",""],fdx:"",lp:"",rd:[]}}
+function blank(){return {id:"",tasks:[],date:today(),tag:"",tags:"",age:"",sex:"",setting:"Ward",cc:"",ccOther:"",chk:[],qa:{},hs:{},cu:{},pcs:{},dn:"",du:"Days",pm:{},ps:{},meds:"",fh:"",fht:"",pl:"",pi:"",v:{},vn:false,ru:"mg/dL",plan:[],fu:[],outcome:"",dx:"",role:"",status:"Open",notes:"",sc:[],ddx:["","",""],fdx:"",lp:"",rd:[]}}
 function ccLabel(c){return c.cc==="Other"?(c.ccOther||"Other"):(c.cc||"")}
 function fmtDate(s){var d=new Date(s+"T00:00:00");if(isNaN(d))return s||"";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
@@ -4278,6 +4278,7 @@ function sumText(c){
   var dd=(c.ddx||[]).map(function(x){return oneLine(x)}).filter(Boolean);
   if(dd.length)L.push("Differential diagnosis: "+dd.map(function(x,i){return (i+1)+") "+x}).join("; ")+".");
   if(c.status==="Closed"&&String(c.fdx||"").trim())L.push("Final diagnosis: "+endDot(oneLine(c.fdx)));
+  if((c.sc||[]).length)L.push("Scores: "+c.sc.join("; ")+".");
   return L.join("\n");
 }
 function finalText(c){
@@ -6123,7 +6124,7 @@ function calcHTML(){
   var c=calcById(CS.id);
   (c.n||[]).forEach(function(x){if(x.u&&CS.v[x.k+"_u"]===undefined){var st=null;try{st=localStorage.getItem("wl_u_"+c.id+"_"+x.k)}catch(e){}if(st!==null&&st!=="")CS.v[x.k+"_u"]=st}});
   h+='<button type="button" class="btn mini" data-calc="list">&larr; '+(CS.only?"Back to list":"All calculators")+'</button>';
-  h+='<div class="card" style="margin-top:10px"><h2>'+esc(c.name)+' '+(c.ns||c.hold||c.nsc?'<span class="dr">Check source</span>':'')+'</h2><div class="small muted">'+esc(c.use)+'</div>';
+  h+='<div class="card" style="margin-top:10px"><h2>'+esc(c.name)+' '+(c.ns||c.hold||c.nsc?'<span class="dr">Check source</span>':'')+' <button type="button" class="btn mini" data-calc="pin">'+(cxlPins().indexOf(c.id)>-1?'Unpin':'Pin')+'</button></h2><div class="small muted">'+esc(c.use)+'</div>';
   (c.n||[]).forEach(function(x){h+='<label class="ccnum"><span>'+esc(x.t)+'</span><span class="ccin"><input type="number" inputmode="decimal" step="any" min="0" data-calc="num" data-k="'+x.k+'" value="'+esc(CS.v[x.k]===undefined?"":CS.v[x.k])+'" aria-label="'+esc(x.t)+'">'+(x.u?'<select data-calc="unit" data-k="'+x.k+'" aria-label="Unit">'+x.u.map(function(u,i){return '<option value="'+i+'"'+((parseInt(CS.v[x.k+"_u"]||0,10)||0)===i?" selected":"")+'>'+esc(u[0])+'</option>'}).join("")+'</select>':"")+'</span></label>'});
   (c.f||[]).forEach(function(x){if(x.h){h+='<div class="small" style="margin:10px 0 4px"><b>'+esc(x.h)+'</b></div>';return}h+='<button type="button" class="lbreq'+(CS.v[x.k]?" on":"")+'" data-calc="tog" data-k="'+x.k+'" aria-pressed="'+(CS.v[x.k]?"true":"false")+'"><span class="ck">'+(CS.v[x.k]?"✓":"")+'</span><span class="tx">'+esc(x.t)+(x.p?' <small>'+(x.p>0?"+":"")+x.p+'</small>':'')+'</span></button>'});
   (c.s||[]).forEach(function(x){h+='<div class="calsel"><div class="small"><b>'+esc(x.t)+'</b></div><div class="seg">'+x.o.map(function(o,i){var on=String(CS.v[x.k])===String(o[1])&&CS.v[x.k]!==undefined&&CS.v[x.k]!=="";return '<button type="button" class="'+(on?"on":"")+'" data-calc="sel" data-k="'+x.k+'" data-p="'+o[1]+'" aria-pressed="'+on+'">'+esc(o[0])+((c.grp||c.id==="cp"||c.id==="meld3"||c.id==="egfr")?"":' <small>'+o[1]+'</small>')+'</button>'}).join("")+'</div></div>'});
@@ -6160,7 +6161,7 @@ function calcResHTML(c,s){
   out+='<div class="big2">'+esc(f.t)+(f.u?'<span style="font-size:.5em;opacity:.75"> '+esc(f.u)+'</span>':"")+(!c.nomax&&c.max?'<span> / '+c.max+'</span>':"")+'</div><div>'+esc(c.band(s))+'</div>';
   if(c.work){var w=c.work(s);if(w)out+='<div class="small muted" style="margin-top:6px">'+esc(w)+'</div>'}
   
-  out+='<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+(CS.fromCase?'<button type="button" class="btn" data-calc="addplan">Add to Plan</button><button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="addnote">Add to case notes</button>':'')+'<button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="copy">Copy result</button></div>';
+  out+='<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+(CS.fromCase?'<button type="button" class="btn" data-calc="addplan">Add to Plan</button><button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="addnote">Add to case notes</button><button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="addsum">Add to summary</button>':'')+'<button type="button" class="btn light" style="color:var(--acc);border:1.5px solid var(--acc);background:transparent" data-calc="copy">Copy result</button></div>';
   return out;
 }
 
@@ -6193,6 +6194,8 @@ document.addEventListener("click",function(e){
     if(typeof renderPlan==="function")renderPlan();
     toast("Added to Plan");
   }
+  else if(a==="pin"&&c){var _p=cxlPins(),_i=_p.indexOf(c.id);if(_i>-1)_p.splice(_i,1);else _p.unshift(c.id);try{localStorage.setItem("wardlog.pincalc",JSON.stringify(_p.slice(0,8)))}catch(e){}toast(_i>-1?"Unpinned":"Pinned");calcRefresh()}
+  else if(a==="addsum"&&c){var _l=cxlSumLine(c);if(!_l)return;draft.sc=(draft.sc||[]).filter(function(x){return x.indexOf(c.name+": ")!==0});draft.sc.push(_l);if(typeof updSum==="function")updSum();toast("Added to summary")}
   else if(a==="addnote"&&c){
     var t=calcText(c);if(!t)return;
     draft.notes=(draft.notes?draft.notes+"\n":"")+t;
@@ -6346,6 +6349,7 @@ function cxlListFull(){
   if(!CS.only&&(!rel||CXL.showAll)){
     h+='<div class="sfrow" style="margin:0 0 8px;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;display:flex;gap:6px"><button type="button" class="'+(CXL.cat?"":"on")+'" data-calc="cat" data-id="">All</button>'+CXL_CATS.map(function(k){return '<button type="button" class="'+(CXL.cat===k[0]?"on":"")+'" data-calc="cat" data-id="'+k[0]+'">'+esc(k[1])+'</button>'}).join("")+'</div>';
   }
+  var _pin=cxlPins();if(_pin.length)h+='<div class="small" style="margin:0 0 4px"><b>Pinned</b></div><div class="sfrow" style="margin-top:0">'+_pin.map(function(id){return '<button type="button" data-calc="open" data-id="'+esc(id)+'">'+esc(calcById(id).name)+'</button>'}).join('')+'</div>';
   if(_rec.length)h+='<div class="small" style="margin:0 0 4px"><b>Recent</b></div><div class="sfrow" style="margin-top:0">'+_rec.map(function(id){return '<button type="button" data-calc="open" data-id="'+esc(id)+'">'+esc(calcById(id).name)+'</button>'}).join('')+'</div>';
   h+='<div id="cclist">'+cxlListHTML()+'</div>';
   return h;
@@ -6399,6 +6403,11 @@ function cxlPrefill(id){
   var u=Object.keys(used).map(function(x){return CXL_PFN[x]});
   if(u.length)CS.pf=u;
 }
+
+
+/* v65 pinned calculators and Add to summary */
+function cxlPins(){try{return JSON.parse(localStorage.getItem("wardlog.pincalc")||"[]").filter(function(id){return calcById(id)})}catch(e){return []}}
+function cxlSumLine(c){var s=calcScore(c);if(s===null)return "";var f=calcFmt(c,s);return c.name+": "+f.t+(f.u?" "+f.u:"")+(!c.nomax&&c.max?" of "+c.max:"")}
 
 /* app lock */
 var LK=(function(){try{return JSON.parse(localStorage.getItem("wardlog.lock")||"null")}catch(e){return null}})();
@@ -6460,7 +6469,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v64";(function(){
+<script>var APPV="v65";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
