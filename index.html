@@ -2701,16 +2701,17 @@ var qrcode = function() {
 var GROUPS=[
   {n:"Trauma & injury",i:["RTA","FTG (fall to ground)","Fall from height","Direct trauma (DT)","Head injury","Fracture and cannot bear weight","Wound, stab or gunshot wound","Alleged assault","Burns","Chest injury","Abdominal and pelvic injury","Neck injury","Multiple injuries","Heat, cold or near-drowning","Electric shock","Wound or soft-tissue injury"]},
   {n:"Chest (heart & lungs)",i:["Chest pain","Shortness of breath","Cough","Hemoptysis","Palpitations","Syncope","Leg swelling","High BP","Low BP"]},
-  {n:"Abdomen & GI",i:["Abdominal pain","Nausea","Vomiting","Diarrhea","Constipation","Hematemesis","Melena","Rectal bleeding","Jaundice","Abdominal distension","Dysphagia","Hiccups","Dyspepsia"]},
+  {n:"Abdomen & GI",i:["Abdominal pain","Nausea","Vomiting","Diarrhea","Constipation","Hematemesis","Melena","Rectal bleeding","Jaundice","Abdominal distension","Dysphagia","Hiccups","Dyspepsia","Groin lump","Perianal pain or lump"]},
   {n:"Neuro",i:["Headache","Altered consciousness","Seizure","Weakness","Numbness","Dizziness","Vertigo","Syncope","Confusion or memory loss","Falls or unsteady walking","Stroke or TIA","Tremor"]},
-  {n:"Kidney & urine",i:["Dysuria","Flank pain","Hematuria","Polyuria","Reduced urine output","Urinary retention","Urinary leakage"]},
-  {n:"General",i:["Fever","Fatigue","Weight loss","Pallor","Bleeding and bruising","Epistaxis","Polydipsia","High sugar","Low sugar","Rash","Electrolyte problem","Cannot sleep","Itching","Anxiety","Sweating","Acid-base or magnesium problem","Sexual problems","HIV or AIDS-related problem","Chronic pain","Genital discharge"]},
+  {n:"Kidney & urine",i:["Dysuria","Flank pain","Hematuria","Polyuria","Reduced urine output","Urinary retention","Urinary leakage","Scrotal swelling or pain","Waterworks problems"]},
+  {n:"General",i:["Fever","Fatigue","Weight loss","Pallor","Bleeding and bruising","Epistaxis","Polydipsia","High sugar","Low sugar","Rash","Electrolyte problem","Cannot sleep","Itching","Anxiety","Sweating","Acid-base or magnesium problem","Sexual problems","HIV or AIDS-related problem","Chronic pain","Genital discharge","Weight gain","Daytime sleepiness"]},
   {n:"Bones & joints",i:["Back pain","Joint pain","Joint swelling","Fracture and cannot bear weight","Muscle pain","Neck or shoulder pain","Knee or ankle injury","Hand infection"]},
   {n:"Toxic & allergy",i:["Poisoning and overdose","Snake bite","Scorpion bite","Animal bite","Allergic reaction","Hives or swelling"]},
+  {n:"Skin & limb circulation",i:["Skin lesion or mole","Leg ulcer","Varicose veins","Leg pain on walking or cold leg","Cold, colour-changing fingers","Diabetic foot problem"]},
   {n:"Eye",i:["Red eye","Visual loss","Eye injury"]},
-  {n:"ENT",i:["Hearing loss","Ear pain or discharge","Sore throat","Facial weakness","Noisy breathing or hoarse voice","Ringing in the ears","Facial swelling","Toothache or dental problem"]},
-  {n:"Women's health",i:["Missed or absent periods","Abnormal vaginal bleeding","Breast lump or change","Pregnancy emergency"]},
-  {n:"Mind & behaviour",i:["Deliberate self-harm","Violent patient"]}
+  {n:"ENT",i:["Hearing loss","Ear pain or discharge","Sore throat","Facial weakness","Noisy breathing or hoarse voice","Ringing in the ears","Facial swelling","Toothache or dental problem","Neck lump"]},
+  {n:"Women's health",i:["Missed or absent periods","Abnormal vaginal bleeding","Breast lump or change","Pregnancy emergency","Postpartum fever or bleeding"]},
+  {n:"Mind & behaviour",i:["Deliberate self-harm","Violent patient","Low mood","High mood or mania","Psychosis or strange beliefs"]}
 ];
 var COMPLAINTS=[];
 GROUPS.forEach(function(g){g.i.forEach(function(x){if(COMPLAINTS.indexOf(x)<0)COMPLAINTS.push(x)})});
@@ -6554,7 +6555,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v93";(function(){
+<script>var APPV="v94";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
