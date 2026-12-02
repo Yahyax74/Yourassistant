@@ -3922,6 +3922,9 @@ function cpStern(c){
   if(!n&&nab<3)return null;
   var cat=["asymptomatic","non_anginal","atypical","typical"][n], lab={asymptomatic:"no angina symptoms",non_anginal:"non-anginal chest pain",atypical:"atypical angina",typical:"typical angina"}[cat];
   var age=parseFloat(c.age), sx=c.sex, out={n:n,cat:cat,lab:lab,pct:null,why:""};
+   var _us=false;try{_us=cpFlags(c).some(function(f){return f.on})}catch(e){}
+   var _vs=parseFloat((c.v||{}).sbp);if(!isNaN(_vs)&&_vs<100)_us=true;
+   if(_us){out.why="Not shown while red flags or shock are present: this estimate does not apply to an unstable patient.";return out}
   if(isNaN(age)||!sx){out.why="Add age and sex in step 1 to see the chance of heart artery disease.";return out}
   var band=age>=30&&age<40?"30-39":age>=40&&age<50?"40-49":age>=50&&age<60?"50-59":age>=60&&age<70?"60-69":"";
   if(!band){out.why="The book table covers age 30 to 69 only.";return out}
@@ -3975,12 +3978,15 @@ function cpPlanHTML(){
   var rk=cpRank(draft), hot={};
   rk.top.concat(rk.cant).forEach(function(x){hot[x.d.id]=1});
   var fp=[];CPG.forEach(function(g){fp=fp.concat(g[1])});
+  var _psbp=parseFloat((draft.v||{}).sbp),_pshk=(!isNaN(_psbp)&&_psbp<100);
+  try{if(!_pshk&&typeof cpFlags==="function")_pshk=cpFlags(draft).some(function(f){return f.on&&/shock/i.test(f.label)})}catch(e){}
+  var PSHKX=/GTN|glyceryl|nitrate|isosorbide|systolic BP under|beta.?block/i;
   var h='<p class="hint" style="margin:0 0 4px">Tap what you plan or ordered. A dot marks items that fit the likely diagnoses.</p>';
   CPG.forEach(function(g){
     var custom=draft.plan.filter(function(x){return fp.indexOf(x)<0&&(draft.pcs||{})[x]===g[0]});
     h+='<div class="lbl xl">'+esc(g[0])+'</div>';
     CP2.PL.filter(function(p){return p.g===g[0]}).sort(function(a,b){return a.p-b.p}).forEach(function(p){
-      var isHot=(p.dx||[]).some(function(d){return hot[d]});
+      var isHot=(p.dx||[]).some(function(d){return hot[d]})&&!(_pshk&&PSHKX.test(p.l));
       h+='<button type="button" class="gi cpp'+(draft.plan.indexOf(p.l)>-1?" on":"")+(isHot?" hot":"")+'" data-cpl="'+esc(p.l)+'" data-dxs="'+esc((p.dx||[]).join(" "))+'"><span class="bx"></span><span class="gt">'+esc(p.l)+'<span class="hotdot"> \u25CF</span>'+(p.n?'<small class="pn">'+esc(p.n)+'</small>':'')+'</span></button>';
     });
     h+='<div class="chips" style="margin-top:6px">'+custom.map(function(x){return '<button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+othBtn("plan:"+g[0])+'</div>'+orow("plan:"+g[0]);
@@ -3999,7 +4005,10 @@ function cpPlanTap(l){
 function cpPlanHot(){
   var rk=cpRank(draft), hot={};
   rk.top.concat(rk.cant).forEach(function(x){hot[x.d.id]=1});
-  document.querySelectorAll("[data-cpl]").forEach(function(b){var ds=(b.dataset.dxs||"").split(" ").filter(Boolean);b.classList.toggle("hot",ds.some(function(d){return hot[d]}))});
+  var _hsbp=parseFloat((draft.v||{}).sbp),_hshk=(!isNaN(_hsbp)&&_hsbp<100);
+   try{if(!_hshk&&typeof cpFlags==="function")_hshk=cpFlags(draft).some(function(f){return f.on&&/shock/i.test(f.label)})}catch(e){}
+   var HX=/GTN|glyceryl|nitrate|isosorbide|systolic BP under|beta.?block/i;
+   document.querySelectorAll("[data-cpl]").forEach(function(b){var ds=(b.dataset.dxs||"").split(" ").filter(Boolean);b.classList.toggle("hot",ds.some(function(d){return hot[d]})&&!(_hshk&&HX.test(b.dataset.cpl||"")))});
 }
 function cpSyncChips(){
   document.querySelectorAll("[data-cp]").forEach(function(b){
@@ -6474,10 +6483,18 @@ function cpRxBtn(dxid,name,crit){
   if(!a&&!b)return "";
   return '<button type="button" class="btn s mini cpread" data-rx="'+dxid+'" data-rxname="'+esc(name||"")+'"'+(crit?' data-rxcrit="1"':'')+'><i class=ca></i> Rx</button>';
 }
+var RXNIT=/nitrate|glyceryl|GTN|Angised|Dinitra|dinitrate|mononitrate|isosorbide/i;
 function rxCardHTML(id){
   var e=RXD.e[id];if(!e)return "";
+  var _sk=false;try{var _b=parseFloat((draft&&draft.v||{}).sbp);_sk=(!isNaN(_b)&&_b<100);if(!_sk)_sk=cpFlags(draft).some(function(f){return f.on&&/shock/i.test(f.label)})}catch(_x){}
+  var _kept=0,_hasNit=false;
   var h='<div class="rxent"><b>'+esc(e.t)+(e.m?' <span class="rxchk" title="Re-checked page">&#10003;</span>':'')+'</b>';
   for(var i=0;i<e.l.length;i++){var ln=e.l[i];
+    var _lt=((ln.b||[]).join(" ")+" "+(ln.g||"")+" "+(ln.f||"")).trim();
+    var _isN=RXNIT.test(_lt);
+    if(_isN)_hasNit=true;
+    if(_sk&&_isN)continue;
+    _kept++;
     h+='<div class="rxline">';
     if(ln.b&&ln.b.length)h+='<b>'+esc(ln.b.join(" / "))+'</b>';
     if(ln.g)h+=' <span class="muted">'+esc(ln.g)+'</span>';
@@ -6486,6 +6503,8 @@ function rxCardHTML(id){
     if(ln.u)h+='<div class="small muted">'+esc(ln.u)+'</div>';
     h+='</div>';
   }
+  if(!_kept)return "";
+  if(_hasNit&&!_sk)h+='<div class="small" style="color:#a3341f;margin:2px 0 4px">Do not give nitrates when the systolic BP is under 100 mmHg or the patient is in shock.</div>';
   if(e.p)h+='<div class="rxpg muted">p. '+e.p+'</div>';
   return h+'</div>';
 }
@@ -6501,8 +6520,11 @@ function rxOpen(dxid,name,crit){
     return true}
   if(crit)ccids=[];
   dxids=dxids.filter(function(i){return fit(i,true)});ccids=ccids.filter(function(i){return fit(i,false)});
+   var _sbp=parseFloat((draft&&draft.v||{}).sbp),_shk=(!isNaN(_sbp)&&_sbp<100);
+   try{if(!_shk&&typeof cpFlags==="function")_shk=cpFlags(draft).some(function(f){return f.on&&/shock/i.test(f.label)})}catch(e){}
+   if(_shk){var _allN=function(i){var en=RXD.e[i]||{};var ls=en.l||[];if(!ls.length)return false;return ls.every(function(q){return RXNIT.test(((q.b||[]).join(" ")+" "+(q.g||"")+" "+(q.f||"")).trim())})};dxids=dxids.filter(function(i){return !_allN(i)});ccids=ccids.filter(function(i){return !_allN(i)});}
   var h='<div class="rxhead"><b>Suggested Rx &middot; '+esc(name||"")+'</b><button type="button" class="btn mini" data-rxclose="1">Done</button></div>';
-  h+='<div class="small muted" style="margin:4px 0 8px">From the prescription book, as printed. A suggestion only - it is not added to the order.</div>';
+  h+='<div class="small muted" style="margin:4px 0 8px">From the prescription book, as printed. A suggestion only - it is not added to the order.</div>';   if(_shk)h+='<div class="small" style="color:#a3341f;margin:0 0 8px">Nitrates are hidden for this case: the systolic BP is under 100 mmHg or shock is present.</div>';
   if(!dxids.length&&!ccids.length)h+='<div class="small muted">No suggested prescriptions for this yet.</div>';
   if(dxids.length){h+='<div class="lbl">For this diagnosis</div>'+dxids.map(rxCardHTML).join("")}
   if(ccids.length){h+='<div class="lbl" style="margin-top:10px">Wider list for this complaint</div>'+ccids.map(rxCardHTML).join("")}
@@ -6578,7 +6600,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v99g";(function(){
+<script>var APPV="v99h";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
