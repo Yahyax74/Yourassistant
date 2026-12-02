@@ -6152,7 +6152,7 @@ function calcScore(c){
   (c.f||[]).forEach(function(x){if(x.k&&v[x.k])s+=x.p});
   var miss=false;
   (c.s||[]).forEach(function(x){if(v[x.k]===undefined||v[x.k]===""){miss=true}else s+=parseFloat(v[x.k])});
-  if(miss)return null;
+  if(miss)return null;   (c.n||[]).forEach(function(x){if(x.p&&x.k){if(v[x.k]===undefined||v[x.k]===""){miss=true}else s+=parseFloat(v[x.k])}});   if(miss)return null;   var _any=false;   (c.f||[]).forEach(function(x){if(x.k&&v[x.k])_any=true});   (c.s||[]).forEach(function(x){if(v[x.k]!==undefined&&v[x.k]!=="")_any=true});   (c.n||[]).forEach(function(x){if(x.p&&x.k&&v[x.k]!==undefined&&v[x.k]!=="")_any=true});   if(c.f&&c.f.length&&!_any)return null;
   return s;
 }
 function calcText(c){
@@ -6206,7 +6206,7 @@ function calcResHTML(c,s){
   var ch=calcCheck(c),out="";
   if(ch.block)return '<div class="small" style="color:#b3261e">'+esc(ch.block)+'</div>';
   if(ch.soft)out+='<div class="small" style="color:#8a5a00;margin-bottom:6px">'+esc(ch.soft)+'</div>';
-  if(s===null)return out+'<div class="small muted">Fill in all fields.</div>';
+  if(s===null){var _t=false;(c.f||[]).forEach(function(x){if(x.k&&CS.v[x.k])_t=true});(c.s||[]).forEach(function(x){if(CS.v[x.k]!==undefined&&CS.v[x.k]!=="")_t=true});(c.n||[]).forEach(function(x){if(x.p&&x.k&&CS.v[x.k]!==undefined&&CS.v[x.k]!=="")_t=true});var _ck=!!(c.f&&c.f.length&&!_t);return out+'<div class="small muted">'+(_ck?'Nothing ticked yet - tick the items that apply.':'Fill in all fields.')+'</div>';}
   var f=calcFmt(c,s);
   out+='<div class="big2">'+esc(f.t)+(f.u?'<span style="font-size:.5em;opacity:.75"> '+esc(f.u)+'</span>':"")+(!c.nomax&&c.max?'<span> / '+c.max+'</span>':"")+'</div><div>'+esc(c.band(s))+'</div>';
   if(c.work){var w=c.work(s);if(w)out+='<div class="small muted" style="margin-top:6px">'+esc(w)+'</div>'}
@@ -6300,8 +6300,9 @@ function cxlMake(rec){
   (rec.inputs||[]).forEach(function(i){
     if(i.kind==="yesno")f.push({k:i.id,t:i.label+(i.note?" ("+i.note+")":""),p:i.points||0});
     else if(i.kind==="select")s.push({k:i.id,t:i.label+(i.note?" ("+i.note+")":""),o:i.options.map(function(o){return [o.label,o.points]})});
+    else if(i.kind==="number")n.push({k:i.id,t:i.label+(i.note?" ("+i.note+")":""),p:1,lo:i.min,hi:i.max});
   });
-  var c={id:rec.id,name:rec.name,use:(rec.output&&rec.output.label)||rec.name,f:f,s:s,max:cxlMax(rec),src:cxlSrc(rec),lbrec:rec,
+  var c={id:rec.id,name:rec.name,use:(rec.output&&rec.output.label)||rec.name,f:f,s:s,n:n,max:cxlMax(rec),src:cxlSrc(rec),lbrec:rec,
     note:[rec.note,rec.output&&rec.output.note,rec.output&&rec.output.partial,rec.output&&rec.output.gap,rec.output&&rec.output.adp,rec.output&&rec.output.action,rec.output&&rec.output.advice].filter(Boolean).join(" ")};
   c.band=function(sc){return cxlBand(rec,sc)};
   if(rec.status==="needs_source")c.ns=1;
@@ -6577,7 +6578,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v99f";(function(){
+<script>var APPV="v99g";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
