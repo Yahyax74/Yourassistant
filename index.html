@@ -3207,7 +3207,7 @@ function hoBuild(c,sel,note){
   function put(k,v){if(v!==undefined&&v!==""&&!(Array.isArray(v)&&!v.length)&&!(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length))o[k]=v}
   if(on("tag"))put("tag",c.tag);
   if(on("date"))put("date",c.date);
-  if(on("basics")){put("age",c.age);put("sex",c.sex);put("setting",c.setting)}
+  if(on("basics")){put("age",c.age);if(c.au&&c.au!=="Years"&&c.ar!==undefined&&c.ar!==""){put("au",c.au);put("ar",c.ar)}put("sex",c.sex);put("setting",c.setting)}
   if(on("cc")){put("cc",c.cc);put("ccOther",c.ccOther);put("dn",c.dn);put("du",c.du)}
   if(on("hist")){
     put("hs",c.hs);put("pm",c.pm);put("ps",c.ps);put("meds",c.meds);put("fh",c.fh);put("fht",c.fht);
@@ -3261,7 +3261,8 @@ function hoDecode(t){
 function hoClean(o){
   if(!o||o.app!=="wardlog-handover")return null;
   var c={};
-  ["age","sex","setting","cc","ccOther","dn","du","fh","ru","dx","fdx","meds","fht","tag","outcome"].forEach(function(k){if(typeof o[k]==="string"||typeof o[k]==="number")c[k]=String(o[k]).slice(0,200)});
+  ["age","sex","setting","cc","ccOther","dn","du","fh","ru","dx","fdx","meds","fht","tag","outcome","au","ar"].forEach(function(k){if(typeof o[k]==="string"||typeof o[k]==="number")c[k]=String(o[k]).slice(0,200)});
+  if(c.au!==undefined||c.ar!==undefined){var arn=parseFloat(c.ar);if((c.au!=="Days"&&c.au!=="Months")||!(arn>=0)){delete c.au;delete c.ar}else c.age=String(Math.round(arn/(c.au==="Days"?365:12)*10000)/10000)}
   ["pl","pi","notes","note","lp"].forEach(function(k){if(typeof o[k]==="string")c[k]=o[k].slice(0,1500)});
   ["hs","pm","ps","pcs","v","qa"].forEach(function(k){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))c[k]=JSON.parse(JSON.stringify(o[k]))});
   var cu={};
@@ -6566,7 +6567,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v97";(function(){
+<script>var APPV="v98";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
