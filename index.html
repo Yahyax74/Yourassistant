@@ -3513,8 +3513,8 @@ function renderAdd0(){
     '<div><label>Date</label><input type="date" data-f="date" value="'+esc(d.date)+'"></div></div>'+
     '<div style="margin-top:10px"><label>Tags</label><input data-f="tags" value="'+esc(d.tags||"")+'" placeholder="teaching, M&amp;M, for presentation" autocomplete="off"></div>'+
     '<p class="hint">No patient names or file numbers. Use a bed number or your own code.</p>'+
-    '<div class="grid2" style="margin-top:10px"><div><label>Age</label><input type="number" inputmode="decimal" step="any" min="0" data-f="age" value="'+esc(d.age)+'" placeholder="years (e.g. 0.5)"></div>'+
-    '<div><label>Sex</label>'+seg("sex",["M","F"],d.sex)+'</div></div>'+
+    '<div class="grid2" style="margin-top:10px"><div><label>Age</label><input type="number" inputmode="decimal" step="any" min="0" data-f="agein" value="'+esc(ageField(d))+'" placeholder="'+ageUnitHint(d.au)+'"></div>'+
+    '<div><label>Sex</label>'+seg("sex",["M","F"],d.sex)+'</div></div>'+'<div style="margin-top:8px"><div class="lbl" style="margin-top:0">Age unit</div>'+seg("au",["Days","Months","Years"],d.au||"Years")+'</div>'+
     '<label>Setting (where you saw the patient)</label>'+seg("setting",SETTINGS,d.setting)+
   '</div>'+
   sec("cc","t-cc","Chief complaint",
@@ -3649,11 +3649,11 @@ var VITS=[["hr","HR","HR"],["sbp","SBP","SBP"],["dbp","DBP","DBP"],["rr","RR","R
 function vitRange(age){
   var a=parseFloat(age);
   if(isNaN(a)||a>=16)return null;
-  if(a<1)return {hr:[100,160],rr:[30,a<0.0767?60:40],sl:70,sh:90,dl:30,dh:65};
-  if(a<2)return {hr:[90,150],rr:[24,35],sl:80,sh:95,dl:35,dh:70};
-  if(a<5)return {hr:[80,140],rr:[22,30],sl:80,sh:100,dl:40,dh:80};
-  if(a<12)return {hr:[70,120],rr:[18,25],sl:90,sh:110,dl:45,dh:85};
-  return {hr:[60,100],rr:[12,20],sl:100,sh:120,dl:50,dh:90};
+  if(a<1)return {hr:[110,160],rr:[30,a<0.0768?60:40],sl:70,sh:90,dl:47,dh:65};
+  if(a<2)return {hr:[100,150],rr:[25,35],sl:80,sh:95,dl:53,dh:70};
+  if(a<5)return {hr:[95,140],rr:[25,30],sl:80,sh:100,dl:53,dh:80};
+  if(a<12)return {hr:[80,120],rr:[20,25],sl:90,sh:110,dl:60,dh:85};
+  return {hr:[60,100],rr:[15,20],sl:100,sh:120,dl:67,dh:90};
 }
 function vitAbn(k,v,age,unit){
   var n=parseFloat(v); if(isNaN(n))return false;
@@ -4250,7 +4250,7 @@ function vitSum(c){
 function sumText(c){
   var L=[], g=GUIDE[c.cc], cc=ccLabel(c), age=String(c.age==null?"":c.age).trim();
   var sx=c.sex==="M"?"male":(c.sex==="F"?"female":"");
-  var ageS=ageSum(age), art=(ageS&&/^(8|11|18)/.test(ageS))?"An":"A";
+  var ageS=(c.au==="Days"&&c.ar&&c.age)?c.ar+"-day-old":ageSum(age), art=(ageS&&/^(8|11|18)/.test(ageS))?"An":"A";
   var who=(ageS?ageS+" ":"")+(sx?sx+" ":"")+"patient";
   var where={"ER":"presented to the ER","Ward":"was seen in the ward","Clinic":"presented to the clinic","On-call":"was seen on call"}[c.setting]||"was seen";
   var dur=durText(c), first=art+" "+who+" "+where;
@@ -4353,8 +4353,17 @@ function updGaps(){
 }
 function updSum(){updGaps();var el=$("#sumtext");if(el)el.textContent=sumText(draft);var f=$("#fsumtext");if(f)f.textContent=finalText(draft)}
 /* ---------- age, vitals helpers ---------- */
-function ageLabel(a){var n=parseFloat(a);if(isNaN(n))return "";if(n<1){var m=Math.round(n*12);return m+(m===1?" month":" months")}return (n%1?n.toFixed(1):String(n))+" y"}
-function ageSum(a){var n=parseFloat(a);if(isNaN(n))return "";if(n<1)return Math.round(n*12)+"-month-old";return (n%1?n.toFixed(1):String(n))+"-year-old"}
+function ageUnitHint(u){return u==="Days"?"days (0 to 28)":u==="Months"?"months (1 to 23)":"years (2 or more)"}
+function ageField(d){return (d.au&&d.au!=="Years"&&d.ar!==undefined&&d.ar!=="")?d.ar:(d.age==null?"":d.age)}
+function ageSet(raw){
+  var n=parseFloat(raw), u=draft.au||"Years";
+  draft.ar=String(raw==null?"":raw);
+  if(isNaN(n)||n<0){draft.age="";return}
+  draft.age=u==="Days"?String(Math.round(n/365*10000)/10000):u==="Months"?String(Math.round(n/12*10000)/10000):String(raw);
+}
+function ageShow(c){var u=c.au;if(c.ar!==undefined&&c.ar!==""&&c.age){if(u==="Days")return c.ar+" d";if(u==="Months")return c.ar+" mo"}return c.age?c.age+"y":""}
+function ageLabel(a){var n=parseFloat(a);if(isNaN(n))return "";if(n<0.0833)return Math.round(n*365)+" days";if(n<1){var m=Math.round(n*12);return m+(m===1?" month":" months")}return (n%1?n.toFixed(1):String(n))+" y"}
+function ageSum(a){var n=parseFloat(a);if(isNaN(n))return "";if(n<0.0833)return Math.round(n*365)+"-day-old";if(n<1)return Math.round(n*12)+"-month-old";return (n%1?n.toFixed(1):String(n))+"-year-old"}
 function vitHint(a){
   var n=parseFloat(a), r=vitRange(a);
   var who=r?("a child ("+ageLabel(a)+")"):(isNaN(n)?"an adult (add the age to switch to child ranges)":"an adult");
@@ -4562,7 +4571,7 @@ function renderList(){
   var list=filtered(), el=$("#clist");
   if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match.":"No cases yet. Add your first one from New case.")+'</div>';return}
   el.innerHTML=list.map(function(c){
-    var meta2=[c.age?c.age+"y":"",c.sex,c.setting].filter(Boolean).join(" · "), st=gstats(c), q=qaText(c), pills="";
+    var meta2=[ageShow(c),c.sex,c.setting].filter(Boolean).join(" · "), st=gstats(c), q=qaText(c), pills="";
     String(c.tags||"").split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,4).forEach(function(t){pills+='<span class="pill">#'+esc(t)+'</span>'});
     if(c.role)pills+='<span class="pill acc">'+esc(c.role)+'</span>';if(c.sv&&c.role!=="Observed")pills+='<span class="pill">'+esc(c.sv)+'</span>';
     pills+='<span class="pill">'+esc(meta2)+'</span>';
@@ -4985,7 +4994,7 @@ function lbPrint(){
 }
 /* ---------- Logbook handover (read-only view for a supervisor) ---------- */
 var LBH_G=[["req","Requirements and progress"],["cases","Cases: de-identified summary"],["date","Case date"],["tag","Case code"],["role","Role"],["sv","Supervision"],["sn","Supervisor name"],["rn","Rotation or place"],["ln","Logbook note"]];
-function lbhSummary(c){return [c.age?c.age+"-year-old":"",c.sex==="M"?"male":c.sex==="F"?"female":"",c.setting?"("+c.setting+")":"",ccLabel(c)?"with "+ccLabel(c):"",c.fdx||c.dx?"Diagnosis: "+(c.fdx||c.dx):""].filter(Boolean).join(" ")}
+function lbhSummary(c){return [(c.au==="Days"&&c.ar&&c.age)?c.ar+"-day-old":c.age?ageSum(c.age):"",c.sex==="M"?"male":c.sex==="F"?"female":"",c.setting?"("+c.setting+")":"",ccLabel(c)?"with "+ccLabel(c):"",c.fdx||c.dx?"Diagnosis: "+(c.fdx||c.dx):""].filter(Boolean).join(" ")}
 function lbhBuild(l,sel){
   var o={app:"wardlog-logbook",v:1,name:l.name,inc:[]},idx={},cs=[];
   if(l.place)o.place=l.place;if(l.start)o.start=l.start;if(l.end)o.end=l.end;
@@ -5132,7 +5141,8 @@ function lbMerge(data){
 /* ---------- events ---------- */
 document.addEventListener("input",function(e){
   var t=e.target;
-  if(t.dataset&&t.dataset.f){draft[t.dataset.f]=t.value;if(t.id==="dnnum")syncDur();if(t.dataset.f==="age")refreshVits();return}
+  if(t.dataset&&t.dataset.f==="agein"){ageSet(t.value);refreshVits();return}
+   if(t.dataset&&t.dataset.f){draft[t.dataset.f]=t.value;if(t.id==="dnnum")syncDur();if(t.dataset.f==="age")refreshVits();return}
   if(t.dataset&&t.dataset.ddx!==undefined){draft.ddx[parseInt(t.dataset.ddx,10)]=t.value;return}
   if(t.id==="dnrange"){var rv=parseInt(t.value,10);draft.dn=rv>0?String(rv):"";var nn=$("#dnnum");if(nn)nn.value=draft.dn;return}
   if(t.dataset&&t.dataset.vit){
@@ -5218,6 +5228,7 @@ document.addEventListener("click",function(e){
     if(name==="status"){var ow2=$("#outwrap");if(ow2)ow2.classList.toggle("hide",draft.status!=="Closed");var fx2=$("#fdxwrap");if(fx2)fx2.classList.toggle("hide",draft.status!=="Closed")}
     if(name==="fh"){var fw=$("#fhwrap");if(fw)fw.classList.toggle("hide",draft.fh!=="Present")}
     if(name==="du")syncDur();
+    if(name==="au"){var ai=document.querySelector("[data-f=agein]");if(ai){ageSet(ai.value);ai.placeholder=ageUnitHint(draft.au);refreshVits()}}
     if(name==="ru"&&prevv!==draft.ru)switchRU(prevv);
     return;
   }
@@ -6555,7 +6566,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="v96";(function(){
+<script>var APPV="v97";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
