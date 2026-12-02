@@ -4052,7 +4052,7 @@ function cpSumLines(c,part){
     var pos=[];
     if(part==="H")(CP2.NUM||[]).forEach(function(n){if(n.where==="H:"+g&&n.sum){var nv=n.date?((c.v||{})[n.k]||null):cpNum(c,n.k);if(nv!==null&&nv!=="")pos.push(n.sum.replace("{}",nv))}});
     cpSection(g,list).forEach(function(x){
-      if(cpPres(c,x.id)&&x.phrase_pos)pos.push(x.phrase_pos);
+      if(cpPres(c,x.id)&&x.phrase_pos&&!x.hs)pos.push(x.phrase_pos);
     });
     var cuo=(c.cu||{})[(part==="H"?"cpH":"XC")+groups.indexOf(g)]||{};
     Object.keys(cuo).forEach(function(t){pos.push((cuo[t]===2?"no ":"")+lc(t))});
@@ -4062,10 +4062,33 @@ function cpSumLines(c,part){
   if(part==="E"){(CP2.NUM||[]).forEach(function(n){if((n.where==="V"||n.where==="T")&&n.sum){var raw=(c.v||{})[n.k];if(raw!==undefined&&raw!==""&&(n.date||cpNum(c,n.k)!==null))parts.unshift(n.sum.replace("{}",raw)+".")}});var PR=cpPair();if(PR){var r=cpNum(c,PR.r),l=cpNum(c,PR.l);if(r!==null&&l!==null)parts.unshift(PR.sum.replace("{r}",r).replace("{l}",l))}}
   return {parts:parts,negs:negs};
 }
+function cpNegP(x){var n=String(x.phrase_neg||"").trim();if(n)return n;var p=String(x.phrase_pos||"").trim();if(!p)return "";var w1=p.split(" ")[0], rest=p.slice(w1.length);
+  if(/^(on|is|was|has|had|are|were)$/i.test(w1))return "not "+p;
+  if(/^(radiates|worsens|spreads|relieves|eases|improves|occurs|starts|comes|triggers|wakes|lasts|settles|varies|increases|gets|changes|follows|causes|affects|responds|moves|travels)$/i.test(w1))return "does not "+(w1==="goes"?"go":w1.toLowerCase().replace(/s$/,""))+rest;
+  if(/^goes$/i.test(w1))return "does not go"+rest;
+  return "no "+p}
+function cpJoinNeg(a){var o=[],run=[];function fl(){if(run.length){var r=run.map(function(x,i){return i?x.slice(3):x});o.push(r.length>1?r.slice(0,-1).join(", ")+" or "+r[r.length-1]:r[0]);run=[]}}
+  a.forEach(function(x){if(/^no /.test(x))run.push(x);else{fl();o.push(x)}});fl();return o.join("; ")}
+function cpRfIds(w,o){if(!w)return o;if(typeof w==="string"){o.push(w);return o}if(Array.isArray(w)){w.forEach(function(x){cpRfIds(x,o)});return o}["any","all","not"].forEach(function(k){if(w[k])cpRfIds(w[k],o)});return o}
+function cpTiers(c){
+  var t1=[],t2=[],seen={},byId={};
+  CP2.H.concat(CP2.E).forEach(function(x){byId[x.id]=x});
+  var names=[oneLine(c.dx||"")].concat((c.ddx||[]).map(oneLine)).filter(Boolean).map(function(s){return s.toLowerCase()});
+  var cand=[];
+  names.forEach(function(nm,ni){var d=(CP2.DX||[]).filter(function(x){return String(x.name||"").toLowerCase()===nm})[0];if(!d)return;
+    (d.for||[]).forEach(function(f){if(f.w>=2)cand.push({id:f.id,w:f.w,r:ni})})});
+  cand.sort(function(a,b){return a.r-b.r||b.w-a.w});
+  cand.forEach(function(f){var x=byId[f.id];if(!x||x.hs||seen[f.id]||t1.length>=4)return;if(!cpAbs(c,f.id))return;var ph=cpNegP(x);if(!ph)return;seen[f.id]=1;t1.push({x:x,ph:ph})});
+  var ids=[];(CP2.RF||[]).forEach(function(r){cpRfIds(r.when,ids)});
+  ids.forEach(function(id){var x=byId[id];if(!x||x.hs||seen[id])return;if(!cpAbs(c,id))return;var ph=cpNegP(x);if(!ph)return;seen[id]=1;t2.push({x:x,ph:ph})});
+  return {t1:t1,t2:t2};
+}
 function cpSumText(c,part){
-  var o=cpSumLines(c,part), out=[];
+  var o=cpSumLines(c,part), out=[], T=cpTiers(c), inE=function(x){return CP2.E.indexOf(x)>-1};
   if(o.parts.length)out.push((part==="H"?"History: ":"Examination and tests: ")+o.parts.join(" "));
-  if(o.negs.length)out.push("Pertinent negatives: "+o.negs.join(", ")+".");
+  var n1=T.t1.filter(function(e){return (part==="E")===inE(e.x)}).map(function(e){return e.ph});
+  if(n1.length)out.push("Pertinent negatives: "+cpJoinNeg(n1)+".");
+  if(part==="E"&&T.t2.length){var s=T.t2.slice(0,6).map(function(e){return e.ph});out.push("Red-flag screen negative: "+s.join(", ")+(T.t2.length>6?", and others":"")+".")}
   return out;
 }
 
@@ -6653,7 +6676,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.0";(function(){
+<script>var APPV="2.1.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
