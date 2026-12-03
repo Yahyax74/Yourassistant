@@ -54,6 +54,13 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .cpch .chip.neg::before{content:"Not: "}
 .bk{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z%27/%3E%3Cpath d=%27M4 21V5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z%27/%3E%3Cpath d=%27M4 21V5%27/%3E%3C/svg%3E") center/contain no-repeat}
 #ccres .row{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#ccres .row .btn{width:100%;margin:0;white-space:nowrap;font-size:13px;padding:11px 6px;min-height:44px}#ccres .row .btn:only-child{grid-column:1/3}
+/* 2.1.11 history chips */
+.blk{display:flex;flex-wrap:wrap;overflow:visible;gap:6px;padding:2px 0 8px;-webkit-mask-image:none!important;mask-image:none!important}
+.blk .chip{white-space:normal;text-align:start;min-height:40px}
+.chips .chip{min-height:40px}
+.chip.neg{border-width:2px;font-weight:600;background:transparent!important;color:var(--bad)!important;border-color:var(--bad)!important}
+.chip.neg::before{content:"\2715  no "!important}
+.chips .cpch .chip.neg::before,.cpch .chip.neg::before{content:"\2715  Not: "!important}
 </style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -3036,14 +3043,14 @@ document.addEventListener("click",function(e){
   if(!b){var w=e.target.closest&&e.target.closest("[data-act=wipe]");if(w)SAFE.snap("before delete-all",true,true);return}
   var a=b.dataset.sact;
   if(a==="resume"){var sd=SAFE.getDraft();if(sd){draft=Object.assign(blank(),sd.draft);plAlias(draft);ccq="";openGroup="";setTab("add")}hideNotice()}
-  else if(a==="discard"){SAFE.clearDraft();hideNotice()}
+  else if(a==="discard"){if(!cfm("disc","Discard this draft?","This cannot be undone.","Discard",function(){b.click()}))return;SAFE.clearDraft();hideNotice()}
   else if(a==="askpersist"){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(){renderBk()})}
   else if(a==="hide")hideNotice();
   else if(a==="snaprestore"){
     var t=parseInt(b.dataset.t,10);
     SAFE.list().then(function(l){
       var s=l.find(function(x){return x.t===t});if(!s)return;
-      if(cases.length&&!confirm("Replace the "+cases.length+" cases now on this phone with the safety copy from "+fmtWhen(s.t)+" ("+s.n+" cases)? The current list is saved first."))return;
+      if(cases.length&&!cfm("snap"+t,"Replace your cases?","Replace the "+cases.length+" cases on this phone with the safety copy from "+fmtWhen(s.t)+" ("+s.n+" cases)? The current list is saved first.","Replace",function(){b.click()}))return;
       SAFE.snap("before restore",true,true).then(function(){
         try{cases=JSON.parse(s.data)}catch(x){toast("Safety copy is damaged");return}
         cases.forEach(function(c){try{migrateCase(c);mergeIds(c)}catch(x){}});
@@ -3370,12 +3377,29 @@ function hoPreview(c){
   if((c.rd||[]).length)extra+='<h2 style="margin-top:12px">Reading list</h2><div class="sumtext">'+c.rd.map(function(r){return esc(r.t)}).join("<br>")+'</div>';
   if(c.notes)extra+='<h2 style="margin-top:12px">Notes</h2><div class="sumtext" style="white-space:pre-wrap">'+esc(c.notes)+'</div>';
   hoSheet('<div class="sheethead"><b>Case from a colleague</b><button class="btn mini" data-xact="hocancel">Cancel</button></div><div class="sheetbody">'+
-   (isStandalone()?'':'<div class="card" style="background:var(--acc-soft)"><h2>Using the installed app?</h2><p class="small" style="margin:0 0 8px">To add this case: copy the link, open YourLog, Backup > Receive a handover, paste it. Or scan the QR code in the app.</p><button class="btn s mini" data-xact="hocopyraw">Copy link</button></div>')+
+   (isStandalone()?'':'<div class="card" style="background:var(--acc-soft)"><h2>Using the installed app?</h2><p class="small" style="margin:0 0 8px">To add this case: copy the link, open YourLog, Settings > Receive a handover, paste it. Or scan the QR code in the app.</p><button class="btn s mini" data-xact="hocopyraw">Copy link</button></div>')+
    '<div class="card"><h2>Included</h2><div class="chips">'+((c.inc||[]).length?c.inc.map(function(n){return '<span class="chip sm">'+esc(n)+'</span>'}).join(""):'<span class="small muted">Not stated</span>')+'</div></div>'+
    '<div class="card"><h2>Preview</h2>'+extra+'<div class="sumtext" style="white-space:pre-wrap;margin-top:'+(extra?'8':'0')+'px">'+esc(txt)+'</div>'+(c.note?'<h2 style="margin-top:12px">Handover note</h2><div class="sumtext">'+esc(c.note)+'</div>':"")+
    '<p class="hint">Nothing is saved until you press Add. Check that the text contains no patient name or number.</p></div>'+
    '<div class="card"><label>Bed / code for your list</label><input id="ho-tag" value="'+esc(c.tag||"")+'" placeholder="e.g. B12" autocomplete="off"><button class="btn" data-xact="hoadd" style="width:100%;margin-top:10px">Add to my cases</button></div></div>');
   window._hoIn=c;
+}
+function cfm(key,title,msg,ok,fn){
+  if(window._cfok===key){window._cfok=null;return true}
+  appChoice(title,msg,[ok,"Cancel"],function(i){if(i===0){window._cfok=key;try{fn()}finally{window._cfok=null}}});
+  return false;
+}
+function appField(o,cb){
+  var sh=document.getElementById("fsheet");
+  if(!sh){sh=document.createElement("div");sh.id="fsheet";sh.className="sheet hide";sh.style.zIndex=60;document.body.appendChild(sh)}
+  sh.innerHTML='<div class="sheethead"><b>'+esc(o.title)+'</b></div><div class="sheetbody"><div class="card">'+(o.body?'<p class="small" style="margin-top:0">'+esc(o.body)+'</p>':'')+(o.label?'<label>'+esc(o.label)+'</label>':'')+'<input type="text" id="fsin" autocomplete="off" autocapitalize="off" placeholder="'+esc(o.ph||"")+'"><p class="small" id="fserr" style="color:var(--bad);margin:6px 0 0"></p><div class="stack" style="margin-top:10px"><button class="btn" id="fsok"'+(o.need?' disabled':'')+'>'+esc(o.ok)+'</button><button class="btn s" id="fscn">Cancel</button></div></div></div>';
+  sh.classList.remove("hide");document.body.style.overflow="hidden";
+  var inp=sh.querySelector("#fsin"),ok=sh.querySelector("#fsok"),er=sh.querySelector("#fserr");
+  function done(){sh.classList.add("hide");document.body.style.overflow=""}
+  inp.oninput=function(){er.textContent="";if(o.need)ok.disabled=inp.value.trim()!==o.need};
+  sh.querySelector("#fscn").onclick=done;
+  ok.onclick=function(){var v=inp.value.trim();if(o.need&&v!==o.need)return;var m=o.check?o.check(v):"";if(m){er.textContent=m;return}if(!o.need&&!v){er.textContent="Type a name first.";return}done();cb(v)};
+  setTimeout(function(){try{inp.focus()}catch(e){}},50);
 }
 function appChoice(title,msg,btns,cb){
   var sh=document.getElementById("chsheet");
@@ -3514,7 +3538,7 @@ document.addEventListener("click",function(e){
   else if(a==="scclose")scanClose();
   else if(a==="scphoto"){var f=document.getElementById("scfile");if(f)f.click()}
   else if(a==="scpaste"){scanClose();setTab("bk");setTimeout(function(){var t=$("#ho-paste");if(t)t.focus()},100)}
-  else if(a==="hocopyraw"){copyText(window._hoRaw||"").then(function(ok){toast(ok?"Link copied. Open the app and paste it in Backup > Receive a handover":"Copy failed")})}
+  else if(a==="hocopyraw"){copyText(window._hoRaw||"").then(function(ok){toast(ok?"Link copied. Open the app and paste it in Settings > Receive a handover":"Copy failed")})}
 });
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="scfile"){scanPhoto(e.target.files&&e.target.files[0]);e.target.value=""}});
 function isStandalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}
@@ -5067,7 +5091,7 @@ function saveCase(){
   if(d.status!=="Closed")d.outcome="";
   if(!d.cc&&!d.dx){toast("Pick a chief complaint or enter a diagnosis");return}
   if(d.cc==="Other"&&!d.ccOther&&!d.dx){toast("Type the complaint");return}
-  var rk=hoRisk(d);if(rk.length&&!confirm("Check before saving:\n"+rk.join("\n")+"\n\nSave anyway?"))return;
+  var rk=hoRisk(d);if(rk.length&&!cfm("save","Check before saving",rk.join(". ")+".","Save anyway",saveCase))return;
   if(wasEdit){
     var i=cases.findIndex(function(c){return c.id===d.id});
     if(i>-1){var old=cases[i];cases[i]=Object.assign({},d,{created:old.created,updated:Date.now(),rd:(old.rd||[])})}
@@ -5117,10 +5141,10 @@ function caseView(id){
 function deleteCase(){
   if(!draft.id)return;
   var wh=lbNames(draft).join(", ");
-  if(!confirm((wh?"This case counts in: "+wh+". Deleting it removes it from those counts.\n\n":"")+"Delete this case? You can bring it back from Backup > Recently deleted for 30 days."))return;
+  if(!cfm("delcase","Delete this case?",(wh?"This case counts in: "+wh+". ":"")+"You can bring it back from Settings > Recently deleted for 30 days.","Delete",deleteCase))return;
   var gone=cases.find(function(c){return c.id===draft.id});if(gone)SAFE.toTrash(gone);
   cases=cases.filter(function(c){return c.id!==draft.id});
-  persist(); updateCount(); SAFE.clearDraft(); draft=blank(); toast("Deleted (see Backup > Recently deleted)"); setTab("cases");
+  persist(); updateCount(); SAFE.clearDraft(); draft=blank(); toast("Deleted. See Settings > Recently deleted"); setTab("cases");
 }
 function toggleStatus(id){
   var c=cases.find(function(x){return x.id===id}); if(!c)return;
@@ -5171,8 +5195,8 @@ function importFile(file){
     });
     if(!nNew&&!nUpd){if(lbn){toast("Logbooks merged");renderBk();renderLog();return}toast(nBad&&!nSame?"No usable cases in that file":"Nothing new to add");return}
     var msg="Backup file: "+arr.length+" cases.\n"+nNew+" new, "+nUpd+" newer than yours, "+nSame+" already here"+(nBad?", "+nBad+" unreadable":"")+".\nAdd the new ones and replace the newer ones? Your current list is saved first.";
-    if(!confirm(msg))return;
-    SAFE.snap("before import",true,true).then(function(){
+    appChoice("Import backup",msg.replace(/\n/g," "),["Import","Cancel"],function(i){if(i===0)impGo()});return;
+    function impGo(){SAFE.snap("before import",true,true).then(function(){
       plan.forEach(function(p){
         var n=Object.assign(blank(),p.c);
         if(!n.id)n.id=uid();
@@ -5182,7 +5206,7 @@ function importFile(file){
       });
       persist(); updateCount(); renderBk();
       toast("Imported "+nNew+" new, "+nUpd+" updated"+(lbn?", logbooks merged":""));renderLog();
-    });
+    })}
   };
   r.readAsText(file);
 }
@@ -5270,7 +5294,7 @@ function lbListHTML(){
   return h+'<button type="button" class="btn s" data-lb="new" style="width:100%;margin-top:8px">New logbook</button></div>';
 }
 /* detail sheet */
-function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!confirm("Delete the logbook \""+lg.name+"\" and its requirements? Your cases are not deleted. Archiving keeps everything instead."))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});lbSave();toast("Logbook deleted");return true}
+function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!cfm("dellb"+id,"Delete this logbook?","The cases stay; only this list is removed.","Delete",function(){if(lbDelete(id)){lbClose();renderLog()}}))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});lbSave();toast("Logbook deleted");return true}
 function lbSheet(){var sh=document.getElementById("lbsheet");if(!sh){sh=document.createElement("div");sh.id="lbsheet";sh.className="sheet hide";document.body.appendChild(sh)}return sh}
 function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";renderLog()}
 function lbField(id,label,val,type){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"></label>'}
@@ -5433,7 +5457,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-lb]");if(!b)return;
   var a=b.dataset.lb,l=b.dataset.l,r=b.dataset.r,lg=lbById(lbS.id),rq=r&&LB.reqs.find(function(x){return x.id===r});
   if(a==="ctog"||a==="creq"){lbCaseAct(a,l,r);return}
-  if(a==="new"){var nm=prompt("Logbook name (for example: Internal Medicine)");if(nm&&nm.trim()){var o={id:uid(),name:nm.trim().slice(0,80),place:"",start:"",end:"",archived:false,created:Date.now(),updated:Date.now()};LB.logbooks.push(o);lbSave();lbOpenSheet(o.id)}return}
+  if(a==="new"){appField({title:"New logbook",ph:"Name, e.g. Cardiology rotation",ok:"Create",check:function(v){return LB.logbooks.some(function(x){return (x.name||"").trim().toLowerCase()===v.toLowerCase()})?"You already have a logbook with this name.":""}},function(nm){var o={id:uid(),name:nm.slice(0,80),place:"",start:"",end:"",archived:false,created:Date.now(),updated:Date.now()};LB.logbooks.push(o);lbSave();lbOpenSheet(o.id)});return}
   if(a==="open"){lbOpenSheet(l);return}
   if(a==="dellist"){if(lbDelete(l))renderLog();return}
   if(a==="close"){lbClose();return}
@@ -5453,7 +5477,7 @@ document.addEventListener("click",function(e){
   else if(a==="rqopen"){lbS.open=lbS.open===r?"":r}
   else if(a==="editrq"){lbS.edit=r}
   else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);lbSave();lbS.edit=""}
-  else if(a==="delrq"&&rq){var n=lbLinked(rq.lb,rq.id).length;if(!confirm("Delete \""+rq.title+"\"?"+(n?" "+n+" counted case"+(n===1?"":"s")+" will stay in your log but stop counting here.":"")))return;LB.reqs=LB.reqs.filter(function(x){return x.id!==rq.id});cases.forEach(function(c){if((c.lbk||[]).some(function(k){return k.r===rq.id})){c.lbk=c.lbk.filter(function(k){return k.r!==rq.id});if(!c.lbk.some(function(k){return k.l===rq.lb}))c.lbk.push({l:rq.lb,r:"",t:Date.now()});c.updated=Date.now()}});persist();lbSave();lbS.edit=""}
+  else if(a==="delrq"&&rq){var n=lbLinked(rq.lb,rq.id).length;if(!cfm("delrq"+rq.id,"Delete this requirement?",rq.title+(n?". "+n+" counted case"+(n===1?"":"s")+" will stay in your log but stop counting here.":"."),"Delete",function(){b.click()}))return;LB.reqs=LB.reqs.filter(function(x){return x.id!==rq.id});cases.forEach(function(c){if((c.lbk||[]).some(function(k){return k.r===rq.id})){c.lbk=c.lbk.filter(function(k){return k.r!==rq.id});if(!c.lbk.some(function(k){return k.l===rq.lb}))c.lbk.push({l:rq.lb,r:"",t:Date.now()});c.updated=Date.now()}});persist();lbSave();lbS.edit=""}
   else if(a==="addrq"){var t2=lbVal("nrt");if(!t2){toast("Type a title first");return}lbAddReq(t2,parseInt(lbVal("nrn"),10)||1,lbVal("nro"));lbSave()}
   else if(a==="csvprev"){var tx=document.getElementById("csvtxt").value,pr=lbCsvParse(tx);lbCsvOk=pr.ok;var pv=document.getElementById("csvprev");pv.innerHTML=(pr.ok.length||pr.bad?'<p class="small">'+pr.ok.length+' ready'+(pr.bad?', '+pr.bad+' row'+(pr.bad===1?"":"s")+' skipped (empty title, bad number or unknown type)':'')+'.</p>'+pr.ok.slice(0,8).map(function(x){return '<div class="small">'+esc(x.title)+' · '+x.target+' · '+x.type+'</div>'}).join("")+(pr.ok.length?'<button class="btn" data-lb="csvadd" style="width:100%;margin-top:6px">Import '+pr.ok.length+'</button>':''):'<p class="hint">Nothing to import.</p>');return}
   else if(a==="csvadd"){lbCsvOk.forEach(function(x){lbAddReq(x.title,x.target,x.notes,x.type)});var n2=lbCsvOk.length;lbCsvOk=[];lbSave();toast("Imported "+n2)}
@@ -5584,8 +5608,7 @@ document.addEventListener("click",function(e){
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
   else if(act==="wipe"){
-    if(confirm("Delete ALL cases from this phone? Make sure you have a backup.")&&confirm("Really delete everything?")){
-      cases=[];persist();updateCount();renderBk();toast("All cases deleted")}
+    appField({title:"Delete all cases?",body:"This deletes every case on this phone. You can bring cases back from Recently deleted for 30 days.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});cases=[];persist();updateCount();renderBk();toast("All cases deleted. See Settings > Recently deleted")})
   }
 });
 
@@ -6932,7 +6955,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.11";(function(){
+<script>var APPV="2.1.12";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
