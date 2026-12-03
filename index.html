@@ -4933,7 +4933,7 @@ function vitalsHTML(){
 function fuHTML(){
   return sec("fu","t-fu","Follow-up",'<div id="fulist"></div>'+
    '<div class="row" style="margin-top:8px"><input id="funew" placeholder="Add an update (e.g. CXR done, improving)" autocomplete="off"><button type="button" class="btn mini" data-act="fuadd">Add</button></div>'+
-   '<p class="hint">'+(draft.id?"Updates are saved to this case immediately.":"Updates are saved with the case when you press Save.")+'</p>'+
+   '<p class="hint">'+(draft.id?"Updates are saved to this case immediately.":"Saved when you press Save case.")+'</p>'+
    '<div id="outwrap" class="'+(draft.status==="Closed"?"":"hide")+'" style="margin-top:10px"><label>Outcome</label>'+seg("outcome",OUTCOMES,draft.outcome)+'</div>');
 }
 function renderFU(){
@@ -7041,7 +7041,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.21";(function(){
+<script>var APPV="2.1.22";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
