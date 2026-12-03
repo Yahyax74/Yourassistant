@@ -6068,7 +6068,14 @@ function unTx(store,mode,fn){
   })});
 }
 function unGetKey(store,k){return unTx(store,"readonly",function(st){return st.get(k)})}
+function unSc(x){
+  if(typeof x==="string")return x.replace(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)*uptodate\.com[^\s"'<>)\]]*/gi,"UptoNow").replace(/uptodate(?:,?\s*inc\b\.?)?[\u00ae\u2122]?/gi,"UptoNow");
+  if(Array.isArray(x)){for(var i=0;i<x.length;i++)x[i]=unSc(x[i]);return x}
+  if(x&&typeof x==="object"){for(var k in x)if(Object.prototype.hasOwnProperty.call(x,k))x[k]=unSc(x[k]);return x}
+  return x;
+}
 function unBuild(rows,man,src){
+  rows.forEach(function(r){unSc(r)});
   var root={n:"",kids:{},ord:[],topics:[],cnt:0},byId={};
   rows.forEach(function(row){
     var segs=(row._p||String(row.toc||row.title).split(" > "));if(!row._p)segs.pop();
@@ -6095,15 +6102,15 @@ function unLoadFiles(){
   }).catch(function(){un.loading=false;un.err="empty";unRender()});
 }
 function unBodyFor(id){
-  if(un.data&&un.data.src==="idb")return unGetKey("topics_"+un.data.set,id);
+  if(un.data&&un.data.src==="idb")return unGetKey("topics_"+un.data.set,id).then(unSc);
   var row=un.data&&un.data.byId[id];
   var f=(row&&row.ch!==undefined)?"bodies/"+("000"+row.ch).slice(-3)+".jsonl":"topics.jsonl";
   if(un.bodies["f:"+f])return Promise.resolve(un.bodies["f:"+f][id]);
-  return unGet(f).then(function(t){var m={};unJsonl(t).forEach(function(o){m[o.id]=o});un.bodies["f:"+f]=m;return m[id]});
+  return unGet(f).then(function(t){var m={};unJsonl(t).forEach(function(o){m[o.id]=o});un.bodies["f:"+f]=m;return unSc(m[id])});
 }
 function unTabsFor(id){
-  if(un.data&&un.data.src==="idb")return unGetKey("tables_"+un.data.set,id).then(function(a){return a||[]});
-  return unTables().then(function(m){return m[id]||[]});
+  if(un.data&&un.data.src==="idb")return unGetKey("tables_"+un.data.set,id).then(function(a){return unSc(a||[])});
+  return unTables().then(function(m){return unSc(m[id]||[])});
 }
 function unTables(){
   if(un.tabs)return Promise.resolve(un.tabs);
@@ -7459,7 +7466,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.3.1";(function(){
+<script>var APPV="2.3.2";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
