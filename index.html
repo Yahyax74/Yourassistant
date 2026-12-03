@@ -61,6 +61,8 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .chip.neg{border-width:2px;font-weight:600;background:transparent!important;color:var(--bad)!important;border-color:var(--bad)!important}
 .chip.neg::before{content:"\2715  no "!important}
 .chips .cpch .chip.neg::before,.cpch .chip.neg::before{content:"\2715  Not: "!important}
+.durrow .seg{flex:1;min-width:0}.durrow .seg button{padding:8px 2px;font-size:12px}
+.durrow input[type=number]{flex:0 0 64px;width:64px}
 </style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -4820,8 +4822,8 @@ function sumHTML(){return sec("sum","t-sum",'Case summary <span class="x"><butto
 function durHTML(){
   var u=DURU.indexOf(draft.du)>-1?draft.du:"Days", mx=DURMAX[u], n=parseFloat(draft.dn), sv=isNaN(n)?0:Math.min(n,mx);
   return '<div class="dur"><label for="dnnum">Duration of the complaint</label>'+
-    '<div class="durbar"><input type="range" id="dnrange" min="0" max="'+mx+'" step="1" value="'+sv+'" aria-label="Duration"><input type="number" id="dnnum" inputmode="decimal" min="0" step="any" data-f="dn" value="'+esc(draft.dn)+'" placeholder="0" aria-label="Duration number"></div>'+
-    seg("du",DURU,draft.du)+'</div>';
+    '<div class="durbar durrow"><input type="number" id="dnnum" inputmode="decimal" min="0" step="any" data-f="dn" value="'+esc(draft.dn)+'" placeholder="0" aria-label="Duration number">'+
+    seg("du",DURU,draft.du)+'</div></div>';
 }
 function fhHTML(){
   return sec("fh","t-fh","Family history",'<div id="cpfh"></div>'+seg("fh",["Present","Absent"],draft.fh)+
@@ -4932,11 +4934,13 @@ function renderCC(){
   if(s){
     var m=byUse(COMPLAINTS,u).filter(function(o){return o.x.toLowerCase().indexOf(s)>-1});
     html=m.length?'<div class="chips">'+m.map(function(o){return ccChip(o.x)}).join("")+'</div>':'<div class="small muted">No match. Use Other.</div>';
+  }else if(draft.cc&&draft.cc!=="Other"&&!window._ccch){
+    html='<div class="chips"><button type="button" class="chip grp" data-act="ccchange">Change complaint</button></div>';
   }else{
     var fr=byUse(COMPLAINTS,u).filter(function(o){return o.n>0}).slice(0,6);
     if(fr.length)html+='<div class="lbl">Frequent</div><div class="chips">'+fr.map(function(o){return ccChip(o.x)}).join("")+'</div>';
     var gs=GROUPS.map(function(g,i){var n=0;g.i.forEach(function(x){n+=u[x]||0});return {g:g,i:i,n:n}}).sort(function(a,b){return b.n-a.n||a.i-b.i});
-    html+='<div class="lbl">Groups</div><div class="chips">'+gs.map(function(o){
+    html+='<div class="lbl">Groups</div><div class="strip">'+gs.map(function(o){
       return '<button type="button" class="chip grp'+(openGroup===o.g.n?" on":"")+'" data-grp="'+esc(o.g.n)+'">'+esc(o.g.n)+' <small>'+o.g.i.length+'</small></button>'}).join("")+'</div>';
     if(openGroup){
       var g=GROUPS.filter(function(x){return x.n===openGroup})[0];
@@ -4951,13 +4955,14 @@ function selectCC(v){
   var prev=draft.cc;
   draft.cc=(draft.cc===v)?"":v;
   if(draft.cc!==prev){draft.chk=[];draft.qa={};draft.hs={};draft.cu={}}
-  openGroup="";
+  openGroup="";window._ccch=0;
   $("#ccotherwrap").classList.toggle("hide",draft.cc!=="Other");
   renderCC();
   renderGuide();
   renderFindings();
   coachApply();
   if(draft.cc==="Other"){var oi=$("#ccotherwrap input");if(oi)oi.focus()}
+  else if(draft.cc&&draft.cc!==prev){try{var _du=document.querySelector(".dur");if(_du)_du.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
 }
 var lbF="",sortBy="new";
 function filtered(){
@@ -5601,7 +5606,8 @@ document.addEventListener("click",function(e){
   else if(act==="copysum"){copyText(sumText(draft)).then(function(ok){toast(ok?"Summary copied":"Copy failed")})}
   else if(act==="fuadd")addFU();
   else if(act==="rdadd")addRD();
-  else if(act==="ccclear"){draft.cc="";draft.ccOther="";var ow=$("#ccotherwrap");ow.classList.add("hide");var oi2=ow.querySelector("input");if(oi2)oi2.value="";draft.chk=[];draft.qa={};draft.hs={};draft.cu={};renderCC();renderGuide();renderFindings()}
+  else if(act==="ccchange"){window._ccch=1;renderCC()}
+  else if(act==="ccclear"){window._ccch=0;draft.cc="";draft.ccOther="";var ow=$("#ccotherwrap");ow.classList.add("hide");var oi2=ow.querySelector("input");if(oi2)oi2.value="";draft.chk=[];draft.qa={};draft.hs={};draft.cu={};renderCC();renderGuide();renderFindings()}
   else if(act==="cancel"){SAFE.clearDraft();draft=blank();ccq="";openGroup="";setTab("cases")}
   else if(act==="del")deleteCase();
   else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
@@ -6955,7 +6961,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.12";(function(){
+<script>var APPV="2.1.13";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
