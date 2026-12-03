@@ -6081,7 +6081,9 @@ function unLoad(){
   un.loading=true;un.err="";
   unGetKey("meta","active").then(function(a){
     if(!a||!a.set||!a.info||!a.info.ok)throw new Error("noidb");
-    return unGetKey("meta","index_"+a.set).then(function(rows){if(!rows||!rows.length)throw new Error("noidb");un.data=unBuild(rows,a.info,"idb");un.data.set=a.set;un.loading=false;unRender()});
+    var ps=a.info.mode==="parts"?(a.info.loaded||[]).slice().sort(function(x,y){return x-y}):null;
+    var getRows=ps?Promise.all(ps.map(function(n){return unGetKey("meta","ix_"+a.set+"_"+n)})).then(function(l){return [].concat.apply([],l.filter(Boolean))}):unGetKey("meta","index_"+a.set);
+    return getRows.then(function(rows){if(!rows||!rows.length)throw new Error("noidb");un.data=unBuild(rows,a.info,"idb");un.data.set=a.set;un.loading=false;unRender()});
   }).catch(function(){unLoadFiles()});
 }
 function unLoadFiles(){
@@ -6145,9 +6147,17 @@ function unRender(){
   if(inSp)h+='<div class="uncrumb">'+unCrumb()+'</div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
   if(un.notice){h+='<div class="card"><p>'+esc(un.notice)+'</p></div>';un.notice=""}
-  h+='<p class="hint unfoot">'+(un.data.src==="idb"?"Data loaded"+(un.data.man&&un.data.man.updated?", last updated "+esc(new Date(un.data.man.updated).toLocaleDateString()):"")+". ":"")+'<button type="button" class="unlink" data-un="imp">'+(un.data.src==="idb"?"Replace data file":"Import data file")+'</button></p>'+unFileIn();
+  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+'<button type="button" class="unlink" data-un="imp">'+(un.data.src==="idb"?"Replace data file":"Import data file")+'</button></p>'+unFileIn();
   if(un.imp)h+=unImpHtml();
   v.innerHTML=h;
+}
+function unMissing(info){var m=[];for(var i=1;i<=info.parts;i++)if((info.loaded||[]).indexOf(i)<0)m.push(i);return m}
+function unMissTxt(m){return m.length>12?m.slice(0,12).join(", ")+" and "+(m.length-12)+" more":m.join(", ")}
+function unStateLine(info){
+  if(!info)return "";
+  var d=info.updated?", last updated "+new Date(info.updated).toLocaleDateString():"";
+  if(info.mode==="parts"){var m=unMissing(info);return m.length?(info.loaded.length+" of "+info.parts+" parts loaded. Still missing: "+unMissTxt(m)+"."):"All "+info.parts+" parts loaded"+d+"."}
+  return "Data loaded"+d+".";
 }
 function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,.jsonl,.json,.jsonl.gz" style="display:none">'}
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
@@ -6256,71 +6266,111 @@ function unLines(file,onLine,onBytes){
   }
   return pump();
 }
+function unErrMsg(e){
+  var m=String(e&&e.message||""),q=e&&(e.name==="QuotaExceededError"||/quota/i.test(m));
+  return q?"There is not enough free space on this phone. The library needs roughly 1 GB free (the text is about 850 MB). Free some space and try again. Anything already loaded is unchanged."
+    :m.indexOf("incomplete:")===0?"The file is incomplete:"+m.slice(11)+" Anything already loaded is unchanged. Pick the full file again."
+    :m.indexOf("refused:")===0?m.slice(8)
+    :"The file could not be read. "+m+" Anything already loaded is unchanged.";
+}
 function unImport(files){
   files=[].slice.call(files||[]);if(!files.length)return;
-  var prev=un.data,prevErr=un.err;
-  un.imp={pct:0,text:"Starting..."};un.err="";un.msg="";un.bodies={};un.tabs=null;unRender();
-  var man=null,rows=[],tabs={},ids={},nTop=0,batch=[],total=files.reduce(function(a,f){return a+f.size},0),before=0,bad=0,T,TB;
+  var split=files.some(function(f){return !/\.gz$/i.test(f.name)&&/manifest|index|topics?|tables?/i.test(f.name)});
+  var groups=split?[files]:files.map(function(f){return [f]});
+  un.imp={pct:0,text:"Starting..."};un.err="";un.msg="";un.bodies={};un.tabs=null;un.data=un.data;unRender();
+  var notes=[],p=Promise.resolve();
+  groups.forEach(function(g,gi){p=p.then(function(){return unImportCore(g,gi,groups.length)}).then(function(r){notes.push(r)},function(e){notes.push(unErrMsg(e))})});
+  p.then(function(){
+    un.imp=null;un.data=null;un.loading=false;un.err="";un.bodies={};un.tabs=null;
+    un.msg=notes.join(" ");un.notice=un.msg;unRender();
+  });
+}
+function unImportCore(files,gi,gn){
+  var man=null,rows=[],tabs={},ids={},newTop=0,batch=[],total=files.reduce(function(a,f){return a+f.size},0),before=0,T,TB,set,append=false,act=null,known={},n0=0,began=null,stage=null;
   function flush(){
     if(!batch.length)return Promise.resolve();
     var b=batch;batch=[];
     return unTx(T,"readwrite",function(st){b.forEach(function(t){st.put(t,t.id)})});
   }
-  function rec(o,kind){
-    kind=o._t||kind;
-    if(kind==="manifest"){man=o;return}
+  function begin(){
+    return unGetKey("meta","active").catch(function(){return null}).then(function(a){
+      act=a;var info=a&&a.info,isPart=man&&man.part&&man.parts;
+      if(isPart&&info&&info.mode==="parts"&&info.dataset===man.dataset&&info.parts===man.parts){set=a.set;append=true}
+      else{
+        if(isPart&&info&&Number(man.part)!==1)throw new Error("refused:Part "+man.part+" does not belong to the library on this phone, so nothing was changed. Import part 1 of this set first to start a new library.");
+        set=a&&a.set==="a"?"b":"a";append=false;stage=set;
+      }
+      T="topics_"+set;TB="tables_"+set;
+      if(!append)return unTx(T,"readwrite",function(st){st.clear()}).then(function(){return unTx(TB,"readwrite",function(st){st.clear()})});
+      return unTx(T,"readonly",function(st){return st.getAllKeys()}).then(function(ks){ks.forEach(function(k){known[k]=1});n0=ks.length});
+    });
+  }
+  function ensure(){return began||(began=begin())}
+  function rec2(o,kind){
     if(kind==="index"){rows.push(o);return}
     if(kind==="table"){(o.topics||[]).forEach(function(p){(tabs[p.topic_id]=tabs[p.topic_id]||[]).push({label:p.label,t:o})});return}
-    if(kind==="topic"){if(ids[o.id]===undefined){ids[o.id]=1;nTop++}batch.push(o);return batch.length>=40?flush():undefined}
+    if(kind==="topic"){if(ids[o.id]===undefined){ids[o.id]=1;if(!known[o.id])newTop++}batch.push(o);return batch.length>=40?flush():undefined}
   }
-  function clearStaging(){return unTx(T,"readwrite",function(st){st.clear()}).then(function(){return unTx(TB,"readwrite",function(st){st.clear()})})}
-  unGetKey("meta","active").catch(function(){return null}).then(function(a){
-    var set=a&&a.set==="a"?"b":"a";T="topics_"+set;TB="tables_"+set;un._stage=set;
-    return clearStaging();
-  }).then(function(){
-    var p=Promise.resolve();
+  function rec(o,kind){
+    kind=o._t||kind;
+    if(kind==="manifest"){man=o;return ensure()}
+    if(!began)return ensure().then(function(){return rec2(o,kind)});
+    return rec2(o,kind);
+  }
+  var pre=Promise.resolve();
+  var p=pre.then(function(){
+    var q=Promise.resolve();
     files.forEach(function(f){
       var nm=f.name.toLowerCase(),kind=/manifest/.test(nm)?"manifest":/index/.test(nm)?"index":/table/.test(nm)?"table":/topic/.test(nm)?"topic":"";
-      p=p.then(function(){
-        if(/\.json$/i.test(f.name)&&kind==="manifest")return f.text().then(function(t){try{man=JSON.parse(t)}catch(x){bad++}});
-        return unLines(f,function(l){var o;try{o=JSON.parse(l)}catch(x){bad++;return}return rec(o,kind)},function(d,t){unProg("Reading "+f.name+" ... "+Math.round(d/1048576)+" MB",(before+d)/total*90)}).then(function(){before+=f.size});
+      q=q.then(function(){
+        if(/\.json$/i.test(f.name)&&kind==="manifest")return f.text().then(function(t){var o;try{o=JSON.parse(t)}catch(x){return}return rec(o,"manifest")});
+        return unLines(f,function(l){var o;try{o=JSON.parse(l)}catch(x){return}return rec(o,kind)},function(d,t){unProg((gn>1?"File "+(gi+1)+" of "+gn+": ":"")+"Reading "+f.name+" ... "+Math.round(d/1048576)+" MB",(gi/gn+(before+d)/total/gn)*90)}).then(function(){before+=f.size});
       });
     });
-    return p;
-  }).then(flush).then(function(){
-    var miss=[];
+    return q;
+  }).then(function(){return ensure()}).then(flush).then(function(){
+    var isPart=man&&man.part&&man.parts,miss=[];
     if(!man)miss.push("manifest");
     if(!rows.length)miss.push("index");
-    if(!nTop)miss.push("topics");
-    var lost=0;rows.forEach(function(r){if(!ids[r.id])lost++});
-    if(miss.length||lost)throw new Error("incomplete:"+(miss.length?" missing "+miss.join(", ")+".":"")+(lost?" "+lost+" index rows have no topic text.":""));
+    if(!Object.keys(ids).length)miss.push("topics");
+    var lost=0;if(!isPart)rows.forEach(function(r){if(!ids[r.id])lost++});
+    if(isPart?(!rows.length&&!Object.keys(ids).length):(miss.length||lost))throw new Error("incomplete:"+(miss.length?" missing "+miss.join(", ")+".":"")+(lost?" "+lost+" index rows have no topic text.":""));
     unProg("Checking what was saved...",92);
-    return unTx(T,"readonly",function(st){return st.count()}).then(function(n){if(n!==nTop)throw new Error("incomplete: only "+n+" of "+nTop+" topics were saved.")});
+    return unTx(T,"readonly",function(st){return st.count()}).then(function(n){if(n!==n0+newTop)throw new Error("incomplete: only "+(n-n0)+" of "+newTop+" topics were saved.")});
   }).then(function(){
     unProg("Saving tables...",95);
     var tk=Object.keys(tabs);
-    return unTx(TB,"readwrite",function(st){tk.forEach(function(k){st.put(tabs[k],isNaN(Number(k))?k:Number(k))})});
+    return unTx(TB,"readwrite",function(st){tk.forEach(function(k){
+      var key=isNaN(Number(k))?k:Number(k),add=tabs[k];
+      if(!append){st.put(add,key);return}
+      st.get(key).onsuccess=function(e){var cur=e.target.result||[],have={};cur.forEach(function(x){have[x.t.graphic_id+"|"+x.label]=1});add.forEach(function(x){if(!have[x.t.graphic_id+"|"+x.label])cur.push(x)});st.put(cur,key)};
+    })});
   }).then(function(){
     unProg("Finishing...",98);
-    var info={updated:Date.now(),topics:nTop,placements:rows.length};
-    for(var k in man)if(!(k in info))info[k]=man[k];
-    info.ok=true;info.updated=Date.now();
-    var set=un._stage;
-    return unTx("meta","readwrite",function(st){st.put(rows,"index_"+set);st.put({set:set,info:info},"active")});
-  }).then(function(){
-    var old=un._stage==="a"?"b":"a";
-    unTx("topics_"+old,"readwrite",function(st){st.clear()}).then(function(){return unTx("tables_"+old,"readwrite",function(st){st.clear()})}).then(function(){return unTx("meta","readwrite",function(st){st.delete("index_"+old)})}).catch(function(){});
-    un.imp=null;un.data=null;un.loading=false;un.err="";un.msg="";unRender();
-  }).catch(function(e){
-    var m=String(e&&e.message||""),q=e&&(e.name==="QuotaExceededError"||/quota/i.test(m));
-    un.imp=null;un.data=prev;un.err=prev?"":prevErr||"empty";
-    var kept=prev?" The library that was already loaded is unchanged.":" Nothing was loaded.";
-    un.msg=q?"There is not enough free space on this phone. The library needs roughly 1 GB free (the text is about 850 MB). Free some space and try again."+kept
-      :m.indexOf("incomplete:")===0?"The file is incomplete:"+m.slice(11)+kept+" Pick the full file again."
-      :"The file could not be read. "+m+kept;
-    if(un._stage){var set=un._stage;unTx("topics_"+set,"readwrite",function(st){st.clear()}).then(function(){return unTx("tables_"+set,"readwrite",function(st){st.clear()})}).catch(function(){})}
-    if(prev)un.notice=un.msg;
-    unRender();
+    var isPart=man&&man.part&&man.parts,dup=false;
+    return unTx(T,"readonly",function(st){return st.count()}).then(function(cnt){
+      var info={updated:Date.now(),topics:cnt,placements:rows.length};
+      for(var k in man)if(!(k in info)&&k!=="part"&&k!=="_t")info[k]=man[k];
+      info.ok=true;
+      if(isPart){
+        var prev=append?(act.info.loaded||[]):[];dup=prev.indexOf(Number(man.part))>-1;
+        info.mode="parts";info.parts=Number(man.parts);info.loaded=prev.filter(function(x){return x!==Number(man.part)}).concat([Number(man.part)]).sort(function(a,b){return a-b});
+        return unTx("meta","readwrite",function(st){st.put(rows,"ix_"+set+"_"+man.part);st.put({set:set,info:info},"active")}).then(function(){return {info:info,dup:dup}});
+      }
+      return unTx("meta","readwrite",function(st){st.put(rows,"index_"+set);st.put({set:set,info:info},"active")}).then(function(){return {info:info,dup:false}});
+    });
+  }).then(function(r){
+    if(stage){
+      var old=stage==="a"?"b":"a";
+      unTx("topics_"+old,"readwrite",function(st){st.clear()}).then(function(){return unTx("tables_"+old,"readwrite",function(st){st.clear()})}).then(function(){return unTx("meta","readwrite",function(st){st.getAllKeys().onsuccess=function(e){e.target.result.forEach(function(k){if(typeof k==="string"&&(k==="index_"+old||k.indexOf("ix_"+old+"_")===0))st.delete(k)})}})}).catch(function(){});
+    }
+    var i=r.info;
+    if(i.mode==="parts"){var m=unMissing(i);return (r.dup?"Part "+man.part+" of "+i.parts+" was already loaded; its records were not doubled. ":"Part "+man.part+" of "+i.parts+" loaded. ")+(m.length?"Still missing: "+unMissTxt(m)+".":"All "+i.parts+" parts loaded.")}
+    return "Data loaded.";
+  });
+  return p.catch(function(e){
+    if(stage){var st2=stage;unTx("topics_"+st2,"readwrite",function(s){s.clear()}).then(function(){return unTx("tables_"+st2,"readwrite",function(s){s.clear()})}).catch(function(){})}
+    throw e;
   });
 }
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-un=imp]");if(!t)return;var f=document.getElementById("unfile");if(f)f.click()});
@@ -7353,7 +7403,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.2.1";(function(){
+<script>var APPV="2.2.2";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
