@@ -78,6 +78,8 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .untw{overflow-x:auto;max-width:100%}.untab table{border-collapse:collapse;font-size:13px}.untab td,.untab th{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
 .untab th{background:var(--chip)}.untab td.c0,.untab th.c0{position:sticky;left:0;background:var(--card)}.untab h3{font-size:14px;margin:0 0 8px}
 .unbar{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0}.unbar span{display:block;height:100%;background:var(--acc,#0f766e);width:0}.unempty p{margin:6px 0 12px}.unfoot{margin:12px 0}
+.unfind{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;background:var(--bg,#f5eee2);padding:6px 0;margin:0 0 6px}.unfind input{flex:1;min-width:0}.unfind.hide{display:none}mark.unmk{background:#ffe08a;color:inherit;border-radius:2px}mark.unmk.cur{background:#ff9f43;outline:2px solid #ff9f43}
+body.lkon>*:not(#lkshade){visibility:hidden}
 </style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -3945,7 +3947,7 @@ function cpStrips(){document.querySelectorAll(".blk").forEach(function(s){
   var ov=s.scrollWidth>s.clientWidth+2, l=s.scrollLeft>3, r=s.scrollLeft+s.clientWidth<s.scrollWidth-3;
   s.classList.toggle("ov",ov);s.classList.toggle("fl",ov&&l);s.classList.toggle("fr",ov&&r)})}
 function cpLibByName(name){
-  var n=lsq(name),out=[];
+  var n=lsq(name),out=[];if(!CP2||!CP2.DX)return out;
   CP2.DX.forEach(function(d){if(lsq(d.name)===n)((CP2.LIB||{})[d.id]||[]).forEach(function(id){out.push(id)})});
   return out;
 }
@@ -6147,9 +6149,17 @@ function unRender(){
   if(inSp)h+='<div class="uncrumb">'+unCrumb()+'</div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
   if(un.notice){h+='<div class="card"><p>'+esc(un.notice)+'</p></div>';un.notice=""}
-  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+'<button type="button" class="unlink" data-un="imp">'+(un.data.src==="idb"?"Replace data file":"Import data file")+'</button></p>'+unFileIn();
+  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+'<button type="button" class="unlink" data-un="imp">'+(un.data.src==="idb"?((un.data.man&&un.data.man.mode==="parts"&&unMissing(un.data.man).length)?"Import another part":"Replace data file"):"Import data file")+'</button>'+(un.data.src==="idb"?' &middot; <button type="button" class="unlink" data-un="reset">Remove loaded data</button>':"")+'</p>'+unFileIn();
   if(un.imp)h+=unImpHtml();
   v.innerHTML=h;
+}
+function unReset(){
+  var names=["topics_a","topics_b","tables_a","tables_b","meta"];
+  names.reduce(function(p,n){return p.then(function(){return unTx(n,"readwrite",function(st){st.clear()})})},Promise.resolve()).then(function(){
+    un.data=null;un.loading=false;un.err="empty";un.bodies={};un.tabs=null;un.view="home";un.id=null;un.path=[];un.q="";
+    unSet("wardlog.un.recent",[]);unSet("wardlog.un.pos",{});
+    un.msg="UptoNow data removed from this phone.";unRender();
+  }).catch(function(e){un.notice="Could not remove the data: "+String(e&&e.message||"");unRender()});
 }
 function unMissing(info){var m=[];for(var i=1;i<=info.parts;i++)if((info.loaded||[]).indexOf(i)<0)m.push(i);return m}
 function unMissTxt(m){return m.length>12?m.slice(0,12).join(", ")+" and "+(m.length-12)+" more":m.join(", ")}
@@ -6179,10 +6189,14 @@ function unParse(t){
   function fl(){if(list){B.push({k:list.k,items:list.items});list=null}}
   L.forEach(function(l){
     var s=l.replace(/\s+$/,"");
+    if(/^\|+\s*$/.test(s))s="";
+    else if(/^\|\s+/.test(s))s=s.replace(/^\|\s+/,"");
     if(!s.trim()){fp();fl();return}
     var m;
     if((m=/^#\s+(.+)$/.exec(s))){fp();fl();inRefs=/^references?$/i.test(m[1].trim());B.push({k:"h",l:1,x:m[1]});return}
     if(/^[A-Z0-9][^a-z]{1,90} \u2014$/.test(s)&&/[A-Z]/.test(s)){fp();fl();B.push({k:"h",l:2,x:s.replace(/ \u2014$/,"")});return}
+    if(/^[^\u25CF\u2022\-].{1,150} \u2014$/.test(s)){fp();fl();B.push({k:"h",l:3,x:s.replace(/ \u2014$/,"")});return}
+    if(/^(Notes|References)$/.test(s)){fp();fl();inRefs=s==="References";B.push({k:"h",l:2,x:s});return}
     if((m=/^[\u25CF\u2022]\s*(.*)$/.exec(s))){fp();if(!list||list.k!=="ul"){fl();list={k:"ul",items:[]}}list.items.push(m[1]);return}
     if((m=/^-\s+(.*)$/.exec(s))){fp();if(!list||list.k!==(inRefs?"ol":"ul")){fl();list={k:inRefs?"ol":"ul",items:[]}}list.items.push(m[1]);return}
     fl();para.push(s.trim());
@@ -6213,7 +6227,7 @@ function unReader(v){
     var tabs=tb.slice().sort(function(a,b2){return (parseInt((/(\d+)\s*$/.exec(a.label||"")||[0,9999])[1],10))-(parseInt((/(\d+)\s*$/.exec(b2.label||"")||[0,9999])[1],10))});
     var th=tabs.length?'<h2 class="unh">Tables</h2>'+tabs.map(function(x){return unTab(x.t)}).join(""):"";
     var toc=heads.length>2?'<details class="card unc2"><summary>Contents</summary>'+heads.map(function(x){return '<button type="button" class="unlink" data-un="jump" data-v="unh'+x[0]+'">'+esc(x[1])+'</button>'}).join("")+'</details>':"";
-    v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="unhead"><button type="button" class="ghost" data-un="back">Back</button><button type="button" class="ghost" data-un="fav" aria-pressed="'+fav+'">'+(fav?"\u2605 Saved":"\u2606 Save")+'</button></div><div class="card unread"><h2 dir="auto">'+esc(b.title||r.title)+'</h2>'+h+'</div>'+toc+th;
+    v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="unhead"><button type="button" class="ghost" data-un="back">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="fav" aria-pressed="'+fav+'">'+(fav?"\u2605 Saved":"\u2606 Save")+'</button></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div><div class="card unread"><h2 dir="auto">'+esc(b.title||r.title)+'</h2>'+h+'</div>'+toc+th;
     applyDir(v);var ps=unLS("wardlog.un.pos",{})[un.id];window.scrollTo(0,ps||0);
   });
 }
@@ -6236,6 +6250,13 @@ document.addEventListener("click",function(e){
   else if(a==="scope"){un.scope=v==="1"?un.path[0]:null;var l2=$("#unlist");if(l2)l2.innerHTML=unListHtml(unNode());unRender()}
   else if(a==="clrrec"){unSet("wardlog.un.recent",[]);unRender()}
   else if(a==="fav"){var f=unLS("wardlog.un.fav",[]),i=f.findIndex(function(x){return x.id===un.id});if(i>-1)f.splice(i,1);else f.unshift({id:un.id,t:un.data.byId[un.id].title,ts:Date.now()});unSet("wardlog.un.fav",f);un.view="topic";unRender()}
+  else if(a==="reset"){
+    if(!cfm("unreset","Remove UptoNow data?","This deletes the UptoNow data stored on this phone. GPology and your cases are not touched. You can import the file again.","Remove",function(){t.click()}))return;
+    unReset();
+  }
+  else if(a==="find"){var fb=document.getElementById("unfind");if(fb){fb.classList.toggle("hide");if(!fb.classList.contains("hide")){var fi=document.getElementById("unfq");if(fi)fi.focus()}else unFindClear()}}
+  else if(a==="fnext")unFindGo(1);
+  else if(a==="fprev")unFindGo(-1);
   else if(a==="jump"){var el=document.getElementById(v);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-80,behavior:"smooth"})}
   else if(a==="tab"){var el2=document.getElementById("untab-"+(un.tabs&&(un.tabs[un.id]||[]).filter(function(x){return new RegExp("(^|\\D)"+v+"\\s*$").test(x.label||"")}).map(function(x){return x.t.graphic_id})[0]));if(el2)window.scrollTo({top:el2.getBoundingClientRect().top+window.scrollY-80,behavior:"smooth"})}
 });
@@ -6243,6 +6264,39 @@ document.addEventListener("input",function(e){
   if(e.target.id!=="unq"||!un.data)return;
   var val=e.target.value;clearTimeout(un._t);un._t=setTimeout(function(){un.q=val;un.more=60;var l=$("#unlist");if(l)l.innerHTML=unListHtml(unNode())},150);
 });
+function unFindClear(){
+  document.querySelectorAll("#v-lib mark.unmk").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
+  un.fm=[];un.fi=-1;var c=document.getElementById("unfc");if(c)c.textContent="";
+}
+function unFindRun(q){
+  unFindClear();q=String(q||"").trim();if(q.length<2)return;
+  var root=document.querySelector("#v-lib .unread");if(!root)return;
+  var rx=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),nodes=[],w=document.createTreeWalker(document.querySelector("#v-lib"),NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest&&(p.closest(".unsw,.unhead,.unfind,.uncrumb,button,script,style")))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}}),n;
+  while((n=w.nextNode()))nodes.push(n);
+  var marks=[];
+  nodes.forEach(function(t){
+    if(marks.length>=500)return;
+    var txt=t.nodeValue,m,last=0,frag=null;rx.lastIndex=0;
+    while((m=rx.exec(txt))&&marks.length<500){
+      if(!m[0].length){rx.lastIndex++;continue}
+      frag=frag||document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement("mark");mk.className="unmk";mk.textContent=m[0];frag.appendChild(mk);marks.push(mk);last=m.index+m[0].length;
+    }
+    if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));t.parentNode.replaceChild(frag,t)}
+  });
+  un.fm=marks;un.fi=-1;unFindGo(1);
+}
+function unFindGo(d){
+  var a=un.fm||[],c=document.getElementById("unfc");
+  if(!a.length){if(c)c.textContent=(document.getElementById("unfq")&&document.getElementById("unfq").value.trim().length>1)?"No matches":"";return}
+  if(un.fi>=0&&a[un.fi])a[un.fi].classList.remove("cur");
+  un.fi=(un.fi+d+a.length)%a.length;var m=a[un.fi];m.classList.add("cur");
+  window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-160});
+  if(c)c.textContent=(un.fi+1)+" of "+a.length+(a.length>=500?"+":"");
+}
+document.addEventListener("input",function(e){if(e.target.id!=="unfq")return;var v=e.target.value;clearTimeout(un._ft);un._ft=setTimeout(function(){unFindRun(v)},200)});
+document.addEventListener("keydown",function(e){if(e.target.id==="unfq"&&e.key==="Enter"){e.preventDefault();unFindGo(e.shiftKey?-1:1)}});
 /* ===== end UptoNow ===== */
 /* ===== UptoNow importer ===== */
 function unProg(text,pct){un.imp=un.imp||{};un.imp.text=text;if(pct!==undefined)un.imp.pct=Math.min(100,Math.round(pct));var b=document.querySelector(".unimp");if(b){var sp=b.querySelector(".unbar span"),p=b.querySelector(".hint");if(sp)sp.style.width=(un.imp.pct||0)+"%";if(p)p.textContent=text}}
@@ -6278,7 +6332,7 @@ function unImport(files){
   var split=files.some(function(f){return !/\.gz$/i.test(f.name)&&/manifest|index|topics?|tables?/i.test(f.name)});
   var groups=split?[files]:files.map(function(f){return [f]});
   un.imp={pct:0,text:"Starting..."};un.err="";un.msg="";un.bodies={};un.tabs=null;un.data=un.data;unRender();
-  var notes=[],p=Promise.resolve();
+  un._multi=groups.length>1;var notes=[],p=Promise.resolve();
   groups.forEach(function(g,gi){p=p.then(function(){return unImportCore(g,gi,groups.length)}).then(function(r){notes.push(r)},function(e){notes.push(unErrMsg(e))})});
   p.then(function(){
     un.imp=null;un.data=null;un.loading=false;un.err="";un.bodies={};un.tabs=null;
@@ -6297,6 +6351,7 @@ function unImportCore(files,gi,gn){
       act=a;var info=a&&a.info,isPart=man&&man.part&&man.parts;
       if(isPart&&info&&info.mode==="parts"&&info.dataset===man.dataset&&info.parts===man.parts){set=a.set;append=true}
       else{
+        if(isPart&&!info&&Number(man.part)!==1&&!un._multi)throw new Error("refused:This is part "+man.part+" of "+man.parts+". Import part 1 first, then the rest in any order.");
         if(isPart&&info&&Number(man.part)!==1)throw new Error("refused:Part "+man.part+" does not belong to the library on this phone, so nothing was changed. Import part 1 of this set first to start a new library.");
         set=a&&a.set==="a"?"b":"a";append=false;stage=set;
       }
@@ -7346,6 +7401,7 @@ function cxlSumLine(c){var s=calcScore(c);if(s===null)return "";var f=calcFmt(c,
 var LK=(function(){try{return JSON.parse(localStorage.getItem("wardlog.lock")||"null")}catch(e){return null}})();
 function lkOn(){return !!(LK&&LK.on&&LK.pin)}
 function lkSave(){try{localStorage.setItem("wardlog.lock",JSON.stringify(LK))}catch(e){}}
+function lkInert(on){[].slice.call(document.body.children).forEach(function(c){if(c.id==="lkshade"||c.tagName==="SCRIPT")return;if(on){c.setAttribute("inert","");c.setAttribute("aria-hidden","true")}else{c.removeAttribute("inert");c.removeAttribute("aria-hidden")}})}
 function lkShade(){
   var d=document.getElementById("lkshade");
   if(!d){
@@ -7356,13 +7412,13 @@ function lkShade(){
     document.getElementById("lkforgot").addEventListener("click",function(){appChoice("Forgot PIN?","The only way back in is wiping the app, which deletes all cases.",["Wipe and start over","Cancel"],function(i){if(i===0){try{localStorage.clear()}catch(e){}location.reload()}})});
     document.getElementById("lkin").addEventListener("keydown",function(e){if(e.key==="Enter")lkTry()});
   }
-  d.classList.remove("hide");document.body.style.overflow="hidden";
+  d.classList.remove("hide");document.body.style.overflow="hidden";lkInert(true);document.body.classList.add("lkon");
   setTimeout(function(){var i=document.getElementById("lkin");if(i){i.value="";i.focus()}},60);
 }
 function lkTry(){
   var i=document.getElementById("lkin"),e=document.getElementById("lkerr");
   if(!i)return;
-  if(i.value===LK.pin){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
+  if(i.value===LK.pin){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");lkInert(false);document.body.classList.remove("lkon");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
   else{if(e)e.textContent="That PIN is not right.";i.value="";i.focus()}
 }
 var lkT=null,lkWasHidden=false;
@@ -7403,7 +7459,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.2.2";(function(){
+<script>var APPV="2.3.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
