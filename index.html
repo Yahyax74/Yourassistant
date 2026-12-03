@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.lbbar{display:block;height:8px;border-radius:4px;background:var(--line,#dde);overflow:hidden;margin:6px 0}.lbbar i{display:block;height:100%;background:var(--acc,#0d7c78)}
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.lbbar{display:block;height:8px;border-radius:4px;background:var(--line,#dde);overflow:hidden;margin:6px 0}.lbbar i{display:block;height:100%;background:var(--acc,#0d7c78)}
 .lbcard{display:block;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:12px;padding:12px;margin:8px 0;min-height:44px;font:inherit;color:inherit}.lbcard small{display:block;color:#667}
 .lbreq{display:flex;gap:10px;align-items:center;width:100%;text-align:start;min-height:48px;padding:8px 10px;margin:6px 0;border:1px solid var(--line,#dde);border-radius:10px;background:transparent;font:inherit;color:inherit}.lbreq.on{border-color:var(--acc,#0d7c78);background:rgba(13,124,120,.09)}
 .lbreq .ck{width:24px;height:24px;border:2px solid var(--acc,#0d7c78);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:700}.lbreq .tx{flex:1}.lbreq small{display:block;color:#667}.lbreq .ct{font-weight:700;white-space:nowrap}
@@ -6989,7 +6989,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.16";(function(){
+<script>var APPV="2.1.17";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
@@ -7002,4 +7002,4 @@ window.wlUpdateNow=function(){var b=document.getElementById("updnow");if(b)b.tex
 var done=function(){location.replace(location.pathname+"?u="+Date.now())};
 Promise.all([(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(a){return Promise.all(a.map(function(r){return r.unregister()}))}):Promise.resolve()),(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):Promise.resolve())]).then(done,done)};
 })();if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}</script>
-<script>["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});</script></body></html>
+</body></html>
