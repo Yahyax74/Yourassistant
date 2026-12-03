@@ -63,6 +63,9 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .chips .cpch .chip.neg::before,.cpch .chip.neg::before{content:"\2715  Not: "!important}
 .durrow .seg{flex:1;min-width:0}.durrow .seg button{padding:8px 2px;font-size:12px}
 .durrow input[type=number]{flex:0 0 64px;width:64px}
+.utoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 14px;border-radius:10px;font-size:14px}
+.utoast button{border:0;background:transparent;color:var(--bg);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer}
+.fu .xbtn{min-width:44px;min-height:44px}
 </style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -2913,6 +2916,13 @@ function showWarn(){
   w.classList.remove("hide");
 }
 var tt;
+function toastUndo(m,fn){
+  var o=document.getElementById("utoast");if(o)o.remove();
+  var d=document.createElement("div");d.id="utoast";d.className="utoast";d.innerHTML='<span>'+esc(m)+'</span><button type="button">Undo</button>';
+  document.body.appendChild(d);var done=false;
+  d.querySelector("button").onclick=function(){if(done)return;done=true;d.remove();fn()};
+  setTimeout(function(){done=true;if(d.parentNode)d.remove()},6000);
+}
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
 function persist(){var ok=writeJSON(KEY,cases);if(typeof SAFE!=="undefined")SAFE.touch();return ok}
 
@@ -3206,6 +3216,7 @@ document.addEventListener("click",function(e){
   else if(a==="svundo"){if(lastRS){draft.role=lastRS.role||"";draft.sv=lastRS.sv;lastRS=null;syncLga()}}
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
+  else if(a==="setmode"){coach=b.dataset.v==="coach";try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}renderBk()}
   else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
   else if(a==="newcase"){draft=blank();ccq="";openGroup="";step=1;setTab("add")}
   else if(a==="opencase"){caseView(b.dataset.id)}
@@ -3219,7 +3230,7 @@ document.addEventListener("click",function(e){
   else if(a==="taskadd"){var t=($("#tasknew").value||"").trim();if(!t){toast("Type the task first");return}
     draft.tasks=draft.tasks||[];draft.tasks.push({t:t.slice(0,120),due:$("#taskdue").value||addDays(1),done:false});$("#tasknew").value="";renderTasks();syncTasks();toast(draft.id?"Task saved":"Task added")}
   else if(a==="tasktog"){draft.tasks[n].done=!draft.tasks[n].done;renderTasks();syncTasks()}
-  else if(a==="taskdel"){draft.tasks.splice(n,1);renderTasks();syncTasks()}
+  else if(a==="taskdel"){var _rt=draft.tasks.splice(n,1)[0];renderTasks();syncTasks();toastUndo("Task deleted.",function(){draft.tasks=draft.tasks||[];draft.tasks.splice(Math.min(n,draft.tasks.length),0,_rt);renderTasks();syncTasks()})}
   else if(a==="ttoday"){var c=cases.find(function(x){return x.id===b.dataset.id});if(c&&c.tasks&&c.tasks[n]){c.tasks[n].done=true;c.updated=Date.now();persist();renderToday();toast("Done")}}
 });
 
@@ -3406,7 +3417,7 @@ function appField(o,cb){
 }
 function appChoice(title,msg,btns,cb){
   var sh=document.getElementById("chsheet");
-  if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=60;document.body.appendChild(sh)}
+  if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=70;document.body.appendChild(sh)}
   sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(i===0?"":" s")+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
   sh.classList.remove("hide");document.body.style.overflow="hidden";
   sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;cb(parseInt(x.dataset.ch,10))};
@@ -3574,7 +3585,7 @@ function updateCount(){var el=$("#ncount");var n=cases.filter(function(c){return
 
 /* ---------- builders ---------- */
 function sec(key,cls,h2,body,def){
-  var o=secOpen[key]; if(o===undefined)o=false; /* all sections start folded; only the patient card stays open */
+  var o=secOpen[key]; if(o===undefined)o=(key==="tasks"&&!def); /* all sections start folded; only the patient card stays open */
   var bd=(key==="hist"||key==="red"||key==="tips"||key==="sum")?"":'<span class="bdg hide" data-bdg="'+key+'"></span>', ix=h2.indexOf('<span class="x');
   if(ix<0)h2+=bd; else h2=h2.slice(0,ix)+bd+h2.slice(ix);
   return '<details class="card '+cls+'" data-sec="'+key+'"'+(o?" open":"")+'><summary><h2>'+h2+'</h2></summary>'+body+'</details>';
@@ -5032,6 +5043,7 @@ function appearHTML(){
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleString("en-GB"):"never";
   $("#v-bk").innerHTML=appearHTML()+
+   '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin:6px 0 0">Coach walks you through six steps. Full form shows everything on one page.</p></div>'+
    '<div class="card"><h2>App version</h2><p class="small" style="margin:0 0 8px">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn" id="updnow" onclick="wlUpdateNow()">Update now</button><p class="small muted" style="margin:6px 0 0">Updates the app. Your cases are kept.</p></div>'+
    '<div class="card"><h2>Backup</h2>'+
    '<p class="small muted" style="margin-top:0">Cases are stored only in this browser on this phone. Clearing browser data or changing phones erases them. Export a backup regularly.</p>'+
@@ -6911,9 +6923,10 @@ function lkShade(){
   var d=document.getElementById("lkshade");
   if(!d){
     d=document.createElement("div");d.id="lkshade";d.setAttribute("role","dialog");d.setAttribute("aria-label","YourLog is locked");
-    d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">YourLog is locked</h2><p class="small muted" style="margin:0 0 6px">Enter PIN.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button></div>';
+    d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">YourLog is locked</h2><p class="small muted" style="margin:0 0 6px">Enter PIN.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px;margin-bottom:10px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button><button type="button" id="lkforgot" style="background:none;border:0;color:var(--acc);margin-top:8px;width:100%;min-height:44px;font:inherit;cursor:pointer">Forgot PIN?</button></div>';
     document.body.appendChild(d);
     document.getElementById("lkgo").addEventListener("click",lkTry);
+    document.getElementById("lkforgot").addEventListener("click",function(){appChoice("Forgot PIN?","The only way back in is wiping the app, which deletes all cases.",["Wipe and start over","Cancel"],function(i){if(i===0){try{localStorage.clear()}catch(e){}location.reload()}})});
     document.getElementById("lkin").addEventListener("keydown",function(e){if(e.key==="Enter")lkTry()});
   }
   d.classList.remove("hide");document.body.style.overflow="hidden";
@@ -6932,7 +6945,7 @@ function lockHTML(){
   var h='<div class="card"><h2>App lock</h2>';
   if(!lkOn()){
     h+='<p class="small muted" style="margin-top:0">A PIN hides the screen when you leave the app.<br>It does not encrypt your notes.<br><b>If you forget the PIN, the only way back in is wiping the app, which deletes all cases. Keep a backup.</b></p>';
-    h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><div id="lkperr" class="small" style="color:var(--bad);min-height:18px;margin-top:4px"></div>';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkset" type="button">Turn on lock</button></div>';
   }else{
     h+='<p class="small muted" style="margin-top:0">Lock is on. It does not encrypt your notes.</p>';
@@ -6945,7 +6958,7 @@ function lockHTML(){
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
   if(a==="lkset"){var p=document.getElementById("lkpin"),v=p?String(p.value).replace(/\D/g,""):"";
-    if(v.length<4){toast("Use 4 to 8 digits");return}
+    if(v.length<4){var pe=document.getElementById("lkperr");if(pe)pe.textContent="Use 4 to 8 digits";else toast("Use 4 to 8 digits");return}
     LK={on:true,pin:v};lkSave();toast("Lock is on");renderBk();lkResetIdle()}
   else if(a==="lkchg"){var o=document.getElementById("lkold"),n=document.getElementById("lknew");
     if(!o||String(o.value)!==String(LK.pin)){toast("Wrong PIN");return}
@@ -6963,7 +6976,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.14";(function(){
+<script>var APPV="2.1.15";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
