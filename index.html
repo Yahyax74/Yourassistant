@@ -3098,7 +3098,7 @@ function renderToday(){
   function trow(x,cls,txt){return '<div class="trow"><button class="bx2" data-xact="ttoday" data-id="'+esc(x.c.id)+'" data-i="'+x.i+'" aria-label="Mark done"></button><div class="tx"><b>'+esc(x.t.t)+'</b><small><span class="due '+cls+'">'+txt+'</span>'+esc(caseLabel(x.c))+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(x.c.id)+'">Open</button></div>'}
   function list(a,cls,fn){return a.map(function(x){return trow(x,cls,fn(x))}).join("")}
   var h='<div class="card today-hero"><h2>'+esc(new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+'</h2>'+
-    '<div class="big">'+(over.length+now.length?(over.length+now.length)+" task"+(over.length+now.length===1?"":"s")+" need you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
+    '<div class="big">'+(over.length+now.length?(over.length+now.length)+" task"+(over.length+now.length===1?" needs":"s need")+" you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
     '<div class="stats"><div><b>'+open.length+'</b><span>open cases</span></div><div><b>'+(over.length+now.length)+'</b><span>tasks due</span></div><div><b>'+reads.length+'</b><span>to read</span></div></div>'+
     '<button class="btn light" data-xact="newcase">+ Start a new case</button><button class="btn light" data-xact="scan" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Scan a handover QR</button><button class="btn light" data-calc="openlist" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Calculators</button></div>';
   if(cases.length&&backupStale())h+='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)"><h2 style="color:var(--warn)">Back up your cases</h2><div class="small" style="margin-bottom:8px">'+(meta.lastBackup?'Your last backup was more than a week ago.':'You have not saved a backup file yet.')+' Cases live only on this phone.</div><button class="btn mini" data-tab-go="bk">Open Backup</button></div>';
@@ -3139,7 +3139,7 @@ function coachApply(){
   var note=document.createElement("p");note.className="coachnote";note.textContent=STEPNOTE[step-1];bar.after(note);
   var edit=!!draft.id,a=$("#actions");
   a.innerHTML=(step>1?'<button class="btn s" data-xact="back">Back</button>':'')+
-   (step<6?'<button class="btn" data-xact="next">Next: '+STEPS[step]+'</button>':(edit?'<button class="btn d" data-act="del">Delete</button><button class="btn s" data-act="cancel">Cancel</button>':'')+'<button class="btn" data-act="save">'+(edit?"Save changes":"Save case")+'</button>');
+   (step<6?'<button class="btn" data-xact="next">Next: '+STEPS[step]+'</button>':(edit?'<button class="btn s" data-act="cancel">Cancel</button>':'')+'<button class="btn" data-act="save">'+(edit?"Save changes":"Save case")+'</button>');
   if(step<6&&(draft.cc||draft.dx||draft.tag)){var sv=document.createElement("button");sv.className="btn s mini";sv.dataset.act="save";sv.textContent="Save now";a.insertBefore(sv,a.lastChild)}
 }
 
@@ -3206,6 +3206,7 @@ document.addEventListener("click",function(e){
   else if(a==="svundo"){if(lastRS){draft.role=lastRS.role||"";draft.sv=lastRS.sv;lastRS=null;syncLga()}}
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
+  else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
   else if(a==="newcase"){draft=blank();ccq="";openGroup="";step=1;setTab("add")}
   else if(a==="opencase"){caseView(b.dataset.id)}
   else if(a==="cvclose"){hoClose()}
@@ -3348,9 +3349,9 @@ function hoHas(g){
 function hoShareUI(){
   hoSheet('<div class="sheethead"><b>Hand over this case</b><button class="btn mini" data-xact="hoclose">Close</button></div><div class="sheetbody">'+
    '<div class="card"><h2>Choose what to share</h2><p class="hint" style="margin:0 0 6px">Untick what you do not want to send.</p>'+
-   HO_GROUPS.map(function(g){var has=hoHas(g[0]);return '<label class="small" style="display:flex;gap:8px;align-items:center;margin:8px 0;'+(has?"":"opacity:.55")+'"><input type="checkbox" class="ho-g" data-g="'+g[0]+'" style="width:auto"'+(has?" checked":"")+'> '+esc(g[1])+(has?"":' <span class="muted">(empty)</span>')+'</label>'}).join("")+
+   HO_GROUPS.map(function(g){var has=hoHas(g[0]);return '<label class="small" style="display:flex;gap:8px;align-items:center;margin:8px 0;'+(has?"":"opacity:.55")+'"><input type="checkbox" class="ho-g" data-g="'+g[0]+'" style="width:auto"'+(has&&g[0]!=="tasks"?" checked":"")+'> '+esc(g[1])+(has?"":' <span class="muted">(empty)</span>')+'</label>'}).join("")+
    '<label style="margin-top:12px">Handover note (what to watch, what is pending)</label><textarea id="ho-note" maxlength="500" placeholder="Optional"></textarea>'+
-   '<p class="hint">Your role, supervision, tasks, notes, learning points and logbook details are never included.</p><p class="hint">No patient names, phone numbers or file numbers in the case. The app warns if text looks like one.</p></div>'+
+   '<p class="hint">Your role, supervision, notes, learning points and logbook details are never included.</p><p class="hint">The link holds the case as it is now. Make a new link after edits.</p><p class="hint">No patient names, phone numbers or file numbers in the case. The app warns if text looks like one.</p></div>'+
    '<div class="card"><button class="btn" data-xact="hocreate" style="width:100%">Create link</button><div id="ho-out" style="margin-top:12px"></div>'+
    '<p class="hint">The case is inside the link. Anyone with the link can read it. Share it only with the colleague taking over.</p></div></div>');
 }
@@ -3630,7 +3631,7 @@ function renderAdd0(){
   tasksHTML()+
   lpHTML()+
   sec("nt","t-nt","Notes",'<button type="button" class="btn mini" data-calc="opencase" style="margin-bottom:8px">Add a score from a calculator</button><textarea data-f="notes" placeholder="Plan and follow-up...">'+esc(d.notes)+'</textarea>')+
-  lgaHTML(d);
+  lgaHTML(d)+(edit?'<div class="card t-lga"><button class="btn d" data-act="del" style="width:100%">Delete this case</button></div>':'');
   renderCC();
   renderGuide();
   renderFindings();
@@ -3641,7 +3642,7 @@ function renderAdd0(){
   updSum();
   updBadges();
   var a=$("#actions");
-  a.innerHTML=(edit?'<button class="btn d" data-act="del">Delete</button><button class="btn s" data-act="cancel">Cancel</button>':'')+
+  a.innerHTML=(edit?'<button class="btn s" data-act="cancel">Cancel</button>':'')+
     '<button class="btn" data-act="save">'+(edit?"Save changes":"Save case")+'</button>';
 }
 
@@ -4892,8 +4893,8 @@ function csvVit(c){
   return o.join(", ");
 }
 function renderList(){
-  var list=filtered(), el=$("#clist");
-  if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match.":"No cases yet. Add your first one from New.")+'</div>';return}
+  var list=filtered(), el=$("#clist");if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match this search.":"No cases yet. Add your first one from New.")+'</div>'+(cases.length?'<button class="btn s" data-xact="clearsearch" style="width:100%;margin-top:8px">Clear search</button>':"");return}
   el.innerHTML=list.map(function(c){
     var meta2=[ageShow(c),c.sex,c.setting].filter(Boolean).join(" · "), st=gstats(c), q=qaText(c), pills="";
     String(c.tags||"").split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,4).forEach(function(t){pills+='<span class="pill">#'+esc(t)+'</span>'});
@@ -4986,10 +4987,11 @@ function backupStale(){
   return Date.now()-meta.lastBackup>7*86400000;
 }
 function renderCases(){
+  if(!cases.length){$("#v-cases").innerHTML='<div class="card"><div class="empty">No cases yet.</div><button class="btn" data-xact="newcase" style="width:100%">Start a new case</button></div>';return}
   $("#v-cases").innerHTML=
    (backupStale()?'<div class="warn" style="margin:0 0 10px;cursor:pointer" data-tab-go="bk">No backup yet. Tap to save one.</div>':'')+
    '<div class="card"><h2>Cases</h2>'+
-   '<input type="search" id="csearch" placeholder="Search code, diagnosis, notes" value="'+esc(q)+'">'+
+   '<input type="search" id="csearch" placeholder="Search code, complaint, diagnosis" value="'+esc(q)+'">'+
    '<div style="margin-top:8px">'+seg("filter",["All","Open","Closed"],filter)+'</div>'+
    '<label class="lbf">Sort<select id="sortsel">'+[["new","Newest first"],["old","Oldest first"],["open","Open first"],["cc","Complaint A to Z"]].map(function(o){return '<option value="'+o[0]+'"'+(sortBy===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
    (savedF.length||q||filter!=="All"||lbF||sortBy!=="new"?'<div class="sfrow">'+savedF.map(function(f){return '<span class="sfchip"><button type="button" data-sf="'+esc(f.id)+'">'+esc(f.name)+'</button><button type="button" class="sfx" data-sfdel="'+esc(f.id)+'" aria-label="Remove saved view">×</button></span>'}).join('')+'<button type="button" class="sfadd" data-sfadd="1">+ Save this view</button></div>':'')+
@@ -5302,7 +5304,7 @@ function lbListHTML(){
 function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!cfm("dellb"+id,"Delete this logbook?","The cases stay; only this list is removed.","Delete",function(){if(lbDelete(id)){lbClose();renderLog()}}))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});lbSave();toast("Logbook deleted");return true}
 function lbSheet(){var sh=document.getElementById("lbsheet");if(!sh){sh=document.createElement("div");sh.id="lbsheet";sh.className="sheet hide";document.body.appendChild(sh)}return sh}
 function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";renderLog()}
-function lbField(id,label,val,type){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"></label>'}
+function lbField(id,label,val,type,ph){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'></label>'}
 function lbRender(){
   var l=lbById(lbS.id),sh=lbSheet();if(!l){lbClose();return}
   var s=lbStat(l.id),h='<div class="sheethead"><b>'+esc(l.name)+'</b><button class="btn mini" data-lb="close">Done</button></div><div class="sheetbody">';
@@ -5336,7 +5338,7 @@ function lbRender(){
     h+='<div class="chips"><button class="chip" data-lb="editrq" data-r="'+r.id+'">Edit</button><button class="chip" aria-label="Move up" data-lb="up" data-r="'+r.id+'"'+(i?'':' disabled')+'>↑</button><button class="chip" aria-label="Move down" data-lb="dn" data-r="'+r.id+'"'+(i<rs.length-1?'':' disabled')+'>↓</button></div></div>';
   });
   h+='<div class="card"><button class="btn s" data-lb="pick" style="width:100%">Add existing cases</button></div>';
-  h+='<div class="card"><h2>Add requirement</h2>'+lbField("nrt","Title (for example: Chest pain)","")+lbField("nrn","How many",1,"number")+lbField("nro","What counts (optional)","")+'<button class="btn" data-lb="addrq" style="width:100%;margin-top:6px">Add</button></div>'+
+  h+='<div class="card"><h2>Add requirement</h2>'+lbField("nrt","Title (for example: Chest pain)","")+lbField("nrn","How many","","number","1")+lbField("nro","What counts (optional)","")+'<button class="btn" data-lb="addrq" style="width:100%;margin-top:6px">Add</button></div>'+
    '<div class="card"><h2>Import CSV</h2><p class="hint" style="margin-top:0">Columns: title, target, type (count, specific or procedure), notes. A first row with "title" is skipped.</p><input id="csvfile" type="file" accept=".csv,text/csv,text/plain"><textarea id="csvtxt" rows="3" placeholder="title,target,type,notes" style="margin-top:6px"></textarea><div id="csvprev"></div><button class="btn s" data-lb="csvprev" style="width:100%;margin-top:6px">Preview</button></div>'+
    '<div class="card"><h2>Paste a list</h2><textarea id="lbpaste" rows="4" placeholder="One per line. Add x5 or 5x at the end for the target."></textarea><button class="btn s" data-lb="paste" style="width:100%;margin-top:6px">Add these lines</button></div>';
   h+='<p class="hint">Requirements are what you type. They are not an official list.</p></div>';
@@ -6961,7 +6963,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.13";(function(){
+<script>var APPV="2.1.14";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
