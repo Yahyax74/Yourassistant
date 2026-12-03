@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.lbbar{display:block;height:8px;border-radius:4px;background:var(--line,#dde);overflow:hidden;margin:6px 0}.lbbar i{display:block;height:100%;background:var(--acc,#0d7c78)}
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.lbbar{display:block;height:8px;border-radius:4px;background:var(--line,#dde);overflow:hidden;margin:6px 0}.lbbar i{display:block;height:100%;background:var(--acc,#0d7c78)}
 .lbcard{display:block;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:12px;padding:12px;margin:8px 0;min-height:44px;font:inherit;color:inherit}.lbcard small{display:block;color:#667}
 .lbreq{display:flex;gap:10px;align-items:center;width:100%;text-align:start;min-height:48px;padding:8px 10px;margin:6px 0;border:1px solid var(--line,#dde);border-radius:10px;background:transparent;font:inherit;color:inherit}.lbreq.on{border-color:var(--acc,#0d7c78);background:rgba(13,124,120,.09)}
 .lbreq .ck{width:24px;height:24px;border:2px solid var(--acc,#0d7c78);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:700}.lbreq .tx{flex:1}.lbreq small{display:block;color:#667}.lbreq .ct{font-weight:700;white-space:nowrap}
@@ -386,7 +386,7 @@ details.card>summary h2 .bdg{margin-left:0}
 .due.over{background:var(--bad-soft);color:var(--bad)}.due.now{background:var(--warn-soft);color:var(--warn)}.due.soon{background:var(--acc-soft);color:var(--acc)}
 .emptyt{text-align:center;color:var(--muted);padding:8px 0;font-size:13.5px}
 nav button{font-size:11px}
-</style>
+/* 2.1.16 no zoom */html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,label,summary,input,select,textarea,.chip{touch-action:manipulation}textarea,select{font-size:max(16px,1em)}</style>
 <header>
   <div><h1>YourLog</h1><div class="sub">Internal Medicine</div></div>
   <div class="sp"></div>
@@ -3095,7 +3095,16 @@ function syncTasks(){
 }
 function caseLabel(c){return (c.tag?c.tag+" · ":"")+(ccLabel(c)||c.dx||"Case")}
 function daysBetween(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000)}
-function renderToday(){
+function renderToday(){renderToday0();instCard()}
+function instCard(){
+  var v=document.getElementById("v-today");if(!v||document.getElementById("instcard"))return;
+  var sa=false;try{sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone}catch(e){}
+  var dn="";try{dn=localStorage.getItem("yl.inst")}catch(e){}
+  if(sa||dn)return;
+  var d=document.createElement("div");d.id="instcard";d.className="card";d.innerHTML='<p class="small" style="margin:0 0 8px">Add YourLog to your home screen so it works offline.</p><button type="button" class="btn s mini" data-xact="instno">Not now</button>';
+  v.insertBefore(d,v.firstChild);
+}
+function renderToday0(){
   var td=today(),over=[],now=[],soon=[],open=[],reads=[];
   cases.forEach(function(c){
     (c.tasks||[]).forEach(function(t,i){
@@ -3217,6 +3226,8 @@ document.addEventListener("click",function(e){
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
   else if(a==="setmode"){coach=b.dataset.v==="coach";try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}renderBk()}
+  else if(a==="exportpick"){appChoice("Export","Choose a format.",["Backup file (JSON)","Text (.md)","Spreadsheet (CSV)","Print / PDF","Copy backup as text","Cancel"],function(i){var m=["exp-json","md","exp-csv","print","copy-json"][i];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
+  else if(a==="instno"){try{localStorage.setItem("yl.inst","1")}catch(x){}var ic=document.getElementById("instcard");if(ic)ic.remove()}
   else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
   else if(a==="newcase"){draft=blank();ccq="";openGroup="";step=1;setTab("add")}
   else if(a==="opencase"){caseView(b.dataset.id)}
@@ -3953,11 +3964,12 @@ function cpCalcTag(){
 function cpHist(){
   var el=$("#hist"); if(!el)return;
   var h='<p class="hint" style="margin:0 0 6px">Tap: yes. Tap again: no. Once more: clear.</p>';
-  CP2.HG.filter(function(g){return !cpPmhG(g)&&g!==CP2.FH&&g!==CP2.PSH}).forEach(function(g){
-    h+='<div class="lbl xl">'+esc(g)+'</div>';
-    h+=cpNumHTML("H:"+g);
-    h+=cpChips(cpSection(g,CP2.H),g,"cpH"+CP2.HG.indexOf(g));
-  });
+  var hg=CP2.HG.filter(function(g){return !cpPmhG(g)&&g!==CP2.FH&&g!==CP2.PSH}),keep=hg.filter(function(g){return /^(onset|site|radiation)/i.test(g)});
+  if(!keep.length)keep=hg.slice(0,1);
+  var more=hg.filter(function(g){return keep.indexOf(g)<0}),qa1=draft.qa||{},ans=false,hm="";
+  function hgBlock(g){var b='<div class="lbl xl">'+esc(g)+'</div>';b+=cpNumHTML("H:"+g);b+=cpChips(cpSection(g,CP2.H),g,"cpH"+CP2.HG.indexOf(g));return b}
+  hg.forEach(function(g){if(keep.indexOf(g)>-1)h+=hgBlock(g);else{hm+=hgBlock(g);if(cpSection(g,CP2.H).some(function(x){return qa1[cpq(x.id)]}))ans=true}});
+  if(more.length)h+='<details class="hmore" id="hmore"'+((ans||window._hmo)?' open':'')+' ontoggle="window._hmo=this.open"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center">More questions ('+more.length+')</summary>'+hm+'</details>';
   el.innerHTML=sec("hist","t-hist",'History <span class="x" id="hcount"></span>',h); updG(); setTimeout(cpStrips,50); cpPmh(); cpFh();
 }
 function cpExam(){
@@ -5049,13 +5061,14 @@ function renderBk(){
    '<p class="small muted" style="margin-top:0">Cases are stored only in this browser on this phone. Clearing browser data or changing phones erases them. Export a backup regularly.</p>'+
    '<p class="small">Last backup: <b>'+esc(lb)+'</b></p>'+
    '<div class="stack">'+
+     '<button class="btn" data-xact="exportpick">Export</button>'+'</div><div class="stack hide">'+
      '<button class="btn" data-act="exp-json">Download backup file (.json)</button>'+
      '<button class="btn s" data-act="copy-json">Copy backup as text</button>'+
      '<button class="btn s" data-act="exp-csv">Download as spreadsheet (.csv)</button>'+
      '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
      '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
    '</div></div>'+
-   '<div class="card"><h2>Restore</h2>'+
+   '<div class="card"><h2>Restore from a file</h2>'+
    '<p class="small muted" style="margin-top:0">Pick a backup file. Existing cases are kept; new ones are added.</p>'+
    '<input type="file" id="impfile" accept=".json,application/json"></div>'+
    '<div class="card"><h2>Receive a handover</h2><p class="small muted" style="margin-top:0">Paste a handover link to preview and add the case.</p><textarea id="ho-paste" placeholder="Paste the handover link" style="min-height:60px"></textarea><div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="hopaste">Preview case</button><button class="btn mini" data-xact="scan">Scan QR with camera</button></div></div>'+
@@ -5351,8 +5364,8 @@ function lbRender(){
   });
   h+='<div class="card"><button class="btn s" data-lb="pick" style="width:100%">Add existing cases</button></div>';
   h+='<div class="card"><h2>Add requirement</h2>'+lbField("nrt","Title (for example: Chest pain)","")+lbField("nrn","How many","","number","1")+lbField("nro","What counts (optional)","")+'<button class="btn" data-lb="addrq" style="width:100%;margin-top:6px">Add</button></div>'+
-   '<div class="card"><h2>Import CSV</h2><p class="hint" style="margin-top:0">Columns: title, target, type (count, specific or procedure), notes. A first row with "title" is skipped.</p><input id="csvfile" type="file" accept=".csv,text/csv,text/plain"><textarea id="csvtxt" rows="3" placeholder="title,target,type,notes" style="margin-top:6px"></textarea><div id="csvprev"></div><button class="btn s" data-lb="csvprev" style="width:100%;margin-top:6px">Preview</button></div>'+
-   '<div class="card"><h2>Paste a list</h2><textarea id="lbpaste" rows="4" placeholder="One per line. Add x5 or 5x at the end for the target."></textarea><button class="btn s" data-lb="paste" style="width:100%;margin-top:6px">Add these lines</button></div>';
+   '<details class="card" id="lbimp"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center">Import</summary><h2>Import CSV</h2><p class="hint" style="margin-top:0">Columns: title, target, type (count, specific or procedure), notes. A first row with "title" is skipped.</p><label class="btn s" style="display:block;text-align:center;box-sizing:border-box">Choose CSV file<input id="csvfile" type="file" accept=".csv,text/csv,text/plain" class="hide"></label><textarea id="csvtxt" rows="3" placeholder="title,target,type,notes" style="margin-top:6px"></textarea><div id="csvprev"></div><button class="btn s" data-lb="csvprev" style="width:100%;margin-top:6px">Preview</button></div>'+
+   '<div class="card"><h2>Paste a list</h2><textarea id="lbpaste" rows="4" placeholder="One per line. Add x5 or 5x at the end for the target."></textarea><button class="btn s" data-lb="paste" style="width:100%;margin-top:6px">Add these lines</button></details>';
   h+='<p class="hint">Requirements are what you type. They are not an official list.</p></div>';
   sh.innerHTML=h;
 }
@@ -6976,7 +6989,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.1.15";(function(){
+<script>var APPV="2.1.16";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
@@ -6989,4 +7002,4 @@ window.wlUpdateNow=function(){var b=document.getElementById("updnow");if(b)b.tex
 var done=function(){location.replace(location.pathname+"?u="+Date.now())};
 Promise.all([(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(a){return Promise.all(a.map(function(r){return r.unregister()}))}):Promise.resolve()),(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):Promise.resolve())]).then(done,done)};
 })();if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}</script>
-</body></html>
+<script>["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});</script></body></html>
