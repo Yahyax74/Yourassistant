@@ -6046,7 +6046,7 @@ function renderLibGP(){
 var un={view:"home",path:[],id:null,q:"",scope:null,more:60,data:null,loading:false,err:"",bodies:{},tabs:null,pos:0};
 function unLS(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(x){return d}}
 function unSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}
-function unActive(){try{return localStorage.getItem("wardlog.lib.active")==="un"?"un":"gp"}catch(x){return "gp"}}
+function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"?a:"gp"}catch(x){return "gp"}}
 function unBase(){var b="un/";try{b=localStorage.getItem("wardlog.un.base")||b}catch(x){}return /\/$/.test(b)?b:b+"/"}
 function unNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim()}
 function unGet(f){return fetch(unBase()+f).then(function(r){if(!r.ok)throw new Error(f);return r.text()})}
@@ -6121,7 +6121,7 @@ function unMine(){var a=unLS("wardlog.un.mine",[]);return Array.isArray(a)?a:[]}
 function unMineSave(a){try{localStorage.setItem("wardlog.un.mine",JSON.stringify(a));return true}catch(x){return false}}
 function unMineGet(id){return unMine().filter(function(m){return m.id===id})[0]}
 function unMineRows(list){return list.map(function(m){return '<div class="item unrow" data-un="mtopic" data-v="'+esc(m.id)+'"><div class="dx" dir="auto">'+esc(m.title)+'</div>'+(m.path?'<div class="note" dir="auto">'+esc(m.path)+'</div>':'')+'</div>'}).join("")}
-function unMineCard(){
+function unMineCardOld(){
   var l=unMine();
   return '<div class="card unmine"><h2>My topics</h2>'+(l.length?unMineRows(l):'<p class="hint">Topics you write yourself are kept here, separate from the library data.</p>')+'<button type="button" class="ghost" data-un="mnew">New topic</button></div>';
 }
@@ -6132,6 +6132,14 @@ function unMineEditor(m){
   '<label class="hint" for="mpath">Section (optional)</label><input id="mpath" type="text" dir="auto" maxlength="120" placeholder="e.g. Cardiology > Notes" value="'+esc(m.path||"")+'" autocomplete="off">'+
   '<label class="hint" for="mbody">Text</label><textarea id="mbody" dir="auto" rows="14" placeholder="Type or paste text.">'+esc(m.text||"")+'</textarea>'+
   '<div class="unhead"><button type="button" class="ghost" data-un="mcancel">Cancel</button><button type="button" class="btn" data-un="msave" data-v="'+esc(m.id||"")+'">Save</button></div></div>';
+}
+function unMineList(q){
+  var n=unNorm(q||""),l=unMine().filter(function(m){return !n||unNorm(m.title+" "+m.path+" "+m.text).indexOf(n)>-1});
+  return l.length?unMineRows(l):'<p class="hint">'+(n?"No topics match.":"No topics yet. Tap New topic to write one. They stay on this phone, separate from the other libraries.")+'</p>';
+}
+function unMineHome(v){
+  v.innerHTML=unSwitch("mine")+'<div class="lbsearch"><input id="mq" type="search" dir="auto" placeholder="Search my topics..." value="'+esc(un.mq||"")+'" autocomplete="off"></div><div class="unhead" style="align-items:center"><span class="hint">'+unMine().length+' topic'+(unMine().length===1?"":"s")+'</span><button type="button" class="btn" data-un="mnew" style="width:auto;flex:none;padding:10px 18px">New topic</button></div><div id="mlist">'+unMineList(un.mq)+'</div>';
+  applyDir(v);
 }
 function unMineView(v){
   if(un.view==="mineEdit"){v.innerHTML=unSwitch("un")+unMineEditor(un.mid?unMineGet(un.mid):null);return}
@@ -6165,10 +6173,10 @@ function unMineAct(a,v,t){
     unMineSave(unMine().filter(function(x){return x.id!==v}));un.view="home";un.mid=null;unRender();return true}
   return false;
 }
-function unSwitch(a){return '<div class="seg unsw" role="tablist"><button type="button" class="'+(a==="gp"?"on":"")+'" data-un="lib" data-v="gp">GPology</button><button type="button" class="'+(a==="un"?"on":"")+'" data-un="lib" data-v="un">UptoNow</button></div>'}
+function unSwitch(a){function b(v,l){return '<button type="button" class="'+(a===v?"on":"")+'" data-un="lib" data-v="'+v+'">'+l+'</button>'}return '<div class="seg unsw" role="tablist">'+b("gp","GPology")+b("un","UptoNow")+b("mine","My topics")+'</div>'}
 function renderLib(){
   var v=$("#v-lib");
-  if(unActive()==="un"){unRender();return}
+  if(unActive()!=="gp"){unRender();return}
   renderLibGP();if(!lib.id)v.insertAdjacentHTML("afterbegin",unSwitch("gp"));
 }
 function unCrumb(){
@@ -6192,14 +6200,15 @@ function unSearch(q,scope){
 }
 function unRender(){
   var v=$("#v-lib");if(!v)return;
-  if((un.view==="mine"||un.view==="mineEdit")){unMineView(v);return}
+  if(unActive()==="mine"){if(un.view==="mine"||un.view==="mineEdit")unMineView(v);else unMineHome(v);return}
+  if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null){unReader(v);return}
   var h=unSwitch("un");
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
     else{h+='<div class="card"><p class="hint">Loading...</p></div>';unLoad()}
-    v.innerHTML=h+unMineCard()+unFileIn();return}
+    v.innerHTML=h+unFileIn();return}
   var nd=unNode(),inSp=un.path.length>0;
   h+='<div class="lbsearch"><input id="unq" type="search" dir="auto" placeholder="Search UptoNow titles..." value="'+esc(un.q)+'" autocomplete="off"></div>';
   if(inSp)h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">This specialty</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">All</button></div>';
@@ -6229,10 +6238,9 @@ function unStateLine(info){
 function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,.jsonl,.json,.jsonl.gz" style="display:none">'}
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
 function unListHtml(nd){
-  if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null),mq=unNorm(un.q),mm=un.scope?[]:unMine().filter(function(m){return unNorm(m.title+" "+m.path).indexOf(mq)>-1});return (mm.length?'<div class="card unmine"><h2>My topics</h2>'+unMineRows(mm)+'</div>':'')+'<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. Titles only; full text search is not available.</p>'+unRows(res,Math.max(50,un.more))}
+  if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. Titles only; full text search is not available.</p>'+unRows(res,Math.max(50,un.more))}
   var h="";
   if(!un.path.length){
-    h+=unMineCard();
     var fav=unLS("wardlog.un.fav",[]),rec=unLS("wardlog.un.recent",[]);
     if(fav.length)h+='<div class="card"><h2>Favourites</h2>'+fav.map(function(f){var r=un.data.byId[f.id];return '<div class="item unrow'+(r?"":" off")+'" '+(r?'data-un="topic" data-v="'+esc(String(f.id))+'"':"")+'><div class="dx">'+esc(r?r.title:f.t)+'</div></div>'}).join("")+'</div>';
     if(rec.length)h+='<div class="card"><h2>Recent</h2>'+rec.map(function(id){var r=un.data.byId[id];return r?'<div class="item unrow" data-un="topic" data-v="'+esc(String(id))+'"><div class="dx">'+esc(r.title)+'</div></div>':""}).join("")+'<button type="button" class="ghost" data-un="clrrec">Clear recent</button></div>';
@@ -6297,7 +6305,7 @@ function unSavePos(){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
   var a=t.dataset.un,v=t.dataset.v;
-  if(a==="lib"){unSavePos();try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
+  if(a==="lib"){unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
   if(unMineAct(a,v,t))return;
   if(!un.data)return;
   if(a==="open"){un.path.push(v);un.q="";un.more=60;un.scope=null;unRender();window.scrollTo(0,0)}
@@ -6320,6 +6328,7 @@ document.addEventListener("click",function(e){
   else if(a==="tab"){var el2=document.getElementById("untab-"+(un.tabs&&(un.tabs[un.id]||[]).filter(function(x){return new RegExp("(^|\\D)"+v+"\\s*$").test(x.label||"")}).map(function(x){return x.t.graphic_id})[0]));if(el2)window.scrollTo({top:el2.getBoundingClientRect().top+window.scrollY-80,behavior:"smooth"})}
 });
 document.addEventListener("input",function(e){
+  if(e.target.id==="mq"){var val0=e.target.value;un.mq=val0;var ml=document.getElementById("mlist");if(ml)ml.innerHTML=unMineList(val0);return}
   if(e.target.id!=="unq"||!un.data)return;
   var val=e.target.value;clearTimeout(un._t);un._t=setTimeout(function(){un.q=val;un.more=60;var l=$("#unlist");if(l)l.innerHTML=unListHtml(unNode())},150);
 });
@@ -7518,7 +7527,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.4.1";(function(){
+<script>var APPV="2.5.0";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
