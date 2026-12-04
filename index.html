@@ -4294,7 +4294,7 @@ function plWhenApply(){
     (folded[p.g]=folded[p.g]||[]).push({p:p,us:us,fold:st===0});
   });
   Object.keys(folded).forEach(function(g){
-    var hdr=null;document.querySelectorAll('.lbl.xl').forEach(function(h){if(!hdr&&h.textContent.trim()===g)hdr=h});
+    var hdr=null;var _pc=document.querySelector('.card.t-plan')||document;_pc.querySelectorAll('.lbl.xl').forEach(function(h){if(!hdr&&h.textContent.trim()===g)hdr=h});
     if(!hdr)return;
     var anchor=hdr.nextElementSibling;
     while(anchor&&!(anchor.classList.contains('pband')||anchor.classList.contains('chips')||anchor.classList.contains('lbl')||anchor.classList.contains('pfold')))anchor=anchor.nextElementSibling;
@@ -8132,7 +8132,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.10.0";(function(){
+<script>var APPV="2.10.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
