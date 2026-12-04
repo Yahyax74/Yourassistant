@@ -410,8 +410,10 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 .mk-note{font-size:12px;color:var(--muted);margin:2px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
 .cap{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
-.mk-t{font-weight:600;font-size:15px;margin:0 0 3px}
-.mk-c{font-size:12px;color:var(--muted);margin:0 0 6px}
+.mk-t{display:block;font-weight:600;font-size:15px;color:var(--ink);margin:0}
+.mk-c{display:block;font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}
+.mk-hd{border-top:0;padding:2px 0 8px;align-items:flex-start}
+.mk-hdt{flex:1;min-width:0}
 .mk-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
 .mk-r b{font-weight:600}
 .mk-m{color:var(--muted)}
@@ -432,7 +434,7 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 </header>
 <div class="wrap">
  <div class="lbl xl">Plan / orders</div>
- <p class="mk-note">Mock only. Same words as the live card, split into rows. Nothing in the app has changed.</p>
+ <p class="mk-note">Mock only. Same words as the card, split into rows. Nothing in the app has changed yet.</p>
 
  <div class="card mk-old">
   <div class="cap">Today — one paragraph</div>
@@ -441,8 +443,7 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 
  <div class="card">
   <div class="cap">Proposed — one row per drug</div>
-  <div class="mk-t">Second drug</div>
-  <div class="mk-c">if still fitting</div>
+  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Second drug</span><span class="mk-c">if still fitting</span></span></div>
   <div class="mk-r"><b>Levetiracetam</b><span>60 mg/kg (max 4.5 g)</span><span class="mk-m mk-route">· IV over 15 min</span></div>
 <div class="mk-r"><b>Fosphenytoin</b><span>20 mg PE/kg</span><span class="mk-m mk-route">· IV, up to 150 mg PE/min</span></div>
 <div class="mk-r"><b>Valproate</b><span>40 mg/kg (max 3 g)</span><span class="mk-m mk-route">· IV at 10 mg/kg/min</span></div>
@@ -454,13 +455,12 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 
  <div class="card mk-old">
   <div class="cap">Today — one paragraph</div>
-  <button type="button" class="gi cpp"><span class="bx"></span><span class="gt">Fluids, then blood<small class="pn">blood if shocked. 0.5-1 L crystalloid stat for a major bleed; blood if shocked. Transfuse at Hb below 7 g/dL (higher if heart disease); if shocked, give blood without waiting for the number.</small></span></button>
+  <button type="button" class="gi cpp"><span class="bx"></span><span class="gt">Fluids, then blood<small class="pn">blood if shocked. 0.5-1 L crystalloid stat for a major bleed. Transfuse at Hb below 7 g/dL (higher if heart disease); if shocked, give blood without waiting for the number.</small></span></button>
  </div>
 
  <div class="card">
   <div class="cap">Proposed — same shape, no drug list</div>
-  <div class="mk-t">Fluids, then blood</div>
-  <div class="mk-c">if shocked</div>
+  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Fluids, then blood</span><span class="mk-c">if shocked</span></span></div>
   <div class="mk-r"><b>Crystalloid</b><span>0.5-1 L stat</span><span class="mk-m mk-route">· IV, major bleed</span></div>
 <div class="mk-r"><b>Blood</b><span>if shocked</span><span class="mk-m mk-route">· give now, do not wait for the number</span></div>
 <div class="mk-r"><b>Blood</b><span>Hb under 7 g/dL</span><span class="mk-m mk-route">· higher target with heart disease</span></div>
