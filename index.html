@@ -456,6 +456,9 @@ nav button{font-size:11px}
 .pfb .gi,.pfb .psub,.pfb .ppar{opacity:.6}
 .pforced .gt::after{content:" \00b7  added by you";font-size:11px;color:#8A6D1E;font-weight:600}
 .gi.red.also{border-left-color:#d9b98a}
+/* chipWrap */
+.blk{display:flex;flex-wrap:wrap;overflow:visible;grid-template-rows:none;gap:6px;padding:2px 0 8px;-webkit-mask-image:none!important;mask-image:none!important}
+.blk .chip{white-space:normal;text-align:left}
 </style>
 <header>
   <div><h1>YourLog</h1><div class="sub">Internal Medicine</div></div>
@@ -5192,7 +5195,7 @@ function fabNoCover(){
     var _R=[];document.querySelectorAll('button,a,input,select,textarea,[role=button],[data-cp],[data-cpl],summary').forEach(function(e){
       if(e===f||f.contains(e)||e.closest('#sheet')||e.closest('nav'))return;
       var q=e.getBoundingClientRect();if(q.width<6||q.height<6||q.bottom<0||q.top>window.innerHeight)return;
-      if(e.tagName==='SUMMARY')q={left:q.right-64,right:q.right,top:q.top,bottom:q.bottom,_s:1};
+      if(e.tagName==='SUMMARY'){_R.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom});q={left:q.right-64,right:q.right,top:q.top,bottom:q.bottom,_s:1}}
       _R.push(q)});
     var _W=window.innerWidth,_H=window.innerHeight,_fw=56,_ok=null;
     var _xs=[_W-16-_fw,16,_W-4-_fw,Math.round((_W-_fw)/2)];
@@ -8170,7 +8173,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.12.0";(function(){
+<script>var APPV="2.12.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
