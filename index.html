@@ -230,6 +230,8 @@ ul.tl li{margin:3px 0;font-size:14px}
 .card.t-red{background:#FDEBE6;border-color:#F1CDC4;border-left:5px solid #D9695A}
 .card.t-dx{background:#FBEEDC;border-color:#EDD7B5;border-left:5px solid #D79A4A}
 .card.t-plan{background:#E4F2F7;border-color:#C6DFE9;border-left:5px solid #4FA3BF}
+#fab.open{z-index:72;background:#B3261E}
+.flash{box-shadow:0 0 0 3px #0F766E inset;transition:box-shadow .3s}
 .pband{background:#FDF3E3;border:1px solid #EFD3A6;border-left:5px solid #C8811A;border-radius:10px;padding:6px 8px;margin:8px 0 2px}
 .pbandh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;margin:0 0 4px}
 .pband .gip{background:transparent;border:none;border-top:1px dashed #E7C79A;border-radius:0;padding:7px 2px;width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;font:inherit;color:#5A3B0B}
@@ -3484,7 +3486,7 @@ function appChoice(title,msg,btns,cb){
   if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=70;document.body.appendChild(sh)}
   sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(i===0?"":" s")+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
   sh.classList.remove("hide");document.body.style.overflow="hidden";
-  sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;cb(parseInt(x.dataset.ch,10))};
+  sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;try{document.body.style.overflow=""}catch(err){}cb(parseInt(x.dataset.ch,10))};sh.addEventListener("click",function(e){if(e.target===sh){sh.classList.add("hide");sh.onclick=null;document.body.style.overflow=""}},{once:true});
 }
 function hoAdd(){
   var c=window._hoIn;if(!c)return;
@@ -4990,10 +4992,16 @@ function fabUpdate(){
   b.classList.toggle('dim',!draft.plan.length&&!n);
 }
 function fabPlace(){
+  var nb=document.querySelector('nav'),nh=0;
+  try{if(nb&&getComputedStyle(nb).position==='fixed')nh=Math.round(nb.getBoundingClientRect().height)}catch(e){}
+  window.__fabNavH=nh;
   var b=document.getElementById('fab');if(!b)return;
   b.classList.toggle('left',FABSIDE==='left');
   b.style.right=FABSIDE==='left'?'auto':'16px';
   b.style.left=FABSIDE==='left'?'16px':'auto';
+  b.style.bottom='calc(16px + env(safe-area-inset-bottom) + '+(window.__fabNavH||0)+'px)';
+  var pad=(window.__fabNavH||0)+88;
+  document.body.style.paddingBottom=pad+'px';
 }
 function fabHTML(){return '<button type="button" id="fab" aria-label="Case summary" aria-haspopup="dialog"><span class="fic">\u2261</span><span class="fbadge"></span></button><div id="sheetc"></div><div id="sheet" role="dialog" aria-modal="true" aria-label="Case summary"><div class="grab"><i></i></div><div class="shbody" id="shbody"></div></div>'}
 function shHeadline(){
@@ -5021,13 +5029,23 @@ function shHTML(){
         if(!ticked.length)return;
         var acts=ticked.filter(function(p){return p.lt!=='proh'}),proh=ticked.filter(function(p){return p.lt==='proh'});
         h+='<div class="lbl xl">'+esc(g)+'</div>';
-        acts.forEach(function(p){h+='<div class="shline">'+esc(p.l)+(p.c?' <small class="muted">('+esc(p.c)+')</small>':'')+'</div>'});
+        acts.forEach(function(p){h+='<div class="shline" data-shl="'+esc(p.l)+'">'+esc(p.l)+(p.c?' <small class="muted">('+esc(p.c)+')</small>':'')+'</div>'});
         if(proh.length){h+='<div class="pband"><div class="pbandh">Do not</div>'+proh.map(function(p){return '<div class="shline">'+esc(p.l)+'</div>'}).join('')+'</div>'}
       });
     }catch(e){h+='<div class="shline small muted">Plan unavailable</div>'}
     h+='</div>';
   }else{
     h+='<div class="shline small muted">Nothing recorded yet. The plan below is what this complaint asks for.</div>';
+    h+='<h2 class="sh">Plan</h2><div class="shplan">';
+    try{
+      ['Now','Tests','Treat','Disposition'].forEach(function(g){
+        var rows=(CP2.PL||[]).filter(function(p){return p.g===g}).sort(function(a,b){return a.p-b.p});
+        if(!rows.length)return;
+        h+='<div class="lbl xl">'+esc(g)+'</div>';
+        rows.forEach(function(p){h+='<div class="shline muted">'+esc(p.l)+(p.c?' <small>('+esc(p.c)+')</small>':'')+'</div>'});
+      });
+    }catch(e){}
+    h+='</div>';
   }
   if(restf.length){h+='<h2 class="sh">Also watch</h2>';restf.forEach(function(f){h+='<div class="shline">'+esc(f.label)+'</div>'})}
   h+='<h2 class="sh">Full summary</h2><div class="sumtext" id="shfull" style="white-space:pre-wrap"></div>';
@@ -5040,6 +5058,20 @@ function shRefresh(){
   var hd=document.getElementById('shhead');if(hd)hd.textContent=shHeadline();
   var fu=document.getElementById('shfull');try{if(fu)fu.textContent=sumText(draft)}catch(e){}
   var cp=document.getElementById('shcopy');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(sumText(draft));toast('Summary copied')}catch(e){}};
+  var sb=document.getElementById('shbody');
+  if(sb&&!sb.__shwired){sb.__shwired=1;sb.addEventListener('click',function(e){var t=e.target.closest('[data-shl]');if(t)shJump(t.getAttribute('data-shl'))})}
+}
+function shJump(l){
+  shClose();
+  setTimeout(function(){
+    var b=null;
+    try{b=document.querySelector('[data-cpl="'+String(l).replace(/"/g,'\\"')+'"]')}catch(e){}
+    if(!b){try{b=document.querySelector('[data-cpl]')}catch(e){}}
+    if(!b)return;
+    try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){b.scrollIntoView()}
+    b.classList.add('flash');
+    setTimeout(function(){b.classList.remove('flash')},1400);
+  },240);
 }
 function shOpen(){
   var sh=document.getElementById('sheet'),c=document.getElementById('sheetc'),f=document.getElementById('fab');
@@ -7827,7 +7859,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.8.0";(function(){
+<script>var APPV="2.8.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
