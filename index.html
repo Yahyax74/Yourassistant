@@ -399,7 +399,7 @@ body{padding-bottom:88px}
 
 #printview{display:none}
 @media print{html{background:#fff!important}body.printing>*:not(#printview){display:none!important}body.printing #printview{display:block!important;padding:0}body.printing{background:#fff;padding:0}
-#printview table{width:100%;border-collapse:collapse;font-size:11px}#printview th,#printview td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top}#printview td.sg{width:90px}@page{size:A4 landscape;margin:10mm}}
+#printview table{width:100%;border-collapse:collapse;font-size:11px}#printview th,#printview td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top}#printview td.sg{width:90px}@page{size:A4 landscape;margin:10mm}@page note{size:A4 portrait;margin:14mm}#printview.pnote{page:note}#printview.pnote pre{white-space:pre-wrap;font:13px/1.5 Georgia,serif;margin:0}#printview.pnote .pcase{break-inside:avoid;border-top:1px solid #999;padding:6px 0;font-size:12px;line-height:1.45}#printview.pnote .psg{margin-top:8px;color:#333}#printview.pnote h1{font-size:17px;margin:0 0 2px}#printview.pnote .pm{font-size:12px;margin:0 0 12px;color:#333}}
 /* ---- v2: header, steps, today ---- */
 header{background:linear-gradient(135deg,#0F766E,#115E59);color:#fff;border-bottom:0;padding:12px 14px 10px}
 header h1{color:#fff}header .sub,header .cnt{color:#CDEBE6}
@@ -3299,7 +3299,7 @@ document.addEventListener("click",function(e){
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
   else if(a==="setmode"){coach=b.dataset.v==="coach";try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}renderBk()}
-  else if(a==="exportpick"){appChoice("Export","Choose a format.",["Backup file (JSON)","Text (.md)","Spreadsheet (CSV)","Print / PDF","Copy backup as text","Cancel"],function(i){var m=["exp-json","md","exp-csv","print","copy-json"][i];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
+  else if(a==="exportpick"){appChoice("Export","Choose a format.",["Backup file (JSON)","Text (.md)","Spreadsheet (CSV)","Logbook table (print / PDF)","Portfolio for sign-off (print / PDF)","Copy backup as text","Copy portfolio as text","Cancel"],function(i){var m=["exp-json","md","exp-csv","print","printport","copy-json","copyport"][i];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else if(m==="printport"||m==="copyport")t.dataset.xact=m;else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
   else if(a==="instno"){try{localStorage.setItem("yl.inst","1")}catch(x){}var ic=document.getElementById("instcard");if(ic)ic.remove()}
   else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
   else if(a==="newcase"){draft=blank();ccq="";openGroup="";step=1;setTab("add")}
@@ -3308,6 +3308,8 @@ document.addEventListener("click",function(e){
   else if(a==="cvview"){var cvid4=b.dataset.id;hoClose();caseView(cvid4)}
   else if(a==="cvedit"){hoClose();startEdit(b.dataset.id);step=1}
   else if(a==="cvtask"){var cvid=b.dataset.id;hoClose();if(loadCaseQuiet(cvid))openSheet()}
+  else if(a==="cvcopy"){var cvc=cases.find(function(x){return x.id===b.dataset.id});if(cvc)copyText(noteText(cvc)).then(function(ok){toast(ok?"Note copied":"Copy failed")})}
+  else if(a==="cvprint"){var cvp=cases.find(function(x){return x.id===b.dataset.id});if(cvp){hoClose();printNote(cvp)}}
   else if(a==="cvho"){var cvid2=b.dataset.id;hoClose();if(loadCaseQuiet(cvid2))hoShareUI()}
   else if(a==="cvtoggle"){var cvid3=b.dataset.id;var cvc=cases.find(function(x){return x.id===cvid3});if(cvc){var closing=cvc.status==="Open";appChoice(closing?"Close this case?":"Reopen this case?",closing?"The case moves to Closed and leaves the open list.":"The case returns to the open list.",[closing?"Close case":"Reopen case","Cancel"],function(i){if(i===0){toggleStatus(cvid3);hoClose();toast(closing?"Case closed":"Case reopened")}})}}
   else if(a==="taskopen"){e.preventDefault();var _d=b.closest("details");if(_d){_d.open=true;secOpen.tasks=true}var _i=$("#tasknew");if(_i)setTimeout(function(){try{_i.focus()}catch(x){}},50)}
@@ -3645,6 +3647,36 @@ function isStandalone(){return (window.matchMedia&&matchMedia("(display-mode: st
 
 /* ---------- Logbook exports: print-ready page and Markdown ---------- */
 function logRows(){return cases.slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0)})}
+function portfolioText(){
+  var rows=logRows(),L=["Portfolio of cases","Printed "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+" - "+rows.length+" case"+(rows.length===1?"":"s"),""];
+  rows.forEach(function(c,i){
+    L.push((i+1)+". "+fmtDate(c.date)+" "+(c.tag?"["+c.tag+"] ":"")+(ccLabel(c)||"No complaint"));
+    var a=[ageShow(c),c.sex,c.setting].filter(Boolean).join(", ");if(a)L.push("   "+a);
+    var dg=c.fdx||c.dx;if(dg)L.push("   Diagnosis: "+oneLine(dg));
+    var rl=[c.role,c.sv&&c.role!=="Observed"?c.sv:"",c.sn?"Supervisor: "+c.sn:"",c.rn?"Place: "+c.rn:""].filter(Boolean).join(" | ");if(rl)L.push("   "+rl);
+    if(c.status==="Closed"&&c.outcome)L.push("   Outcome: "+c.outcome);
+    if(c.lp)L.push("   Learning point: "+oneLine(c.lp));
+    L.push("");
+  });
+  return L.join("\n");
+}
+function printPortfolio(){
+  var rows=logRows(),pv=document.getElementById("printview");
+  if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
+  var by={};rows.forEach(function(c){var k=c.role||"Role not set";by[k]=(by[k]||0)+1});
+  var sm=Object.keys(by).map(function(k){return esc(k)+": "+by[k]}).join(" &middot; ");
+  pv.className="pnote";
+  pv.innerHTML='<h1>Portfolio of cases</h1><p class="pm">Printed '+esc(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+' &middot; '+rows.length+' case'+(rows.length===1?'':'s')+(sm?'<br>'+sm:'')+'</p>'+
+   rows.map(function(c,i){
+     var a=[ageShow(c),c.sex,c.setting].filter(Boolean).join(", "),dg=c.fdx||c.dx||"",rl=[c.role,c.sv&&c.role!=="Observed"?c.sv:"",c.sn?"Supervisor: "+c.sn:"",c.rn?"Place: "+c.rn:""].filter(Boolean).join(" | ");
+     return '<div class="pcase"><b>'+(i+1)+'. '+esc(fmtDate(c.date))+(c.tag?' ['+esc(c.tag)+']':'')+' - '+esc(ccLabel(c)||"No complaint")+'</b>'+
+      (a?'<div>'+esc(a)+'</div>':'')+(dg?'<div>Diagnosis: '+esc(oneLine(dg))+'</div>':'')+(rl?'<div>'+esc(rl)+'</div>':'')+
+      (c.status==="Closed"&&c.outcome?'<div>Outcome: '+esc(c.outcome)+'</div>':'')+(c.lp?'<div>Learning point: '+esc(oneLine(c.lp))+'</div>':'')+
+      '<div class="psg">Supervisor sign: ____________________ &nbsp; Date: ____________</div></div>'}).join("")+
+   '<p class="pm" style="margin-top:16px">Trainee signature: ____________________ &nbsp;&nbsp; Date: ____________</p>';
+  document.body.classList.add("printing");
+  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing");pv.className=""},500)},50);
+}
 function printLogbook(){
   var rows=logRows(),pv=document.getElementById("printview");
   if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
@@ -3664,6 +3696,8 @@ function mdLogbook(){
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
   if(a==="printlog")printLogbook();
+  else if(a==="printport")printPortfolio();
+  else if(a==="copyport"){copyText(portfolioText()).then(function(ok){toast(ok?"Portfolio copied":"Copy failed")})}
   else if(a==="exportmd"){if(!cases.length){toast("No cases yet");return}download("yourlog-"+stamp()+".md",mdLogbook(),"text/markdown");toast("Text file downloaded")}
 });
 
@@ -5287,7 +5321,7 @@ function shHTML(){
   }
   if(restf.length){h+='<h2 class="sh">Also watch</h2>';restf.forEach(function(f){h+='<div class="shline shj" data-shf="'+f.i+'">'+esc(f.label)+'</div>'})}
   h+='<h2 class="sh">Full summary</h2><div class="sumtext" id="shfull" style="white-space:pre-wrap"></div>';
-  h+='<div style="margin-top:12px"><button type="button" class="chip sm" id="shcopy">Copy for handover</button> <button type="button" class="chip sm" id="shcopy2">Copy summary only</button></div>';
+  h+='<div style="margin-top:12px"><button type="button" class="chip sm" id="shcopy">Copy for handover</button> <button type="button" class="chip sm" id="shcopy2">Copy summary only</button> <button type="button" class="chip sm" id="shprint">Print or save as PDF</button></div>';
   h+='<div style="margin-top:10px"><button type="button" class="chip sm" id="shclose">Close</button></div>';
   return h;
 }
@@ -5297,6 +5331,7 @@ function shRefresh(){
   var hd=document.getElementById('shhead');if(hd)hd.textContent=shHeadline();
   var fu=document.getElementById('shfull');try{if(fu)fu.textContent=sumText(draft)}catch(e){}
   var cp=document.getElementById('shcopy');if(cp)cp.onclick=function(){copyText(shHandover()).then(function(ok){toast(ok?'Handover copied':'Copy failed')})};
+  var pr=document.getElementById('shprint');if(pr)pr.onclick=function(){shClose();setTimeout(function(){printNote(draft)},300)};
   var cp2=document.getElementById('shcopy2');if(cp2)cp2.onclick=function(){copyText(sumText(draft)).then(function(ok){toast(ok?'Summary copied':'Copy failed')})};
   var cl=document.getElementById('shclose');if(cl)cl.onclick=function(){shClose()};
   var sb=document.getElementById('shbody');
@@ -5565,7 +5600,8 @@ function csvVit(c){
 function renderList(){
   var list=filtered(), el=$("#clist");if(!el)return;
   if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match this search.":"No cases yet. Add your first one from New.")+'</div>'+(cases.length?'<button class="btn s" data-xact="clearsearch" style="width:100%;margin-top:8px">Clear search</button>':"");return}
-  el.innerHTML=list.map(function(c){
+  var cnt=(q.trim()||filter!=="All"||lbF)?'<div class="small muted" style="margin:0 0 6px">'+list.length+' of '+cases.length+' case'+(cases.length===1?'':'s')+'</div>':'';
+  el.innerHTML=cnt+list.map(function(c){
     var meta2=[ageShow(c),c.sex,c.setting].filter(Boolean).join(" · "), st=gstats(c), q=qaText(c), pills="";
     String(c.tags||"").split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,4).forEach(function(t){pills+='<span class="pill">#'+esc(t)+'</span>'});
     if(c.role)pills+='<span class="pill acc">'+esc(c.role)+'</span>';if(c.sv&&c.role!=="Observed")pills+='<span class="pill">'+esc(c.sv)+'</span>';
@@ -5636,13 +5672,17 @@ function selectCC(v){
   else if(draft.cc&&draft.cc!==prev){try{var _du=document.querySelector(".dur");if(_du)_du.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
 }
 var lbF="",sortBy="new";
+var CSC={};
+function csNote(c){var k=c.id+"|"+(c.updated||0);if(CSC[k]!==undefined)return CSC[k];var t="";try{t=sumText(c)}catch(e){}if(Object.keys(CSC).length>800)CSC={};CSC[k]=t;return t}
+function csHay(){}
 function filtered(){
   var s=q.trim().toLowerCase();
   return cases.filter(function(c){
     if(filter!=="All"&&c.status!==filter)return false;
     if(lbF==="none"){if((c.lbk||[]).some(function(k){return lbById(k.l)}))return false}else if(lbF&&!(c.lbk||[]).some(function(k){return k.l===lbF}))return false;
     if(!s)return true;
-    return [c.tag,(c.tags||""),c.dx,ccLabel(c),c.notes,c.setting,c.role,c.outcome,(c.plan||[]).join(" "),(c.fu||[]).map(function(f){return f.t}).join(" "),qaText(c).pos.join(" "),qaText(c).neg.join(" "),(c.cu&&c.cu.R?Object.keys(c.cu.R).join(" "):""),c.meds,c.pl,c.pi,c.fht,(c.ddx||[]).join(" "),c.fdx,c.lp,(c.rd||[]).map(function(r){return r.t}).join(" "),Object.keys(c.pm||{}).join(" "),Object.keys(c.ps||{}).join(" ")].join(" ").toLowerCase().indexOf(s)>-1;
+    var hay=[c.tag,(c.tags||""),c.dx,ccLabel(c),c.notes,c.setting,c.role,c.outcome,(c.plan||[]).join(" "),(c.fu||[]).map(function(f){return f.t}).join(" "),qaText(c).pos.join(" "),qaText(c).neg.join(" "),(c.cu&&c.cu.R?Object.keys(c.cu.R).join(" "):""),c.meds,c.pl,c.pi,c.fht,(c.ddx||[]).join(" "),c.fdx,c.lp,(c.rd||[]).map(function(r){return r.t}).join(" "),Object.keys(c.pm||{}).join(" "),Object.keys(c.ps||{}).join(" "),csNote(c)].join(" ").toLowerCase().replace(/\s+/g," ");
+    return s.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
   }).sort(function(a,b){
     if(sortBy==="old"&&a.date!==b.date)return a.date<b.date?-1:1;
     if(sortBy==="open"&&a.status!==b.status)return a.status==="Open"?-1:1;
@@ -5661,7 +5701,7 @@ function renderCases(){
   $("#v-cases").innerHTML=
    (backupStale()?'<div class="warn" style="margin:0 0 10px;cursor:pointer" data-tab-go="bk">No backup yet. Tap to save one.</div>':'')+
    '<div class="card"><h2>Cases</h2>'+
-   '<input type="search" id="csearch" placeholder="Search code, complaint, diagnosis" value="'+esc(q)+'">'+
+   '<input type="search" id="csearch" placeholder="Search code, complaint, diagnosis, findings" value="'+esc(q)+'">'+
    '<div style="margin-top:8px">'+seg("filter",["All","Open","Closed"],filter)+'</div>'+
    '<label class="lbf">Sort<select id="sortsel">'+[["new","Newest first"],["old","Oldest first"],["open","Open first"],["cc","Complaint A to Z"]].map(function(o){return '<option value="'+o[0]+'"'+(sortBy===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
    (savedF.length||q||filter!=="All"||lbF||sortBy!=="new"?'<div class="sfrow">'+savedF.map(function(f){return '<span class="sfchip"><button type="button" data-sf="'+esc(f.id)+'">'+esc(f.name)+'</button><button type="button" class="sfx" data-sfdel="'+esc(f.id)+'" aria-label="Remove saved view">×</button></span>'}).join('')+'<button type="button" class="sfadd" data-sfadd="1">+ Save this view</button></div>':'')+
@@ -5814,8 +5854,19 @@ function caseView(id){
   h+='<div class="stack"><button class="btn" data-xact="cvedit" data-id="'+esc(id)+'">Edit</button>';
   h+='<button class="btn s" data-xact="cvtask" data-id="'+esc(id)+'">Add task</button>';
   h+='<button class="btn s" data-xact="cvho" data-id="'+esc(id)+'">Hand over</button>';
+  h+='<button class="btn s" data-xact="cvcopy" data-id="'+esc(id)+'">Copy note</button>';
+  h+='<button class="btn s" data-xact="cvprint" data-id="'+esc(id)+'">Print or save as PDF</button>';
   h+='<button class="btn s" data-xact="cvtoggle" data-id="'+esc(id)+'">'+(c.status==="Open"?"Close case":"Reopen case")+'</button></div></div></div>';
   hoSheet(h);
+}
+function noteText(c){var t='';try{t=finalText(c)}catch(e){t=sumText(c)}return t}
+function printNote(c){
+  var pv=document.getElementById("printview");if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
+  var meta=[];if(c.date)meta.push('Date: '+fmtDate(c.date));if(c.tag)meta.push('Code: '+c.tag);
+  pv.className="pnote";
+  pv.innerHTML='<h1>Case note</h1><p class="pm">'+esc(meta.join('  \u00b7  '))+'</p><pre>'+esc(noteText(c))+'</pre>';
+  document.body.classList.add("printing");
+  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing");pv.className=""},500)},50);
 }
 function deleteCase(){
   if(!draft.id)return;
@@ -8235,7 +8286,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.14.0";(function(){
+<script>var APPV="2.15.0";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
