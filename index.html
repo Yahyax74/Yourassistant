@@ -6118,7 +6118,7 @@ function unTables(){
 }
 
 function unMine(){var a=unLS("wardlog.un.mine",[]);return Array.isArray(a)?a:[]}
-function unMineSave(a){unSet("wardlog.un.mine",a)}
+function unMineSave(a){try{localStorage.setItem("wardlog.un.mine",JSON.stringify(a));return true}catch(x){return false}}
 function unMineGet(id){return unMine().filter(function(m){return m.id===id})[0]}
 function unMineRows(list){return list.map(function(m){return '<div class="item unrow" data-un="mtopic" data-v="'+esc(m.id)+'"><div class="dx" dir="auto">'+esc(m.title)+'</div>'+(m.path?'<div class="note" dir="auto">'+esc(m.path)+'</div>':'')+'</div>'}).join("")}
 function unMineCard(){
@@ -6154,10 +6154,12 @@ function unMineAct(a,v,t){
   if(a==="msave"){
     var ti=($("#mtitle").value||"").trim(),pa=($("#mpath").value||"").trim(),tx=$("#mbody").value||"";
     if(!ti){toast("Add a title first");return true}
+    if(tx.length>1000000&&!cfm("mbig","Very large topic","This text is over 1 million characters. A phone can only keep a few million characters of personal topics in total, so saving may fail. Consider splitting it into smaller topics.","Save anyway",function(){t.click()}))return true;
     var l=unMine(),m=v?l.filter(function(x){return x.id===v})[0]:null;
     if(m){m.title=ti;m.path=pa;m.text=tx;m.ts=Date.now()}
     else{m={id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:ti,path:pa,text:tx,ts:Date.now()};l.unshift(m)}
-    unMineSave(l);un.view="mine";un.mid=m.id;unRender();return true}
+    if(!unMineSave(l)){toast("Not saved: too large for this phone's storage. Split it into smaller topics.");return true}
+    un.view="mine";un.mid=m.id;unRender();return true}
   if(a==="mdel"){
     if(!cfm("undel","Delete this topic?","This removes the topic from this phone. It cannot be undone.","Delete",function(){t.click()}))return true;
     unMineSave(unMine().filter(function(x){return x.id!==v}));un.view="home";un.mid=null;unRender();return true}
@@ -7516,7 +7518,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.4.0";(function(){
+<script>var APPV="2.4.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
