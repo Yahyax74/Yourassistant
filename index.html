@@ -6142,7 +6142,7 @@ function unMineHome(v){
   applyDir(v);
 }
 function unMineView(v){
-  if(un.view==="mineEdit"){v.innerHTML=unSwitch("un")+unMineEditor(un.mid?unMineGet(un.mid):null);return}
+  if(un.view==="mineEdit"){v.innerHTML=unSwitch("mine")+unMineEditor(un.mid?unMineGet(un.mid):null);return}
   var m=unMineGet(un.mid);
   if(!m){un.view="home";un.mid=null;unRender();return}
   var blocks=unParse(m.text),h="";
@@ -6151,7 +6151,7 @@ function unMineView(v){
     else if(k.k==="p")h+='<p class="unp" dir="auto">'+unInline(k.x,null)+'</p>';
     else h+='<'+k.k+' class="unl" dir="auto">'+k.items.map(function(x){return "<li>"+unInline(x,null)+"</li>"}).join("")+'</'+k.k+'>';
   });
-  v.innerHTML=unSwitch("un")+'<div class="uncrumb"><button type="button" class="unc" data-un="mback">My topics</button>'+(m.path?' &rsaquo; '+esc(m.path):'')+'</div><div class="unhead"><button type="button" class="ghost" data-un="mback">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="medit" data-v="'+esc(m.id)+'">Edit</button><button type="button" class="ghost" data-un="mdel" data-v="'+esc(m.id)+'">Delete</button></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div><div class="card unread"><h2 dir="auto">'+esc(m.title)+'</h2>'+h+'</div>';
+  v.innerHTML=unSwitch("mine")+'<div class="uncrumb"><button type="button" class="unc" data-un="mback">My topics</button>'+(m.path?' &rsaquo; '+esc(m.path):'')+'</div><div class="unhead"><button type="button" class="ghost" data-un="mback">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="medit" data-v="'+esc(m.id)+'">Edit</button><button type="button" class="ghost" data-un="mdel" data-v="'+esc(m.id)+'">Delete</button></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div><div class="card unread"><h2 dir="auto">'+esc(m.title)+'</h2>'+h+'</div>';
   applyDir(v);window.scrollTo(0,0);
 }
 function unMineAct(a,v,t){
@@ -7527,7 +7527,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.5.0";(function(){
+<script>var APPV="2.5.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
