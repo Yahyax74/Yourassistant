@@ -4332,7 +4332,7 @@ function cpPlanHTML(){
           if(p.pt==='sequence')_st=(_on.length===_kd.length?'all done':_on.length+' of '+_kd.length);
           else _st=(p.pt==='choice'?_on[0].l:'1 of '+_kd.length);
         }
-        h+='<div class="ppar" data-pid="'+esc(p.id||'')+'" data-pt="'+esc(p.pt||'')+'"><span class="ppt">'+esc(p.l)+'</span>'+(p.c?'<span class="pst">'+esc(p.c)+'</span>':'')+((p.pt==='choice'||plExcl(p.id))?'<span class="pst pchoose">Choose one</span>':'')+'<span class="pst pdone">'+esc(_st)+'</span>'+(p.n?'<small class="pn pn2">/*pn2alt*/'+altNoteHTML(p.l,p.n).html+'</small>':'')+'</div>';
+        h+='<div class="ppar" data-pid="'+esc(p.id||'')+'" data-pt="'+esc(p.pt||'')+'"><span class="ppt">'+esc(p.l)+'</span>'+(p.c?'<span class="pst">'+esc(p.c)+'</span>':'')+((p.pt==='choice'||plExcl(p.id))?'<span class="pst pchoose">Choose one</span>':'')+'<span class="pst pdone">'+esc(_st)+'</span>'+(p.n?'<small class="pn pn2">'+altNoteHTML(p.l,p.n).html+'</small>':'')+'</div>';
         return}
       var cls=(p.par?'psub':'');
       h+=(cls?'<div class="psub">':'')+plRowHTML(p,hot,_pshk,PSHKX)+(cls?'</div>':'');
@@ -8410,7 +8410,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.0";(function(){
+<script>var APPV="2.16.1";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
