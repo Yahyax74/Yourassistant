@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YourLog plan row layout (mock)</title>
+<title>YourLog plan sub-steps (mock)</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.lbbar{display:block;height:8px;border-radius:4px;background:var(--line,#dde);overflow:hidden;margin:6px 0}.lbbar i{display:block;height:100%;background:var(--acc,#0d7c78)}
 .lbcard{display:block;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:12px;padding:12px;margin:8px 0;min-height:44px;font:inherit;color:inherit}.lbcard small{display:block;color:#667}
 .lbreq{display:flex;gap:10px;align-items:center;width:100%;text-align:start;min-height:48px;padding:8px 10px;margin:6px 0;border:1px solid var(--line,#dde);border-radius:10px;background:transparent;font:inherit;color:inherit}.lbreq.on{border-color:var(--acc,#0d7c78);background:rgba(13,124,120,.09)}
@@ -410,22 +410,25 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 .mk-note{font-size:12px;color:var(--muted);margin:2px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
 .cap{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
-.mk-t{display:block;font-weight:600;font-size:15px;color:var(--ink);margin:0}
-.mk-c{display:block;font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}
-.mk-hd{border-top:0;padding:2px 0 8px;align-items:flex-start}
-.mk-hdt{flex:1;min-width:0}
-.mk-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
-.mk-r b{font-weight:600}
-.mk-m{color:var(--muted)}
-.mk-s{color:var(--line);font-weight:400}
-.mk-route{white-space:normal}
-.mk-div{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
-.mk-div:before,.mk-div:after{content:"";flex:1;height:1px;background:var(--line)}
-.mk-r.alt{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding:7px 0}
-.mk-r.alt b{color:var(--muted);font-weight:600}
-.mk-w{display:flex;gap:7px;margin-top:10px;padding:8px 9px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.35}
-.mk-w span:first-child{flex:0 0 auto;font-weight:700}
 .mk-old .cpp .pn{font-size:12.5px;line-height:1.4}
+.mk-hd{border-top:1px dashed var(--line);padding:9px 0 4px;align-items:flex-start}
+.mk-hd.first{border-top:0;padding-top:2px}
+.mk-hdt{flex:1;min-width:0}
+.mk-t{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+.mk-c{display:block;font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}
+.mk-sub{display:block;font-size:12px;color:var(--muted);margin:2px 0 0}
+.mk-child{display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 16px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.35}
+.mk-cb{flex:0 0 18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;margin-top:1px;background:transparent}
+.mk-child .txt{flex:1;min-width:0}
+.mk-child b{font-weight:600}
+.mk-child .d{color:var(--muted)}
+.mk-child.alt{font-size:12.5px;color:var(--muted)}
+.mk-child.alt b{color:var(--muted);font-weight:600}
+.mk-div{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mk-div:before,.mk-div:after{content:"";flex:1;height:1px;background:var(--line)}
+.mk-w{display:flex;gap:7px;margin:10px 0 2px 16px;padding:8px 9px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.35}
+.mk-w span:first-child{flex:0 0 auto;font-weight:700}
+.mk-chev{flex:0 0 auto;color:var(--muted);font-size:13px;margin-top:2px}
 </style></head>
 <body><header>
   <div><h1>YourLog</h1><div class="sub">Internal Medicine</div></div>
@@ -434,36 +437,26 @@ body{background:var(--bg);margin:0;font-family:-apple-system,BlinkMacSystemFont,
 </header>
 <div class="wrap">
  <div class="lbl xl">Plan / orders</div>
- <p class="mk-note">Mock only. Same words as the card, split into rows. Nothing in the app has changed yet.</p>
+ <p class="mk-note">Mock only. Nothing in the app has changed yet.</p>
 
  <div class="card mk-old">
-  <div class="cap">Today — one paragraph</div>
+  <div class="cap">Today — one paragraph per step</div>
   <button type="button" class="gi cpp" data-cpl="Second drug" data-dxs="dx_status"><span class="bx"></span><span class="gt">Second drug<span class="hotdot"> ●</span><small class="pn">if still fitting. Levetiracetam 60 mg/kg (max 4.5 g) IV over 15 min, or fosphenytoin 20 mg PE/kg (up to 150 mg PE/min), or valproate 40 mg/kg (max 3 g) at 10 mg/kg/min. Alternatives: phenytoin 20 mg/kg at 25-50 mg/min (extra 5-10 mg/kg after 10 min if still fitting, 30 mg/kg total at most); phenobarbital 20 mg/kg at 30-50 mg/min, slower in the elderly. Phenytoin and phenobarbital can cause hypotension.</small></span></button>
  </div>
 
  <div class="card">
-  <div class="cap">Proposed — one row per drug</div>
-  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Second drug</span><span class="mk-c">if still fitting</span></span></div>
-  <div class="mk-r"><b>Levetiracetam</b><span>60 mg/kg (max 4.5 g)</span><span class="mk-m mk-route">· IV over 15 min</span></div>
-<div class="mk-r"><b>Fosphenytoin</b><span>20 mg PE/kg</span><span class="mk-m mk-route">· IV, up to 150 mg PE/min</span></div>
-<div class="mk-r"><b>Valproate</b><span>40 mg/kg (max 3 g)</span><span class="mk-m mk-route">· IV at 10 mg/kg/min</span></div>
+  <div class="cap">Proposed — sub-steps with their own tick box</div>
+  <div class="gi mk-hd first"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Second drug</span><span class="mk-sub">if still fitting  ·  3 first-line, 2 alternatives</span></span><span class="mk-chev">▾</span></div>
+  <div class="mk-child"><span class="mk-cb"></span><span class="txt"><b>Levetiracetam</b> <span class="d">60 mg/kg (max 4.5 g)</span> <span class="d">· IV over 15 min</span></span></div>
+  <div class="mk-child"><span class="mk-cb"></span><span class="txt"><b>Fosphenytoin</b> <span class="d">20 mg PE/kg</span> <span class="d">· IV, up to 150 mg PE/min</span></span></div>
+  <div class="mk-child"><span class="mk-cb"></span><span class="txt"><b>Valproate</b> <span class="d">40 mg/kg (max 3 g)</span> <span class="d">· IV at 10 mg/kg/min</span></span></div>
   <div class="mk-div">Alternatives</div>
-  <div class="mk-r alt"><b>Phenytoin</b><span>20 mg/kg</span><span class="mk-m mk-route">· IV at 25-50 mg/min; extra 5-10 mg/kg after 10 min, 30 mg/kg at most</span></div>
-<div class="mk-r alt"><b>Phenobarbital</b><span>20 mg/kg</span><span class="mk-m mk-route">· IV at 30-50 mg/min, slower in the elderly</span></div>
+  <div class="mk-child alt"><span class="mk-cb"></span><span class="txt"><b>Phenytoin</b> <span class="d">20 mg/kg</span> <span class="d">· IV at 25-50 mg/min; extra 5-10 mg/kg after 10 min</span></span></div>
+  <div class="mk-child alt"><span class="mk-cb"></span><span class="txt"><b>Phenobarbital</b> <span class="d">20 mg/kg</span> <span class="d">· IV at 30-50 mg/min, slower in the elderly</span></span></div>
   <div class="mk-w"><span>⚠</span><span>Phenytoin and phenobarbital can cause hypotension.</span></div>
- </div>
-
- <div class="card mk-old">
-  <div class="cap">Today — one paragraph</div>
-  <button type="button" class="gi cpp"><span class="bx"></span><span class="gt">Fluids, then blood<small class="pn">blood if shocked. 0.5-1 L crystalloid stat for a major bleed. Transfuse at Hb below 7 g/dL (higher if heart disease); if shocked, give blood without waiting for the number.</small></span></button>
- </div>
-
- <div class="card">
-  <div class="cap">Proposed — same shape, no drug list</div>
-  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Fluids, then blood</span><span class="mk-c">if shocked</span></span></div>
-  <div class="mk-r"><b>Crystalloid</b><span>0.5-1 L stat</span><span class="mk-m mk-route">· IV, major bleed</span></div>
-<div class="mk-r"><b>Blood</b><span>if shocked</span><span class="mk-m mk-route">· give now, do not wait for the number</span></div>
-<div class="mk-r"><b>Blood</b><span>Hb under 7 g/dL</span><span class="mk-m mk-route">· higher target with heart disease</span></div>
+  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Glucose or glucagon</span><span class="mk-sub">if low  ·  2 options</span></span><span class="mk-chev">›</span></div>
+  <div class="gi mk-hd"><span class="bx"></span><span class="mk-hdt"><span class="mk-t">Antibiotic</span><span class="mk-sub">if meningitis</span></span><span class="mk-chev">›</span></div>
+  <p class="mk-note" style="margin:10px 0 0">A step ticks itself when every sub-step under it is ticked. You can still tick the step itself without opening it.</p>
  </div>
 </div>
 </body></html>
