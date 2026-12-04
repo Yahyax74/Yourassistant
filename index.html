@@ -260,6 +260,29 @@ ul.tl li{margin:3px 0;font-size:14px}
 .durrow{margin:0 0 6px}
 .durrow input{width:130px}
 .sumtext{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:#FFFDF8;border:1px solid var(--chipline);border-radius:10px;padding:12px}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#0F766E;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:60;display:none;align-items:center;justify-content:center;font:600 12px/1 system-ui;transition:opacity .18s,transform .18s;touch-action:none}
+#fab.show{display:flex}
+#fab.left{left:16px;right:auto}
+#fab.dim{opacity:.55}
+#fab.scrolling{opacity:.55}
+#fab.kb{display:none}
+#fab .fbadge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#B3261E;color:#fff;font:700 11px/20px system-ui;text-align:center;padding:0 5px;display:none}
+#fab .fbadge.on{display:block}
+#fab .fic{font-size:19px;line-height:1}
+#sheetc{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:70;display:none}
+#sheetc.on{display:block}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:92vh;background:var(--card,#fff);border-radius:16px 16px 0 0;z-index:71;transform:translateY(100%);transition:transform .24s ease;display:flex;flex-direction:column;box-shadow:0 -8px 24px rgba(0,0,0,.22)}
+#sheet.on{transform:translateY(0)}
+#sheet .grab{height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:center}
+#sheet .grab i{width:40px;height:4px;border-radius:2px;background:#C9CFCF;display:block}
+#sheet .shbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 14px calc(24px + env(safe-area-inset-bottom))}
+#sheet h2.sh{font-size:15px;margin:14px 0 6px;color:var(--muted,#666);text-transform:uppercase;letter-spacing:.06em}
+#sheet .shline{padding:7px 0;border-top:1px dashed var(--line,#ddd);font-size:14.5px}
+#sheet .shline:first-of-type{border-top:none}
+#sheet .shflag{color:#A3341F;font-weight:600}
+#sheet .shplan .pband{margin:6px 0}
+body{padding-bottom:88px}
+.casepad{padding-bottom:88px}
 .card.t-sum h2{display:flex;align-items:center;justify-content:space-between;margin:0}
 .card.t-sum h2 .x{float:none}
 .empty{text-align:center;color:var(--muted);padding:26px 10px}
@@ -4753,7 +4776,7 @@ function finalText(c){
   if(c.status==="Closed"&&c.outcome)L.push("Outcome: "+({"Discharged":"discharged","Admitted":"admitted to the ward","Referred":"referred","Died":"died","Left against advice":"left against medical advice","Unknown":"unknown (lost to follow-up)"}[c.outcome]||lc(c.outcome))+".");
   return L.join("\n");
 }
-function finalHTML(){return sec("fsum","t-sum",'Final case summary <span class="x"><button type="button" class="chip sm" data-xact="copyfinal">Copy</button></span>','<div id="fsumtext" class="sumtext"></div><p class="hint"></p><button type="button" class="btn s" data-xact="share" style="width:100%;margin-top:8px">Hand over this case (link / QR)</button><p class="hint">Shares only this summary.</p>')+'<div id="lbcase" class="card"></div>'}
+function finalHTML(){return ""}
 function gapsOf(c){
   var out={q:[],x:[],has:false},g=GUIDE[c.cc];
   if(!c.cc)return out;
@@ -4804,7 +4827,8 @@ function updGaps(){
   el.innerHTML=h;
 }
 function plDoneRender(){var b=document.getElementById("pdonebox");if(!b)return;var pl=draft.plan||[];draft.pdone=(draft.pdone||[]).filter(function(x){return pl.indexOf(x)>-1});if(!pl.length){b.innerHTML="";return}b.innerHTML='<div class="lbl xl">Already done?</div><p class="hint" style="margin:0 0 4px">Tap an item you have already done. Untapped items are planned.</p><div class="chips">'+pl.map(function(x){var d=draft.pdone.indexOf(x)>-1;return '<button type="button" class="chip sm'+(d?" on":"")+'" data-pdone="'+esc(x)+'">'+esc(x)+(d?" \u2713 Done":"")+'</button>'}).join("")+"</div>"}
-function updSum(){try{plDoneRender()}catch(e){}updGaps();var el=$("#sumtext");if(el)el.textContent=sumText(draft);var f=$("#fsumtext");if(f)f.textContent=finalText(draft)}
+function updSum(){try{fabMount();fabUpdate()}catch(e){}
+try{plDoneRender()}catch(e){}updGaps();var el=$("#sumtext");if(el)el.textContent=sumText(draft);var f=$("#fsumtext");if(f)f.textContent=finalText(draft)}
 /* ---------- age, vitals helpers ---------- */
 function ageUnitHint(u){return u==="Days"?"days (0 to 28)":u==="Months"?"months (1 to 23)":"e.g. 58"}
 function ageField(d){return (d.au&&d.au!=="Years"&&d.ar!==undefined&&d.ar!=="")?d.ar:(d.age==null?"":d.age)}
@@ -4948,7 +4972,116 @@ function refreshAdd(){updSum();updBadges();libBtns()}
 function applyDir(root){
   root.querySelectorAll('input[type="text"],input[type="search"],input:not([type]),textarea').forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
 }
-function sumHTML(){return sec("sum","t-sum",'Case summary <span class="x"><button type="button" class="chip sm" data-act="copysum">Copy</button></span>','<div id="sumtext" class="sumtext"></div><p class="hint"></p>')}
+
+/* ---- floating summary control (spec 8) ---- */
+var FABSIDE=(function(){try{return localStorage.getItem('fabSide')==='left'?'left':'right'}catch(e){return 'right'}})();
+function fabBadge(){
+  var n=0;
+  try{
+    if(typeof cpFlags==="function"){var f=cpFlags(draft)||[];n+=f.filter(function(x){return x.on&&(x.tier==='now'||/act now/i.test(x.tier||''))}).length}
+    if(typeof cpRank==="function"){var r=cpRank(draft);n+=((r&&r.cant)||[]).length}
+  }catch(e){}
+  return n;
+}
+function fabUpdate(){
+  var b=document.getElementById('fab');if(!b)return;
+  var n=fabBadge(),bd=b.querySelector('.fbadge');
+  if(bd){bd.textContent=n>9?'9+':String(n);bd.className='fbadge'+(n?' on':'')}
+  b.classList.toggle('dim',!draft.plan.length&&!n);
+}
+function fabPlace(){
+  var b=document.getElementById('fab');if(!b)return;
+  b.classList.toggle('left',FABSIDE==='left');
+  b.style.right=FABSIDE==='left'?'auto':'16px';
+  b.style.left=FABSIDE==='left'?'16px':'auto';
+}
+function fabHTML(){return '<button type="button" id="fab" aria-label="Case summary" aria-haspopup="dialog"><span class="fic">\u2261</span><span class="fbadge"></span></button><div id="sheetc"></div><div id="sheet" role="dialog" aria-modal="true" aria-label="Case summary"><div class="grab"><i></i></div><div class="shbody" id="shbody"></div></div>'}
+function shHeadline(){
+  var age=(draft.age||draft.agein||''), sex=(draft.sex||'');
+  var who=(age?age+'-year-old ':'')+(sex==='F'?'woman':sex==='M'?'man':'patient');
+  var nm='';
+  try{nm=(CP2&&(CP2.N||CP2.nm||CP2.name))||(CPC||'')}catch(e){}
+  return who+(nm?' with '+(nm+'').toLowerCase():'');
+}
+function shHTML(){
+  var h='<div class="sumtext" id="shhead"></div>';
+  var flags=[];try{if(typeof cpFlags==="function")flags=(cpFlags(draft)||[]).filter(function(x){return x.on})}catch(e){}
+  var nowf=flags.filter(function(x){return x.tier==='now'||/act now/i.test(x.tier||'')});
+  var restf=flags.filter(function(x){return nowf.indexOf(x)<0});
+  if(nowf.length){h+='<h2 class="sh">Act now</h2>';nowf.slice(0,3).forEach(function(f){h+='<div class="shline shflag">'+esc(f.label)+'</div>'});if(nowf.length>3)h+='<div class="shline small muted">+'+(nowf.length-3)+' more</div>'}
+  var cant=[];try{cant=(cpRank(draft).cant||[]).slice(0,3)}catch(e){}
+  if(cant.length){h+='<h2 class="sh">Cannot miss</h2>';cant.forEach(function(x){h+='<div class="shline">'+esc((x.d&&x.d.name)||x.name||'')+'</div>'})}
+  if(draft.plan&&draft.plan.length){
+    h+='<h2 class="sh">Plan</h2><div class="shplan">';
+    var ORDER=['Now','Tests','Treat','Disposition'];
+    try{
+      ORDER.forEach(function(g){
+        var rows=(CP2.PL||[]).filter(function(p){return p.g===g}).sort(function(a,b){return a.p-b.p});
+        var ticked=rows.filter(function(p){return draft.plan.indexOf(p.l)>-1});
+        if(!ticked.length)return;
+        var acts=ticked.filter(function(p){return p.lt!=='proh'}),proh=ticked.filter(function(p){return p.lt==='proh'});
+        h+='<div class="lbl xl">'+esc(g)+'</div>';
+        acts.forEach(function(p){h+='<div class="shline">'+esc(p.l)+(p.c?' <small class="muted">('+esc(p.c)+')</small>':'')+'</div>'});
+        if(proh.length){h+='<div class="pband"><div class="pbandh">Do not</div>'+proh.map(function(p){return '<div class="shline">'+esc(p.l)+'</div>'}).join('')+'</div>'}
+      });
+    }catch(e){h+='<div class="shline small muted">Plan unavailable</div>'}
+    h+='</div>';
+  }else{
+    h+='<div class="shline small muted">Nothing recorded yet. The plan below is what this complaint asks for.</div>';
+  }
+  if(restf.length){h+='<h2 class="sh">Also watch</h2>';restf.forEach(function(f){h+='<div class="shline">'+esc(f.label)+'</div>'})}
+  h+='<h2 class="sh">Full summary</h2><div class="sumtext" id="shfull" style="white-space:pre-wrap"></div>';
+  h+='<div style="margin-top:12px"><button type="button" class="chip sm" id="shcopy">Copy for handover</button></div>';
+  return h;
+}
+function shRefresh(){
+  var b=document.getElementById('shbody');if(!b)return;
+  b.innerHTML=shHTML();
+  var hd=document.getElementById('shhead');if(hd)hd.textContent=shHeadline();
+  var fu=document.getElementById('shfull');try{if(fu)fu.textContent=sumText(draft)}catch(e){}
+  var cp=document.getElementById('shcopy');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(sumText(draft));toast('Summary copied')}catch(e){}};
+}
+function shOpen(){
+  var sh=document.getElementById('sheet'),c=document.getElementById('sheetc'),f=document.getElementById('fab');
+  if(!sh)return;shRefresh();sh.classList.add('on');c.classList.add('on');if(f)f.classList.add('open');
+}
+function shClose(){
+  var sh=document.getElementById('sheet'),c=document.getElementById('sheetc'),f=document.getElementById('fab');
+  if(!sh)return;sh.classList.remove('on');c.classList.remove('on');if(f)f.classList.remove('open');
+}
+function fabMount(){
+  if(!document.getElementById('fab')){
+    var d=document.createElement('div');d.innerHTML=fabHTML();document.body.appendChild(d);
+    var f=document.getElementById('fab');
+    f.addEventListener('click',function(){var sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on'))shClose();else shOpen()});
+    document.getElementById('sheetc').addEventListener('click',shClose);
+    /* drag to the other edge */
+    var sx=0,moved=false;
+    f.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;f.setPointerCapture(e.pointerId)});
+    f.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-sx)>24)moved=true});
+    f.addEventListener('pointerup',function(e){
+      if(!moved)return;
+      FABSIDE=(e.clientX<window.innerWidth/2)?'left':'right';
+      try{localStorage.setItem('fabSide',FABSIDE)}catch(err){}
+      fabPlace();
+    });
+    /* swipe down on the sheet to close */
+    var st=null,sh2=document.getElementById('sheet');
+    sh2.addEventListener('touchstart',function(e){st=e.touches[0].clientY});
+    sh2.addEventListener('touchend',function(e){if(st!==null&&e.changedTouches[0].clientY-st>60)shClose();st=null});
+    /* hide while a field has focus */
+    document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')){var ff=document.getElementById('fab');if(ff)ff.classList.add('kb')}});
+    document.addEventListener('focusout',function(){var ff=document.getElementById('fab');if(ff)ff.classList.remove('kb')});
+    /* recede during scroll */
+    var to=null;
+    window.addEventListener('scroll',function(){var ff=document.getElementById('fab');if(!ff)return;ff.classList.add('scrolling');clearTimeout(to);to=setTimeout(function(){ff.classList.remove('scrolling')},700)},{passive:true});
+  }
+  var f2=document.getElementById('fab');
+  if(f2){f2.classList.add('show');fabPlace()}
+  fabUpdate();
+}
+
+function sumHTML(){return ""}
 function durHTML(){
   var u=DURU.indexOf(draft.du)>-1?draft.du:"Days", mx=DURMAX[u], n=parseFloat(draft.dn), sv=isNaN(n)?0:Math.min(n,mx);
   return '<div class="dur"><label for="dnnum">Duration of the complaint</label>'+
@@ -7694,7 +7827,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.7.1";(function(){
+<script>var APPV="2.8.0";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
