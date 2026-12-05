@@ -8928,14 +8928,14 @@ rxlWrapRx();
 rxlWrapRxBtn();
 function rxlLoad(cb){
   if(rxl.data){if(cb)cb();return}
-  if(rxl.busy){if(cb)(rxl.q=rxl.q||[]).push(cb);return}
+  if(rxl.busy){if(cb)(rxl.wq=rxl.wq||[]).push(cb);return}
   rxl.busy=1;
   var cached=rxlLS("wardlog.rx.cache",null);
   if(cached&&cached.conditions){rxl.data=rxlAdapt(cached);rxl.busy=0;if(cb)cb();rxlFetch(false);return}
   rxlFetch(true,cb);
 }
 function rxlSettle(){
-  rxl.busy=0;var q=rxl.q||[];rxl.q=[];
+  rxl.busy=0;var q=rxl.wq||[];rxl.wq=[];
   q.forEach(function(f){try{f()}catch(e){}});
 }
 function rxlFetch(first,cb){
@@ -8962,6 +8962,7 @@ function rxlNorm(t){return String(t||"").replace(/\s+/g," ").trim().toLowerCase(
 function rxlCond(id){return rxlAll().filter(function(c){return c.id===id})[0]||null}
 function rxlDrug(id){return ((rxl.data&&rxl.data.drugs)||[]).filter(function(d){return d.id===id})[0]||null}
 function rxlUnvTotal(){var n=0;rxlAll().forEach(function(c){n+=rxlUnv(c)});return n}
+function rxlHasQ(){return !!String(rxl.q==null?"":rxl.q).trim()}
 function rxlSearch(q){
   var n=rxlNorm(q),out=[];if(!n||!rxl.data)return out;
   rxlAll().forEach(function(c){
@@ -9151,15 +9152,15 @@ function rxlRow(it){
 }
 function rxlMatchSecs(){
   var out={},tot=0;
-  rxlSearch(rxl.q).forEach(function(it){
+  rxlSearch(String(rxl.q||"")).forEach(function(it){
     var s=rxlSecOf(it.k.split(":")[1]);if(!s)return;
     out[s]=(out[s]||0)+1;tot++;
   });
   out.__all=tot;return out;
 }
 function rxlResults(){
-  if(!rxl.q)return "";
-  var r=rxlSearch(rxl.q).filter(function(it){
+  if(!rxlHasQ())return "";
+  var r=rxlSearch(String(rxl.q)).filter(function(it){
     var id=it.k.split(":")[1];
     if(rxl.sec&&rxlSecOf(id)!==rxl.sec)return false;
     if(rxl.sub&&it.k.charAt(0)==="d"&&rxlSubOf(id)!==rxl.sub)return false;
@@ -9176,7 +9177,7 @@ function rxlViewCounts(){
   out.__all=tot;return out;
 }
 function rxlChips(){
-  var n=rxl.q?rxlMatchSecs():rxlViewCounts();
+  var n=rxlHasQ()?rxlMatchSecs():rxlViewCounts();
   if(rxl.sec&&!n[rxl.sec])rxl.sec=null;
   var h='<div class="rxlchips" role="tablist">';
   function c(v,l,k){var on=(rxl.sec||"")===v;return '<button type="button" role="tab" aria-selected="'+(on?"true":"false")+'" class="rxlchip2'+(on?" on":"")+'" data-rxl="sec" data-v="'+esc(v)+'">'+esc(l)+' <span class="rxlnum">'+k+"</span></button>"}
@@ -9250,8 +9251,8 @@ function rxlStarRows(){
 function rxlHome(){
   var kind=rxl.view==="drug"?"drug":(rxl.view==="proto"?"proto":"cond");
   var h='<div id="rxlchips">'+rxlChips()+'</div>'+rxlSeg()+(rxl.view==="drug"&&(!rxl.sec||rxl.sec==="DRUGS")?rxlSubChips():"")+rxlSearchBox();
-  h+='<div id="rxlres">'+(rxl.q?rxlResults():"")+"</div>";
-  if(!rxl.q){
+  h+='<div id="rxlres">'+(rxlHasQ()?rxlResults():"")+"</div>";
+  if(!rxlHasQ()){
     h+=rxlStarRows();
     h+='<div class="card"><h2>'+(kind==="drug"?"Monographs":(kind==="proto"?"Protocols":"Conditions"))+"</h2>"+(kind==="drug"?rxlDrugRows():(kind==="proto"?rxlProtoRows():rxlCondRows()))+"</div>";
     if(rxl.sec==="DRUGS"){
@@ -9279,6 +9280,7 @@ function rxlIndexPost(id){
     '<div class="card"><h2>As written</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlRender(){
+  if(typeof rxl.q!=="string")rxl.q="";
   var v=$("#v-lib");if(!v)return;
   if(unActive()!=="rx")return;
   if(!rxl.data&&rxl.err!=="load"){v.innerHTML=unSwitch("rx")+'<div class="card"><p class="hint">Loading Rxology&hellip;</p></div>';rxlLoad(function(){if(unActive()==="rx")rxlRender()});return}
@@ -9292,13 +9294,22 @@ function rxlRender(){
   else h+=rxlHome();
   v.innerHTML=h;
 }
-document.addEventListener("input",function(e){
-  if(!e.target||e.target.id!=="rxlq")return;
-  rxl.q=e.target.value;
+function rxlQInput(el){
+  if(!el)return;
+  rxl.q=String(el.value==null?"":el.value);
+  if(!rxlHasQ()){rxlRender();return}
   var ch=document.getElementById("rxlchips");
   if(ch)ch.innerHTML=rxlChips();
   var box=document.getElementById("rxlres");
   if(box)box.innerHTML=rxlResults();
+}
+document.addEventListener("input",function(e){
+  if(!e.target||e.target.id!=="rxlq")return;
+  rxlQInput(e.target);
+},true);
+document.addEventListener("search",function(e){
+  if(!e.target||e.target.id!=="rxlq")return;
+  rxlQInput(e.target);
 },true);
 document.addEventListener("click",function(e){
   var pk=document.getElementById("rxlpick");
@@ -10405,7 +10416,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.116";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.117";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
