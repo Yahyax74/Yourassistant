@@ -624,7 +624,7 @@ details.card>summary h2 .bdg{margin-left:0}
 .sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top) 0 40px}
 .sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(135deg,#0F766E,#115E59);color:#fff}
 .sheethead b{font-size:17px}.sheethead .btn{background:#fff;color:var(--acc)}
-.sheetbody{max-width:720px;margin:0 auto;padding:12px} .dxrw{display:flex;gap:6px;align-items:stretch} .dxrw .dxrow{flex:1 1 auto;min-width:0} .dxrw .dxrl{flex:0 0 auto;align-self:flex-start;white-space:nowrap} .dxrl.on{background:var(--acc);color:#fff;border-color:var(--acc)} .ldg{pointer-events:none;opacity:.85;position:relative;display:flex;align-items:center;justify-content:center} .ldgspin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ldgrot .7s linear infinite;vertical-align:middle} @keyframes ldgrot{to{transform:rotate(360deg)}} @media(prefers-reduced-motion:reduce){.ldgspin{animation-duration:1.8s}}
+.sheetbody{max-width:720px;margin:0 auto;padding:12px} .dxrw{display:flex;gap:6px;align-items:stretch} .dxrw .dxrow{flex:1 1 auto;min-width:0} .dxrw .dxrl{flex:0 0 auto;align-self:flex-start;white-space:nowrap} .dxrl.on{background:var(--acc);color:#fff;border-color:var(--acc)} .ldg{pointer-events:none;opacity:.85;position:relative;display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important} .ldgspin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ldgrot .7s linear infinite;vertical-align:middle} @keyframes ldgrot{to{transform:rotate(360deg)}} @media(prefers-reduced-motion:reduce){.ldgspin{animation-duration:1.8s}}
 .coachnote{font-size:13px;color:var(--muted);margin:0 0 10px}
 .today-hero{background:linear-gradient(135deg,#0F766E,#14937F);color:#fff;border:0}
 .today-hero h2{color:#CDEBE6}
@@ -9666,7 +9666,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.100";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.101";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
