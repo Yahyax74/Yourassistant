@@ -3297,7 +3297,7 @@ function persist(){var ok=writeJSON(KEY,cases);if(typeof SAFE!=="undefined")SAFE
 
 /* ---------- Phase 1: data safety (safety copies, draft autosave, recently deleted) ---------- */
 var SAFE=(function(){
-  var dbp=null,timer=null,lastStr="",DK="wardlog.draft",TK="wardlog.trash";
+  var dbp=null,timer=null,lastStr="",DK="wardlog.draft",TK="wardlog.trash",draftWrote=true;
   function open(){
     if(dbp)return dbp;
     dbp=new Promise(function(res){
@@ -3368,12 +3368,13 @@ var SAFE=(function(){
   function histDrop(i){var a=hist();if(i>=0&&i<a.length){a.splice(i,1);histSet(a)}}
   function saveDraft(){
     try{
-      if(tab!=="add")return;
+      if(tab!=="add"||(document.getElementById("v-add")&&document.getElementById("v-add").classList.contains("hide")))return true;
       var prev=getDraft(),nowOk=meaningful(draft);
       if(prev&&prev.draft&&meaningful(prev.draft)&&(!nowOk||(prev.draft.id||null)!==(draft.id||null)))histPush(prev);
-      if(!nowOk){return}
-      localStorage.setItem(DK,JSON.stringify({t:Date.now(),draft:draft}));
-    }catch(e){}
+      if(!nowOk){try{localStorage.removeItem(DK)}catch(e){};draftWrote=true;return true}
+      localStorage.setItem(DK,JSON.stringify({t:(window._draftT||Date.now()),draft:draft}));
+      draftWrote=true;return true;
+    }catch(e){draftWrote=false;return false}
   }
   function getDraft(){try{var r=localStorage.getItem(DK);return r?JSON.parse(r):null}catch(e){return null}}
   function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}}
@@ -3392,7 +3393,7 @@ var SAFE=(function(){
     if(!cases.some(function(x){return x.id===c.id}))cases.push(c);
     return true;
   }
-  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histDrop:histDrop};
+  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histPush:histPush,histDrop:histDrop};
 })();
 var draftTimer;
 function queueDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(SAFE.saveDraft,1200)}
@@ -3420,15 +3421,20 @@ function draftEmpty(d){
   return true;
 }
 function bootSafety(){
+  var _wipe=false;try{_wipe=sessionStorage.getItem("yl.wipe")==="1"}catch(e){}
+  if(_wipe){
+    try{sessionStorage.removeItem("yl.wipe")}catch(e){}
+    try{var _r=indexedDB.deleteDatabase("wardlog-safe");_r.onsuccess=_r.onerror=_r.onblocked=function(){draftNotice()}}catch(e){}
+    return;
+  }
   var sd=SAFE.getDraft();
-  if(sd&&sd.draft&&!draftEmpty(sd.draft)){
-    window._dnb=1;
-    showNotice('<b>Unsaved case</b><div class="small muted">Started '+esc(fmtWhen(sd.t))+'</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="resume">Resume draft</button><button class="btn s mini" data-sact="discard">Discard</button></div>');
-  }else if((function(){var hd=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)})[0];if(!hd)return false;
-    window._dnb=1;
-    showNotice('<b>Earlier unsaved case</b><div class="small muted">Last edited '+esc(fmtWhen(hd.t))+', then replaced before it was saved.</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="resumehist">Recover it</button><button class="btn s mini" data-sact="histdrop">Discard</button></div>');
-    return true})()){
-  }else if(cases.length===0){
+  if(sd&&sd.draft&&!draftEmpty(sd.draft)&&!SAFE.meaningful(draft)){
+    draft=Object.assign(blank(),sd.draft);try{plAlias(draft)}catch(x){}
+    window._draftT=sd.t||Date.now();
+  }
+  draftNotice();
+  var haveDraft=false;try{haveDraft=SAFE.meaningful(draft)||SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)}).length>0}catch(x){}
+  if(!haveDraft&&cases.length===0){
     SAFE.list().then(function(a){
       var s=a.filter(function(x){return x.n>0})[0];
       if(s)showNotice('<b>Your cases list is empty, but a safety copy exists</b><div class="small muted">'+s.n+' case'+(s.n===1?"":"s")+' saved on '+esc(fmtWhen(s.t))+'. Restore it?</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="snaprestore" data-t="'+s.t+'">Restore safety copy</button><button class="btn s mini" data-sact="hide">Not now</button></div>');
@@ -3545,7 +3551,8 @@ function coachApply(){
   var note=document.createElement("p");note.className="coachnote";note.textContent=STEPNOTE[step-1];bar.after(note);
   var edit=!!draft.id,a=$("#actions");
   a.innerHTML=(step>1?'<button class="btn s" data-xact="back">Back</button>':'')+
-   (step<6?'<button class="btn" data-xact="next">Next: '+STEPS[step]+'</button>':(edit?'<button class="btn s" data-act="cancel">Cancel</button>':'')+'<button class="btn" data-act="save">'+(edit?"Save changes":"Save case")+'</button>');
+   (edit?'<button class="btn s" data-act="cancel">Cancel</button>':'')+
+   (step<6?'<button class="btn" data-xact="next">Next: '+STEPS[step]+'</button>':'<button class="btn" data-act="save">'+(edit?"Save changes":"Save case")+'</button>');
   if(step<6&&(draft.cc||draft.dx||draft.tag)){var sv=document.createElement("button");sv.className="btn s mini";sv.dataset.act="save";sv.textContent="Save now";a.insertBefore(sv,a.lastChild)}
 }
 
@@ -3616,7 +3623,7 @@ document.addEventListener("click",function(e){
   else if(a==="exportpick"){appChoice("Export","Choose a format.",["Backup file (JSON)","Text (.md)","Spreadsheet (CSV)","Logbook table (print / PDF)","Portfolio for sign-off (print / PDF)","Copy backup as text","Copy portfolio as text","Cancel"],function(i){var m=["exp-json","md","exp-csv","print","printport","copy-json","copyport"][i];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else if(m==="printport"||m==="copyport")t.dataset.xact=m;else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
   else if(a==="instno"){try{localStorage.setItem("yl.inst","1")}catch(x){}var ic=document.getElementById("instcard");if(ic)ic.remove()}
   else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
-  else if(a==="newcase"){draft=blank();ccq="";openGroup="";step=1;setTab("add")}
+  else if(a==="newcase"){newCaseStart()}
   else if(a==="opencase"){caseView(b.dataset.id)}
   else if(a==="cvclose"){hoClose()}
   else if(a==="cvview"){var cvid4=b.dataset.id;hoClose();caseView(cvid4)}
@@ -6304,8 +6311,12 @@ function fillSafety(){
   if(pl&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){pl.textContent=p?"Browser data protection is on.":"The browser may clear this app's data.";var pa=$("#persistask");if(pa)pa.classList.toggle("hide",!!p)});
 }
 
-function setTab(t){var _prevTab=tab;
-  if(window._dnb&&t!=="today"&&t!=="add"){hideNotice();window._dnb=0}
+var tabScroll={};
+function setTab(t,opt){
+  opt=opt||{};
+  var prev=tab;
+  if(prev==="add"&&t!=="add"&&!document.getElementById("v-add").classList.contains("hide")){try{SAFE.saveDraft()}catch(x){}}
+  if(prev!==t)tabScroll[prev]=(window.pageYOffset||0);
   tab=t;
   if(t!=="lib"){try{var _lv=document.getElementById("unlive");if(_lv)_lv.textContent=""}catch(x){}}
   ["today","add","cases","log","lib","bk"].forEach(function(n){$("#v-"+n).classList.toggle("hide",n!==t)});
@@ -6317,7 +6328,10 @@ function setTab(t){var _prevTab=tab;
   if(t==="log")renderLog();
   if(t==="lib"){if(true){lib.id=null;if(un.view==="topic"||un.view==="mine"||un.view==="mineEdit"){un.view="home";un.id=null}un.q="";un.more=60}renderLib();}
   if(t==="bk")renderBk();
-  window.scrollTo(0,0);
+  var y=(opt.y!==undefined)?opt.y:((opt.keepY&&tabScroll[t]!==undefined)?tabScroll[t]:0);
+  try{window.scrollTo(0,y)}catch(x){}
+  if(opt.keepY&&y)setTimeout(function(){try{window.scrollTo(0,y)}catch(x){}},60);
+  draftNotice();
 }
 
 /* ---------- actions ---------- */
@@ -6350,15 +6364,17 @@ function saveCase(){
   var _ok=persist(); updateCount();
   if(!_ok){
     try{if(wasEdit){var _j=cases.findIndex(function(c){return c.id===d.id});if(_j>-1)cases[_j]=Object.assign({},draft,{id:d.id,created:(cases[_j]||{}).created,updated:(cases[_j]||{}).updated});}else{var _k=cases.findIndex(function(c){return c.id===_newId});if(_k>-1)cases.splice(_k,1)}}catch(x){}
-    try{SAFE.saveDraft()}catch(x){}
-    toast("Could not save - this device is out of storage");
-    showNotice('<b>Save failed</b><div class="small muted">This device could not store the case because its storage is full. Your case is still in the open form. Keep this page open, free some space, then press Save again.</div>');
+    var _dk=false;try{_dk=SAFE.saveDraft()}catch(x){}
+    toast("Could not save");
+    showNotice('<b>Not saved</b><div class="small muted">This device could not store the case because its storage is full. Your case is still in the form and your saved list is unchanged.'+(_dk?' The text is kept as a draft.':' The draft could not be stored either, so keep this page open.')+' Free some space and press Save again, or export the case now.</div><div class="row" style="margin-top:8px"><button class="btn mini" data-notebtn="export">Export this case</button><button class="btn s mini" data-notebtn="hide">Hide</button></div>');
     return;
   }
-  SAFE.clearDraft();
-  draft=blank(); ccq=""; openGroup="";
-  toast(wasEdit?"Updated":"Saved");
-  if(wasEdit)setTab("cases"); else {setTab("cases");savedCard(_newId)}
+  SAFE.clearDraft(); window._draftT=null;
+  draft=blank(); ccq=""; openGroup=""; step=1;
+  toast(wasEdit?"Changes saved":"Saved");
+  setTab("cases");
+  if(wasEdit){var _sv=cases.find(function(c){return c.id===d.id});if(_sv)caseView(_sv.id)}else savedCard(_newId);
+  draftNotice();
 }
 function savedCard(id){
   var c=cases.find(function(x){return x.id===id}); if(!c)return;
@@ -6460,6 +6476,95 @@ function toggleStatus(id){
 function stamp(){return new Date().toISOString().slice(0,10)}
 function payload(){return JSON.stringify({app:"ward-log",version:2,exported:new Date().toISOString(),cases:cases,logbooks:LB.logbooks,lbreqs:LB.reqs},null,1)}
 function markBackup(){meta.lastBackup=Date.now();writeJSON(META,meta)}
+
+/* ---------- one draft, one word, one notice ---------- */
+function draftT(){return window._draftT||Date.now()}
+function draftParked(){
+  var tray=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)});
+  var live=false;try{live=SAFE.meaningful(draft)}catch(e){live=false}
+  if(tab==="add"){
+    if(live)return null;
+    return tray.length?{t:tray[0].t,live:false}:null;
+  }
+  if(live)return {t:draftT(),live:true};
+  return tray.length?{t:tray[0].t,live:false}:null;
+}
+function draftNotice(){
+  var el=document.getElementById("draftnote"),p=draftParked();
+  if(!p){if(el)el.remove();return}
+  if(!el){
+    el=document.createElement("div");el.id="draftnote";el.className="card";
+    el.style.cssText="margin:8px 12px;border:2px solid #0F766E";
+    var w=document.getElementById("warn");
+    if(w&&w.parentNode)w.parentNode.insertBefore(el,w.nextSibling);else document.body.insertBefore(el,document.body.firstChild);
+  }
+  el.innerHTML='<div class="row" style="align-items:center;justify-content:space-between;gap:10px"><div><b>Draft</b><div class="small muted">'+(p.live?"Not saved. Started ":"Kept. Last edited ")+esc(fmtWhen(p.t))+'</div></div><div class="row" style="gap:8px"><button class="btn mini" data-notebtn="opendraft">Open</button><button class="btn s mini" data-notebtn="dropdraft">Discard</button></div></div>';
+}
+function draftOpen(){
+  var tray=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)});
+  if(!SAFE.meaningful(draft)&&tray.length){
+    var rec=tray[0];draft=Object.assign(blank(),rec.draft);try{plAlias(draft)}catch(x){}
+    window._draftT=rec.t;SAFE.histDrop(0);SAFE.saveDraft();
+  }
+  setTab("add");
+}
+function draftDrop(){
+  var p=draftParked();
+  appChoice("Discard this draft?","The text in it is deleted. Cases you already saved are not affected.",["Discard","Cancel"],function(i){
+    if(i!==0)return;
+    if(p&&p.live){SAFE.clearDraft();draft=blank();ccq="";openGroup="";step=1;window._draftT=null;if(tab==="add")renderAdd()}
+    else SAFE.histDrop(0);
+    draftNotice();
+  });
+}
+function newCaseStart(){
+  if(SAFE.meaningful(draft)){SAFE.histPush({t:draftT(),draft:draft});draft=blank();ccq="";openGroup="";step=1}
+  window._draftT=Date.now();
+  setTab("add");
+  draftNotice();
+}
+function cancelEdit(){
+  var id=draft.id;
+  SAFE.clearDraft();draft=blank();ccq="";openGroup="";step=1;window._draftT=null;
+  hideNotice();
+  setTab("cases");
+  if(id){var c=cases.find(function(x){return x.id===id});if(c)caseView(id)}
+  draftNotice();
+}
+function exportOpenCase(){
+  var d=draft,parts=[],t="";
+  try{t=noteText(d)}catch(e){}
+  if(t)parts.push(t);
+  function add(label,v){if(v&&String(v).trim())parts.push(label+"\n"+String(v).trim())}
+  add("Notes",d.notes);
+  add("Learning point",d.lp);
+  add("Past medical history",Object.keys(d.pm||{}).filter(function(k){return d.pm[k]===1}).join("; "));
+  add("Past surgical history",Object.keys(d.ps||{}).filter(function(k){return d.ps[k]===1}).join("; "));
+  add("Drugs and allergies",d.meds);
+  add("Previous labs",d.pl);
+  add("Previous imaging",d.pi);
+  add("Tasks",(d.tasks||[]).map(function(x){return x.t}).join("; "));
+  var out=parts.join("\n\n").trim();
+  if(!out){toast("Nothing to export");return}
+  download("yourlog-case-"+stamp()+".txt",out,"text/plain;charset=utf-8");
+  toast("Case text downloaded");
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-notebtn]");if(!b)return;
+  var a=b.dataset.notebtn;
+  if(a==="opendraft")draftOpen();
+  else if(a==="dropdraft")draftDrop();
+  else if(a==="export")exportOpenCase();
+  else if(a==="hide")hideNotice();
+});
+window.addEventListener("storage",function(e){
+  if(!e.key)return;
+  if(e.key===KEY){
+    var nc=readJSON(KEY,[]);
+    if(Array.isArray(nc)){cases=nc;try{updateCount()}catch(x){};try{if(tab==="cases")renderCases();if(tab==="today")renderToday()}catch(x){}}
+  }else if(e.key===META){var m=readJSON(META,{});if(m&&typeof m==="object")meta=m}
+  else if(e.key==="wardlog.draft"||e.key==="wardlog.draftHist"){draftNotice()}
+});
 function download(name,text,type){
   var b=new Blob([text],{type:type}), a=document.createElement("a");
   a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove();
@@ -6827,13 +6932,12 @@ document.addEventListener("click",function(e){
   var el=e.target.closest("button,[data-edit]"); if(!el)return;
   if(el.tagName==="BUTTON"&&el.closest("summary"))e.preventDefault();
 
-  if(el.dataset.tab){ if(el.dataset.tab==="add"){
-    var _mean=false;try{_mean=(typeof SAFE!=="undefined"&&SAFE.meaningful(draft))}catch(x){_mean=false}
-    if(_mean){
-      var _d=draft;
-      if(!cfm("newcase","Start a new case?","Your current case is not saved. A copy stays in the recent-draft history.","Start new",function(){try{SAFE.histPush({t:Date.now(),draft:_d})}catch(x){}draft=blank();ccq="";openGroup="";step=1;setTab("add")}))return;
+  if(el.dataset.tab){
+    if(el.dataset.tab==="add"&&tab==="add"){
+      if(SAFE.meaningful(draft)){SAFE.histPush({t:draftT(),draft:draft});draft=blank();ccq="";openGroup="";step=1;window._draftT=Date.now();setTab("add")}
+      else setTab("add");
       return}
-    draft=blank();ccq="";openGroup="";step=1} setTab(el.dataset.tab); return }
+    setTab(el.dataset.tab);return }
   if(el.dataset.toggle){e.stopPropagation();var _tg=el.dataset.toggle,_tcs=cases.find(function(x){return x.id===_tg}),_tcl=_tcs&&_tcs.status!=="Closed";if(!cfm("tg"+_tg,_tcl?"Close this case?":"Reopen this case?",_tcl?"The case moves to Closed and leaves the open list.":"The case returns to the open list.",_tcl?"Close case":"Reopen case",function(){el.click()}))return;toggleStatus(_tg);return}
   if(el.dataset.edit){caseView(el.dataset.edit);return}
   if(el.dataset.cc!==undefined){selectCC(el.dataset.cc);return}
@@ -6918,7 +7022,7 @@ document.addEventListener("click",function(e){
   else if(act==="rdadd")addRD();
   else if(act==="ccchange"){window._ccch=1;renderCC()}
   else if(act==="ccclear"){window._ccch=0;draft.cc="";draft.ccOther="";var ow=$("#ccotherwrap");ow.classList.add("hide");var oi2=ow.querySelector("input");if(oi2)oi2.value="";draft.chk=[];draft.qa={};draft.hs={};draft.cu={};renderCC();renderGuide();renderFindings()}
-  else if(act==="cancel"){SAFE.clearDraft();draft=blank();ccq="";openGroup="";setTab("cases")}
+  else if(act==="cancel")cancelEdit()
   else if(act==="del")deleteCase();
   else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
@@ -9375,12 +9479,8 @@ document.addEventListener("click",function(e){
         if(bk.sheet){
           try{
             var _bt=bk.tab||"lib";
-            if(_bt==="add"){
-              try{var _sd=SAFE.getDraft();if(_sd&&_sd.draft&&typeof draft!=="undefined"){draft=Object.assign(blank(),_sd.draft);try{plAlias(draft)}catch(x){}}}catch(x){}
-              try{if(typeof setTab==="function")setTab("add")}catch(x){}
-            }else{
-              var nt=document.querySelector('nav [data-tab="'+_bt+'"]');if(nt)nt.click();
-            }
+            var _bt2=_bt;
+            try{if(typeof setTab==="function")setTab(_bt2,{y:bk.y||0,keepY:true})}catch(x){}
           }catch(x){}
           setTimeout(function(){
             try{rxOpen(bk.sheet.dxid,bk.sheet.name,false);var s2=document.getElementById("rxsheet");if(s2)s2.scrollTop=bk.sheet.scroll||0}catch(x){}
@@ -9583,7 +9683,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.libgo!==undefined){var ids=(t.dataset.lib||"").split(",").filter(Boolean);if(ids.length===1){if(!ldgStart(t,0))return;openLib(ids[0],"add")}else if(ids.length>1)libPick(t);return}
   if(t.dataset.libpick){var bx=$("#lbpick");if(bx)bx.classList.add("hide");openLib(t.dataset.libpick,"add");return}
   if(t.dataset.lib){lib.id=t.dataset.lib;lbRecentPush(lib.id);renderLib();window.scrollTo(0,0);return}
-  if(t.dataset.libback!==undefined){var f=t.dataset.libback;lib.id=null;lib.from="";if(f==="add")setTab("add");else renderLib();window.scrollTo(0,0);return}
+  if(t.dataset.libback!==undefined){var f=t.dataset.libback;lib.id=null;lib.from="";if(f==="add")setTab("add",{keepY:true});else renderLib();window.scrollTo(0,0);return}
   if(t.dataset.libexp!==undefined){document.querySelectorAll(".lbsec").forEach(function(s){s.open=t.dataset.libexp==="1"});return}
   if(t.dataset.libcat!==undefined){lib.cat=t.dataset.libcat;renderLib();return}
   if(t.dataset.libsec!==undefined){var s=document.getElementById("lbs"+t.dataset.libsec);if(s){s.open=true;var y=s.getBoundingClientRect().top+window.scrollY-100;window.scrollTo({top:y,behavior:"smooth"})}}
@@ -10555,8 +10655,35 @@ function cxlSumLine(c){var s=calcScore(c);if(s===null)return "";var f=calcFmt(c,
 
 /* app lock */
 var LK=(function(){try{return JSON.parse(localStorage.getItem("wardlog.lock")||"null")}catch(e){return null}})();
-function lkOn(){return !!(LK&&LK.on&&LK.pin)}
+function lkOn(){return !!(LK&&LK.on&&(LK.h||LK.pin))}
 function lkSave(){try{localStorage.setItem("wardlog.lock",JSON.stringify(LK))}catch(e){}}
+function lkHash(v){
+  var s="yl-lock:"+String(v||"");
+  try{
+    if(window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(h){
+        var a=new Uint8Array(h),o="";for(var i=0;i<a.length;i++)o+=(a[i]<16?"0":"")+a[i].toString(16);
+        return "s"+o;
+      });
+    }
+  }catch(e){}
+  var h1=5381,h2=52711,i;
+  for(i=0;i<s.length;i++){h1=((h1*33)^s.charCodeAt(i))>>>0;h2=((h2*31)+s.charCodeAt(i)*7)>>>0}
+  return Promise.resolve("w"+h1.toString(16)+"-"+h2.toString(16)+"-"+s.length.toString(16));
+}
+function lkSame(a,b){
+  if(!a||!b||a.length!==b.length)return false;
+  var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
+  return d===0;
+}
+function lkSetPin(v){return lkHash(v).then(function(h){LK={on:true,h:h,v:1};lkSave();return h})}
+function lkMigrate(){if(LK&&LK.on&&LK.pin&&!LK.h)lkSetPin(String(LK.pin)).catch(function(){})}
+function lkWipe(){
+  var ks=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("wardlog.")===0||k==="yl.inst"))ks.push(k)}}catch(e){}
+  ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  try{sessionStorage.setItem("yl.wipe","1")}catch(e){}
+  location.reload();
+}
 function lkInert(on){[].slice.call(document.body.children).forEach(function(c){if(c.id==="lkshade"||c.tagName==="SCRIPT")return;if(on){c.setAttribute("inert","");c.setAttribute("aria-hidden","true")}else{c.removeAttribute("inert");c.removeAttribute("aria-hidden")}})}
 function lkShade(){
   var d=document.getElementById("lkshade");
@@ -10565,7 +10692,7 @@ function lkShade(){
     d.innerHTML='<div class="lkbox"><h2 style="margin:0 0 4px">YourLog is locked</h2><p class="small muted" style="margin:0 0 6px">Enter PIN.</p><input id="lkin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><div id="lkerr" class="small" style="color:var(--bad);min-height:18px;margin-bottom:10px"></div><button class="btn" id="lkgo" type="button" style="width:100%">Unlock</button><button type="button" id="lkforgot" style="background:none;border:0;color:var(--acc);margin-top:8px;width:100%;min-height:44px;font:inherit;cursor:pointer">Forgot PIN?</button></div>';
     document.body.appendChild(d);
     document.getElementById("lkgo").addEventListener("click",lkTry);
-    document.getElementById("lkforgot").addEventListener("click",function(){appChoice("Forgot PIN?","The only way back in is wiping the app, which deletes all cases.",["Wipe and start over","Cancel"],function(i){if(i===0){try{localStorage.clear()}catch(e){}location.reload()}})});
+    document.getElementById("lkforgot").addEventListener("click",function(){appChoice("Forgot PIN?","The only way back in is wiping the app: every case on this phone is deleted, including the safety copies. Nothing else on this site is touched. This cannot be undone.",["Wipe and start over","Cancel"],function(i){if(i===0)lkWipe()})});
     document.getElementById("lkin").addEventListener("keydown",function(e){if(e.key==="Enter")lkTry()});
   }
   d.classList.remove("hide");document.body.style.overflow="hidden";lkInert(true);document.body.classList.add("lkon");
@@ -10574,8 +10701,12 @@ function lkShade(){
 function lkTry(){
   var i=document.getElementById("lkin"),e=document.getElementById("lkerr");
   if(!i)return;
-  if(i.value===LK.pin){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");lkInert(false);document.body.classList.remove("lkon");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
-  else{if(e)e.textContent="That PIN is not right.";i.value="";i.focus()}
+  function good(){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");lkInert(false);document.body.classList.remove("lkon");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
+  function bad(){if(e)e.textContent="That PIN is not right.";i.value="";i.focus()}
+  var v=i.value;
+  if(LK&&LK.h){lkHash(v).then(function(h){if(lkSame(h,LK.h))good();else bad()});return}
+  if(LK&&LK.pin){if(String(v)===String(LK.pin)){good();lkSetPin(v)}else bad();return}
+  bad();
 }
 var lkT=null,lkWasHidden=false;
 function lkLocked(){var d=document.getElementById("lkshade");return !!(d&&!d.classList.contains("hide"))}
@@ -10583,7 +10714,7 @@ function lkResetIdle(){clearTimeout(lkT);if(!lkOn())return;lkT=setTimeout(functi
 function lockHTML(){
   var h='<div class="card"><h2>App lock</h2>';
   if(!lkOn()){
-    h+='<p class="small muted" style="margin-top:0">A PIN hides the screen when you leave the app.<br>It does not encrypt your notes.<br><b>If you forget the PIN, the only way back in is wiping the app, which deletes all cases. Keep a backup.</b></p>';
+    h+='<p class="small muted" style="margin-top:0">A PIN hides the screen when you leave the app.<br>It does not encrypt your notes.<br><b>If you forget the PIN, the only way back in is wiping the app, which deletes all cases and the safety copies. Keep a backup.</b></p>';
     h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><div id="lkperr" class="small" style="color:var(--bad);min-height:18px;margin-top:4px"></div>';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkset" type="button">Turn on lock</button></div>';
   }else{
@@ -10598,24 +10729,29 @@ document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
   if(a==="lkset"){var p=document.getElementById("lkpin"),v=p?String(p.value).replace(/\D/g,""):"";
     if(v.length<4){var pe=document.getElementById("lkperr");if(pe)pe.textContent="Use 4 to 8 digits";else toast("Use 4 to 8 digits");return}
-    LK={on:true,pin:v};lkSave();toast("Lock is on");renderBk();lkResetIdle()}
+    lkSetPin(v).then(function(){toast("Lock is on");renderBk();lkResetIdle()})}
   else if(a==="lkchg"){var o=document.getElementById("lkold"),n=document.getElementById("lknew");
-    if(!o||String(o.value)!==String(LK.pin)){toast("Wrong PIN");return}
-    var nv=n?String(n.value).replace(/\D/g,""):"";
-    if(!nv){LK=null;try{localStorage.removeItem("wardlog.lock")}catch(e){}toast("Lock is off");renderBk();clearTimeout(lkT);return}
-    if(nv.length<4){toast("Use 4 to 8 digits");return}
-    LK={on:true,pin:nv};lkSave();toast("PIN changed");renderBk()}
+    function lkChk(match){
+      if(!match){toast("Wrong PIN");return}
+      var nv=n?String(n.value).replace(/\D/g,""):"";
+      if(!nv){LK=null;try{localStorage.removeItem("wardlog.lock")}catch(e){}toast("Lock is off");renderBk();clearTimeout(lkT);return}
+      if(nv.length<4){toast("Use 4 to 8 digits");return}
+      lkSetPin(nv).then(function(){toast("PIN changed");renderBk()});
+    }
+    var ov=o?String(o.value):"";
+    if(LK&&LK.h)lkHash(ov).then(function(h){lkChk(lkSame(h,LK.h))});
+    else lkChk(!!(LK&&LK.pin&&ov===String(LK.pin)))}
 });
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){lkResetIdle()},{passive:true})});
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden"){lkWasHidden=true}
   else{if(lkWasHidden&&lkOn())lkShade();lkWasHidden=false;lkResetIdle()}
 });
-if(lkOn())lkShade();else lkResetIdle();
+lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.134";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.135";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
