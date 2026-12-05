@@ -173,6 +173,13 @@ html[data-theme=dark] .rxldxb:active{background:rgba(61,181,169,.22)}
 .rxlwrap{margin:0 0 14px}
 .rxlback{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13px;line-height:1.2;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:36px;margin:0 0 8px}
 .rxlback:active{background:var(--chip)}
+.rxlpk{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42)}
+.rxlpkbox{width:100%;max-width:520px;max-height:80vh;overflow:auto;background:var(--card,#fff);border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.rxlpkrow{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+.rxlpkrow b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.rxlpkx{background:none;border:0;font-size:22px;line-height:1;padding:4px 8px;color:var(--muted);min-width:44px;min-height:44px;flex:none}
+.rxlpkbtn{margin:8px 0 0;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.rxlp2{margin-top:14px}
 .unsw{display:flex;gap:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}
 .unsw button{flex:1;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;min-height:44px;color:var(--muted);font-weight:600}
 .unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
@@ -8862,7 +8869,7 @@ function rxlSheetAdd(dxid,name){
     if((e.lines||[]).length)h+=e.lines.map(rxlLine).join("");
     ((e.blocks)||[]).forEach(function(b){
       if(b.kind!=="proto"||!b.verb)return;
-      h+='<div class="rxlverb rxlsrcp">'+esc(b.verb)+"</div>";
+      h+=rxlBlockHtml(b.verb,b.id,null,"rxlverb rxlsrcp");
     });
     h+="</div>";
   });
@@ -8881,19 +8888,22 @@ function rxlSegs(line){
   var spans=[];
   ((line&&line.recs)||[]).forEach(function(rid){
     var L=rxl.links&&rxl.links[rid];
-    if(!L||L.link_status!=="linked"||!L.span||L.span.source_field!=="source_line")return;
-    var t=(L.targets||[])[0];
-    if(!t)return;
-    var pid=String(t.target_post_id||t.drug_post_id||"");
-    if(!pid)return;
-    spans.push({s:L.span.start,e:L.span.end,pid:pid,tt:t.target_type||"monograph",rc:t.route_check||""});
+    if(!L||!L.span||L.span.source_field!=="source_line")return;
+    var tg=rxlTgOf(L);if(!tg)return;
+    spans.push({s:L.span.start,e:L.span.end,tg:tg});
   });
-  spans.sort(function(a,b){return a.s-b.s});
+  spans.sort(function(a,b){return a.s-b.s||((a.tg.length===1?0:1)-(b.tg.length===1?0:1))||(b.e-b.s)-(a.e-a.s)});
   var src=line.src,out=[],pos=0;
   spans.forEach(function(sp){
     if(sp.s<pos||sp.e<=sp.s||sp.e>src.length)return;
     if(sp.s>pos)out.push({t:src.slice(pos,sp.s)});
-    out.push({t:src.slice(sp.s,sp.e),pid:sp.pid,tt:sp.tt,rc:sp.rc});pos=sp.e;
+    if(sp.tg.length>1)out.push({t:src.slice(sp.s,sp.e),pick:1,tg:sp.tg});
+    else{
+      var t0=sp.tg[0],pid=String(t0.target_post_id||t0.drug_post_id||"");
+      if(!pid){out.push({t:src.slice(sp.s,sp.e)})}
+      else out.push({t:src.slice(sp.s,sp.e),pid:pid,tt:t0.target_type||"monograph",rc:t0.route_check||""});
+    }
+    pos=sp.e;
   });
   if(pos<src.length)out.push({t:src.slice(pos)});
   return out.length?out:[{t:src}];
@@ -8986,6 +8996,7 @@ function rxlLine(l){
   if(l.st==="queued")chip='<span class="rxlchip">as written</span>';
   else if(l.st==="inferred")chip='<span class="rxlchip rxlchipn">form inferred'+(l.inferred?": "+esc(l.inferred):"")+"</span>";
   var srcHtml=rxlSegs(l).map(function(sg){
+    if(sg.pick)return '<button type="button" class="rxldrug" data-rxl="pick" data-v="'+esc(rxlTgAttr(sg.tg))+'" data-ttl="'+esc(rxlTgTitles(sg.tg))+'" data-f="'+esc(((l.forms||[])[0])||"")+'">'+esc(sg.t)+"</button>";
     return sg.pid?'<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(sg.pid)+'" data-tt="'+esc(sg.tt)+'" data-rc="'+esc(sg.rc)+'" data-f="'+esc(((l.forms||[])[0])||"")+'">'+esc(sg.t)+"</button>":esc(sg.t);
   }).join("");
   var h='<div class="card rxlline"><div class="rxlsrc" dir="auto">'+srcHtml+"</div>";
@@ -8993,41 +9004,118 @@ function rxlLine(l){
   if(chip)h+='<div class="rxlm">'+chip+"</div>";
   return h+"</div>";
 }
-function rxlSpanMap(e,txt){
-  txt=txt||"";var cur=0,out=[];
-  (e.lines||[]).forEach(function(l){
+function rxlTgOf(L){
+  if(!L)return null;
+  var st=L.link_status;
+  if(st!=="linked"&&st!=="ambiguous")return null;
+  var tg=L.targets||[];
+  return tg.length?tg:null;
+}
+function rxlSweepSpans(pid){
+  if(!rxl.swp){
+    rxl.swp={};
+    Object.keys(rxl.links||{}).forEach(function(k){
+      var L=rxl.links[k],sp=L&&L.span;
+      if(!sp||sp.source_field!=="post_text")return;
+      var tg=rxlTgOf(L);if(!tg)return;
+      var s=sp.offset_in_post,e=s+String(sp.text||"").length;
+      var a=rxl.swp[String(L.post_id)]=rxl.swp[String(L.post_id)]||[];
+      a.push({s:s,e:e,tg:tg});
+    });
+    Object.keys(rxl.swp).forEach(function(k){rxl.swp[k].sort(function(a,b){return a.s-b.s||(b.e-b.s)-(a.e-a.s)})});
+  }
+  return rxl.swp[String(pid)]||[];
+}
+function rxlLineSpans(e,txt){
+  var cur=0,out=[];
+  ((e&&e.lines)||[]).forEach(function(l){
     if(!l.src)return;
-    var at=txt.indexOf(l.src,cur);
-    if(at<0)return;
-    cur=at+1;
+    var at=txt.indexOf(l.src,cur);if(at<0)return;cur=at+1;
     (l.recs||[]).forEach(function(rid){
-      var L=rxl.links&&rxl.links[rid];
-      if(!L||L.link_status!=="linked"||!L.span||L.span.source_field!=="source_line")return;
-      var t=(L.targets||[])[0];if(!t)return;
-      var pid=String(t.target_post_id||t.drug_post_id||"");if(!pid)return;
-      out.push({s:at+L.span.start,e:at+L.span.end,pid:pid,tt:t.target_type||"monograph",rc:t.route_check||"",form:((l.forms||[])[0])||""});
+      var L=rxl.links&&rxl.links[rid],sp=L&&L.span;
+      if(!sp||sp.source_field!=="source_line")return;
+      var tg=rxlTgOf(L);if(!tg)return;
+      out.push({s:at+sp.start,e:at+sp.end,tg:tg});
     });
   });
   return out;
 }
-function rxlPostBody(e){
-  var txt=e.verb||"";
-  var lines=txt.split("\n"),k=-1;
-  for(var q=0;q<lines.length;q++){if(lines[q].trim()){k=q;break}}
-  if(k>=0&&rxlNorm(lines[k])===rxlNorm(e.name||"")){
-    lines.splice(k,1);
-    if(k<lines.length&&!lines[k].trim())lines.splice(k,1);
-    txt=lines.join("\n");
+function rxlSpansFor(txt,pid,e){
+  var all=rxlLineSpans(e,txt).concat(rxlSweepSpans(pid));
+  all.sort(function(a,b){return a.s-b.s||((a.tg.length===1?0:1)-(b.tg.length===1?0:1))||(b.e-b.s)-(a.e-a.s)});
+  var out=[],end=-1;
+  all.forEach(function(x){
+    if(x.s<0||x.e<=x.s||x.e>txt.length)return;
+    if(!txt.slice(x.s,x.e).trim())return;
+    if(x.s<end)return;
+    out.push(x);end=x.e;
+  });
+  return out;
+}
+function rxlTgAttr(tg){return tg.map(function(t){return String(t.target_post_id||t.drug_post_id||"")+":"+(t.target_type||"monograph")+":"+(t.route_check||"")}).join("|")}
+function rxlTgTitles(tg){return tg.map(function(t){return encodeURIComponent(String(t.target_title||""))}).join("|")}
+function rxlSpanBtn(txt,x,form){
+  var t=txt.slice(x.s,x.e);
+  if(x.tg.length>1)
+    return '<button type="button" class="rxldrug" data-rxl="pick" data-v="'+esc(rxlTgAttr(x.tg))+'" data-ttl="'+esc(rxlTgTitles(x.tg))+'" data-f="'+esc(form||"")+'">'+esc(t)+"</button>";
+  var t0=x.tg[0],pid=String(t0.target_post_id||t0.drug_post_id||"");
+  if(!pid)return esc(t);
+  return '<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(pid)+'" data-tt="'+esc(t0.target_type||"monograph")+'" data-rc="'+esc(t0.route_check||"")+'" data-f="'+esc(form||"")+'">'+esc(t)+"</button>";
+}
+function rxlBlockHtml(txt,pid,e,cls){
+  txt=txt||"";
+  var t0=txt,dropped=0;
+  if(e&&e.name){
+    var lines=txt.split("\n"),k=-1;
+    for(var q=0;q<lines.length;q++){if(lines[q].trim()){k=q;break}}
+    if(k>=0&&rxlNorm(lines[k])===rxlNorm(e.name)){
+      var keep=lines.slice(k+1);
+      if(keep.length&&!keep[0].trim())keep=keep.slice(1);
+      var nt=keep.join("\n");
+      dropped=t0.length-nt.length;txt=nt;
+    }
   }
-  var sp=rxlSpanMap(e,txt).sort(function(a,b){return a.s-b.s}),out=[],pos=0;
+  var form="";
+  if(e&&(e.lines||[]).length&&((e.lines[0].forms||[])[0]))form=e.lines[0].forms[0];
+  var sp=rxlSpansFor(t0,pid,e).map(function(x){return {s:x.s-dropped,e:x.e-dropped,tg:x.tg}}).filter(function(x){return x.s>=0&&x.e>x.s&&x.e<=txt.length});
+  var out=[],pos=0;
   sp.forEach(function(x){
-    if(x.s<pos||x.e<=x.s||x.e>txt.length||!txt.slice(x.s,x.e).trim())return;
+    if(x.s<pos)return;
     if(x.s>pos)out.push(esc(txt.slice(pos,x.s)));
-    out.push('<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(x.pid)+'" data-tt="'+esc(x.tt)+'" data-rc="'+esc(x.rc)+'" data-f="'+esc(x.form)+'">'+esc(txt.slice(x.s,x.e))+"</button>");
+    out.push(rxlSpanBtn(txt,x,form));
     pos=x.e;
   });
   if(pos<txt.length)out.push(esc(txt.slice(pos)));
-  return '<div class="rxlverb rxlpost" >'+out.join("")+"</div>";
+  return '<div class="'+(cls||"rxlverb rxlpost")+'">'+out.join("")+"</div>";
+}
+function rxlPostBody(e){return rxlBlockHtml((e&&e.verb)||"",e&&e.id,e,"rxlverb rxlpost")}
+function rxlPickSub(pid,tt){
+  var bits=[],sec=rxlSecOf(pid),sub=rxlSubOf(pid);
+  if(sub)bits.push(sub);else if(sec)bits.push(sec);
+  if(tt==="list"){bits.push("List post");return bits.join(" \u00b7 ")}
+  var d=rxlDrug(pid);
+  if(d){
+    var names=[];
+    ((d.brands)||[]).forEach(function(b){((b.n)||[]).forEach(function(n){if(names.length<3&&names.indexOf(n)<0)names.push(n)})});
+    if(names.length)bits.push(names.join(", "));
+    bits.push(rxlBrands(d)+" brands");
+  }
+  return bits.join(" \u00b7 ");
+}
+function rxlPickClose(){var el=document.getElementById("rxlpick");if(el&&el.parentNode)el.parentNode.removeChild(el)}
+function rxlPickOpen(v,ttl,form){
+  rxlPickClose();
+  var parts=String(v||"").split("|"),titles=String(ttl||"").split("|");
+  var head=decodeURIComponent(titles[0]||"")||"Which page";
+  var h='<div class="rxlpk" id="rxlpick"><div class="rxlpkbox" role="dialog" aria-modal="true" aria-label="'+esc(head)+'"><div class="rxlpkrow"><b>'+esc(head)+'</b><span class="sp"></span><button type="button" class="rxlpkx" data-rxl="pickx" aria-label="Close">&times;</button></div><p class="hint">This name has more than one page. Pick the one you want.</p>';
+  parts.forEach(function(p,i){
+    var f=String(p).split(":"),pid=f[0],tt=f[1]||"monograph",rc=f[2]||"";
+    var t=decodeURIComponent(titles[i]||"");
+    var sub=rxlPickSub(pid,tt);
+    h+='<button type="button" class="item rxlrow rxlpkbtn" data-rxl="drug" data-v="'+esc(pid)+'" data-tt="'+esc(tt)+'" data-rc="'+esc(rc)+'" data-f="'+esc(form||"")+'"><div class="dx">'+esc(t)+'</div>'+(sub?'<div class="note">'+esc(sub)+"</div>":"")+"</button>";
+  });
+  h+="</div></div>";
+  var d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d.firstChild);
 }
 function rxlCondHtml(c){
   var h=rxlBackBtn()+rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}]);
@@ -9035,7 +9123,7 @@ function rxlCondHtml(c){
   var body=(c.verb?rxlPostBody(c):"");
   ((c.blocks)||[]).forEach(function(b){
     if(b.kind!=="proto"||!b.verb)return;
-    body+='<div class="rxlverb rxlpost" style="margin-top:14px">'+esc(b.verb)+"</div>";
+    body+=rxlBlockHtml(b.verb,b.id,null,"rxlverb rxlpost rxlp2");
   });
   h+='<div class="card">'+body+"</div>";
   return h+rxlNote();
@@ -9050,7 +9138,7 @@ function rxlDrugHtml(d){
   h+='<div class="card"><h2>Brands by form</h2>'+(d.brands||[]).map(function(b){
     return '<div class="rxlform">'+esc(b.f||"")+'</div><div class="rxlbrands">'+esc((b.n||[]).join(" · "))+"</div>";
   }).join("")+"</div>";
-  if(d.dose)h+='<details class="card rxldet" open><summary>Dose text as written</summary><div class="rxlverb">'+esc(d.dose)+"</div></details>";
+  if(d.dose)h+='<details class="card rxldet" open><summary>Dose text as written</summary>'+rxlBlockHtml(d.dose,d.id,null,"rxlverb")+"</details>";
   if(d.note)h+='<div class="card"><h2>Note</h2><div class="rxlverb">'+esc(d.note)+"</div></div>";
   return h+rxlNote();
 }
@@ -9149,7 +9237,7 @@ function rxlProtoRows(){
 }
 function rxlProtoHtml(p){
   return rxlBackBtn()+rxlCrumb([{t:"Protocols",v:"proto"},{t:p.title}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
-    '<div class="card"><h2>As written</h2><div class="rxlverb">'+esc(p.verb)+"</div></div>"+rxlNote();
+    '<div class="card"><h2>As written</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlStarRows(){
   var list=rxlStars().map(function(k){
@@ -9188,7 +9276,7 @@ function rxlIndexPost(id){
   var p=(rxl.data.allIdx||rxl.data.index||[]).filter(function(x){return x.id===id})[0];
   if(!p)return rxlIndexHome();
   return rxlBackBtn()+rxlCrumb([{t:"Channel index"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
-    '<div class="card"><h2>As written</h2><div class="rxlverb">'+esc(p.verb)+"</div></div>"+rxlNote();
+    '<div class="card"><h2>As written</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlRender(){
   var v=$("#v-lib");if(!v)return;
@@ -9216,6 +9304,8 @@ document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-rxl]");if(!t)return;
   var a=t.dataset.rxl,v=t.dataset.v;
   if(a!=="drug")rxl.fctx=null;
+  if(a==="pick"){rxlPickOpen(v,t.dataset.ttl||"",t.dataset.f||"");return}
+  if(a==="pickx"){rxlPickClose();return}
   if(a==="home"){rxl.view="cond";rxl.q="";rxlRender();window.scrollTo(0,0);return}
   if(a==="go"){rxl.view=v;rxl.sub=null;rxlRender();window.scrollTo(0,0);return}
   if(a==="sec"){rxl.sec=v||null;rxl.sub=null;rxlRender();return}
@@ -9242,6 +9332,7 @@ document.addEventListener("click",function(e){
     try{if(typeof dxReadSheet==="function")dxReadSheet(v,dn)}catch(x){}
     return}
   if(a==="drug"){
+    rxlPickClose();
     var el=t;try{el.setAttribute("aria-busy","true");el.classList.add("on")}catch(x){}
     var pid=v,tt=t.dataset.tt||"monograph",rc=t.dataset.rc||"",fm=t.dataset.f||"";
     var isList=(tt==="list"),kind=isList?rxlPostKind(pid):"dr",tgt=isList?kind:rxlDrug(pid);
@@ -10312,7 +10403,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.114";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.115";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
