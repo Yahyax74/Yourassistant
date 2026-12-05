@@ -76,7 +76,48 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 
 .unsw{margin:0 0 10px}.unsw button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.15);font-weight:700}
 .uncrumb{font-size:12px;margin:0 0 8px;color:var(--mut,#777)}.unc{background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-decoration:underline}
-.unscope{display:flex;gap:6px;margin:0 0 8px}.undl{border:1px solid #0f766e}.undl.on{background:#f0fbf9}.unrow.off{opacity:.5}[role=button]:focus-visible{outline:2px solid #0f766e;outline-offset:2px}.unmore{width:100%;margin:6px 0}
+.unscope{display:flex;gap:6px;margin:0 0 8px}.undl{border:1px solid #0f766e}.undl.on{background:#f0fbf9}.unrow.off{opacity:.5}
+.unsw{display:flex;gap:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}
+.unsw button{flex:1;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;min-height:44px;color:var(--muted);font-weight:600}
+.unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.unsrow{display:flex;gap:8px;align-items:center}.unsrow input{flex:1;min-width:0;height:46px;border-radius:14px;font-size:16px}
+.unhist{flex:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
+.unh{font-size:22px;line-height:1.25;font-weight:700;margin:4px 0 2px}.unsub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.unsech{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}.unsech h2{font-size:17px;margin:0}
+.unct{font-size:13px;color:var(--muted)}
+.unlink{background:none;border:0;color:var(--acc);font-weight:600;font-size:14px;min-height:44px;padding:0 6px}
+.untiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.untile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ec,#0F766E);border-radius:14px;padding:10px 12px;min-height:84px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.untile b{font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.untile span{font-size:12.5px;color:var(--muted);margin-top:4px}
+.untile.skel{border-left-color:var(--line);animation:sklp 1.2s ease-in-out infinite}
+.untile[data-ci="0"],.untag[data-ci="0"]{--ec:#BE123C}.untile[data-ci="1"],.untag[data-ci="1"]{--ec:#1D4ED8}.untile[data-ci="2"],.untag[data-ci="2"]{--ec:#B45309}.untile[data-ci="3"],.untag[data-ci="3"]{--ec:#6D28D9}.untile[data-ci="4"],.untag[data-ci="4"]{--ec:#4D7C0F}.untile[data-ci="5"],.untag[data-ci="5"]{--ec:#0F766E}
+@media (prefers-color-scheme:dark){.untile[data-ci="0"],.untag[data-ci="0"]{--ec:#F18077}.untile[data-ci="1"],.untag[data-ci="1"]{--ec:#9FB4D4}.untile[data-ci="2"],.untag[data-ci="2"]{--ec:#E3B05A}.untile[data-ci="3"],.untag[data-ci="3"]{--ec:#B8A2F0}.untile[data-ci="4"],.untag[data-ci="4"]{--ec:#9BC96A}.untile[data-ci="5"],.untag[data-ci="5"]{--ec:#3DB5A9}}
+.unstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.unsc{flex:none;width:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;scroll-snap-align:start;cursor:pointer}
+.unsc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.3}.unsc span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.unchips{display:flex;gap:8px;overflow-x:auto;margin:6px 0 8px;padding-bottom:2px}.unchip{flex:none;min-height:36px;font-size:14px;border-radius:999px}.unchip.on{font-weight:600}
+.unsortl{text-align:right}
+.unrows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px}
+.unrows .item.unr{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:12px 14px;background:transparent}
+.unrows .item.unr:last-child{border-bottom:0}
+.unrows.sep{background:none;border:0;border-radius:0;overflow:visible}.unrows.sep .item.unr{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card)}
+.unrb{flex:1;min-width:0}.unr .dx{font-size:16px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unrc{font-size:13px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.unrc span{flex:none;max-width:100%}.unkp{white-space:nowrap}
+.unkdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:5px}
+.ustar{color:var(--warn);font-size:18px;flex:none}.unchev{color:var(--muted);font-size:22px;flex:none}
+#unlist>.item.unrow{border-radius:0;margin:0;border-width:0 0 1px 0;background:transparent;padding:12px 2px}
+.untag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--ec,#0F766E);color:var(--ec,#0F766E);border-radius:999px;padding:1px 8px;margin-top:4px}
+.unoffn{margin:0 0 8px}
+.unaz{position:fixed;right:14px;bottom:78px;z-index:40;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#unazs{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end}
+.unazscrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.unazbox{position:relative;width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.unazh{font-weight:700;font-size:16px;margin:0 0 10px;text-align:center}
+.unazg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.unazg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:16px;color:var(--ink)}.unazg button:disabled{opacity:.3}
+.unrail{display:none!important}
+[role=button]:focus-visible{outline:2px solid #0f766e;outline-offset:2px}.unmore{width:100%;margin:6px 0}
 .unhead{display:flex;justify-content:space-between;margin:0 0 8px}
 .unread{line-height:1.55}.unread .unh{margin:16px 0 6px;font-size:15px}.unread h2.unh{font-size:17px}.unp{margin:0 0 10px}.unl{margin:0 0 10px;padding-left:20px}.unl li{margin:0 0 6px}
 .unlink{background:none;border:0;padding:0;color:var(--acc,#0f766e);font:inherit;text-decoration:underline;display:inline}
@@ -7008,7 +7049,7 @@ function renderLibGP(){
   v.innerHTML=unSwitch("gp")+(e?libEntry(e):libList());applyDir(v);
 }
 /* ===== UptoNow library (separate module, un* names, wardlog.un.* storage) ===== */
-var un={view:"home",path:[],id:null,q:"",scope:null,more:60,data:null,loading:false,err:"",bodies:{},tabs:null,pos:0};
+var un={view:"home",path:[],id:null,q:"",scope:null,more:60,data:null,loading:false,err:"",bodies:{},tabs:null,pos:0,flt:"all",panel:"",_kk:{}};
 function unLS(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(x){return d}}
 function unSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}
 function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"||a==="gp"?a:"un"}catch(x){return "gp"}}
@@ -7110,13 +7151,132 @@ function unTabsFor(id){
     });
   });
 }
+
+var UN_CI=6;
+function unCi(n){var h=0;n=String(n||"");for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h%UN_CI}
+function unPlain(t){return String(t||"").replace(/<\/?[a-zA-Z]+>/g,"")}
+function unTag(r){var sp=(r._p&&r._p[0])||"";return sp?'<span class="untag" data-ci="'+unCi(sp)+'">'+esc(sp)+'</span>':""}
+function unKKeysRead(){return unKTx("readonly",function(st){var q=st.getAllKeys();return {get result(){return q.result}}})}
+function unKRefresh(){
+  if(un._kkT&&Date.now()-un._kkT<3000)return;un._kkT=Date.now();
+  unKKeysRead().then(function(ks){
+    var o={};ks.forEach(function(k){o[k]=1});
+    var ch=Object.keys(o).length!==Object.keys(un._kk||{}).length;un._kk=o;
+    if(ks.length&&!unLS("wardlog.un.kseen",0)){unSet("wardlog.un.kseen",1);try{toast("Kept on this phone for 14 days. Star it to keep it for good.")}catch(x){}}
+    if(ch&&un.view==="home"&&unActive()==="un"&&!un.q&&!un.panel&&tab==="lib")unRender();
+  }).catch(function(){});
+}
+function unTopNote(){
+  var m=(un.data&&un.data.man)||{},n=(m.parts||[]).length,t=m.parts_total||16,h="";
+  if(un.data&&un.data.src==="kept")h+='<p class="hint unoffn" role="status"><b>Offline.</b> Showing and searching only the topics kept on this phone.</p>';
+  if(un.data&&n&&n<t)h+='<p class="hint unparts" role="status">Loading the library: '+n+' of '+t+' parts ready.</p>';
+  return h;
+}
+function unReadMap(){return unLS("wardlog.un.read",{})}
+function unAllTopics(nd,out){out=out||[];nd.topics.forEach(function(r){out.push(r)});nd.ord.forEach(function(k){unAllTopics(nd.kids[k],out)});return out}
+function unRowH(r,idAttr){
+  var fav=unFavSet(),rd=unReadMap()[r.id],ctx=[];
+  if(un._kk[r.id])ctx.push('<span class="unkp"><span class="unkdot"></span>Kept</span>');
+  if(rd&&rd.pct>=3&&rd.pct<98)ctx.push('<span>'+Math.round(rd.pct)+'% read</span>');
+  var rest=(r._p||[]).slice(un.path.length).join(" > ");if(rest)ctx.push('<span>'+esc(rest)+'</span>');
+  return '<div class="item unrow unr"'+(idAttr?' id="'+idAttr+'"':"")+' role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><div class="unrb"><div class="dx">'+esc(unPlain(r.title))+'</div>'+(ctx.length?'<div class="unrc">'+ctx.join("")+'</div>':"")+'</div>'+(fav[r.id]?'<span class="ustar" aria-label="Saved">&#9733;</span>':"")+'</div>';
+}
+function unFilterOk(r){
+  var f=un.flt||"all";if(f==="all")return true;
+  if(f==="starred")return !!unFavSet()[r.id];
+  if(f==="kept")return !!un._kk[r.id];
+  var rd=unReadMap()[r.id],rec=unLS("wardlog.un.recent",[]);
+  return !(rd||un._kk[r.id]||rec.indexOf(r.id)>-1);
+}
+function unChips(){
+  var L=[["all","All"],["starred","Starred"],["kept","Kept offline"],["unread","Unread"]];
+  return '<div class="unchips" role="group" aria-label="Filter">'+L.map(function(x){var on=(un.flt||"all")===x[0];return '<button type="button" class="chip unchip'+(on?" on":"")+'" aria-pressed="'+on+'" data-un="flt" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+}
+function unSecRows(nd){
+  var keys=nd.ord.slice(),mode=unSortMode(),cnt=unUseCounts();
+  if(mode==="use")keys.sort(function(a,b){var d=(cnt[b]||0)-(cnt[a]||0);return d||a.localeCompare(b)});else keys.sort(function(a,b){return a.localeCompare(b)});
+  return keys.map(function(k){var c=nd.kids[k];return '<div class="item unrow unr" role="button" tabindex="0" data-un="open" data-v="'+esc(k)+'"><div class="unrb"><div class="dx">'+esc(k)+'</div><div class="unrc"><span>'+c.cnt+' topic'+(c.cnt===1?"":"s")+'</span></div></div><span class="unchev" aria-hidden="true">&rsaquo;</span></div>'}).join("");
+}
+function unTopicList(nd){
+  var f=un.flt||"all",h="",hasKids=nd.ord.length>0;
+  h+=unChips();
+  if(hasKids&&f==="all"){
+    var mode=unSortMode();
+    h+='<div class="unsortl"><button type="button" class="unlink" data-un="lsort" data-v="'+(mode==="az"?"use":"az")+'">Sort: '+(mode==="az"?"A-Z":"Most used")+'</button></div>';
+    h+='<div class="unrows'+(nd.ord.length>12?"":" sep")+'">'+unSecRows(nd)+'</div>';
+  }
+  var tp=f==="all"?nd.topics.slice():unAllTopics(nd).filter(unFilterOk);
+  if(f!=="all"&&!tp.length){
+    h+='<p class="hint">'+(f==="kept"&&un.data.src!=="kept"&&!Object.keys(un._kk).length?"Nothing kept here yet. Open topics online and they stay for 14 days.":"No topics match this filter.")+'</p>';
+    return h;
+  }
+  if(f!=="all"||tp.length>40)tp.sort(function(a,b){return a.title.localeCompare(b.title)});
+  var total=tp.length,lim=Math.max(60,un.more),show=tp.slice(0,lim),seen={},letters={};
+  tp.forEach(function(r){var L=(r.title.charAt(0)||"#").toUpperCase();if(!/[A-Z]/.test(L))L="#";letters[L]=1});
+  if(show.length){
+    h+='<div class="unrows'+(total>12?"":" sep")+'">'+show.map(function(r){var L=(r.title.charAt(0)||"#").toUpperCase();if(!/[A-Z]/.test(L))L="#";var id=null;if(!seen[L]){seen[L]=1;id="unl-"+(L==="#"?"0":L)}return unRowH(r,id)}).join("")+'</div>';
+  }
+  if(total>lim)h+='<button type="button" class="ghost unmore" data-un="more">Show 200 more ('+(total-lim)+' left)</button><button type="button" class="ghost unmore" data-un="moreall">Show all</button>';
+  un._letters=Object.keys(letters).sort();
+  if(total>40)h+='<button type="button" class="unaz" data-un="azopen" aria-haspopup="dialog">A-Z <span aria-hidden="true">&rsaquo;</span></button>';
+  return h;
+}
+function unHomeHtml(){
+  var nd=un.data.root,keys=nd.ord.slice(),pin=["Drug Information","Calculators"];
+  keys.sort(function(a,b){var pa=pin.indexOf(a),pb=pin.indexOf(b);if(pa>-1||pb>-1){if(pa<0)return 1;if(pb<0)return -1;return pa-pb}return a.localeCompare(b)});
+  var fav=unLS("wardlog.un.fav",[]).filter(function(f){return un.data.byId[f.id]}),h="";
+  if(fav.length){
+    h+='<div class="unsech"><h2>Starred</h2>'+(fav.length>3?'<button type="button" class="unlink" data-un="panel" data-v="starred">All '+fav.length+'</button>':"")+'</div><div class="unstrip">'+fav.slice(0,10).map(function(f){var r=un.data.byId[f.id];return '<div class="unsc" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><b>'+esc(unPlain(r.title))+'</b><span>'+esc((r._p&&r._p[0])||"")+'</span></div>'}).join("")+'</div>';
+  }
+  h+='<div class="unsech"><h2>Specialties</h2><span class="unct">'+keys.length+'</span></div><div class="untiles">'+keys.map(function(k){var c=nd.kids[k];return '<div class="untile" role="button" tabindex="0" data-un="open" data-v="'+esc(k)+'" data-ci="'+unCi(k)+'" aria-label="'+esc(k)+', '+c.cnt+(k==="Calculators"?" tools":" topics")+'"><b>'+esc(k)+'</b><span>'+c.cnt+(k==="Calculators"?" tools":" topics")+'</span></div>'}).join("")+'</div>';
+  h+=unKeptLine();
+  return h;
+}
+function unPanelHtml(){
+  var kind=un.panel,list=[],title="Recent";
+  if(kind==="starred"){title="Starred";list=unLS("wardlog.un.fav",[]).map(function(f){return un.data.byId[f.id]}).filter(Boolean)}
+  else list=unLS("wardlog.un.recent",[]).map(function(id){return un.data.byId[id]}).filter(Boolean);
+  var h='<div class="unsech"><button type="button" class="unlink" data-un="panel" data-v="">&lsaquo; Back</button><h2>'+title+'</h2>'+(kind!=="starred"&&list.length?'<button type="button" class="unlink" data-un="clrrec">Clear recent</button>':"<span></span>")+'</div>';
+  if(!list.length)return h+'<p class="hint">Nothing here yet.</p>';
+  var sv=un.path;un.path=[];h+='<div class="unrows'+(list.length>12?"":" sep")+'">'+list.map(function(r){return unRowH(r)}).join("")+'</div>';un.path=sv;
+  return h;
+}
+function unListHtml(nd){
+  if(un.q&&unNorm(un.q))return unListHtmlOld(nd);
+  if(un.panel)return unPanelHtml();
+  if(!un.path.length)return unHomeHtml();
+  return unTopicList(nd);
+}
+function unAzSheet(open){
+  var o=document.getElementById("unazs");if(o){o.parentNode.removeChild(o)}
+  if(!open){if(un._azf&&un._azf.focus)try{un._azf.focus()}catch(x){}return}
+  var all="ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split(""),have={};(un._letters||[]).forEach(function(L){have[L]=1});
+  var d=document.createElement("div");d.id="unazs";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Jump to letter");
+  d.innerHTML='<div class="unazscrim" data-un="azclose"></div><div class="unazbox"><div class="unazh">Jump to letter</div><div class="unazg">'+all.map(function(L){return '<button type="button" '+(have[L]?'data-un="azgo" data-v="'+(L==="#"?"0":L)+'"':"disabled")+'>'+L+'</button>'}).join("")+'</div></div>';
+  document.body.appendChild(d);
+  var f=d.querySelector("button:not([disabled])");if(f)f.focus();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
+  var a=t.dataset.un,v=t.dataset.v;
+  if(a==="panel"){un.panel=v;un.view="home";unRender();window.scrollTo(0,0)}
+  else if(a==="flt"){un.flt=v;un.more=60;unRender()}
+  else if(a==="azopen"){un._azf=t;unAzSheet(true)}
+  else if(a==="azclose"){unAzSheet(false)}
+  else if(a==="azgo"){
+    unAzSheet(false);
+    function go(){var el=document.getElementById("unl-"+v);if(!el)return false;var hd=document.querySelector("header");var off=hd?hd.getBoundingClientRect().height:0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off-14});return true}
+    if(!go()){un.more=1e9;unRender();setTimeout(go,60)}
+  }
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("unazs"))unAzSheet(false)});
 function unKeptLine(){setTimeout(unKeptFill,0);return '<div class="hint unkept" id="unkept" role="status"></div>'}
 function unKeptFill(){
   var el=document.getElementById("unkept");if(!el)return;
   unKAll().then(function(all){
     var n=all.length,sz=0;all.forEach(function(k){sz+=(k.size||0)});
     var off=un.data&&un.data.src==="kept";
-    el.innerHTML=(off?'<b>Offline.</b> Showing and searching only the topics kept on this phone. ':'')+n+' topic'+(n===1?"":"s")+' kept for offline reading ('+unSizeTxt(sz)+'). A topic you open stays for 14 days after you last open it. Starred topics stay for good.'+(n?' <button type="button" class="unlink" data-un="kclear">Clear</button>':'')+(off&&navigator.onLine?' <button type="button" class="unlink" data-un="kretry">Try again</button>':'');
+    el.innerHTML=n+' topic'+(n===1?"":"s")+' kept offline ('+unSizeTxt(sz)+')'+(n?' &middot; <button type="button" class="unlink" data-un="kclear">Clear</button>':'')+(off&&navigator.onLine?' <button type="button" class="unlink" data-un="kretry">Try again</button>':'');
   }).catch(function(){});
 }
 function unOffCard(){return unKeptLine()}
@@ -7416,7 +7576,7 @@ function unCrumb(){
 }
 function unNode(){var nd=un.data.root;un.path.forEach(function(s){nd=nd.kids[s]||nd});return nd}
 function unRows(list,more){
-  return list.slice(0,more).map(function(r){return '<div class="item unrow" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><div class="dx">'+esc(r.title)+'</div><div class="note">'+esc(r._p.join(" > "))+'</div></div>'}).join("")+(list.length>more?'<button type="button" class="ghost unmore" data-un="more">Show 200 more ('+(list.length-more)+' left)</button><button type="button" class="ghost unmore" data-un="moreall">Show all</button>':"");
+  return list.slice(0,more).map(function(r){return '<div class="item unrow" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><div class="dx">'+esc(unPlain(r.title))+'</div>'+unTag(r)+'</div>'}).join("")+(list.length>more?'<button type="button" class="ghost unmore" data-un="more">Show 200 more ('+(list.length-more)+' left)</button><button type="button" class="ghost unmore" data-un="moreall">Show all</button>':"");
 }
 function unSearch(q,scope){
   var n=unNorm(q),ws=n.split(" ").filter(Boolean),out=[];if(!ws.length)return out;
@@ -7436,18 +7596,20 @@ function unRender(){
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
   function unPartsLine(){var m=(un.data&&un.data.man)||{},n=(m.parts||[]).length,t=m.parts_total||16;return n+" of "+t+" parts loaded"+(m.topics?", "+m.topics+" topics":"")}
-var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"")+unOffHtml();
+var h=unSwitch("un")+unTopNote();
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
     else if(un.err==="offnone"){h+='<div class="card unempty"><h2>UptoNow</h2><p>You are offline, and no topics are kept on this phone yet. Topics you open while online stay here for 14 days, and starred topics stay for good.</p><button type="button" class="btn" data-un="kretry">Try again</button></div>'}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
-    else{h+='<div class="card unload" role="status" aria-live="polite"><p class="hint">Loading the library...</p><div class="skl"></div><div class="skl s2"></div></div>';unLoad()}
+    else{h+='<div class="unload" role="status" aria-live="polite"><p class="hint">Loading the library...</p><div class="untiles"><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div></div></div>';unLoad()}
     v.innerHTML=h+unFileIn();return}
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
   var nd=unNode(),inSp=un.path.length>0;
-  h+='<div class="lbsearch"><input id="unq" type="search" aria-label="Search UptoNow" dir="auto" placeholder="Search UptoNow..." value="'+esc(un.q)+'" autocomplete="off"></div>';
-  if(inSp)h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">This specialty only</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">Whole library</button></div>';
+  unKRefresh();
   if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
+  if(inSp)h+='<h1 class="unh">'+esc(un.path[un.path.length-1])+'</h1><div class="unsub">'+nd.cnt+' topic'+(nd.cnt===1?"":"s")+'</div>';
+  h+='<div class="lbsearch unsrow"><input id="unq" type="search" aria-label="Search UptoNow" dir="auto" placeholder="'+esc(un.data.src==="kept"?"Search kept topics":(inSp?"Search "+un.path[un.path.length-1]:"Search all topics"))+'" value="'+esc(un.q)+'" autocomplete="off"><button type="button" class="unhist" data-un="panel" data-v="recent" aria-label="Recent topics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></div>';
+  if(inSp&&un.q&&unNorm(un.q))h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">'+esc(un.path[0])+'</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">Whole library</button></div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
   if(un.notice){h+='<div class="card"><p>'+esc(un.notice)+'</p></div>';un.notice=""}
   h+=unFileIn();
@@ -7472,7 +7634,7 @@ function unStateLine(info){
 }
 function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,.jsonl,.json,.jsonl.gz" style="display:none">'}
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
-function unListHtml(nd){
+function unListHtmlOld(nd){
   if(un.q&&unNorm(un.q)&&((un.sx&&un.sx.tags)||unPartsList().length||(un.data&&un.data.src==="kept"))){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
   if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. '+(un.data&&un.data.src==="idb"?'Titles only. Use "Build search index" at the bottom to search inside topics.':'Searching titles only.')+'</p>'+unRows(res,Math.max(50,un.more))}
   var h="";
@@ -7574,7 +7736,7 @@ document.addEventListener("click",function(e){
   if(a==="fullclose"){unFullClose();return}
   if(a==="sxbuild"){unSxBuild();return}
   if(!un.data)return;
-  if(a==="open"){un.path.push(v);un.q="";un.more=60;un.scope=null;unRender();window.scrollTo(0,0)}
+  if(a==="open"){un.path.push(v);un.q="";un.more=60;un.scope=un.path[0];un.flt="all";un.panel="";unRender();window.scrollTo(0,0)}
   else if(a==="go"){un.view="home";un.id=null;un.path=v===""?[]:un.path.slice(0,parseInt(v,10)+1);un.q="";un.more=60;unRender();unListRestore()}
   else if(a==="topic"){unSavePos();un.hlq=t.dataset.hl&&un.sxTerms?un.sxTerms.slice():null;var id=isNaN(Number(v))?v:Number(v),r=un.data.byId[id];if(!r)return;un.id=id;un.view="topic";if(!un.path.length||un.q)un.path=r._p.slice();
     var rec=unLS("wardlog.un.recent",[]).filter(function(x){return x!==id});rec.unshift(id);unSet("wardlog.un.recent",rec.slice(0,30));unRender()}
@@ -7784,7 +7946,7 @@ function unSnip(text,terms){
 }
 function unSxHtml(r){
   if(!r.res.length)return '<p class="hint">No topic contains these words.</p>';
-  return '<p class="hint">'+r.res.length+' result'+(r.res.length===1?"":"s")+(r.partial?" (not every word appears in each)":"")+', best first.</p>'+r.res.map(function(x){return '<div class="item unrow" data-un="topic" data-hl="1" data-v="'+esc(String(x.r.id))+'"><div class="dx">'+esc(x.r.title)+'</div><div class="note">'+esc(x.r._p.join(" > "))+'</div>'+(x.sn?'<div class="unsn">'+x.sn+'</div>':"")+'</div>'}).join("");
+  return '<p class="hint">'+r.res.length+' result'+(r.res.length===1?"":"s")+(r.partial?" (not every word appears in each)":"")+', best first.</p>'+r.res.map(function(x){return '<div class="item unrow" data-un="topic" data-hl="1" data-v="'+esc(String(x.r.id))+'"><div class="dx">'+esc(unPlain(x.r.title))+'</div>'+unTag(x.r)+(x.sn?'<div class="unsn">'+x.sn+'</div>':"")+'</div>'}).join("");
 }
 function unRunSearch(){
   var l=document.getElementById("unlist");if(!l||!un.data)return;
@@ -7806,7 +7968,7 @@ function unPartsList(){
   return (m.loaded||[]).map(function(n){return {n:n,dir:"p"+n}});
 }
 function unCrumbQ(){
-  if(un.q&&unNorm(un.q))return 'Results for &ldquo;'+esc(un.q)+'&rdquo; '+(un.scope&&un.path.length?'within '+esc(un.path[0])+' only':'across the whole library');
+  if(un.q&&unNorm(un.q))return 'Results for &ldquo;'+esc(un.q)+'&rdquo; '+(un.scope&&un.path.length?'within '+esc(un.path[0])+' only':'across the whole library')+(un.path.length?' <button type="button" class="unlink" data-un="scope" data-v="'+(un.scope?"0":"1")+'">'+(un.scope?"Search whole library":"Search "+esc(un.path[0])+" only")+'</button>':"");
   return unCrumb();
 }
 function unSxPartsLoad(){
@@ -9198,7 +9360,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.79";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.80";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
