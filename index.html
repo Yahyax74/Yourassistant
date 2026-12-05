@@ -6962,8 +6962,20 @@ function unBodyFor(id){
   if(un.bodies["f:"+f])return Promise.resolve(un.bodies["f:"+f][id]);
   return unGz(f).then(function(t){var m={};unJsonl(t).forEach(function(o){m[o.id]=o});un.bodies["f:"+f]=m;return unSc(m[id])});
 }
+function unTablesFor(part){
+  un.tabp=un.tabp||{};
+  if(un.tabp[part])return Promise.resolve(un.tabp[part]);
+  var man=(un.data&&un.data.man)||{},ps=man.parts||[{n:1,dir:"p1"}];
+  var p=ps.filter(function(x){return x.n===part})[0]||ps[0];
+  return unGz((p.dir||("p"+p.n))+"/tables.jsonl.gz").catch(function(){return ""}).then(function(t){
+    var m={};unJsonl(t).forEach(function(o){(o.topics||[]).forEach(function(x){(m[x.topic_id]=m[x.topic_id]||[]).push({label:x.label,t:o})})});
+    un.tabp[part]=m;return m;
+  });
+}
 function unTabsFor(id){
   if(un.data&&un.data.src==="idb")return unGetKey("tables_"+un.data.set,id).then(function(a){return unSc(a||[])});
+  var r=un.data&&un.data.byId[id];
+  if(r&&r.part!==undefined&&r.part!==null)return unTablesFor(r.part).then(function(m){return unSc(m[id]||[])});
   return unTables().then(function(m){return unSc(m[id]||[])});
 }
 function unTables(){
@@ -8753,7 +8765,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.62";(function(){
+<script>var APPV="2.16.63";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
