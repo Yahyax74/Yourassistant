@@ -5565,7 +5565,7 @@ function fabPlace(){
 }
 
 function wlAriaSync(){try{
-  [].forEach.call(document.querySelectorAll("[data-hx],[data-pl],[data-rf],[data-fl]"),function(b){
+  [].forEach.call(document.querySelectorAll("[data-hx],[data-pl],[data-cprf],[data-gk]"),function(b){
     if(b.tagName!=="BUTTON")return;
     b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");
   });
@@ -9505,7 +9505,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.85";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.86";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
