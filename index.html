@@ -427,6 +427,7 @@ ul.tl li{margin:3px 0;font-size:14px}
 .durrow{margin:0 0 6px}
 .durrow input{width:130px}
 .sumtext{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:#FFFDF8;border:1px solid var(--chipline);border-radius:10px;padding:12px}
+@media(max-width:420px){#fab.wlhide{display:none!important}}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#0F766E;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:60;display:none;align-items:center;justify-content:center;font:600 12px/1 system-ui;transition:opacity .18s,transform .18s;touch-action:none}
 #fab.show{display:flex}
 #fab.left{left:16px;right:auto}
@@ -5562,6 +5563,20 @@ function fabPlace(){
   var pad=(window.__fabNavH||0)+88;
   document.body.style.paddingBottom=pad+'px';
 }
+
+function wlAriaSync(){try{
+  [].forEach.call(document.querySelectorAll("[data-hx],[data-pl],[data-rf],[data-fl]"),function(b){
+    if(b.tagName!=="BUTTON")return;
+    b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");
+  });
+}catch(e){}}
+(function(){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(wlAriaSync,120)}).observe(document.body,{childList:true,subtree:true});setTimeout(wlAriaSync,300)})();
+(function(){var st=setTab;setTab=function(t){var r=st.apply(this,arguments);
+  try{var f=document.getElementById("fab");if(f)f.classList.toggle("wlhide",t==="add");}catch(e){}
+  return r;};})();
+(function(){try{var h=(location.hash||"").replace(/^#/,"");if(!h)return;
+  var ok={today:1,cases:1,log:1,bk:1};if(!ok[h])return;
+  setTimeout(function(){try{setTab(h)}catch(e){}},80);}catch(e){}})();
 function fabHTML(){return '<button type="button" id="fab" aria-label="Case summary" aria-haspopup="dialog"><span class="fic s-mark">S</span><span class="fbadge"></span></button><div id="sheetc"></div><div id="sheet" role="dialog" aria-modal="true" aria-label="Case summary"><div class="grab"><i></i></div><div class="shbody" id="shbody"></div></div>'}
 function shHeadline(){
   var age=(draft.age||draft.agein||''), sex=(draft.sex||'');
@@ -5930,7 +5945,7 @@ function renderList(){
     var qline=(q.pos.length||q.neg.length)?'<div class="note">'+(q.pos.length?'+ '+esc(q.pos.join(", ")):'')+(q.pos.length&&q.neg.length?' · ':'')+(q.neg.length?'− '+esc(q.neg.join(", ")):'')+'</div>':'';
     return '<div class="item" data-edit="'+esc(c.id)+'">'+
       '<div class="top"><span>'+esc(fmtDate(c.date))+'</span><span>'+esc(c.tag||"no code")+'</span><span class="sp"></span>'+
-      '<button class="st '+(c.status==="Open"?"open":"closed")+'" data-toggle="'+esc(c.id)+'">'+esc(c.status)+'</button></div>'+
+      '<span class="st '+(c.status==="Open"?"open":"closed")+'" role="img" aria-label="Status: '+esc(c.status)+'">'+esc(c.status)+'</span></div>'+
       '<div class="dx">'+esc(ccLabel(c)||c.dx||"(no complaint)")+'</div>'+
       dxLine(c)+
       '<div>'+pills+'</div>'+qline+
@@ -6187,7 +6202,8 @@ function printNote(c){
 function deleteCase(){
   if(!draft.id)return;
   var wh=lbNames(draft).join(", ");
-  if(!cfm("delcase","Delete this case?",(wh?"This case counts in: "+wh+". ":"")+"You can bring it back from Settings > Recently deleted for 30 days.","Delete",deleteCase))return;
+  var _nm=caseLabel(draft),_b=[];if(draft.age)_b.push(String(draft.age)+"y");if(draft.sex)_b.push(draft.sex);if(_b.length)_nm+=" \u00b7 "+_b.join(" ");
+   if(!cfm("delcase","Delete "+_nm+"?",(wh?"This case counts in: "+wh+". ":"")+"You can bring it back from Settings > Recently deleted for 30 days.","Delete",deleteCase))return;
   var gone=cases.find(function(c){return c.id===draft.id});if(gone)SAFE.toTrash(gone);
   cases=cases.filter(function(c){return c.id!==draft.id});
   persist(); updateCount(); SAFE.clearDraft(); draft=blank(); setTab("cases"); if(gone)undoBar(gone);
@@ -9489,7 +9505,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.84";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.85";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
