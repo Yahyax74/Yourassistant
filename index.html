@@ -8976,9 +8976,12 @@ function rxlSpanMap(e){
     var at=txt.indexOf(l.src,cur);
     if(at<0)return;
     cur=at+1;
-    rxlSegs(l).forEach(function(sg){
-      if(!sg.pid)return;
-      out.push({s:at+sg.s,e:at+sg.e,pid:sg.pid,tt:sg.tt,rc:sg.rc,form:((l.forms||[])[0])||""});
+    (l.recs||[]).forEach(function(rid){
+      var L=rxl.links&&rxl.links[rid];
+      if(!L||L.link_status!=="linked"||!L.span||L.span.source_field!=="source_line")return;
+      var t=(L.targets||[])[0];if(!t)return;
+      var pid=String(t.target_post_id||t.drug_post_id||"");if(!pid)return;
+      out.push({s:at+L.span.start,e:at+L.span.end,pid:pid,tt:t.target_type||"monograph",rc:t.route_check||"",form:((l.forms||[])[0])||""});
     });
   });
   return out;
@@ -8992,26 +8995,17 @@ function rxlPostBody(e){
     pos=x.e;
   });
   if(pos<txt.length)out.push(esc(txt.slice(pos)));
-  return '<div class="rxlverb rxlpost">'+out.join("")+"</div>";
+  return '<div class="rxlverb rxlpost" >'+out.join("")+"</div>";
 }
 function rxlCondHtml(c){
-  var un=rxlUnv(c);
-  var h=rxlBackBtn()+rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}])+'<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(c.name)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("c:"+c.id)+"</div>";
-  var hcount=c.lines.length?(c.lines.length+" lines"+(un?" &middot; "+un+" as written":"")):"Protocol";
-  var nolink=(c.link!=="dx"&&c.clinical!==false);
-  h+='<p class="hint">'+hcount+(nolink?' &middot; <span class="rxlchip rxlchipn">no diagnosis link</span>':"")+"</p>";
-  h+=rxlDxRow(c);
-  if(nolink)h+='<p class="hint">The app has no diagnosis for this '+((c.lines&&c.lines.length)?"condition":"topic")+' yet, so the channel title is used as its label.</p>';
-  h+="</div>";
-  var blk=(c.blocks&&c.blocks.length)?c.blocks:[{kind:"cond",id:c.id}];
-  blk.forEach(function(b){
-    if(b.kind==="proto"){h+='<div class="card"><h2>Protocol as written</h2><div class="rxlverb">'+esc(b.verb||"")+"</div></div>";return}
-    if((c.instr||[]).length)h+='<div class="card"><h2>Instructions as written</h2>'+c.instr.map(function(x){return '<div class="rxlverb">'+esc(x)+"</div>"}).join("")+"</div>";
-    h+=c.lines.map(rxlLine).join("");
+  var h=rxlBackBtn()+rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}]);
+  h+='<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(c.name)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("c:"+c.id)+"</div>"+rxlDxRow(c)+"</div>";
+  var body=(c.verb?rxlPostBody(c):"");
+  ((c.blocks)||[]).forEach(function(b){
+    if(b.kind!=="proto"||!b.verb)return;
+    body+='<div class="rxlverb rxlpost" style="margin-top:14px">'+esc(b.verb)+"</div>";
   });
-  if(c.proto)h+='<div class="card"><h2>Protocol as written</h2><div class="rxlverb">'+esc(c.proto.verb)+"</div></div>";
-  if(c.notes)h+='<div class="card"><h2>Notes as written</h2>'+(c.unparsed?'<p class="rxlm"><span class="rxlchip">UNPARSED DRUGS</span></p>':"")+'<div class="rxlverb">'+esc(c.notes)+"</div></div>";
-  if(c.verb)h+='<details class="card rxldet"><summary>Post text as written</summary><div class="rxlverb">'+esc(c.verb)+"</div></details>";
+  h+='<div class="card">'+body+"</div>";
   return h+rxlNote();
 }
 function rxlDrugHtml(d){
@@ -10286,7 +10280,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.111";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.112";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
