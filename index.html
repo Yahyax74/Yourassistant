@@ -76,7 +76,11 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .unread{line-height:1.55}.unread .unh{margin:16px 0 6px;font-size:15px}.unread h2.unh{font-size:17px}.unp{margin:0 0 10px}.unl{margin:0 0 10px;padding-left:20px}.unl li{margin:0 0 6px}
 .unlink{background:none;border:0;padding:0;color:var(--acc,#0f766e);font:inherit;text-decoration:underline;display:inline}
 .unc2 summary{font-weight:700;cursor:pointer}.unc2 .unlink{display:block;padding:6px 0;text-align:left}
-.untw{overflow-x:auto;max-width:100%}.untab table{border-collapse:collapse;font-size:13px}.untab td,.untab th{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+.untw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.untab,.untab table{max-width:100%}
+.untab table{width:max-content;min-width:0}
+#v-lib,.unread,.uncrumb{max-width:100%;overflow-wrap:anywhere}
+#v-lib img,#v-lib table,#v-lib pre{max-width:100%}.untab table{border-collapse:collapse;font-size:13px}.untab td,.untab th{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
 .untab th{background:var(--chip)}.untab td.c0,.untab th.c0{position:sticky;left:0;background:var(--card)}.untab h3{font-size:14px;margin:0 0 8px}
 .unbar{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0}.unbar span{display:block;height:100%;background:var(--acc,#0f766e);width:0}.unempty p{margin:6px 0 12px}.unfoot{margin:12px 0}.unsn{font-size:13px;color:var(--mut,#5b6b66);margin-top:4px;line-height:1.4}.unsn mark{background:#fde68a;border-radius:2px;padding:0 1px}.unmine input,.unmine textarea{width:100%;box-sizing:border-box;margin:4px 0 10px}.unmine textarea{min-height:200px}
 .unfind{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;background:var(--bg,#f5eee2);padding:6px 0;margin:0 0 6px}.unfind input{flex:1;min-width:0}.unfind.hide{display:none}mark.unmk{background:#ffe08a;color:inherit;border-radius:2px}mark.unmk.cur{background:#ff9f43;outline:2px solid #ff9f43}
@@ -6854,7 +6858,7 @@ function renderLibGP(){
 var un={view:"home",path:[],id:null,q:"",scope:null,more:60,data:null,loading:false,err:"",bodies:{},tabs:null,pos:0};
 function unLS(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(x){return d}}
 function unSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}
-function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"?a:"un"}catch(x){return "gp"}}
+function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"||a==="gp"?a:"un"}catch(x){return "gp"}}
 function unBase(){var b="un/";try{b=localStorage.getItem("wardlog.un.base")||b}catch(x){}return /\/$/.test(b)?b:b+"/"}
 function unNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim()}
 function unGet(f){return fetch(unBase()+f).then(function(r){if(!r.ok)throw new Error(f);return r.text()})}
@@ -8486,7 +8490,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.46";(function(){
+<script>var APPV="2.16.47";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
