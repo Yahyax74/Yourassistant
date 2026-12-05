@@ -6858,6 +6858,7 @@ function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return 
 function unBase(){var b="un/";try{b=localStorage.getItem("wardlog.un.base")||b}catch(x){}return /\/$/.test(b)?b:b+"/"}
 function unNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim()}
 function unGet(f){return fetch(unBase()+f).then(function(r){if(!r.ok)throw new Error(f);return r.text()})}
+function unGz(f){return fetch(unBase()+f).then(function(r){if(!r.ok)throw new Error(f);if(!("DecompressionStream"in window))return r.text();return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text()})}
 function unJsonl(t){var o=[];t.split("\n").forEach(function(l){l=l.trim();if(!l)return;try{o.push(JSON.parse(l))}catch(x){}});return o}
 function unDB(){
   if(un._db)return un._db;
@@ -6905,16 +6906,22 @@ function unLoad(){
 }
 function unLoadFiles(){
   un.loading=true;un.err="";
-  Promise.all([unGet("manifest.json"),unGet("index.jsonl")]).then(function(r){
-    un.data=unBuild(unJsonl(r[1]),JSON.parse(r[0]),"files");un.loading=false;unRender();
+  unGet("manifest.json").then(function(t){
+    var man=JSON.parse(t),ps=man.parts||[];
+    if(!ps.length)throw new Error("noparts");
+    return Promise.all(ps.map(function(p){return unGet(p.index||((p.dir||("p"+p.n))+"/index.jsonl")).then(function(x){return [p.n,unJsonl(x)]})})).then(function(all){
+      var rows=[];all.forEach(function(x){x[1].forEach(function(r){r.part=x[0];rows.push(r)})});
+      un.data=unBuild(rows,man,"files");un.data.src="files";un.loading=false;unRender();
+    });
   }).catch(function(){un.loading=false;un.err="empty";unRender()});
 }
 function unBodyFor(id){
   if(un.data&&un.data.src==="idb")return unGetKey("topics_"+un.data.set,id).then(unSc);
   var row=un.data&&un.data.byId[id];
-  var f=(row&&row.ch!==undefined)?"bodies/"+("000"+row.ch).slice(-3)+".jsonl":"topics.jsonl";
+  var pd=(row&&(row.dir||("p"+(row.part||1))))||"p1";
+  var f=pd+"/bodies/"+("000"+((row&&row.ch)||0)).slice(-3)+".jsonl.gz";
   if(un.bodies["f:"+f])return Promise.resolve(un.bodies["f:"+f][id]);
-  return unGet(f).then(function(t){var m={};unJsonl(t).forEach(function(o){m[o.id]=o});un.bodies["f:"+f]=m;return unSc(m[id])});
+  return unGz(f).then(function(t){var m={};unJsonl(t).forEach(function(o){m[o.id]=o});un.bodies["f:"+f]=m;return unSc(m[id])});
 }
 function unTabsFor(id){
   if(un.data&&un.data.src==="idb")return unGetKey("tables_"+un.data.set,id).then(function(a){return unSc(a||[])});
@@ -6922,7 +6929,10 @@ function unTabsFor(id){
 }
 function unTables(){
   if(un.tabs)return Promise.resolve(un.tabs);
-  return unGet("tables.jsonl").then(function(t){var m={};unJsonl(t).forEach(function(o){(o.topics||[]).forEach(function(p){(m[p.topic_id]=m[p.topic_id]||[]).push({label:p.label,t:o})})});un.tabs=m;return m}).catch(function(){un.tabs={};return un.tabs});
+  var man=(un.data&&un.data.man)||{},ps=man.parts||[{n:1,dir:"p1"}];
+  return Promise.all(ps.map(function(p){return unGz((p.dir||("p"+p.n))+"/tables.jsonl.gz").catch(function(){return ""})})).then(function(ts){
+    var m={};ts.forEach(function(t){unJsonl(t).forEach(function(o){(o.topics||[]).forEach(function(p){(m[p.topic_id]=m[p.topic_id]||[]).push({label:p.label,t:o})})})});
+    un.tabs=m;return m}).catch(function(){un.tabs={};return un.tabs});
 }
 
 function unMine(){var a=unLS("wardlog.un.mine",[]);return Array.isArray(a)?a:[]}
@@ -7011,7 +7021,8 @@ function unRender(){
   if(unActive()==="mine"){if(un.view==="mine"||un.view==="mineEdit")unMineView(v);else unMineHome(v);return}
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
-  var h=unSwitch("un");
+  function unPartsLine(){var m=(un.data&&un.data.man)||{},n=(m.parts||[]).length,t=m.parts_total||16;return n+" of "+t+" parts loaded"+(m.topics?", "+m.topics+" topics":"")}
+var h=unSwitch("un")+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"");
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
@@ -8475,7 +8486,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.40";(function(){
+<script>var APPV="2.16.41";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
