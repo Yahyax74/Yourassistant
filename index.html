@@ -9293,8 +9293,8 @@ function rxlHome(){
       }).join("")+"</div>";
     }
     var un=rxlUnvTotal();
-    if(un)h+='<p class="hint rxlnote">'+un+" lines are transcribed as written and marked that way, never merged or split.</p>";
-    if((rxl.data.index||[]).length)h+='<button type="button" class="ghost rxlidx" data-rxl="idx">Channel index ('+rxl.data.index.length+")</button>";
+    if(un)h+='<p class="hint rxlnote">'+un+" lines, kept whole and in the order they appear.</p>";
+    if((rxl.data.index||[]).length)h+='<button type="button" class="ghost rxlidx" data-rxl="idx">Full list ('+rxl.data.index.length+")</button>";
   }
   return h+rxlNote();
 }
@@ -9302,12 +9302,12 @@ function rxlIndexHome(){
   var rows=(rxl.data.index||[]).map(function(x){
     return '<button type="button" class="item rxlrow" data-rxl="openidx" data-v="'+esc(x.id)+'"><div class="dx">'+esc(x.title)+'</div></button>';
   }).join("");
-  return rxlCrumb([{t:"Channel index"}])+'<div class="card"><h2>Class and index lists</h2>'+rows+"</div>"+rxlNote();
+  return rxlCrumb([{t:"Full list"}])+'<div class="card"><h2>Class and index lists</h2>'+rows+"</div>"+rxlNote();
 }
 function rxlIndexPost(id){
   var p=(rxl.data.allIdx||rxl.data.index||[]).filter(function(x){return x.id===id})[0];
   if(!p)return rxlIndexHome();
-  return rxlBackBtn()+rxlCrumb([{t:"Channel index"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
+  return rxlBackBtn()+rxlCrumb([{t:"Full list"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
     '<div class="card"><h2>Full text</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlRender(){
@@ -10615,7 +10615,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.132";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.134";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
