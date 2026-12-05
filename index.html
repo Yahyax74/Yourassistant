@@ -8898,7 +8898,24 @@ function rxlSegs(line){
   if(pos<src.length)out.push({t:src.slice(pos)});
   return out.length?out:[{t:src}];
 }
+function rxlWrapRxBtn(){
+  if(typeof cpRxBtn!=="function"||cpRxBtn.__rxl)return;
+  var orig=cpRxBtn;
+  cpRxBtn=function(dxid,name,crit){
+    var h=orig(dxid,name,crit);
+    if(h)return h;
+    var has=false;
+    try{
+      if(!rxl.data){rxlLoad(function(){try{if(typeof cpDdxRender==="function")cpDdxRender()}catch(x){};try{if(typeof cpRender==="function")cpRender()}catch(x){};try{if(typeof renderCase==="function")renderCase()}catch(x){}});return ""}
+      has=rxlDxPosts(rxlDxId(dxid)).length>0;
+    }catch(x){}
+    if(!has)return h;
+    return '<button type="button" class="btn s mini cpread" data-rx="'+esc(dxid)+'" data-rxname="'+esc(name||"")+'"'+(crit?' data-rxcrit="1"':'')+'><i class=ca></i> Rx</button>';
+  };
+  cpRxBtn.__rxl=1;
+}
 rxlWrapRx();
+rxlWrapRxBtn();
 function rxlLoad(cb){
   if(rxl.data){if(cb)cb();return}
   var cached=rxlLS("wardlog.rx.cache",null);
@@ -8969,8 +8986,8 @@ function rxlLine(l){
   if(chip)h+='<div class="rxlm">'+chip+"</div>";
   return h+"</div>";
 }
-function rxlSpanMap(e){
-  var txt=e.verb||"",cur=0,out=[];
+function rxlSpanMap(e,txt){
+  txt=txt||"";var cur=0,out=[];
   (e.lines||[]).forEach(function(l){
     if(!l.src)return;
     var at=txt.indexOf(l.src,cur);
@@ -8987,7 +9004,15 @@ function rxlSpanMap(e){
   return out;
 }
 function rxlPostBody(e){
-  var txt=e.verb||"",sp=rxlSpanMap(e).sort(function(a,b){return a.s-b.s}),out=[],pos=0;
+  var txt=e.verb||"";
+  var lines=txt.split("\n"),k=-1;
+  for(var q=0;q<lines.length;q++){if(lines[q].trim()){k=q;break}}
+  if(k>=0&&rxlNorm(lines[k])===rxlNorm(e.name||"")){
+    lines.splice(k,1);
+    if(k<lines.length&&!lines[k].trim())lines.splice(k,1);
+    txt=lines.join("\n");
+  }
+  var sp=rxlSpanMap(e,txt).sort(function(a,b){return a.s-b.s}),out=[],pos=0;
   sp.forEach(function(x){
     if(x.s<pos||x.e<=x.s||x.e>txt.length||!txt.slice(x.s,x.e).trim())return;
     if(x.s>pos)out.push(esc(txt.slice(pos,x.s)));
@@ -10280,7 +10305,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.112";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.113";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
