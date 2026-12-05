@@ -9197,7 +9197,7 @@ function rxlResults(){
     if(rxl.sub&&it.k.charAt(0)==="d"&&rxlSubOf(id)!==rxl.sub)return false;
     return true;
   });
-  if(!r.length)return '<div class="card"><p class="hint">Nothing in Rxology matches "'+esc(rxl.q)+'"'+(rxl.sec?" in "+esc(rxl.sec):"")+".</p></div>";
+  if(!r.length)return '<div class="card"><p class="hint">No condition or drug name matches "'+esc(rxl.q)+'"'+(rxl.sec?" in "+esc(rxl.sec):"")+". Search covers condition and drug names.</p></div>";
   return '<div class="card rxlres"><h2>Results <span class="rxlcount">'+r.length+"</span></h2>"+r.slice(0,40).map(rxlRow).join("")+"</div>";
 }
 function rxlViewCounts(){
@@ -10615,7 +10615,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.131";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.132";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
