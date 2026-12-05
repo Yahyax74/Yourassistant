@@ -6955,25 +6955,51 @@ function unBuild(rows,man,src){
   });
   return {man:man,rows:rows,root:root,byId:byId,src:src};
 }
+function unNeedBytes(){var t=(un.data&&un.data.man&&un.data.man.topics)||22454;return Math.round(t*59500)}
+function unSizeTxt(b){return b>=1e9?(Math.round(b/1e8)/10)+" GB":Math.round(b/1e6)+" MB"}
+function unOffAsk(){
+  var need=unNeedBytes(),cell=false;
+  try{var c=navigator.connection;cell=!!(c&&(c.type==="cellular"||c.saveData))}catch(x){}
+  un.off={ask:{need:need,free:null,cell:cell,wait:true},err:""};unRender();
+  var p=(navigator.storage&&navigator.storage.estimate)?navigator.storage.estimate():Promise.resolve(null);
+  p.then(function(e){return e&&e.quota?Math.max(0,e.quota-(e.usage||0)):null}).catch(function(){return null}).then(function(free){
+    if(!un.off||!un.off.ask)return;
+    un.off.ask.free=free;un.off.ask.wait=false;unRender();
+  });
+}
+function unOffTick(){
+  var o=un.off;if(!o||!o.busy)return;
+  var b=document.getElementById("undlbar"),t=document.getElementById("undltxt");
+  if(b)b.style.width=o.pct+"%";
+  if(t)t.textContent=o.pct+"% done, about "+unSizeTxt(o.need*o.pct/100)+" of "+unSizeTxt(o.need)+". "+o.text;
+}
 function unOffCard(){
   var o=un.off;
-  if(o&&o.busy)return "";
+  if(o&&o.busy)return '<div class="card undl"><b>Downloading the library</b><div class="unbar"><span id="undlbar" style="width:'+(o.pct||0)+'%"></span></div><p class="small muted" id="undltxt" style="margin:4px 0 0">'+(o.pct||0)+'% done. '+esc(o.text||"")+'</p></div>';
+  if(o&&o.ask&&!(un.data&&un.data.src==="idb")){
+    var a=o.ask;
+    if(a.wait)return '<div class="card undl"><b>Download the library</b><p class="small muted" style="margin:6px 0 0">Checking free space...</p></div>';
+    var low=a.free!==null&&a.free<a.need*1.15;
+    var fr=a.free===null?"Free space on this phone could not be checked.":"Free space on this phone: "+unSizeTxt(a.free)+".";
+    if(low)return '<div class="card undl"><b>Not enough free space</b><p class="small" style="margin:6px 0 8px">The library needs about '+unSizeTxt(a.need)+'. '+fr+' Free some space, then try again.</p><button type="button" class="btn" data-un="offno" style="width:100%;min-height:44px">OK</button></div>';
+    return '<div class="card undl"><b>Download the library?</b><p class="small" style="margin:6px 0 8px">It stores about '+unSizeTxt(a.need)+' on this phone and takes a few minutes. '+fr+(a.cell?' You seem to be on mobile data, so use Wi-Fi if you can.':' Best on Wi-Fi.')+'</p><button type="button" class="btn" data-un="offgo" style="width:100%;min-height:44px">Start download</button><button type="button" class="ghost" data-un="offno" style="width:100%;min-height:44px;margin-top:6px">Cancel</button></div>';
+  }
   if(un.data&&un.data.src==="idb")
     return '<div class="card undl on"><b>Saved on this phone</b><p class="small muted" style="margin:4px 0 0">UptoNow opens without a connection.</p></div>';
   var last="";try{last=localStorage.getItem("wardlog.un.offnote")||""}catch(x){}
   var msg=(o&&o.err)||last;
   var note=msg?'<p class="small muted" style="margin:6px 0 0">'+esc(msg)+'</p>':"";
-  return '<div class="card undl"><b>Download the library</b><p class="small" style="margin:6px 0 8px">One tap stores UptoNow on this phone so it works without a connection.</p><button type="button" class="btn" data-un="offdl" style="width:100%">Download</button>'+note+'</div>';
+  return '<div class="card undl"><b>Download the library</b><p class="small" style="margin:6px 0 8px">Stores UptoNow on this phone so it works without a connection. About '+unSizeTxt(unNeedBytes())+', best on Wi-Fi.</p><button type="button" class="btn" data-un="offdl" style="width:100%;min-height:44px">Download</button>'+note+'</div>';
 }
 function unOffHtml(){
   var o=un.off;
-  if(o&&o.busy)return '<p class="hint unoff">Saving for offline: '+esc(o.text)+' &middot; '+o.pct+'%</p>';
+  if(o&&o.busy)return "";
   if(o&&o.err)return '<p class="hint unoff">'+esc(o.err)+'</p>';
   return "";
 }
 function unOffline(){
   if(un.off&&un.off.busy)return;
-  un.off={busy:true,pct:0,text:"starting",err:""};unRender();
+  un.off={busy:true,pct:0,text:"Starting.",err:"",need:unNeedBytes()};unRender();
   var set="a",man=null,ps=[],nch=0,topicN=0,saved=[],note="";
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
   function finish(){
@@ -6986,15 +7012,15 @@ function unOffline(){
   }
   function fail(e){
     var nm=(e&&(e.name||e.message))||"";
-    if(/quota/i.test(nm)&&saved.length){note="Not enough space on this phone. Saved "+saved.length+" of "+ps.length+" parts; the rest loads when you are online.";return finish()}
+    if(/quota/i.test(nm)&&saved.length){note="Not enough space on this phone. Saved "+saved.length+" of "+ps.length+" parts; the rest loads when you are online. The full library needs about "+unSizeTxt(unNeedBytes())+".";return finish()}
     un.off.busy=false;un.off.err=(e&&(e.message||e.name))||String(e)||"download failed";unRender();
   }
   function chunk(pi,p,i){
     if(i>=nch)return Promise.resolve();
     var dir=p.dir||("p"+p.n);
     un.off.pct=Math.round(100*(pi+(i/Math.max(1,nch)))/ps.length);
-    un.off.text="part "+(pi+1)+" of "+ps.length+", chunk "+(i+1)+" of "+nch;
-    unRender();
+    un.off.text="Part "+(pi+1)+" of "+ps.length+".";
+    unOffTick();
     return unGz(dir+"/bodies/"+("000"+i).slice(-3)+".jsonl.gz").catch(function(){return ""}).then(function(t){
       var rows=unJsonl(t);if(!rows.length)return chunk(pi,p,i+1);
       return unTx("topics_"+set,"readwrite",function(st){rows.forEach(function(o){st.put(o,o.id)})}).then(function(){
@@ -7006,7 +7032,7 @@ function unOffline(){
     if(pi>=ps.length)return finish();
     var p=ps[pi],dir=p.dir||("p"+p.n);
     nch=p.chunks||0;
-    un.off.pct=Math.round(100*pi/ps.length);un.off.text="part "+(pi+1)+" of "+ps.length;unRender();
+    un.off.pct=Math.round(100*pi/ps.length);un.off.text="Part "+(pi+1)+" of "+ps.length+".";unOffTick();
     return fetch(unBase()+dir+"/index.jsonl").then(function(r){if(!r.ok)throw new Error("part "+p.n+" index is missing");return r.text()}).then(function(t){
       var rows=unJsonl(t);rows.forEach(function(r){r.part=p.n});
       return unTx("meta","readwrite",function(st){st.put(rows,"ix_"+set+"_"+p.n)}).then(function(){
@@ -7015,7 +7041,7 @@ function unOffline(){
           var ks=Object.keys(m);if(!ks.length)return;
           return unTx("tables_"+set,"readwrite",function(st){ks.forEach(function(k){st.put(m[k],isNaN(Number(k))?k:Number(k))})});
         });
-      }).then(function(){return chunk(pi,p,0)}).then(function(){saved.push(p.n);return part(pi+1)});
+      }).then(function(){return unGz(dir+"/sx.jsonl.gz").catch(function(){return ""})}).then(function(){return chunk(pi,p,0)}).then(function(){saved.push(p.n);return part(pi+1)});
     }).catch(fail);
   }
   fetch(unBase()+"manifest.json").then(function(r){return r.json()}).then(function(m){
@@ -7191,11 +7217,11 @@ var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[])
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
   var nd=unNode(),inSp=un.path.length>0;
   h+='<div class="lbsearch"><input id="unq" type="search" dir="auto" placeholder="Search UptoNow..." value="'+esc(un.q)+'" autocomplete="off"></div>';
-  if(inSp)h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">This specialty</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">All</button></div>';
-  if(inSp)h+='<div class="uncrumb">'+unCrumb()+'</div>';
+  if(inSp)h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">This specialty only</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">Whole library</button></div>';
+  if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
   if(un.notice){h+='<div class="card"><p>'+esc(un.notice)+'</p></div>';un.notice=""}
-  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+'<button type="button" class="unlink" data-un="imp">'+(un.data.src==="idb"?((un.data.man&&un.data.man.mode==="parts"&&unMissing(un.data.man).length)?"Import another part":"Replace data file"):"Import data file")+'</button>'+(un.data.src==="idb"?' &middot; '+(un.sx?'Search index ready':'<button type="button" class="unlink" data-un="sxbuild">Build search index</button>')+' &middot; <button type="button" class="unlink" data-un="reset">Remove loaded data</button>':"")+'</p>'+unFileIn();
+  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+(un.data.src==="idb"?((un.data.man&&un.data.man.mode==="parts"&&unMissing(un.data.man).length)?'<button type="button" class="unlink" data-un="imp">Import another part</button> &middot; ':""):'<button type="button" class="unlink" data-un="imp">Import data file</button>')+(un.data.src==="idb"?'<button type="button" class="unlink" data-un="reset">Remove loaded data</button>':"")+'</p>'+unFileIn();
   if(un.imp)h+=unImpHtml();
   v.innerHTML=h;
 }
@@ -7218,7 +7244,7 @@ function unStateLine(info){
 function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,.jsonl,.json,.jsonl.gz" style="display:none">'}
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
 function unListHtml(nd){
-  if(un.q&&unNorm(un.q)&&un.sx&&un.sx.tags){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
+  if(un.q&&unNorm(un.q)&&((un.sx&&un.sx.tags)||unPartsList().length)){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
   if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. '+(un.data&&un.data.src==="idb"?'Titles only. Use "Build search index" at the bottom to search inside topics.':'Searching titles only.')+'</p>'+unRows(res,Math.max(50,un.more))}
   var h="";
   if(!un.path.length){
@@ -7305,7 +7331,9 @@ document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
   var a=t.dataset.un,v=t.dataset.v;
   if(a==="lib"){un.gen=(un.gen||0)+1;unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
-  if(a==="offdl"){unOffline();return}
+  if(a==="offdl"){unOffAsk();return}
+  if(a==="offgo"){unOffline();return}
+  if(a==="offno"){un.off=null;unRender();return}
   if(unMineAct(a,v,t))return;
   if(a==="lsort"){unSet("wardlog.un.sort",v==="use"?"use":"az");unRender();return}
   if(a==="lgo"){var le=document.getElementById(v);if(le){var off=(document.querySelector("header")||{getBoundingClientRect:function(){return{height:0}}}).getBoundingClientRect().height;window.scrollTo({top:le.getBoundingClientRect().top+window.scrollY-off-6,behavior:"smooth"})}return}
@@ -7484,8 +7512,9 @@ function unSxHtml(r){
 }
 function unRunSearch(){
   var l=document.getElementById("unlist");if(!l||!un.data)return;
+  var cr=document.getElementById("uncr");if(cr)cr.innerHTML=unCrumbQ();
   if(!un.q||!unNorm(un.q)){l.innerHTML=unListHtml(unNode());return}
-  if(!(un.sx&&un.sx.tags)){unSxPartsSearch(l);return}
+  if(!(un.sx&&un.sx.tags)){if(unPartsList().length){unSxPartsSearch(l);return}var rs=unSearch(un.q,un.scope?un.path[0]:null);l.innerHTML='<p class="hint">'+rs.length+' title match'+(rs.length===1?"":"es")+'.</p>'+unRows(rs,Math.max(50,un.more));return}
   var tk=(un._sk=(un._sk||0)+1);
   unSxQuery(un.q).then(function(r){
     if(tk!==un._sk)return;
@@ -7494,10 +7523,19 @@ function unRunSearch(){
   }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
 }
 
+function unPartsList(){
+  var m=(un.data&&un.data.man)||{};
+  if(Array.isArray(m.parts))return m.parts.filter(function(p){return p&&p.dir});
+  return (m.loaded||[]).map(function(n){return {n:n,dir:"p"+n}});
+}
+function unCrumbQ(){
+  if(un.q&&unNorm(un.q))return 'Results for &ldquo;'+esc(un.q)+'&rdquo; '+(un.scope&&un.path.length?'within '+esc(un.path[0])+' only':'across the whole library');
+  return unCrumb();
+}
 function unSxPartsLoad(){
   if(un.sxmap)return Promise.resolve(un.sxmap);
   if(un.sxmapP)return un.sxmapP;
-  var ps=((un.data&&un.data.man&&un.data.man.parts)||[]);
+  var ps=unPartsList();
   un.sxmapP=Promise.all(ps.map(function(p){return unGz(p.dir+"/sx.jsonl.gz").catch(function(){return ""})})).then(function(txts){
     var m=new Map();
     txts.forEach(function(t){
@@ -7544,9 +7582,11 @@ function unSxPartsSearch(l){
   l.innerHTML='<p class="hint">Searching...</p>';
   unSxPartsQuery(un.q).then(function(r){
     if(tk!==un._sk)return;
-    if(!r.rows.length){l.innerHTML='<p class="hint">No topic has these words.</p>';return}
+    var scp=(un.scope&&un.path.length)?un.path[0]:null;
+    if(scp)r.rows=r.rows.filter(function(x){return x._p[0]===scp});
+    if(!r.rows.length){l.innerHTML='<p class="hint">'+(scp?'No topic in '+esc(scp)+' has these words. Try Whole library.':'No topic has these words.')+'</p>';return}
     un.sxTerms=r.terms;
-    var head='<p class="hint">'+r.rows.length+' result'+(r.rows.length===1?"":"s")+(r.partial?' &middot; no topic has all of these; showing partial matches':'')+'</p>';
+    var head='<p class="hint">'+r.rows.length+' result'+(r.rows.length===1?"":"s")+(scp?' in '+esc(scp):' across the whole library')+(r.partial?' &middot; no topic has all of these; showing partial matches':'')+'</p>';
     l.innerHTML=head+unRows(r.rows.slice(0,Math.max(50,un.more)));unSnip(r.rows);
   }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
 }
@@ -7577,7 +7617,7 @@ function unSnip(rows){
   });
   Object.keys(byChunk).forEach(function(k){
     var a=k.split(":"),p=parseInt(a[0],10),ch=parseInt(a[1],10);
-    var dir=((un.data.man.parts||[]).filter(function(x){return x.n===p})[0]||{}).dir;
+    var dir=(unPartsList().filter(function(x){return x.n===p})[0]||{}).dir;
     if(!dir)return;
     unGz(dir+"/bodies/"+("00"+ch).slice(-3)+".jsonl.gz").then(function(t){
       var m={};
@@ -7727,7 +7767,7 @@ function unLines(file,onLine,onBytes){
 }
 function unErrMsg(e){
   var m=String(e&&e.message||""),q=e&&(e.name==="QuotaExceededError"||/quota/i.test(m));
-  return q?"There is not enough free space on this phone. The library needs roughly 1 GB free (the text is about 850 MB). Free some space and try again. Anything already loaded is unchanged."
+  return q?"There is not enough free space on this phone. The library needs about "+unSizeTxt(unNeedBytes())+" free. Free some space, use Wi-Fi, and try again. Anything already loaded is unchanged."
     :m.indexOf("incomplete:")===0?"The file is incomplete:"+m.slice(11)+" Anything already loaded is unchanged. Pick the full file again."
     :m.indexOf("refused:")===0?m.slice(8)
     :"The file could not be read. "+m+" Anything already loaded is unchanged.";
@@ -8881,7 +8921,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.75";(function(){
+<script>var APPV="2.16.76";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
