@@ -6955,6 +6955,72 @@ function unBuild(rows,man,src){
   });
   return {man:man,rows:rows,root:root,byId:byId,src:src};
 }
+function unOffHtml(){
+  var o=un.off;
+  if(o&&o.busy)return '<p class="hint unoff">Saving for offline: '+esc(o.text)+' &middot; '+o.pct+'%</p>';
+  if(o&&o.err)return '<p class="hint unoff">'+esc(o.err)+'</p>';
+  if(un.data&&un.data.src==="idb"){
+    var inf=(un.data.man||{}),ld=(inf.loaded||[]).length,tot=inf.parts||ld;
+    return '<p class="hint unoff">Saved on this phone'+(ld&&ld>=tot?' &middot; offline ready':' &middot; '+ld+' of '+tot+' parts')+'</p>';
+  }
+  return '<button type="button" class="btn s mini unoff" data-un="offdl">Save for offline</button>';
+}
+function unOffline(){
+  if(un.off&&un.off.busy)return;
+  un.off={busy:true,pct:0,text:"starting",err:""};unRender();
+  var set="a",man=null,ps=[],nch=0,topicN=0,saved=[],note="";
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
+  function finish(){
+    var info={ok:true,mode:"parts",parts:ps.length,loaded:saved.slice().sort(function(a,b){return a-b}),topics:topicN,dataset:(man&&man.dataset)||"",updated:Date.now()};
+    return unTx("meta","readwrite",function(st){st.put({set:set,info:info},"active")}).then(function(){
+      un.off.busy=false;un.off.pct=100;un.off.text="";un.off.err=note;
+      un.data=null;un.loading=false;un.tabp=null;un.bodies={};unRender();
+    });
+  }
+  function fail(e){
+    var nm=(e&&(e.name||e.message))||"";
+    if(/quota/i.test(nm)&&saved.length){note="Not enough space on this phone. Saved "+saved.length+" of "+ps.length+" parts; the rest loads when you are online.";return finish()}
+    un.off.busy=false;un.off.err=(e&&(e.message||e.name))||String(e)||"download failed";unRender();
+  }
+  function chunk(pi,p,i){
+    if(i>=nch)return Promise.resolve();
+    var dir=p.dir||("p"+p.n);
+    un.off.pct=Math.round(100*(pi+(i/Math.max(1,nch)))/ps.length);
+    un.off.text="part "+(pi+1)+" of "+ps.length+", chunk "+(i+1)+" of "+nch;
+    unRender();
+    return unGz(dir+"/bodies/"+("000"+i).slice(-3)+".jsonl.gz").catch(function(){return ""}).then(function(t){
+      var rows=unJsonl(t);if(!rows.length)return chunk(pi,p,i+1);
+      return unTx("topics_"+set,"readwrite",function(st){rows.forEach(function(o){st.put(o,o.id)})}).then(function(){
+        topicN+=rows.length;return chunk(pi,p,i+1);
+      });
+    });
+  }
+  function part(pi){
+    if(pi>=ps.length)return finish();
+    var p=ps[pi],dir=p.dir||("p"+p.n);
+    nch=p.chunks||0;
+    un.off.pct=Math.round(100*pi/ps.length);un.off.text="part "+(pi+1)+" of "+ps.length;unRender();
+    return fetch(unBase()+dir+"/index.jsonl").then(function(r){if(!r.ok)throw new Error("part "+p.n+" index is missing");return r.text()}).then(function(t){
+      var rows=unJsonl(t);rows.forEach(function(r){r.part=p.n});
+      return unTx("meta","readwrite",function(st){st.put(rows,"ix_"+set+"_"+p.n)}).then(function(){
+        return unGz(dir+"/tables.jsonl.gz").catch(function(){return ""}).then(function(tt){
+          var m={};unJsonl(tt).forEach(function(o){(o.topics||[]).forEach(function(x){(m[x.topic_id]=m[x.topic_id]||[]).push({label:x.label,t:o})})});
+          var ks=Object.keys(m);if(!ks.length)return;
+          return unTx("tables_"+set,"readwrite",function(st){ks.forEach(function(k){st.put(m[k],isNaN(Number(k))?k:Number(k))})});
+        });
+      }).then(function(){return chunk(pi,p,0)}).then(function(){saved.push(p.n);return part(pi+1)});
+    }).catch(fail);
+  }
+  fetch(unBase()+"manifest.json").then(function(r){return r.json()}).then(function(m){
+    man=m;ps=(m.parts||[]);if(!ps.length)throw new Error("no parts in the manifest");
+    return unGetKey("meta","active").catch(function(){return null}).then(function(a){
+      set=(a&&a.set)||"a";
+      return unTx("topics_"+set,"readwrite",function(st){st.clear()}).then(function(){
+        return unTx("tables_"+set,"readwrite",function(st){st.clear()});
+      }).then(function(){return part(0)});
+    });
+  }).catch(fail);
+}
 function unLoad(){
   if(un.data||un.loading)return;
   un.loading=true;un.err="";
@@ -7096,7 +7162,7 @@ function unRender(){
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
   function unPartsLine(){var m=(un.data&&un.data.man)||{},n=(m.parts||[]).length,t=m.parts_total||16;return n+" of "+t+" parts loaded"+(m.topics?", "+m.topics+" topics":"")}
-var h=unSwitch("un")+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"");
+var h=unSwitch("un")+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"")+unOffHtml();
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
@@ -7219,6 +7285,7 @@ document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
   var a=t.dataset.un,v=t.dataset.v;
   if(a==="lib"){un.gen=(un.gen||0)+1;unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
+  if(a==="offdl"){unOffline();return}
   if(unMineAct(a,v,t))return;
   if(a==="lsort"){unSet("wardlog.un.sort",v==="use"?"use":"az");unRender();return}
   if(a==="lgo"){var le=document.getElementById(v);if(le){var off=(document.querySelector("header")||{getBoundingClientRect:function(){return{height:0}}}).getBoundingClientRect().height;window.scrollTo({top:le.getBoundingClientRect().top+window.scrollY-off-6,behavior:"smooth"})}return}
@@ -8794,7 +8861,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.66";(function(){
+<script>var APPV="2.16.67";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
