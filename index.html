@@ -122,6 +122,7 @@ html[data-theme=dark] .unsecrow.on{background:rgba(61,181,169,.14)}@media (prefe
 .unct{font-size:13px;color:var(--muted)}
 .unlk{background:none;border:0;color:var(--acc);font-weight:600;font-size:14px;min-height:44px;padding:0 6px}
 .untiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.untiles{grid-template-columns:1fr}.unstrip .unsc{width:min(80vw,260px)}.unstrip .unsc b{-webkit-line-clamp:3}}
 .untile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ec,#0F766E);border-radius:14px;padding:10px 12px;min-height:84px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
 .untile b{font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .untile span{font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -495,7 +496,7 @@ body{padding-bottom:88px}
 .fw input{flex:1;min-width:0}
 .libgo{flex:0 0 auto;border:1.5px solid var(--acc);background:var(--acc-soft);color:var(--acc);border-radius:10px;padding:0 11px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .libgo:active{background:var(--acc);color:#fff}
-#v-lib .lbsearch{position:relative;margin:2px 0 10px}
+#v-lib .lbsearch{position:relative;margin:2px 0 10px;display:flex;gap:8px;align-items:center}
 .lbhero{background:linear-gradient(135deg,#0F766E,#115E59);color:#fff;border-radius:16px;padding:16px 16px 14px;margin:0 0 12px}
 .lbhero h2{margin:0 0 2px;font-size:20px;letter-spacing:.2px}
 .lbhero p{margin:0;font-size:13px;opacity:.86}
@@ -541,9 +542,9 @@ body{padding-bottom:88px}
 .lbglance li::before{content:"\2022";flex:0 0 auto;color:var(--muted)}
 .lbglance li>span{flex:0 1 auto;min-width:0}
 .lbglance .glmore{flex:0 0 auto;white-space:nowrap;border:0;background:none;color:var(--acc);font:inherit;font-size:12.5px;padding:0 3px;cursor:pointer;text-decoration:underline}
-.gljump{display:flex;gap:8px;align-items:center;margin:2px 0 10px;overflow-x:auto}
+.gljump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 10px;padding-right:8px}
 .gljump .gljl{flex:0 0 auto;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.gljump .gljr{display:flex;gap:6px;flex:0 0 auto}
+.gljump .gljr{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 .gljump .chip{white-space:nowrap}
 .lbcall{border-radius:10px;padding:9px 11px;margin:0 0 9px;font-size:14px;overflow-wrap:anywhere}
 .lbcall b.t{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
@@ -7167,7 +7168,7 @@ function libList(){
   list.sort(libCmp);
   var hero='<div class="lbhero"><h2>Library</h2><p>'+LIB.length+' topic'+(LIB.length===1?"":"s")+' &middot; quick reference at the bedside</p></div>';
   if(!LIB.length)return hero+'<div class="lbempty"><div class="big">&#128214;</div><b>The library is empty for now</b>Topics will appear here. Once a topic is added, a Library button shows next to its name in the Differential and Diagnosis fields.</div>';
-  return hero+'<div class="lbsearch"><input id="libq" type="search" dir="auto" placeholder="Search topics, symptoms, drugs..." value="'+esc(lib.q)+'" autocomplete="off"></div>'+
+  return hero+'<div class="lbsearch"><input id="libq" type="search" dir="auto" placeholder="Search topics, symptoms, drugs..." value="'+esc(lib.q)+'" autocomplete="off"><button type="button" class="unhist" data-lbrecent="open" aria-label="Recent topics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></div>'+
    (cats.length>1?'<div class="lbcats"><button type="button" class="chip'+(lib.cat?"":" on")+'" data-libcat="">All</button>'+cats.map(function(c){return '<button type="button" class="chip'+(lib.cat===c?" on":"")+'" data-libcat="'+esc(c)+'">'+esc(c)+"</button>"}).join("")+"</div>":"")+
    '<div id="liblist">'+libRows(list)+"</div>";
 }
@@ -8566,7 +8567,23 @@ function unImportCore(files,gi,gn){
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-un=imp]");if(!t)return;var f=document.getElementById("unfile");if(f)f.click()});
 document.addEventListener("change",function(e){if(e.target.id==="unfile"){var fl=e.target.files;unImport(fl)}});
 /* ===== end importer ===== */
-function openLib(id,from){lib.id=id;lib.from=from||"";setTab("lib");lib.id=id;renderLibGP()}
+function openLib(id,from){
+  try{var ra=JSON.parse(localStorage.getItem("wardlog.lb.recent")||"[]");if(!Array.isArray(ra))ra=[];
+    ra=ra.filter(function(x){return x!==id});ra.unshift(id);localStorage.setItem("wardlog.lb.recent",JSON.stringify(ra.slice(0,20)))}catch(e){}
+  lib.id=id;lib.from=from||"";setTab("lib");lib.id=id;renderLibGP()}
+function libRecentSheet(){
+  var ids=[];try{ids=JSON.parse(localStorage.getItem("wardlog.lb.recent")||"[]")}catch(e){}
+  var rows=(Array.isArray(ids)?ids:[]).map(function(id){return LIB.filter(function(x){return x.id===id})[0]}).filter(Boolean);
+  var h='<div class="sheethead"><b>Recent topics</b><button class="btn mini" data-lbrecent="close">Close</button></div><div class="sheetbody">';
+  h+=rows.length?rows.map(function(e){return '<button type="button" class="btn s dxrow" style="justify-content:flex-start;text-align:left;white-space:normal" data-lbropen="'+esc(e.id)+'">'+esc(e.t)+'</button>'}).join(""):'<p class="hint">No topics opened yet. Topics you open appear here.</p>';
+  h+='</div>';hoSheet(h);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-lbrecent]");
+  if(b){e.preventDefault();e.stopPropagation();if(b.dataset.lbrecent==="close"){hoClose();return}libRecentSheet();return}
+  var o=e.target.closest&&e.target.closest("[data-lbropen]");
+  if(o){e.preventDefault();e.stopPropagation();hoClose();openLib(o.dataset.lbropen,"");return}
+});
 document.addEventListener("click",function(e){
   var rd=e.target.closest&&e.target.closest("[data-libread]");
   if(rd){e.preventDefault();e.stopPropagation();try{localStorage.setItem("wardlog.lib.active","gp")}catch(x){}openLib(rd.dataset.libread,"");return}
@@ -9606,7 +9623,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.92";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.93";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
