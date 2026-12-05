@@ -71,7 +71,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 
 .unsw{margin:0 0 10px}.unsw button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.15);font-weight:700}
 .uncrumb{font-size:12px;margin:0 0 8px;color:var(--mut,#777)}.unc{background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-decoration:underline}
-.unscope{display:flex;gap:6px;margin:0 0 8px}.unrow.off{opacity:.5}[role=button]:focus-visible{outline:2px solid #0f766e;outline-offset:2px}.unmore{width:100%;margin:6px 0}
+.unscope{display:flex;gap:6px;margin:0 0 8px}.undl{border:1px solid #0f766e}.undl.on{background:#f0fbf9}.unrow.off{opacity:.5}[role=button]:focus-visible{outline:2px solid #0f766e;outline-offset:2px}.unmore{width:100%;margin:6px 0}
 .unhead{display:flex;justify-content:space-between;margin:0 0 8px}
 .unread{line-height:1.55}.unread .unh{margin:16px 0 6px;font-size:15px}.unread h2.unh{font-size:17px}.unp{margin:0 0 10px}.unl{margin:0 0 10px;padding-left:20px}.unl li{margin:0 0 6px}
 .unlink{background:none;border:0;padding:0;color:var(--acc,#0f766e);font:inherit;text-decoration:underline;display:inline}
@@ -6955,15 +6955,21 @@ function unBuild(rows,man,src){
   });
   return {man:man,rows:rows,root:root,byId:byId,src:src};
 }
+function unOffCard(){
+  var o=un.off;
+  if(o&&o.busy)return "";
+  if(un.data&&un.data.src==="idb")
+    return '<div class="card undl on"><b>Saved on this phone</b><p class="small muted" style="margin:4px 0 0">UptoNow opens without a connection.</p></div>';
+  var last="";try{last=localStorage.getItem("wardlog.un.offnote")||""}catch(x){}
+  var msg=(o&&o.err)||last;
+  var note=msg?'<p class="small muted" style="margin:6px 0 0">'+esc(msg)+'</p>':"";
+  return '<div class="card undl"><b>Download the library</b><p class="small" style="margin:6px 0 8px">One tap stores UptoNow on this phone so it works without a connection.</p><button type="button" class="btn" data-un="offdl" style="width:100%">Download</button>'+note+'</div>';
+}
 function unOffHtml(){
   var o=un.off;
   if(o&&o.busy)return '<p class="hint unoff">Saving for offline: '+esc(o.text)+' &middot; '+o.pct+'%</p>';
   if(o&&o.err)return '<p class="hint unoff">'+esc(o.err)+'</p>';
-  if(un.data&&un.data.src==="idb"){
-    var inf=(un.data.man||{}),ld=(inf.loaded||[]).length,tot=inf.parts||ld;
-    return '<p class="hint unoff">Saved on this phone'+(ld&&ld>=tot?' &middot; offline ready':' &middot; '+ld+' of '+tot+' parts')+'</p>';
-  }
-  return '<button type="button" class="btn s mini unoff" data-un="offdl">Save for offline</button>';
+  return "";
 }
 function unOffline(){
   if(un.off&&un.off.busy)return;
@@ -6974,6 +6980,7 @@ function unOffline(){
     var info={ok:true,mode:"parts",parts:ps.length,loaded:saved.slice().sort(function(a,b){return a-b}),topics:topicN,dataset:(man&&man.dataset)||"",updated:Date.now()};
     return unTx("meta","readwrite",function(st){st.put({set:set,info:info},"active")}).then(function(){
       un.off.busy=false;un.off.pct=100;un.off.text="";un.off.err=note;
+      try{if(note)localStorage.setItem("wardlog.un.offnote",note);else localStorage.removeItem("wardlog.un.offnote")}catch(x){}
       un.data=null;un.loading=false;un.tabp=null;un.bodies={};unRender();
     });
   }
@@ -7175,7 +7182,7 @@ function unRender(){
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
   function unPartsLine(){var m=(un.data&&un.data.man)||{},n=(m.parts||[]).length,t=m.parts_total||16;return n+" of "+t+" parts loaded"+(m.topics?", "+m.topics+" topics":"")}
-var h=unSwitch("un")+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"")+unOffHtml();
+var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"")+unOffHtml();
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
@@ -8874,7 +8881,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.68";(function(){
+<script>var APPV="2.16.69";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
