@@ -476,7 +476,11 @@ details.card>summary h2 .bdg{margin-left:0}
 .due.over{background:var(--bad-soft);color:var(--bad)}.due.now{background:var(--warn-soft);color:var(--warn)}.due.soon{background:var(--acc-soft);color:var(--acc)}
 .emptyt{text-align:center;color:var(--muted);padding:8px 0;font-size:13.5px}
 nav button{font-size:11px}
-/* 2.1.16 no zoom */html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,label,summary,input,select,textarea,.chip{touch-action:manipulation}textarea,select{font-size:max(16px,1em)}#sheet .shbody{padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important} /* sheetpad fix */
+/* 2.1.16 no zoom */html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,label,summary,input,select,textarea,.chip{touch-action:manipulation}textarea,select{font-size:max(16px,1em)}
+input,textarea,select{font-size:max(16px,1em) !important}
+html,body{max-width:100%;overflow-x:clip}
+.unread{contain:inline-size}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}#sheet .shbody{padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important} /* sheetpad fix */
 .psub .gi{padding:5px 2px;border-top:1px solid #EDF3F5}
 .psub .gt{font-size:14px}
 .ppar{flex-wrap:wrap}
@@ -3771,7 +3775,7 @@ function renderAdd0(){
     '<div><label>Date</label><input type="date" data-f="date" value="'+esc(d.date)+'"></div></div>'+
     '<div style="margin-top:10px"><label>Tags</label><input data-f="tags" value="'+esc(d.tags||"")+'" placeholder="teaching, M&amp;M, for presentation" autocomplete="off"></div>'+
     '<p class="hint">No patient names or file numbers. Use a bed number or your own code.</p>'+
-    '<div class="grid2" style="margin-top:10px"><div><label>Age</label><input type="number" inputmode="decimal" step="any" min="0" data-f="agein" value="'+esc(ageField(d))+'" placeholder="'+ageUnitHint(d.au)+'"></div>'+
+    '<div class="grid2" style="margin-top:10px"><div><label>Age</label><input type="number" inputmode="decimal" step="any" min="0" max="110" data-f="agein" value="'+esc(ageField(d))+'" placeholder="'+ageUnitHint(d.au)+'"></div>'+
     '<div><label>Sex</label>'+seg("sex",["M","F"],d.sex)+'</div></div>'+'<div style="margin-top:8px"><div class="lbl" style="margin-top:0">Age unit</div>'+seg("au",["Days","Months","Years"],d.au||"Years")+'</div>'+
     '<label>Setting (where you saw the patient)</label>'+seg("setting",SETTINGS,d.setting)+
   '</div>'+
@@ -5153,7 +5157,7 @@ function ageField(d){return (d.au&&d.au!=="Years"&&d.ar!==undefined&&d.ar!=="")?
 function ageSet(raw){
   var n=parseFloat(raw), u=draft.au||"Years";
   draft.ar=String(raw==null?"":raw);
-  if(isNaN(n)||n<0){draft.age="";return}
+  if(isNaN(n)||n<0||plAge(String(raw),u)){draft.age="";return}
   draft.age=u==="Days"?String(Math.round(n/365*10000)/10000):u==="Months"?String(Math.round(n/12*10000)/10000):String(raw);
 }
 function ageShow(c){var u=c.au;if(c.ar!==undefined&&c.ar!==""&&c.age){if(u==="Days")return c.ar+" d";if(u==="Months")return c.ar+" mo"}if(!c.age)return "";var _an=parseFloat(c.age);if(!isNaN(_an)&&_an<2){if(_an<0.0833)return Math.round(_an*365)+" d";var _m=Math.round(_an*12);return _m+" mo"}return c.age+"y"}
@@ -6916,9 +6920,9 @@ function unLoadFiles(){
     if(!ps.length)throw new Error("noparts");
     return Promise.all(ps.map(function(p){return unGet(p.index||((p.dir||("p"+p.n))+"/index.jsonl")).then(function(x){return [p.n,unJsonl(x)]})})).then(function(all){
       var rows=[];all.forEach(function(x){x[1].forEach(function(r){r.part=x[0];rows.push(r)})});
-      un.data=unBuild(rows,man,"files");un.data.src="files";un.loading=false;unRender();
+      un.data=unBuild(rows,man,"files");un.data.src="files";un.loading=false;if(!un.gen0||un.gen0===un.gen)unRender();
     });
-  }).catch(function(){un.loading=false;un.err="empty";unRender()});
+  }).catch(function(){un.loading=false;un.err="empty";if(!un.gen0||un.gen0===un.gen)unRender()});
 }
 function unBodyFor(id){
   if(un.data&&un.data.src==="idb")return unGetKey("topics_"+un.data.set,id).then(unSc);
@@ -7023,6 +7027,7 @@ function unSearch(q,scope){
 }
 function unRender(){
   var v=$("#v-lib");if(!v)return;
+  if(unActive()==="gp")return;
   if(unActive()==="mine"){if(un.view==="mine"||un.view==="mineEdit")unMineView(v);else unMineHome(v);return}
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
   if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
@@ -7064,7 +7069,7 @@ function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
 function unListHtml(nd){
   if(un.q&&unNorm(un.q)&&un.sx&&un.sx.tags){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
-  if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. Titles only. Use "Build search index" at the bottom to search inside topics.</p>'+unRows(res,Math.max(50,un.more))}
+  if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. '+(un.data&&un.data.src==="idb"?'Titles only. Use "Build search index" at the bottom to search inside topics.':'Searching titles only.')+'</p>'+unRows(res,Math.max(50,un.more))}
   var h="";
   if(!un.path.length){
     var fav=unLS("wardlog.un.fav",[]),rec=unLS("wardlog.un.recent",[]);
@@ -7132,7 +7137,7 @@ function unSavePos(){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
   var a=t.dataset.un,v=t.dataset.v;
-  if(a==="lib"){unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
+  if(a==="lib"){un.gen=(un.gen||0)+1;unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
   if(unMineAct(a,v,t))return;
   if(a==="sxbuild"){unSxBuild();return}
   if(!un.data)return;
@@ -8491,7 +8496,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.50";(function(){
+<script>var APPV="2.16.51";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
