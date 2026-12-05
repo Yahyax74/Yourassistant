@@ -3259,10 +3259,15 @@ function readJSON(k,fallback){
   catch(e){storageOK=false;return fallback}
 }
 function writeJSON(k,v){
+  try{
+    if(k===KEY&&DAMAGED&&!window._dmgClear){showDamaged();return false}
+  }catch(e){}
   try{localStorage.setItem(k,JSON.stringify(v));return true}
   catch(e){storageOK=false;showWarn();return false}
 }
-var cases=readJSON(KEY,[]); if(!Array.isArray(cases))cases=[];
+var DAMAGED=false,RAWKEY=null;
+(function(){try{var raw=localStorage.getItem(KEY);if(raw!==null&&raw!==""){var v=null,bad=false;try{v=JSON.parse(raw)}catch(e){bad=true}if(!bad&&!Array.isArray(v))bad=true;if(bad){DAMAGED=true;RAWKEY=raw}}}catch(e){}})();
+var cases=DAMAGED?[]:readJSON(KEY,[]); if(!Array.isArray(cases))cases=[];
 (function(){var RM={"Wound, stab or gunshot wound":"Wound: penetrating trauma","Wound or soft-tissue injury":"Wound: soft tissue, bite, crush"};var ch=false;cases.forEach(function(c){if(c&&RM[c.cc]){c.cc=RM[c.cc];ch=true}});if(ch)writeJSON(KEY,cases)})();
 var meta=readJSON(META,{}); if(!meta||typeof meta!=="object")meta={};
 
@@ -3439,6 +3444,7 @@ function bootSafety(){
     window._draftT=sd.t||Date.now();
   }
   draftNotice();
+  if(typeof showDamaged==="function")showDamaged();
   var haveDraft=false;try{haveDraft=SAFE.meaningful(draft)||SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)}).length>0}catch(x){}
   if(!haveDraft&&cases.length===0){
     SAFE.list().then(function(a){
@@ -3840,6 +3846,54 @@ function appChoice(title,msg,btns,cb){
   sh.classList.remove("hide");document.body.style.overflow="hidden";
   sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;try{document.body.style.overflow=""}catch(err){}cb(parseInt(x.dataset.ch,10))};sh.addEventListener("click",function(e){if(e.target===sh){sh.classList.add("hide");sh.onclick=null;document.body.style.overflow=""}},{once:true});
 }
+function showDamaged(){
+  if(!DAMAGED||window._dmgClear)return;
+  var el=document.getElementById("dmgcard");
+  if(!el){el=document.createElement("div");el.id="dmgcard";el.className="card";
+    el.style.cssText="margin:8px 12px;border:2px solid #B91C1C;background:#FEF2F2";
+    document.body.insertBefore(el,document.body.firstChild)}
+  el.innerHTML='<div style="font-weight:700;color:#B91C1C">Your saved cases could not be read</div>'+
+    '<div class="small" style="margin-top:6px">The list stored on this phone is damaged, so the app is showing an empty list. Nothing will be saved over it: new saves are refused until you restore a safety copy or start a new list.</div>'+
+    '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn mini" data-dmg="restore">Restore a safety copy</button><button class="btn s mini" data-dmg="start">Start a new empty list</button></div>';
+}
+function dmgStart(){
+  var sh=document.getElementById("chsheet");
+  if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=200;document.body.appendChild(sh)}
+  sh.innerHTML='<div class="sheethead"><b>Start a new empty list?</b></div><div class="sheetbody"><div class="card">'+
+    '<p class="small" style="margin-top:0">This deletes the damaged list on this phone and starts empty. The damaged text is kept in a copy first, so it can still be recovered later. Type DELETE to confirm.</p>'+
+    '<input id="dmgtype" class="in" autocomplete="off" autocapitalize="characters" placeholder="DELETE" style="width:100%;margin:8px 0">'+
+    '<div class="stack"><button class="btn danger" id="dmgok" disabled>Delete the damaged list</button><button class="btn s" id="dmgno">Cancel</button></div></div></div>';
+  sh.classList.remove("hide");document.body.style.overflow="hidden";
+  var inp=document.getElementById("dmgtype"),ok=document.getElementById("dmgok");
+  inp.addEventListener("input",function(){ok.disabled=inp.value.trim().toUpperCase()!=="DELETE"});
+  document.getElementById("dmgno").onclick=function(){sh.classList.add("hide");document.body.style.overflow=""};
+  ok.onclick=function(){
+    if(inp.value.trim().toUpperCase()!=="DELETE")return;
+    try{localStorage.setItem("wardlog.damaged."+Date.now(),RAWKEY||"")}catch(e){}
+    window._dmgClear=true;DAMAGED=false;cases=[];writeJSON(KEY,cases);
+    sh.classList.add("hide");document.body.style.overflow="";
+    var c=document.getElementById("dmgcard");if(c)c.remove();
+    try{renderList();updateCount()}catch(e){}
+    toast("Started a new empty list");
+  };
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-dmg]");if(!b)return;
+  var a=b.dataset.dmg;
+  if(a==="start")dmgStart();
+  else if(a==="restore"){
+    SAFE.list().then(function(l){
+      var sn=l.filter(function(x){return x.n>0})[0];
+      if(!sn){toast("No safety copy to restore");return}
+      window._dmgClear=true;DAMAGED=false;
+      try{cases=JSON.parse(sn.data)}catch(x){window._dmgClear=false;DAMAGED=true;toast("That safety copy is damaged too");return}
+      writeJSON(KEY,cases);
+      var c=document.getElementById("dmgcard");if(c)c.remove();
+      try{renderList();updateCount()}catch(e){}
+      toast("Restored "+cases.length+" case"+(cases.length===1?"":"s"));
+    });
+  }
+});
 function hoAdd(){
   var c=window._hoIn;if(!c)return;
   var dupe=c.cid?cases.find(function(x){return x.id===c.cid}):null;
@@ -10757,7 +10811,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.136";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.137";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
