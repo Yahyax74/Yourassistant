@@ -182,9 +182,19 @@ html[data-theme=dark] .rxldxb:active{background:rgba(61,181,169,.22)}
 .rxlp2{margin-top:14px}
 
 /* 2.16.120: GP library tables fit the phone - long drug names wrap instead of clipping */
-.lbtw .lbtb{min-width:0!important;width:100%!important;table-layout:auto!important}
-.lbtw .lbtb col{width:auto!important}
-.lbtw .lbtb th,.lbtw .lbtb td{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.lbtw{overflow-x:hidden}
+@media (max-width:480px){
+  .lbtw{border:0;border-radius:0;margin:0 0 10px}
+  .lbtw .lbtb{display:block;width:100%!important;min-width:0!important;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  .lbtw .lbtb colgroup,.lbtw .lbtb col{display:none}
+  .lbtw .lbtb tbody{display:block}
+  .lbtw .lbtb tr{display:block;border-bottom:1px solid var(--line);padding:5px 0}
+  .lbtw .lbtb tr:last-child{border-bottom:0}
+  .lbtw .lbtb th{display:none}
+  .lbtw .lbtb td{display:block;border:0;padding:3px 11px;overflow-wrap:break-word;word-break:normal;text-align:start}
+  .lbtw .lbtb td:empty{display:none}
+  .lbtw .lbtb td:first-child{font-weight:700}
+}
 .unsw{display:flex;gap:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}
 .unsw button{flex:1;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;min-height:44px;color:var(--muted);font-weight:600}
 .unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
@@ -10568,7 +10578,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.120";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.121";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
