@@ -5287,7 +5287,9 @@ function ddxCard(){
 }
 function dxLine(c){
   var p=[]; if(c.dx&&ccLabel(c))p.push("Dx: "+c.dx); if(c.fdx)p.push("Final: "+c.fdx);
-  return p.length?'<div class="small muted" style="margin-bottom:4px">'+esc(p.join(" · "))+'</div>':"";
+  if(!p.length)return "";
+  var b=libReadBtn(c.fdx||c.dx);
+  return '<div class="small muted" style="margin-bottom:4px">'+esc(p.join(" · "))+(b?" "+b:"")+'</div>';
 }
 /* ---------- badges on collapsed sections ---------- */
 function secBadge(k,d){
@@ -6715,6 +6717,10 @@ function libBtns(){
     b.innerHTML="<i class=bk></i> Read"+(m.length>1?" ("+m.length+")":"");
   });
 }
+function libReadBtn(txt){
+  var m=libMatches(txt||"");if(!m.length)return "";
+  return '<button type="button" class="btn mini librd" data-libread="'+esc(m[0].id)+'" title="Open in Library"><i class=bk></i> Read'+(m.length>1?" ("+m.length+")":"")+'</button>';
+}
 function libPick(b){
   var ids=b.dataset.lib.split(","),box=$("#lbpick");
   if(!box){box=document.createElement("div");box.id="lbpick";document.body.appendChild(box)}
@@ -7750,6 +7756,8 @@ document.addEventListener("change",function(e){if(e.target.id==="unfile"){var fl
 /* ===== end importer ===== */
 function openLib(id,from){lib.id=id;lib.from=from||"";setTab("lib");lib.id=id;renderLibGP()}
 document.addEventListener("click",function(e){
+  var rd=e.target.closest&&e.target.closest("[data-libread]");
+  if(rd){e.preventDefault();e.stopPropagation();try{localStorage.setItem("wardlog.lib.active","gp")}catch(x){}openLib(rd.dataset.libread,"");return}
   var t=e.target.closest&&e.target.closest("[data-libgo],[data-libpick],[data-lib],[data-libback],[data-libcat],[data-libsec],[data-libexp]");if(!t)return;
   if(t.dataset.libgo!==undefined){var ids=(t.dataset.lib||"").split(",").filter(Boolean);if(ids.length===1)openLib(ids[0],"add");else if(ids.length>1)libPick(t);return}
   if(t.dataset.libpick){var bx=$("#lbpick");if(bx)bx.classList.add("hide");openLib(t.dataset.libpick,"add");return}
@@ -8786,7 +8794,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.65";(function(){
+<script>var APPV="2.16.66";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
