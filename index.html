@@ -8567,9 +8567,12 @@ function unImportCore(files,gi,gn){
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-un=imp]");if(!t)return;var f=document.getElementById("unfile");if(f)f.click()});
 document.addEventListener("change",function(e){if(e.target.id==="unfile"){var fl=e.target.files;unImport(fl)}});
 /* ===== end importer ===== */
-function openLib(id,from){
+function lbRecentPush(id){
   try{var ra=JSON.parse(localStorage.getItem("wardlog.lb.recent")||"[]");if(!Array.isArray(ra))ra=[];
     ra=ra.filter(function(x){return x!==id});ra.unshift(id);localStorage.setItem("wardlog.lb.recent",JSON.stringify(ra.slice(0,20)))}catch(e){}
+}
+function openLib(id,from){
+  lbRecentPush(id);
   lib.id=id;lib.from=from||"";setTab("lib");lib.id=id;renderLibGP()}
 function libRecentSheet(){
   var ids=[];try{ids=JSON.parse(localStorage.getItem("wardlog.lb.recent")||"[]")}catch(e){}
@@ -8590,7 +8593,7 @@ document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-libgo],[data-libpick],[data-lib],[data-libback],[data-libcat],[data-libsec],[data-libexp]");if(!t)return;
   if(t.dataset.libgo!==undefined){var ids=(t.dataset.lib||"").split(",").filter(Boolean);if(ids.length===1)openLib(ids[0],"add");else if(ids.length>1)libPick(t);return}
   if(t.dataset.libpick){var bx=$("#lbpick");if(bx)bx.classList.add("hide");openLib(t.dataset.libpick,"add");return}
-  if(t.dataset.lib){lib.id=t.dataset.lib;renderLib();window.scrollTo(0,0);return}
+  if(t.dataset.lib){lib.id=t.dataset.lib;lbRecentPush(lib.id);renderLib();window.scrollTo(0,0);return}
   if(t.dataset.libback!==undefined){var f=t.dataset.libback;lib.id=null;lib.from="";if(f==="add")setTab("add");else renderLib();window.scrollTo(0,0);return}
   if(t.dataset.libexp!==undefined){document.querySelectorAll(".lbsec").forEach(function(s){s.open=t.dataset.libexp==="1"});return}
   if(t.dataset.libcat!==undefined){lib.cat=t.dataset.libcat;renderLib();return}
@@ -9623,7 +9626,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.93";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.94";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
