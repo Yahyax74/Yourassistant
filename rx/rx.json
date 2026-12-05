@@ -38,7 +38,17 @@
    "drug_monographs": 223,
    "drug_lists": 50,
    "protocol_posts": 153
-  }
+  },
+  "dropped_posts": [
+   {
+    "post_id": 416,
+    "action": "dropped from protocol_posts",
+    "reason": "short repeat of post 402: its whole text (258 chars, flattened to one line, ending with an ellipsis) is the first words of post 402 with the line breaks collapsed; no word differs",
+    "kept_entry": 402,
+    "text_verbatim_preserved_here": "Paracetamol Toxicity   # استدعي النايب أو حول الحالة لأقرب مستشفى  # ركب cannula 2  # هتعمل gastric lavage  # هتدى activated charcoal لو أخد اكثر من 12 جم  # هتدي Acetyl cysteine :specific antidote  بيبقي very effective لو اديته في خلال 8 ساعات  جرعته : 150…",
+    "channel_url": "https://t.me/gpsocietypdf/416"
+   }
+  ]
  },
  "conditions": [
   {
@@ -33450,11 +33460,16 @@
     "post_id": 412,
     "title": "Acute Limb Ischemia",
     "post_text_verbatim": "Acute Limb Ischemia\n\n\n>>> Investigations:\n\n* Doppler and duplex scan\n\n* ECG , chest X ray\n\n* ABG \n\n* Serum creatinine\nCoagulation profile\n\n* Arteriogr (diagnostic)\n\n\n\n\n>>> Urgent Refer for hospitalization\n\n\nخلي رجل العيان لتحت\nبيزود ال perfusion pressure\n\nركب cannula\n\nهتدي pethidine amp \nيحل على ١٠ سم محلول ملح\nو يعطى وريد ببطء\n\nهتدي ٥٠٠ سم محلول ملح أو رنجر\n\nاعمل ECG عشان تستبعد إن مافيش MI\n\nاستدعاء النائب أو تحويل الحالة\nلأقرب مستشفى \n\n----لازم يتعمله revascularization \nفي خلال ٦ ساعات----"
-   },
+   }
+  ],
+  "dropped_duplicate_posts": [
    {
     "post_id": 416,
-    "title": "Paracetamol Toxicity   # استدعي النايب أو حول الحالة لأقرب مستشفى  # ركب cannula 2  # هتعمل gastric lavage  # هتدى activated charcoal لو أخد اكثر من 12 جم  # هتدي Acetyl cysteine :specific antidote  بيبقي very effective لو اديته في خلال 8 ساعات  جرعته : 150…",
-    "post_text_verbatim": "Paracetamol Toxicity   # استدعي النايب أو حول الحالة لأقرب مستشفى  # ركب cannula 2  # هتعمل gastric lavage  # هتدى activated charcoal لو أخد اكثر من 12 جم  # هتدي Acetyl cysteine :specific antidote  بيبقي very effective لو اديته في خلال 8 ساعات  جرعته : 150…"
+    "action": "dropped from protocol_posts",
+    "reason": "short repeat of post 402: its whole text (258 chars, flattened to one line, ending with an ellipsis) is the first words of post 402 with the line breaks collapsed; no word differs",
+    "kept_entry": 402,
+    "text_verbatim_preserved_here": "Paracetamol Toxicity   # استدعي النايب أو حول الحالة لأقرب مستشفى  # ركب cannula 2  # هتعمل gastric lavage  # هتدى activated charcoal لو أخد اكثر من 12 جم  # هتدي Acetyl cysteine :specific antidote  بيبقي very effective لو اديته في خلال 8 ساعات  جرعته : 150…",
+    "channel_url": "https://t.me/gpsocietypdf/416"
    }
   ]
  }
