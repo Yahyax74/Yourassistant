@@ -9374,20 +9374,45 @@ document.addEventListener("click",function(e){
 },true);
 
 /* ===== GPology library: drug names open their Rxology monograph ===== */
+var RXLBAD=/(?:^|\s)(?:adults?|children|child|infants?|once|twice|thrice|times|daily|dose|doses|maximum|max|tablets?|capsules?|caps|syrup|drops?|injection|inj|sachets?|supp|suppositor(?:y|ies)|per|kg|mg|mcg|ml|grams?|gm|hours?|days?|weeks?|months?|years?|above|below|less|more|than|or|and|with|before|after|meals?|every|each|up|to|of|the|a|an)(?=\s|$)/gi;
+function rxlNameCore(s){
+  return String(s||"").replace(/[\u00ae\u2122]/g," ").replace(/[\u0600-\u06FF]/g," ")
+    .replace(/[0-9.,;:\/\-–—()\[\]]+/g," ").replace(RXLBAD," ").replace(/\s+/g," ").trim();
+}
+function rxlNameOK(s){
+  var raw=String(s||"").trim();
+  if(!raw)return false;
+  if(/[:\u0600-\u06FF]/.test(raw))return false;
+  if(!/^[A-Za-z]/.test(raw))return false;
+  var c=rxlNameCore(raw);
+  return /^[A-Za-z]/.test(c)&&(c.match(/[A-Za-z]/g)||[]).length>=4;
+}
+function rxlBaseName(n){
+  var s=String(n||"").replace(/[\u00ae\u2122]/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/\s+[0-9][0-9.,\/\s]*(?:mg|mcg|g|ml|l|iu|unit|units|%|tab|tabs|caps|capsule|capsules|amp|amps|vial|vials|sachet|sachets|drop|drops|syrup|cream|ointment|supp|suppository)?\.?\s*$/i,"");
+  s=s.replace(/[.\s]+$/,"").trim();
+  var prev="";
+  while(prev!==s){prev=s;s=s.replace(/\s+(?:adults?|children|child|infants?|once|twice|thrice|times|daily|dose|doses|maximum|max|tablets?|capsules?|caps|syrup|drops?|injection|inj|sachets?|supp|per|kg|hours?|days?|weeks?|months?|years?|above|below|less|more|than|or|and|with|before|after|meals?|every|each)\s*$/i,"").replace(/[.\s]+$/,"").trim()}
+  return s;
+}
 function rxlBrandNames(){
   if(rxl.bnm)return rxl.bnm;
   var m={};
   function add(name,pid,title){
     var n=String(name||"").replace(/\s+/g," ").trim();
     if(n.length<4)return;
-    if(!/^[A-Za-z]/.test(n))return;
-    if((n.match(/[A-Za-z]/g)||[]).length<3)return;
+    if(!rxlNameOK(n))return;
     var k=n.toLowerCase();
     (m[k]=m[k]||[]).push({pid:String(pid),title:title||""});
   }
+  function addBase(name,pid,title){
+    var raw=String(name||"").replace(/\s+/g," ").trim();
+    var b=rxlBaseName(raw);
+    if(b&&b!==raw&&rxlNameOK(b))add(b,pid,title);
+  }
   ((rxl.data&&rxl.data.drugs)||[]).forEach(function(d){
-    add(d.g,d.id,d.g);
-    ((d.brands)||[]).forEach(function(b){((b.n)||[]).forEach(function(n){add(n,d.id,d.g)})});
+    add(d.g,d.id,d.g); addBase(d.g,d.id,d.g);
+    ((d.brands)||[]).forEach(function(b){((b.n)||[]).forEach(function(n){add(n,d.id,d.g);addBase(n,d.id,d.g)})});
   });
   Object.keys(m).forEach(function(k){
     var seen={},out=[];
@@ -9405,6 +9430,30 @@ function rxlBrandRe(){
   rxl.bre=new RegExp("(?<![A-Za-z])(" + esc2.join("|") + ")(?![A-Za-z])","gi");
   return rxl.bre;
 }
+function rxlPlainMap(html){
+  var h=String(html||""),plain="",map=[],i=0;
+  while(i<h.length){
+    var ch=h.charAt(i);
+    if(ch==="<"){
+      var gt=h.indexOf(">",i);
+      if(gt<0){for(var q=i;q<h.length;q++){plain+=h.charAt(q);map.push(q)}break}
+      var tag=h.slice(i,gt+1);
+      if(/^<\/?(?:p|div|br|td|th|tr|li|ul|ol|h[1-6]|blockquote|table|tbody)\b/i.test(tag)){plain+=" ";map.push(i)}
+      i=gt+1;continue;
+    }
+    plain+=ch;map.push(i);i++;
+  }
+  return {plain:plain,map:map};
+}
+function rxlSpanAt(html,a,b,tg){
+  var inner=String(html).slice(a,b);
+  if(tg.length>1){
+    var attr=tg.map(function(t){return t.pid+":monograph:"}).join("|");
+    var ttl=tg.map(function(t){return encodeURIComponent(t.title)}).join("|");
+    return '<button type="button" class="rxldrug" data-rxl="pick" data-v="'+esc(attr)+'" data-ttl="'+esc(ttl)+'">'+inner+'</button>';
+  }
+  return '<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(tg[0].pid)+'" data-tt="monograph" data-rc="">'+inner+'</button>';
+}
 function rxlBrandSpan(txt){
   var re=rxlBrandRe();if(!re)return null;
   var m=rxlBrandNames(),out=[],pos=0,hit;
@@ -9413,13 +9462,7 @@ function rxlBrandSpan(txt){
     var raw=hit[0],k=raw.toLowerCase(),tg=m[k];
     if(!tg||!tg.length)continue;
     if(hit.index>pos)out.push(txt.slice(pos,hit.index));
-    if(tg.length>1){
-      var attr=tg.map(function(t){return t.pid+":monograph:"}).join("|");
-      var ttl=tg.map(function(t){return encodeURIComponent(t.title)}).join("|");
-      out.push('<button type="button" class="rxldrug" data-rxl="pick" data-v="'+esc(attr)+'" data-ttl="'+esc(ttl)+'">'+raw+"</button>");
-    }else{
-      out.push('<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(tg[0].pid)+'" data-tt="monograph" data-rc="">'+raw+"</button>");
-    }
+    out.push(rxlSpanAt(txt,hit.index,hit.index+raw.length,tg));
     pos=hit.index+raw.length;
   }
   if(!out.length)return null;
@@ -9429,15 +9472,25 @@ function rxlBrandSpan(txt){
 function rxlGpHtml(html){
   var h=String(html||"");
   if(!h)return h;
-  var parts=h.split(/(<[^>]*>)/),out=[],i;
-  for(i=0;i<parts.length;i++){
-    var seg=parts[i];
-    if(seg.charAt(0)==="<"){out.push(seg);continue}
-    if(!seg.trim()){out.push(seg);continue}
-    var rep=rxlBrandSpan(seg);
-    out.push(rep===null?seg:rep);
+  var re=rxlBrandRe();if(!re)return h;
+  var names=rxlBrandNames(),pm=rxlPlainMap(h),plain=pm.plain,map=pm.map;
+  re.lastIndex=0;
+  var out="",pos=0,hit;
+  while((hit=re.exec(plain))){
+    var raw=hit[0],k=raw.toLowerCase(),tg=names[k];
+    if(!tg||!tg.length)continue;
+    var a=hit.index,b=a+raw.length;
+    var pv=a>0?plain.charAt(a-1):"",nx=b<plain.length?plain.charAt(b):"";
+    if(/[A-Za-z]/.test(pv)||/[A-Za-z]/.test(nx))continue;
+    var hs=map[a],he=map[b-1]+1;
+    if(hs<pos||he<=hs)continue;
+    out+=h.slice(pos,hs);
+    out+=rxlSpanAt(h,hs,he,tg);
+    pos=he;
   }
-  return out.join("");
+  if(!out)return h;
+  out+=h.slice(pos);
+  return out;
 }
 function rxlWrapLfmt(){
   if(typeof lfmt!=="function"||lfmt.__rxl)return;
@@ -10510,7 +10563,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.118";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.119";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
