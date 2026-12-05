@@ -1,0 +1,17 @@
+const puppeteer=require('puppeteer-core');const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT='/tmp/yl';const MIME={'.html':'text/html','.js':'text/javascript','.png':'image/png'};
+const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
+ fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end('x');return}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await new Promise(r=>srv.listen(8127,r));
+ const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage'],defaultViewport:{width:360,height:800}});
+ const p=await b.newPage();await p.goto('http://localhost:8127/index.html',{waitUntil:'domcontentloaded'});
+ await p.evaluate(()=>{localStorage.clear();localStorage.setItem('wardlog.mode','form')});
+ await p.reload({waitUntil:'domcontentloaded'});await sleep(800);
+ await p.click('nav [data-tab="add"]');await sleep(300);
+ await p.evaluate(()=>{const el=document.querySelector('[data-f="notes"]');el.focus();el.value='chest pain, rule out ACS';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
+ await sleep(200);await p.click('nav [data-tab="lib"]');await sleep(600);
+ await p.click('nav [data-tab="bk"]');await sleep(700);
+ await p.evaluate(()=>{const el=document.getElementById('draftlist');if(el)el.scrollIntoView({block:'center'})});await sleep(400);
+ await p.screenshot({path:'/tmp/yl/shots/S2-settings-drafts-card.png'});
+ await b.close();srv.close();process.exit(0)})();
