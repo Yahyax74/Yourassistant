@@ -9285,7 +9285,7 @@ function rxlHome(){
   h+='<div id="rxlres">'+(rxlHasQ()?rxlResults():"")+"</div>";
   if(!rxlHasQ()){
     h+=rxlStarRows();
-    h+='<div class="card"><h2>'+(kind==="drug"?"Monographs":(kind==="proto"?"Protocols":"Conditions"))+"</h2>"+(kind==="drug"?rxlDrugRows():(kind==="proto"?rxlProtoRows():rxlCondRows()))+"</div>";
+    h+='<div class="card" id="rxlbrw"><h2>'+(kind==="drug"?"Monographs":(kind==="proto"?"Protocols":"Conditions"))+"</h2>"+(kind==="drug"?rxlDrugRows():(kind==="proto"?rxlProtoRows():rxlCondRows()))+"</div>";
     if(rxl.sec==="DRUGS"){
       var prep=rxlPrepLinks();
       if(prep.length)h+='<div class="card"><h2>Also in this index</h2><p class="hint">Preparation lists that sit inside their own sections and are listed here in the index.</p>'+prep.map(function(p){
@@ -9333,6 +9333,8 @@ function rxlQInput(el){
   if(ch)ch.innerHTML=rxlChips();
   var box=document.getElementById("rxlres");
   if(box)box.innerHTML=rxlResults();
+  var bw=document.getElementById("rxlbrw");
+  if(bw)bw.style.display=rxlHasQ()?"none":"";
 }
 document.addEventListener("input",function(e){
   if(!e.target||e.target.id!=="rxlq")return;
@@ -10613,7 +10615,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.128";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.129";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
