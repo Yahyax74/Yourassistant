@@ -4084,11 +4084,13 @@ function cpLibByName(name){
   CP2.DX.forEach(function(d){if(lsq(d.name)===n)((CP2.LIB||{})[d.id]||[]).forEach(function(id){out.push(id)})});
   return out;
 }
-function cpReadBtn(ids){
-  if(!ids||!ids.length)return "";
-  var ok=ids.filter(function(i){try{return (LIB||[]).some(function(t){return t.id===i&&(((t.s||[]).length)||((t.intro||[]).length))})}catch(e){return false}});
-  if(!ok.length)return "";
-  return '<button type="button" class="btn s mini cpread" data-cpread="'+ok.join(",")+'"><i class=bk></i> Read'+(ok.length>1?" ("+ok.length+")":"")+'</button>';
+var UNL={"Malignant hyperthermia":401,"Atrial flutter":1067,"Functional dyspepsia":19,"Anaphylaxis":392,"Carbon monoxide poisoning":322,"Atrial fibrillation":1025,"Peptic ulcer disease":25,"Stroke":1089,"Cyanide poisoning":299};
+function cpReadBtn(ids,name){
+  var ok=(ids||[]).filter(function(i){try{return (LIB||[]).some(function(t){return t.id===i&&(((t.s||[]).length)||((t.intro||[]).length))})}catch(e){return false}});
+  var unid=(name&&typeof UNL!=="undefined"&&UNL[name])||0;
+  if(!ok.length&&!unid)return "";
+  var all=unid?ok.concat(["un:"+unid]):ok;
+  return '<button type="button" class="btn s mini cpread" data-cpread="'+all.join(",")+'"><i class=bk></i> Read'+(all.length>1?" ("+all.length+")":"")+'</button>';
 }
 function cpPmhG(g){return (CP2.PMH||[]).indexOf(g)>-1}
 function cpNumHTML(w){return (CP2.NUM||[]).filter(function(n){return n.where===w}).map(function(n){return '<div class="cpnum"><label>'+esc(n.label)+'</label><input type="'+(n.date?"date":"number")+'" inputmode="decimal" step="any" min="0" data-cpn="'+n.k+'" value="'+esc((draft.v||{})[n.k]||"")+'" placeholder="'+esc(n.ph||"")+'"></div>'}).join("")}
@@ -4236,7 +4238,7 @@ function cpRank(c){
 var CPCOM={common:"common",occasional:"less common",rare:"rare"};
 function cpDxRow(x,cant){
   var ml=x.m.slice(0,4).map(function(i){return i.charAt(0)==='F'&&CP2.RF[+i.slice(1)]?'red flag: '+CP2.RF[+i.slice(1)].label:(CPI[i]?CPI[i].label:i)}), more=x.m.length-ml.length;
-  return '<div class="dxr'+(cant?" cant":"")+'"><div class="dxn"><b>'+esc(x.d.name)+'</b>'+(x.d.critical?' <span class="pill red">can\'t miss</span>':'')+(x.d.commonness?' <small class="muted">'+esc(CPCOM[x.d.commonness]||x.d.commonness)+'</small>':'')+' '+cpReadBtn((CP2.LIB||{})[x.d.id])+cpCalcBtn(x.d.id,x.d.name)+cpRxBtn(x.d.id,x.d.name,x.d.critical)+'</div><div class="small muted">Matches: '+esc(ml.join(", "))+(more>0?" +"+more+" more":"")+'</div></div>';
+  return '<div class="dxr'+(cant?" cant":"")+'"><div class="dxn"><b>'+esc(x.d.name)+'</b>'+(x.d.critical?' <span class="pill red">can\'t miss</span>':'')+(x.d.commonness?' <small class="muted">'+esc(CPCOM[x.d.commonness]||x.d.commonness)+'</small>':'')+' '+cpReadBtn((CP2.LIB||{})[x.d.id],x.d.name)+cpCalcBtn(x.d.id,x.d.name)+cpRxBtn(x.d.id,x.d.name,x.d.critical)+'</div><div class="small muted">Matches: '+esc(ml.join(", "))+(more>0?" +"+more+" more":"")+'</div></div>';
 }
 function cpDdxRender(){
   var el=$("#cpddx"); if(!el)return;
@@ -6537,7 +6539,7 @@ document.addEventListener("click",function(e){
   if(d.cpuse!==undefined){var rk=cpRank(draft);cpDdxPick("",rk.top.map(function(x){return x.d.name}));return}
   if(d.cpl!==undefined){cpPlanTap(d.cpl);return}
   if(d.cpcalc!==undefined){cpCalcOpen(d.cpcalc,d.cpname||"");return}
-  if(d.cpread!==undefined){var ids=d.cpread.split(",");if(ids.length===1)openLib(ids[0],"add");else{var fb={dataset:{lib:d.cpread},getBoundingClientRect:function(){return el.getBoundingClientRect()}};libPick(fb)}return}
+  if(d.cpread!==undefined){if(d.cpread.indexOf("un:")===0){try{localStorage.setItem("wardlog.lib.active","un")}catch(x){}un.view="topic";un.id=parseInt(d.cpread.slice(3),10);un.path=[];setTab("lib");if(!un.data)unLoad();return}var ids=d.cpread.split(",");if(ids.length===1)openLib(ids[0],"add");else{var fb={dataset:{lib:d.cpread},getBoundingClientRect:function(){return el.getBoundingClientRect()}};libPick(fb)}return}
 });
 document.addEventListener("scroll",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("blk"))cpStrips()},true);
 document.addEventListener("input",function(e){
@@ -6852,7 +6854,7 @@ function renderLibGP(){
 var un={view:"home",path:[],id:null,q:"",scope:null,more:60,data:null,loading:false,err:"",bodies:{},tabs:null,pos:0};
 function unLS(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(x){return d}}
 function unSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}
-function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"?a:"gp"}catch(x){return "gp"}}
+function unActive(){try{var a=localStorage.getItem("wardlog.lib.active");return a==="un"||a==="mine"?a:"un"}catch(x){return "gp"}}
 function unBase(){var b="un/";try{b=localStorage.getItem("wardlog.un.base")||b}catch(x){}return /\/$/.test(b)?b:b+"/"}
 function unNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim()}
 function unGet(f){return fetch(unBase()+f).then(function(r){if(!r.ok)throw new Error(f);return r.text()})}
@@ -7008,7 +7010,7 @@ function unRender(){
   var v=$("#v-lib");if(!v)return;
   if(unActive()==="mine"){if(un.view==="mine"||un.view==="mineEdit")unMineView(v);else unMineHome(v);return}
   if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}
-  if(un.view==="topic"&&un.id!==null){unReader(v);return}
+  if(un.view==="topic"&&un.id!==null&&un.data){unReader(v);return}
   var h=unSwitch("un");
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
@@ -8473,7 +8475,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.39";(function(){
+<script>var APPV="2.16.40";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
