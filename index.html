@@ -8906,7 +8906,7 @@ function rxlWrapRxBtn(){
     if(h)return h;
     var has=false;
     try{
-      if(!rxl.data){rxlLoad(function(){try{if(typeof cpDdxRender==="function")cpDdxRender()}catch(x){};try{if(typeof cpRender==="function")cpRender()}catch(x){};try{if(typeof renderCase==="function")renderCase()}catch(x){}});return ""}
+      if(!rxl.data){rxlLoad(function(){try{cpSig.ddx=""}catch(x){};try{if(typeof cpDdxRender==="function")cpDdxRender()}catch(x){};try{if(typeof cpRender==="function")cpRender()}catch(x){};try{if(typeof renderCase==="function")renderCase()}catch(x){}});return ""}
       has=rxlDxPosts(rxlDxId(dxid)).length>0;
     }catch(x){}
     if(!has)return h;
@@ -8918,9 +8918,15 @@ rxlWrapRx();
 rxlWrapRxBtn();
 function rxlLoad(cb){
   if(rxl.data){if(cb)cb();return}
+  if(rxl.busy){if(cb)(rxl.q=rxl.q||[]).push(cb);return}
+  rxl.busy=1;
   var cached=rxlLS("wardlog.rx.cache",null);
-  if(cached&&cached.conditions){rxl.data=rxlAdapt(cached);if(cb)cb();rxlFetch(false);return}
+  if(cached&&cached.conditions){rxl.data=rxlAdapt(cached);rxl.busy=0;if(cb)cb();rxlFetch(false);return}
   rxlFetch(true,cb);
+}
+function rxlSettle(){
+  rxl.busy=0;var q=rxl.q||[];rxl.q=[];
+  q.forEach(function(f){try{f()}catch(e){}});
 }
 function rxlFetch(first,cb){
   rxl.err=null;
@@ -8933,9 +8939,10 @@ function rxlFetch(first,cb){
     if(!d||!d.conditions)throw new Error("shape");
     rxl.links=rxlLinkMap(lk);
     d=rxlAdapt(d);rxl.data=d;rxlApplyDx(res[3]);
+    rxlSettle();
     if(!first&&unActive()==="rx"&&rxl.view!=="cr"&&rxl.view!=="dr")rxlRender();
     if(first&&cb)cb();
-  }).catch(function(){rxl.err="load";if(first&&cb)cb();else if(unActive()==="rx")rxlRender()});
+  }).catch(function(){rxl.err="load";rxlSettle();if(first&&cb)cb();else if(unActive()==="rx")rxlRender()});
 }
 function rxlAll(){return (rxl.data&&rxl.data.conditions)||[]}
 function rxlDrugs(){return ((rxl.data&&rxl.data.drugs)||[]).filter(function(d){return d.st!=="queued"})}
@@ -10305,7 +10312,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.113";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.114";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
