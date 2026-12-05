@@ -82,10 +82,10 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
 .unsrow{display:flex;gap:8px;align-items:center}.unsrow input{flex:1;min-width:0;height:46px;border-radius:14px;font-size:16px}
 .unhist{flex:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
-.unh{font-size:22px;line-height:1.25;font-weight:700;margin:4px 0 2px}.unsub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.unhx{font-size:22px;line-height:1.25;font-weight:700;margin:4px 0 2px}.unsub{font-size:13px;color:var(--muted);margin:0 0 10px}
 .unsech{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}.unsech h2{font-size:17px;margin:0}
 .unct{font-size:13px;color:var(--muted)}
-.unlink{background:none;border:0;color:var(--acc);font-weight:600;font-size:14px;min-height:44px;padding:0 6px}
+.unlk{background:none;border:0;color:var(--acc);font-weight:600;font-size:14px;min-height:44px;padding:0 6px}
 .untiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .untile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ec,#0F766E);border-radius:14px;padding:10px 12px;min-height:84px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
 .untile b{font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -7202,7 +7202,7 @@ function unTopicList(nd){
   h+=unChips();
   if(hasKids&&f==="all"){
     var mode=unSortMode();
-    h+='<div class="unsortl"><button type="button" class="unlink" data-un="lsort" data-v="'+(mode==="az"?"use":"az")+'">Sort: '+(mode==="az"?"A-Z":"Most used")+'</button></div>';
+    h+='<div class="unsortl"><button type="button" class="unlk" data-un="lsort" data-v="'+(mode==="az"?"use":"az")+'">Sort: '+(mode==="az"?"A-Z":"Most used")+'</button></div>';
     h+='<div class="unrows'+(nd.ord.length>12?"":" sep")+'">'+unSecRows(nd)+'</div>';
   }
   var tp=f==="all"?nd.topics.slice():unAllTopics(nd).filter(unFilterOk);
@@ -7226,7 +7226,7 @@ function unHomeHtml(){
   keys.sort(function(a,b){var pa=pin.indexOf(a),pb=pin.indexOf(b);if(pa>-1||pb>-1){if(pa<0)return 1;if(pb<0)return -1;return pa-pb}return a.localeCompare(b)});
   var fav=unLS("wardlog.un.fav",[]).filter(function(f){return un.data.byId[f.id]}),h="";
   if(fav.length){
-    h+='<div class="unsech"><h2>Starred</h2>'+(fav.length>3?'<button type="button" class="unlink" data-un="panel" data-v="starred">All '+fav.length+'</button>':"")+'</div><div class="unstrip">'+fav.slice(0,10).map(function(f){var r=un.data.byId[f.id];return '<div class="unsc" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><b>'+esc(unPlain(r.title))+'</b><span>'+esc((r._p&&r._p[0])||"")+'</span></div>'}).join("")+'</div>';
+    h+='<div class="unsech"><h2>Starred</h2>'+(fav.length>3?'<button type="button" class="unlk" data-un="panel" data-v="starred">All '+fav.length+'</button>':"")+'</div><div class="unstrip">'+fav.slice(0,10).map(function(f){var r=un.data.byId[f.id];return '<div class="unsc" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><b>'+esc(unPlain(r.title))+'</b><span>'+esc((r._p&&r._p[0])||"")+'</span></div>'}).join("")+'</div>';
   }
   h+='<div class="unsech"><h2>Specialties</h2><span class="unct">'+keys.length+'</span></div><div class="untiles">'+keys.map(function(k){var c=nd.kids[k];return '<div class="untile" role="button" tabindex="0" data-un="open" data-v="'+esc(k)+'" data-ci="'+unCi(k)+'" aria-label="'+esc(k)+', '+c.cnt+(k==="Calculators"?" tools":" topics")+'"><b>'+esc(k)+'</b><span>'+c.cnt+(k==="Calculators"?" tools":" topics")+'</span></div>'}).join("")+'</div>';
   h+=unKeptLine();
@@ -7236,7 +7236,7 @@ function unPanelHtml(){
   var kind=un.panel,list=[],title="Recent";
   if(kind==="starred"){title="Starred";list=unLS("wardlog.un.fav",[]).map(function(f){return un.data.byId[f.id]}).filter(Boolean)}
   else list=unLS("wardlog.un.recent",[]).map(function(id){return un.data.byId[id]}).filter(Boolean);
-  var h='<div class="unsech"><button type="button" class="unlink" data-un="panel" data-v="">&lsaquo; Back</button><h2>'+title+'</h2>'+(kind!=="starred"&&list.length?'<button type="button" class="unlink" data-un="clrrec">Clear recent</button>':"<span></span>")+'</div>';
+  var h='<div class="unsech"><button type="button" class="unlk" data-un="panel" data-v="">&lsaquo; Back</button><h2>'+title+'</h2>'+(kind!=="starred"&&list.length?'<button type="button" class="unlk" data-un="clrrec">Clear recent</button>':"<span></span>")+'</div>';
   if(!list.length)return h+'<p class="hint">Nothing here yet.</p>';
   var sv=un.path;un.path=[];h+='<div class="unrows'+(list.length>12?"":" sep")+'">'+list.map(function(r){return unRowH(r)}).join("")+'</div>';un.path=sv;
   return h;
@@ -7276,7 +7276,7 @@ function unKeptFill(){
   unKAll().then(function(all){
     var n=all.length,sz=0;all.forEach(function(k){sz+=(k.size||0)});
     var off=un.data&&un.data.src==="kept";
-    el.innerHTML=n+' topic'+(n===1?"":"s")+' kept offline ('+unSizeTxt(sz)+')'+(n?' &middot; <button type="button" class="unlink" data-un="kclear">Clear</button>':'')+(off&&navigator.onLine?' <button type="button" class="unlink" data-un="kretry">Try again</button>':'');
+    el.innerHTML=n+' topic'+(n===1?"":"s")+' kept offline ('+unSizeTxt(sz)+')'+(n?' &middot; <button type="button" class="unlk" data-un="kclear">Clear</button>':'')+(off&&navigator.onLine?' <button type="button" class="unlink" data-un="kretry">Try again</button>':'');
   }).catch(function(){});
 }
 function unOffCard(){return unKeptLine()}
@@ -7607,7 +7607,7 @@ var h=unSwitch("un")+unTopNote();
   var nd=unNode(),inSp=un.path.length>0;
   unKRefresh();
   if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
-  if(inSp)h+='<h1 class="unh">'+esc(un.path[un.path.length-1])+'</h1><div class="unsub">'+nd.cnt+' topic'+(nd.cnt===1?"":"s")+'</div>';
+  if(inSp)h+='<h1 class="unhx">'+esc(un.path[un.path.length-1])+'</h1><div class="unsub">'+nd.cnt+' topic'+(nd.cnt===1?"":"s")+'</div>';
   h+='<div class="lbsearch unsrow"><input id="unq" type="search" aria-label="Search UptoNow" dir="auto" placeholder="'+esc(un.data.src==="kept"?"Search kept topics":(inSp?"Search "+un.path[un.path.length-1]:"Search all topics"))+'" value="'+esc(un.q)+'" autocomplete="off"><button type="button" class="unhist" data-un="panel" data-v="recent" aria-label="Recent topics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></div>';
   if(inSp&&un.q&&unNorm(un.q))h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">'+esc(un.path[0])+'</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">Whole library</button></div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
@@ -7968,7 +7968,7 @@ function unPartsList(){
   return (m.loaded||[]).map(function(n){return {n:n,dir:"p"+n}});
 }
 function unCrumbQ(){
-  if(un.q&&unNorm(un.q))return 'Results for &ldquo;'+esc(un.q)+'&rdquo; '+(un.scope&&un.path.length?'within '+esc(un.path[0])+' only':'across the whole library')+(un.path.length?' <button type="button" class="unlink" data-un="scope" data-v="'+(un.scope?"0":"1")+'">'+(un.scope?"Search whole library":"Search "+esc(un.path[0])+" only")+'</button>':"");
+  if(un.q&&unNorm(un.q))return 'Results for &ldquo;'+esc(un.q)+'&rdquo; '+(un.scope&&un.path.length?'within '+esc(un.path[0])+' only':'across the whole library')+(un.path.length?' <button type="button" class="unlk" data-un="scope" data-v="'+(un.scope?"0":"1")+'">'+(un.scope?"Search whole library":"Search "+esc(un.path[0])+" only")+'</button>':"");
   return unCrumb();
 }
 function unSxPartsLoad(){
@@ -9360,7 +9360,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.80";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.81";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
