@@ -9301,6 +9301,8 @@ document.addEventListener("input",function(e){
   if(box)box.innerHTML=rxlResults();
 },true);
 document.addEventListener("click",function(e){
+  var pk=document.getElementById("rxlpick");
+  if(pk&&!(e.target.closest&&e.target.closest("#rxlpick")))rxlPickClose();
   var t=e.target.closest&&e.target.closest("[data-rxl]");if(!t)return;
   var a=t.dataset.rxl,v=t.dataset.v;
   if(a!=="drug")rxl.fctx=null;
@@ -10403,7 +10405,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.115";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.116";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
