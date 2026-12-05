@@ -7026,6 +7026,7 @@ function unLoad(){
   un.loading=true;un.err="";
   unGetKey("meta","active").then(function(a){
     if(!a||!a.set||!a.info||!a.info.ok)throw new Error("noidb");
+    if(a.info.mode==="parts"&&(a.info.loaded||[]).length<(a.info.parts||0))throw new Error("partial");
     var ps=a.info.mode==="parts"?(a.info.loaded||[]).slice().sort(function(x,y){return x-y}):null;
     var getRows=ps?Promise.all(ps.map(function(n){return unGetKey("meta","ix_"+a.set+"_"+n)})).then(function(l){return [].concat.apply([],l.filter(Boolean))}):unGetKey("meta","index_"+a.set);
     return getRows.then(function(rows){if(!rows||!rows.length)throw new Error("noidb");un.data=unBuild(rows,a.info,"idb");un.data.set=a.set;un.loading=false;unRender()});
@@ -7039,6 +7040,18 @@ function unLoadFiles(){
     return Promise.all(ps.map(function(p){return unGet(p.index||((p.dir||("p"+p.n))+"/index.jsonl")).then(function(x){return [p.n,unJsonl(x)]})})).then(function(all){
       var rows=[];all.forEach(function(x){x[1].forEach(function(r){r.part=x[0];rows.push(r)})});
       un.data=unBuild(rows,man,"files");un.data.src="files";un.loading=false;if(!un.gen0||un.gen0===un.gen)unRender();
+    });
+  }).catch(function(){return unLoadSaved()});
+}
+function unLoadSaved(){
+  return unGetKey("meta","active").then(function(a){
+    if(!a||!a.set||!a.info||!a.info.ok)throw new Error("noidb");
+    var ps=a.info.mode==="parts"?(a.info.loaded||[]).slice().sort(function(x,y){return x-y}):null;
+    if(!ps||!ps.length)throw new Error("noidb");
+    return Promise.all(ps.map(function(n){return unGetKey("meta","ix_"+a.set+"_"+n)})).then(function(l){
+      var rows=[].concat.apply([],l.filter(Boolean));
+      if(!rows.length)throw new Error("noidb");
+      un.data=unBuild(rows,a.info,"idb");un.data.set=a.set;un.loading=false;if(!un.gen0||un.gen0===un.gen)unRender();
     });
   }).catch(function(){un.loading=false;un.err="empty";if(!un.gen0||un.gen0===un.gen)unRender()});
 }
@@ -8861,7 +8874,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.67";(function(){
+<script>var APPV="2.16.68";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
