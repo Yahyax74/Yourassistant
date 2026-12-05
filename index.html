@@ -8878,7 +8878,7 @@ function rxlSheetAdd(dxid,name){
   if(!rxl.data){rxlLoad(function(){rxlSheetAdd(dxid,name)});return}
   var list=rxlDxPosts(dxid);
   if(!list.length)return;
-  var h='<div class="lbl" style="margin-top:12px">GP Society</div>';
+  var h='<div class="lbl" style="margin-top:12px">Rxology</div>';
   list.forEach(function(e){
     h+='<div class="rxent rxlsrc"><b>'+esc(e.name)+"</b>";
     if((e.lines||[]).length)h+=e.lines.map(rxlLine).join("");
@@ -9154,7 +9154,7 @@ function rxlDrugHtml(d){
   h+='<div class="card"><h2>Brands by form</h2>'+(d.brands||[]).map(function(b){
     return '<div class="rxlform">'+esc(b.f||"")+'</div><div class="rxlbrands">'+esc((b.n||[]).join(" · "))+"</div>";
   }).join("")+"</div>";
-  if(d.dose)h+='<details class="card rxldet" open><summary>Dose text as written</summary>'+rxlBlockHtml(d.dose,d.id,null,"rxlverb")+"</details>";
+  if(d.dose)h+='<details class="card rxldet" open><summary>Dose text</summary>'+rxlBlockHtml(d.dose,d.id,null,"rxlverb")+"</details>";
   if(d.note)h+='<div class="card"><h2>Note</h2><div class="rxlverb">'+esc(d.note)+"</div></div>";
   return h+rxlNote();
 }
@@ -9253,7 +9253,7 @@ function rxlProtoRows(){
 }
 function rxlProtoHtml(p){
   return rxlBackBtn()+rxlCrumb([{t:"Protocols",v:"proto"},{t:p.title}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
-    '<div class="card"><h2>As written</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
+    '<div class="card"><h2>Full text</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlStarRows(){
   var list=rxlStars().map(function(k){
@@ -9272,7 +9272,7 @@ function rxlHome(){
     h+='<div class="card"><h2>'+(kind==="drug"?"Monographs":(kind==="proto"?"Protocols":"Conditions"))+"</h2>"+(kind==="drug"?rxlDrugRows():(kind==="proto"?rxlProtoRows():rxlCondRows()))+"</div>";
     if(rxl.sec==="DRUGS"){
       var prep=rxlPrepLinks();
-      if(prep.length)h+='<div class="card"><h2>Also in this index</h2><p class="hint">Preparation lists that sit inside their own sections and are listed here in the channel index.</p>'+prep.map(function(p){
+      if(prep.length)h+='<div class="card"><h2>Also in this index</h2><p class="hint">Preparation lists that sit inside their own sections and are listed here in the index.</p>'+prep.map(function(p){
         return '<button type="button" class="item rxlrow" data-rxl="openidx" data-v="'+esc(p.id)+'"><div class="dx">'+esc(p.title)+'</div><div class="note">'+esc(String(p.sec||""))+"</div></button>";
       }).join("")+"</div>";
     }
@@ -9292,7 +9292,7 @@ function rxlIndexPost(id){
   var p=(rxl.data.allIdx||rxl.data.index||[]).filter(function(x){return x.id===id})[0];
   if(!p)return rxlIndexHome();
   return rxlBackBtn()+rxlCrumb([{t:"Channel index"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
-    '<div class="card"><h2>As written</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
+    '<div class="card"><h2>Full text</h2>'+rxlBlockHtml(p.verb,p.id,null,"rxlverb")+"</div>"+rxlNote();
 }
 function rxlRender(){
   if(typeof rxl.q!=="string")rxl.q="";
@@ -10597,7 +10597,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.124";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.125";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
