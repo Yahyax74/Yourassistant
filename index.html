@@ -7323,12 +7323,69 @@ function unSxHtml(r){
 function unRunSearch(){
   var l=document.getElementById("unlist");if(!l||!un.data)return;
   if(!un.q||!unNorm(un.q)){l.innerHTML=unListHtml(unNode());return}
-  if(!(un.sx&&un.sx.tags)){l.innerHTML=unListHtml(unNode());return}
+  if(!(un.sx&&un.sx.tags)){unSxPartsSearch(l);return}
   var tk=(un._sk=(un._sk||0)+1);
   unSxQuery(un.q).then(function(r){
     if(tk!==un._sk)return;
     if(!r.terms.length){var res=unSearch(un.q,un.scope?un.path[0]:null);l.innerHTML='<p class="hint">'+res.length+' title match'+(res.length===1?"":"es")+'.</p>'+unRows(res,Math.max(50,un.more));return}
     un.sxTerms=r.terms;un.sxLast=r.ms;l.innerHTML=unSxHtml(r);
+  }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
+}
+
+function unSxPartsLoad(){
+  if(un.sxmap)return Promise.resolve(un.sxmap);
+  if(un.sxmapP)return un.sxmapP;
+  var ps=((un.data&&un.data.man&&un.data.man.parts)||[]);
+  un.sxmapP=Promise.all(ps.map(function(p){return unGz(p.dir+"/sx.jsonl.gz").catch(function(){return ""})})).then(function(txts){
+    var m=new Map();
+    txts.forEach(function(t){
+      t.split("\n").forEach(function(l){
+        if(!l)return;
+        var o;try{o=JSON.parse(l)}catch(e){return}
+        var e=m.get(o.w);if(!e){e={p:new Set(),t:new Set()};m.set(o.w,e)}
+        (o.p||[]).forEach(function(i){e.p.add(i)});
+        (o.t||[]).forEach(function(i){e.t.add(i)});
+      });
+    });
+    un.sxmap=m;return m;
+  });
+  return un.sxmapP;
+}
+function unSxPartsQuery(q){
+  return unSxPartsLoad().then(function(m){
+    var ws=unTokens(q),uniq=[];
+    ws.forEach(function(w){if(uniq.indexOf(w)<0)uniq.push(w)});
+    if(!uniq.length)return {rows:[],partial:false,terms:[]};
+    var sets=uniq.map(function(w){var e=m.get(w);return e?e.p:new Set()});
+    var and=new Set(sets[0]);
+    sets.slice(1).forEach(function(st){and=new Set(Array.from(and).filter(function(x){return st.has(x)}))});
+    var partial=false,ids=and;
+    if(!ids.size){partial=true;ids=new Set();sets.forEach(function(st){st.forEach(function(x){ids.add(x)})})}
+    var nq=unNorm(q),out=[];
+    ids.forEach(function(id){
+      var r=un.data.byId[id];if(!r)return;
+      var h=unNorm(r._h||""),score=0;
+      if(h===nq)score=100;else if(h.indexOf(nq)===0)score=80;
+      uniq.forEach(function(w){
+        var e=m.get(w);
+        if(e&&e.t.has(id))score+=20;
+        if(h.indexOf(w)>-1)score+=6;
+      });
+      out.push([score,id]);
+    });
+    out.sort(function(a,b){return b[0]-a[0]});
+    return {rows:out.map(function(x){return un.data.byId[x[1]]}),partial:partial,terms:uniq};
+  });
+}
+function unSxPartsSearch(l){
+  var tk=(un._sk=(un._sk||0)+1);
+  l.innerHTML='<p class="hint">Searching...</p>';
+  unSxPartsQuery(un.q).then(function(r){
+    if(tk!==un._sk)return;
+    if(!r.rows.length){l.innerHTML='<p class="hint">No topic has these words.</p>';return}
+    un.sxTerms=r.terms;
+    var head='<p class="hint">'+r.rows.length+' result'+(r.rows.length===1?"":"s")+(r.partial?' &middot; no topic has all of these; showing partial matches':'')+'</p>';
+    l.innerHTML=head+unRows(r.rows.slice(0,Math.max(50,un.more)));
   }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
 }
 /* ===== end search ===== */
@@ -8508,7 +8565,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.55";(function(){
+<script>var APPV="2.16.56";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
