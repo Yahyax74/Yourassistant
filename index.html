@@ -156,6 +156,17 @@ html[data-theme=dark] .rxldrug:active,html[data-theme=dark] .rxldrug.on{backgrou
 .rxlres .item{margin:0 0 8px}
 .rxlres .item:last-child{margin-bottom:0}
 .unsw button{font-size:12.5px;padding:0 2px;min-width:0;white-space:nowrap}
+.rxldx{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rxldxl{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rxldxb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;line-height:1.25;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 11px;min-height:36px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.rxldxb:active{background:rgba(15,118,110,.16)}
+html[data-theme=dark] .rxldxb:active{background:rgba(61,181,169,.22)}
+@media(prefers-color-scheme:dark){html[data-theme=auto] .rxldxb:active{background:rgba(61,181,169,.22)}}
+.rxldxn{font-size:13.5px;line-height:1.3;color:var(--ink);border:1px dashed var(--line);border-radius:999px;padding:8px 11px;max-width:100%;overflow-wrap:anywhere}
+.rxldxm{font-size:11px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);font-weight:400}
+.rxlftop{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:12px 13px}
+.rxlfl{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rxlfb{font-size:17px;font-weight:700;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 .unsw{display:flex;gap:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}
 .unsw button{flex:1;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;min-height:44px;color:var(--muted);font-weight:600}
 .unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
@@ -8670,7 +8681,7 @@ function lbRecentPush(id){
 }
 
 /* ===== Rxology library (rxl* names, wardlog.rx.* storage, data from rx/rx.json) ===== */
-var rxl={view:"cond",id:null,q:"",data:null,err:null,sec:null,sub:null,secmap:null,links:null,back:null};
+var rxl={view:"cond",id:null,q:"",data:null,err:null,sec:null,sub:null,secmap:null,links:null,back:null,fctx:null,dxByPost:{}};
 function rxlLS(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(x){return d}}
 function rxlSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}
 function rxlStars(){var a=rxlLS("wardlog.rx.star",[]);return Array.isArray(a)?a:[]}
@@ -8696,7 +8707,7 @@ function rxlAdapt(d){
       if(p.status==="queued"){g.st="queued";if(p.status_reason)g.why=p.status_reason}
       else if(p.status==="inferred-form"&&g.st!=="queued"){g.st="inferred";g.inferred=p.form||""}
     });
-    var e={id:String(c.post_id),name:c.title||"",link:(c.app_mapping==="mapped")?"dx":"",
+    var e={id:String(c.post_id),name:c.title||"",link:(c.app_mapping==="mapped")?"dx":"",dx:(c.app_diagnoses||[]).map(function(a){return {k:a.key,n:a.app_name||"",m:a.match||""}}),clinical:true,
       instr:(c.post_instructions||[]).slice(0),notes:c.post_notes||"",verb:c.post_text_verbatim||"",
       unparsed:!!c.post_notes_have_drugs_or_doses_unparsed,proto:null,
       lines:order2.map(function(k){return by[k]}),blocks:[]};
@@ -8709,7 +8720,7 @@ function rxlAdapt(d){
     var hit=byTitle[k];
     if(hit){hit.blocks.push({kind:"proto",id:p.id,title:nm,verb:p.verb});hit.blocks.sort(function(a,b){return Number(a.id)-Number(b.id)})}
     else{
-      var e={id:String(x.post_id),name:nm,link:DX8[k]?"dx":"",instr:[],notes:"",verb:"",unparsed:false,proto:null,
+      var e={id:String(x.post_id),name:nm,link:DX8[k]?"dx":"",dx:[],clinical:false,instr:[],notes:"",verb:"",unparsed:false,proto:null,
         lines:[],blocks:[{kind:"proto",id:p.id,title:nm,verb:p.verb}]};
       byTitle[k]=e;order.push(e);
     }
@@ -8758,21 +8769,83 @@ function rxlLinkMap(lk){
   (rows||[]).forEach(function(r){if(r&&r.record_id)m[r.record_id]=r});
   return m;
 }
+function rxlDxRes(k){
+  try{
+    if(typeof DXM!=="undefined"&&DXM[k]&&((DXM[k][0]||[]).length||(DXM[k][1]||[]).length))return k;
+    var slug=String(k||"").replace(/^cq\d+_/,"");
+    if(typeof DXM!=="undefined"&&DXM[slug]&&((DXM[slug][0]||[]).length||(DXM[slug][1]||[]).length))return slug;
+    if(typeof DXK!=="undefined"&&DXK[slug]){
+      var c=DXK[slug]||[];
+      for(var i=0;i<c.length;i++){var kk=c[i][0];if(DXM[kk]&&((DXM[kk][0]||[]).length||(DXM[kk][1]||[]).length))return kk}
+    }
+  }catch(x){}
+  return "";
+}
+function rxlApplyDx(pd){
+  rxl.dxByPost={};
+  if(!pd||!rxl.data)return;
+  function rows(x){
+    var o=[];((x&&x.app_keys)||[]).forEach(function(k,i){
+      var m=(x.match_level==="same_as_post_402")?"exact":(x.match_level||"");
+      o.push({k:k,n:(x.app_names||[])[i]||"",m:m});
+    });
+    return o;
+  }
+  ((pd.protocol_posts)||[]).forEach(function(x){
+    rxl.dxByPost[String(x.post_id)]={rows:rows(x),clinical:!!x.clinical_topic};
+  });
+  ((pd.part_a_unmatched_review)||[]).forEach(function(x){
+    if(!((x.app_keys||[]).length))return;
+    var cur=rxl.dxByPost[String(x.post_id)]||{rows:[],clinical:true};
+    cur.rows=cur.rows.concat(rows(x));rxl.dxByPost[String(x.post_id)]=cur;
+  });
+  (rxl.data.conditions||[]).forEach(function(e){
+    var hit=rxl.dxByPost[e.id],own=(e.dx||[]).slice(0);
+    if(hit){
+      if(hit.clinical)e.clinical=true;
+      hit.rows.forEach(function(d){if(!own.some(function(o){return o.k===d.k}))own.push(d)});
+    }
+    e.dx=own;
+    if(own.length)e.link="dx";
+  });
+}
+function rxlDxRow(e){
+  var own=(e&&e.dx)||[];
+  if(!own.length)return "";
+  var h='<div class="rxldx"><span class="rxldxl">Diagnosis</span>';
+  own.forEach(function(d){
+    var lab=d.n||d.k,t=rxlDxRes(d.k),tag=(d.m&&d.m!=="exact")?'<span class="rxldxm">'+esc(d.m)+"</span>":"";
+    h+=t?('<button type="button" class="rxldxb" data-rxl="dx" data-v="'+esc(t)+'" data-n="'+esc(lab)+'">'+esc(lab)+tag+"</button>"):('<span class="rxldxn">'+esc(lab)+tag+"</span>");
+  });
+  return h+"</div>";
+}
+function rxlFormTop(pid){
+  var f=rxl.fctx;if(!f||String(f.pid)!==String(pid))return "";
+  return '<div class="card rxlftop"><span class="rxlfl">Form in this line</span><span class="rxlfb">'+esc(f.form||"not stated")+"</span></div>";
+}
+function rxlPostKind(pid){
+  var k=String(pid);
+  if(((rxl.data&&rxl.data.allIdx)||[]).some(function(x){return x.id===k}))return "ir";
+  if(((rxl.data&&rxl.data.protocols)||[]).some(function(x){return x.id===k}))return "pr";
+  return "";
+}
 function rxlSegs(line){
   var spans=[];
   ((line&&line.recs)||[]).forEach(function(rid){
     var L=rxl.links&&rxl.links[rid];
     if(!L||L.link_status!=="linked"||!L.span||L.span.source_field!=="source_line")return;
     var t=(L.targets||[])[0];
-    if(!t||!t.drug_post_id)return;
-    spans.push({s:L.span.start,e:L.span.end,pid:String(t.drug_post_id)});
+    if(!t)return;
+    var pid=String(t.target_post_id||t.drug_post_id||"");
+    if(!pid)return;
+    spans.push({s:L.span.start,e:L.span.end,pid:pid,tt:t.target_type||"monograph",rc:t.route_check||""});
   });
   spans.sort(function(a,b){return a.s-b.s});
   var src=line.src,out=[],pos=0;
   spans.forEach(function(sp){
     if(sp.s<pos||sp.e<=sp.s||sp.e>src.length)return;
     if(sp.s>pos)out.push({t:src.slice(pos,sp.s)});
-    out.push({t:src.slice(sp.s,sp.e),pid:sp.pid});pos=sp.e;
+    out.push({t:src.slice(sp.s,sp.e),pid:sp.pid,tt:sp.tt,rc:sp.rc});pos=sp.e;
   });
   if(pos<src.length)out.push({t:src.slice(pos)});
   return out.length?out:[{t:src}];
@@ -8787,12 +8860,13 @@ function rxlFetch(first,cb){
   rxl.err=null;
   var lp=fetch(rxlBase()+"drug_links.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   var sp=fetch(rxlBase()+"sections.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-  Promise.all([fetch(rxlBase()+"rx.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}),lp,sp]).then(function(res){
+  var pp=fetch(rxlBase()+"protocol_dx.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  Promise.all([fetch(rxlBase()+"rx.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}),lp,sp,pp]).then(function(res){
     var d=res[0],lk=res[1],sc=res[2];
     rxl.secmap=rxlSecMap(sc);
     if(!d||!d.conditions)throw new Error("shape");
     rxl.links=rxlLinkMap(lk);
-    d=rxlAdapt(d);rxl.data=d;
+    d=rxlAdapt(d);rxl.data=d;rxlApplyDx(res[3]);
     if(!first&&unActive()==="rx"&&rxl.view!=="cr"&&rxl.view!=="dr")rxlRender();
     if(first&&cb)cb();
   }).catch(function(){rxl.err="load";if(first&&cb)cb();else if(unActive()==="rx")rxlRender()});
@@ -8836,7 +8910,7 @@ function rxlLine(l){
   if(l.st==="queued")chip='<span class="rxlchip">as written</span>';
   else if(l.st==="inferred")chip='<span class="rxlchip rxlchipn">form inferred'+(l.inferred?": "+esc(l.inferred):"")+"</span>";
   var srcHtml=rxlSegs(l).map(function(sg){
-    return sg.pid?'<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(sg.pid)+'">'+esc(sg.t)+"</button>":esc(sg.t);
+    return sg.pid?'<button type="button" class="rxldrug" data-rxl="drug" data-v="'+esc(sg.pid)+'" data-tt="'+esc(sg.tt)+'" data-rc="'+esc(sg.rc)+'" data-f="'+esc(((l.forms||[])[0])||"")+'">'+esc(sg.t)+"</button>":esc(sg.t);
   }).join("");
   var h='<div class="card rxlline"><div class="rxlsrc" dir="auto">'+srcHtml+"</div>";
   l.ar.forEach(function(a){h+='<div class="rxlar" dir="rtl" lang="ar">'+esc(a)+"</div>"});
@@ -8847,8 +8921,10 @@ function rxlCondHtml(c){
   var un=rxlUnv(c);
   var h=rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}])+'<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(c.name)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("c:"+c.id)+"</div>";
   var hcount=c.lines.length?(c.lines.length+" lines"+(un?" &middot; "+un+" as written":"")):"Protocol";
-  h+='<p class="hint">'+hcount+(c.link!=="dx"?' &middot; <span class="rxlchip rxlchipn">no diagnosis link</span>':"")+"</p>";
-  if(c.link!=="dx")h+='<p class="hint">The app has no diagnosis for this condition yet, so the channel title is used as its label.</p>';
+  var nolink=(c.link!=="dx"&&c.clinical!==false);
+  h+='<p class="hint">'+hcount+(nolink?' &middot; <span class="rxlchip rxlchipn">no diagnosis link</span>':"")+"</p>";
+  h+=rxlDxRow(c);
+  if(nolink)h+='<p class="hint">The app has no diagnosis for this '+((c.lines&&c.lines.length)?"condition":"topic")+' yet, so the channel title is used as its label.</p>';
   h+="</div>";
   var blk=(c.blocks&&c.blocks.length)?c.blocks:[{kind:"cond",id:c.id}];
   blk.forEach(function(b){
@@ -8867,7 +8943,7 @@ function rxlDrugHtml(d){
   else trail.push({t:"Drugs",v:"drug"});
   trail.push({t:d.g});
   var h=rxlCrumb(trail)+'<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(d.g)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("d:"+d.id)+"</div>";
-  h+='<p class="hint">'+rxlBrands(d)+" brands &middot; "+(d.brands||[]).length+" forms</p></div>";
+  h+='<p class="hint">'+rxlBrands(d)+" brands &middot; "+(d.brands||[]).length+" forms</p></div>"+rxlFormTop(d.id);
   h+='<div class="card"><h2>Brands by form</h2>'+(d.brands||[]).map(function(b){
     return '<div class="rxlform">'+esc(b.f||"")+'</div><div class="rxlbrands">'+esc((b.n||[]).join(" · "))+"</div>";
   }).join("")+"</div>";
@@ -8920,7 +8996,7 @@ function rxlSeg(){
 }
 function rxlSearchBox(){
   var lines=0;rxlAll().forEach(function(c){lines+=c.lines.length});
-  return '<div class="card rxlsearch"><input id="rxlq" type="search" dir="auto" autocomplete="off" placeholder="Search conditions and drugs" value="'+esc(rxl.q)+'"><p class="hint">'+rxlAll().length+" conditions &middot; "+lines+" lines &middot; "+rxlDrugs().length+" monographs</p></div>";
+  return '<div class="card rxlsearch"><input id="rxlq" type="search" dir="auto" autocomplete="off" placeholder="Search conditions and drugs" value="'+esc(rxl.q)+'"><p class="hint">'+rxlAll().length+" topics &middot; "+lines+" lines &middot; "+rxlDrugs().length+" monographs</p></div>";
 }
 function rxlCondNames(c){
   var names=[];
@@ -8931,7 +9007,7 @@ function rxlCondNames(c){
 }
 function rxlCondRows(){
   return (rxl.data.conditions||[]).filter(function(c){return !rxl.sec||rxlSecOf(c.id)===rxl.sec}).map(function(c){
-    var tail=(c.lines.length?c.lines.length+" lines":"Protocol")+(c.link!=="dx"?" &middot; no diagnosis link":"")+(rxl.sec?"":" &middot; "+esc(rxlSecOf(c.id)));
+    var tail=(c.lines.length?c.lines.length+" lines":"Protocol")+((c.link!=="dx"&&c.clinical!==false)?" &middot; no diagnosis link":"")+(rxl.sec?"":" &middot; "+esc(rxlSecOf(c.id)));
     return '<button type="button" class="item rxlrow" data-rxl="open" data-v="c:'+esc(c.id)+'"><div class="dx">'+esc(c.name)+'</div>'+rxlCondNames(c)+'<div class="note rxlmeta">'+tail+"</div></button>";
   }).join("");
 }
@@ -8956,7 +9032,7 @@ function rxlProtoRows(){
   }).join("");
 }
 function rxlProtoHtml(p){
-  return rxlCrumb([{t:"Protocols",v:"proto"},{t:p.title}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+
+  return rxlCrumb([{t:"Protocols",v:"proto"},{t:p.title}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
     '<div class="card"><h2>As written</h2><div class="rxlverb">'+esc(p.verb)+"</div></div>"+rxlNote();
 }
 function rxlStarRows(){
@@ -8995,7 +9071,7 @@ function rxlIndexHome(){
 function rxlIndexPost(id){
   var p=(rxl.data.allIdx||rxl.data.index||[]).filter(function(x){return x.id===id})[0];
   if(!p)return rxlIndexHome();
-  return rxlCrumb([{t:"Channel index"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+
+  return rxlCrumb([{t:"Channel index"}])+'<div class="card rxlchead"><h1 class="rxlh1">'+esc(p.title)+"</h1></div>"+rxlFormTop(p.id)+
     '<div class="card"><h2>As written</h2><div class="rxlverb">'+esc(p.verb)+"</div></div>"+rxlNote();
 }
 function rxlRender(){
@@ -9021,17 +9097,24 @@ document.addEventListener("input",function(e){
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-rxl]");if(!t)return;
   var a=t.dataset.rxl,v=t.dataset.v;
+  if(a!=="drug")rxl.fctx=null;
   if(a==="home"){rxl.view="cond";rxl.q="";rxlRender();window.scrollTo(0,0);return}
   if(a==="go"){rxl.view=v;rxl.sub=null;rxlRender();window.scrollTo(0,0);return}
   if(a==="sec"){rxl.sec=v||null;rxl.sub=null;rxlRender();return}
   if(a==="sub"){rxl.sub=v||null;rxlRender();return}
   if(a==="open"){var p=String(v).split(":");rxl.view=p[0]==="c"?"cr":"dr";rxl.id=p[1];rxlRender();window.scrollTo(0,0);return}
-  if(a==="back"){rxl.view=rxl.view==="cr"?"cond":(rxl.view==="pr"?"proto":(rxl.view==="ir"?"idx":((rxl.back&&rxl.back.view==="cr")?"cr":"drug")));if(rxl.view==="cr"&&rxl.back)rxl.id=rxl.back.id;rxlRender();window.scrollTo(0,0);return}
+  if(a==="back"){if(rxl.back&&rxl.back.view){rxl.view=rxl.back.view;rxl.id=rxl.back.id;rxl.back=null}else{rxl.view=rxl.view==="cr"?"cond":(rxl.view==="pr"?"proto":(rxl.view==="ir"?"idx":"drug"));rxl.id=null}rxl.fctx=null;rxlRender();window.scrollTo(0,0);return}
   if(a==="star"){if(rxlStarToggle(v))toast("Starred in Rxology");rxlRender();return}
+  if(a==="dx"){
+    var dn=t.dataset.n||"";
+    try{if(typeof dxReadSheet==="function")dxReadSheet(v,dn)}catch(x){}
+    return}
   if(a==="drug"){
     var el=t;try{el.setAttribute("aria-busy","true");el.classList.add("on")}catch(x){}
-    var pid=v,tgt=rxlDrug(pid);
-    setTimeout(function(){rxl.back={view:rxl.view,id:rxl.id};rxl.view="dr";rxl.id=pid;rxlRender();window.scrollTo(0,0);if(!tgt)toast("That monograph is not in Rxology")},0);
+    var pid=v,tt=t.dataset.tt||"monograph",rc=t.dataset.rc||"",fm=t.dataset.f||"";
+    var isList=(tt==="list"),kind=isList?rxlPostKind(pid):"dr",tgt=isList?kind:rxlDrug(pid);
+    rxl.fctx=(rc&&rc!=="ok"&&rc!=="n/a")?{pid:pid,form:fm,rc:rc}:null;
+    setTimeout(function(){rxl.back={view:rxl.view,id:rxl.id};rxl.view=kind||"dr";rxl.id=pid;rxlRender();window.scrollTo(0,0);if(!tgt)toast(isList?"That post is not in Rxology":"That monograph is not in Rxology")},0);
     return}
   if(a==="openp"){rxl.view="pr";rxl.id=v;rxlRender();window.scrollTo(0,0);return}
   if(a==="idx"){rxl.view="idx";rxlRender();window.scrollTo(0,0);return}
@@ -10093,7 +10176,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.108";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.109";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
