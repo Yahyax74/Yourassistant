@@ -5323,6 +5323,17 @@ function refreshAdd(){updSum();updBadges();libBtns()}
 /* ---------- Arabic and mixed text: let each field pick its own direction ---------- */
 function applyDir(root){
   root.querySelectorAll('input[type="text"],input[type="search"],input:not([type]),textarea').forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
+  root.querySelectorAll("p,li,td,th,blockquote,dd,dt,h1,h2,h3,h4,h5,h6").forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
+  root.querySelectorAll("div,section,span").forEach(function(e){
+    if(e.hasAttribute("dir"))return;
+    var t="",c=e.childNodes;
+    for(var i=0;i<c.length;i++)if(c[i].nodeType===3)t+=c[i].nodeValue;
+    if(t.replace(/\s+/g,"").length>=3)e.setAttribute("dir","auto");
+  });
+  root.querySelectorAll("button,a,label,small,b,strong,span,i,em").forEach(function(e){
+    if(e.hasAttribute("dir"))return;
+    if(/[؀-ۿ]/.test(e.textContent||""))e.setAttribute("dir","auto");
+  });
 }
 
 /* ---- floating summary control (spec 8) ---- */
@@ -8765,7 +8776,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.63";(function(){
+<script>var APPV="2.16.64";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
