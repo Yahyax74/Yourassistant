@@ -7129,10 +7129,22 @@ function unReader(v){
     if(un.hlq&&un.hlq.length){var hq=un.hlq;un.hlq=null;var fb=document.getElementById("unfind"),fi=document.getElementById("unfq");if(fb)fb.classList.remove("hide");if(fi)fi.value=hq.join(" ");unFindRun(hq)}
   });
 }
+function unListKey(){var q=un.q?unNorm(un.q):"";return q?("q:"+q):("p:"+(un.path||[]).join("/"))}
+function unListRestore(){
+  if(un.view!=="home")return;
+  var l=unLS("wardlog.un.lpos",{})[unListKey()];
+  if(l)setTimeout(function(){window.scrollTo(0,l)},0);
+}
 function unSavePos(){
-  if(un.view!=="topic"||un.id===null)return;
-  var p=unLS("wardlog.un.pos",{}),k=Object.keys(p);p[un.id]=Math.round(window.scrollY);k=Object.keys(p);
-  while(k.length>200){delete p[k.shift()]}unSet("wardlog.un.pos",p);
+  if(un.view==="topic"&&un.id!==null){
+    var p=unLS("wardlog.un.pos",{}),k=Object.keys(p);p[un.id]=Math.round(window.scrollY);k=Object.keys(p);
+    while(k.length>200){delete p[k.shift()]}unSet("wardlog.un.pos",p);return;
+  }
+  if(un.view==="home"){
+    var l=unLS("wardlog.un.lpos",{}),lk=unListKey();
+    if(window.scrollY>0)l[lk]=Math.round(window.scrollY);else delete l[lk];
+    unSet("wardlog.un.lpos",l);
+  }
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
@@ -7142,14 +7154,14 @@ document.addEventListener("click",function(e){
   if(a==="sxbuild"){unSxBuild();return}
   if(!un.data)return;
   if(a==="open"){un.path.push(v);un.q="";un.more=60;un.scope=null;unRender();window.scrollTo(0,0)}
-  else if(a==="go"){un.view="home";un.id=null;un.path=v===""?[]:un.path.slice(0,parseInt(v,10)+1);un.q="";un.more=60;unRender();window.scrollTo(0,0)}
-  else if(a==="topic"){un.hlq=t.dataset.hl&&un.sxTerms?un.sxTerms.slice():null;var id=isNaN(Number(v))?v:Number(v),r=un.data.byId[id];if(!r)return;un.id=id;un.view="topic";if(!un.path.length||un.q)un.path=r._p.slice();
+  else if(a==="go"){un.view="home";un.id=null;un.path=v===""?[]:un.path.slice(0,parseInt(v,10)+1);un.q="";un.more=60;unRender();unListRestore()}
+  else if(a==="topic"){unSavePos();un.hlq=t.dataset.hl&&un.sxTerms?un.sxTerms.slice():null;var id=isNaN(Number(v))?v:Number(v),r=un.data.byId[id];if(!r)return;un.id=id;un.view="topic";if(!un.path.length||un.q)un.path=r._p.slice();
     var rec=unLS("wardlog.un.recent",[]).filter(function(x){return x!==id});rec.unshift(id);unSet("wardlog.un.recent",rec.slice(0,30));unRender()}
-  else if(a==="back"){unSavePos();un.view="home";un.id=null;unRender()}
+  else if(a==="back"){unSavePos();un.view="home";un.id=null;unRender();unListRestore()}
   else if(a==="more"){un.more+=60;var l=$("#unl"+"ist");if(l)l.innerHTML=unListHtml(unNode())}
   else if(a==="scope"){un.scope=v==="1"?un.path[0]:null;var l2=$("#unlist");if(l2)l2.innerHTML=unListHtml(unNode());unRender()}
   else if(a==="clrrec"){unSet("wardlog.un.recent",[]);unRender()}
-  else if(a==="fav"){var f=unLS("wardlog.un.fav",[]),i=f.findIndex(function(x){return x.id===un.id});if(i>-1)f.splice(i,1);else f.unshift({id:un.id,t:un.data.byId[un.id].title,ts:Date.now()});unSet("wardlog.un.fav",f);un.view="topic";unRender()}
+  else if(a==="fav"){var f=unLS("wardlog.un.fav",[]),i=f.findIndex(function(x){return x.id===un.id});if(i>-1)f.splice(i,1);else f.unshift({id:un.id,t:un.data.byId[un.id].title,ts:Date.now()});unSet("wardlog.un.fav",f);unSavePos();un.view="topic";unRender()}
   else if(a==="reset"){
     if(!cfm("unreset","Remove UptoNow data?","This deletes the UptoNow data stored on this phone. GPology and your cases are not touched. You can import the file again.","Remove",function(){t.click()}))return;
     unReset();
@@ -8496,7 +8508,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.52";(function(){
+<script>var APPV="2.16.55";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
