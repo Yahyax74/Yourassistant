@@ -68,6 +68,11 @@ html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAE
 .utoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 14px;border-radius:10px;font-size:14px}
 .utoast button{border:0;background:transparent;color:var(--bg);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer}
 .fu .xbtn{min-width:44px;min-height:44px}
+.fu .librd{margin-left:6px;flex:none}
+.skl{height:14px;border-radius:7px;background:var(--chip);margin:10px 0;animation:sklp 1.2s ease-in-out infinite}.skl.s2{width:60%}
+@keyframes sklp{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skl{animation:none}}
+#boot{position:fixed;inset:0;z-index:99999;background:#0F766E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 20px system-ui,sans-serif;gap:8px}#boot small{font:400 14px system-ui,sans-serif;opacity:.85}
 
 .unsw{margin:0 0 10px}.unsw button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.15);font-weight:700}
 .uncrumb{font-size:12px;margin:0 0 8px;color:var(--mut,#777)}.unc{background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-decoration:underline}
@@ -168,6 +173,7 @@ body.lkon>*:not(#lkshade){visibility:hidden}
 .rxchk{color:#2e7d32;font-weight:700}
 .rxpg{font-size:11px;margin-top:2px}
 </style></head><body>
+<div id="boot" role="status" aria-live="polite">YourLog<small>Loading...</small></div>
 <title>YourLog</title><meta name="theme-color" content="#0F766E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YourLog"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
@@ -3298,7 +3304,7 @@ function renderToday0(){
   h+='<div class="card"><h2>Open cases</h2>'+(open.length?open.sort(function(a,b){return a.date<b.date?-1:1}).map(function(c){
     var age=daysBetween(c.date,td);
     return '<div class="trow"><div class="tx"><b>'+esc(caseLabel(c))+'</b><small>'+(c.dx?esc(c.dx)+" · ":"")+(age>0?"day "+(age+1):"seen today")+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(c.id)+'">Open</button></div>'}).join(""):'<div class="emptyt">No open cases. Cases you mark Open appear here so nothing is forgotten.</div>')+'</div>';
-  if(reads.length)h+='<div class="card"><h2>Reading list</h2>'+reads.slice(0,8).map(function(x){return '<div class="trow"><div class="tx"><b>'+esc(x.r.t)+'</b><small>'+esc(caseLabel(x.c))+'</small></div></div>'}).join("")+(reads.length>8?'<div class="small muted">+'+(reads.length-8)+' more in Log</div>':'')+'</div>';
+  if(reads.length)h+='<div class="card"><h2>Reading list</h2>'+reads.slice(0,8).map(function(x){return '<div class="trow"><button class="bx2" data-rdmd="'+esc(x.c.id)+'|'+x.i+'" aria-label="Mark done"></button><div class="tx"><b>'+esc(x.r.t)+'</b><small>'+esc(caseLabel(x.c))+'</small></div><button class="open2" data-rdopen="'+esc(x.r.t)+'">Read</button></div>'}).join("")+(reads.length>8?'<div class="small muted">+'+(reads.length-8)+' more in Log</div>':'')+'</div>';
   $("#v-today").innerHTML=h;
 }
 /* coach */
@@ -5259,7 +5265,7 @@ function lpHTML(){
 function renderRD(){
   var el=$("#rdlist"); if(!el)return;
   el.innerHTML=draft.rd.length?draft.rd.map(function(r,i){
-    return '<div class="fu"><button type="button" class="gi'+(r.done?" on":"")+'" data-rdt="'+i+'"><span class="bx"></span><span class="gt">'+esc(r.t)+'</span></button><button type="button" class="xbtn" data-rddel="'+i+'" aria-label="Delete">&#10005;</button></div>';
+    return '<div class="fu"><button type="button" class="gi'+(r.done?" on":"")+'" data-rdt="'+i+'"><span class="bx"></span><span class="gt">'+esc(r.t)+'</span></button><button type="button" class="btn mini librd" data-rdopen="'+esc(r.t)+'"><i class=bk></i> Read</button><button type="button" class="xbtn" data-rddel="'+i+'" aria-label="Delete">&#10005;</button></div>';
   }).join(""):'<div class="small muted">Nothing yet.</div>';
 }
 function syncRD(){
@@ -5290,7 +5296,7 @@ function readCard(){
   un.sort(function(a,b){return a.c.date<b.c.date?1:-1});
   function row(o){
     var c=o.c, lab=[c.tag,fmtDate(c.date),ccLabel(c)||c.dx].filter(Boolean).join(" · ");
-    return '<div class="fu"><button type="button" class="gi'+(o.r.done?" on":"")+'" data-rdg="'+esc(c.id)+'|'+o.i+'"><span class="bx"></span><span class="gt">'+esc(o.r.t)+'<small>'+esc(lab)+'</small></span></button></div>';
+    return '<div class="fu"><button type="button" class="gi'+(o.r.done?" on":"")+'" data-rdg="'+esc(c.id)+'|'+o.i+'"><span class="bx"></span><span class="gt">'+esc(o.r.t)+'<small>'+esc(lab)+'</small></span></button><button type="button" class="btn mini librd" data-rdopen="'+esc(o.r.t)+'"><i class=bk></i> Read</button></div>';
   }
   var h='<div class="card t-lp"><h2>To read <span class="x">'+un.length+' left</span></h2>';
   h+=un.length?un.map(row).join(""):'<div class="small muted">Nothing left to read.</div>';
@@ -6751,6 +6757,62 @@ function libBtns(){
     b.innerHTML="<i class=bk></i> Read"+(m.length>1?" ("+m.length+")":"");
   });
 }
+
+function rdOpen(txt){
+  txt=String(txt||"").replace(/\s+/g," ").trim();if(!txt)return;
+  var m=libMatches(txt);
+  if(m.length){try{localStorage.setItem("wardlog.lib.active","gp")}catch(x){}openLib(m[0].id,"");return}
+  try{localStorage.setItem("wardlog.lib.active","un")}catch(x){}
+  un.view="home";un.id=null;un.path=[];un.q="";un.scope=0;un.more=60;
+  setTab("lib");
+  if(!un.data)unLoad();
+  var tries=0;
+  (function w(){
+    if(un.data){
+      var n=unNorm(txt),rs=unSearch(txt,null),b=rs[0];
+      if(b&&(b._h===n||b._h.indexOf(n)===0||n.indexOf(b._h)===0)){
+        un.id=b.id;un.view="topic";un.path=b._p.slice();
+        var rec=unLS("wardlog.un.recent",[]).filter(function(x){return x!==b.id});rec.unshift(b.id);unSet("wardlog.un.recent",rec.slice(0,30));
+        unRender();window.scrollTo(0,0);
+      }else{un.q=txt;un.view="home";unRender();unRunSearch();window.scrollTo(0,0)}
+      return;
+    }
+    if(++tries<80&&!un.err)setTimeout(w,300);
+    else toast("The library is not available right now");
+  })();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-rdopen],[data-rdmd]");if(!t)return;
+  e.preventDefault();e.stopPropagation();
+  if(t.dataset.rdopen!==undefined){rdOpen(t.dataset.rdopen);return}
+  var p=t.dataset.rdmd.split("|"),c=cases.find(function(x){return x.id===p[0]}),r=c&&c.rd&&c.rd[parseInt(p[1],10)];
+  if(r){r.done=true;c.updated=Date.now();persist();renderToday();toast("Marked as read")}
+},true);
+
+var _hp=0,_hrd=0;
+(function(){
+  if(!window.history||!history.pushState)return;
+  try{history.replaceState({wl:1,t:tab,rd:0},"")}catch(x){return}
+  var os=setTab;
+  setTab=function(t){var pt=tab;os(t);if(!_hp&&t!==pt){_hrd=0;try{history.pushState({wl:1,t:t,rd:0},"","#"+t)}catch(x){}}};
+  function inReader(){return tab==="lib"&&((un.view==="topic"&&un.id!==null)||!!lib.id)}
+  function sync(){
+    var r=inReader();
+    if(r&&!_hrd&&!_hp){_hrd=1;try{history.pushState({wl:1,t:"lib",rd:1},"","#lib")}catch(x){}}
+    else if(!r&&_hrd&&!_hp&&tab==="lib"){_hp=1;_hrd=0;history.back();setTimeout(function(){_hp=0},200)}
+  }
+  setInterval(sync,350);
+  window.addEventListener("popstate",function(e){
+    var st=e.state;if(!st||!st.wl)return;
+    _hp=1;
+    if(inReader()&&!st.rd){
+      var b=document.querySelector("#v-lib [data-un=back]")||document.querySelector("#v-lib [data-libback]");
+      if(b)b.click();_hrd=0;
+    }else if(st.t!==tab){setTab(st.t);_hrd=st.rd?1:0}
+    else _hrd=st.rd?1:0;
+    setTimeout(function(){_hp=0},250);
+  });
+})();
 function libReadBtn(txt){
   var m=libMatches(txt||"");if(!m.length)return "";
   return '<button type="button" class="btn mini librd" data-libread="'+esc(m[0].id)+'" title="Open in Library"><i class=bk></i> Read'+(m.length>1?" ("+m.length+")":"")+'</button>';
@@ -7379,7 +7441,7 @@ var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[])
     if(un.imp){h+=unImpHtml()}
     else if(un.err==="offnone"){h+='<div class="card unempty"><h2>UptoNow</h2><p>You are offline, and no topics are kept on this phone yet. Topics you open while online stay here for 14 days, and starred topics stay for good.</p><button type="button" class="btn" data-un="kretry">Try again</button></div>'}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
-    else{h+='<div class="card"><p class="hint">Loading...</p></div>';unLoad()}
+    else{h+='<div class="card unload" role="status" aria-live="polite"><p class="hint">Loading the library...</p><div class="skl"></div><div class="skl s2"></div></div>';unLoad()}
     v.innerHTML=h+unFileIn();return}
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
   var nd=unNode(),inSp=un.path.length>0;
@@ -7454,7 +7516,7 @@ function unTab(t){
 }
 function unReader(v){
   var r=un.data.byId[un.id],fav=unLS("wardlog.un.fav",[]).some(function(f){return f.id===un.id});
-  v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="card"><p class="hint">Loading...</p></div>';
+  v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="card unload" role="status" aria-live="polite"><p class="hint">Loading the library...</p><div class="skl"></div><div class="skl s2"></div></div>';
   Promise.all([unBodyFor(un.id),unTabsFor(un.id)]).then(function(res){
     var b=res[0],tb=res[1]||[];if(un.view!=="topic"||!b){if(!b)v.innerHTML=unSwitch("un")+'<div class="card"><p>This topic is not available.</p><button type="button" class="ghost" data-un="back">Back</button></div>';return}
     var tmap={};tb.forEach(function(x){var m=/(\d+)\s*$/.exec(x.label||"");if(m)tmap[m[1]]=String(x.t.graphic_id)});
@@ -9136,7 +9198,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.78";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.79";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
