@@ -8859,10 +8859,10 @@ function rxlSheetAdd(dxid,name){
   var h='<div class="lbl" style="margin-top:12px">GP Society</div>';
   list.forEach(function(e){
     h+='<div class="rxent rxlsrc"><b>'+esc(e.name)+"</b>";
-    h+=rxlPostBody(e);
+    if((e.lines||[]).length)h+=e.lines.map(rxlLine).join("");
     ((e.blocks)||[]).forEach(function(b){
       if(b.kind!=="proto"||!b.verb)return;
-      h+='<div class="rxlverb rxlpost rxlsrcp">'+esc(b.verb)+"</div>";
+      h+='<div class="rxlverb rxlsrcp">'+esc(b.verb)+"</div>";
     });
     h+="</div>";
   });
@@ -8995,14 +8995,23 @@ function rxlPostBody(e){
   return '<div class="rxlverb rxlpost">'+out.join("")+"</div>";
 }
 function rxlCondHtml(c){
-  var h=rxlBackBtn()+rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}]);
-  h+='<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(c.name)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("c:"+c.id)+"</div>"+rxlDxRow(c)+"</div>";
-  h+='<div class="card">'+rxlPostBody(c);
-  ((c.blocks)||[]).forEach(function(b){
-    if(b.kind==="proto"&&b.verb)h+='<div class="rxlverb rxlpost" style="margin-top:14px">'+esc(b.verb)+"</div>";
-  });
+  var un=rxlUnv(c);
+  var h=rxlBackBtn()+rxlCrumb([{t:"Conditions",v:"cond"},{t:c.name}])+'<div class="card rxlchead"><div class="row"><h1 class="rxlh1">'+esc(c.name)+"</h1><span class=\"sp\"></span>"+rxlStarBtn("c:"+c.id)+"</div>";
+  var hcount=c.lines.length?(c.lines.length+" lines"+(un?" &middot; "+un+" as written":"")):"Protocol";
+  var nolink=(c.link!=="dx"&&c.clinical!==false);
+  h+='<p class="hint">'+hcount+(nolink?' &middot; <span class="rxlchip rxlchipn">no diagnosis link</span>':"")+"</p>";
+  h+=rxlDxRow(c);
+  if(nolink)h+='<p class="hint">The app has no diagnosis for this '+((c.lines&&c.lines.length)?"condition":"topic")+' yet, so the channel title is used as its label.</p>';
   h+="</div>";
-  if(c.link!=="dx"&&c.clinical!==false)h+='<p class="hint">The app has no diagnosis for this '+((c.lines&&c.lines.length)?"condition":"topic")+' yet, so the channel title is used as its label.</p>';
+  var blk=(c.blocks&&c.blocks.length)?c.blocks:[{kind:"cond",id:c.id}];
+  blk.forEach(function(b){
+    if(b.kind==="proto"){h+='<div class="card"><h2>Protocol as written</h2><div class="rxlverb">'+esc(b.verb||"")+"</div></div>";return}
+    if((c.instr||[]).length)h+='<div class="card"><h2>Instructions as written</h2>'+c.instr.map(function(x){return '<div class="rxlverb">'+esc(x)+"</div>"}).join("")+"</div>";
+    h+=c.lines.map(rxlLine).join("");
+  });
+  if(c.proto)h+='<div class="card"><h2>Protocol as written</h2><div class="rxlverb">'+esc(c.proto.verb)+"</div></div>";
+  if(c.notes)h+='<div class="card"><h2>Notes as written</h2>'+(c.unparsed?'<p class="rxlm"><span class="rxlchip">UNPARSED DRUGS</span></p>':"")+'<div class="rxlverb">'+esc(c.notes)+"</div></div>";
+  if(c.verb)h+='<details class="card rxldet"><summary>Post text as written</summary><div class="rxlverb">'+esc(c.verb)+"</div></details>";
   return h+rxlNote();
 }
 function rxlDrugHtml(d){
@@ -10277,7 +10286,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.110";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.111";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
