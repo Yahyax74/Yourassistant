@@ -180,6 +180,11 @@ html[data-theme=dark] .rxldxb:active{background:rgba(61,181,169,.22)}
 .rxlpkx{background:none;border:0;font-size:22px;line-height:1;padding:4px 8px;color:var(--muted);min-width:44px;min-height:44px;flex:none}
 .rxlpkbtn{margin:8px 0 0;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 .rxlp2{margin-top:14px}
+
+/* 2.16.120: GP library tables fit the phone - long drug names wrap instead of clipping */
+.lbtw .lbtb{min-width:0!important;width:100%!important;table-layout:auto!important}
+.lbtw .lbtb col{width:auto!important}
+.lbtw .lbtb th,.lbtw .lbtb td{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 .unsw{display:flex;gap:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}
 .unsw button{flex:1;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;min-height:44px;color:var(--muted);font-weight:600}
 .unsw button.on{background:none;box-shadow:none;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
@@ -10563,7 +10568,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.119";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.120";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
