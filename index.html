@@ -127,6 +127,10 @@ html[data-theme=dark] .unsecrow.on{background:rgba(61,181,169,.14)}@media (prefe
 #rxlq{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;min-height:44px}
 .rxlrow{display:block;width:100%;text-align:left;font:inherit;color:inherit}
 .rxlrow .dx{font-size:14.5px;font-weight:600;line-height:1.3}
+.rxlnames{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.rxlname{font-size:12.5px;line-height:1.3;color:var(--ink);background:var(--chip);border-radius:8px;padding:3px 7px;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rxlmore{font-size:12px;line-height:1.3;color:var(--muted);padding:3px 2px}
+.rxlmeta{margin-top:6px}
 .rxlcount{color:var(--muted);font-weight:400}
 .rxlchead .row{align-items:flex-start}
 .rxlh1{font-size:19px;line-height:1.25;margin:0;flex:1}
@@ -8684,8 +8688,9 @@ function rxlAdapt(d){
     var order2=[],by={};
     (c.prescriptions||[]).forEach(function(p){
       var key=(p.line_no!==undefined&&p.line_no!==null)?("L"+(p.post_id||"")+":"+p.line_no):(p.source_line||p.drug_as_written||"line");
-      if(!by[key]){by[key]={src:(p.source_line||p.drug_as_written||""),ar:[],st:"ok",forms:[],inferred:"",why:"",n:0,recs:[]};order2.push(key)}
+      if(!by[key]){by[key]={src:(p.source_line||p.drug_as_written||""),ar:[],st:"ok",forms:[],inferred:"",why:"",n:0,recs:[],lead:(p.drug_as_written||""),names:[]};order2.push(key)}
       var g=by[key];g.n++;if(p.id)g.recs.push(p.id);
+      if(p.drug_as_written&&g.names.indexOf(p.drug_as_written)<0)g.names.push(p.drug_as_written);
       if(p.direction_ar&&g.ar.indexOf(p.direction_ar)<0)g.ar.push(p.direction_ar);
       if(p.form&&g.forms.indexOf(p.form)<0)g.forms.push(p.form);
       if(p.status==="queued"){g.st="queued";if(p.status_reason)g.why=p.status_reason}
@@ -8917,11 +8922,17 @@ function rxlSearchBox(){
   var lines=0;rxlAll().forEach(function(c){lines+=c.lines.length});
   return '<div class="card rxlsearch"><input id="rxlq" type="search" dir="auto" autocomplete="off" placeholder="Search conditions and drugs" value="'+esc(rxl.q)+'"><p class="hint">'+rxlAll().length+" conditions &middot; "+lines+" lines &middot; "+rxlDrugs().length+" monographs</p></div>";
 }
+function rxlCondNames(c){
+  var names=[];
+  (c.lines||[]).forEach(function(l){(l.names&&l.names.length?l.names:[l.lead]).forEach(function(n){if(n&&names.indexOf(n)<0)names.push(n)})});
+  if(!names.length)return "";
+  var show=names.slice(0,3),rest=names.length-show.length;
+  return '<div class="rxlnames">'+show.map(function(n){return '<span class="rxlname">'+esc(n)+"</span>"}).join("")+(rest>0?'<span class="rxlmore">+'+rest+" more</span>":"")+"</div>";
+}
 function rxlCondRows(){
-  return rxlAll().filter(function(c){return !rxl.sec||rxlSecOf(c.id)===rxl.sec}).map(function(c){
-    var sub=c.lines.length+" lines"+(c.link!=="dx"?' &middot; <span class="rxlchip rxlchipn">no diagnosis link</span>':"");
-    var sec=rxlSecOf(c.id);
-    return '<button type="button" class="item rxlrow" data-rxl="open" data-v="c:'+esc(c.id)+'"><div class="dx">'+esc(c.name)+'</div><div class="note">'+sub+(rxl.sec?"":" &middot; "+esc(sec))+"</div></button>";
+  return (rxl.data.conditions||[]).filter(function(c){return !rxl.sec||rxlSecOf(c.id)===rxl.sec}).map(function(c){
+    var tail=(c.lines.length?c.lines.length+" lines":"Protocol")+(c.link!=="dx"?" &middot; no diagnosis link":"")+(rxl.sec?"":" &middot; "+esc(rxlSecOf(c.id)));
+    return '<button type="button" class="item rxlrow" data-rxl="open" data-v="c:'+esc(c.id)+'"><div class="dx">'+esc(c.name)+'</div>'+rxlCondNames(c)+'<div class="note rxlmeta">'+tail+"</div></button>";
   }).join("");
 }
 function rxlDrugRows(){
@@ -10082,7 +10093,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.107";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.108";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
