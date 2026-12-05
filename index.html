@@ -3257,10 +3257,22 @@ var SAFE=(function(){
     var x=JSON.stringify(d),y=JSON.stringify(b);
     return x!==y;
   }
+  var HK="wardlog.draftHist";
+  function hist(){try{var a=JSON.parse(localStorage.getItem(HK)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+  function histSet(a){try{localStorage.setItem(HK,JSON.stringify(a.slice(0,4)))}catch(e){}}
+  function histPush(rec){
+    if(!rec||!rec.draft||!meaningful(rec.draft))return;
+    var a=hist(),j=JSON.stringify(rec.draft);
+    a=a.filter(function(x){return JSON.stringify((x&&x.draft)||{})!==j});
+    a.unshift({t:rec.t||Date.now(),draft:rec.draft});histSet(a);
+  }
+  function histDrop(i){var a=hist();if(i>=0&&i<a.length){a.splice(i,1);histSet(a)}}
   function saveDraft(){
     try{
       if(tab!=="add")return;
-      if(!meaningful(draft)){localStorage.removeItem(DK);return}
+      var prev=getDraft(),nowOk=meaningful(draft);
+      if(prev&&prev.draft&&meaningful(prev.draft)&&(!nowOk||(prev.draft.id||null)!==(draft.id||null)))histPush(prev);
+      if(!nowOk){localStorage.removeItem(DK);return}
       localStorage.setItem(DK,JSON.stringify({t:Date.now(),draft:draft}));
     }catch(e){}
   }
@@ -3281,7 +3293,7 @@ var SAFE=(function(){
     if(!cases.some(function(x){return x.id===c.id}))cases.push(c);
     return true;
   }
-  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash};
+  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histDrop:histDrop};
 })();
 var draftTimer;
 function queueDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(SAFE.saveDraft,1200)}
@@ -3313,6 +3325,10 @@ function bootSafety(){
   if(sd&&sd.draft&&!draftEmpty(sd.draft)){
     window._dnb=1;
     showNotice('<b>Unsaved case</b><div class="small muted">Started '+esc(fmtWhen(sd.t))+'</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="resume">Resume draft</button><button class="btn s mini" data-sact="discard">Discard</button></div>');
+  }else if((function(){var hd=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)})[0];if(!hd)return false;
+    window._dnb=1;
+    showNotice('<b>Earlier unsaved case</b><div class="small muted">Last edited '+esc(fmtWhen(hd.t))+', then replaced before it was saved.</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="resumehist">Recover it</button><button class="btn s mini" data-sact="histdrop">Discard</button></div>');
+    return true})()){
   }else if(cases.length===0){
     SAFE.list().then(function(a){
       var s=a.filter(function(x){return x.n>0})[0];
@@ -3325,6 +3341,8 @@ document.addEventListener("click",function(e){
   if(!b){var w=e.target.closest&&e.target.closest("[data-act=wipe]");if(w)SAFE.snap("before delete-all",true,true);return}
   var a=b.dataset.sact;
   if(a==="resume"){var sd=SAFE.getDraft();if(sd){draft=Object.assign(blank(),sd.draft);plAlias(draft);ccq="";openGroup="";setTab("add")}hideNotice()}
+  else if(a==="resumehist"){var rh=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)})[0];if(rh){draft=Object.assign(blank(),rh.draft);plAlias(draft);ccq="";openGroup="";setTab("add");SAFE.saveDraft()}hideNotice()}
+  else if(a==="histdrop"){var HA=SAFE.hist(),hk=-1;for(var hz=0;hz<HA.length;hz++){if(HA[hz]&&HA[hz].draft&&!draftEmpty(HA[hz].draft)){hk=hz;break}}if(hk>=0)SAFE.histDrop(hk);hideNotice()}
   else if(a==="discard"){if(!cfm("disc","Discard this draft?","This cannot be undone.","Discard",function(){b.click()}))return;SAFE.clearDraft();hideNotice()}
   else if(a==="askpersist"){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(){renderBk()})}
   else if(a==="hide")hideNotice();
@@ -7509,8 +7527,12 @@ function unMigrate(){
 }
 function unLoad(){
   if(un.data||un.loading)return;
-  un.loading=true;un.err="";
-  unMigrate().catch(function(){}).then(function(){return unKCleanup().catch(function(){})}).then(function(){unLoadFiles()});
+  un.loading=true;un.err="";un.prog={done:0,total:0};
+  unMigrate().catch(function(){}).then(function(){return unKCleanup().catch(function(){})}).catch(function(){});
+  unLoadFiles();
+  setTimeout(function(){try{var e=document.getElementById("unloadp");
+    if(e&&un.loading&&!un.data){var d=un.prog&&un.prog.total?("Loading the library: "+(un.prog.done||0)+" of "+un.prog.total+" parts read."):"Loading the library...";
+      e.textContent=d+" This can take a minute on a slow connection."}}catch(x){}},9000);
 }
 function unLoadSaved(){
   return unKAll().then(function(all){
@@ -7659,12 +7681,18 @@ function unLoadOld(){
     return getRows.then(function(rows){if(!rows||!rows.length)throw new Error("noidb");un.data=unBuild(rows,a.info,"idb");un.data.set=a.set;un.loading=false;unRender()});
   }).catch(function(){unLoadFiles()});
 }
+function unProgUpd(){
+  var e=document.getElementById("unloadp");if(!e||!un.prog)return;
+  var t=un.prog.total||0,d=Math.min(un.prog.done||0,t);
+  e.textContent=t?("Loading the library: "+d+" of "+t+" parts read."):"Loading the library...";
+}
 function unLoadFiles(){
   un.loading=true;un.err="";
   unGet("manifest.json").then(function(t){
     var man=JSON.parse(t),ps=man.parts||[];
     if(!ps.length)throw new Error("noparts");
-    return Promise.all(ps.map(function(p){return unGet(p.index||((p.dir||("p"+p.n))+"/index.jsonl")).then(function(x){return [p.n,unJsonl(x)]})})).then(function(all){
+    un.prog={done:0,total:ps.length};unProgUpd();
+    return Promise.all(ps.map(function(p){return unGet(p.index||((p.dir||("p"+p.n))+"/index.jsonl")).then(function(x){un.prog.done++;unProgUpd();return [p.n,unJsonl(x)]})})).then(function(all){
       var rows=[];all.forEach(function(x){x[1].forEach(function(r){r.part=x[0];rows.push(r)})});
       un.data=unBuild(rows,man,"files");un.data.src="files";un.loading=false;if(!un.gen0||un.gen0===un.gen)unRender();
     });
@@ -7807,7 +7835,7 @@ var h=unSwitch("un")+unTopNote();
     if(un.imp){h+=unImpHtml()}
     else if(un.err==="offnone"){h+='<div class="card unempty"><h2>UptoNow</h2><p>You are offline, and no topics are kept on this phone yet. Topics you open while online stay here for 14 days, and starred topics stay for good.</p><button type="button" class="btn" data-un="kretry">Try again</button></div>'}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
-    else{h+='<div class="unload" role="status" aria-live="polite"><p class="hint">Loading the library...</p><div class="untiles"><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div></div></div>';unLoad()}
+    else{h+='<div class="unload" role="status" aria-live="polite"><p class="hint" id="unloadp">Loading the library: reading the index.</p><div class="untiles"><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div></div></div>';unLoad()}
     v.innerHTML=h+unFileIn();return}
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
   var nd=unNode(),inSp=un.path.length>0;
@@ -7947,6 +7975,8 @@ document.addEventListener("click",function(e){
   else if(a==="topic"){unSavePos();un.hlq=t.dataset.hl&&un.sxTerms?un.sxTerms.slice():null;var id=isNaN(Number(v))?v:Number(v),r=un.data.byId[id];if(!r)return;un.id=id;un.view="topic";if(!un.path.length||un.q)un.path=r._p.slice();
     var rec=unLS("wardlog.un.recent",[]).filter(function(x){return x!==id});rec.unshift(id);unSet("wardlog.un.recent",rec.slice(0,30));unRender()}
   else if(a==="back"){unSavePos();un.view="home";un.id=null;unRender();unListRestore()}
+  else if(a==="sxmore"||a==="sxall"){if(un._sx){un._sx.more=(a==="sxall")?1e9:(un._sx.more||50)+200;var lsx=document.getElementById("unlist");if(lsx){lsx.innerHTML=un._sx.head+unSxRowsHtml();unSnip(un._sx.rows);unAnnounce("Showing "+Math.min(un._sx.more,un._sx.rows.length)+" of "+un._sx.rows.length+" results")}}}
+  else if(a==="sxcancel"){un._sk=(un._sk||0)+1;var ib=document.getElementById("unq");if(ib)ib.value="";un.q="";un._sx=null;unRender()}
   else if(a==="moreall"){un.more=1e9;var l3=$("#unl"+"ist");if(l3)l3.innerHTML=unListHtml(unNode())}
   else if(a==="more"){un.more+=200;var l=$("#unl"+"ist");if(l)l.innerHTML=unListHtml(unNode())}
   else if(a==="scope"){un.scope=v==="1"?un.path[0]:null;var l2=$("#unlist");if(l2)l2.innerHTML=unListHtml(unNode());unRender()}
@@ -8156,6 +8186,7 @@ function unSxHtml(r){
 }
 function unRunSearch(){
   var l=document.getElementById("unlist");if(!l||!un.data)return;
+  if(un._sxq!==un.q){un._sxq=un.q;un.more=50;un._sx=null}
   var cr=document.getElementById("uncr");if(cr)cr.innerHTML=unCrumbQ();
   if(!un.q||!unNorm(un.q)){l.innerHTML=unListHtml(unNode());return}
   if(un.data.src==="kept"){unKeptSearch(l);return}
@@ -8222,9 +8253,15 @@ function unSxPartsQuery(q){
     return {rows:out.map(function(x){return un.data.byId[x[1]]}),partial:partial,terms:uniq};
   });
 }
+function unSxRowsHtml(){
+  var S=un._sx;if(!S)return "";
+  var lim=Math.max(50,S.more||50);
+  return unRows(S.rows.slice(0,lim),lim)+(S.rows.length>lim?'<button type="button" class="ghost unmore" data-un="sxmore">Show 200 more ('+(S.rows.length-lim)+' left)</button><button type="button" class="ghost unmore" data-un="sxall">Show all '+S.rows.length+'</button>':"");
+}
 function unSxPartsSearch(l){
   var tk=(un._sk=(un._sk||0)+1);
-  l.innerHTML='<p class="hint">Searching...</p>';
+  var ntx=((un.data&&un.data.man&&un.data.man.topics)||0);
+    l.innerHTML='<p class="hint unbusy" role="status">Searching '+(ntx?ntx.toLocaleString()+" topics":"the library")+' for &ldquo;'+esc(un.q)+'&rdquo;&hellip;</p><button type="button" class="ghost unmore" data-un="sxcancel">Cancel</button>';
   unSxPartsQuery(un.q).then(function(r){
     if(tk!==un._sk)return;
     var scp=(un.scope&&un.path.length)?un.path[0]:null;
@@ -8232,7 +8269,7 @@ function unSxPartsSearch(l){
     if(!r.rows.length){l.innerHTML='<p class="hint">'+(scp?'No topic in '+esc(scp)+' has these words. Try Whole library.':'No topic has these words.')+'</p>';unAnnounce("No results");return}
     un.sxTerms=r.terms;
     var head='<p class="hint">'+r.rows.length+' result'+(r.rows.length===1?"":"s")+(scp?' in '+esc(scp):' across the whole library')+(r.partial?' &middot; no topic has all of these; showing partial matches':'')+'</p>';
-    l.innerHTML=head+unRows(r.rows.slice(0,Math.max(50,un.more)));unSnip(r.rows);unAnnounce(r.rows.length+" result"+(r.rows.length===1?"":"s"));
+    un._sx={rows:r.rows,head:head,more:Math.max(50,un.more||50)};l.innerHTML=head+unSxRowsHtml();unSnip(r.rows);unAnnounce(r.rows.length+" result"+(r.rows.length===1?"":"s"));
   }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
 }
 
@@ -9566,7 +9603,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.90";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.91";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
