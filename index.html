@@ -9389,7 +9389,7 @@ document.addEventListener("click",function(e){
 },true);
 
 /* ===== GPology library: drug names open their Rxology monograph ===== */
-var RXLBAD=/(?:^|\s)(?:adults?|children|child|infants?|once|twice|thrice|times|daily|dose|doses|maximum|max|tablets?|capsules?|caps|syrup|drops?|injection|inj|sachets?|supp|suppositor(?:y|ies)|per|kg|mg|mcg|ml|grams?|gm|hours?|days?|weeks?|months?|years?|above|below|less|more|than|or|and|with|before|after|meals?|every|each|up|to|of|the|a|an)(?=\s|$)/gi;
+var RXLBAD=/(?:^|\s)(?:adults?|children|child|infants?|once|twice|thrice|times|daily|dose|doses|maximum|max|tablets?|capsules?|caps|syrup|drops?|injection|inj|sachets?|supp|suppositor(?:y|ies)|per|kg|mg|mcg|ml|grams?|gm|hours?|days?|weeks?|months?|years?|above|below|less|more|than|or|and|with|before|after|meals?|every|each|up|to|of|the|a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|single|double|divided|total|drops)(?=\s|$)/gi;
 function rxlNameCore(s){
   return String(s||"").replace(/[\u00ae\u2122]/g," ").replace(/[\u0600-\u06FF]/g," ")
     .replace(/[0-9.,;:\/\-–—()\[\]]+/g," ").replace(RXLBAD," ").replace(/\s+/g," ").trim();
@@ -9397,7 +9397,7 @@ function rxlNameCore(s){
 function rxlNameOK(s){
   var raw=String(s||"").trim();
   if(!raw)return false;
-  if(/[:\u0600-\u06FF]/.test(raw))return false;
+  if(/[:()\[\]\u0600-\u06FF]/.test(raw))return false;
   if(!/^[A-Za-z]/.test(raw))return false;
   var c=rxlNameCore(raw);
   return /^[A-Za-z]/.test(c)&&(c.match(/[A-Za-z]/g)||[]).length>=4;
@@ -10578,7 +10578,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.121";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.122";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
