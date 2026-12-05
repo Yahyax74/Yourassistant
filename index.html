@@ -3608,7 +3608,7 @@ function appField(o,cb){
 function appChoice(title,msg,btns,cb){
   var sh=document.getElementById("chsheet");
   if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=70;document.body.appendChild(sh)}
-  sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(/^(Delete|Remove)/i.test(title)?(i===0?" danger":""):(i===0?"":" s"))+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
+  sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(/^(Delete|Remove|Clear)/i.test(title)?(i===0?" danger":""):(i===0?"":" s"))+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
   sh.classList.remove("hide");document.body.style.overflow="hidden";
   sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;try{document.body.style.overflow=""}catch(err){}cb(parseInt(x.dataset.ch,10))};sh.addEventListener("click",function(e){if(e.target===sh){sh.classList.add("hide");sh.onclick=null;document.body.style.overflow=""}},{once:true});
 }
@@ -6991,7 +6991,136 @@ function unBuild(rows,man,src){
   return {man:man,rows:rows,root:root,byId:byId,src:src};
 }
 function unNeedBytes(){var t=(un.data&&un.data.man&&un.data.man.topics)||22454;return Math.round(t*68000)}
-function unSizeTxt(b){return b>=1e9?(Math.round(b/1e8)/10)+" GB":Math.round(b/1e6)+" MB"}
+
+var KEEP_DAYS=14;
+function unKDB(){
+  if(un._kdb)return un._kdb;
+  un._kdb=new Promise(function(ok,no){
+    if(!window.indexedDB){no(new Error("idb"));return}
+    var q=indexedDB.open("uptonow_kept",1);
+    q.onupgradeneeded=function(){var d=q.result;if(!d.objectStoreNames.contains("k"))d.createObjectStore("k")};
+    q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)};
+  });
+  return un._kdb;
+}
+function unKTx(mode,fn){
+  return unKDB().then(function(d){return new Promise(function(ok,no){
+    var t=d.transaction("k",mode),st=t.objectStore("k"),out=fn(st);
+    t.oncomplete=function(){ok(out&&typeof out==="object"&&"result" in out?out.result:out)};t.onerror=function(){no(t.error)};t.onabort=function(){no(t.error)};
+  })});
+}
+function unKGet(id){return unKTx("readonly",function(st){return st.get(id)})}
+function unKPut(r){r.size=(r.text||"").length+(r.tabs?JSON.stringify(r.tabs).length:0);return unKTx("readwrite",function(st){st.put(r,r.id)})}
+function unKDel(ids){return unKTx("readwrite",function(st){ids.forEach(function(i){st.delete(i)})})}
+function unKAll(){return unKTx("readonly",function(st){var out=[],q=st.openCursor();q.onsuccess=function(){var c=q.result;if(c){out.push(c.value);c.continue()}};return {get result(){return out}}})}
+function unFavSet(){var m={};unLS("wardlog.un.fav",[]).forEach(function(f){m[f.id]=1});return m}
+function unKCleanup(){
+  var lim=Date.now()-KEEP_DAYS*86400000,fav=unFavSet();
+  return unKAll().then(function(all){
+    var del=all.filter(function(k){return (k.ts||0)<lim&&!fav[k.id]}).map(function(k){return k.id});
+    return del.length?unKDel(del):0;
+  });
+}
+function unKClear(){
+  var fav=unFavSet();
+  return unKAll().then(function(all){var del=all.filter(function(k){return !fav[k.id]}).map(function(k){return k.id});return del.length?unKDel(del):0});
+}
+function unKStore(id,b){
+  var r=(un.data&&un.data.byId&&un.data.byId[id])||{};
+  un._kw=un._kw||{};
+  un._kw[id]=unKPut({id:id,title:b.title||r.title||"",toc:b.toc||r.toc||"",type:b.type,subtype:b.subtype,part:r.part,ch:r.ch,text:b.text||"",ts:Date.now()}).catch(function(){});
+  return un._kw[id];
+}
+function unBodyFor(id){
+  return unKGet(id).catch(function(){return null}).then(function(k){
+    if(k&&typeof k.text==="string"){k.ts=Date.now();unKTx("readwrite",function(st){st.put(k,k.id)}).catch(function(){});return unSc({id:k.id,title:k.title,toc:k.toc,type:k.type,subtype:k.subtype,text:k.text})}
+    if(un.data&&un.data.src==="kept")return null;
+    return unBodyForNet(id).then(function(b){if(b)unKStore(id,b);return b});
+  });
+}
+function unTabsFor(id){
+  return (un._kw&&un._kw[id]||Promise.resolve()).then(function(){return unKGet(id)}).catch(function(){return null}).then(function(k){
+    if(k&&Array.isArray(k.tabs))return unSc(k.tabs);
+    if(un.data&&un.data.src==="kept")return [];
+    return unTabsForNet(id).then(function(tb){
+      if(k)return unKPut(Object.assign({},k,{tabs:tb||[]})).catch(function(){}).then(function(){return tb});
+      return tb;
+    });
+  });
+}
+function unKeptLine(){setTimeout(unKeptFill,0);return '<div class="hint unkept" id="unkept" role="status"></div>'}
+function unKeptFill(){
+  var el=document.getElementById("unkept");if(!el)return;
+  unKAll().then(function(all){
+    var n=all.length,sz=0;all.forEach(function(k){sz+=(k.size||0)});
+    var off=un.data&&un.data.src==="kept";
+    el.innerHTML=(off?'<b>Offline.</b> Showing and searching only the topics kept on this phone. ':'')+n+' topic'+(n===1?"":"s")+' kept for offline reading ('+unSizeTxt(sz)+'). A topic you open stays for 14 days after you last open it. Starred topics stay for good.'+(n?' <button type="button" class="unlink" data-un="kclear">Clear</button>':'')+(off&&navigator.onLine?' <button type="button" class="unlink" data-un="kretry">Try again</button>':'');
+  }).catch(function(){});
+}
+function unOffCard(){return unKeptLine()}
+function unOffHtml(){return ""}
+function unMigrate(){
+  if(unLS("wardlog.un.mig2",0))return Promise.resolve();
+  return unGetKey("meta","active").catch(function(){return null}).then(function(a){
+    if(!a||!a.set){unSet("wardlog.un.mig2",1);return}
+    var set=a.set,seen={},ids=[],fav=unFavSet();
+    unLS("wardlog.un.fav",[]).map(function(f){return f.id}).concat(unLS("wardlog.un.recent",[])).forEach(function(i){if(!seen[i]){seen[i]=1;ids.push(i)}});
+    var parts=(a.info&&a.info.loaded)||[];
+    return Promise.all(parts.map(function(n){return unGetKey("meta","ix_"+set+"_"+n).catch(function(){return null})})).then(function(l){
+      var rb={};[].concat.apply([],l.filter(Boolean)).forEach(function(r){rb[r.id]=r});
+      return Promise.all(ids.map(function(id){
+        return Promise.all([unGetKey("topics_"+set,id),unGetKey("tables_"+set,id)]).then(function(x){
+          var b=x[0];if(!b)return;var r=rb[id]||{};
+          return unKPut({id:id,title:b.title||r.title||"",toc:b.toc||r.toc||"",type:b.type,subtype:b.subtype,part:r.part,ch:r.ch,text:b.text||"",tabs:x[1]||[],ts:Date.now()});
+        });
+      }));
+    }).then(function(){
+      return ["topics_a","topics_b","tables_a","tables_b","sx","meta"].reduce(function(p,n){return p.then(function(){return unTx(n,"readwrite",function(st){st.clear()})})},Promise.resolve());
+    }).then(function(){unSet("wardlog.un.mig2",1)});
+  });
+}
+function unLoad(){
+  if(un.data||un.loading)return;
+  un.loading=true;un.err="";
+  unMigrate().catch(function(){}).then(function(){return unKCleanup().catch(function(){})}).then(function(){unLoadFiles()});
+}
+function unLoadSaved(){
+  return unKAll().then(function(all){
+    if(!all.length){un.loading=false;un.err="offnone";if(!un.gen0||un.gen0===un.gen)unRender();return}
+    var rows=all.map(function(k){return {id:k.id,title:k.title,toc:k.toc,type:k.type,subtype:k.subtype,part:k.part,ch:k.ch}});
+    un.data=unBuild(rows,{parts:[],topics:rows.length,mode:"kept"},"kept");un.loading=false;if(!un.gen0||un.gen0===un.gen)unRender();
+  }).catch(function(){un.loading=false;un.err="empty";if(!un.gen0||un.gen0===un.gen)unRender()});
+}
+function unKeptSearch(l){
+  var tk=(un._sk=(un._sk||0)+1);
+  l.innerHTML='<p class="hint">Searching topics kept on this phone...</p>';
+  unKAll().then(function(all){
+    if(tk!==un._sk)return;
+    var terms=unTokens(un.q),scp=(un.scope&&un.path.length)?un.path[0]:null,out=[],txt={};
+    if(!terms.length){l.innerHTML='<p class="hint">Type a word to search.</p>';return}
+    all.forEach(function(k){
+      var r=un.data.byId[k.id];if(!r)return;
+      if(scp&&r._p[0]!==scp)return;
+      var h=unNorm((k.title||"")+" "+(k.text||"")),ok=terms.every(function(w){return h.indexOf(w)>-1});
+      if(!ok)return;
+      var th=unNorm(k.title||""),sc=0;terms.forEach(function(w){if(th.indexOf(w)>-1)sc+=10});
+      out.push([sc,r]);txt[k.id]=k.text||"";
+    });
+    out.sort(function(a,b){return b[0]-a[0]});
+    var rows=out.map(function(x){return x[1]});
+    un.sxTerms=terms;
+    l.innerHTML='<p class="hint">'+rows.length+' result'+(rows.length===1?"":"s")+' in topics kept on this phone. You are offline, so the rest of the library is not searched.</p>'+(rows.length?unRows(rows,Math.max(50,un.more)):"");
+    rows.slice(0,30).forEach(function(r){
+      var el=document.querySelector('.unrow[data-v="'+r.id+'"] .note');if(!el||el.parentNode.querySelector(".unsnip"))return;
+      var d=document.createElement("div");d.className="note unsnip";d.innerHTML=unSnipMake(txt[r.id],terms);el.parentNode.insertBefore(d,el.nextSibling);
+    });
+    unAnnounce(rows.length+" result"+(rows.length===1?"":"s")+", offline");
+  }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
+}
+window.addEventListener("online",function(){
+  if(un.data&&un.data.src==="kept"&&un.view==="home"){un.data=null;un.loading=false;un.err="";un.sx=null;un.sxmap=null;un.sxmapP=null;try{unRender()}catch(x){}}
+});
+function unSizeTxt(b){return b>=1e9?(Math.round(b/1e8)/10)+" GB":b>=1e6?(Math.round(b/1e5)/10)+" MB":Math.round(b/1e3)+" KB"}
 function unOffAsk(){
   var need=unNeedBytes(),cell=false;
   try{var c=navigator.connection;cell=!!(c&&(c.type==="cellular"||c.saveData))}catch(x){}
@@ -7010,7 +7139,7 @@ function unOffTick(){
   if(b)b.style.width=o.pct+"%";
   if(t)t.textContent=o.pct+"% done, about "+unSizeTxt(o.need*o.pct/100)+" of "+unSizeTxt(o.need)+". "+o.text;
 }
-function unOffCard(){
+function unOffCardOld(){
   var o=un.off;
   if(o&&o.busy)return '<div class="card undl"><b>Downloading the library</b><div class="unbar"><span id="undlbar" style="width:'+(o.pct||0)+'%"></span></div><p class="small muted" id="undltxt" style="margin:4px 0 0">'+(o.pct||0)+'% done. '+esc(o.text||"")+'</p></div>';
   if(o&&o.ask&&!(un.data&&un.data.src==="idb")){
@@ -7028,7 +7157,7 @@ function unOffCard(){
   var note=msg?'<p class="small muted" style="margin:6px 0 0">'+esc(msg)+'</p>':"";
   return '<div class="card undl"><b>Download the library</b><p class="small" style="margin:6px 0 8px">Stores UptoNow on this phone so it works without a connection. About '+unSizeTxt(unNeedBytes())+', best on Wi-Fi.</p><button type="button" class="btn" data-un="offdl" style="width:100%;min-height:44px">Download</button>'+note+'</div>';
 }
-function unOffHtml(){
+function unOffHtmlOld(){
   var o=un.off;
   if(o&&o.busy)return "";
   if(o&&o.err)return '<p class="hint unoff">'+esc(o.err)+'</p>';
@@ -7091,7 +7220,7 @@ function unOffline(){
     });
   }).catch(fail);
 }
-function unLoad(){
+function unLoadOld(){
   if(un.data||un.loading)return;
   un.loading=true;un.err="";
   unGetKey("meta","active").then(function(a){
@@ -7113,7 +7242,7 @@ function unLoadFiles(){
     });
   }).catch(function(){return unLoadSaved()});
 }
-function unLoadSaved(){
+function unLoadSavedOld(){
   return unGetKey("meta","active").then(function(a){
     if(!a||!a.set||!a.info||!a.info.ok)throw new Error("noidb");
     var ps=a.info.mode==="parts"?(a.info.loaded||[]).slice().sort(function(x,y){return x-y}):null;
@@ -7125,7 +7254,7 @@ function unLoadSaved(){
     });
   }).catch(function(){un.loading=false;un.err="empty";if(!un.gen0||un.gen0===un.gen)unRender()});
 }
-function unBodyFor(id){
+function unBodyForNet(id){
   if(un.data&&un.data.src==="idb")return unGetKey("topics_"+un.data.set,id).then(unSc);
   var row=un.data&&un.data.byId[id];
   var pd=(row&&(row.dir||("p"+(row.part||1))))||"p1";
@@ -7143,7 +7272,7 @@ function unTablesFor(part){
     un.tabp[part]=m;return m;
   });
 }
-function unTabsFor(id){
+function unTabsForNet(id){
   if(un.data&&un.data.src==="idb")return unGetKey("tables_"+un.data.set,id).then(function(a){return unSc(a||[])});
   var r=un.data&&un.data.byId[id];
   if(r&&r.part!==undefined&&r.part!==null)return unTablesFor(r.part).then(function(m){return unSc(m[id]||[])});
@@ -7248,6 +7377,7 @@ function unRender(){
 var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[]).length)?'<p class="hint unparts">'+esc(unPartsLine())+'</p>':"")+unOffHtml();
   if(!un.data){
     if(un.imp){h+=unImpHtml()}
+    else if(un.err==="offnone"){h+='<div class="card unempty"><h2>UptoNow</h2><p>You are offline, and no topics are kept on this phone yet. Topics you open while online stay here for 14 days, and starred topics stay for good.</p><button type="button" class="btn" data-un="kretry">Try again</button></div>'}
     else if(un.err){h+='<div class="card unempty"><h2>UptoNow</h2><p>This library needs its data file before it can show anything. Pick the file once and it stays on this phone for offline use.</p>'+(un.msg?'<p class="hint">'+esc(un.msg)+'</p>':"")+'<button type="button" class="btn" data-un="imp">Import data file</button></div>'}
     else{h+='<div class="card"><p class="hint">Loading...</p></div>';unLoad()}
     v.innerHTML=h+unFileIn();return}
@@ -7258,7 +7388,7 @@ var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[])
   if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
   if(un.notice){h+='<div class="card"><p>'+esc(un.notice)+'</p></div>';un.notice=""}
-  h+='<p class="hint unfoot">'+(un.data.src==="idb"?unStateLine(un.data.man)+" ":"")+(un.data.src==="idb"?((un.data.man&&un.data.man.mode==="parts"&&unMissing(un.data.man).length)?'<button type="button" class="unlink" data-un="imp">Import another part</button> &middot; ':""):'<button type="button" class="unlink" data-un="imp">Import data file</button>')+(un.data.src==="idb"?'<button type="button" class="unlink" data-un="reset">Remove loaded data</button>':"")+'</p>'+unFileIn();
+  h+=unFileIn();
   if(un.imp)h+=unImpHtml();
   v.innerHTML=h;
 }
@@ -7281,7 +7411,7 @@ function unStateLine(info){
 function unFileIn(){return '<input id="unfile" type="file" multiple accept=".gz,.jsonl,.json,.jsonl.gz" style="display:none">'}
 function unImpHtml(){var i=un.imp||{};return '<div class="card unimp"><h2>Importing</h2><div class="unbar"><span style="width:'+(i.pct||0)+'%"></span></div><p class="hint">'+esc(i.text||"")+'</p></div>'}
 function unListHtml(nd){
-  if(un.q&&unNorm(un.q)&&((un.sx&&un.sx.tags)||unPartsList().length)){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
+  if(un.q&&unNorm(un.q)&&((un.sx&&un.sx.tags)||unPartsList().length||(un.data&&un.data.src==="kept"))){setTimeout(unRunSearch,0);return '<p class="hint">Searching...</p>'}
   if(un.q&&unNorm(un.q)){var res=unSearch(un.q,un.scope?un.path[0]:null);return '<p class="hint">'+res.length+' result'+(res.length===1?"":"s")+(res.length>50&&un.more<=60?", showing 50":"")+'. '+(un.data&&un.data.src==="idb"?'Titles only. Use "Build search index" at the bottom to search inside topics.':'Searching titles only.')+'</p>'+unRows(res,Math.max(50,un.more))}
   var h="";
   if(!un.path.length){
@@ -7368,6 +7498,8 @@ document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-un]");if(!t)return;
   var a=t.dataset.un,v=t.dataset.v;
   if(a==="lib"){un.gen=(un.gen||0)+1;unSavePos();if(un.view==="mine"||un.view==="mineEdit"){un.view="home";un.mid=null}if(v==="mine")un.mq="";try{localStorage.setItem("wardlog.lib.active",v)}catch(x){}if(v==="gp"){lib.id=null}renderLib();window.scrollTo(0,0);return}
+  if(a==="kclear"){if(!cfm("unkclr","Clear kept topics?","This removes the topics kept for offline reading, except the ones you starred. You can open them again while online.","Clear",function(){t.click()}))return;unKClear().then(function(){unKeptFill()});return}
+  if(a==="kretry"){un.data=null;un.loading=false;un.err="";unRender();return}
   if(a==="offdl"){unOffAsk();return}
   if(a==="offgo"){unOffline();return}
   if(a==="offno"){un.off=null;unRender();return}
@@ -7596,6 +7728,7 @@ function unRunSearch(){
   var l=document.getElementById("unlist");if(!l||!un.data)return;
   var cr=document.getElementById("uncr");if(cr)cr.innerHTML=unCrumbQ();
   if(!un.q||!unNorm(un.q)){l.innerHTML=unListHtml(unNode());return}
+  if(un.data.src==="kept"){unKeptSearch(l);return}
   if(!(un.sx&&un.sx.tags)){if(unPartsList().length){unSxPartsSearch(l);return}var rs=unSearch(un.q,un.scope?un.path[0]:null);l.innerHTML='<p class="hint">'+rs.length+' title match'+(rs.length===1?"":"es")+'.</p>'+unRows(rs,Math.max(50,un.more));return}
   var tk=(un._sk=(un._sk||0)+1);
   unSxQuery(un.q).then(function(r){
@@ -9003,7 +9136,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.77";(function(){
+<script>var APPV="2.16.78";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
