@@ -245,6 +245,19 @@ body.lkon>*:not(#lkshade){visibility:hidden}
 .untoc{top:66px}
 .unprog{top:64px;height:3px;background:var(--line,#e6dfd0)}.unprog i{height:3px}
 .unfbar{position:relative;z-index:5}.unfbar .ghost{min-width:64px}
+.untab .unexpbar{display:none;width:100%;margin:8px 0 0;min-height:44px}
+.untab.iswide .unexpbar{display:block}
+@media(max-width:420px){
+  .untab .untw{overflow-x:visible}
+  .untab .unfade{display:none}
+  .untab .untw table,.untab .untw tbody,.untab .untw tr,.untab .untw td,.untab .untw th{display:block;width:auto;min-width:0;max-width:none}
+  .untab .untw tr.hdr{display:none}
+  .untab .untw tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  .untab .untw td,.untab .untw th{border:0;padding:2px 12px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+  .untab .untw td.c0{position:static;background:transparent;color:var(--acc);font-weight:700;font-size:13.5px;line-height:1.3;padding-top:4px;max-width:none;width:auto;min-width:0}
+  .untab .untw td[data-h]::before{content:attr(data-h) ": ";font-weight:600;color:var(--muted)}
+  .untab h3 .unexp{display:inline-flex}
+}
 .lbl.xl.dxgrp{text-transform:none}
 #v-lib .dxback{display:block;width:100%;margin:8px 0 4px;text-align:center}
 .unfwrap td,.unfwrap th{min-width:92px}.unfwrap td.c0,.unfwrap th.c0{min-width:104px}
@@ -7909,9 +7922,15 @@ function unInline(x,tabs){
   return e.replace(/\((table|figure) (\d+)\)/gi,function(m,k,n){return k.toLowerCase()==="table"&&tabs&&tabs[n]?'<button type="button" class="unlink" data-un="tab" data-v="'+n+'">'+m+'</button>':m});
 }
 function unTab(t){
-  var rows=t.rows||[],h='<div class="card untab" id="untab-'+esc(String(t.graphic_id))+'"><h3>'+esc(t.title||"")+' <button type="button" class="unexp" data-un="expand" data-v="'+esc(String(t.graphic_id))+'" aria-label="Full screen table">&#x26F6;</button></h3><div class="unw"><div class="untw"><table>';
-  rows.forEach(function(r,i){h+="<tr>"+r.map(function(c,j){var tg=(i===0&&rows.length>2&&r.filter(Boolean).length>1)?"th":"td";return "<"+tg+(j===0?' class="c0"':"")+">"+esc(c)+"</"+tg+">"}).join("")+"</tr>"});
-  h+='</table></div><div class="unfade" aria-hidden="true">&rsaquo;</div></div>';if(t.notes)h+='<p class="hint unnotes">'+esc(t.notes).replace(/\n/g,"<br>")+"</p>";return h+"</div>";
+  var rows=t.rows||[],ncol=rows.reduce(function(m,r){return Math.max(m,(r||[]).length)},0);
+  var gid=esc(String(t.graphic_id));
+  var h='<div class="card untab'+(ncol===2?" wl2":"")+'" id="untab-'+gid+'"><h3>'+esc(t.title||"")+' <button type="button" class="unexp" data-un="expand" data-v="'+gid+'" aria-label="Full screen table">&#x26F6;</button></h3><div class="unw"><div class="untw"><table>';
+  var hd0=(rows.length>2&&(rows[0]||[]).filter(Boolean).length>1)?(rows[0]||[]):null;
+  rows.forEach(function(r,i){var hd=(i===0&&hd0);h+="<tr"+(hd?' class="hdr"':"")+">"+r.map(function(c,j){var tg=hd?"th":"td",at=(j===0?' class="c0"':"");
+    if(!hd&&hd0&&j>0&&String(hd0[j]||"").trim())at=' data-h="'+esc(String(hd0[j]).trim())+'"';
+    return "<"+tg+at+">"+esc(c)+"</"+tg+">"}).join("")+"</tr>"});
+  h+='</table></div><div class="unfade" aria-hidden="true">&rsaquo;</div></div><button type="button" class="ghost unexpbar" data-un="expand" data-v="'+gid+'">Full screen table</button>';
+  if(t.notes)h+='<p class="hint unnotes">'+esc(t.notes).replace(/\n/g,"<br>")+"</p>";return h+"</div>";
 }
 function unReader(v){
   var r=un.data.byId[un.id],fav=unLS("wardlog.un.fav",[]).some(function(f){return f.id===un.id});
@@ -9626,7 +9645,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.94";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.95";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
