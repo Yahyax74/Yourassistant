@@ -4086,7 +4086,9 @@ function cpLibByName(name){
 }
 function cpReadBtn(ids){
   if(!ids||!ids.length)return "";
-  return '<button type="button" class="btn s mini cpread" data-cpread="'+ids.join(",")+'"><i class=bk></i> Read'+(ids.length>1?" ("+ids.length+")":"")+'</button>';
+  var ok=ids.filter(function(i){try{return (LIB||[]).some(function(t){return t.id===i&&(((t.s||[]).length)||((t.intro||[]).length))})}catch(e){return false}});
+  if(!ok.length)return "";
+  return '<button type="button" class="btn s mini cpread" data-cpread="'+ok.join(",")+'"><i class=bk></i> Read'+(ok.length>1?" ("+ok.length+")":"")+'</button>';
 }
 function cpPmhG(g){return (CP2.PMH||[]).indexOf(g)>-1}
 function cpNumHTML(w){return (CP2.NUM||[]).filter(function(n){return n.where===w}).map(function(n){return '<div class="cpnum"><label>'+esc(n.label)+'</label><input type="'+(n.date?"date":"number")+'" inputmode="decimal" step="any" min="0" data-cpn="'+n.k+'" value="'+esc((draft.v||{})[n.k]||"")+'" placeholder="'+esc(n.ph||"")+'"></div>'}).join("")}
@@ -8335,9 +8337,18 @@ var CCPREFX=CCPREF;(function(){for(var p in CCPREFX){var b=CCPREFX[p];if(RXCQ[p]
 function cpRxBtn(dxid,name,crit){
   if(!CP2||!CP2.P)return "";
   var slug=RXCQ[CP2.P];if(!slug)return "";
-  var a=(RXD.dx[slug+":"+dxid]||[]).length,b=(RXD.cc[slug]||[]).length;
-  if(crit&&!a)return "";
-  if(!a&&!b)return "";
+  var dl=RXD.dx[slug+":"+dxid]||[],cl=RXD.cc[slug]||[];
+  if(crit)cl=[];
+  var age=parseFloat(draft&&draft.age),sex=draft&&draft.sex;
+  function fit(id,isDx){var a=(RXD.e[id]||{}).a||[];
+    if(a.indexOf("child")>-1&&!(age>=0&&age<12))return false;
+    if(a.indexOf("adult")>-1&&a.indexOf("child")<0&&!(age>=12))return false;
+    if(a.indexOf("women")>-1&&sex!=="F")return false;
+    if(a.indexOf("hepatic")>-1&&!isDx)return false;
+    return true}
+  dl=dl.filter(function(i){return fit(i,true)});
+  cl=cl.filter(function(i){return dl.indexOf(i)<0&&fit(i,false)});
+  if(!dl.length&&!cl.length)return "";
   return '<button type="button" class="btn s mini cpread" data-rx="'+dxid+'" data-rxname="'+esc(name||"")+'"'+(crit?' data-rxcrit="1"':'')+'><i class=ca></i> Rx</button>';
 }
 function RXPDE(){try{return cpFlags(draft).some(function(f){return f.on&&/ED pill use/i.test(f.label)})}catch(e){return false}}
@@ -8462,7 +8473,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.37";(function(){
+<script>var APPV="2.16.38";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
