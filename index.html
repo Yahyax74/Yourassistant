@@ -4084,7 +4084,7 @@ function cpLibByName(name){
   CP2.DX.forEach(function(d){if(lsq(d.name)===n)((CP2.LIB||{})[d.id]||[]).forEach(function(id){out.push(id)})});
   return out;
 }
-var UNL={"Malignant hyperthermia":401,"Achalasia":2268,"Atrial flutter":1067,"Functional dyspepsia":19,"Anaphylaxis":392,"Insulinoma":2187,"Carbon monoxide poisoning":322,"Obesity":1529,"Atrial fibrillation":1025,"Peptic ulcer disease":25,"Anal fissure":2543,"Diabetes mellitus":1793,"Proctalgia fugax":2590,"Gout":1673,"Stroke":1089,"Cyanide poisoning":299,"Toxic megacolon":1381,"Eclampsia":1662,"Seasonal affective disorder":1705};
+var UNL={"Malignant hyperthermia":401,"Achalasia":2268,"Atrial flutter":1067,"Functional dyspepsia":19,"Anaphylaxis":392,"Familial Mediterranean fever":2635,"Insulinoma":2187,"Carbon monoxide poisoning":322,"Obesity":1529,"Atrial fibrillation":1025,"Glomerular disease":3041,"Peptic ulcer disease":25,"Anal fissure":2543,"Heart failure":3510,"Diabetes mellitus":1793,"Cluster headache":3351,"Proctalgia fugax":2590,"Gout":1673,"Endometriosis":3282,"Stroke":1089,"Measles":3019,"Cyanide poisoning":299,"Toxic megacolon":1381,"Orbital cellulitis":3414,"Eclampsia":1662,"Seasonal affective disorder":1705};
 function cpReadBtn(ids,name){
   var ok=(ids||[]).filter(function(i){try{return (LIB||[]).some(function(t){return t.id===i&&(((t.s||[]).length)||((t.intro||[]).length))})}catch(e){return false}});
   var unid=(name&&typeof UNL!=="undefined"&&UNL[name])||0;
@@ -8486,7 +8486,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.42";(function(){
+<script>var APPV="2.16.43";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
