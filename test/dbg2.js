@@ -1,0 +1,24 @@
+const http=require("http"),fs=require("fs"),path=require("path"),puppeteer=require("puppeteer-core");
+const ROOT="/tmp/yl",PORT=8125;
+const MIME={".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png"};
+const s=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/index.html";fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{"Content-Type":MIME[path.extname(p)]||"application/octet-stream"});r.end(d)}})}).listen(PORT);
+(async()=>{
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const pg=await b.newPage();await pg.setViewport({width:360,height:800});
+pg.on("pageerror",e=>console.log("PAGEERROR",String(e)));
+pg.on("console",m=>{if(m.type()==="error")console.log("CONSOLE",m.text())});
+await pg.goto("http://localhost:"+PORT+"/index.html",{waitUntil:"networkidle2"});
+await pg.evaluate(()=>localStorage.clear());
+await pg.reload({waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,600));
+const click=(sel)=>pg.evaluate(s=>{const e=document.querySelector(s);if(!e)throw new Error("no "+s);e.click()},sel);
+await click('nav [data-tab="add"]');
+await new Promise(r=>setTimeout(r,400));
+await pg.evaluate(()=>{const e=document.querySelector('[data-f="notes"]');e.value="keepme";e.dispatchEvent(new Event("input",{bubbles:true}))});
+await new Promise(r=>setTimeout(r,300));
+console.log("before",await pg.evaluate(()=>({notes:document.querySelector('[data-f="notes"]').value,note:(document.getElementById("draftnote")||{}).innerText||""})));
+await click('nav [data-tab="add"]');
+await new Promise(r=>setTimeout(r,600));
+console.log("after ",await pg.evaluate(()=>({notes:document.querySelector('[data-f="notes"]').value,note:(document.getElementById("draftnote")||{}).innerText||"",hist:(localStorage.getItem("wardlog.draftHist")||"").slice(0,60)})));
+await b.close();s.close();
+})();

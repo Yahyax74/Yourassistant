@@ -1,0 +1,27 @@
+const http=require("http"),fs=require("fs"),path=require("path"),puppeteer=require("puppeteer-core");
+const ROOT="/tmp/yl",PORT=8126;
+const MIME={".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png"};
+const s=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/index.html";fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{"Content-Type":MIME[path.extname(p)]||"application/octet-stream"});r.end(d)}})}).listen(PORT);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const pg=await b.newPage();await pg.setViewport({width:360,height:800});
+pg.on("pageerror",e=>console.log("PAGEERROR",String(e)));
+await pg.goto("http://localhost:"+PORT+"/index.html",{waitUntil:"networkidle2"});
+await pg.evaluate(()=>localStorage.clear());
+await pg.reload({waitUntil:"networkidle2"});
+await sleep(600);
+const click=sel=>pg.evaluate(s=>{const e=document.querySelector(s);if(!e)throw new Error("no "+s);e.click()},sel);
+const set=async(sel,v)=>pg.evaluate((s,v)=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))},sel,v);
+await click('nav [data-tab="add"]');await sleep(300);
+await set('[data-f="tag"]',"B12");await set('[data-f="dx"]',"Pneumonia");
+await click('[data-act="save"]');await sleep(700);
+console.log("sheet:",(await pg.evaluate(()=>document.getElementById("hosheet").innerText)).replace(/\n/g," | ").slice(0,120));
+await click('[data-xact="cvview"]');await sleep(500);
+console.log("caseview:",(await pg.evaluate(()=>document.getElementById("hosheet").innerText)).replace(/\n/g," | ").slice(0,160));
+console.log("editbtn:",await pg.evaluate(()=>!!document.querySelector('[data-xact="cvedit"]')));
+await click('[data-xact="cvedit"]');await sleep(700);
+console.log("after edit: actions=",await pg.evaluate(()=>document.getElementById("actions").innerText.replace(/\n/g,"/")),"| notes=",await pg.evaluate(()=>{const e=document.querySelector('[data-f="notes"]');return e?e.value:"none"}));
+console.log("cancel btn:",await pg.evaluate(()=>!!document.querySelector('[data-act="cancel"]')));
+await b.close();s.close();
+})();

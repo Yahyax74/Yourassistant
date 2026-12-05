@@ -1,0 +1,20 @@
+const http=require("http"),fs=require("fs"),path=require("path"),puppeteer=require("puppeteer-core");
+const ROOT="/tmp/yl",PORT=8130;
+const MIME={".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png"};
+const srv=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/index.html";fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{"Content-Type":MIME[path.extname(p)]||"application/octet-stream"});r.end(d)}})}).listen(PORT);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const pg=await b.newPage();await pg.setViewport({width:360,height:800});
+pg.on("pageerror",e=>console.log("PAGEERROR",String(e)));
+await pg.goto("http://localhost:"+PORT+"/index.html",{waitUntil:"networkidle2"});
+await pg.evaluate(()=>{localStorage.clear();localStorage.setItem("wardlog.lock",JSON.stringify({on:true,pin:"4321"}))});
+await pg.reload({waitUntil:"networkidle2"});
+await sleep(1200);
+await pg.evaluate(()=>document.getElementById("lkforgot").click());
+await sleep(600);
+console.log(await pg.evaluate(()=>{const c=document.getElementById("chsheet");const l=document.getElementById("lkshade");if(!c)return "no chsheet";
+ const r=c.getBoundingClientRect();return {html:c.innerHTML.slice(0,160),kids:c.children.length,cls:c.className,z:getComputedStyle(c).zIndex,disp:getComputedStyle(c).display,op:getComputedStyle(c).opacity,rect:[r.x,r.y,r.width,r.height],text:c.innerText.slice(0,80),lockZ:l?getComputedStyle(l).zIndex:"none",inert:c.hasAttribute("inert")}}));
+await pg.screenshot({path:"/tmp/yl/shots/W2-forgot.png"});
+await b.close();srv.close();
+})();

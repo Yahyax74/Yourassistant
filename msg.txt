@@ -1,0 +1,23 @@
+2.16.135: navigation and saving are one system, with one draft and one notice
+
+State model in docs/navigation-and-saving.md. In the app:
+
+- One draft, one word, one notice. "Unsaved case" and "Earlier unsaved case"
+  are gone. A single Draft card shows when the draft is not on screen, with
+  Open and Discard.
+- New never asks. Tapping New on a filled form parks the draft first, starts
+  blank, and the notice offers it back.
+- setTab parks the draft before it leaves the form, remembers each tab's
+  scroll, and restores it on the way back.
+- Back from a monograph returns to the exact origin (form or library) at its
+  scroll and reopens the sheet; it no longer goes through the tab bar, so the
+  new-case dialog cannot appear.
+- Cancel drops the edit, leaves the saved case untouched, leaves no draft,
+  and returns to the case page. It is reachable from every coach step.
+- Save reports success only when the list write returned true. A failed save
+  keeps the text in the form, leaves the list unchanged, and offers Export
+  this case, which writes the open case's text even when it was never saved.
+- App lock stores a salted SHA-256 hash, never the PIN; an old plain-text PIN
+  is converted on first open. Forgot PIN removes only this app's keys and its
+  safety-copy database, then says exactly that.
+- A second tab's save is picked up from storage, so the list and count update.

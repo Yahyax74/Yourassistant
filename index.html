@@ -291,7 +291,7 @@ html[data-theme=dark] .untile{--ec:#3DB5A9}html[data-theme=dark] .untile[data-ci
 .untab th{background:var(--chip)}.untab td.c0,.untab th.c0{position:sticky;left:0;background:var(--card)}.untab h3{font-size:14px;margin:0 0 8px}
 .unbar{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0}.unbar span{display:block;height:100%;background:var(--acc,#0f766e);width:0}.unempty p{margin:6px 0 12px}.unfoot{margin:12px 0}.unsn{font-size:13px;color:var(--mut,#5b6b66);margin-top:4px;line-height:1.4}.unsn mark{background:#fde68a;border-radius:2px;padding:0 1px}.unmine input,.unmine textarea{width:100%;box-sizing:border-box;margin:4px 0 10px}.unmine textarea{min-height:200px}
 .unfind{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;background:var(--bg,#f5eee2);padding:6px 0;margin:0 0 6px}.unfind input{flex:1;min-width:0}.unfind.hide{display:none}mark.unmk{background:#ffe08a;color:inherit;border-radius:2px}mark.unmk.cur{background:#ff9f43;outline:2px solid #ff9f43}
-body.lkon>*:not(#lkshade){visibility:hidden}
+body.lkon>*:not(#lkshade):not(#chsheet):not(#fsheet){visibility:hidden}
 .alt{display:inline-block;border:1px dashed var(--acc,#0b7a6e);border-radius:9px;padding:0 5px;margin:0 1px;cursor:pointer;color:inherit;line-height:1.35}.alt.on{background:var(--acc,#0b7a6e);color:#fff;border-style:solid}.alt.on:before{content:"\2713 "}.alt.off{opacity:.42;border-color:var(--chipline,#bbb);text-decoration:line-through}.altnote{display:block;font-size:11px;margin-top:3px;color:var(--muted,#667)}.ppar .pchoose{font-weight:700;color:var(--acc,#0b7a6e);border:1px dashed var(--acc,#0b7a6e);border-radius:9px;padding:0 6px}.psub.chooff{opacity:.42}.psub.chooff .gi .gt{text-decoration:line-through}.flow{margin:8px 0 4px}
 .flow .fgate{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--acc);border-radius:10px;padding:7px 9px;font-size:13px;font-weight:600;color:var(--acc);margin:0 0 10px}
 .flow .fgate i{flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;line-height:16px;text-align:center;font-style:normal;margin-top:1px}
@@ -3352,9 +3352,9 @@ var SAFE=(function(){
   }
   /* drafts */
   function meaningful(d){
-    var b=blank();b.date=d.date;
-    var x=JSON.stringify(d),y=JSON.stringify(b);
-    return x!==y;
+    /* one test for the whole form: content only if a field carries something he put there.
+       Extra or reordered keys never make an untouched form look like a draft. */
+    try{return !draftEmpty(d)}catch(e){return false}
   }
   var HK="wardlog.draftHist";
   function hist(){try{var a=JSON.parse(localStorage.getItem(HK)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
@@ -3410,9 +3410,9 @@ function hideNotice(){var el=document.getElementById("notice");if(el)el.classLis
 function draftEmpty(d){
   if(!d)return true;
   var b=blank(),i,k;
-  var keys=["tag","tags","age","sex","cc","ccOther","dn","du","meds","fh","fht","pl","pi","outcome","dx","role","notes","lp","setting"];
-  for(i=0;i<keys.length;i++){k=keys[i];if((d[k]||"")!==(b[k]||""))return false}
-  var objs=["qa","hs","cu","pcs","pm","ps","v"];
+  var keys=["tag","tags","age","sex","cc","ccOther","dn","du","meds","fh","fht","pl","pi","outcome","dx","role","notes","lp","setting","fdx"];
+  for(i=0;i<keys.length;i++){k=keys[i];if(((d[k]===undefined?b[k]:d[k])||"")!==(b[k]||""))return false}
+  var objs=["qa","hs","cu","pcs","pm","ps","v","alt"];
   for(i=0;i<objs.length;i++){var o=d[objs[i]];if(o&&Object.keys(o).length)return false}
   var arrs=["tasks","chk","plan","pdone","fu","rd","sc"];
   for(i=0;i<arrs.length;i++){var a=d[arrs[i]];if(a&&a.length)return false}
@@ -3428,6 +3428,12 @@ function bootSafety(){
     return;
   }
   var sd=SAFE.getDraft();
+  if(sd&&(!sd.draft||draftEmpty(sd.draft))){try{SAFE.clearDraft()}catch(e){};sd=null}
+  try{
+    var _h=SAFE.hist(),_keep=_h.filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)});
+    if(_keep.length!==_h.length){var _st=[];_keep.forEach(function(x){_st.push(x)});
+      try{localStorage.setItem("wardlog.draftHist",JSON.stringify(_st.slice(0,4)))}catch(e){}}
+  }catch(e){}
   if(sd&&sd.draft&&!draftEmpty(sd.draft)&&!SAFE.meaningful(draft)){
     draft=Object.assign(blank(),sd.draft);try{plAlias(draft)}catch(x){}
     window._draftT=sd.t||Date.now();
@@ -10684,7 +10690,7 @@ function lkWipe(){
   try{sessionStorage.setItem("yl.wipe","1")}catch(e){}
   location.reload();
 }
-function lkInert(on){[].slice.call(document.body.children).forEach(function(c){if(c.id==="lkshade"||c.tagName==="SCRIPT")return;if(on){c.setAttribute("inert","");c.setAttribute("aria-hidden","true")}else{c.removeAttribute("inert");c.removeAttribute("aria-hidden")}})}
+function lkInert(on){[].slice.call(document.body.children).forEach(function(c){if(c.id==="lkshade"||c.id==="chsheet"||c.id==="fsheet"||c.tagName==="SCRIPT")return;if(on){c.setAttribute("inert","");c.setAttribute("aria-hidden","true")}else{c.removeAttribute("inert");c.removeAttribute("aria-hidden")}})}
 function lkShade(){
   var d=document.getElementById("lkshade");
   if(!d){
@@ -10751,7 +10757,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.135";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.136";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
