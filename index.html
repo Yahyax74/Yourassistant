@@ -134,6 +134,32 @@ body.lkon>*:not(#lkshade){visibility:hidden}
 .flow .fal:before{content:"!";position:absolute;left:8px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--bad);color:#fff;font-size:10px;line-height:15px;text-align:center}
 .flow .fw{position:relative;margin:0 0 8px;padding:6px 9px 6px 26px;border-left:3px solid var(--bad);background:var(--neg-soft);border-radius:8px;font-size:12.8px;line-height:1.35;color:var(--bad);font-weight:600}
 .flow .fw:before{content:"!";position:absolute;left:8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bad);color:#fff;font-size:10px;line-height:14px;text-align:center}
+
+/* 2.16.77 library review */
+#v-lib .unhead{flex-wrap:wrap;gap:6px}
+#v-lib .unhead .ghost,#v-lib .unhead .btn,#v-lib .unsort .ghost,#v-lib .unscope .chip,#v-lib .unmore,#v-lib .unfind .ghost,#v-lib .unsib .ghost,#v-lib .unmine .ghost,.unfbar .ghost{min-height:44px}
+#v-lib .unhead .ghost{flex:1 1 auto;min-width:44px;padding-left:10px;padding-right:10px}
+#v-lib .unfz{font-size:15px;min-width:44px;padding:4px 10px;flex:0 0 auto}
+#v-lib .unlink{min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.unc{padding:12px 3px;margin:-10px 0}
+.unrail{right:0;width:28px;gap:0;background:var(--bg,#fbf7ef);border-left:1px solid var(--line,#dde);border-radius:8px 0 0 8px;padding:2px 0}
+.unrail button{width:28px;height:24px;font-size:12px;padding:0;font-weight:600}
+.unrail button.cur{background:var(--acc,#0f766e);color:#fff;border-radius:4px}
+#v-lib:has(.unrail){padding-right:32px}
+.unletter{top:64px}
+.untoc{top:66px}
+.unprog{top:64px;height:3px;background:var(--line,#e6dfd0)}.unprog i{height:3px}
+.unfbar{position:relative;z-index:5}.unfbar .ghost{min-width:64px}
+.unfwrap td,.unfwrap th{min-width:92px}.unfwrap td.c0,.unfwrap th.c0{min-width:104px}
+#v-lib ol{padding-left:0;padding-inline-start:20px}
+#v-lib ul{padding-left:0;padding-inline-start:6px}
+#v-lib ul>li{list-style:none;position:relative;padding-inline-start:16px}
+#v-lib ul>li::before{content:"\2022";position:absolute;inset-inline-start:2px}
+.unfind.hide{display:none!important}
+.btn.danger{background:transparent;color:#b42318;border:2px solid #b42318}
+.lbitem small.ar{width:100%;line-height:1.5}
+.unsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.unread h2:focus{outline:none}
 </style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -3582,7 +3608,7 @@ function appField(o,cb){
 function appChoice(title,msg,btns,cb){
   var sh=document.getElementById("chsheet");
   if(!sh){sh=document.createElement("div");sh.id="chsheet";sh.className="sheet hide";sh.style.zIndex=70;document.body.appendChild(sh)}
-  sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(i===0?"":" s")+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
+  sh.innerHTML='<div class="sheethead"><b>'+esc(title)+'</b></div><div class="sheetbody"><div class="card"><p class="small" style="margin-top:0">'+esc(msg)+'</p><div class="stack">'+btns.map(function(x,i){return '<button class="btn'+(/^(Delete|Remove)/i.test(title)?(i===0?" danger":""):(i===0?"":" s"))+'" data-ch="'+i+'">'+esc(x)+'</button>'}).join("")+'</div></div></div>';
   sh.classList.remove("hide");document.body.style.overflow="hidden";
   sh.onclick=function(e){var x=e.target.closest("[data-ch]");if(!x)return;sh.classList.add("hide");sh.onclick=null;try{document.body.style.overflow=""}catch(err){}cb(parseInt(x.dataset.ch,10))};sh.addEventListener("click",function(e){if(e.target===sh){sh.classList.add("hide");sh.onclick=null;document.body.style.overflow=""}},{once:true});
 }
@@ -5323,9 +5349,17 @@ function updBadges(){
 }
 function refreshAdd(){updSum();updBadges();libBtns()}
 /* ---------- Arabic and mixed text: let each field pick its own direction ---------- */
-function applyDir(root){
+function unLang(root){
+  root.querySelectorAll("p,li,td,th,h1,h2,h3,h4,h5,h6,div,span,summary,b,small,button").forEach(function(e){
+    if(e.hasAttribute("lang"))return;
+    var t="",c=e.childNodes;for(var i=0;i<c.length;i++)if(c[i].nodeType===3)t+=c[i].nodeValue;
+    var ar=(t.match(/[\u0600-\u06FF]/g)||[]).length;
+    if(ar>=2&&ar>=(t.match(/[A-Za-z]/g)||[]).length)e.setAttribute("lang","ar");
+  });
+}
+function applyDir(root){unLang(root);
   root.querySelectorAll('input[type="text"],input[type="search"],input:not([type]),textarea').forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
-  root.querySelectorAll("p,li,td,th,blockquote,dd,dt,h1,h2,h3,h4,h5,h6").forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
+  root.querySelectorAll("p,ul,ol,li,td,th,blockquote,dd,dt,h1,h2,h3,h4,h5,h6").forEach(function(e){if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});
   root.querySelectorAll("[data-un]").forEach(function(e){
     if(e.tagName==="BUTTON"||e.tagName==="A"||e.tagName==="INPUT")return;
     if(e.hasAttribute("role"))return;
@@ -6945,6 +6979,7 @@ function unSc(x){
   return x;
 }
 function unBuild(rows,man,src){
+  rows=rows.filter(function(r){return !/^SPCT\d+(\s|$)/.test(String(r.title||""))});
   rows.forEach(function(r){unSc(r)});
   var root={n:"",kids:{},ord:[],topics:[],cnt:0},byId={};
   rows.forEach(function(row){
@@ -6955,7 +6990,7 @@ function unBuild(rows,man,src){
   });
   return {man:man,rows:rows,root:root,byId:byId,src:src};
 }
-function unNeedBytes(){var t=(un.data&&un.data.man&&un.data.man.topics)||22454;return Math.round(t*59500)}
+function unNeedBytes(){var t=(un.data&&un.data.man&&un.data.man.topics)||22454;return Math.round(t*68000)}
 function unSizeTxt(b){return b>=1e9?(Math.round(b/1e8)/10)+" GB":Math.round(b/1e6)+" MB"}
 function unOffAsk(){
   var need=unNeedBytes(),cell=false;
@@ -6967,8 +7002,10 @@ function unOffAsk(){
     un.off.ask.free=free;un.off.ask.wait=false;unRender();
   });
 }
+function unAnnounce(t){var e=document.getElementById("unlive");if(!e){e=document.createElement("div");e.id="unlive";e.className="unsr";e.setAttribute("role","status");e.setAttribute("aria-live","polite");document.body.appendChild(e)}e.textContent="";setTimeout(function(){e.textContent=t},60)}
 function unOffTick(){
   var o=un.off;if(!o||!o.busy)return;
+  var dec=Math.floor((o.pct||0)/10);if(o._dec!==dec){o._dec=dec;unAnnounce("Downloading, "+(dec*10)+" percent")}
   var b=document.getElementById("undlbar"),t=document.getElementById("undltxt");
   if(b)b.style.width=o.pct+"%";
   if(t)t.textContent=o.pct+"% done, about "+unSizeTxt(o.need*o.pct/100)+" of "+unSizeTxt(o.need)+". "+o.text;
@@ -7005,7 +7042,7 @@ function unOffline(){
   function finish(){
     var info={ok:true,mode:"parts",parts:ps.length,loaded:saved.slice().sort(function(a,b){return a-b}),topics:topicN,dataset:(man&&man.dataset)||"",updated:Date.now()};
     return unTx("meta","readwrite",function(st){st.put({set:set,info:info},"active")}).then(function(){
-      un.off.busy=false;un.off.pct=100;un.off.text="";un.off.err=note;
+      un.off.busy=false;un.off.pct=100;un.off.text="";un.off.err=note;unAnnounce(note||"Library saved on this phone.");
       try{if(note)localStorage.setItem("wardlog.un.offnote",note);else localStorage.removeItem("wardlog.un.offnote")}catch(x){}
       un.data=null;un.loading=false;un.tabp=null;un.bodies={};unRender();
     });
@@ -7141,20 +7178,20 @@ function unMineList(q){
   return l.length?unMineRows(l):'<p class="hint">'+(n?"No topics match.":"No topics yet. Tap New topic to write one. They stay on this phone, separate from the other libraries.")+'</p>';
 }
 function unMineHome(v){
-  v.innerHTML=unSwitch("mine")+'<div class="lbsearch"><input id="mq" type="search" dir="auto" placeholder="Search my topics..." value="'+esc(un.mq||"")+'" autocomplete="off"></div><div class="unhead" style="align-items:center"><span class="hint">'+unMine().length+' topic'+(unMine().length===1?"":"s")+'</span><button type="button" class="btn" data-un="mnew" style="width:auto;flex:none;padding:10px 18px">New topic</button></div><div id="mlist">'+unMineList(un.mq)+'</div>';
+  v.innerHTML=unSwitch("mine")+'<div class="lbsearch"><input id="mq" type="search" aria-label="Search my topics" dir="auto" placeholder="Search my topics..." value="'+esc(un.mq||"")+'" autocomplete="off"></div><div class="unhead" style="align-items:center"><span class="hint">'+unMine().length+' topic'+(unMine().length===1?"":"s")+'</span><button type="button" class="btn" data-un="mnew" style="width:auto;flex:none;padding:10px 18px">New topic</button></div><div id="mlist">'+unMineList(un.mq)+'</div>';
   applyDir(v);
 }
 function unMineView(v){
   if(un.view==="mineEdit"){v.innerHTML=unSwitch("mine")+unMineEditor(un.mid?unMineGet(un.mid):null);return}
   var m=unMineGet(un.mid);
   if(!m){un.view="home";un.mid=null;unRender();return}
-  var blocks=unParse(m.text),h="";
+  un._nl=true;var blocks=unParse(m.text);un._nl=false;var h="";
   blocks.forEach(function(k){
     if(k.k==="h")h+='<h'+(k.l+1)+' class="unh" dir="auto">'+esc(k.x)+'</h'+(k.l+1)+'>';
-    else if(k.k==="p")h+='<p class="unp" dir="auto">'+unInline(k.x,null)+'</p>';
+    else if(k.k==="p")h+='<p class="unp" dir="auto" style="white-space:pre-wrap">'+unInline(k.x,null)+'</p>';
     else h+='<'+k.k+' class="unl" dir="auto">'+k.items.map(function(x){return "<li>"+unInline(x,null)+"</li>"}).join("")+'</'+k.k+'>';
   });
-  v.innerHTML=unSwitch("mine")+'<div class="uncrumb"><button type="button" class="unc" data-un="mback">My topics</button>'+(m.path?' &rsaquo; '+esc(m.path):'')+'</div><div class="unhead"><button type="button" class="ghost" data-un="mback">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="medit" data-v="'+esc(m.id)+'">Edit</button><button type="button" class="ghost" data-un="mdel" data-v="'+esc(m.id)+'">Delete</button></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div><div class="card unread"><h2 dir="auto">'+esc(m.title)+'</h2>'+h+'</div>';
+  v.innerHTML=unSwitch("mine")+'<div class="uncrumb"><button type="button" class="unc" data-un="mback">My topics</button>'+(m.path?' &rsaquo; '+esc(m.path):'')+'</div><div class="unhead"><button type="button" class="ghost" data-un="mback">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="medit" data-v="'+esc(m.id)+'">Edit</button><button type="button" class="ghost" data-un="mdel" data-v="'+esc(m.id)+'">Delete</button></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" aria-label="Find in this topic" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div><div class="card unread"><h2 dir="auto">'+esc(m.title)+'</h2>'+h+'</div>';
   applyDir(v);window.scrollTo(0,0);
 }
 function unMineAct(a,v,t){
@@ -7188,7 +7225,7 @@ function unCrumb(){
 }
 function unNode(){var nd=un.data.root;un.path.forEach(function(s){nd=nd.kids[s]||nd});return nd}
 function unRows(list,more){
-  return list.slice(0,more).map(function(r){return '<div class="item unrow" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><div class="dx">'+esc(r.title)+'</div><div class="note">'+esc(r._p.join(" > "))+'</div></div>'}).join("")+(list.length>more?'<button type="button" class="ghost unmore" data-un="more">Show more ('+(list.length-more)+')</button>':"");
+  return list.slice(0,more).map(function(r){return '<div class="item unrow" role="button" tabindex="0" data-un="topic" data-v="'+esc(String(r.id))+'"><div class="dx">'+esc(r.title)+'</div><div class="note">'+esc(r._p.join(" > "))+'</div></div>'}).join("")+(list.length>more?'<button type="button" class="ghost unmore" data-un="more">Show 200 more ('+(list.length-more)+' left)</button><button type="button" class="ghost unmore" data-un="moreall">Show all</button>':"");
 }
 function unSearch(q,scope){
   var n=unNorm(q),ws=n.split(" ").filter(Boolean),out=[];if(!ws.length)return out;
@@ -7216,7 +7253,7 @@ var h=unSwitch("un")+unOffCard()+((un.data&&un.data.man&&(un.data.man.parts||[])
     v.innerHTML=h+unFileIn();return}
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
   var nd=unNode(),inSp=un.path.length>0;
-  h+='<div class="lbsearch"><input id="unq" type="search" dir="auto" placeholder="Search UptoNow..." value="'+esc(un.q)+'" autocomplete="off"></div>';
+  h+='<div class="lbsearch"><input id="unq" type="search" aria-label="Search UptoNow" dir="auto" placeholder="Search UptoNow..." value="'+esc(un.q)+'" autocomplete="off"></div>';
   if(inSp)h+='<div class="unscope"><button type="button" class="chip sm '+(un.scope?"on":"")+'" data-un="scope" data-v="1">This specialty only</button><button type="button" class="chip sm '+(un.scope?"":"on")+'" data-un="scope" data-v="0">Whole library</button></div>';
   if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
   h+='<div id="unlist">'+unListHtml(nd)+'</div>';
@@ -7258,7 +7295,7 @@ function unListHtml(nd){
 }
 function unParse(t){
   var L=String(t||"").split("\n"),B=[],para=[],list=null,inRefs=false;
-  function fp(){if(para.length){B.push({k:"p",x:para.join(" ")});para=[]}}
+  function fp(){if(para.length){B.push({k:"p",x:para.join(un._nl?"\n":" ")});para=[]}}
   function fl(){if(list){B.push({k:list.k,items:list.items});list=null}}
   L.forEach(function(l){
     var s=l.replace(/\s+$/,"");
@@ -7300,8 +7337,8 @@ function unReader(v){
     var tabs=tb.slice().sort(function(a,b2){return (parseInt((/(\d+)\s*$/.exec(a.label||"")||[0,9999])[1],10))-(parseInt((/(\d+)\s*$/.exec(b2.label||"")||[0,9999])[1],10))});
     var th=tabs.length?'<h2 class="unh">Tables</h2>'+tabs.map(function(x){return unTab(x.t)}).join(""):"";
     var toc=heads.length>1?'<div class="untoc" id="untoc">'+heads.map(function(x,i){return '<button type="button" class="untc'+(i?"":" on")+'" data-un="jump" data-v="unh'+x[0]+'">'+esc(x[1])+'</button>'}).join("")+'</div>':"";
-    v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="unhead"><button type="button" class="ghost" data-un="back">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="fav" aria-pressed="'+fav+'">'+(fav?"\u2605 Saved":"\u2606 Save")+'</button><button type="button" class="ghost unfz" data-un="fsm" aria-label="Smaller text">A-</button><button type="button" class="ghost unfz" data-un="fsp" aria-label="Larger text">A+</button></div><div class="unprog" id="unprog"><i></i></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div>'+toc+'<div class="card unread"><h2 dir="auto">'+esc(b.title||r.title)+'</h2>'+h+'</div>'+unSibHtml()+th;
-    applyDir(v);var ps=unLS("wardlog.un.pos",{})[un.id];window.scrollTo(0,ps||0);setTimeout(unTocSync,60);setTimeout(unTabScan,80);setTimeout(unFsApply,50);setTimeout(unProgBar,60);
+    v.innerHTML=unSwitch("un")+'<div class="uncrumb">'+unCrumb()+'</div><div class="unhead"><button type="button" class="ghost" data-un="back">Back</button><button type="button" class="ghost" data-un="find">Find</button><button type="button" class="ghost" data-un="fav" aria-pressed="'+fav+'">'+(fav?"\u2605 Saved":"\u2606 Save")+'</button><button type="button" class="ghost unfz" data-un="fsm" aria-label="Smaller text">A-</button><button type="button" class="ghost unfz" data-un="fsp" aria-label="Larger text">A+</button></div><div class="unprog" id="unprog"><i></i></div><div class="unfind hide" id="unfind"><input id="unfq" type="search" aria-label="Find in this topic" dir="auto" placeholder="Find in this topic" autocomplete="off"><span id="unfc" class="hint"></span><button type="button" class="ghost" data-un="fprev" aria-label="Previous match">&lsaquo;</button><button type="button" class="ghost" data-un="fnext" aria-label="Next match">&rsaquo;</button></div>'+toc+'<div class="card unread"><h2 dir="auto">'+esc(b.title||r.title)+'</h2>'+h+'</div>'+unSibHtml()+th;
+    applyDir(v);var h2f=v.querySelector(".unread h2");if(h2f){h2f.setAttribute("tabindex","-1");try{h2f.focus({preventScroll:true})}catch(x){}}var ps=unLS("wardlog.un.pos",{})[un.id];window.scrollTo(0,ps||0);setTimeout(unTocSync,60);setTimeout(unTabScan,80);setTimeout(unFsApply,50);setTimeout(unProgBar,60);
     if(un.hlq&&un.hlq.length){var hq=un.hlq;un.hlq=null;var fb=document.getElementById("unfind"),fi=document.getElementById("unfq");if(fb)fb.classList.remove("hide");if(fi)fi.value=hq.join(" ");unFindRun(hq)}
   });
 }
@@ -7336,7 +7373,7 @@ document.addEventListener("click",function(e){
   if(a==="offno"){un.off=null;unRender();return}
   if(unMineAct(a,v,t))return;
   if(a==="lsort"){unSet("wardlog.un.sort",v==="use"?"use":"az");unRender();return}
-  if(a==="lgo"){var le=document.getElementById(v);if(le){var off=(document.querySelector("header")||{getBoundingClientRect:function(){return{height:0}}}).getBoundingClientRect().height;window.scrollTo({top:le.getBoundingClientRect().top+window.scrollY-off-6,behavior:"smooth"})}return}
+  if(a==="lgo"){var le=document.getElementById(v);if(le){var off=(document.querySelector("header")||{getBoundingClientRect:function(){return{height:0}}}).getBoundingClientRect().height;window.scrollTo({top:le.getBoundingClientRect().top+window.scrollY-off-14,behavior:"smooth"})}return}
   if(a==="fsm"){unFsSet(-0.08);return}
   if(a==="fsp"){unFsSet(0.08);return}
   if(a==="expand"){unFullOpen(v);return}
@@ -7348,12 +7385,13 @@ document.addEventListener("click",function(e){
   else if(a==="topic"){unSavePos();un.hlq=t.dataset.hl&&un.sxTerms?un.sxTerms.slice():null;var id=isNaN(Number(v))?v:Number(v),r=un.data.byId[id];if(!r)return;un.id=id;un.view="topic";if(!un.path.length||un.q)un.path=r._p.slice();
     var rec=unLS("wardlog.un.recent",[]).filter(function(x){return x!==id});rec.unshift(id);unSet("wardlog.un.recent",rec.slice(0,30));unRender()}
   else if(a==="back"){unSavePos();un.view="home";un.id=null;unRender();unListRestore()}
-  else if(a==="more"){un.more+=60;var l=$("#unl"+"ist");if(l)l.innerHTML=unListHtml(unNode())}
+  else if(a==="moreall"){un.more=1e9;var l3=$("#unl"+"ist");if(l3)l3.innerHTML=unListHtml(unNode())}
+  else if(a==="more"){un.more+=200;var l=$("#unl"+"ist");if(l)l.innerHTML=unListHtml(unNode())}
   else if(a==="scope"){un.scope=v==="1"?un.path[0]:null;var l2=$("#unlist");if(l2)l2.innerHTML=unListHtml(unNode());unRender()}
   else if(a==="clrrec"){unSet("wardlog.un.recent",[]);unRender()}
   else if(a==="fav"){var f=unLS("wardlog.un.fav",[]),i=f.findIndex(function(x){return x.id===un.id});if(i>-1)f.splice(i,1);else f.unshift({id:un.id,t:un.data.byId[un.id].title,ts:Date.now()});unSet("wardlog.un.fav",f);unSavePos();un.view="topic";unRender()}
   else if(a==="reset"){
-    if(!cfm("unreset","Remove UptoNow data?","This deletes the UptoNow data stored on this phone. GPology and your cases are not touched. You can import the file again.","Remove",function(){t.click()}))return;
+    if(!cfm("unreset","Remove UptoNow data?","This deletes the UptoNow data stored on this phone and frees about "+unSizeTxt(unNeedBytes())+". GPology and your cases are not touched. To get it back you need a connection and a few minutes to download it again.","Remove",function(){t.click()}))return;
     unReset();
   }
   else if(a==="find"){var fb=document.getElementById("unfind");if(fb){fb.classList.toggle("hide");if(!fb.classList.contains("hide")){var fi=document.getElementById("unfq");if(fi)fi.focus()}else unFindClear()}}
@@ -7367,6 +7405,50 @@ document.addEventListener("input",function(e){
   if(e.target.id!=="unq"||!un.data)return;
   var val=e.target.value;clearTimeout(un._t);un._t=setTimeout(function(){un.q=val;un.more=60;unRunSearch()},250);
 });
+(function(){
+  var prev=null;
+  function openS(sh){
+    if(sh._op)return;sh._op=true;prev=document.activeElement;
+    sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");
+    var b=sh.querySelector(".sheethead b");
+    if(b){if(!b.id)b.id="shl"+Math.random().toString(36).slice(2,7);sh.setAttribute("aria-labelledby",b.id)}
+    sh.setAttribute("tabindex","-1");
+    var f=sh.querySelector("input:not([type=hidden]),textarea,select");
+    try{(f||sh).focus({preventScroll:true})}catch(x){}
+  }
+  function closeS(sh){
+    if(!sh._op)return;sh._op=false;var p=prev;prev=null;
+    if(p&&document.contains(p)&&p!==document.body){try{p.focus({preventScroll:true})}catch(x){}}
+  }
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    var t=m.target;
+    if(t.nodeType===1&&t.classList&&t.classList.contains("sheet")){if(t.classList.contains("hide"))closeS(t);else openS(t)}
+  })}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    if(document.getElementById("unfull")){unFullClose();e.preventDefault();return}
+    var sheets=Array.prototype.slice.call(document.querySelectorAll(".sheet:not(.hide)"));
+    if(sheets.length){
+      sheets.sort(function(a,b){return (parseInt(getComputedStyle(b).zIndex,10)||0)-(parseInt(getComputedStyle(a).zIndex,10)||0)});
+      var sh=sheets[0];
+      if(sh.id==="chsheet"){sh.classList.add("hide");sh.onclick=null;document.body.style.overflow=""}
+      else{var cb=sh.querySelector("#fscn,[data-xact$=close],[data-xact=hocancel],[data-lb=close],.sheethead button");if(cb)cb.click();else{sh.classList.add("hide");document.body.style.overflow=""}}
+      e.preventDefault();return;
+    }
+    var fb=document.getElementById("unfind");
+    if(fb&&!fb.classList.contains("hide")){fb.classList.add("hide");unFindClear();var fbtn=document.querySelector('[data-un="find"]');if(fbtn)fbtn.focus();e.preventDefault();return}
+    if(un.off&&un.off.ask){un.off=null;unRender();e.preventDefault()}
+  });
+  function railSync(){
+    var r=document.querySelector(".unrail");if(!r)return;var cur=null;
+    document.querySelectorAll(".unletter").forEach(function(el){if(el.getBoundingClientRect().top<=110)cur=el.id});
+    r.querySelectorAll("button").forEach(function(b){var on=b.dataset.v===cur;b.classList.toggle("cur",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+  }
+  var vl=document.getElementById("v-lib");
+  if(vl)new MutationObserver(function(){if(vl._ad)return;vl._ad=setTimeout(function(){vl._ad=0;try{applyDir(vl)}catch(x){}},60)}).observe(vl,{childList:true,subtree:true});
+  var rq=0;
+  window.addEventListener("scroll",function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;railSync()})},{passive:true});
+})();
 function unFindClear(){
   document.querySelectorAll("#v-lib mark.unmk").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
   un.fm=[];un.fi=-1;var c=document.getElementById("unfc");if(c)c.textContent="";
@@ -7584,10 +7666,10 @@ function unSxPartsSearch(l){
     if(tk!==un._sk)return;
     var scp=(un.scope&&un.path.length)?un.path[0]:null;
     if(scp)r.rows=r.rows.filter(function(x){return x._p[0]===scp});
-    if(!r.rows.length){l.innerHTML='<p class="hint">'+(scp?'No topic in '+esc(scp)+' has these words. Try Whole library.':'No topic has these words.')+'</p>';return}
+    if(!r.rows.length){l.innerHTML='<p class="hint">'+(scp?'No topic in '+esc(scp)+' has these words. Try Whole library.':'No topic has these words.')+'</p>';unAnnounce("No results");return}
     un.sxTerms=r.terms;
     var head='<p class="hint">'+r.rows.length+' result'+(r.rows.length===1?"":"s")+(scp?' in '+esc(scp):' across the whole library')+(r.partial?' &middot; no topic has all of these; showing partial matches':'')+'</p>';
-    l.innerHTML=head+unRows(r.rows.slice(0,Math.max(50,un.more)));unSnip(r.rows);
+    l.innerHTML=head+unRows(r.rows.slice(0,Math.max(50,un.more)));unSnip(r.rows);unAnnounce(r.rows.length+" result"+(r.rows.length===1?"":"s"));
   }).catch(function(){if(tk===un._sk)l.innerHTML='<p class="hint">Search failed. Try again.</p>'});
 }
 
@@ -8921,7 +9003,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>var APPV="2.16.76";(function(){
+<script>var APPV="2.16.77";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
