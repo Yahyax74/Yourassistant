@@ -3740,7 +3740,7 @@ function hoClean(o){
   if(c.cc&&COMPLAINTS.indexOf(c.cc)<0&&c.cc!=="Other"){c.ccOther=c.cc;c.cc="Other"}
   return c;
 }
-function hoBase(){return location.href.split("#")[0]}
+function hoBase(){return location.origin+location.pathname}
 function hoSheet(html){
   var sh=document.getElementById("hosheet");
   if(!sh){sh=document.createElement("div");sh.id="hosheet";sh.className="sheet hide";sh.style.zIndex=40;document.body.appendChild(sh)}
@@ -10615,7 +10615,7 @@ if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.129";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.131";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
