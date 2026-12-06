@@ -353,7 +353,7 @@ body.lkon>*:not(#lkshade):not(#chsheet):not(#fsheet){visibility:hidden}
 .lbitem small.ar{width:100%;line-height:1.5}
 .unsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .unread h2:focus{outline:none}
-</style><style>
+.lbcard .lbnext{display:block;color:var(--muted,#6B7280);font-size:12px;margin-top:3px}.lbreq .tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}</style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .rxent{background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:12px;padding:10px 12px;margin-bottom:8px}
@@ -3605,8 +3605,8 @@ function lbMineInner(d){
   var h="";
   act.concat(arch).forEach(function(l){
     var on=ks.some(function(k){return k.l===l.id}),st=lbStat(l.id);
-    var meta=[l.place,(l.start||l.end)?((l.start||"\u2026")+" to "+(l.end||"\u2026")):"",l.archived?"archived":""].filter(Boolean).join(" \u00b7 ");
-    var prog=st.total?(st.done+" of "+st.total+" requirement"+(st.total===1?"":"s")+" done"):"no requirements yet";
+    var meta=[l.place,lbFmtDates(l),l.archived?"archived":""].filter(Boolean).join(" \u00b7 ");
+    var prog=st.total?(st.done+" of "+st.total+" done"):"no requirements yet";
     h+='<button type="button" class="lbcard lbpick'+(on?" on":"")+'" data-lb="ctog" data-l="'+l.id+'" aria-pressed="'+on+'"><b>'+(on?"\u2713 Counts in ":"Count this case in ")+esc(l.name)+'</b><small>'+esc(meta?meta+" \u00b7 ":"")+prog+'</small></button>';
     if(!on)return;
     var dw=lbDateWarn(l,d);if(dw)h+='<p class="hint">'+esc(dw)+'</p>';
@@ -6943,7 +6943,7 @@ var LBK="wardlog.lb";
 var LB=readJSON(LBK,{logbooks:[],reqs:[]});
 if(!LB||typeof LB!=="object")LB={};if(!Array.isArray(LB.logbooks))LB.logbooks=[];if(!Array.isArray(LB.reqs))LB.reqs=[];
 function lbSave(){writeJSON(LBK,LB);if(typeof SAFE!=="undefined")SAFE.touch()}
-var lbS={id:"",edit:"",open:"",filter:"all"};
+var lbS={id:"",view:"",rq:"",pickR:"",rqEdit:false,addMode:"one",edit:"",open:"",filter:"all",msg:"",pf:"",pt:""};
 function lbById(id){return LB.logbooks.find(function(l){return l.id===id})}
 function lbReqs(id){return LB.reqs.filter(function(r){return r.lb===id}).sort(function(a,b){return (a.order||0)-(b.order||0)})}
 function lvRank(v){return LEVELS.indexOf(v)}
@@ -6991,60 +6991,216 @@ function lbListHTML(){
   var h='<div class="card"><h2>Logbooks</h2>';
   var act=lbActive(),arc=LB.logbooks.filter(function(l){return l.archived});
   if(!LB.logbooks.length)h+='<p class="hint" style="margin-top:0">A logbook lists the cases required in a rotation. You decide what counts.</p>';
-  function card(l){var s=lbStat(l.id);var d=[l.place,(l.start||l.end)?((l.start||"")+" to "+(l.end||"")):""].filter(Boolean).join(" · ");
-    return '<div class="lbwrap"><button type="button" class="lbcard" data-lb="open" data-l="'+l.id+'" style="margin-bottom:8px"><b>'+esc(l.name)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+lbBar(s.done,s.total)+'<span class="small">'+s.done+' / '+s.total+' requirements done'+(l.archived?' · archived':'')+'</span></button></div>'}
+  function card(l){
+    var s=lbStat(l.id),nx=lbNext(l),dt=lbFmtDates(l);
+    var d=[l.place,dt].filter(Boolean).join(" \u00b7 ");
+    var line=nx?("Next: "+nx.title+"  "+Math.min(nx.n,nx.t)+"/"+nx.t):(s.total?"Every requirement done":"No requirements yet");
+    return '<button type="button" class="lbcard" data-lb="open" data-l="'+l.id+'" style="margin-bottom:8px"><b>'+esc(l.name)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+lbBar(s.done,s.total)+'<span class="small">'+s.done+' / '+s.total+' requirements done</span><span class="lbnext">'+esc(line)+'</span>'+(l.archived?'<span class="lbnext">Archived</span>':'')+'</button>'}
   h+=act.map(card).join("")+(arc.length?'<p class="small muted">Archived</p>'+arc.map(card).join(""):"");
   return h+'<button type="button" class="btn s" data-lb="new" style="width:100%;margin-top:8px">New logbook</button></div>';
 }
-/* detail sheet */
+/* ---------- Logbook sheet: reading and changing are separate screens ---------- */
+var LBCSS='<style>'+
+ '#lbsheet .sheethead b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}'+
+ '#lbsheet .lbprog{display:flex;gap:14px;align-items:center;background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:14px;padding:14px;margin:0 0 10px}'+
+ '#lbsheet .lbring{--p:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--acc,#0d7c78) calc(var(--p)*1%),var(--line,#e6e6e6) 0);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}'+
+ '#lbsheet .lbring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card,#fff)}'+
+ '#lbsheet .lbring b{position:relative;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}'+
+ '#lbsheet .lbring i{position:relative;font-style:normal;font-size:10px;color:var(--muted,#6B7280);margin-top:3px}'+
+ '#lbsheet .lbmeta{min-width:0;flex:1}'+
+ '#lbsheet .lbmeta b{display:block;font-size:15px;line-height:1.3}'+
+ '#lbsheet .lbmeta span{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:4px;line-height:1.35}'+
+ '#lbsheet .lblist{background:var(--card,#fff);border:1px solid var(--line,#dde);border-radius:14px;overflow:hidden;margin:10px 0 4px}'+
+ '#lbsheet .lbr{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 14px;background:none;border:0;border-top:1px solid var(--line,#dde);font:inherit;color:inherit;text-align:start;cursor:pointer}'+
+ '#lbsheet .lbr:first-child{border-top:0}'+
+ '#lbsheet .lbr:active{background:var(--chip,#F1F3F4)}'+
+ '#lbsheet .lbr .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line,#cfd4d4);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;line-height:1}'+
+ '#lbsheet .lbr.part .dot{border-color:var(--acc,#0d7c78)}'+
+ '#lbsheet .lbr.part .dot:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc,#0d7c78)}'+
+ '#lbsheet .lbr.done .dot{background:var(--acc,#0d7c78);border-color:var(--acc,#0d7c78)}'+
+ '#lbsheet .lbr .t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}'+
+ '#lbsheet .lbr.done .t{color:var(--muted,#6B7280);font-weight:500}'+
+ '#lbsheet .lbr .n{font-size:13px;font-weight:700;color:var(--muted,#6B7280);font-variant-numeric:tabular-nums;flex:none}'+
+ '#lbsheet .lbr.part .n{color:var(--acc,#0d7c78)}'+
+ '#lbsheet .lbr .chev{color:var(--muted,#6B7280);flex:none;font-size:17px;line-height:1}'+
+ '#lbsheet .lbr.danger .t{color:#b3261e}'+
+ '#lbsheet .lbr.danger .chev{color:#b3261e}'+
+ '#lbsheet .lbr .s{font-size:13px;font-weight:500}'+
+ '#lbsheet .lbempty{padding:22px 14px;text-align:center;color:var(--muted,#6B7280);font-size:13px}'+
+ '#lbsheet .lbquiet{display:block;width:100%;min-height:44px;margin:10px 0 0;background:none;border:0;color:var(--muted,#6B7280);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}'+
+ '#lbsheet .lbdanger{color:#b3261e;text-decoration:none;font-weight:600;border:1px solid rgba(179,38,30,.35);border-radius:12px;margin-top:10px;background:transparent;font:inherit;font-size:14px;min-height:44px;cursor:pointer}'+
+ '#lbsheet .lbrqsum{display:flex;align-items:center;gap:8px;margin:8px 0 0}'+
+ '#lbsheet .lbrqsum b{font-size:16px}'+
+ '#lbsheet .lbcase{padding:8px 0;border-top:1px solid var(--line,#dde)}'+
+ '#lbsheet .lbcase:first-of-type{border-top:0}'+
+ '#lbsheet .lbsteps{display:flex;align-items:center;gap:10px;margin:4px 0 10px}'+
+ '#lbsheet .lbsteps input{width:80px;min-height:46px;text-align:center;font-size:16px;font-weight:700}'+
+ '#lbsheet .lbstep{width:48px;min-height:46px;border-radius:12px;border:1px solid var(--line,#dde);background:var(--card,#fff);color:inherit;font-size:20px;line-height:1;cursor:pointer}'+
+ '#lbsheet .lbstep:active{background:var(--chip,#F1F3F4)}'+
+ '#lbsheet .lbf textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:inherit;min-height:56px}'+
+ '#lbsheet .seg{margin:2px 0 10px}'+'#lbsheet .cnt{font-size:12px;font-weight:700;color:var(--muted,#6B7280);background:var(--chip,#F1F3F4);border-radius:999px;padding:2px 8px;margin-left:6px;text-transform:none;letter-spacing:0}'+'#lbsheet .pill{display:inline-block;font-size:11px;line-height:17px;padding:1px 8px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);font-weight:600}'+'#lbsheet .lbrqt{font-size:17px;font-weight:700;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}'+
+ '</style>';
 function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!cfm("dellb"+id,"Delete this logbook?","The cases stay; only this list is removed.","Delete",function(){if(lbDelete(id)){lbClose();renderLog()}}))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});var n=0;cases.forEach(function(c){if((c.lbk||[]).some(function(k){return k.l===id})){c.lbk=c.lbk.filter(function(k){return k.l!==id});c.updated=Date.now();n++}});if(n)persist();lbSave();toast("Logbook deleted");return true}
 function lbSheet(){var sh=document.getElementById("lbsheet");if(!sh){sh=document.createElement("div");sh.id="lbsheet";sh.className="sheet hide";document.body.appendChild(sh)}return sh}
-function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";try{if(typeof renderLbMine==="function")renderLbMine()}catch(e){}renderLog()}
+function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";lbS.view="";lbS.rq="";lbS.pickR="";lbS.rqEdit=false;try{if(typeof renderLbMine==="function")renderLbMine()}catch(e){}renderLog()}
 function lbField(id,label,val,type,ph){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'></label>'}
+function lbFmtDates(l){var a=l.start?fmtDate(l.start):"",b=l.end?fmtDate(l.end):"";if(a&&b)return a+" to "+b;if(a)return "from "+a;if(b)return "to "+b;return ""}
+function lbPct(n,t){return t?Math.round(100*Math.min(n,t)/t):0}
+function lbNext(l){var rs=lbReqs(l.id);for(var i=0;i<rs.length;i++){var s=lbReqStat(rs[i]);if(!s.done)return {title:rs[i].title,n:s.n,t:s.t}}return null}
+function lbDelReq(lb,rid){
+  LB.reqs=LB.reqs.filter(function(x){return x.id!==rid});
+  cases.forEach(function(c){
+    if(!(c.lbk||[]).some(function(k){return k.r===rid}))return;
+    c.lbk=c.lbk.filter(function(k){return k.r!==rid});
+    if(!c.lbk.some(function(k){return k.l===lb}))c.lbk.push({l:lb,r:"",t:Date.now()});
+    c.updated=Date.now();
+  });
+  persist();lbSave();
+  if(lbS.rq===rid){lbS.rq="";lbS.view=""}
+  toast("Requirement deleted");lbRender();
+}
+function lbUncounted(l,r){var rq=LB.reqs.find(function(x){return x.id===r.id});return lbLinkedAll(l.id,r.id).filter(function(c){return !lbOk(rq,c)})}
+function lbGoBack(){
+  if(lbS.view==="rq"&&lbS.rqEdit){lbS.rqEdit=false;lbRender();return}
+  if(lbS.view==="pick"&&lbS.pickR){lbS.pickR="";lbS.view="rq";lbRender();return}
+  lbS.view="";lbS.rq="";lbS.pickR="";lbS.rqEdit=false;lbRender();
+}
+function lbHead(l){
+  var back=lbS.view?'<button type="button" class="btn mini" data-lb="back">Back</button>':'<span></span>';
+  var t=lbS.view==="add"?"Add requirement":lbS.view==="rq"?"Requirement":lbS.view==="more"?"Manage logbook":lbS.view==="pick"?"Add cases":lbS.view==="editlb"?"Edit logbook":l.name;
+  return '<div class="sheethead">'+back+'<b>'+esc(t)+'</b><button type="button" class="btn mini" data-lb="close">Done</button></div>';
+}
+function lbBody(l){
+  if(lbS.view==="add")return lbAddView(l);
+  if(lbS.view==="rq")return lbReqView(l);
+  if(lbS.view==="more")return lbMoreView(l);
+  if(lbS.view==="pick")return lbPickView(l);
+  if(lbS.view==="editlb")return lbEditLb(l);
+  return lbHome(l);
+}
+function lbHome(l){
+  var s=lbStat(l.id),rs=lbReqs(l.id),h="";
+  if(lbS.msg){h+='<div class="card" style="background:var(--ok-soft)"><b class="small">'+esc(lbS.msg)+'</b></div>';lbS.msg=""}
+  var p=lbPct(s.done,s.total),dt=lbFmtDates(l);
+  h+='<div class="lbprog"><div class="lbring" style="--p:'+p+'"><b>'+s.done+'</b><i>of '+s.total+'</i></div><div class="lbmeta">'+
+     '<b>'+s.done+' of '+s.total+' requirement'+(s.total===1?"":"s")+' done</b>'+
+     '<span>'+s.sum+' of '+s.tot+' case'+(s.tot===1?"":"s")+' counted</span>'+
+     (dt||l.place?'<span>'+esc([l.place,dt].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
+     ((l.so||l.sd)?'<span>Signed off '+esc([l.so,l.sd?fmtDate(l.sd):""].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
+     '</div></div>';
+  if(rs.length){
+    var cnt={all:rs.length,remaining:0,done:0};
+    rs.forEach(function(r){var st=lbReqStat(r);if(st.done)cnt.done++;else cnt.remaining++});
+    h+='<div class="seg">'+[["all","All"],["remaining","Remaining"],["done","Done"]].map(function(x){
+      return '<button type="button" data-lb="filt" data-f="'+x[0]+'" class="'+(lbS.filter===x[0]?"on":"")+'" aria-pressed="'+(lbS.filter===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+    var shown=rs.filter(function(r){var st=lbReqStat(r);if(lbS.filter==="remaining")return !st.done;if(lbS.filter==="done")return st.done;return true});
+    h+='<div class="lblist">'+(shown.length?shown.map(function(r){
+      var st=lbReqStat(r),cls=st.done?"done":(st.n>0?"part":"");
+      return '<button type="button" class="lbr '+cls+'" data-lb="rqopen" data-r="'+r.id+'"><span class="dot">'+(st.done?"\u2713":"")+'</span><span class="t">'+esc(r.title)+'</span><span class="n">'+st.shown+'/'+st.t+'</span><span class="chev">\u203a</span></button>'}).join(""):'<div class="lbempty">'+(lbS.filter==="done"?"Nothing is done yet.":lbS.filter==="remaining"?"Every requirement is done.":"No requirements yet.")+'</div>')+'</div>';
+  }else{
+    h+='<div class="card"><p class="hint" style="margin:0">No requirements yet. Add the list your rotation asks for, one at a time or by pasting it.</p></div>';
+  }
+  h+='<button type="button" class="btn" data-lb="addopen" style="width:100%;margin-top:6px">Add requirement</button>'+
+     '<button type="button" class="btn s" data-lb="pick" style="width:100%;margin-top:8px">Add cases you already logged</button>'+
+     '<button type="button" class="lbquiet" data-lb="more">Manage this logbook</button>';
+  return h;
+}
+function lbReqView(l){
+  var r=LB.reqs.find(function(x){return x.id===lbS.rq});if(!r){lbS.view="";lbS.rq="";return lbHome(l)}
+  if(lbS.rqEdit)return lbReqForm(l,r);
+  var st=lbReqStat(r),unc=lbUncounted(l,r),cs=lbLinked(l.id,r.id),h="";
+  h+='<div class="card"><div class="lbrqt">'+esc(r.title)+'</div><div class="lbrqsum"><b>'+Math.min(st.n,st.t)+' of '+st.t+' counted</b>'+(st.done?'<span class="pill">Done</span>':'')+'</div>'+lbBar(st.n,st.t)+
+     (st.n>st.t?'<p class="hint">'+st.n+' cases counted, '+(st.n-st.t)+' more than the target.</p>':'')+
+     (r.min?'<p class="small muted" style="margin:8px 0 0">Counts only at '+esc(r.min)+' or above.</p>':'')+
+     (r.notes?'<p class="small" style="margin:8px 0 0"><span class="muted">What counts:</span> '+esc(r.notes)+'</p>':'')+
+     '<button type="button" class="btn s" data-lb="rqedit" style="width:100%;margin-top:12px">Edit requirement</button></div>';
+  h+='<div class="card"><h2>Cases here <span class="cnt">'+cs.length+'</span></h2>'+
+     (cs.length?cs.map(function(c){return '<div class="small lbcase">'+lbCaseLine(c)+'</div>'}).join(""):'<p class="hint" style="margin:0">No case counted here yet.</p>')+
+     '<button type="button" class="btn s" data-lb="rqpick" style="width:100%;margin-top:12px">Add a case</button></div>';
+  if(unc.length)h+='<div class="card"><h2>Not counted <span class="cnt">'+unc.length+'</span></h2><p class="hint" style="margin-top:0">Linked to this requirement, but below the level it asks for.</p>'+
+     unc.map(function(c){return '<div class="small" style="margin:8px 0">'+esc(c.tag||fmtDate(c.date))+(c.sv?' ('+esc(c.sv)+')':' (level not set)')+(c.sv?'':'<div class="chips">'+LEVELS.map(function(v){return '<button type="button" class="chip" data-lb="setlv" data-c="'+esc(c.id)+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>')+'</div>'}).join("")+'</div>';
+  h+='<div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn s" data-lb="up" data-r="'+r.id+'">Move up</button><button type="button" class="btn s" data-lb="dn" data-r="'+r.id+'">Move down</button></div>'+
+     '<button type="button" class="lbdanger" data-lb="delrq" data-r="'+r.id+'" style="width:100%">Delete this requirement</button>';
+  return h;
+}
+function lbReqForm(l,r){
+  return '<div class="card"><h2>Edit requirement</h2>'+
+   '<label class="lbf">Title<input id="rqt" value="'+esc(r.title)+'"></label>'+
+   '<label class="lbf">How many<input id="rqn" type="number" min="1" max="999" inputmode="numeric" value="'+esc(r.target||1)+'"></label>'+
+   '<label class="lbf">What counts (optional)<textarea id="rqo" rows="3">'+esc(r.notes||"")+'</textarea></label>'+
+   '<label class="lbf">Minimum supervision level<select id="rqm"><option value="">Any level</option>'+LEVELS.map(function(v){return '<option'+(r.min===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label>'+
+   '<p class="hint" style="margin-top:0">A case below this level stays linked but is not counted.</p>'+
+   '<details class="more"><summary>Type</summary><label class="lbf">Type<select id="rqy"><option value="count"'+(r.type!=="specific"&&r.type!=="procedure"?" selected":"")+'>Count: N cases of this</option><option value="specific"'+(r.type==="specific"?" selected":"")+'>Specific: one named item</option><option value="procedure"'+(r.type==="procedure"?" selected":"")+'>Procedure: N times</option></select></label></details>'+
+   '<button type="button" class="btn" data-lb="saverq" data-r="'+r.id+'" style="width:100%;margin-top:12px">Save</button>'+
+   '<button type="button" class="btn s" data-lb="cancelrq" style="width:100%;margin-top:8px">Cancel</button></div>';
+}
+function lbAddView(l){
+  var n=lbReqs(l.id).length;
+  var h='<div class="seg">'+[["one","One at a time"],["paste","Paste a list"]].map(function(x){
+    return '<button type="button" data-lb="addmode" data-m="'+x[0]+'" class="'+(lbS.addMode===x[0]?"on":"")+'" aria-pressed="'+(lbS.addMode===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+  if(lbS.addMode==="paste"){
+    h+='<div class="card"><p class="hint" style="margin-top:0">One per line. End a line with 5x to set how many. Rows copied from a spreadsheet work too.</p>'+
+     '<textarea id="lbpaste" rows="6" placeholder="Chest pain x5&#10;Heart failure x2&#10;Sepsis, 2, with cultures"></textarea>'+
+     '<div id="lbpv" class="small muted" style="margin-top:6px"></div>'+
+     '<button type="button" class="btn" data-lb="paste" style="width:100%;margin-top:10px">Add these lines</button>'+
+     '<label class="btn s" style="display:block;text-align:center;margin-top:8px">Choose a file<input id="csvfile" type="file" accept=".csv,text/csv,text/plain" class="hide"></label></div>';
+  }else{
+    h+='<div class="card"><label class="lbf">Title<input id="nrt" placeholder="Chest pain" autocomplete="off"></label>'+
+     '<div class="lbl">How many</div><div class="lbsteps"><button type="button" class="lbstep" data-lb="step" data-d="-1" aria-label="One fewer">\u2212</button><input id="nrn" type="number" min="1" max="999" inputmode="numeric" value="1"><button type="button" class="lbstep" data-lb="step" data-d="1" aria-label="One more">+</button></div>'+
+     '<label class="lbf">What counts (optional)<textarea id="nro" rows="2" placeholder="Ischaemic chest pain worked up in the ED"></textarea></label>'+
+     '<button type="button" class="btn" data-lb="addone" style="width:100%;margin-top:10px">Add</button></div>';
+  }
+  return h+'<p class="hint">'+(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.</p>';
+}
+function lbMoreView(l){
+  var h='<div class="lblist">'+
+   '<button type="button" class="lbr" data-lb="editlb"><span class="t">Name, dates, sign-off note</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="print"><span class="t">Print or save as PDF</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="hand"><span class="t">Hand over to a supervisor</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="pick"><span class="t">Add cases you already logged</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="arch"><span class="t">'+(l.archived?"Unarchive this logbook":"Archive this logbook")+'</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr danger" data-lb="dellb"><span class="t">Delete this logbook</span><span class="chev">\u203a</span></button>'+
+   '</div><p class="hint">Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.</p>';
+  return h;
+}
+function lbEditLb(l){
+  return '<div class="card"><h2>Logbook</h2>'+lbField("lbn","Name",l.name)+lbField("lbp","Rotation or place",l.place)+lbField("lbs","Start",l.start,"date")+lbField("lbe","End",l.end,"date")+
+   '<h2 style="margin-top:14px">Personal sign-off note</h2><p class="hint" style="margin-top:0">Your own record that a supervisor signed this logbook. It is not an official signature.</p>'+lbField("lbso","Supervisor name",l.so)+lbField("lbsd","Date signed",l.sd,"date")+
+   '<button type="button" class="btn" data-lb="savelb" style="width:100%;margin-top:12px">Save</button>'+
+   '<button type="button" class="btn s" data-lb="back" style="width:100%;margin-top:8px">Cancel</button></div>';
+}
+function lbPickView(l){
+  var rq=lbS.pickR&&LB.reqs.find(function(x){return x.id===lbS.pickR});
+  function tied(c){return (c.lbk||[]).some(function(k){return k.l===l.id&&(!rq||k.r===rq.id)})}
+  var cand=cases.filter(function(c){
+    if(tied(c))return false;
+    if(!rq&&(c.lbk||[]).some(function(k){return k.l===l.id}))return false;
+    if(lbS.pf&&c.date<lbS.pf)return false;if(lbS.pt&&c.date>lbS.pt)return false;
+    return true;
+  }).sort(function(a,b){return a.date<b.date?1:-1});
+  var h='<div class="card"><h2>'+(rq?"Cases for this requirement":"Add existing cases")+'</h2>'+
+   '<p class="hint" style="margin-top:0">'+(rq?'Pick the cases that count for "'+esc(rq.title)+'".':'Pick cases to count in this logbook. Tie them to a requirement later.')+'</p>'+
+   '<div class="row"><label class="lbf" style="flex:1">From<input id="pfrom" type="date" value="'+esc(lbS.pf||"")+'"></label><label class="lbf" style="flex:1">To<input id="pto" type="date" value="'+esc(lbS.pt||"")+'"></label></div>'+
+   '<button type="button" class="btn s mini" data-lb="pfilt" style="margin-bottom:6px">Filter by date</button>'+
+   (cand.length?cand.map(function(c){return '<label class="small" style="display:flex;gap:10px;align-items:center;margin:10px 0;min-height:44px"><input type="checkbox" class="pk" value="'+esc(c.id)+'" style="width:auto;flex:none"> <span>'+lbCaseLine(c)+'</span></label>'}).join(""):'<p class="hint">No cases to add.</p>')+
+   '<button type="button" class="btn" data-lb="pickadd" style="width:100%;margin-top:12px">Add selected</button>'+
+   '<button type="button" class="btn s" data-lb="back" style="width:100%;margin-top:8px">Cancel</button></div>';
+  return h;
+}
 function lbRender(){
   var l=lbById(lbS.id),sh=lbSheet();if(!l){lbClose();return}
-  var s=lbStat(l.id),h='<div class="sheethead"><b>'+esc(l.name)+'</b><button class="btn mini" data-lb="close">Done</button></div><div class="sheetbody">';
-  if(lbS.msg){h+='<div class="card" style="background:var(--ok-soft)"><b class="small">'+esc(lbS.msg)+'</b></div>';lbS.msg=""}
-  if(lbS.edit==="pick"){
-    var cand=cases.filter(function(c){return !(c.lbk||[]).some(function(k){return k.l===l.id})&&(!lbS.pf||c.date>=lbS.pf)&&(!lbS.pt||c.date<=lbS.pt)}).sort(function(a,b){return a.date<b.date?1:-1});
-    h+='<div class="card"><h2>Add existing cases</h2><p class="hint" style="margin-top:0">Pick cases to count. You can link them to requirements later.</p><div class="row"><label class="lbf" style="flex:1">From<input id="pfrom" type="date" value="'+esc(lbS.pf||"")+'"></label><label class="lbf" style="flex:1">To<input id="pto" type="date" value="'+esc(lbS.pt||"")+'"></label></div><button class="btn s mini" data-lb="pfilt">Filter</button>'+
-     (cand.length?cand.map(function(c){return '<label class="small" style="display:flex;gap:8px;align-items:center;margin:10px 0;min-height:44px"><input type="checkbox" class="pk" value="'+esc(c.id)+'" style="width:auto"> '+lbCaseLine(c)+'</label>'}).join(""):'<p class="hint">No cases to add.</p>')+
-     '<div class="stack"><button class="btn" data-lb="pickadd">Add selected</button><button class="btn s" data-lb="cancel">Cancel</button></div></div></div>';
-    sh.innerHTML=h;return;
-  }
-  if(lbS.edit==="lb"){
-    h+='<div class="card"><h2>Edit logbook</h2>'+lbField("lbn","Name",l.name)+lbField("lbp","Rotation / place",l.place)+lbField("lbs","Start",l.start,"date")+lbField("lbe","End",l.end,"date")+'<h2 style="margin-top:12px">Personal sign-off note</h2><p class="hint" style="margin-top:0">Your own record that a supervisor signed this logbook. It is not an official signature.</p>'+lbField("lbso","Supervisor name",l.so)+lbField("lbsd","Date signed",l.sd,"date")+
-     '<div class="stack"><button class="btn" data-lb="savelb">Save</button><button class="btn s" data-lb="arch">'+(l.archived?"Unarchive":"Archive")+'</button><button class="btn d" data-lb="dellb">Delete logbook</button><button class="btn s" data-lb="cancel">Cancel</button></div><p class="hint">Deleting a logbook never deletes your cases. Archiving hides it but keeps everything.</p></div></div>';
-    sh.innerHTML=h;return;
-  }
-  h+='<div class="card"><div class="lbhead">'+lbBar(s.done,s.total)+'<b>'+s.done+' / '+s.total+' requirements done</b><br><span class="small muted">Counted cases: '+s.sum+' of '+s.tot+' needed</span></div>'+
-   ((l.so||l.sd)?'<p class="small"><b>Signed off</b> '+esc([l.so,l.sd?fmtDate(l.sd):""].filter(Boolean).join(" · "))+' <span class="muted">(personal note)</span></p>':'')+(l.place||l.start||l.end?'<p class="small muted">'+esc([l.place,(l.start||l.end)?(l.start||"…")+" to "+(l.end||"…"):""].filter(Boolean).join(" · "))+'</p>':'')+
-   '<div class="chips">'+["all","remaining","done"].map(function(f){return '<button class="chip'+(lbS.filter===f?" on":"")+'" data-lb="filt" data-f="'+f+'">'+f[0].toUpperCase()+f.slice(1)+'</button>'}).join("")+'<button class="chip" data-lb="editlb">Edit logbook</button><button class="chip" data-lb="print">Print / PDF</button><button class="chip" data-lb="hand">Hand over</button><button class="chip" data-lb="dellb" style="color:#b3261e;border-color:#b3261e">Delete logbook</button></div></div>';
-  var rs=lbReqs(l.id);
-  if(!rs.length)h+='<div class="card"><div class="empty">No requirements yet. Add one below, or paste a list.</div></div>';
-  rs.forEach(function(r,i){
-    var st=lbReqStat(r);if(lbS.filter==="remaining"&&st.done)return;if(lbS.filter==="done"&&!st.done)return;
-    if(lbS.edit===r.id){
-      h+='<div class="card"><h2>Edit requirement</h2>'+lbField("rqt","Title",r.title)+lbField("rqn","How many (target)",r.target||1,"number")+lbField("rqo","What counts (note)",r.notes)+
-       '<label class="lbf">Type<select id="rqy"><option value="count"'+(r.type!=="specific"?" selected":"")+'>Count: N cases of X</option><option value="specific"'+(r.type==="specific"?" selected":"")+'>Specific: one named item</option><option value="procedure"'+(r.type==="procedure"?" selected":"")+'>Procedure: N times</option></select></label>'+
-       '<label class="lbf">Minimum supervision level (optional)<select id="rqm"><option value="">Any level</option>'+LEVELS.map(function(v){return '<option'+(r.min===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label><p class="hint">Cases below this level stay linked but are not counted.</p>'+'<div class="stack"><button class="btn" data-lb="saverq" data-r="'+r.id+'">Save</button><button class="btn s" data-lb="cancel">Cancel</button><button class="btn d" data-lb="delrq" data-r="'+r.id+'">Delete requirement</button></div></div>';return}
-    h+='<div class="card lbq"><button type="button" class="lbreq'+(st.done?" on":"")+'" data-lb="rqopen" data-r="'+r.id+'"><span class="ck">'+(st.done?"✓":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+st.shown+'/'+st.t+'</span></button>'+lbBar(st.n,st.t);
-    if(st.n>st.t)h+='<p class="hint">'+(st.n-st.t)+' extra counted beyond the target.</p>';
-    if(lbS.open===r.id){var ls=lbLinked(l.id,r.id);var bl=lbLinkedAll(l.id,r.id).filter(function(c){return !lbOk(r,c)});h+='<div class="lbcases">'+(bl.length?'<div class="hint">Not counted (level too low or not set):'+bl.map(function(c){return '<div>'+esc(c.tag||fmtDate(c.date))+(c.sv?' ('+esc(c.sv)+')':' (level not set)')+(c.sv?'':'<div class="chips">'+LEVELS.map(function(v){return '<button class="chip" data-lb="setlv" data-c="'+esc(c.id)+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>')+'</div>'}).join('')+'</div>':'')+(ls.length?ls.map(function(c){return '<div class="small">'+lbCaseLine(c)+'</div>'}).join(""):'<p class="hint">No cases counted here yet. Switch it on inside a case, under My part.</p>')+'</div>'}
-    h+='<div class="chips"><button class="chip" data-lb="editrq" data-r="'+r.id+'">Edit</button><button class="chip" aria-label="Move up" data-lb="up" data-r="'+r.id+'"'+(i?'':' disabled')+'>↑</button><button class="chip" aria-label="Move down" data-lb="dn" data-r="'+r.id+'"'+(i<rs.length-1?'':' disabled')+'>↓</button></div></div>';
-  });
-  h+='<div class="card"><button class="btn s" data-lb="pick" style="width:100%">Add existing cases</button></div>';
-  h+='<div class="card"><h2>Add requirement</h2>'+lbField("nrt","Title (for example: Chest pain)","")+lbField("nrn","How many","","number","1")+lbField("nro","What counts (optional)","")+'<button class="btn" data-lb="addrq" style="width:100%;margin-top:6px">Add</button></div>'+
-   '<details class="card" id="lbimp"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center">Import</summary><h2>Import CSV</h2><p class="hint" style="margin-top:0">Columns: title, target, type (count, specific or procedure), notes. A first row with "title" is skipped.</p><label class="btn s" style="display:block;text-align:center;box-sizing:border-box">Choose CSV file<input id="csvfile" type="file" accept=".csv,text/csv,text/plain" class="hide"></label><textarea id="csvtxt" rows="3" placeholder="title,target,type,notes" style="margin-top:6px"></textarea><div id="csvprev"></div><button class="btn s" data-lb="csvprev" style="width:100%;margin-top:6px">Preview</button></div>'+
-   '<div class="card"><h2>Paste a list</h2><textarea id="lbpaste" rows="4" placeholder="One per line. Add x5 or 5x at the end for the target."></textarea><button class="btn s" data-lb="paste" style="width:100%;margin-top:6px">Add these lines</button></details>';
-  h+='<p class="hint">Requirements are what you type. They are not an official list.</p></div>';
-  sh.innerHTML=h;
+  var key=lbS.view+"|"+(lbS.rq||"")+"|"+(lbS.pickR||"")+"|"+(lbS.rqEdit?"e":"");
+  var keep=(key===lbS._k)?sh.scrollTop:0;
+  if(key==="|||"&&lbS.ret!=null){keep=lbS.ret;lbS.ret=null}
+  lbS._k=key;
+  sh.innerHTML=LBCSS+lbHead(l)+'<div class="sheetbody">'+lbBody(l)+'</div>';
+  sh.scrollTop=keep;
 }
 function lbPrint(){
   var l=lbById(lbS.id);if(!l)return;
   var rs=lbReqs(l.id),pv=document.getElementById("printview");if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
   var st=lbStat(l.id);
-  pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">'+esc(l.name)+'</h1><div style="font-size:12px;margin-bottom:10px">'+esc([l.place,(l.start||l.end)?(l.start||"")+" to "+(l.end||""):""].filter(Boolean).join(" · "))+' &middot; Printed '+esc(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+' &middot; '+st.done+' of '+st.total+' requirements done</div>'((l.so||l.sd)?'<div style="font-size:12px;margin-bottom:8px">Personal sign-off note: '+esc([l.so,l.sd].filter(Boolean).join(", "))+' (not an official signature)</div>':'')+
+  pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">'+esc(l.name)+'</h1><div style="font-size:12px;margin-bottom:10px">'+esc([l.place,(l.start||l.end)?(l.start||"")+" to "+(l.end||""):""].filter(Boolean).join(" · "))+' &middot; Printed '+esc(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+' &middot; '+st.done+' of '+st.total+' requirements done</div>'+((l.so||l.sd)?'<div style="font-size:12px;margin-bottom:8px">Personal sign-off note: '+esc([l.so,l.sd].filter(Boolean).join(", "))+' (not an official signature)</div>':'')+
    '<table><thead><tr><th>Requirement</th><th>Target</th><th>Done</th><th>Cases (date, code, level, supervisor)</th></tr></thead><tbody>'+
    rs.map(function(r){var x=lbReqStat(r);return '<tr><td>'+esc(r.title)+(r.min?'<br><small>Min level: '+esc(r.min)+'</small>':'')+'</td><td>'+x.t+'</td><td>'+x.shown+(x.done?' ✓':'')+'</td><td>'+lbLinked(l.id,r.id).map(function(c){return esc(c.date||"")+' '+esc(c.tag||"")+(c.sv?' · '+esc(c.sv):'')+(c.sn?' · '+esc(c.sn):'')}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Trainee signature: ____________________ &nbsp;&nbsp; Supervisor name: ____________________ &nbsp;&nbsp; Supervisor signature: ____________________ &nbsp;&nbsp; Date: ____________</div><div style="font-size:10px;margin-top:6px">Personal record made by the trainee. Not an official document.</div>';
@@ -7137,7 +7293,7 @@ function lbhPrint(){
   setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing")},500)},50);
 }
 
-function lbOpenSheet(id){lbS={id:id,edit:"",open:"",filter:"all"};var sh=lbSheet();lbRender();sh.classList.remove("hide");document.body.style.overflow="hidden";sh.scrollTop=0}
+function lbOpenSheet(id){lbS={id:id,view:"",rq:"",pickR:"",rqEdit:false,addMode:"one",edit:"",open:"",filter:"all",msg:"",pf:"",pt:""};var sh=lbSheet();lbRender();sh.classList.remove("hide");document.body.style.overflow="hidden";sh.scrollTop=0}
 function lbVal(id){var e=document.getElementById(id);return e?e.value.trim():""}
 function csvRows(t){var rows=[],row=[],cur="",q=false;t=String(t||"").replace(/^\uFEFF/,"");
   for(var i=0;i<t.length;i++){var ch=t[i];
@@ -7155,7 +7311,7 @@ function lbCsvParse(t){
 var lbCsvOk=[];
 function lbParse(line){var pm=line.match(/^\s*(\d{1,3})\s*[x×]\s+(.+)$/i);if(pm)return {title:pm[2].trim(),target:parseInt(pm[1],10)};var m=line.match(/^(.*?)\s*(?:[x×]\s*(\d{1,3})|(\d{1,3})\s*[x×])\s*$/i);if(m&&(m[1]||"").trim())return {title:m[1].trim(),target:parseInt(m[2]||m[3],10)};return {title:line.trim(),target:1}}
 function lbAddReq(title,target,notes,type){if(!title)return false;var rs=lbReqs(lbS.id);LB.reqs.push({id:uid(),lb:lbS.id,title:title,type:type||"count",target:Math.max(1,Math.min(999,target||1)),notes:notes||"",order:rs.length?rs[rs.length-1].order+1:0,updated:Date.now()});return true}
-document.addEventListener("change",function(e){if(e.target.id==="csvfile"&&e.target.files[0]){var f=new FileReader();f.onload=function(){document.getElementById("csvtxt").value=String(f.result||"").slice(0,200000)};f.readAsText(e.target.files[0])}});
+document.addEventListener("change",function(e){if(e.target.id==="csvfile"&&e.target.files[0]){var f=new FileReader();f.onload=function(){var _pb=document.getElementById("lbpaste")||document.getElementById("csvtxt");if(_pb)_pb.value=String(f.result||"").slice(0,200000);try{lbPastePreview()}catch(x){}};f.readAsText(e.target.files[0])}});
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-lb]");if(!b)return;
   var a=b.dataset.lb,l=b.dataset.l,r=b.dataset.r,lg=lbById(lbS.id),rq=r&&LB.reqs.find(function(x){return x.id===r});
@@ -7164,30 +7320,55 @@ document.addEventListener("click",function(e){
   if(a==="open"){lbOpenSheet(l);return}
   if(a==="dellist"){if(lbDelete(l))renderLog();return}
   if(a==="close"){lbClose();return}
-  if(a==="print"){lbPrint();return}
-  if(a==="hand"){lbhShareUI();return}
+  if(a==="back"){lbGoBack();return}
+  if(a==="more"){lbS.view="more";lbRender();return}
+  if(a==="addopen"){lbS.view="add";lbS.addMode="one";lbRender();return}
+  if(a==="addmode"){lbS.addMode=b.dataset.m==="paste"?"paste":"one";lbRender();return}
+  if(a==="step"){var si=document.getElementById("nrn");if(si){var sv=parseInt(si.value,10);if(!(sv>=1))sv=1;sv+=(parseInt(b.dataset.d,10)||0);if(sv<1)sv=1;if(sv>999)sv=999;si.value=String(sv)}return}
+  if(a==="rqopen"){lbS.ret=lbSheet().scrollTop;lbS.view="rq";lbS.rq=r;lbS.rqEdit=false;lbS._k="";lbRender();return}
+  if(a==="rqedit"){lbS.rqEdit=true;lbRender();return}
+  if(a==="cancelrq"){lbS.rqEdit=false;lbRender();return}
+  if(a==="rqpick"){lbS.view="pick";lbS.pickR=lbS.rq;lbS.pf="";lbS.pt="";lbRender();return}
+  if(a==="editlb"){lbS.view="editlb";lbRender();return}
   if(!lg)return;
   if(a==="filt"){lbS.filter=b.dataset.f}
-  else if(a==="cancel"){lbS.edit=""}
-  else if(a==="pick"){lbS.edit="pick";lbS.pf="";lbS.pt=""}
+  else if(a==="cancel"){lbS.view=""}
+  else if(a==="pick"){lbS.view="pick";lbS.pickR="";lbS.pf="";lbS.pt=""}
   else if(a==="pfilt"){lbS.pf=lbVal("pfrom");lbS.pt=lbVal("pto")}
-  else if(a==="pickadd"){var n=0;document.querySelectorAll(".pk:checked").forEach(function(x){var c=cases.find(function(y){return y.id===x.value});if(c){(c.lbk=c.lbk||[]).push({l:lg.id,r:"",t:Date.now()});c.updated=Date.now();n++}});if(!n){toast("Select at least one case");return}persist();lbS.edit="";lbS.msg="Added "+n+" case"+(n===1?"":"s")+"."}
-  else if(a==="editlb"){lbS.edit="lb"}
-  else if(a==="savelb"){lg.name=lbVal("lbn")||lg.name;lg.place=lbVal("lbp");lg.start=lbVal("lbs");lg.end=lbVal("lbe");lg.so=lbVal("lbso");lg.sd=lbVal("lbsd");lbTouch(lg);lbSave();lbS.edit=""}
-  else if(a==="arch"){lg.archived=!lg.archived;lbTouch(lg);lbSave();lbS.edit="";if(lg.archived){lbClose();toast("Archived");return}}
+  else if(a==="pickadd"){var n=0;document.querySelectorAll(".pk:checked").forEach(function(x){var c=cases.find(function(y){return y.id===x.value});if(!c)return;c.lbk=c.lbk||[];if(lbS.pickR){c.lbk=c.lbk.filter(function(k){return !(k.l===lg.id&&!k.r)});c.lbk.push({l:lg.id,r:lbS.pickR,t:Date.now()})}else c.lbk.push({l:lg.id,r:"",t:Date.now()});c.updated=Date.now();n++});if(!n){toast("Select at least one case");return}persist();lbS.msg="Added "+n+" case"+(n===1?"":"s")+".";lbS.view=lbS.pickR?"rq":"";lbS.pickR=""}
+  else if(a==="savelb"){lg.name=lbVal("lbn")||lg.name;lg.place=lbVal("lbp");lg.start=lbVal("lbs");lg.end=lbVal("lbe");lg.so=lbVal("lbso");lg.sd=lbVal("lbsd");lbTouch(lg);lbSave();lbS.view=""}
+  else if(a==="arch"){lg.archived=!lg.archived;lbTouch(lg);lbSave();if(lg.archived){lbClose();toast("Archived");return}lbS.view=""}
   else if(a==="dellb"){if(!lbDelete(lg.id))return;lbClose();return}
   else if(a==="setlv"){var cc=cases.find(function(x){return x.id===b.dataset.c});if(cc){cc.sv=b.dataset.v;cc.updated=Date.now();persist()}}
-  else if(a==="rqopen"){lbS.open=lbS.open===r?"":r}
-  else if(a==="editrq"){lbS.edit=r}
-  else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);lbSave();lbS.edit=""}
-  else if(a==="delrq"&&rq){var n=lbLinked(rq.lb,rq.id).length;if(!cfm("delrq"+rq.id,"Delete this requirement?",rq.title+(n?". "+n+" counted case"+(n===1?"":"s")+" will stay in your log but stop counting here.":"."),"Delete",function(){b.click()}))return;LB.reqs=LB.reqs.filter(function(x){return x.id!==rq.id});cases.forEach(function(c){if((c.lbk||[]).some(function(k){return k.r===rq.id})){c.lbk=c.lbk.filter(function(k){return k.r!==rq.id});if(!c.lbk.some(function(k){return k.l===rq.lb}))c.lbk.push({l:rq.lb,r:"",t:Date.now()});c.updated=Date.now()}});persist();lbSave();lbS.edit=""}
-  else if(a==="addrq"){var t2=lbVal("nrt");if(!t2){toast("Type a title first");return}lbAddReq(t2,parseInt(lbVal("nrn"),10)||1,lbVal("nro"));lbSave()}
-  else if(a==="csvprev"){var tx=document.getElementById("csvtxt").value,pr=lbCsvParse(tx);lbCsvOk=pr.ok;var pv=document.getElementById("csvprev");pv.innerHTML=(pr.ok.length||pr.bad?'<p class="small">'+pr.ok.length+' ready'+(pr.bad?', '+pr.bad+' row'+(pr.bad===1?"":"s")+' skipped (empty title, bad number or unknown type)':'')+'.</p>'+pr.ok.slice(0,8).map(function(x){return '<div class="small">'+esc(x.title)+' · '+x.target+' · '+x.type+'</div>'}).join("")+(pr.ok.length?'<button class="btn" data-lb="csvadd" style="width:100%;margin-top:6px">Import '+pr.ok.length+'</button>':''):'<p class="hint">Nothing to import.</p>');return}
+  else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);lbSave();lbS.rqEdit=false}
+  else if(a==="delrq"&&rq){var rid=rq.id,rlb=rq.lb,n3=lbLinked(rlb,rid).length;cfm("delrq"+rid,"Delete this requirement?",rq.title+(n3?". "+n3+" counted case"+(n3===1?"":"s")+" will stay in your log but stop counting here.":"."),"Delete",function(){lbDelReq(rlb,rid)});return}
+  else if(a==="addone"){var t2=lbVal("nrt");if(!t2){toast("Type a title first");return}lbAddReq(t2,parseInt(lbVal("nrn"),10)||1,lbVal("nro"));lbSave();toast("Added "+t2)}
+  else if(a==="paste"){var lines=(document.getElementById("lbpaste").value||"").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),c2=0;lines.forEach(function(x){var p=lbParseAny(x);if(p&&lbAddReq(p.title,p.target,p.notes,p.type))c2++});if(!c2){toast("Nothing to add");return}lbSave();lbS.view="";toast("Added "+c2+" requirement"+(c2===1?"":'s'))}
+  else if(a==="csvprev"){var tx=document.getElementById("csvtxt").value,pr=lbCsvParse(tx);lbCsvOk=pr.ok;var pv=document.getElementById("csvprev");pv.innerHTML=(pr.ok.length||pr.bad?'<p class="small">'+pr.ok.length+' ready'+(pr.bad?', '+pr.bad+' row'+(pr.bad===1?"":"s")+' skipped (empty title, bad number or unknown type)':'')+'.</p>'+pr.ok.slice(0,8).map(function(x){return '<div class="small">'+esc(x.title)+' \u00b7 '+x.target+' \u00b7 '+x.type+'</div>'}).join("")+(pr.ok.length?'<button type="button" class="btn" data-lb="csvadd" style="width:100%;margin-top:6px">Import '+pr.ok.length+'</button>':''):'<p class="hint">Nothing to import.</p>');return}
   else if(a==="csvadd"){lbCsvOk.forEach(function(x){lbAddReq(x.title,x.target,x.notes,x.type)});var n2=lbCsvOk.length;lbCsvOk=[];lbSave();toast("Imported "+n2)}
-  else if(a==="paste"){var lines=(document.getElementById("lbpaste").value||"").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),c=0;lines.forEach(function(x){var p=lbParse(x);if(lbAddReq(p.title,p.target))c++});if(!c){toast("Nothing to add");return}lbSave();toast("Added "+c)}
+  else if(a==="print"){lbPrint();return}
+  else if(a==="hand"){lbhShareUI();return}
   else if((a==="up"||a==="dn")&&rq){var rs=lbReqs(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
   lbRender();
 });
+function lbParseAny(line){
+  var s2=String(line||"").trim();if(!s2)return null;
+  if(s2.indexOf(",")>-1||s2.indexOf("\t")>-1){
+    var r=(csvRows(s2)[0]||[]),ti=(r[0]||"").trim();if(!ti)return null;
+    var n=r[1]==null||String(r[1]).trim()===""?1:parseInt(r[1],10);if(!(n>=1&&n<=999))n=1;
+    var c2=(r[2]||"").trim(),c3=(r[3]||"").trim(),ty="count",nt=c2;
+    if(/^(count|specific|procedure)$/i.test(c2)){ty=c2.toLowerCase();nt=c3}
+    return {title:ti.slice(0,120),target:ty==="specific"?1:n,type:ty,notes:nt.slice(0,200)};
+  }
+  var p=lbParse(s2);p.type="count";return p;
+}
+function lbPastePreview(){
+  var el=document.getElementById("lbpaste"),pv=document.getElementById("lbpv");if(!el||!pv)return;
+  var lines=String(el.value||"").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),ok=0;
+  lines.forEach(function(x){if(lbParseAny(x))ok++});
+  pv.textContent=ok?(ok+" line"+(ok===1?"":"s")+" ready"):(lines.length?"Nothing readable in that yet.":"");
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="lbpaste")lbPastePreview()});
 function lbMerge(data){
   var n=0;if(!data||typeof data!=="object")return 0;
   function mg(arr,inc){(Array.isArray(inc)?inc:[]).forEach(function(o){if(!o||typeof o!=="object"||!o.id)return;var i=arr.findIndex(function(x){return x.id===o.id});
@@ -11064,7 +11245,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.152";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.153";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
