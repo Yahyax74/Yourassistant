@@ -3400,30 +3400,18 @@ var SAFE=(function(){
     if(!cases.some(function(x){return x.id===c.id}))cases.push(c);
     return true;
   }
-  function clearSnaps(keepT){
+  function clearSnaps(){
     return open().then(function(d){
       if(!d)return true;
       return new Promise(function(res){
         try{
-          var tx=d.transaction("snaps","readwrite"),st=tx.objectStore("snaps");
-          if(keepT){
-            var q=st.getAllKeys();
-            q.onsuccess=function(){(q.result||[]).forEach(function(k){if(k!==keepT)st.delete(k)})};
-          }else st.clear();
+          var tx=d.transaction("snaps","readwrite");tx.objectStore("snaps").clear();
           tx.oncomplete=function(){lastStr="";res(true)};tx.onerror=function(){res(false)};tx.onabort=function(){res(false)};
         }catch(e){res(false)}
       });
     });
   }
-  /* the copy written before a deliberate Delete all: pinned, and read back before anything is deleted */
-  function snapPre(why,str,n){
-    var t=Date.now();
-    return put({t:t,n:n,why:why||"before Delete all",pin:true,keep:true,data:str}).then(function(ok){
-      if(!ok)return 0;
-      return list().then(function(a){var f=a.filter(function(x){return x.t===t})[0];return (f&&f.data===str)?t:0});
-    });
-  }
-  return {meaningful:meaningful,touch:touch,snap:snap,snapPre:snapPre,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histPush:histPush,histDrop:histDrop,clearSnaps:clearSnaps};
+  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histPush:histPush,histDrop:histDrop,clearSnaps:clearSnaps};
 })();
 var draftTimer;
 function queueDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(SAFE.saveDraft,1200)}
@@ -6457,6 +6445,17 @@ function setFold(k,title,count,body){
     '<span class="cnt" id="cnt-'+k+'">'+esc(count==null?"":count)+'</span></summary>'+body+'</details>';
 }
 function bkHelp(sum,body){return '<details class="help"><summary>'+esc(sum)+'</summary><p>'+body+'</p></details>'}
+/* Delete all: every case goes to Recently deleted, and only emptying it makes that permanent */
+function wipeAllCases(){
+  var n=cases.length;
+  cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});
+  cases=[];
+  try{meta.wipedAt=Date.now();writeJSON(META,meta)}catch(e){}
+  try{SAFE.clearSnaps().then(function(){try{renderBk();fillSafety()}catch(e){}})}catch(e){}
+  persist();updateCount();renderBk();
+  try{hideNotice()}catch(e){}
+  toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
+}
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
   $("#v-bk").innerHTML=SETCSS+
@@ -6478,15 +6477,16 @@ function renderBk(){
        '</div></div>'+
      setFold("snaps","Automatic safety copies","", 
        '<p class="small muted">Made as you work. Not a backup file.</p>'+
-       bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too. Delete all keeps one full copy of everything here and clears the rest.")+
+       bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too. Delete all clears every copy on this phone.")+
        '<div id="snaplist" class="small muted" style="margin-top:8px">Loading...</div>'+
        '<p class="small muted" id="persistline" style="margin-top:6px"></p>'+
        '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button>'+
        '<div class="clearwrap"><button class="btn d mini" data-clear="snaps">Delete all safety copies</button></div>')+
      setFold("trash","Recently deleted",String(SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length),
-       '<p class="small muted">Kept 30 days, most recent 50.</p>'+
+
        '<div id="triplist" class="small muted" style="margin-top:6px"></div>'+
        '<div class="clearwrap"><button class="btn d mini" data-clear="trash">Empty Recently deleted</button></div>')+
+     '<p class="small muted" style="margin:-2px 2px 12px">Shows the last 50 deleted cases, kept for 30 days.</p>'+
      setFold("drafts","Drafts",String(draftRows().length),
        '<p class="small muted">Cases you started and did not save.</p>'+
        '<div id="draftlist" class="small muted" style="margin-top:6px"></div>'+
@@ -6495,7 +6495,9 @@ function renderBk(){
      '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin-top:8px">Coach: six steps. Full form: everything on one page.</p></div>')+
    bkSec("Security",
      lockHTML()+
-     '<div class="card"><h2>Delete all cases</h2><p class="small muted">Every case on this phone, and the automatic safety copies. It first saves one full copy in Automatic safety copies and keeps it. Recently deleted keeps the newest 50 for 30 days.</p><button class="btn d mini" data-act="wipe" style="margin-top:10px">Delete all cases</button></div>')+
+     '<div class="card"><h2>Delete all cases</h2><p class="small muted">Every case on this phone moves to Recently deleted, where it stays for 30 days or until you empty it. The automatic safety copies are deleted now.</p>'+
+     (cases.length>50?'<p class="small" style="color:var(--bad);margin:6px 0 0">You have '+cases.length+' cases, and Recently deleted shows the last 50: the oldest '+(cases.length-50)+' will not be kept.</p>':'')+
+     '<div class="clearwrap"><button class="btn d mini" data-clear="cases">Delete all cases</button></div></div>')+
    bkSec("Appearance", appearanceHTML())+
    bkSec("About",
      '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
@@ -6511,13 +6513,15 @@ document.addEventListener("click",function(e){
     var kind=cb.dataset.clear;
     if(cb.dataset.armed!=="1"){
       cb.dataset.armed="1";cb.dataset.label=cb.textContent;
-      cb.textContent="Tap again to delete";
+      cb.textContent=(kind==="cases")?"Tap again to delete all":"Tap again to delete";
       clearTimeout(cb._t);
       cb._t=setTimeout(function(){if(cb&&cb.isConnected){cb.dataset.armed="0";cb.textContent=cb.dataset.label}},5000);
       return;
     }
     cb.dataset.armed="0";cb.textContent=cb.dataset.label||"Delete";
-    if(kind==="drafts"){
+    if(kind==="cases"){
+      wipeAllCases();
+    }else if(kind==="drafts"){
       try{SAFE.clearDraft()}catch(x){}
       try{localStorage.removeItem("wardlog.draftHist")}catch(x){}
       try{draft=blank();ccq="";openGroup="";step=1;window._draftT=null}catch(x){}
@@ -7316,23 +7320,6 @@ document.addEventListener("click",function(e){
   else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
-  else if(act==="wipe"){
-    appField({title:"Delete all cases?",body:"This deletes every case on this phone, and the automatic safety copies made from them. Before it deletes anything it saves one full copy of every case in Settings > Automatic safety copies, and downloads a backup file, so there is always a way back. Recently deleted keeps the newest 50 for 30 days.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){
-      var n=cases.length,pre=n?JSON.stringify(cases):"";
-      (pre?SAFE.snapPre("before Delete all",pre,n):Promise.resolve(0)).then(function(kept){
-        if(pre&&!kept){toast("Could not save the full copy, so nothing was deleted");return}
-        /* a second copy outside the app. It never decides anything: the store copy above is the gate. */
-        try{download("yourlog-before-delete-all-"+stamp()+".json",payload(),"application/json")}catch(e){}
-        cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});
-        cases=[];
-        try{meta.wipedAt=Date.now();writeJSON(META,meta)}catch(e){}
-        try{SAFE.clearSnaps(kept||undefined).then(function(){try{renderBk();fillSafety()}catch(e){}})}catch(e){}
-        persist();updateCount();renderBk();
-        try{hideNotice()}catch(e){}
-        toast(kept?"All cases deleted. Full copy of "+n+" in Settings > Automatic safety copies":"All cases deleted");
-      });
-    })
-  }
 });
 
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="funew"){e.preventDefault();addFU()}});
@@ -11078,7 +11065,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.150";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.151";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

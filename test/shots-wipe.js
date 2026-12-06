@@ -13,6 +13,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await p.evaluate(()=>document.querySelector('nav [data-tab="bk"]').click());await sleep(900);
  const card=await p.evaluateHandle(()=>{const hs=[].slice.call(document.querySelectorAll('#v-bk h2'));const h=hs.filter(x=>/Delete all cases/i.test(x.textContent))[0];return h?h.closest('.card'):null});
  if(card.asElement())await card.asElement().screenshot({path:'/tmp/yl/shots/wipe-card-360.png'});
- await p.evaluate(()=>document.querySelector('[data-act="wipe"]').click());await sleep(500);
- await p.screenshot({path:'/tmp/yl/shots/wipe-confirm-360.png'});
+ // the armed state
+ await p.evaluate(()=>document.querySelector('[data-clear="cases"]').click());await sleep(300);
+ const card2=await p.evaluateHandle(()=>{const hs=[].slice.call(document.querySelectorAll('#v-bk h2'));const h=hs.filter(x=>/Delete all cases/i.test(x.textContent))[0];return h?h.closest('.card'):null});
+ if(card2.asElement())await card2.asElement().screenshot({path:'/tmp/yl/shots/wipe-armed-360.png'});
+ // the note under Recently deleted, folded: wrapped so one shot holds both
+ await p.evaluate(()=>{const d=document.querySelector('details[data-fold="trash"]');const n=d.nextElementSibling;
+   const w=document.createElement('div');w.id='shotwrap';w.style.cssText='background:var(--bg);padding:8px 0';
+   d.parentNode.insertBefore(w,d);w.appendChild(d);w.appendChild(n);w.scrollIntoView({block:'center'})});
+ await sleep(500);
+ const wrap=await p.$('#shotwrap');if(wrap)await wrap.screenshot({path:'/tmp/yl/shots/trash-note-360.png'});
  await b.close();srv.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
