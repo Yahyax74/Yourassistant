@@ -696,6 +696,11 @@ details.card>summary h2{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:base
 details.card>summary h2 .x{float:none;margin-left:auto}
 details.card>summary h2 .bdg{margin-left:0}
 .stepbar{position:sticky;top:63px;z-index:4;background:var(--bg);padding:6px 0 8px;margin:-4px 0 6px}
+.plw{display:inline-flex;align-items:center;gap:2px}
+.plres{position:relative;border:1px solid var(--chipline);background:var(--bg);color:var(--muted);border-radius:999px;width:22px;height:22px;min-width:22px;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;padding:0;opacity:.65}
+.plres::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:999px}
+#plresbox .chip{min-height:44px;padding:10px 14px}
+.plres:hover,.plres:focus-visible{opacity:1;color:var(--acc);border-color:var(--acc)}
 .jumprow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .jumprow button{border:1px solid var(--chipline);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
 .jlist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -3514,17 +3519,82 @@ document.addEventListener("click",function(e){
 
 
 /* ---------- v2: Tasks, Today, Coach ---------- */
+var taskKind="task";
+function isRes(t){return !!(t&&t.k==="res")}
+function resWait(c){return (c&&c.tasks||[]).filter(function(t){return isRes(t)&&!t.done})}
+function resBack(c){return (c&&c.tasks||[]).filter(function(t){return isRes(t)&&t.done})}
+function resWhen(t,td){var dd=daysBetween(td||today(),(t&&t.due)||td||today());if(dd<0)return "Overdue "+Math.abs(dd)+"d";if(dd===0)return "Expected today";return "Expected "+(t.due?fmtDate(t.due):"")}
+function resBackLine(t){return String(t.t||"")+(t.val?" "+t.val:"")+(t.rd?" \u00b7 "+fmtDate(t.rd):"")}
+function resNames(c){return resWait(c).map(function(t){return String(t.t||"").trim()}).filter(Boolean).join("; ")}
+function idTextWarn(t){
+  var x=String(t||"");if(!x)return "";
+  if(/\d[\d\s-]{5,}\d/.test(x)&&/\d{5,}/.test(x.replace(/[\s,.-]/g,"")))return "A long number looks like a file, ID or phone number. Take it out.";
+  if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.test(x))return "An email address looks like a patient identifier. Take it out.";
+  if(/\b(mr|mrs|ms|miss|dr|prof)\.?\s+[A-Za-z]/i.test(x))return "A title followed by a name was found. Use a bed number or your own code.";
+  return "";
+}
+function plResRender(){
+  var b=document.getElementById("plresbox");if(!b)return;
+  var sel=(draft.plan||[]).filter(Boolean);
+  b.innerHTML=sel.length?'<div class="lbl xl">Waiting for result</div><p class="hint" style="margin:0 0 4px">Tap a planned item to chase its result. It goes on the list as expected tomorrow.</p><div class="chips">'+sel.map(function(x){return '<button type="button" class="chip sm" data-plres="'+esc(x)+'" aria-label="Waiting for result: '+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>':'';
+}
+function resAdd(label){
+  var t=String(label||"").trim().slice(0,120);if(!t)return;
+  draft.tasks=draft.tasks||[];
+  var dup=draft.tasks.some(function(x){return isRes(x)&&!x.done&&String(x.t||"").trim().toLowerCase()===t.toLowerCase()});
+  if(dup){toast("Already waiting for "+t);return}
+  draft.tasks.push({t:t,k:"res",o:today(),due:addDays(1),done:false,val:"",rn:"",rd:""});
+  renderTasks();syncTasks();toast("Waiting for "+t+" \u00b7 expected "+fmtDate(addDays(1)));
+}
+function resFind(id,i){
+  var c=id?(cases.find(function(x){return x.id===id})||null):null;
+  var src=c||draft,t=(src.tasks||[])[+i];
+  return (t&&isRes(t))?{c:c,src:src,t:t,i:+i}:null;
+}
+function resOpen(id,i){
+  var f=resFind(id,i);if(!f)return;
+  var t=f.t;
+  hoSheet('<div class="sheethead"><b>'+esc(t.t)+'</b><button class="btn mini" data-xact="jumpclose">Close</button></div><div class="sheetbody">'+
+   '<div class="card"><div class="small muted" style="margin-bottom:6px">'+(t.o?"Ordered "+esc(fmtDate(t.o))+" \u00b7 ":"")+'expected '+esc(t.due?fmtDate(t.due):"no date")+'</div>'+
+   '<label>Result</label><input id="resval" value="'+esc(t.val||"")+'" placeholder="e.g. 0.02 or negative" autocomplete="off" maxlength="40">'+
+   '<label style="margin-top:10px">Note (optional)</label><input id="resnote" value="'+esc(t.rn||"")+'" placeholder="e.g. repeat in 3 hours" autocomplete="off" maxlength="120">'+
+   '<div id="reswarn" class="small" style="color:#a3341f;margin-top:8px;display:none"></div>'+
+   '<button class="btn" data-xact="ressave" data-id="'+esc(id||"")+'" data-i="'+i+'" style="width:100%;margin-top:12px">Save result</button>'+
+   '<p class="hint">Saving adds a line to the case follow-up and marks this result received.</p></div></div>');
+}
+function resSave(id,i){
+  var f=resFind(id,i);if(!f)return;
+  var val=(($("#resval")||{}).value||"").trim().slice(0,40), rn=(($("#resnote")||{}).value||"").trim().slice(0,120);
+  if(!val){toast("Type the result first");return}
+  var w=idTextWarn(rn);
+  if(w){var e=$("#reswarn");if(e){e.style.display="";e.textContent=w}toast("Check the note before saving");return}
+  var t=f.t,src=f.src;
+  t.val=val;t.rn=rn;t.rd=today();t.done=true;
+  src.fu=src.fu||[];src.fu.push({d:today(),t:"Result: "+t.t+" "+val+(rn?" - "+rn:"")});
+  src.updated=Date.now();
+  if(f.c){persist();updateCount();}else{try{renderFU()}catch(e){}syncTasks();}
+  hoClose();
+  try{renderTasks()}catch(e){}
+  try{renderToday()}catch(e){}
+  toast("Result saved");
+  if(f.c)setTimeout(function(){try{caseView(f.c.id)}catch(e){}},80);
+}
 function addDays(n){var d=new Date();d.setDate(d.getDate()+n);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function tasksHTML(){
   return sec("tasks","t-fu",'Tasks &amp; reminders <span class="x small muted">shown on Today</span> <button type="button" class="btn mini" style="float:right;margin:-4px 0" data-xact="taskopen">Add task</button>','<div id="tasklist"></div>'+
    '<div class="row" style="margin-top:8px"><input id="tasknew" placeholder="e.g. Check CBC result, call surgery" autocomplete="off"></div>'+
-   '<div class="row" style="margin-top:8px"><input type="date" id="taskdue" value="'+addDays(1)+'"><button type="button" class="btn mini" data-xact="taskadd">Add task</button></div>'+
+   '<div class="row" style="margin-top:8px"><input type="date" id="taskdue" value="'+addDays(1)+'"><button type="button" class="btn mini" id="tk-add" data-xact="taskadd">'+(taskKind==="res"?"Add result":"Add task")+'</button></div>'+
+   '<div class="row" style="margin-top:8px;flex-wrap:wrap"><span class="small muted" style="margin-right:6px">Add as</span><button type="button" class="chip sm'+(taskKind==="task"?" on":"")+'" id="tk-task" data-xact="taskkind" data-v="task">Task</button><button type="button" class="chip sm'+(taskKind==="res"?" on":"")+'" id="tk-res" data-xact="taskkind" data-v="res">Result</button></div>'+
    '<div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" class="chip sm" data-xact="duequick" data-n="0">Today</button><button type="button" class="chip sm" data-xact="duequick" data-n="1">Tomorrow</button><button type="button" class="chip sm" data-xact="duequick" data-n="3">In 3 days</button><button type="button" class="chip sm" data-xact="duequick" data-n="7">In a week</button></div>',draft.tasks&&draft.tasks.length>0);
 }
 function renderTasks(){
   var el=$("#tasklist");if(!el)return;
   el.innerHTML=(draft.tasks||[]).length?draft.tasks.map(function(t,i){
-    return '<div class="fu"><button type="button" class="gi'+(t.done?" on":"")+'" data-xact="tasktog" data-i="'+i+'"><span class="bx"></span><span class="gt">'+esc(t.t)+' <span class="muted">· '+esc(fmtDate(t.due))+'</span></span></button><button type="button" class="xbtn" data-xact="taskdel" data-i="'+i+'" aria-label="Delete">&#10005;</button></div>';
+    var res=isRes(t);
+    var tail=res?(t.done?" \u00b7 result "+esc(t.val||"")+(t.rd?" \u00b7 "+esc(fmtDate(t.rd)):""):" \u00b7 expected "+esc(t.due?fmtDate(t.due):"no date")):" \u00b7 "+esc(fmtDate(t.due));
+    var lbl=(res?'<span class="pill acc">Result</span> ':'')+esc(t.t)+' <span class="muted">'+tail+'</span>';
+    var act=res?'data-xact="taskres" data-i="'+i+'" aria-label="Enter the result"':'data-xact="tasktog" data-i="'+i+'"';
+    return '<div class="fu"><button type="button" class="gi'+(t.done?" on":"")+'" '+act+'><span class="bx"></span><span class="gt">'+lbl+'</span></button><button type="button" class="xbtn" data-xact="taskdel" data-i="'+i+'" aria-label="Delete">&#10005;</button></div>';
   }).join(""):'<div class="small muted">No tasks yet.</div>';
 }
 function syncTasks(){
@@ -3544,10 +3614,11 @@ function instCard(){
   v.insertBefore(d,v.firstChild);
 }
 function renderToday0(){
-  var td=today(),over=[],now=[],soon=[],open=[],reads=[];
+  var td=today(),over=[],now=[],soon=[],open=[],reads=[],wait=[];
   cases.forEach(function(c){
     (c.tasks||[]).forEach(function(t,i){
       if(t.done)return;var r={c:c,t:t,i:i},dd=daysBetween(td,t.due||td);
+      if(isRes(t)){r.dd=dd;wait.push(r);return}
       if(dd<0)over.push(r);else if(dd===0)now.push(r);else if(dd<=7)soon.push(r);
     });
     if(c.status!=="Closed")open.push(c);
@@ -3555,14 +3626,19 @@ function renderToday0(){
   });
   function trow(x,cls,txt){return '<div class="trow"><button class="bx2" data-xact="ttoday" data-id="'+esc(x.c.id)+'" data-i="'+x.i+'" aria-label="Mark done"></button><div class="tx"><b>'+esc(x.t.t)+'</b><small><span class="due '+cls+'">'+txt+'</span>'+esc(caseLabel(x.c))+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(x.c.id)+'">Open</button></div>'}
   function list(a,cls,fn){return a.map(function(x){return trow(x,cls,fn(x))}).join("")}
+  function rrow(x){var txt=resWhen(x.t,td),cls=x.dd<0?"over":(x.dd===0?"now":"soon");
+    return '<div class="trow"><div class="tx"><b>'+esc(x.t.t)+' <span class="pill acc">Result</span></b><small><span class="due '+cls+'">'+esc(txt)+'</span>'+esc(caseLabel(x.c))+'</small></div><button class="open2" data-xact="cvview" data-id="'+esc(x.c.id)+'">Open</button></div>'}
+  var waitDue=wait.filter(function(x){return x.dd<=0}).sort(function(a,b){return a.dd-b.dd});
   var h='<div class="card today-hero"><h2>'+esc(new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+'</h2>'+
     '<div class="big">'+(over.length+now.length?(over.length+now.length)+" task"+(over.length+now.length===1?" needs":"s need")+" you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
     '<div class="stats"><div><b>'+open.length+'</b><span>open cases</span></div><div><b>'+(over.length+now.length)+'</b><span>tasks due</span></div><div><b>'+reads.length+'</b><span>to read</span></div></div>'+
     '<button class="btn light" data-xact="newcase">+ Start a new case</button><button class="btn light" data-xact="scan" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Scan a handover QR</button><button class="btn light" data-calc="openlist" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Calculators</button></div>';
   h+=wnCard();
   if(cases.length&&backupStale())h+='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)"><h2 style="color:var(--warn)">Back up your cases</h2><div class="small" style="margin-bottom:8px">'+(meta.lastBackup?'Your last backup was more than a week ago.':'You have not saved a backup file yet.')+' Cases live only on this phone.</div>'+(bkShareOK()?'<button class="btn mini" data-act="share-json">Share backup</button><button class="btn s mini" data-tab-go="bk" style="margin-top:6px">Open Backup</button>':'<button class="btn mini" data-tab-go="bk">Open Backup</button>')+'</div>';
-  if(over.length||now.length)h+='<div class="card"><h2>Due now</h2>'+list(over,"over",function(x){return "Overdue "+Math.abs(daysBetween(td,x.t.due))+"d"})+list(now,"now",function(){return "Today"})+'</div>';
+  if(over.length||now.length||waitDue.length)h+='<div class="card"><h2>Due now</h2>'+list(over,"over",function(x){return "Overdue "+Math.abs(daysBetween(td,x.t.due))+"d"})+list(now,"now",function(){return "Today"})+waitDue.map(rrow).join("")+'</div>';
   if(soon.length)h+='<div class="card"><h2>Coming up (7 days)</h2>'+list(soon.sort(function(a,b){return a.t.due<b.t.due?-1:1}),"soon",function(x){return fmtDate(x.t.due)})+'</div>';
+  var waitLater=wait.filter(function(x){return x.dd>0});
+  if(waitLater.length)h+='<div class="card"><h2>Waiting on results</h2>'+waitLater.sort(function(a,b){return a.dd-b.dd}).map(rrow).join("")+'</div>';
   h+='<div class="card"><h2>Open cases</h2>'+(open.length?open.sort(function(a,b){return a.date<b.date?-1:1}).map(function(c){
     var age=daysBetween(c.date,td);
     return '<div class="trow"><div class="tx"><b>'+esc(caseLabel(c))+'</b><small>'+(c.dx?esc(c.dx)+" · ":"")+(age>0?"day "+(age+1):"seen today")+'</small></div><button class="open2" data-xact="opencase" data-id="'+esc(c.id)+'">Open</button></div>'}).join(""):'<div class="emptyt">No open cases. Cases you mark Open appear here so nothing is forgotten.</div>')+'</div>';
@@ -3786,6 +3862,9 @@ document.addEventListener("click",function(e){
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
   else if(a==="setmode"){coach=b.dataset.v==="coach";try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}renderBk()}
   else if(a==="exportpick"){var _op=[["Backup file (JSON)","exp-json"]];if(bkShareOK())_op.push(["Share backup file","share-json"]);_op=_op.concat([["Text (.md)","md"],["Spreadsheet (CSV)","exp-csv"],["Logbook table (print / PDF)","print"],["Portfolio for sign-off (print / PDF)","printport"],["Copy backup as text","copy-json"],["Copy portfolio as text","copyport"]]);appChoice("Export","Choose a format.",_op.map(function(x){return x[0]}).concat(["Cancel"]),function(i){var m=_op[i]&&_op[i][1];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else if(m==="printport"||m==="copyport")t.dataset.xact=m;else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
+  else if(a==="cvview"){caseView(b.dataset.id)}
+  else if(a==="cvres"){resOpen(b.dataset.id,b.dataset.i)}
+  else if(a==="ressave"){resSave(b.dataset.id,b.dataset.i)}
   else if(a==="jumpopen"){formJumpOpen()}
   else if(a==="jumpclose"){hoClose()}
   else if(a==="addtop"){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}}
@@ -3808,8 +3887,13 @@ document.addEventListener("click",function(e){
   else if(a==="cvdel"){var cvd=cases.find(function(x){return x.id===b.dataset.id});if(cvd)deleteCaseById(cvd.id)}
   else if(a==="taskopen"){e.preventDefault();var _d=b.closest("details");if(_d){_d.open=true;secOpen.tasks=true}var _i=$("#tasknew");if(_i)setTimeout(function(){try{_i.focus()}catch(x){}},50)}
   else if(a==="duequick"){$("#taskdue").value=addDays(n)}
-  else if(a==="taskadd"){var t=($("#tasknew").value||"").trim();if(!t){toast("Type the task first");return}
-    draft.tasks=draft.tasks||[];draft.tasks.push({t:t.slice(0,120),due:$("#taskdue").value||addDays(1),done:false});$("#tasknew").value="";renderTasks();syncTasks();toast(draft.id?"Task saved":"Task added")}
+  else if(a==="taskkind"){taskKind=b.dataset.v==="res"?"res":"task";var _tk=$("#tk-task"),_tr=$("#tk-res"),_tb=$("#tk-add");if(_tk)_tk.classList.toggle("on",taskKind==="task");if(_tr)_tr.classList.toggle("on",taskKind==="res");if(_tb)_tb.textContent=taskKind==="res"?"Add result":"Add task"}
+  else if(a==="taskres"){resOpen(draft.id||"",n)}
+  else if(a==="taskadd"){var t=($("#tasknew").value||"").trim();if(!t){toast(taskKind==="res"?"Type the test first":"Type the task first");return}
+    draft.tasks=draft.tasks||[];
+    if(taskKind==="res")draft.tasks.push({t:t.slice(0,120),k:"res",o:today(),due:$("#taskdue").value||addDays(1),done:false,val:"",rn:"",rd:""});
+    else draft.tasks.push({t:t.slice(0,120),due:$("#taskdue").value||addDays(1),done:false});
+    $("#tasknew").value="";renderTasks();syncTasks();toast(taskKind==="res"?"Waiting for result":(draft.id?"Task saved":"Task added"))}
   else if(a==="tasktog"){draft.tasks[n].done=!draft.tasks[n].done;renderTasks();syncTasks()}
   else if(a==="nnbulk"){nnRun()}
   else if(a==="taskdel"){var _rt=draft.tasks.splice(n,1)[0];renderTasks();syncTasks();toastUndo("Task deleted.",function(){draft.tasks=draft.tasks||[];draft.tasks.splice(Math.min(n,draft.tasks.length),0,_rt);renderTasks();syncTasks()})}
@@ -3849,7 +3933,7 @@ function hoBuild(c,sel,note){
   if(on("dx")){put("dx",c.dx);put("fdx",c.fdx);put("ddx",(c.ddx||[]).filter(Boolean));put("status",c.status);put("outcome",c.outcome)}
   if(on("plan")){put("plan",c.plan);put("pcs",c.pcs)}
   if(on("fu"))put("fu",(c.fu||[]).map(function(f){return {d:f.d,t:f.t}}));
-  if(on("tasks"))put("tasks",(c.tasks||[]).map(function(t){return {t:t.t,due:t.due,done:!!t.done}}));
+  if(on("tasks"))put("tasks",(c.tasks||[]).map(function(t){var o={t:t.t,due:t.due,done:!!t.done};if(isRes(t)){o.k="res";o.o=t.o||"";o.val=t.val||"";o.rn=t.rn||"";o.rd=t.rd||""}return o}));
   if(on("lp")){put("lp",c.lp);put("rd",(c.rd||[]).map(function(r){return {t:r.t,done:!!r.done}}))}
   if(on("notes"))put("notes",c.notes);
   HO_GROUPS.forEach(function(g){if(on(g[0]))o.inc.push(g[1])});
@@ -3870,7 +3954,7 @@ function hoRisk(o){
   var b=[],w=[],txt=[];
   ["tag","dx","fdx","meds","pl","pi","fht","notes","note","ccOther","lp"].forEach(function(k){if(o[k])txt.push(String(o[k]))});
   (o.ddx||[]).concat(o.plan||[]).forEach(function(x){txt.push(String(x))});
-  (o.fu||[]).forEach(function(f){txt.push(String(f.t))});(o.tasks||[]).forEach(function(t){txt.push(String(t.t))});(o.rd||[]).forEach(function(r){txt.push(String(r.t))});
+  (o.fu||[]).forEach(function(f){txt.push(String(f.t))});(o.tasks||[]).forEach(function(t){txt.push(String(t.t));if(t.val)txt.push(String(t.val));if(t.rn)txt.push(String(t.rn))});(o.rd||[]).forEach(function(r){txt.push(String(r.t))});
   var all=txt.join(" \n ");
   if(/\d[\d\s-]{5,}\d/.test(all)&&/\d{5,}/.test(all.replace(/[\s,.-]/g,"")))b.push("A long number was found. It could be a file, ID or phone number.");
   if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.test(all))w.push("An email address was found.");
@@ -3906,7 +3990,10 @@ function hoClean(o){
   if(Object.keys(cu).length)c.cu=cu;
   ["chk","plan","ddx","pdone"].forEach(function(k){if(Array.isArray(o[k]))c[k]=o[k].slice(0,60).map(function(x){return String(x).slice(0,120)})});
   if(Array.isArray(o.fu))c.fu=o.fu.slice(0,60).filter(function(f){return f&&typeof f.t==="string"}).map(function(f){return {d:/^\d{4}-\d{2}-\d{2}$/.test(f.d)?f.d:today(),t:f.t.slice(0,300)}});
-  if(Array.isArray(o.tasks))c.tasks=o.tasks.slice(0,60).filter(function(t){return t&&typeof t.t==="string"}).map(function(t){return {t:t.t.slice(0,120),due:/^\d{4}-\d{2}-\d{2}$/.test(t.due)?t.due:today(),done:!!t.done}});
+  if(Array.isArray(o.tasks))c.tasks=o.tasks.slice(0,60).filter(function(t){return t&&typeof t.t==="string"}).map(function(t){
+    var q={t:t.t.slice(0,120),due:/^\d{4}-\d{2}-\d{2}$/.test(t.due)?t.due:today(),done:!!t.done};
+    if(t.k==="res"){q.k="res";q.o=/^\d{4}-\d{2}-\d{2}$/.test(t.o)?t.o:"";q.val=String(t.val||"").slice(0,40);q.rn=String(t.rn||"").slice(0,120);q.rd=/^\d{4}-\d{2}-\d{2}$/.test(t.rd)?t.rd:""}
+    return q});
   if(Array.isArray(o.rd))c.rd=o.rd.slice(0,60).filter(function(r){return r&&typeof r.t==="string"}).map(function(r){var o2={t:r.t.slice(0,300),done:!!r.done};if((r.lib==="u"||r.lib==="g")&&r.id!==undefined&&r.id!==null&&String(r.id).length<40){o2.lib=r.lib;o2.id=String(r.id).slice(0,40)}return o2});
   if(typeof o.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.date))c.date=o.date;
   if(o.status==="Open"||o.status==="Closed")c.status=o.status;
@@ -3970,7 +4057,12 @@ function hoPreview(c){
   var tmp=Object.assign(blank(),c);delete tmp.inc;
   var txt=finalText(tmp),extra="";
   if(c.tag||c.date)extra+='<p class="small" style="margin:0 0 8px"><b>Code:</b> '+esc(c.tag||"none")+' &nbsp; <b>Date:</b> '+esc(c.date?fmtDate(c.date):"none")+'</p>';
-  if((c.tasks||[]).length)extra+='<h2 style="margin-top:12px">Tasks</h2><div class="sumtext">'+c.tasks.map(function(t){return esc(t.t)+" ("+esc(fmtDate(t.due))+(t.done?", done":"")+")"}).join("<br>")+'</div>';
+  var _t2=(c.tasks||[]).filter(function(t){return !isRes(t)});
+  if(_t2.length)extra+='<h2 style="margin-top:12px">Tasks</h2><div class="sumtext">'+_t2.map(function(t){return esc(t.t)+" ("+esc(fmtDate(t.due))+(t.done?", done":"")+")"}).join("<br>")+'</div>';
+  var _rw2=resWait(c);
+  if(_rw2.length)extra+='<h2 style="margin-top:12px">Waiting on results</h2><div class="sumtext">'+_rw2.map(function(t){return esc(t.t)+" (expected "+esc(t.due?fmtDate(t.due):"no date")+")"}).join("<br>")+'</div>';
+  var _rb2=resBack(c);
+  if(_rb2.length)extra+='<h2 style="margin-top:12px">Results back</h2><div class="sumtext">'+_rb2.map(function(t){return esc(resBackLine(t))+(t.rn?" \u2014 "+esc(t.rn):"")}).join("<br>")+'</div>';
   if(c.lp)extra+='<h2 style="margin-top:12px">Learning point</h2><div class="sumtext">'+esc(c.lp)+'</div>';
   if((c.rd||[]).length)extra+='<h2 style="margin-top:12px">Reading list</h2><div class="sumtext">'+c.rd.map(function(r){return esc(r.t)}).join("<br>")+'</div>';
   if(c.notes)extra+='<h2 style="margin-top:12px">Notes</h2><div class="sumtext" style="white-space:pre-wrap">'+esc(c.notes)+'</div>';
@@ -4273,9 +4365,10 @@ function printCopy(pv,base){
 function printLogbook(){
   var rows=logRows(),pv=document.getElementById("printview");
   if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
+  var wcol=rows.some(function(c){return resWait(c).length>0});
   pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">Case logbook</h1><div style="font-size:12px;margin-bottom:10px">Printed '+esc(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+' &middot; '+rows.length+' case'+(rows.length===1?"":"s")+'</div>'+
-   '<table><thead><tr><th>#</th><th>Date</th><th>Code</th><th>Age / sex</th><th>Setting</th><th>Complaint</th><th>Diagnosis</th><th>Role</th><th>Supervision</th><th>Supervisor</th><th>Place</th><th>Outcome</th><th>Supervisor sign</th></tr></thead><tbody>'+
-   rows.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(c.date||"")+'</td><td>'+esc(c.tag||"")+'</td><td>'+esc((c.age||"")+(c.sex?" / "+c.sex:""))+'</td><td>'+esc(c.setting||"")+'</td><td>'+esc(ccLabel(c))+'</td><td>'+esc(c.fdx||c.dx||"")+'</td><td>'+esc(c.role||"")+'</td><td>'+esc(c.sv||"")+'</td><td>'+esc(c.sn||"")+'</td><td>'+esc(c.rn||"")+'</td><td>'+esc(c.outcome||(c.status==="Open"?"Open":""))+'</td><td class="sg"></td></tr>'}).join("")+'</tbody></table>'+
+   '<table><thead><tr><th>#</th><th>Date</th><th>Code</th><th>Age / sex</th><th>Setting</th><th>Complaint</th><th>Diagnosis</th><th>Role</th><th>Supervision</th><th>Supervisor</th><th>Place</th><th>Outcome</th>'+(wcol?'<th>Waiting on</th>':'')+'<th>Supervisor sign</th></tr></thead><tbody>'+
+   rows.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(c.date||"")+'</td><td>'+esc(c.tag||"")+'</td><td>'+esc((c.age||"")+(c.sex?" / "+c.sex:""))+'</td><td>'+esc(c.setting||"")+'</td><td>'+esc(ccLabel(c))+'</td><td>'+esc(c.fdx||c.dx||"")+'</td><td>'+esc(c.role||"")+'</td><td>'+esc(c.sv||"")+'</td><td>'+esc(c.sn||"")+'</td><td>'+esc(c.rn||"")+'</td><td>'+esc(c.outcome||(c.status==="Open"?"Open":""))+'</td>'+(wcol?'<td>'+esc(resNames(c))+'</td>':'')+'<td class="sg"></td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Trainee signature: ____________________ &nbsp;&nbsp; Supervisor signature: ____________________ &nbsp;&nbsp; Date: ____________</div>';
   if(!printFire(pv))printCopy(pv,"YourLog-case-logbook");
 }
@@ -4957,6 +5050,7 @@ function cpPlanHTML(){
   var loose=draft.plan.filter(function(x){return fp.indexOf(x)<0&&CPG.every(function(g){return (draft.pcs||{})[x]!==g[0]})});
   if(loose.length)h+='<div class="lbl xl">Other</div><div class="chips">'+loose.map(function(x){return '<button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>';
   setTimeout(plNitApply,0);setTimeout(plWhenApply,0);setTimeout(cpHidRender,0);setTimeout(function(){try{plRollup()}catch(e){}},0);
+  h+='<div id="plresbox"></div>';setTimeout(plResRender,0);
   h+='<div id="cphid"></div>';h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function cpHidRender(){
@@ -5093,6 +5187,7 @@ function cpPlanTap(l){
   else{draft.plan.push(l);var g=CP2.PL.filter(function(p){return p.l===l})[0];if(g)draft.pcs[l]=g.g}
   document.querySelectorAll('[data-cpl]').forEach(function(b){if(b.dataset.cpl===l)b.classList.toggle("on",i<0)});
   try{plRollup()}catch(e){}try{plWhenApply()}catch(e){}
+  try{plResRender()}catch(e){}
   updBadges();
 }
 function cpPlanHot(){
@@ -5279,10 +5374,10 @@ function planHTML(){
   PLAN.forEach(function(sec){
     var custom=draft.plan.filter(function(x){return fp.indexOf(x)<0&&(draft.pcs||{})[x]===sec[0]});
     h+='<div class="lbl">'+esc(sec[0])+'</div><div class="chips">'+sec[1].concat(custom).map(function(x){
-      return '<button type="button" class="chip sm'+(draft.plan.indexOf(x)>-1?" on":"")+'" data-pl="'+esc(x)+'">'+esc(x)+'</button>';
+      return '<span class="plw"><button type="button" class="chip sm'+(draft.plan.indexOf(x)>-1?" on":"")+'" data-pl="'+esc(x)+'">'+esc(x)+'</button><button type="button" class="plres" data-plres="'+esc(x)+'" title="Waiting for result" aria-label="Waiting for result: '+esc(x)+'">R</button></span>';
     }).join("")+othBtn("plan:"+sec[0])+'</div>'+orow("plan:"+sec[0]);
   });
-  if(loose.length)h+='<div class="lbl">Other</div><div class="chips">'+loose.map(function(x){return '<button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>';
+  if(loose.length)h+='<div class="lbl">Other</div><div class="chips">'+loose.map(function(x){return '<span class="plw"><button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button><button type="button" class="plres" data-plres="'+esc(x)+'" title="Waiting for result" aria-label="Waiting for result: '+esc(x)+'">R</button></span>'}).join("")+'</div>';
   h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function renderHist(){
@@ -6442,6 +6537,7 @@ function renderList(){
     lbNames(c).forEach(function(n){pills+='<span class="pill acc">📒 '+esc(n)+'</span>'});
     if(c.fu&&c.fu.length)pills+='<span class="pill">📝 '+c.fu.length+'</span>';
     var ur=(c.rd||[]).filter(function(r){return !r.done}).length; if(ur)pills+='<span class="pill">📖 '+ur+'</span>';
+    var rw=resWait(c).length;if(rw)pills+='<span class="pill acc">'+rw+' result'+(rw===1?'':'s')+' waiting</span>';
     if(c.status==="Open"){var ds=daysSince(lastTouch(c));if(ds>=2)pills+='<span class="pill red">No update '+ds+'d</span>'}
     var qline=(q.pos.length||q.neg.length)?'<div class="note">'+(q.pos.length?'+ '+esc(q.pos.join(", ")):'')+(q.pos.length&&q.neg.length?' · ':'')+(q.neg.length?'− '+esc(q.neg.join(", ")):'')+'</div>':'';
     return '<div class="item" data-edit="'+esc(c.id)+'">'+
@@ -6610,6 +6706,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.168",n:["Pending results: mark a planned test as waiting for a result and it waits on Today until it comes back. Tap it, type the value and an optional note, and the case follow-up gets a line.","The printed logbook gains a Waiting on column only when something is waiting, and the spreadsheet gains two columns at the end.","A case can be closed with results still out; its row shows how many are waiting."]},
  {v:"2.16.167",n:["The case summary button no longer floats over the case form on a tablet or a wide window. It was already hidden on a phone; now it is hidden at every width."]},
  {v:"2.16.166",n:["Jump to a section: a button at the top of the case form lists the form\u2019s own sections, and tapping one takes you straight there.","A long case now keeps a small header in view with the bed or code and the complaint, and a Back to top button."]},
  {v:"2.16.165",n:["The identifier check before a spreadsheet leaves the app now reads every column, not only the note and the diagnosis.","A backup counts as made only when the save finishes.","Update now keeps the screen you were on."]},
@@ -6858,7 +6955,7 @@ function loadCaseQuiet(id){
 function caseView(id){
   var c=cases.find(function(x){return x.id===id}); if(!c)return;
   var st=gstats(c);
-  var pend=(c.tasks||[]).filter(function(t){return !t.done}).length;
+  var pend=(c.tasks||[]).filter(function(t){return !t.done&&!isRes(t)}).length;
   var meta=[esc(c.tag||"no code"),esc(ccLabel(c)||c.dx||"(no complaint)")];
   var _asv=ageShow(c);if(_asv)meta.push(esc(_asv));
   if(c.sex)meta.push(esc(c.sex));
@@ -6868,6 +6965,14 @@ function caseView(id){
   var _mp=mypartLine(c);if(_mp&&_mp!=="level not set")h+='<div class="small muted" style="margin-bottom:6px">My part: '+esc(_mp)+'</div>';
   if(st)h+='<div class="small muted" style="margin-bottom:6px">'+st.done+'/'+st.total+' history sections'+(st.flags.length?' · '+st.flags.length+(st.flags.length===1?' flag':' flags'):'')+'</div>';
   h+='<div class="small muted" style="margin-bottom:6px">'+pend+' open task'+(pend===1?'':'s')+'</div>';
+  var _rw=resWait(c),_rb=resBack(c);
+  if(_rw.length||_rb.length){
+    h+='<div class="card" style="margin-bottom:10px"><h2>Waiting on results</h2>';
+    if(_rw.length)h+=_rw.map(function(t){return '<div class="trow"><div class="tx"><b>'+esc(t.t)+'</b><small>'+esc(resWhen(t))+(t.o?" \u00b7 ordered "+esc(fmtDate(t.o)):"")+'</small></div><button class="btn s mini" data-xact="cvres" data-id="'+esc(id)+'" data-i="'+(c.tasks||[]).indexOf(t)+'">Result</button></div>'}).join("");
+    else h+='<div class="small muted">Nothing waiting.</div>';
+    if(_rb.length)h+='<h2 style="margin-top:12px">Results back</h2>'+_rb.map(function(t){return '<div class="small" style="margin:6px 0"><b>'+esc(resBackLine(t))+'</b>'+(t.rn?'<br><span class="muted">'+esc(t.rn)+'</span>':'')+'</div>'}).join("");
+    h+='</div>';
+  }
   h+='<pre class="small" style="white-space:pre-wrap;font-family:inherit;margin:0 0 10px">'+esc(sumText(c))+'</pre>';
   h+='<div class="stack"><button class="btn" data-xact="cvedit" data-id="'+esc(id)+'">Edit</button>';
   h+='<button class="btn s" data-xact="cvtask" data-id="'+esc(id)+'">Add task</button>';
@@ -7018,7 +7123,9 @@ function exportOpenCase(){
   add("Drugs and allergies",d.meds);
   add("Previous labs",d.pl);
   add("Previous imaging",d.pi);
-  add("Tasks",(d.tasks||[]).map(function(x){return x.t}).join("; "));
+  add("Tasks",(d.tasks||[]).filter(function(x){return !isRes(x)}).map(function(x){return x.t}).join("; "));
+  add("Waiting on results",resWait(d).map(function(x){return x.t+" (expected "+(x.due||"no date")+")"}).join("; "));
+  add("Results back",resBack(d).map(function(x){return resBackLine(x)}).join("; "));
   var out=parts.join("\n\n").trim();
   if(!out){toast("Nothing to export");return}
   download("yourlog-case-"+stamp()+".txt",out,"text/plain;charset=utf-8");
@@ -7083,7 +7190,7 @@ function copyText(text){
 }
 function csvCell(v){v=String(v==null?"":v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 /* ---------- case list spreadsheet (CSV) ---------- */
-var CSV_HEAD=["date","bed_code","age","sex","setting","chief_complaint","diagnosis","role","status","outcome","history_answered","red_flags_present","findings_present","findings_absent","vitals","plan","followup","notes","duration","past_medical","past_surgical","drugs_allergies","family_history","previous_labs","previous_imaging","differential","final_diagnosis","learning_point","reading_list","summary","supervision_level","supervisor","rotation","logbook_note","requirement_path"];
+var CSV_HEAD=["date","bed_code","age","sex","setting","chief_complaint","diagnosis","role","status","outcome","history_answered","red_flags_present","findings_present","findings_absent","vitals","plan","followup","notes","duration","past_medical","past_surgical","drugs_allergies","family_history","previous_labs","previous_imaging","differential","final_diagnosis","learning_point","reading_list","summary","supervision_level","supervisor","rotation","logbook_note","requirement_path","pending_results","results_back"];
 function csvSlug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"logbook"}
 function csvCell(v){var t=(v===null||v===undefined)?"":String(v);return '"'+t.replace(/"/g,'""')+'"'}
 function csvLine(a){return a.map(csvCell).join(",")}
@@ -7091,7 +7198,7 @@ function csvAgeOf(c){var t="";try{t=ageShow(c)}catch(e){}return t||c.age||""}
 function csvFu(c){
   var a=[];
   (c.fu||[]).forEach(function(f){if(f&&(f.t||f.d))a.push((f.d?f.d+": ":"")+(f.t||""))});
-  (c.tasks||[]).forEach(function(t){if(t&&!t.done)a.push("Task: "+(t.t||"")+(t.due?" ("+t.due+")":""))});
+  (c.tasks||[]).forEach(function(t){if(t&&!t.done)a.push((isRes(t)?"Result: ":"Task: ")+(t.t||"")+(t.due?" ("+t.due+")":""))});
   return a.join(" | ");
 }
 function csvReqPaths(c,lbId){
@@ -7113,7 +7220,7 @@ function csvRowsFor(list,lbId){
     var st=null;try{st=gstats(c)}catch(e){}
     var q={pos:[],neg:[]};try{q=qaText(c)}catch(e){}
     var sm="";try{sm=sumText(c)}catch(e){}
-    return [c.date||"",c.tag||"",c.age||"",c.sex||"",c.setting||"",ccLabel(c)||"",c.dx||"",c.role||"",c.status||"",c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),csvFu(c),c.notes||"",durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sm,c.sv||"",c.sn||"",c.rn||"",c.ln||"",csvReqPaths(c,lbId)];
+    return [c.date||"",c.tag||"",c.age||"",c.sex||"",c.setting||"",ccLabel(c)||"",c.dx||"",c.role||"",c.status||"",c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),csvFu(c),c.notes||"",durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sm,c.sv||"",c.sn||"",c.rn||"",c.ln||"",csvReqPaths(c,lbId),resWait(c).map(function(t){return (t.t||"")+(t.due?" ("+t.due+")":"")}).join("; "),resBack(c).map(function(t){return (t.t||"")+": "+(t.val||"")+(t.rd?" ("+t.rd+")":"")}).join("; ")];
   });
 }
 function csvText(rows){
@@ -7264,7 +7371,7 @@ function lbTouch(o){o.updated=Date.now()}
 function tlHTML(c){
   var ev=[];if(c.date)ev.push([c.date,"Seen"+(c.setting?" ("+c.setting+")":"")]);
   (c.fu||[]).forEach(function(f){ev.push([f.d||"",f.t])});
-  (c.tasks||[]).forEach(function(t){ev.push([t.due||"","Task: "+t.t+(t.done?" (done)":"")])});
+  (c.tasks||[]).forEach(function(t){ev.push([t.due||"",(isRes(t)?(t.done?"Result back: "+t.t+" "+(t.val||""):"Waiting for result: "+t.t):"Task: "+t.t+(t.done?" (done)":""))])});
   if(c.status==="Closed")ev.push([c.closedOn||"","Closed"+(c.outcome?": "+c.outcome:"")]);
   ev=ev.filter(function(e){return e[1]}).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
   if(ev.length<2)return "";
@@ -7885,6 +7992,7 @@ document.addEventListener("click",function(e){
     if(pi>-1)draft.plan.splice(pi,1); else draft.plan.push(px);
     el.classList.toggle("on",pi<0);
     if(pi>-1&&flatPlan().indexOf(px)<0){delete draft.pcs[px];renderPlan()}
+    try{plResRender()}catch(e){}
     return;
   }
   if(el.dataset.fudel!==undefined){draft.fu.splice(+el.dataset.fudel,1);renderFU();syncFU();return}
@@ -7956,6 +8064,10 @@ document.addEventListener("input",function(e){
   var t=e.target; if(!t||!t.dataset)return;
   if(t.dataset.cpn){draft.v=draft.v||{};draft.v[t.dataset.cpn]=t.value;cpRefresh();return}
   if(t.dataset.vit&&cpIs(draft))setTimeout(cpRefresh,0);
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-plres]");if(!b)return;
+  e.preventDefault();resAdd(b.dataset.plres);
 });
 document.addEventListener("click",function(){if(tab==="add")setTimeout(refreshAdd,0)});
 document.addEventListener("click",function(e){
@@ -11683,7 +11795,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.167";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.168";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

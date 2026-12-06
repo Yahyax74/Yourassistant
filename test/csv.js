@@ -86,8 +86,8 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
   const srv = await serve();
   const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage", "--font-render-hinting=none"] });
   const OLD = ["date", "bed_code", "age", "sex", "setting", "chief_complaint", "diagnosis", "role", "status", "outcome", "history_answered", "red_flags_present", "findings_present", "findings_absent", "vitals", "plan", "followup", "notes", "duration", "past_medical", "past_surgical", "drugs_allergies", "family_history", "previous_labs", "previous_imaging", "differential", "final_diagnosis", "learning_point", "reading_list", "summary", "supervision_level", "supervisor", "rotation", "logbook_note"];
-  const HEAD = OLD.concat(["requirement_path"]);
-  const COL = { code: 1, age: 2, cc: 5, dx: 6, fu: 16, note: 33, path: 34 };
+  const HEAD = OLD.concat(["requirement_path", "pending_results", "results_back"]);
+  const COL = { code: 1, age: 2, cc: 5, dx: 6, fu: 16, note: 33, path: 34, pend: 35, back: 36 };
   try {
     // ---------- phone width ----------
     const { page, errs } = await boot(browser, false);
