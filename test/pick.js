@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 
-const ROOT = "/tmp/yl2";
+const ROOT = "/tmp/yl";
 const PORT = 8141;
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".css": "text/css" };
 function serve() {
@@ -73,7 +73,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     };
   });
   console.log(JSON.stringify(out, null, 1));
-  await page.screenshot({ path: "/tmp/yl2/shots/pick-before.png" });
+  await page.screenshot({ path: "/tmp/yl/shots/pick-before.png" });
   console.log("errors", errors.slice(0, 4));
   await browser.close();
   srv.close();

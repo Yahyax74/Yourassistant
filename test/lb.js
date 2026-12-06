@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 
-const ROOT = "/tmp/yl2";
+const ROOT = "/tmp/yl";
 const PORT = 8143;
 const SHOTS = "/tmp/yl/shots/lb2";
 fs.mkdirSync(SHOTS, { recursive: true });
