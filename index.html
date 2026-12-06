@@ -539,7 +539,8 @@ ul.tl li{margin:3px 0;font-size:14px}
 .durrow{margin:0 0 6px}
 .durrow input{width:130px}
 .sumtext{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:#FFFDF8;border:1px solid var(--chipline);border-radius:10px;padding:12px}
-@media(max-width:420px){#fab.wlhide{display:none!important}}
+@media(max-width:420px){#fab.wlhide{display:none!important}
+#fab.wloff{display:none!important}}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#0F766E;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:60;display:none;align-items:center;justify-content:center;font:600 12px/1 system-ui;transition:opacity .18s,transform .18s;touch-action:none}
 #fab.show{display:flex}
 #fab.left{left:16px;right:auto}
@@ -5795,7 +5796,27 @@ function fabBadge(){
   }catch(e){}
   return n;
 }
+function fabNoSumm(){
+  /* where the bubble has nothing to summarise, it is not drawn at all:
+     the case form (the form is the summary), any open sheet (it would sit over the
+     sheet's own controls and text), and Settings (nothing about a case there). */
+  try{
+    var v=document.getElementById('v-add');
+    if(v&&!v.classList.contains('hide'))return true;
+    if(document.querySelector('.sheet:not(.hide)'))return true;
+    if(typeof tab!=="undefined"&&tab==="bk")return true;
+  }catch(e){}
+  return false;
+}
+function fabSync(){
+  var f=document.getElementById('fab');if(!f)return false;
+  var off=fabNoSumm();
+  f.classList.toggle("wloff",off);
+  if(off)document.body.style.paddingBottom="";
+  return off;
+}
 function fabNoCover(){
+  if(fabSync())return;
   /* single helper: the control must never sit over an interactive element.
      Order of preference: above the action bar, then above the element it would
      cover, then the left edge, then hidden. */
@@ -5898,7 +5919,10 @@ function wlAriaSync(){try{
 (function(){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(wlAriaSync,120)}).observe(document.body,{childList:true,subtree:true});setTimeout(wlAriaSync,300)})();
 (function(){var st=setTab;setTab=function(t){var r=st.apply(this,arguments);
   try{var f=document.getElementById("fab");if(f)f.classList.toggle("wlhide",t==="add");}catch(e){}
+  try{fabSync()}catch(e){}
   return r;};})();
+document.addEventListener("click",function(){setTimeout(function(){try{fabSync()}catch(e){}},0)},{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setTimeout(function(){try{fabSync()}catch(e){}},0)});
 (function(){try{var h=(location.hash||"").replace(/^#/,"");if(!h)return;
   var ok={today:1,cases:1,log:1,bk:1};if(!ok[h])return;
   setTimeout(function(){try{setTab(h)}catch(e){}},80);}catch(e){}})();
@@ -11423,7 +11447,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.159";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.160";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
