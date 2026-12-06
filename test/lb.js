@@ -3,8 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 
-const ROOT = "/tmp/yl";
-const PORT = 8133;
+const ROOT = "/tmp/yl2";
+const PORT = 8143;
 const SHOTS = "/tmp/yl/shots/lb2";
 fs.mkdirSync(SHOTS, { recursive: true });
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".css": "text/css" };
@@ -247,8 +247,8 @@ function seed() {
   await click('[data-lb="rqpick"]');
   check("C1 pick view for the requirement", (await st()).pick, await VIEW());
   await shot("10-pick");
-  const firstPk = await page.evaluate(() => { const e = document.querySelector(".pk"); return e ? e.value : ""; });
-  await page.evaluate(() => { const e = document.querySelector(".pk"); if (e) e.checked = true; });
+  const firstPk = await page.evaluate(() => { const e = document.querySelector(".pk"); return e ? e.dataset.pk : ""; });
+  await page.evaluate(() => { const e = document.querySelector(".pk"); if (e) e.click(); });
   await click('[data-lb="pickadd"]');
   const linked = await page.evaluate((id) => { const arr = JSON.parse(localStorage.getItem("wardlog.v1") || "[]"); const c = arr.find((x) => x.id === id); return (c && c.lbk || []).map((k) => k.l + ":" + k.r).join(","); }, firstPk);
   check("C2 case tied to the requirement", linked === "lbE:rE6", linked);
@@ -271,7 +271,37 @@ function seed() {
 
   // ---- add existing cases at logbook level ----
   await click('[data-lb="pick"]');
-  const pk2 = await page.evaluate(() => { const e = document.querySelector(".pk"); if (!e) return ""; e.checked = true; return e.value; });
+  check("Q1 the screen has a search box", !!(await page.$("#pqs")), "");
+  check("Q2 it opens on every case, not a narrow range", /\d+ cases/.test(await txt("#pkh")), await txt("#pkh"));
+  const rowsAll = (await page.$$("#pkl .pk")).length;
+  const type = async (v) => { await page.evaluate((x) => { const e = document.getElementById("pqs"); e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); await sleep(250); };
+  await type("E105");
+  const byCode = await txt("#pkl");
+  check("Q3 search by case code", /E105/.test(byCode) && (await page.$$("#pkl .pk")).length === 1, byCode.replace(/\n/g, " | ").slice(0, 60));
+  await type("abdominal");
+  check("Q4 search by complaint", (await page.$$("#pkl .pk")).length > 0 && /Abdominal pain/.test(await txt("#pkl")), "");
+  await type("diagnosis 5");
+  const byDx = await txt("#pkl");
+  check("Q5 search by diagnosis", (await page.$$("#pkl .pk")).length >= 1 && /E105/.test(byDx), byDx.replace(/\n/g, " | ").slice(0, 60));
+  await type("zzzz");
+  check("Q6 no match says so and offers a way out", /No case matches/.test(await txt("#pkl")) && !!(await page.$('#pkl [data-lb="pclear"]')), (await txt("#pkl")).slice(0, 50));
+  await click('[data-lb="pclear"]');
+  check("Q7 clear brings the list back", (await page.$$("#pkl .pk")).length === rowsAll, (await page.$$("#pkl .pk")).length + " vs " + rowsAll);
+  // a date range that excludes everything
+  await page.evaluate(() => { const f = document.getElementById("pfrom"); f.value = "2027-01-01"; f.dispatchEvent(new Event("change", { bubbles: true })); });
+  await sleep(300);
+  check("Q8 a range with nothing in it says so", /No case matches/.test(await txt("#pkl")), (await txt("#pkl")).slice(0, 60));
+  await click('[data-lb="pclear"]');
+  await type("E105");
+  check("Q9 a filtered tick sticks", await page.evaluate(() => { const e = document.querySelector("#pkl .pk"); if (!e) return false; e.click(); return e.checked; }), "");
+  await type("abdominal");
+  await type("E105");
+  check("Q10 the tick is still there after searching away and back", await page.evaluate(() => { const e = document.querySelector("#pkl .pk"); return !!(e && e.checked); }), "");
+  check("Q11 the button counts the selection", /Add 1 case/.test(await txt('#lbsheet [data-lb="pickadd"]')), await txt('#lbsheet [data-lb="pickadd"]'));
+  await shot("18-pick-search");
+  await type("");
+  await click('[data-lb="pclear"]');
+  const pk2 = await page.evaluate(() => { const e = document.querySelector(".pk"); if (!e) return ""; e.click(); return e.dataset.pk; });
   await click('[data-lb="pickadd"]');
   const lk2 = await page.evaluate((id) => { const c = JSON.parse(localStorage.getItem("wardlog.v1") || "[]").find((x) => x.id === id); return (c && c.lbk || []).map((k) => k.l + ":" + k.r).join(","); }, pk2);
   check("X1 case added to the logbook untied", /lbE:/.test(lk2), lk2);

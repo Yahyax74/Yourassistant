@@ -64,3 +64,14 @@ requirement directly, which writes `{l, r}` exactly as the case form does.
 `lbPrint` threw on every logbook: a string was followed by a parenthesised
 expression with no `+` between them, so "Print / PDF" produced a TypeError and
 no print view. Fixed in the same commit.
+
+## Add cases (2.16.154)
+
+The picker had one way in, a date range, and said "No cases to add" whenever
+that range or the already-counted filter left nothing, which reads as if the
+cases were gone. It now opens on every case the logbook does not already hold,
+with one search box that takes a case code (B12, E105), a complaint or a
+diagnosis, and dates that apply as you set them instead of behind a button.
+Ticks survive searching away and back, the button says how many are selected,
+and each empty state says which one it is: no cases at all, everything already
+counted here, or nothing matching what you typed, with one tap to clear it.
