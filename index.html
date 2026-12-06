@@ -6348,37 +6348,78 @@ function renderLog(){
    '<div class="card"><h2>My role</h2>'+bars(count("role",ROLES))+'</div>'+svCard()+
    '<div class="card"><h2>By setting</h2>'+bars(count("setting",SETTINGS))+'</div>'+outcomeCard()+ddxCard();
 }
-function appearHTML(){
+function appearanceHTML(){
   var t=document.documentElement.getAttribute("data-theme")||"light",f=document.documentElement.getAttribute("data-fs")||"";
   function g(a,o,cur){return '<div class="seg">'+o.map(function(x){return '<button type="button" data-xact="'+a+'" data-v="'+x[0]+'" class="'+(cur===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}
-  return lockHTML()+'<div class="card"><h2>Appearance</h2><div class="lbl" style="margin-top:0">Theme</div>'+g("theme",[["light","Light"],["dark","Dark"],["auto","Match phone"]],t)+'<div class="lbl">Text size</div>'+g("fs",[["","Normal"],["large","Large"]],f)+'</div>';
+  return '<div class="card"><h2>Theme and text</h2><div class="lbl" style="margin-top:0">Theme</div>'+g("theme",[["light","Light"],["dark","Dark"],["auto","Match phone"]],t)+'<div class="lbl">Text size</div>'+g("fs",[["","Normal"],["large","Large"]],f)+'</div>';
 }
+function appearHTML(){return lockHTML()+appearanceHTML()}
+var SETCSS='<style>'+
+ '#v-bk .sec{margin:20px 12px 2px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc,#0F766E)}'+
+ '#v-bk .sec:first-of-type{margin-top:8px}'+
+ '#v-bk .card{margin:8px 12px;padding:14px}'+
+ '#v-bk .card h2{margin:0 0 2px;font-size:13px}'+
+ '#v-bk .card p{margin:0}'+
+ '#v-bk details.help{margin-top:6px}'+
+ '#v-bk details.help summary{font-size:12px;color:var(--muted,#6B7280);cursor:pointer;list-style:none}'+
+ '#v-bk details.help summary::-webkit-details-marker{display:none}'+
+ '#v-bk details.help summary:before{content:"?";display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;margin-right:6px;vertical-align:1px}'+
+ '#v-bk details.help p{font-size:12px;color:var(--muted,#6B7280);margin:6px 0 0;line-height:1.5}'+
+ '#v-bk .rowline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line,#E5E7EB)}'+
+ '#v-bk .rowline:first-child{border-top:0}'+
+ '#v-bk .rowline .t{min-width:0;font-size:14px;flex:1}'+'#v-bk .rowline .tt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '#v-bk .rowline .m{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+
+ '</style>';
+function bkSec(t,inner){return '<div class="sec">'+esc(t)+'</div>'+inner}
+function bkHelp(sum,body){return '<details class="help"><summary>'+esc(sum)+'</summary><p>'+body+'</p></details>'}
 function renderBk(){
-  var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleString("en-GB"):"never";
-  $("#v-bk").innerHTML=appearHTML()+
-   '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin:6px 0 0">Coach walks you through six steps. Full form shows everything on one page.</p></div>'+
-   '<div class="card"><h2>App version</h2><p class="small" style="margin:0 0 8px">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn" id="updnow" onclick="wlUpdateNow()">Update now</button><p class="small muted" style="margin:6px 0 0">Updates the app. Your cases are kept.</p></div>'+
-   '<div class="card"><h2>Backup</h2>'+
-   '<p class="small muted" style="margin-top:0">Cases are stored only in this browser on this phone. Clearing browser data or changing phones erases them. Export a backup regularly.</p>'+'<p class="small muted">A backup file holds your cases and logbooks, plus the draft in the form, Recently deleted, and your reading list and reading positions. Restoring it brings those back.</p>'+
-   '<p class="small">Last backup: <b>'+esc(lb)+'</b></p>'+
-   '<div class="stack">'+
-     '<button class="btn" data-xact="exportpick">Export</button>'+'</div><div class="stack hide">'+
-     '<button class="btn" data-act="exp-json">Download backup file (.json)</button>'+
-     '<button class="btn s" data-act="copy-json">Copy backup as text</button>'+
-     '<button class="btn s" data-act="exp-csv">Download as spreadsheet (.csv)</button>'+
-     '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
-     '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
-   '</div></div>'+
-   '<div class="card"><h2>Restore from a file</h2>'+
-   '<p class="small muted" style="margin-top:0">Pick a backup file. Existing cases are kept; new ones are added.</p>'+
-   '<input type="file" id="impfile" accept=".json,application/json"></div>'+
-   '<div class="card"><h2>Receive a handover</h2><p class="small muted" style="margin-top:0">Paste a handover link to preview and add the case.</p><textarea id="ho-paste" placeholder="Paste the handover link" style="min-height:60px"></textarea><div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="hopaste">Preview case</button><button class="btn mini" data-xact="scan">Scan QR with camera</button></div></div>'+
-   '<div class="card"><h2>Automatic safety copies</h2><p class="small muted" style="margin-top:0">Safety copies are kept in the browser as you work. They are not a backup file: clearing browser data removes them too. Up to 12 automatic copies are kept, plus 10 you pin; older ones drop off.</p><div id="snaplist" class="small muted">Loading...</div><p class="small muted" id="persistline"></p><button class="btn s mini hide" id="persistask" data-sact="askpersist">Ask the browser to keep my data</button></div>'+
-   '<div class="card"><h2>Recently deleted</h2><p class="hint" style="margin-top:0">Deleted cases stay here for 30 days and can be restored. The list keeps the most recent 50; older ones drop off.</p><div id="triplist" class="small muted"></div></div>'+
-   '<div class="card"><h2>Drafts</h2><p class="hint" style="margin-top:0">A draft is a case you started and have not saved. Opening one puts it back in the form. Discarding deletes its text.</p><div id="draftlist" class="small muted"></div></div>'+
-   '<div class="card"><h2>Danger zone</h2><button class="btn d mini" data-act="wipe">Delete all cases</button></div>';
+  var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
+  $("#v-bk").innerHTML=SETCSS+
+   bkSec("Your cases",
+     '<div class="card"><h2>Backup</h2>'+
+       '<p class="small muted">Cases live only in this browser. Last backup: <b>'+esc(lb)+'</b></p>'+
+       bkHelp("What a backup holds","Your cases and logbooks, the draft in the form, Recently deleted, and your reading list and positions. Clearing browser data or changing phones erases everything on this phone.")+
+       '<div class="btnrow"><button class="btn" data-xact="exportpick">Export a backup</button>'+
+       '<button class="btn s" id="impbtn" type="button">Restore from a file</button>'+
+       '<button class="btn s" data-xact="hoopen" type="button">Receive a handover</button></div>'+
+       '<div id="impwrap" class="hide" style="margin-top:10px"><input type="file" id="impfile" accept=".json,application/json"></div>'+
+       '<div id="howrap" class="hide" style="margin-top:10px"><textarea id="ho-paste" placeholder="Paste the handover link" style="min-height:60px"></textarea><div class="row" style="margin-top:8px;gap:8px"><button class="btn s mini" data-xact="hopaste">Preview case</button><button class="btn s mini" data-xact="scan">Scan QR</button></div></div>'+
+       '<div class="stack hide">'+
+         '<button class="btn" data-act="exp-json">Download backup file (.json)</button>'+
+         '<button class="btn s" data-act="copy-json">Copy backup as text</button>'+
+         '<button class="btn s" data-act="exp-csv">Download as spreadsheet (.csv)</button>'+
+         '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
+         '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
+       '</div></div>'+
+     '<div class="card"><h2>Automatic safety copies</h2>'+
+       '<p class="small muted">Made as you work. Not a backup file.</p>'+
+       bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too.")+
+       '<div id="snaplist" class="small muted" style="margin-top:8px">Loading...</div>'+
+       '<p class="small muted" id="persistline" style="margin-top:6px"></p>'+
+       '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button></div>'+
+     '<div class="card"><h2>Recently deleted</h2>'+
+       '<p class="small muted">Kept 30 days, most recent 50.</p>'+
+       '<div id="triplist" class="small muted" style="margin-top:6px"></div></div>'+
+     '<div class="card"><h2>Drafts</h2>'+
+       '<p class="small muted">Cases you started and did not save.</p>'+
+       '<div id="draftlist" class="small muted" style="margin-top:6px"></div></div>')+
+   bkSec("Writing",
+     '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin-top:8px">Coach: six steps. Full form: everything on one page.</p></div>')+
+   bkSec("Security",
+     lockHTML()+
+     '<div class="card"><h2>Delete all cases</h2><p class="small muted">Every case on this phone. Recently deleted keeps them for 30 days.</p><button class="btn d mini" data-act="wipe" style="margin-top:10px">Delete all cases</button></div>')+
+   bkSec("Appearance", appearanceHTML())+
+   bkSec("About",
+     '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
   fillSafety();
 }
+document.addEventListener("click",function(e){
+  var ib=e.target.closest&&e.target.closest("#impbtn");
+  if(ib){var iw=document.getElementById("impwrap");if(iw)iw.classList.toggle("hide");return}
+  var hb=e.target.closest&&e.target.closest('[data-xact="hoopen"]');
+  if(hb){var hw=document.getElementById("howrap");if(hw){hw.classList.toggle("hide");var ta=document.getElementById("ho-paste");if(ta&&!hw.classList.contains("hide"))ta.focus()}}
+});
 function draftLine(d){
   if(!d)return "Draft";
   var t="";
@@ -6401,20 +6442,19 @@ function fillDrafts(){
   var rows=draftRows();
   if(!rows.length){el.innerHTML="No drafts. A case you start but do not save is kept here.";return}
   el.innerHTML=rows.map(function(r){
-    return '<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin:8px 0">'+
-      '<span style="min-width:0">'+esc(draftLine(r.d))+' <span class="muted">'+esc(fmtWhen(r.t))+'</span></span>'+
+    return '<div class="rowline"><span class="t"><span class="tt">'+esc(draftLine(r.d))+'</span>'+
+      '<span class="m">'+esc(fmtWhen(r.t))+(r.src==="live"?" · in the form now":"")+'</span></span>'+
       '<span class="row" style="gap:6px;flex:none"><button class="btn mini" data-dr="open" data-src="'+r.src+'" data-i="'+r.i+'">Open</button>'+
-      '<button class="btn s mini" data-dr="drop" data-src="'+r.src+'" data-i="'+r.i+'">Discard</button></span></div>'+
-      (r.src==="live"?'<div class="hint" style="margin:-4px 0 8px">In the form now</div>':"");
+      '<button class="btn s mini" data-dr="drop" data-src="'+r.src+'" data-i="'+r.i+'">Discard</button></span></div>';
   }).join("");
 }
 function fillSafety(){
   var tl=$("#triplist");
   if(tl){var tr=SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000});
-    tl.innerHTML=tr.length?tr.map(function(x){return '<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span>'+esc(ccLabel(x.c)||x.c.dx||"Case")+' '+esc(x.c.tag||"")+' <span class="muted">deleted '+esc(fmtWhen(x.t))+'</span></span><button class="btn s mini" data-sact="untrash" data-id="'+esc(x.c.id)+'">Restore</button></div>'}).join(""):"Nothing deleted in the last 30 days."}
+    tl.innerHTML=tr.length?tr.map(function(x){return '<div class="rowline"><span class="t">'+esc(ccLabel(x.c)||x.c.dx||"Case")+(x.c.tag?' <span class="muted">'+esc(x.c.tag)+'</span>':'')+'<span class="m">deleted '+esc(fmtWhen(x.t))+'</span></span><button class="btn s mini" data-sact="untrash" data-id="'+esc(x.c.id)+'">Restore</button></div>'}).join(""):"Nothing deleted in the last 30 days."}
   SAFE.list().then(function(a){
     var el=$("#snaplist");if(!el)return;
-    el.innerHTML=a.length?a.map(function(s){return '<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span>'+esc(fmtWhen(s.t))+' · '+s.n+' case'+(s.n===1?"":"s")+' <span class="muted">'+esc(s.why)+'</span></span><button class="btn s mini" data-sact="snaprestore" data-t="'+s.t+'">Restore</button></div>'}).join(""):"No copies yet. One is made a few seconds after you save a case.";
+    el.innerHTML=a.length?a.map(function(s){return '<div class="rowline"><span class="t">'+s.n+' case'+(s.n===1?"":"s")+'<span class="m">'+esc(fmtWhen(s.t))+' · '+esc(s.why)+'</span></span><button class="btn s mini" data-sact="snaprestore" data-t="'+s.t+'">Restore</button></div>'}).join(""):"No copies yet. One is made a few seconds after you save a case.";
   });
   try{fillDrafts()}catch(e){}
   var pl=$("#persistline");
@@ -10882,11 +10922,12 @@ function lkResetIdle(){clearTimeout(lkT);if(!lkOn())return;lkT=setTimeout(functi
 function lockHTML(){
   var h='<div class="card"><h2>App lock</h2>';
   if(!lkOn()){
-    h+='<p class="small muted" style="margin-top:0">A PIN hides the screen when you leave the app.<br>It does not encrypt your notes.<br><b>If you forget the PIN, the only way back in is wiping the app, which deletes all cases and the safety copies. Keep a backup.</b></p>';
+    h+='<p class="small muted">Hides the screen when you leave the app. It does not encrypt your notes.</p>';
+    h+=bkHelp("If I forget the PIN","The only way back in is wiping the app, which deletes all cases and the safety copies. Keep a backup.");
     h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><div id="lkperr" class="small" style="color:var(--bad);min-height:18px;margin-top:4px"></div>';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkset" type="button">Turn on lock</button></div>';
   }else{
-    h+='<p class="small muted" style="margin-top:0">Lock is on. It does not encrypt your notes.</p>';
+    h+='<p class="small muted">Lock is on. It does not encrypt your notes.</p>';
     h+='<div class="lbl">Current PIN</div><input id="lkold" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
     h+='<div class="lbl">New PIN, or leave empty to turn the lock off</div><input id="lknew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkchg" type="button">Save</button></div>';
@@ -10919,7 +10960,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.140";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.141";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
