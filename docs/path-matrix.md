@@ -26,6 +26,7 @@ Screenshots are 360×800 in `docs/shots/`, taken by the harness in `test/` (pupp
 | 18 | Settings > Drafts | Opens Settings with a draft | The Drafts card lists each draft with its content line and time, Open and Discard. An empty draft is never listed. | Discard removes that entry from `wardlog.draft` / `wardlog.draftHist`. |
 | 19 | Backup | Settings > Export > Backup file (JSON) | The file holds the cases and logbooks, the draft in the form, Recently deleted, and the reading list and reading positions. Settings says so. | No change to the app; the file leaves the phone. |
 | 20 | Restore a backup | Settings > Restore from a file | Cases merge (new added, newer replaced, nothing duplicated), the draft comes back into the form if the form is empty, deleted cases merge, and reading keys are filled only where this phone has none. | `wardlog.v1`, `wardlog.draft`, `wardlog.trash`, and the reading keys as described. |
+| 22 | Delete all | Types DELETE in the confirmation | Every case moves to Recently deleted, every automatic and pinned safety copy on the phone is cleared, and no copy is made on the way in. No restore banner can appear afterwards. | `wardlog.v1` empty, `wardlog.trash` holds the cases for 30 days, safety copies zero, `wardlog.meta.wipedAt` records when. |
 | 21 | Recovery net limits | Reads Settings | Recently deleted says it keeps the last 50 for 30 days; safety copies say up to 12 automatic plus 10 pinned are kept. | Unchanged. |
 
 ## Rules these rows enforce

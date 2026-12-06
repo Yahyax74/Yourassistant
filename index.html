@@ -3398,7 +3398,18 @@ var SAFE=(function(){
     if(!cases.some(function(x){return x.id===c.id}))cases.push(c);
     return true;
   }
-  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histPush:histPush,histDrop:histDrop};
+  function clearSnaps(){
+    return open().then(function(d){
+      if(!d)return true;
+      return new Promise(function(res){
+        try{
+          var tx=d.transaction("snaps","readwrite");tx.objectStore("snaps").clear();
+          tx.oncomplete=function(){lastStr="";res(true)};tx.onerror=function(){res(false)};tx.onabort=function(){res(false)};
+        }catch(e){res(false)}
+      });
+    });
+  }
+  return {meaningful:meaningful,touch:touch,snap:snap,list:list,saveDraft:saveDraft,getDraft:getDraft,clearDraft:clearDraft,trash:trash,toTrash:toTrash,untrash:untrash,hist:hist,histPush:histPush,histDrop:histDrop,clearSnaps:clearSnaps};
 })();
 var draftTimer;
 function queueDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(SAFE.saveDraft,1200)}
@@ -3448,14 +3459,15 @@ function bootSafety(){
   var haveDraft=false;try{haveDraft=SAFE.meaningful(draft)||SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)}).length>0}catch(x){}
   if(!haveDraft&&cases.length===0){
     SAFE.list().then(function(a){
-      var s=a.filter(function(x){return x.n>0})[0];
+      var _w=(meta&&meta.wipedAt)||0;
+      var s=a.filter(function(x){return x.n>0&&(!_w||x.t>_w)})[0];
       if(s)showNotice('<b>Your cases list is empty, but a safety copy exists</b><div class="small muted">'+s.n+' case'+(s.n===1?"":"s")+' saved on '+esc(fmtWhen(s.t))+'. Restore it?</div><div class="row" style="margin-top:8px"><button class="btn mini" data-sact="snaprestore" data-t="'+s.t+'">Restore safety copy</button><button class="btn s mini" data-sact="hide">Not now</button></div>');
     });
   }
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-sact]");
-  if(!b){var w=e.target.closest&&e.target.closest("[data-act=wipe]");if(w)SAFE.snap("before delete-all",true,true);return}
+  if(!b)return;
   var a=b.dataset.sact;
   if(a==="resume"){var sd=SAFE.getDraft();if(sd){draft=Object.assign(blank(),sd.draft);plAlias(draft);ccq="";openGroup="";setTab("add")}hideNotice()}
   else if(a==="resumehist"){var rh=SAFE.hist().filter(function(x){return x&&x.draft&&!draftEmpty(x.draft)})[0];if(rh){draft=Object.assign(blank(),rh.draft);plAlias(draft);ccq="";openGroup="";setTab("add");SAFE.saveDraft()}hideNotice()}
@@ -6394,7 +6406,7 @@ function renderBk(){
        '</div></div>'+
      '<div class="card"><h2>Automatic safety copies</h2>'+
        '<p class="small muted">Made as you work. Not a backup file.</p>'+
-       bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too.")+
+       bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too, and Delete all clears every copy on this phone.")+
        '<div id="snaplist" class="small muted" style="margin-top:8px">Loading...</div>'+
        '<p class="small muted" id="persistline" style="margin-top:6px"></p>'+
        '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button></div>'+
@@ -7219,7 +7231,15 @@ document.addEventListener("click",function(e){
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
   else if(act==="wipe"){
-    appField({title:"Delete all cases?",body:"This deletes every case on this phone. You can bring cases back from Recently deleted for 30 days.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});cases=[];persist();updateCount();renderBk();toast("All cases deleted. See Settings > Recently deleted")})
+    appField({title:"Delete all cases?",body:"This deletes every case on this phone, and the automatic safety copies made from them. Recently deleted keeps the cases for 30 days, so you can still bring them back from there.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){
+      cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});
+      cases=[];
+      try{meta.wipedAt=Date.now();writeJSON(META,meta)}catch(e){}
+      try{SAFE.clearSnaps().then(function(){try{renderBk();fillSafety()}catch(e){}})}catch(e){}
+      persist();updateCount();renderBk();
+      try{hideNotice()}catch(e){}
+      toast("All cases deleted. See Settings > Recently deleted");
+    })
   }
 });
 
@@ -10962,7 +10982,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.143";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.144";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
