@@ -140,6 +140,14 @@ function seed() {
   const n2 = parseInt((h2.match(/(\d+) of \d+ cases? counted/) || [0, "0"])[1], 10);
   check("N22 a direct case stays in the header total when the heading gains a child", n2 === n1, n1 + " -> " + n2);
   check("N23 the heading row says the case is counted there", /counted directly in this heading/.test(h2), (h2.match(/\d+ cases? (?:is|are) counted directly[^\n]*/) || [""])[0]);
+  const row2 = await page.evaluate(() => { const r = [...document.querySelectorAll("#lbsheet .lbr.lbgrp")][0]; return r ? r.innerText.replace(/\n/g, " ") : ""; });
+  check("N24 the heading row's denominator is its children's sum, not the stale stored target", /1\/1/.test(row2), row2);
+  await page.evaluate(() => { const x = JSON.parse(localStorage.getItem("wardlog.lb")); x.reqs.find((r) => r.id === "qTr").target = 7; localStorage.setItem("wardlog.lb", JSON.stringify(x)); });
+  await page.reload({ waitUntil: "networkidle2" }); await page.waitForSelector("#v-today .card", { timeout: 8000 });
+  await page.evaluate(() => { const b = document.querySelector('nav [data-tab="log"]'); if (b) b.click(); }); await sleep2();
+  await click('[data-lb="open"][data-l="lbQ"]'); await click('[data-lb="rqopen"][data-r="qTr"]');
+  check("N25 a stored target stale from an older logbook is still reachable as Set to N", await page.evaluate(() => { const b = document.querySelector('[data-lb="setneed"]'); return b ? b.innerText.trim() : ""; }) !== "", await page.evaluate(() => { const b = document.querySelector('[data-lb="setneed"]'); return b ? b.innerText.trim() : ""; }));
+  await click('[data-lb="back"]');
   await shot("n9-after-child");
 
   const bad = results.filter((r) => !r.ok);

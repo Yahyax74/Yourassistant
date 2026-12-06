@@ -4162,6 +4162,7 @@ function printPortfolio(){
 function printFire(pv){
   if(typeof pv==="string")pv=document.getElementById(pv);
   if(!pv||typeof window.print!=="function")return false;
+  try{if(isStandalone())return false}catch(e){}
   document.body.classList.add("printing");
   var fin=function(){document.body.classList.remove("printing");if(pv)pv.className=""};
   var once=function(){try{window.removeEventListener("afterprint",once)}catch(e){}fin()};
@@ -4183,7 +4184,7 @@ function printCopy(pv,base){
     '@page{size:A4 landscape;margin:10mm}@media print{.phint{display:none}}'+
     '</style></head><body><p class="phint">Saved from YourLog. Print this page from the browser menu to keep a PDF or send it to a printer.</p><div'+cls+'>'+pv.innerHTML+'</div></body></html>';
   download(t+".html",doc,"text/html");
-  toast("Saved "+t+".html to your downloads");
+  toast("Saved "+t+".html - open it in your browser to print");
 }
 function printLogbook(){
   var rows=logRows(),pv=document.getElementById("printview");
@@ -6945,7 +6946,7 @@ function importFile(file){
     var data,arr;
     try{data=JSON.parse(r.result);arr=Array.isArray(data)?data:data.cases;if(!Array.isArray(arr))throw new Error("bad")}
     catch(e){toast("Not a valid backup file");return}
-    var lbn=Array.isArray(data)?0:lbMerge(data);
+    var lbn=0;
     var idx={};cases.forEach(function(c,i){idx[c.id]=i});
     var plan=[],nNew=0,nUpd=0,nSame=0,nBad=0;
     arr.forEach(function(c){
@@ -6955,12 +6956,12 @@ function importFile(file){
       }else{plan.push({c:c});nNew++}
     });
     var hasExtra=!Array.isArray(data)&&(data&&(data.draft||data.trash||data.state));
-    if(!nNew&&!nUpd){if(lbn){toast("Logbooks merged");renderBk();renderLog();return}
+    if(!nNew&&!nUpd){var _m=Array.isArray(data)?0:lbMerge(data);if(_m){toast("Logbooks merged");renderBk();renderLog();return}
       if(hasExtra){impExtra(data);return}
       toast(nBad&&!nSame?"No usable cases in that file":"Nothing new to add");return}
     var msg="Backup file: "+arr.length+" cases.\n"+nNew+" new, "+nUpd+" newer than yours, "+nSame+" already here"+(nBad?", "+nBad+" unreadable":"")+".\nAdd the new ones and replace the newer ones? Your current list is saved first.";
     appChoice("Import backup",msg.replace(/\n/g," "),["Import","Cancel"],function(i){if(i===0)impGo()});return;
-    function impGo(){SAFE.snap("before import",true,true).then(function(){
+    function impGo(){if(!Array.isArray(data))lbn=lbMerge(data);SAFE.snap("before import",true,true).then(function(){
       plan.forEach(function(p){
         var n=Object.assign(blank(),p.c);
         if(!n.id)n.id=uid();
@@ -6997,8 +6998,9 @@ function lbCaseLine(c){return esc(fmtDate(c.date))+' · '+esc(c.tag||"no code")+
 function lbReqStat(r){
   var direct=lbLinked(r.lb,r.id).length,kids=lbKids(r.lb,r.id),kn=0;
   kids.forEach(function(k){kn+=lbLinked(k.lb,k.id).length});
-  var n=direct+kn,t=Math.max(1,r.target||1);
-  return {n:n,t:t,shown:Math.min(n,t),done:n>=t,direct:direct,kids:kids,kn:kn};
+  var n=direct+kn,t=Math.max(1,r.target||1),need=0;
+  if(kids.length){kids.forEach(function(k){need+=Math.max(1,k.target||1)});t=need}
+  return {n:n,t:t,shown:Math.min(n,t),done:n>=t,direct:direct,kids:kids,kn:kn,need:need,stale:kids.length?Math.max(1,r.target||1):0};
 }
 function lbStat(id){var us=lbUnits(id),d=0,sum=0,tot=0,dir=0;us.forEach(function(r){var s=lbReqStat(r);if(s.done)d++;sum+=s.shown;tot+=s.t});
   lbTop(id).forEach(function(r){var s=lbReqStat(r);if(s.kids.length&&s.direct){sum+=s.direct;dir+=s.direct}});
@@ -7104,8 +7106,10 @@ function lbFmtDates(l){var a=l.start?fmtDate(l.start):"",b=l.end?fmtDate(l.end):
 function lbPct(n,t){return t?Math.round(100*Math.min(n,t)/t):0}
 function lbNext(l){var us=lbUnits(l.id);for(var i=0;i<us.length;i++){var s=lbReqStat(us[i]);if(!s.done)return {title:us[i].title,n:s.n,t:s.t}}return null}
 function lbDelReq(lb,rid){
+  var _gone=LB.reqs.find(function(x){return x.id===rid}),_par=_gone&&_gone.parent;
   lbKids(lb,rid).forEach(function(k){k.parent="";k.updated=Date.now()});
   LB.reqs=LB.reqs.filter(function(x){return x.id!==rid});
+  if(_par)lbSyncUp(_par);
   cases.forEach(function(c){
     if(!(c.lbk||[]).some(function(k){return k.r===rid}))return;
     c.lbk=c.lbk.filter(function(k){return k.r!==rid});
@@ -7129,6 +7133,7 @@ function lbHead(l){
   return '<div class="sheethead">'+back+'<b>'+esc(t)+'</b><button type="button" class="btn mini" data-lb="close">Done</button></div>';
 }
 function lbBody(l){
+  if(lbS.view==="tie")return lbTieView(l);
   if(lbS.view==="add")return lbAddView(l);
   if(lbS.view==="rq")return lbReqView(l);
   if(lbS.view==="more")return lbMoreView(l);
@@ -7147,6 +7152,9 @@ function lbHome(l){
      (dt||l.place?'<span>'+esc([l.place,dt].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
      ((l.so||l.sd)?'<span>Signed off '+esc([l.so,l.sd?fmtDate(l.sd):""].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
      '</div></div>';
+  var untied=cases.filter(function(c){return (c.lbk||[]).some(function(k){return k.l===l.id&&!k.r})});
+  if(untied.length&&LB.reqs.some(function(r){return r.lb===l.id}))
+    h+='<div class="card" style="background:var(--warn-soft,#FEF3C7);border:0"><p class="small" style="margin:0 0 8px">'+untied.length+' case'+(untied.length===1?" is":"s are")+' counted in this logbook but not tied to a requirement, so '+(untied.length===1?"it counts":"they count")+' nowhere yet.</p><button type="button" class="btn s" data-lb="tieuntied" style="width:100%">Tie '+(untied.length===1?"it":"them")+' to a requirement</button></div>';
   if(!LB.reqs.filter(function(r){return r.lb===l.id}).length){
     h+='<div class="card"><p class="hint" style="margin:0">No requirements yet. Add the list your rotation asks for, one at a time or by pasting it.</p></div>';
   }else{
@@ -7235,17 +7243,26 @@ function lbAddView(l){
   }
   return h+'<p class="hint">'+(par?(n?par.title+' has '+n+' sub-requirement'+(n===1?"":"s")+'. ':'')+'Its own number is the sum of theirs.':(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.')+'</p>';
 }
+function lbTieView(l){
+  var n=cases.filter(function(c){return (c.lbk||[]).some(function(k){return k.l===l.id&&!k.r})}).length;
+  var rs=lbTree(l.id).map(function(x){
+    var r=x.r,s2=lbReqStat(r);
+    return '<button type="button" class="lbr'+(x.d?" lbkid":"")+(lbKids(l.id,r.id).length?" lbgrp":"")+'" data-lb="tieto" data-r="'+r.id+'"><span class="t">'+esc(r.title)+'</span><span class="n">'+s2.shown+'/'+s2.t+'</span></button>'}).join("");
+  return '<div class="card"><h2>Tie '+n+' case'+(n===1?"":"s")+' to a requirement</h2><p class="hint" style="margin-top:0">Every case counted here without a requirement goes to the one you pick.</p></div>'+
+   '<div class="lblist">'+(rs||'<p class="hint">No requirements yet.</p>')+'</div>';
+}
 function lbMoreView(l){
   var h='<div class="lblist">'+
    '<button type="button" class="lbr" data-lb="editlb"><span class="t">Name, dates, sign-off note</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="print"><span class="t">Print or save as PDF</span><span class="chev">\u203a</span></button>'+
+   '</div>'+(isStandalone()?'<p class="hint" style="margin:8px 2px 12px">The installed app cannot open the print dialog on a phone. Save a printable copy and print it, or open YourLog in Safari or Chrome.</p>':'')+
+   '<div class="lblist">'+
    '<button type="button" class="lbr" data-lb="printcopy"><span class="t">Save a printable copy</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="hand"><span class="t">Hand over to a supervisor</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="pick"><span class="t">Add cases you already logged</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="arch"><span class="t">'+(l.archived?"Unarchive this logbook":"Archive this logbook")+'</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr danger" data-lb="dellb"><span class="t">Delete this logbook</span><span class="chev">\u203a</span></button>'+
-   '</div>'+(isStandalone()?'<p class="hint">Printing needs a browser tab. On a phone, save a printable copy here and print it, or open YourLog in Safari or Chrome.</p>':'')+
-   '<p class="hint">Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.</p>';
+   '</div><p class="hint">Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.</p>';
   return h;
 }
 function lbEditLb(l){
@@ -7391,7 +7408,8 @@ function lbhCaseHTML(e,hasMeta){
   return '<div class="small" style="margin:6px 0;padding-left:8px;border-left:3px solid var(--line,#dde)">'+(m?'<b>'+esc(m)+'</b><br>':'')+esc(e.s)+(x?'<br><span class="muted">'+esc(x)+'</span>':'')+(e.k?'<br><i>'+esc(e.k)+'</i>':'')+'</div>';
 }
 function lbhView(o){
-  var done=0;o.reqs.forEach(function(q){if(q.d>=q.n)done++});
+  var isp={};o.reqs.forEach(function(q,i){if(Number.isInteger(q.p))isp[q.p]=1});
+  var done=0,units=0;o.reqs.forEach(function(q,i){if(isp[i])return;units++;if(q.d>=q.n)done++});
   var h='<div class="sheethead"><b>Logbook from a trainee</b><button class="btn mini" data-xact="hocancel">Close</button></div><div class="sheetbody">'+
    '<div class="card"><h2>'+esc(o.name)+'</h2>'+(o.place||o.start||o.end?'<p class="small muted" style="margin:0">'+esc([o.place,(o.start||o.end)?(o.start||"…")+" to "+(o.end||"…"):""].filter(Boolean).join(" · "))+'</p>':'')+
    lbBar(done,o.reqs.length)+'<b>'+done+' / '+o.reqs.length+' requirements done</b><p class="hint">Read-only view. Nothing is saved on this phone.</p>'+
@@ -7405,10 +7423,11 @@ function lbhView(o){
 function lbhPrint(){
   var o=window._lbhIn;if(!o)return;
   var pv=document.getElementById("printview");if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
-  var done=0;o.reqs.forEach(function(q){if(q.d>=q.n)done++});
-  pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">'+esc(o.name)+'</h1><div style="font-size:12px;margin-bottom:10px">'+esc([o.place,(o.start||o.end)?(o.start||"")+" to "+(o.end||""):""].filter(Boolean).join(" · "))+' &middot; '+done+' of '+o.reqs.length+' requirements done</div>'+
+  var isp={};o.reqs.forEach(function(q,i){if(Number.isInteger(q.p))isp[q.p]=1});
+  var done=0,units=0;o.reqs.forEach(function(q,i){if(isp[i])return;units++;if(q.d>=q.n)done++});
+  pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">'+esc(o.name)+'</h1><div style="font-size:12px;margin-bottom:10px">'+esc([o.place,(o.start||o.end)?(o.start||"")+" to "+(o.end||""):""].filter(Boolean).join(" · "))+' &middot; '+done+' of '+units+' requirements done</div>'+
    '<table><thead><tr><th>Requirement</th><th>Target</th><th>Done</th><th>Cases</th></tr></thead><tbody>'+
-   o.reqs.map(function(q){return '<tr><td>'+esc(q.t)+(q.m?'<br><small>Min level: '+esc(q.m)+'</small>':'')+'</td><td>'+q.n+'</td><td>'+Math.min(q.d,q.n)+(q.d>=q.n?' ✓':'')+'</td><td>'+q.c.map(function(i){var e=o.cases[i];return esc([e.d,e.g,e.s,e.r,e.v,e.p,e.w,e.k].filter(Boolean).join(" · "))}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
+   o.reqs.map(function(q){return '<tr><td'+(Number.isInteger(q.p)?' style="padding-left:18px"':'')+'>'+(Number.isInteger(q.p)?'– ':'')+esc(q.t)+(q.m?'<br><small>Min level: '+esc(q.m)+'</small>':'')+'</td><td>'+q.n+'</td><td>'+Math.min(q.d,q.n)+(q.d>=q.n?' ✓':'')+'</td><td>'+q.c.map(function(i){var e=o.cases[i];return esc([e.d,e.g,e.s,e.r,e.v,e.p,e.w,e.k].filter(Boolean).join(" · "))}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Supervisor name: ____________________ &nbsp;&nbsp; Signature: ____________________ &nbsp;&nbsp; Date: ____________</div><div style="font-size:10px;margin-top:6px">Personal record made by the trainee. Not an official document.</div>';
   if(!printFire(pv))printCopy(pv,"YourLog-logbook");
 }
@@ -7437,8 +7456,15 @@ function lbAddReq(title,target,notes,type,parent){
   if(par&&LB.reqs.some(function(x){return x.lb===lbS.id&&x.id===par&&x.parent}))par="";
   var sib=par?lbKids(lbS.id,par):lbTop(lbS.id);
   LB.reqs.push({id:uid(),lb:lbS.id,title:title,type:type||"count",target:Math.max(1,Math.min(999,target||1)),notes:notes||"",order:sib.length?sib[sib.length-1].order+1:0,updated:Date.now(),parent:par});
-  if(par)lbLiftParent(par);
+  if(par)lbSyncUp(par);
   return true;
+}
+function lbSyncUp(rid){
+  var p=LB.reqs.find(function(x){return x.id===rid});if(!p)return 0;
+  var k=lbKids(p.lb,rid);if(!k.length)return 0;
+  var need=lbKidsNeed(p.lb,rid),had=Math.max(1,p.target||1);
+  if(had!==need){p.target=need;p.updated=Date.now();lbSave();return need}
+  return 0;
 }
 function lbKidsNeed(id,rid){var n=0;lbKids(id,rid).forEach(function(k){n+=Math.max(1,k.target||1)});return n}
 function lbLiftParent(rid){
@@ -7460,7 +7486,7 @@ document.addEventListener("click",function(e){
   if(a==="more"){lbS.view="more";lbRender();return}
   if(a==="addopen"){lbS.view="add";lbS.parent="";lbS.addMode="one";lbRender();return}
   if(a==="addsub"){lbS.view="add";lbS.parent=lbS.rq;lbS.addMode="one";lbRender();return}
-  if(a==="moveout"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});rq.parent="";lbTouch(rq);lbSave();lbS.view="";lbS.rq="";toast("Moved to the top level");lbRender();return}
+  if(a==="moveout"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});var _oldp=rq.parent;rq.parent="";if(_oldp)lbSyncUp(_oldp);lbTouch(rq);lbSave();lbS.view="";lbS.rq="";toast("Moved to the top level");lbRender();return}
   if(a==="setneed"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});var nd=lbKidsNeed(lg.id,rq.id);rq.target=Math.max(1,nd);lbTouch(rq);lbSave();toast("Now needs "+Math.max(1,nd));lbRender();return}
   if(a==="addmode"){lbS.addMode=b.dataset.m==="paste"?"paste":"one";lbRender();return}
   if(a==="step"){var si=document.getElementById("nrn");if(si){var sv=parseInt(si.value,10);if(!(sv>=1))sv=1;sv+=(parseInt(b.dataset.d,10)||0);if(sv<1)sv=1;if(sv>999)sv=999;si.value=String(sv)}return}
@@ -7480,7 +7506,7 @@ document.addEventListener("click",function(e){
   else if(a==="arch"){lg.archived=!lg.archived;lbTouch(lg);lbSave();if(lg.archived){lbClose();toast("Archived");return}lbS.view=""}
   else if(a==="dellb"){if(!lbDelete(lg.id))return;lbClose();return}
   else if(a==="setlv"){var cc=cases.find(function(x){return x.id===b.dataset.c});if(cc){cc.sv=b.dataset.v;cc.updated=Date.now();persist()}}
-  else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);lbSave();lbS.rqEdit=false}
+  else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);if(rq.parent)lbSyncUp(rq.parent);lbSave();lbS.rqEdit=false}
   else if(a==="delrq"&&rq){var rid=rq.id,rlb=rq.lb,n3=lbLinked(rlb,rid).length,k3=lbKids(rlb,rid).length;cfm("delrq"+rid,"Delete this requirement?",rq.title+(n3?". "+n3+" counted case"+(n3===1?"":"s")+" will stay in your log but stop counting here.":".")+(k3?". Its "+k3+" sub-requirement"+(k3===1?"":"s")+" move up to the top level.":""),"Delete",function(){lbDelReq(rlb,rid)});return}
   else if(a==="addone"){var t2=lbVal("nrt");if(!t2){toast("Type a title first");return}lbAddReq(t2,parseInt(lbVal("nrn"),10)||1,lbVal("nro"));lbSave();toast("Added "+t2)}
   else if(a==="paste"){var lines=(document.getElementById("lbpaste").value||"").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),c2=0;lines.forEach(function(x){var p=lbParseAny(x);if(p&&lbAddReq(p.title,p.target,p.notes,p.type))c2++});if(!c2){toast("Nothing to add");return}lbSave();lbS.view="";toast("Added "+c2+" requirement"+(c2===1?"":'s'))}
@@ -7488,6 +7514,8 @@ document.addEventListener("click",function(e){
   else if(a==="csvadd"){lbCsvOk.forEach(function(x){lbAddReq(x.title,x.target,x.notes,x.type)});var n2=lbCsvOk.length;lbCsvOk=[];lbSave();toast("Imported "+n2)}
   else if(a==="print"){lbPrint();return}
   else if(a==="printcopy"){lbPrint(true);return}
+  else if(a==="tieuntied"){lbS.view="tie";lbRender();return}
+  else if(a==="tieto"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});var _n=0;cases.forEach(function(c){(c.lbk||[]).forEach(function(k){if(k.l===lg.id&&!k.r){k.r=rq.id;k.t=Date.now();_n++;c.updated=Date.now()}})});if(_n)persist();if(rq.parent)lbSyncUp(rq.parent);lbSave();lbS.view="";toast("Tied "+_n+" case"+(_n===1?"":"s")+" to "+rq.title);lbRender();return}
   else if(a==="hand"){lbhShareUI();return}
   else if((a==="up"||a==="dn")&&rq){var rs=rq.parent?lbKids(lg.id,rq.parent):lbTop(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
   lbRender();
@@ -11395,7 +11423,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.157";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.159";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
