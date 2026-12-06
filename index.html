@@ -6367,9 +6367,9 @@ var SETCSS='<style>'+
  '#v-bk details.help p{font-size:12px;color:var(--muted,#6B7280);margin:6px 0 0;line-height:1.5}'+
  '#v-bk .rowline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line,#E5E7EB)}'+
  '#v-bk .rowline:first-child{border-top:0}'+
- '#v-bk .rowline .t{min-width:0;font-size:14px;flex:1}'+'#v-bk .rowline .tt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
- '#v-bk .rowline .m{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
- '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+
+ '#v-bk .rowline .t{min-width:0;font-size:14px;flex:1}'+'#v-bk .rowline .tt{display:block;white-space:normal;overflow-wrap:anywhere}'+
+ '#v-bk .rowline .m{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:2px;white-space:normal}'+
+ '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+'#v-bk .pill{display:inline-block;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);margin-left:6px;white-space:nowrap;vertical-align:1px}'+
  '</style>';
 function bkSec(t,inner){return '<div class="sec">'+esc(t)+'</div>'+inner}
 function bkHelp(sum,body){return '<details class="help"><summary>'+esc(sum)+'</summary><p>'+body+'</p></details>'}
@@ -6442,8 +6442,8 @@ function fillDrafts(){
   var rows=draftRows();
   if(!rows.length){el.innerHTML="No drafts. A case you start but do not save is kept here.";return}
   el.innerHTML=rows.map(function(r){
-    return '<div class="rowline"><span class="t"><span class="tt">'+esc(draftLine(r.d))+'</span>'+
-      '<span class="m">'+esc(fmtWhen(r.t))+(r.src==="live"?" · in the form now":"")+'</span></span>'+
+    return '<div class="rowline"><span class="t"><span class="tt">'+esc(draftLine(r.d))+(r.src==="live"?'<span class="pill">in form</span>':"")+'</span>'+
+      '<span class="m">'+esc(fmtWhen(r.t))+'</span></span>'+
       '<span class="row" style="gap:6px;flex:none"><button class="btn mini" data-dr="open" data-src="'+r.src+'" data-i="'+r.i+'">Open</button>'+
       '<button class="btn s mini" data-dr="drop" data-src="'+r.src+'" data-i="'+r.i+'">Discard</button></span></div>';
   }).join("");
@@ -6650,6 +6650,7 @@ function draftParked(){
 }
 function draftNotice(){
   var el=document.getElementById("draftnote"),p=draftParked();
+  if(tab==="bk"){if(el)el.remove();return}
   if(!p){if(el)el.remove();return}
   if(!el){
     el=document.createElement("div");el.id="draftnote";el.className="card";
@@ -10961,7 +10962,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.142";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.143";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
