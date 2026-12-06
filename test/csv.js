@@ -59,7 +59,7 @@ function waitFile(name, ms) {
   });
 }
 const today = new Date().toISOString().slice(0, 10);
-async function boot(browser, desktop) {
+async function boot(browser, desktop, casesOverride) {
   const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
   await page.setViewport(desktop ? { width: 1024, height: 900 } : { width: 360, height: 800, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
@@ -68,6 +68,7 @@ async function boot(browser, desktop) {
   await page.goto("http://localhost:" + PORT + "/index.html", { waitUntil: "networkidle2" });
   const d = seed();
   await page.evaluate((x) => { localStorage.clear(); localStorage.setItem("wardlog.mode", "form"); localStorage.setItem("wardlog.v1", JSON.stringify(x.cases)); localStorage.setItem("wardlog.lb", JSON.stringify(x.lb)) }, d);
+  if (casesOverride) await page.evaluate((cs) => localStorage.setItem("wardlog.v1", JSON.stringify(cs)), casesOverride);
   await page.reload({ waitUntil: "networkidle2" });
   await page.waitForSelector("#v-today .card", { timeout: 8000 });
   await page.evaluate(async () => { try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())) } catch (e) {} });
@@ -171,6 +172,43 @@ const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelect
     } else check("C24 the empty file is the header row and nothing else", false, "no file");
     check("C25 no page errors", errs.length === 0, errs.join(" | "));
 
+
+    // ---------- the identifier check covers the whole row ----------
+    const mkCase = (i, extra) => Object.assign({ id: "r" + i, date: "2026-11-1" + i, tag: "R10" + i, age: "40", sex: "M", setting: "Ward", cc: "Cough", role: "Clerked", sv: "Observation", status: "Open", outcome: "", dx: "Pneumonia", notes: "", created: i, updated: i, lbk: [] }, extra);
+    const cleanCase = mkCase(0, { tag: "CLEAN1", sn: "Dr A. Hassan", rn: "Neuro ward", ln: "Seen on the ward round", fu: [{ d: "2026-11-20", t: "Review in clinic" }], tasks: [{ t: "Repeat CXR", due: "2026-11-10", done: false }] });
+    {
+      const { page: cp } = await boot(browser, false, [cleanCase]);
+      fs.readdirSync(DL).forEach((n) => fs.rmSync(path.join(DL, n)));
+      await click(cp, 'nav [data-tab="bk"]'); await sleep(400);
+      await click(cp, '#v-bk [data-xact="exportpick"]'); await sleep(300);
+      await cp.evaluate(() => { const b = [...document.querySelectorAll("#chsheet [data-ch]")].find((x) => /^Spreadsheet \(CSV\)$/.test(x.textContent.trim())); if (b) b.click() }); await sleep(600);
+      const asked = await cp.evaluate(() => { const s = document.getElementById("chsheet"); return !!s && !s.classList.contains("hide") });
+      check("R1 a supervisor name and the dates do not trip the check", !asked, asked ? await txt(cp, "#chsheet") : "");
+      const cf = await waitFile("yourlog-cases-" + today + ".csv");
+      check("R2 the clean file is written straight away", !!cf, fs.readdirSync(DL).join(","));
+    }
+    {
+      const risky = [
+        mkCase(1, { tasks: [{ t: "Call 01012345678", due: "2026-11-12", done: false }] }),
+        mkCase(2, { meds: "Amoxicillin; old file 9988776655" }),
+        mkCase(3, { notes: "Family asked for a copy, mail carer@example.com" }),
+      ];
+      const { page: rp2 } = await boot(browser, false, risky);
+      fs.readdirSync(DL).forEach((n) => fs.rmSync(path.join(DL, n)));
+      await click(rp2, 'nav [data-tab="bk"]'); await sleep(400);
+      await click(rp2, '#v-bk [data-xact="exportpick"]'); await sleep(300);
+      await rp2.evaluate(() => { const b = [...document.querySelectorAll("#chsheet [data-ch]")].find((x) => /^Spreadsheet \(CSV\)$/.test(x.textContent.trim())); if (b) b.click() }); await sleep(600);
+      const warnTxt = await txt(rp2, "#chsheet");
+      check("R3 a phone number in a task is caught", /Check before saving/.test(warnTxt) && /long number/i.test(warnTxt), warnTxt.slice(0, 160));
+      check("R4 a long number in drugs is caught", /long number/i.test(warnTxt), warnTxt.slice(0, 160));
+      check("R5 an email in a note is caught", /email address/i.test(warnTxt), warnTxt.slice(0, 160));
+      await rp2.evaluate(() => { const b = [...document.querySelectorAll("#chsheet [data-ch]")][1]; if (b) b.click() }); await sleep(400);
+      check("R6 Cancel writes nothing", fs.readdirSync(DL).length === 0, fs.readdirSync(DL).join(","));
+      await click(rp2, '#v-bk [data-xact="exportpick"]'); await sleep(300);
+      await rp2.evaluate(() => { const b = [...document.querySelectorAll("#chsheet [data-ch]")].find((x) => /^Spreadsheet \(CSV\)$/.test(x.textContent.trim())); if (b) b.click() }); await sleep(500);
+      await rp2.evaluate(() => { const b = [...document.querySelectorAll("#chsheet [data-ch]")][0]; if (b) b.click() }); await sleep(500);
+      check("R7 Save writes the file after the warning", !!(await waitFile("yourlog-cases-" + today + ".csv")), fs.readdirSync(DL).join(","));
+    }
     // ---------- desktop width ----------
     const { page: dp, errs: derrs } = await boot(browser, true);
     await click(dp, 'nav [data-tab="bk"]'); await sleep(400);

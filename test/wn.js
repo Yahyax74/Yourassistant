@@ -43,6 +43,12 @@ async function boot(browser, opts) {
   await page.setViewport(vp);
   const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
   if (opts.share) await page.evaluateOnNewDocument(SHARE_STUB); else await page.evaluateOnNewDocument(NO_SHARE_STUB);
+  if (opts.savePicker) await page.evaluateOnNewDocument((mode) => {
+    window.showSaveFilePicker = function () {
+      if (mode === "reject") { const e = new Error("cancelled"); e.name = "AbortError"; return Promise.reject(e) }
+      return Promise.resolve({ createWritable: function () { return Promise.resolve({ write: function () { return Promise.resolve() }, close: function () { return Promise.resolve() } }) } });
+    };
+  }, opts.savePicker);
   await page.goto("http://localhost:" + PORT + "/index.html", { waitUntil: "networkidle2" });
   const d = seed();
   await page.evaluate((x) => { const keep = localStorage.getItem("wardlog.seenv"); localStorage.clear(); if (keep !== null) localStorage.setItem("wardlog.seenv", keep); localStorage.setItem("wardlog.mode", "form"); localStorage.setItem("wardlog.v1", JSON.stringify(x.cases)); localStorage.setItem("wardlog.lb", JSON.stringify(x.lb)) }, d);
@@ -54,6 +60,7 @@ async function boot(browser, opts) {
 }
 async function settings(page) { await page.evaluate(() => { const b = document.querySelector('nav [data-tab="bk"]'); if (b) b.click() }); await sleep(400) }
 async function today(page) { await page.evaluate(() => { const b = document.querySelector('nav [data-tab="today"]'); if (b) b.click() }); await sleep(400) }
+const click = (page, sel) => page.evaluate((s) => { const b = document.querySelector(s); if (b) { b.click(); return true } return false }, sel);
 const txt = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\n+/g, " | ") : "" }, sel);
 const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelector(s); if (b) { b.click(); return true } return false }, sel);
 (async () => {
@@ -133,6 +140,37 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
       const { page } = await boot(browser, { share: true });
       check("C1 a fresh phone shows no What's new card", await page.evaluate(() => !document.getElementById("wncard")), "");
       check("C2 and remembers the version quietly", await page.evaluate(() => localStorage.getItem("wardlog.seenv") === window.APPV), "");
+    }
+
+    // ---------- the download path only marks a backup when the save finishes ----------
+    {
+      const { page } = await boot(browser, { share: true, seen: "2.16.163", savePicker: "reject" });
+      await settings(page);
+      await click(page, '#v-bk [data-act="exp-json"]'); await sleep(600);
+      const marked = await page.evaluate(() => { try { return !!(JSON.parse(localStorage.getItem("wardlog.meta") || "{}").lastBackup) } catch (e) { return false } });
+      check("E1 a cancelled save does not count as a backup", !marked, String(marked));
+      await today(page);
+      const banner = await page.evaluate(() => { const b = [...document.querySelectorAll("#v-today .card")].find((c) => /back up your cases/i.test(c.innerText)); return !!b });
+      check("E2 the banner still asks for a backup after a cancel", banner, String(banner));
+    }
+    {
+      const { page } = await boot(browser, { share: true, seen: "2.16.163", savePicker: "resolve" });
+      await settings(page);
+      await click(page, '#v-bk [data-act="exp-json"]'); await sleep(600);
+      const marked = await page.evaluate(() => { try { return !!(JSON.parse(localStorage.getItem("wardlog.meta") || "{}").lastBackup) } catch (e) { return false } });
+      check("E3 a finished save counts as a backup", marked, String(marked));
+    }
+    // ---------- Update now keeps the screen and a clean address bar ----------
+    {
+      const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
+      await page.setViewport({ width: 360, height: 800 });
+      await page.goto("http://localhost:" + PORT + "/index.html?u=1700000000000#bk", { waitUntil: "networkidle2" });
+      await page.waitForSelector("#v-bk .card", { timeout: 8000 });
+      await sleep(400);
+      const st = await page.evaluate(() => ({ search: location.search, hash: location.hash, bk: !document.getElementById("v-bk").classList.contains("hide"), url: window.wlReloadURL ? window.wlReloadURL() : "" }));
+      check("F1 the address bar is clean after a cache-busting load", st.search === "", st.search + " " + st.hash);
+      check("F2 the app comes back on the screen it was on", st.bk === true, String(st.bk));
+      check("F3 Update now keeps the route in the reload URL", /\?u=\d+#bk$/.test(st.url), st.url);
     }
     // ---------- D. desktop width ----------
     {

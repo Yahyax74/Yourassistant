@@ -430,6 +430,8 @@ function seed() {
     window.__dl = [];
     const orig = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () { if (this.download && this.href) { window.__dl.push({ name: this.download, href: this.href }); return; } return orig.call(this); };
+    // this checks the plain download path: no save picker in this browser
+    try { Object.defineProperty(window, "showSaveFilePicker", { value: undefined, configurable: true }); } catch (e) {}
     const b = document.querySelector('[data-act="exp-json"]');
     if (b) b.click();
     await new Promise((r) => setTimeout(r, 400));

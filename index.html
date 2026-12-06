@@ -6526,6 +6526,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.165",n:["The identifier check before a spreadsheet leaves the app now reads every column, not only the note and the diagnosis.","A backup counts as made only when the save finishes.","Update now keeps the screen you were on."]},
  {v:"2.16.164",n:["Spreadsheet (CSV) for a case, for one logbook, or for all your cases: one row per case, with the logbook requirement path beside it.","It opens in Excel and Numbers with Arabic and accents intact."]},
  {v:"2.16.163",n:["Backup: Share backup sends the same backup file to Messages, Mail or Drive, wherever your phone can share files. The download is still there.","Settings > About now has a What's new list, so you can read what changed in each version."]},
  {v:"2.16.162",n:["Logbook handover: the copy your supervisor opens counts a case logged straight on a heading, so its case total matches your own sheet."]},
@@ -6557,6 +6558,7 @@ function wnCard(){
    '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s mini" data-xact="wnopen">Read all</button><button class="btn s mini" data-xact="wndismiss">Got it</button></div></div>';
 }
 window.wnRefresh=function(){try{renderToday()}catch(e){}};
+window.wlTab=function(){try{return tab||""}catch(e){return ""}};
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
   $("#v-bk").innerHTML=SETCSS+
@@ -6960,6 +6962,21 @@ function download(name,text,type){
 function bkShareOK(){
   try{return !!(navigator.canShare&&navigator.share&&typeof File==="function"&&navigator.canShare({files:[new File(["{}"],"yourlog-backup.json",{type:"application/json"})]}))}catch(e){return false}
 }
+function saveBackupFile(){
+  var name="yourlog-backup-"+stamp()+".json",text=payload();
+  var saved=function(){markBackup();try{renderBk()}catch(e){}};
+  var plain=function(){download(name,text,"application/json");saved();toast("Backup downloaded")};
+  if(!window.showSaveFilePicker){plain();return}
+  // where the browser shows a save dialog, only a finished save counts as a backup
+  try{
+    window.showSaveFilePicker({suggestedName:name,types:[{description:"JSON backup",accept:{"application/json":[".json"]}}]}).then(function(h){
+      return h.createWritable().then(function(w){return w.write(new Blob([text],{type:"application/json"})).then(function(){return w.close()})});
+    }).then(function(){saved();toast("Backup saved")}).catch(function(e){
+      if(e&&e.name==="AbortError")return;   // cancelled: nothing was written, nothing is marked
+      plain();
+    });
+  }catch(e){plain()}
+}
 function shareBk(){
   if(!bkShareOK()){toast("This browser cannot share files. Download the backup instead.");return}
   var name="yourlog-backup-"+stamp()+".json",f;
@@ -7017,13 +7034,32 @@ function csvText(rows){
   var head=CSV_HEAD.map(csvCell).join(","),body=rows.map(csvLine).join("\r\n");
   return "\ufeff"+head+"\r\n"+body+(body?"\r\n":"");
 }
+function csvNumRule(t){return /\d[\d\s-]{5,}\d/.test(t)&&/\d{5,}/.test(t.replace(/[\s,.-]/g,""))}
+function csvMailRule(t){return /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.test(t)}
+function csvTitleRule(t){return /\b(mr|mrs|ms|miss|dr|prof)\.?\s+[A-Za-z]/i.test(t)}
+function csvRisk(rows){
+  // every cell of every row except the date column; a date is a long number and
+  // every case has one, so a date inside a value is dropped before the check
+  var num=false,mail=false,title=false;
+  rows.forEach(function(r){
+    r.forEach(function(v,i){
+      if(i===0)return;
+      var t=String(v===null||v===undefined?"":v).replace(/\b\d{4}-\d{2}-\d{2}\b/g," ");
+      if(!t)return;
+      if(!num&&csvNumRule(t))num=true;
+      if(!mail&&csvMailRule(t))mail=true;
+      if(i!==31&&!title&&csvTitleRule(t))title=true;   // the supervisor column holds a name on purpose
+    });
+  });
+  var w=[];
+  if(num)w.push("A long number was found. It could be a file, ID or phone number.");
+  if(mail)w.push("An email address was found.");
+  if(title)w.push("A title followed by a name was found in one of the case fields.");
+  return w;
+}
 function csvSave(rows,name){
-  // the same identifier check the handover uses, before the file leaves the app.
-  // Dates are stripped first: a date is a long number, and every case has one.
-  var w=lbhRisk({cases:rows.map(function(r){
-    var txt=[r[5],r[6],r[17],r[26],r[27],r[29]].join(" ").replace(/\b\d{4}-\d{2}-\d{2}\b/g," ");
-    return {s:txt,g:r[1],w:r[32],k:r[33]};
-  })});
+  // the same identifier check the handover uses, over the whole file
+  var w=csvRisk(rows);
   var go=function(){download(name,csvText(rows),"text/csv;charset=utf-8");toast("Spreadsheet saved")};
   if(w.length){appChoice("Check before saving","This file is about to leave the app. "+w.join(" "),["Save the file","Cancel"],function(i){if(i===0)go()})}
   else go();
@@ -7807,7 +7843,7 @@ document.addEventListener("click",function(e){
   else if(act==="ccclear"){window._ccch=0;draft.cc="";draft.ccOther="";var ow=$("#ccotherwrap");ow.classList.add("hide");var oi2=ow.querySelector("input");if(oi2)oi2.value="";draft.chk=[];draft.qa={};draft.hs={};draft.cu={};renderCC();renderGuide();renderFindings()}
   else if(act==="cancel")cancelEdit()
   else if(act==="del")deleteCase();
-  else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
+  else if(act==="exp-json"){saveBackupFile()}
   else if(act==="share-json"){shareBk()}
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
@@ -11556,7 +11592,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.164";try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.165";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
@@ -11565,8 +11601,9 @@ r.update().catch(function(){});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})});
 setInterval(function(){r.update().catch(function(){})},600000);
 }).catch(function(){})});
+window.wlReloadURL=function(){var t="";try{t=(window.wlTab&&window.wlTab())||""}catch(e){}var h=t?"#"+t:(location.hash||"");return location.pathname+"?u="+Date.now()+h};
 window.wlUpdateNow=function(){var b=document.getElementById("updnow");if(b)b.textContent="Updating...";
-var done=function(){location.replace(location.pathname+"?u="+Date.now())};
+var done=function(){location.replace(window.wlReloadURL())};
 Promise.all([(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(a){return Promise.all(a.map(function(r){return r.unregister()}))}):Promise.resolve()),(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):Promise.resolve())]).then(done,done)};
 })();if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}</script>
 </body></html>
