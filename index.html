@@ -6496,7 +6496,6 @@ function renderBk(){
    bkSec("Security",
      lockHTML()+
      '<div class="card"><h2>Delete all cases</h2><p class="small muted">Every case on this phone moves to Recently deleted, where it stays for 30 days or until you empty it. The automatic safety copies are deleted now.</p>'+
-     (cases.length>50?'<p class="small" style="color:var(--bad);margin:6px 0 0">You have '+cases.length+' cases, and Recently deleted shows the last 50: the oldest '+(cases.length-50)+' will not be kept.</p>':'')+
      '<div class="clearwrap"><button class="btn d mini" data-clear="cases">Delete all cases</button></div></div>')+
    bkSec("Appearance", appearanceHTML())+
    bkSec("About",
@@ -11065,7 +11064,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.151";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.152";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

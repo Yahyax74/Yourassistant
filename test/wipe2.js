@@ -27,7 +27,7 @@ const counts=p=>p.evaluate(()=>({cases:JSON.parse(localStorage.getItem('wardlog.
  /* the card tells the truth, including the drop past 50 */
  const card=await p.evaluate(()=>{const hs=[].slice.call(document.querySelectorAll('#v-bk h2'));const h=hs.filter(x=>/Delete all cases/i.test(x.textContent))[0];return h?h.closest('.card').innerText:''});
  ck('S1 the card says the cases go to Recently deleted and the safety copies do not',/moves to Recently deleted/i.test(card)&&/until you empty it/i.test(card)&&/safety copies are deleted now/i.test(card),card.replace(/\n/g,' | ').slice(0,220));
- ck('S2 the Delete all card says in one line which cases will not fit',/You have 60 cases, and Recently deleted shows the last 50: the oldest 10 will not be kept/i.test(card),card.replace(/\n/g,' | ').slice(0,260));
+ ck('S2 the Delete all card carries no warning line at all',!/will not be kept|holds 50/i.test(card),card.replace(/\n/g,' | ').slice(0,260));
  const note=await p.evaluate(()=>{const d=document.querySelector('details[data-fold="trash"]');
    if(!d)return null;const n=d.nextElementSibling;const r=n?n.getBoundingClientRect():null;
    return {closed:!d.open,text:n?n.innerText:'',h:r?Math.round(r.height):0}});
