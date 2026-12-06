@@ -108,7 +108,7 @@ async function printLogbook(page) {
     await save(page);
     const chipSaved = ((await store(page)).find((c) => c.id === "c0") || {}).tasks || [];
     check("R3 it is stored as a pending result on the case", chipSaved.length === 1 && chipSaved[0].k === "res" && chipSaved[0].t === "CBC", JSON.stringify(chipSaved));
-    check("R4 it is ordered today and expected tomorrow", chipSaved[0] && chipSaved[0].o === today && chipSaved[0].due === tomorrow && chipSaved[0].done === false, JSON.stringify(chipSaved[0]));
+    check("R4 it is ordered on the case date and expected tomorrow", chipSaved[0] && chipSaved[0].o === "2026-12-01" && chipSaved[0].due === tomorrow && chipSaved[0].done === false, JSON.stringify(chipSaved[0]));
     await openForm(page, "c0"); await openPlan(page);
 
     // --- and one by hand, from the add row ---
@@ -148,7 +148,7 @@ async function printLogbook(page) {
     check("R15 a result expected tomorrow stays out of Due now", !!dueNow && !/CBC/.test(dueNow.t), dueNow ? dueNow.t.slice(0, 200) : "");
     const hero = await page.evaluate(() => [...document.querySelectorAll("#v-today .stats > div")].map((d) => d.innerText.replace(/\n+/g, " ")));
     const dueNum = (hero[1] || "").match(/(\d+)/);
-    check("R16 tasks due still counts tasks only, not results", !!dueNum && dueNum[1] === "0", hero.join(" / "));
+    check("R16 the due-today number counts the result that is due", !!dueNum && dueNum[1] === "1" && /due today/.test(hero[1] || ""), hero.join(" / "));
     check("R17 open cases still counts open cases", /2/.test(hero[0] || "") && /open cases/.test(hero[0] || ""), hero[0]);
     await page.screenshot({ path: path.join(SHOTS, "r3-today-phone.png") });
 
@@ -316,7 +316,35 @@ async function printLogbook(page) {
       const dupSaved = ((await store(np)).find((c) => c.id === "c9") || {}).tasks || [];
       const cxrWait = dupSaved.filter((t) => t.t === "CXR" && t.k === "res" && !t.done);
       check("R57 ordering the same test twice leaves one waiting row", cxrWait.length === 1 && (dupRows.match(/CXR/g) || []).length === 1, cxrWait.length + " waiting / " + (dupRows.match(/CXR/g) || []).length + " in the list");
-      check("R58 no page errors on this pass", nerrs.length === 0, nerrs.join(" | "));
+      // re-saving a result replaces its follow-up line instead of adding a second
+      await openForm(np, "c9");
+      await np.evaluate(() => { const b = document.querySelector('#tasklist [data-xact="taskres"]'); if (b) b.click() }); await sleep(500);
+      await np.evaluate(() => { const v = document.getElementById("resval"); if (v) v.value = "150000" });
+      await click(np, '[data-xact="ressave"]'); await sleep(650);
+      await openForm(np, "c9");
+      await np.evaluate(() => { const b = document.querySelector('#tasklist [data-xact="taskres"]'); if (b) b.click() }); await sleep(500);
+      const prefilled = await np.evaluate(() => (document.getElementById("resval") || {}).value);
+      await np.evaluate(() => { const v = document.getElementById("resval"); if (v) v.value = "160000" });
+      await click(np, '[data-xact="ressave"]'); await sleep(650);
+      const fuLines = (((await store(np)).find((c) => c.id === "c9") || {}).fu || []).filter((f) => /^Result: CXR /.test(f.t));
+      check("R58 re-saving a result replaces its follow-up line", prefilled === "150000" && fuLines.length === 1 && /160000/.test(fuLines[0].t), prefilled + " / " + JSON.stringify(fuLines));
+
+      // a long numeric result is a value, not an identifier
+      await np.evaluate(() => { const b = document.querySelector('nav [data-tab="bk"]'); if (b) b.click() }); await sleep(500);
+      await np.evaluate(() => { const b = document.querySelector('[data-act="exp-csv"]'); if (b) b.click() }); await sleep(1200);
+      const exportWarn = await np.evaluate(() => /long number/i.test(document.body.innerText));
+      const csvFiles = fs.readdirSync(DL).filter((f) => /\.csv$/.test(f));
+      check("R59 a long numeric result does not trip the export warning", !exportWarn && csvFiles.length === 1, exportWarn + " / " + csvFiles.join(","));
+
+      // a pending result is ordered on the case date
+      await openForm(np, "c9");
+      await openPlan(np);
+      await np.evaluate(() => { const b = document.querySelector('#v-add [data-plres="CBC"]'); if (b) b.click() }); await sleep(400);
+      await save(np);
+      const orderedOn = (((await store(np)).find((c) => c.id === "c9") || {}).tasks || []).filter((t) => t.t === "CBC" && t.k === "res")[0] || {};
+      check("R60 a result ordered on a back-dated case carries the case date", orderedOn.o === y1, JSON.stringify(orderedOn) + " vs case " + y1);
+
+      check("R61 no page errors on this pass", nerrs.length === 0, nerrs.join(" | "));
       await np.close();
     }
 
@@ -341,14 +369,15 @@ async function printLogbook(page) {
     await openForm(dp, "c1");
     await openPlan(dp);
     const cpItem = await dp.evaluate(() => { const b = [...document.querySelectorAll('#v-add [data-cpl]')].filter((x) => !x.classList.contains("gip"))[0]; return b ? b.dataset.cpl : "" });
-    await click(dp, '#v-add [data-cpl="' + cpItem.replace(/"/g, '\\"') + '"]'); await sleep(500);
     const cpRes = await dp.evaluate((l) => !!document.querySelector('#v-add [data-plres="' + l + '"]'), cpItem);
-    check("R49 the complaint-specific plan offers the same action", cpRes, cpItem);
+    check("R49 the complaint-specific plan offers the same action on the row", cpRes, cpItem);
     await dp.evaluate((l) => { const b = document.querySelector('#v-add [data-plres="' + l + '"]'); if (b) b.click() }, cpItem); await sleep(450);
     const cpDom = await txt(dp, "#tasklist");
     await save(dp);
     const cpTasks = (((await store(dp)).find((c) => c.id === "c1") || {}).tasks || []).filter((t) => t.k === "res").map((t) => t.t);
     check("R50 it creates a pending result on that plan too", cpTasks.indexOf(cpItem) > -1 && /Result/.test(cpDom), JSON.stringify(cpTasks) + " vs " + cpItem);
+    const strip = await dp.evaluate(() => ({ box: !!document.getElementById("plresbox"), hint: /Tap R beside an order/.test((document.getElementById("plancard") || {}).textContent || "") }));
+    check("R50b the old Waiting for result strip is gone and one helper line explains R", !strip.box && strip.hint, JSON.stringify(strip));
     check("R51 no page errors at desktop width", derrs.length === 0, derrs.join(" | "));
   } finally {
     await browser.close(); srv.close();

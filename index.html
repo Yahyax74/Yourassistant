@@ -697,9 +697,11 @@ details.card>summary h2 .x{float:none;margin-left:auto}
 details.card>summary h2 .bdg{margin-left:0}
 .stepbar{position:sticky;top:63px;z-index:4;background:var(--bg);padding:6px 0 8px;margin:-4px 0 6px}
 .plw{display:inline-flex;align-items:center;gap:2px}
+.plrow{display:flex;align-items:flex-start;gap:2px}
+.plrow>.gi{flex:1;width:auto;min-width:0}
+.plrow>.plres{margin-top:7px}
 .plres{position:relative;border:1px solid var(--chipline);background:var(--bg);color:var(--muted);border-radius:999px;width:22px;height:22px;min-width:22px;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;padding:0;opacity:.65}
 .plres::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:999px}
-#plresbox .chip{min-height:44px;padding:10px 14px}
 .plres:hover,.plres:focus-visible{opacity:1;color:var(--acc);border-color:var(--acc)}
 .jumprow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .jumprow button{border:1px solid var(--chipline);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
@@ -3533,17 +3535,12 @@ function idTextWarn(t){
   if(/\b(mr|mrs|ms|miss|dr|prof)\.?\s+[A-Za-z]/i.test(x))return "A title followed by a name was found. Use a bed number or your own code.";
   return "";
 }
-function plResRender(){
-  var b=document.getElementById("plresbox");if(!b)return;
-  var sel=(draft.plan||[]).filter(Boolean);
-  b.innerHTML=sel.length?'<div class="lbl xl">Waiting for result</div><p class="hint" style="margin:0 0 4px">Tap a planned item to chase its result. It goes on the list as expected tomorrow.</p><div class="chips">'+sel.map(function(x){return '<button type="button" class="chip sm" data-plres="'+esc(x)+'" aria-label="Waiting for result: '+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>':'';
-}
 function resAdd(label){
   var t=String(label||"").trim().slice(0,120);if(!t)return;
   draft.tasks=draft.tasks||[];
   var dup=draft.tasks.some(function(x){return isRes(x)&&!x.done&&String(x.t||"").trim().toLowerCase()===t.toLowerCase()});
   if(dup){toast("Already waiting for "+t);return}
-  draft.tasks.push({t:t,k:"res",o:today(),due:addDays(1),done:false,val:"",rn:"",rd:""});
+  draft.tasks.push({t:t,k:"res",o:(draft.date||today()),due:addDays(1),done:false,val:"",rn:"",rd:""});
   renderTasks();syncTasks();toast("Waiting for "+t+" \u00b7 expected "+fmtDate(addDays(1)));
 }
 function resFind(id,i){
@@ -3568,9 +3565,14 @@ function resSave(id,i){
   if(!val){toast("Type the result first");return}
   var w=idTextWarn(rn);
   if(w){var e=$("#reswarn");if(e){e.style.display="";e.textContent=w}toast("Check the note before saving");return}
-  var t=f.t,src=f.src;
+  var t=f.t,src=f.src,wasDone=!!t.done;
   t.val=val;t.rn=rn;t.rd=today();t.done=true;
-  src.fu=src.fu||[];src.fu.push({d:today(),t:"Result: "+t.t+" "+val+(rn?" - "+rn:"")});
+  src.fu=src.fu||[];
+  var line="Result: "+t.t+" "+val+(rn?" - "+rn:"");
+  var hit=-1;
+  if(wasDone){for(var k=src.fu.length-1;k>=0;k--){var fe=src.fu[k];if(fe&&String(fe.t||"").indexOf("Result: "+t.t+" ")===0){hit=k;break}}}
+  if(hit>-1)src.fu[hit]={d:today(),t:line};
+  else src.fu.push({d:today(),t:line});
   src.updated=Date.now();
   if(f.c){persist();updateCount();}else{try{renderFU()}catch(e){}syncTasks();}
   hoClose();
@@ -3629,9 +3631,13 @@ function renderToday0(){
   function rrow(x){var txt=resWhen(x.t,td),cls=x.dd<0?"over":(x.dd===0?"now":"soon");
     return '<div class="trow"><div class="tx"><b>'+esc(x.t.t)+' <span class="pill acc">Result</span></b><small><span class="due '+cls+'">'+esc(txt)+'</span>'+esc(caseLabel(x.c))+'</small></div><button class="open2" data-xact="cvview" data-id="'+esc(x.c.id)+'">Open</button></div>'}
   var waitDue=wait.filter(function(x){return x.dd<=0}).sort(function(a,b){return a.dd-b.dd});
+  var dueTasks=over.length+now.length,dueRes=waitDue.length,dueAll=dueTasks+dueRes;
+  var dueBits=[];
+  if(dueTasks)dueBits.push(dueTasks+" task"+(dueTasks===1?"":"s"));
+  if(dueRes)dueBits.push(dueRes+" result"+(dueRes===1?"":"s"));
   var h='<div class="card today-hero"><h2>'+esc(new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+'</h2>'+
-    '<div class="big">'+(over.length+now.length?(over.length+now.length)+" task"+(over.length+now.length===1?" needs":"s need")+" you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
-    '<div class="stats"><div><b>'+open.length+'</b><span>open cases</span></div><div><b>'+(over.length+now.length)+'</b><span>tasks due</span></div><div><b>'+reads.length+'</b><span>to read</span></div></div>'+
+    '<div class="big">'+(dueAll?dueBits.join(" and ")+(dueAll===1?" needs":" need")+" you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
+    '<div class="stats"><div><b>'+open.length+'</b><span>open cases</span></div><div><b>'+dueAll+'</b><span>due today</span></div><div><b>'+reads.length+'</b><span>to read</span></div></div>'+
     '<button class="btn light" data-xact="newcase">+ Start a new case</button><button class="btn light" data-xact="scan" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Scan a handover QR</button><button class="btn light" data-calc="openlist" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Calculators</button></div>';
   h+=wnCard();
   if(cases.length&&backupStale())h+='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)"><h2 style="color:var(--warn)">Back up your cases</h2><div class="small" style="margin-bottom:8px">'+(meta.lastBackup?'Your last backup was more than a week ago.':'You have not saved a backup file yet.')+' Cases live only on this phone.</div>'+(bkShareOK()?'<button class="btn mini" data-act="share-json">Share backup</button><button class="btn s mini" data-tab-go="bk" style="margin-top:6px">Open Backup</button>':'<button class="btn mini" data-tab-go="bk">Open Backup</button>')+'</div>';
@@ -3956,9 +3962,11 @@ function hoRisk(o){
   var b=[],w=[],txt=[];
   ["tag","dx","fdx","meds","pl","pi","fht","notes","note","ccOther","lp"].forEach(function(k){if(o[k])txt.push(String(o[k]))});
   (o.ddx||[]).concat(o.plan||[]).forEach(function(x){txt.push(String(x))});
-  (o.fu||[]).forEach(function(f){txt.push(String(f.t))});(o.tasks||[]).forEach(function(t){txt.push(String(t.t));if(t.val)txt.push(String(t.val));if(t.rn)txt.push(String(t.rn))});(o.rd||[]).forEach(function(r){txt.push(String(r.t))});
+  (o.fu||[]).forEach(function(f){txt.push(String(f.t))});var vals=[];(o.tasks||[]).forEach(function(t){txt.push(String(t.t));if(t.val)vals.push(String(t.val));if(t.rn)txt.push(String(t.rn))});(o.rd||[]).forEach(function(r){txt.push(String(r.t))});
   var all=txt.join(" \n ");
-  if(/\d[\d\s-]{5,}\d/.test(all)&&/\d{5,}/.test(all.replace(/[\s,.-]/g,"")))b.push("A long number was found. It could be a file, ID or phone number.");
+  // a result value is a number by nature, so the long-number rule skips it
+  var free=txt.concat(vals.filter(function(v){return !/^\s*[0-9][0-9.,]*\s*$/.test(v)})).join(" \n ");
+  if(/\d[\d\s-]{5,}\d/.test(free)&&/\d{5,}/.test(free.replace(/[\s,.-]/g,"")))b.push("A long number was found. It could be a file, ID or phone number.");
   if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.test(all))w.push("An email address was found.");
   if(/\b(mr|mrs|ms|miss|dr|prof)\.?\s+[A-Za-z]/i.test(all))w.push("A title followed by a name was found (for example Mr or Dr).");
   return {block:b,warn:w};
@@ -5009,7 +5017,9 @@ function plRowHTML(p,hot,_pshk,PSHKX){
   if(_nt&&FLOW[p.id]){note=flowHTML(p.id)}else if(_nt){var _al=altNoteHTML(p.l,_nt);note='<small class="pn">'+_al.html+(_al.any?'<small class="altnote">Tap one option in a dashed group. Tap it again to clear.</small>':'')+'</small>'}
   var cls=(p.lt==='proh'?'gip':'gi cpp')+(on?' on':'')+(isHot&&p.lt!=='proh'?' hot':'');
   var bx=(p.lt==='proh'?'<span class="pbx"></span>':'<span class="bx"></span>');
-  return '<button type="button" class="'+cls+'" data-cpl="'+esc(p.l)+'" data-dxs="'+esc((p.dx||[]).join(" "))+'">'+bx+'<span class="gt">'+lead+esc(p.l)+small+(p.lt==='proh'?'':'<span class="hotdot"> \u25CF</span>')+note+'</span></button>';
+  var _btn='<button type="button" class="'+cls+'" data-cpl="'+esc(p.l)+'" data-dxs="'+esc((p.dx||[]).join(" "))+'">'+bx+'<span class="gt">'+lead+esc(p.l)+small+(p.lt==='proh'?'':'<span class="hotdot"> \u25CF</span>')+note+'</span></button>';
+  if(p.lt==='proh')return _btn;
+  return '<span class="plrow">'+_btn+'<button type="button" class="plres" data-plres="'+esc(p.l)+'" title="Waiting for result" aria-label="Waiting for result: '+esc(p.l)+'">R</button></span>';
 }
 function cpPlanHTML(){
   plAlias(draft);
@@ -5052,7 +5062,7 @@ function cpPlanHTML(){
   var loose=draft.plan.filter(function(x){return fp.indexOf(x)<0&&CPG.every(function(g){return (draft.pcs||{})[x]!==g[0]})});
   if(loose.length)h+='<div class="lbl xl">Other</div><div class="chips">'+loose.map(function(x){return '<button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>';
   setTimeout(plNitApply,0);setTimeout(plWhenApply,0);setTimeout(cpHidRender,0);setTimeout(function(){try{plRollup()}catch(e){}},0);
-  h+='<div id="plresbox"></div>';setTimeout(plResRender,0);
+  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result.</p>';
   h+='<div id="cphid"></div>';h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function cpHidRender(){
@@ -5189,7 +5199,6 @@ function cpPlanTap(l){
   else{draft.plan.push(l);var g=CP2.PL.filter(function(p){return p.l===l})[0];if(g)draft.pcs[l]=g.g}
   document.querySelectorAll('[data-cpl]').forEach(function(b){if(b.dataset.cpl===l)b.classList.toggle("on",i<0)});
   try{plRollup()}catch(e){}try{plWhenApply()}catch(e){}
-  try{plResRender()}catch(e){}
   updBadges();
 }
 function cpPlanHot(){
@@ -5380,6 +5389,7 @@ function planHTML(){
     }).join("")+othBtn("plan:"+sec[0])+'</div>'+orow("plan:"+sec[0]);
   });
   if(loose.length)h+='<div class="lbl">Other</div><div class="chips">'+loose.map(function(x){return '<span class="plw"><button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button><button type="button" class="plres" data-plres="'+esc(x)+'" title="Waiting for result" aria-label="Waiting for result: '+esc(x)+'">R</button></span>'}).join("")+'</div>';
+  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result.</p>';
   h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function renderHist(){
@@ -6708,6 +6718,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.170",n:["Saving a result a second time now replaces its line in the follow-up instead of adding the same line again, so correcting a typo fixes the line.","A long result value such as a platelet count of 150000 no longer trips the long-number warning when you export or hand over; that warning still covers free text.","Today's headline and its due number now count a result whose day has come, so the screen no longer says nothing is urgent above a Due now card that lists two results.","A result ordered on a case you are entering for an earlier day is stamped with the case date, not today.","The Plan step no longer shows a second Waiting for result list: the R beside each order does that, with one line under the plan saying so. On a complaint plan the R now sits on the order row itself."]},
  {v:"2.16.169",n:["A handover now carries a test that is still waiting for its result, and one that has come back, in its own section that is ticked by default. Before, results travelled only when Tasks and reminders was ticked, and that box is off by default, so a case could arrive without the test that is still out.","Tasks and reminders works as before for plain tasks."]},
  {v:"2.16.168",n:["Pending results: mark a planned test as waiting for a result and it waits on Today until it comes back. Tap it, type the value and an optional note, and the case follow-up gets a line.","The printed logbook gains a Waiting on column only when something is waiting, and the spreadsheet gains two columns at the end.","A case can be closed with results still out; its row shows how many are waiting."]},
  {v:"2.16.167",n:["The case summary button no longer floats over the case form on a tablet or a wide window. It was already hidden on a phone; now it is hidden at every width."]},
@@ -7235,12 +7246,16 @@ function csvMailRule(t){return /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.te
 function csvTitleRule(t){return /\b(mr|mrs|ms|miss|dr|prof)\.?\s+[A-Za-z]/i.test(t)}
 function csvRisk(rows){
   // every cell of every row except the date column; a date is a long number and
-  // every case has one, so a date inside a value is dropped before the check
+  // every case has one, so a date inside a value is dropped before the check.
+  // pending_results and results_back hold result values, not free text, and the
+  // Result: lines inside the followup column are dropped before the number rule,
+  // so a platelet count of 150000 does not read as a file number.
   var num=false,mail=false,title=false;
   rows.forEach(function(r){
     r.forEach(function(v,i){
-      if(i===0)return;
+      if(i===0||i===35||i===36)return;
       var t=String(v===null||v===undefined?"":v).replace(/\b\d{4}-\d{2}-\d{2}\b/g," ");
+      if(i===16)t=t.split(" | ").filter(function(seg){return !/^\s*(\d{4}-\d{2}-\d{2}:\s*)?Result: /.test(seg)}).join(" | ");
       if(!t)return;
       if(!num&&csvNumRule(t))num=true;
       if(!mail&&csvMailRule(t))mail=true;
@@ -7995,7 +8010,6 @@ document.addEventListener("click",function(e){
     if(pi>-1)draft.plan.splice(pi,1); else draft.plan.push(px);
     el.classList.toggle("on",pi<0);
     if(pi>-1&&flatPlan().indexOf(px)<0){delete draft.pcs[px];renderPlan()}
-    try{plResRender()}catch(e){}
     return;
   }
   if(el.dataset.fudel!==undefined){draft.fu.splice(+el.dataset.fudel,1);renderFU();syncFU();return}
@@ -11798,7 +11812,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.169";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.170";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
