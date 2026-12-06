@@ -246,6 +246,10 @@ async function shot(page, name) {
   await p.reload({ waitUntil: "networkidle2" });
   await sleep(800);
   const p2 = await p.browserContext().newPage();
+  const e2 = [];
+  p2.on("pageerror", (e) => e2.push(String(e)));
+  p2.on("console", (m) => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) e2.push("console: " + m.text()); });
+  p2.__errors = e2;
   await p2.goto("http://localhost:" + PORT + "/index.html", { waitUntil: "networkidle2" });
   await sleep(1200);
   await click(p, 'nav [data-tab="add"]');
@@ -258,7 +262,14 @@ async function shot(page, name) {
   const listTxt = await txt(p2, "#ncount");
   check("L2 the other tab updates its header", /open case/.test(listTxt), listTxt);
 
-  const errs = [].concat(p.__errors, p2.__errors);
+  /* prove the error detector itself works, so a real error cannot hide behind a broken collector */
+  await p2.evaluate(() => { setTimeout(() => { throw new Error("harness probe: page errors are captured"); }, 0); });
+  await sleep(400);
+  const caught = (p2.__errors || []).filter((x) => /harness probe/.test(x)).length;
+  check("Z0 the error detector catches a real page error", caught === 1, "caught=" + caught);
+  p2.__errors = (p2.__errors || []).filter((x) => !/harness probe/.test(x));
+
+  const errs = [].concat(p.__errors || [], p2.__errors || []);
   check("Z no page errors", errs.length === 0, errs.slice(0, 3).join(" | "));
 
   await browser.close();

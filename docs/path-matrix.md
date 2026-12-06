@@ -56,4 +56,4 @@ Screenshots are 360×800 in `docs/shots/`, taken by the harness in `test/` (pupp
 
 ## How this was checked
 
-`test/run.js` (34 checks), `test/empty.js` (11), `test/drafts.js` (8), `test/damaged.js` (6), `test/backup.js` (10), `test/wipe.js` (key scope and hash). All at 360×800. The only check that fails is the harness's own page-error counter in `run.js`, which prints no detail.
+`test/run.js` (35 checks), `test/empty.js` (11), `test/drafts.js` (8), `test/damaged.js` (6), `test/backup.js` (10), `test/wipe.js` (key scope and hash). All at 360×800. All of them pass. `run.js` also raises a deliberate page error each run and asserts that its error collector caught it, so a broken collector cannot hide a real failure.
