@@ -3587,7 +3587,7 @@ function mypartLine(d){
   var a=[];
   if(d.role==="Observed")a.push("Observed");
   else{if(d.role)a.push(d.role);if(d.sv)a.push(d.sv)}
-  if(!a.length)a.push("Not set");
+  if(!a.length)a.push("level not set");
   var n=(typeof lbNames==="function")?lbNames(d):[];
   if(n.length)a.push("counts in "+n.join(", "));
   return a.join(" \u00b7 ");
@@ -6660,7 +6660,7 @@ function caseView(id){
   meta.push(esc(fmtDate(c.date)));
   var h='<div class="sheethead"><b>'+esc(c.tag||"Case")+'</b><button class="btn mini" data-xact="cvclose">Close</button></div><div class="sheetbody">';
   h+='<div class="card"><div class="small muted" style="margin-bottom:6px">'+meta.join(" · ")+'</div>'+dxLine(c);
-  var _mp=mypartLine(c);if(_mp&&_mp!=="Not set")h+='<div class="small muted" style="margin-bottom:6px">My part: '+esc(_mp)+'</div>';
+  var _mp=mypartLine(c);if(_mp&&_mp!=="level not set")h+='<div class="small muted" style="margin-bottom:6px">My part: '+esc(_mp)+'</div>';
   if(st)h+='<div class="small muted" style="margin-bottom:6px">'+st.done+'/'+st.total+' history sections'+(st.flags.length?' · '+st.flags.length+(st.flags.length===1?' flag':' flags'):'')+'</div>';
   h+='<div class="small muted" style="margin-bottom:6px">'+pend+' open task'+(pend===1?'':'s')+'</div>';
   h+='<pre class="small" style="white-space:pre-wrap;font-family:inherit;margin:0 0 10px">'+esc(sumText(c))+'</pre>';
@@ -11056,7 +11056,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.147";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.148";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
