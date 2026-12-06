@@ -7433,10 +7433,10 @@ function lbhCaseHTML(e,hasMeta){
 }
 function lbhView(o){
   var isp={};o.reqs.forEach(function(q,i){if(Number.isInteger(q.p))isp[q.p]=1});
-  var done=0,units=0;o.reqs.forEach(function(q,i){if(isp[i])return;units++;if(q.d>=q.n)done++});
+  var done=0,units=0,sumD=0,sumT=0;o.reqs.forEach(function(q,i){if(isp[i])return;units++;if(q.d>=q.n)done++;sumD+=Math.min(q.d,q.n);sumT+=q.n});
   var h='<div class="sheethead"><b>Logbook from a trainee</b><button class="btn mini" data-xact="hocancel">Close</button></div><div class="sheetbody">'+
    '<div class="card"><h2>'+esc(o.name)+'</h2>'+(o.place||o.start||o.end?'<p class="small muted" style="margin:0">'+esc([o.place,(o.start||o.end)?(o.start||"…")+" to "+(o.end||"…"):""].filter(Boolean).join(" · "))+'</p>':'')+
-   lbBar(done,o.reqs.length)+'<b>'+done+' / '+o.reqs.length+' requirements done</b><p class="hint">Read-only view. Nothing is saved on this phone.</p>'+
+   lbBar(done,units)+'<b>'+done+' of '+units+' requirement'+(units===1?"":"s")+' done</b><p class="small muted" style="margin:4px 0 0">'+sumD+' of '+sumT+' case'+(sumT===1?"":"s")+' counted</p><p class="hint">Read-only view. Nothing is saved on this phone.</p>'+
    ((o.inc||[]).length?'<p class="small muted" style="margin:8px 0 2px">Included</p><div class="chips">'+o.inc.map(function(n){return '<span class="chip sm">'+esc(n)+'</span>'}).join("")+'</div>':'')+
    '<button class="btn s" data-xact="lbhprint" style="width:100%;margin-top:8px">Print / save as PDF</button></div>';
   o.reqs.forEach(function(q){
@@ -11447,7 +11447,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.160";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.161";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
