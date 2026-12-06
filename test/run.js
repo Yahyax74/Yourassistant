@@ -262,6 +262,37 @@ async function shot(page, name) {
   const listTxt = await txt(p2, "#ncount");
   check("L2 the other tab updates its header", /open case/.test(listTxt), listTxt);
 
+  /* ---------- M. a case links a logbook from My part ---------- */
+  await p.evaluate(() => {
+    localStorage.setItem("wardlog.lb", JSON.stringify({
+      logbooks: [{ id: "lb1", name: "Cardiology rotation", place: "Cardiac ward", start: "", end: "", archived: false, created: 1, updated: 1 }],
+      reqs: [{ id: "rq1", lb: "lb1", title: "Chest pain", target: 5, order: 1 }],
+    }));
+  });
+  await p.reload({ waitUntil: "networkidle2" });
+  await sleep(800);
+  await click(p, 'nav [data-tab="cases"]');
+  await sleep(500);
+  await click(p, '[data-xact="opencase"]');
+  await click(p, '[data-xact="cvedit"]');
+  await sleep(700);
+  await p.evaluate(() => { const c = document.querySelector('#v-add details[data-sec="lga"]'); if (c) c.open = true; });
+  await sleep(250);
+  const mpBefore = await txt(p, '#v-add details[data-sec="lga"]');
+  check("M1 My part offers the logbook", /Count this case in Cardiology rotation/.test(mpBefore), mpBefore.replace(/\n/g, " | ").slice(0, 140));
+  await click(p, '[data-lb="ctog"][data-l="lb1"]');
+  await click(p, '[data-lb="creq"][data-r="rq1"]');
+  const mpAfter = await txt(p, '#v-add details[data-sec="lga"]');
+  check("M2 the tick reads back as counted", /Counts in Cardiology rotation/.test(mpAfter) && /Chest pain/.test(mpAfter), mpAfter.replace(/\n/g, " | ").slice(0, 140));
+  await shot(p, "M-my-part-logbook");
+  await click(p, '[data-act="save"]');
+  await sleep(900);
+  const savedM = JSON.parse((await store(p, "wardlog.v1")) || "[]");
+  const linkedM = ((savedM.find((c) => c.tag === "T9") || {}).lbk) || [];
+  check("M3 the link survives the save", linkedM.some((k) => k.l === "lb1" && k.r === "rq1"), JSON.stringify(linkedM));
+  const cvTxt = await p.evaluate(() => document.body.innerText);
+  check("M4 the case page says where it counts", /My part:/.test(cvTxt) && /counts in Cardiology rotation/.test(cvTxt), cvTxt.replace(/\n/g, " | ").slice(0, 160));
+
   /* prove the error detector itself works, so a real error cannot hide behind a broken collector */
   await p2.evaluate(() => { setTimeout(() => { throw new Error("harness probe: page errors are captured"); }, 0); });
   await sleep(400);

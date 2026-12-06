@@ -3,7 +3,7 @@
 .lbreq{display:flex;gap:10px;align-items:center;width:100%;text-align:start;min-height:48px;padding:8px 10px;margin:6px 0;border:1px solid var(--line,#dde);border-radius:10px;background:transparent;font:inherit;color:inherit}.lbreq.on{border-color:var(--acc,#0d7c78);background:rgba(13,124,120,.09)}
 .lbreq .ck{width:24px;height:24px;border:2px solid var(--acc,#0d7c78);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:700}.lbreq .tx{flex:1}.lbreq small{display:block;color:#667}.lbreq .ct{font-weight:700;white-space:nowrap}
 .lbf{display:block;margin:8px 0;font-size:.9rem}.lbf input,.lbf select{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:3px}.lbcases{padding:4px 8px}.lbrow{margin:10px 0}
-#lbcase{margin-top:10px}#lbcase summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.lbcard.lbpick{margin:6px 0}.lbcard.lbpick.on{border-color:var(--acc);background:var(--acc-soft)}.lbcard.lbpick b{font-weight:600}.lbsub{margin:0 0 8px 10px;padding-left:10px;border-left:2px solid var(--line,#dde)}.lbreq.warn{border-color:var(--warn);background:var(--warn-soft)}.lbreq.warn .ck{border-color:var(--warn)}.card h2 .pill{text-transform:none;letter-spacing:0;font-weight:400}.mpsn{display:block;font-size:12px;color:var(--muted);margin-top:2px;text-transform:none;letter-spacing:0}
 html[data-theme=dark]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAEA;--muted:#A3ADAD;--line:#2E3638;--acc:#3DB5A9;--acc-soft:#17383A;--chip:#262E30;--chipline:#3A4446;--ok:#5FCB84;--ok-soft:#18311F;--warn:#E3B05A;--warn-soft:#38301A;--bad:#F18077;--bad-soft:#3B1E1B;--neg:#9FB4D4;--neg-soft:#1E2838}@media(prefers-color-scheme:dark){html[data-theme=auto]{color-scheme:dark;--bg:#14181A;--card:#1D2325;--ink:#E6EAEA;--muted:#A3ADAD;--line:#2E3638;--acc:#3DB5A9;--acc-soft:#17383A;--chip:#262E30;--chipline:#3A4446;--ok:#5FCB84;--ok-soft:#18311F;--warn:#E3B05A;--warn-soft:#38301A;--bad:#F18077;--bad-soft:#3B1E1B;--neg:#9FB4D4;--neg-soft:#1E2838}}html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select,html[data-theme=auto] input,html[data-theme=auto] textarea,html[data-theme=auto] select{color:var(--ink)}html[data-theme=dark] .card[class*="t-"]{background:#1D2325}html[data-theme=dark] .card[class*="t-"] .gi .bx{background:#262E30}html[data-theme=dark] .card.t-tips h2,.card.t-tips summary h2{color:#E3B05A}html[data-theme=dark] .lbcall.flag{background:#3B1E1B;border-color:#6B2F29;color:#F5B3AC}html[data-theme=dark] .lbcall.pearl{background:#38301A;border-color:#6B5A25;color:#EBD38A}html[data-theme=dark] .lbcard small,.lbreq small{color:var(--muted)}html[data-theme=dark] .lbcard,.lbreq{color:var(--ink)}@media(prefers-color-scheme:dark){html[data-theme=auto] .card[class*="t-"]{background:#1D2325}html[data-theme=auto] .card[class*="t-"] .gi .bx{background:#262E30}html[data-theme=auto] .card.t-tips h2,.card.t-tips summary h2{color:#E3B05A}html[data-theme=auto] .lbcall.flag{background:#3B1E1B;border-color:#6B2F29;color:#F5B3AC}html[data-theme=auto] .lbcall.pearl{background:#38301A;border-color:#6B5A25;color:#EBD38A}html[data-theme=auto] .lbcard small,.lbreq small{color:var(--muted)}html[data-theme=auto] .lbcard,.lbreq{color:var(--ink)}}html[data-theme=dark] .sumtext{background:#262E30}html[data-theme=dark] .card.t-sum .chip,.card .x .chip{background:#262E30;color:var(--ink)}@media(prefers-color-scheme:dark){html[data-theme=auto] .sumtext{background:#262E30}html[data-theme=auto] .card.t-sum .chip,.card .x .chip{background:#262E30;color:var(--ink)}}html[data-theme=dark] .card[class*="t-"] .chip:not(.on):not(.neg):not(.grp):not(.oth){background:#262E30}@media(prefers-color-scheme:dark){html[data-theme=auto] .card[class*="t-"] .chip:not(.on):not(.neg):not(.grp):not(.oth){background:#262E30}}html:not([data-theme=dark]) input:not([type=checkbox]):not([type=radio]):not([type=range]),html:not([data-theme=dark]) textarea,html:not([data-theme=dark]) select{background:#fff;color:#111}html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select{background:#262E30;color:var(--ink)}html[data-theme=dark] nav{background:#1D2325}html[data-theme=dark] .seg button{color:var(--ink)}@media(prefers-color-scheme:dark){html[data-theme=auto] input,html[data-theme=auto] textarea,html[data-theme=auto] select{background:#262E30;color:var(--ink)}html[data-theme=auto] nav{background:#1D2325}html[data-theme=auto] .seg button{color:var(--ink)}}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.chip,.chip.sm{min-height:44px}.seg button{min-height:44px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html[data-fs=large] body{zoom:1.15}
 #ccsheet{z-index:40}
 .calcrow{display:block;width:100%;text-align:left;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 70px 12px 14px;margin-bottom:8px;min-height:44px;color:var(--ink);font:inherit}
@@ -3584,19 +3584,68 @@ function coachApply(){
 
 var LVPH={"Observation":"observed","Practice with direct supervision":"under direct supervision","Practice with indirect supervision":"under indirect supervision","Independent":"independently"};
 function mypartLine(d){
-  var rp={"Observed":"observed the case","Clerked":"clerked the patient","Managed":"managed the patient"};
-  if(d.role==="Observed")return "Observed";
-  var a=[d.role,d.sv].filter(Boolean);return a.length?a.join(", "):"Not set";
+  var a=[];
+  if(d.role==="Observed")a.push("Observed");
+  else{if(d.role)a.push(d.role);if(d.sv)a.push(d.sv)}
+  if(!a.length)a.push("Not set");
+  var n=(typeof lbNames==="function")?lbNames(d):[];
+  if(n.length)a.push("counts in "+n.join(", "));
+  return a.join(" \u00b7 ");
+}
+function lbDateWarn(l,d){
+  if(!l||!d||!d.date)return "";
+  if((l.start&&d.date<l.start)||(l.end&&d.date>l.end))
+    return "This case is dated "+fmtDate(d.date)+", outside "+(l.name||"the logbook")+" ("+(l.start||"\u2026")+" to "+(l.end||"\u2026")+").";
+  return "";
+}
+function lbMineInner(d){
+  var ks=d.lbk||[],act=lbActive(),arch=LB.logbooks.filter(function(l){return l.archived&&ks.some(function(k){return k.l===l.id})});
+  if(!act.length&&!arch.length)
+    return '<p class="hint" style="margin-top:0">No logbooks yet. A logbook is the list of cases your rotation requires.</p><button type="button" class="btn s" data-lb="new" style="width:100%">Create a logbook</button>';
+  var h="";
+  act.concat(arch).forEach(function(l){
+    var on=ks.some(function(k){return k.l===l.id}),st=lbStat(l.id);
+    var meta=[l.place,(l.start||l.end)?((l.start||"\u2026")+" to "+(l.end||"\u2026")):"",l.archived?"archived":""].filter(Boolean).join(" \u00b7 ");
+    var prog=st.total?(st.done+" of "+st.total+" requirement"+(st.total===1?"":"s")+" done"):"no requirements yet";
+    h+='<button type="button" class="lbcard lbpick'+(on?" on":"")+'" data-lb="ctog" data-l="'+l.id+'" aria-pressed="'+on+'"><b>'+(on?"\u2713 Counts in ":"Count this case in ")+esc(l.name)+'</b><small>'+esc(meta?meta+" \u00b7 ":"")+prog+'</small></button>';
+    if(!on)return;
+    var dw=lbDateWarn(l,d);if(dw)h+='<p class="hint">'+esc(dw)+'</p>';
+    var rs=lbReqs(l.id);
+    if(!rs.length){h+='<p class="hint">No requirements in this logbook yet.</p><button type="button" class="chip" data-lb="open" data-l="'+l.id+'">Add requirements</button>';return}
+    h+='<div class="lbsub">';
+    rs.forEach(function(r){
+      var sel=ks.some(function(k){return k.l===l.id&&k.r===r.id}),st2=lbReqStat(r);
+      h+='<button type="button" class="lbreq'+(sel?(lbOk(r,d)?" on":" warn"):"")+'" data-lb="creq" data-l="'+l.id+'" data-r="'+r.id+'" aria-pressed="'+sel+'"><span class="ck">'+(sel?"\u2713":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+st2.shown+'/'+st2.t+'</span></button>';
+      if(sel&&!lbOk(r,d))h+='<p class="hint">Needs "'+esc(r.min)+'" or above. Not counted at your level.</p>';
+    });
+    if(!ks.some(function(k){return k.l===l.id&&k.r}))h+='<p class="hint">Counted in this logbook, not yet tied to a requirement.</p>';
+    h+='</div>';
+  });
+  return h+'<p class="hint">A case counts only after you save it.</p>';
+}
+function renderLbMine(){
+  var el=document.getElementById("lbmine");if(!el)return;
+  el.innerHTML=lbMineInner(draft);
+  document.querySelectorAll(".mypart").forEach(function(e){e.textContent=mypartLine(draft)});
+  try{updBadges()}catch(e){}
 }
 function lgaHTML(d){
   var names=[];cases.forEach(function(c){var n=(c.sn||"").trim();if(n&&names.indexOf(n)<0)names.push(n)});
+  var who=[d.sn,d.rn].map(function(x){return String(x||"").trim()}).filter(Boolean).join(" \u00b7 ");
   return sec("lga","t-nt","My part",
-   '<p class="hint" style="margin-top:0">Your role and supervision level. Not included in handovers.</p>'+
-   '<div class="lbl">I...</div>'+seg("role",ROLES,d.role)+'<p class="hint">Clerked means you took the history and examined. Managed means you followed the case and planned.</p><button type="button" class="chip hide" id="svundo" data-xact="svundo">Undo</button>'+
-   '<div id="svwrap" class="'+(d.role==="Observed"?"hide":"")+'"><div class="lbl">Supervision</div>'+seg("sv",LEVELS,d.sv)+'</div>'+
-   '<details class="more"><summary>More</summary><label class="lbf">Supervisor name<input data-f="sn" list="sndl" value="'+esc(d.sn||"")+'" autocomplete="off"></label><datalist id="sndl">'+names.map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist>'+
-   '<label class="lbf">Rotation or place<input data-f="rn" value="'+esc(d.rn||"")+'" autocomplete="off"></label>'+
-   '<label class="lbf">Logbook note<textarea data-f="ln">'+esc(d.ln||"")+'</textarea></label></details>');
+   '<p class="small mypart" style="margin:0 0 2px;font-weight:600">'+esc(mypartLine(d))+'</p>'+
+   '<p class="hint" style="margin-top:0">Your own part in this case. Not included in handovers.</p>'+
+   '<div class="lbl">What I did</div>'+seg("role",ROLES,d.role)+
+   '<p class="hint" style="margin-bottom:14px">Clerked: you took the history and examined. Managed: you also planned and followed up.</p>'+
+   '<button type="button" class="chip hide" id="svundo" data-xact="svundo">Undo</button>'+
+   '<div id="svwrap" class="'+(d.role==="Observed"?"hide":"")+'"><div class="lbl">Supervision</div>'+seg("sv",LEVELS,d.sv)+
+   '<p class="hint">A logbook requirement counts this case only at its level or above.</p></div>'+
+   '<details class="more"><summary>Supervisor and rotation'+(who?'<span class="mpsn">'+esc(who)+'</span>':'')+'</summary>'+
+   '<label class="lbf">Supervisor name<input data-f="sn" list="sndl" value="'+esc(d.sn||"")+'" autocomplete="off"></label><datalist id="sndl">'+names.map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist>'+
+   '<label class="lbf">Rotation or place<input data-f="rn" value="'+esc(d.rn||"")+'" autocomplete="off"></label></details>'+
+   '<div class="lbl" style="margin-top:16px">Counts in a logbook</div><div id="lbmine">'+lbMineInner(d)+'</div>'+
+   '<label class="lbf" style="margin-top:16px">Logbook note<textarea data-f="ln" placeholder="For your supervisor (optional)">'+esc(d.ln||"")+'</textarea></label>'+
+   '<p class="hint">The note travels with the logbook handover, not with the case note.</p>');
 }
 var lastRS=null;
 function syncLga(){
@@ -3605,6 +3654,7 @@ function syncLga(){
   var w=document.getElementById("svwrap");if(w)w.classList.toggle("hide",draft.role==="Observed");
   var u=document.getElementById("svundo");if(u)u.classList.toggle("hide",!lastRS);
   document.querySelectorAll(".mypart").forEach(function(e){e.textContent=mypartLine(draft)});
+  renderLbMine();
 }
 function lgaAfter(name,prev){
   if(name==="role"){
@@ -3632,7 +3682,7 @@ function openSheet(){
 function renderAdd(){
   var oldsh=document.getElementById("tnsheet");if(oldsh){oldsh.classList.add("hide");var ob=document.getElementById("tnbody");if(ob)ob.innerHTML="";document.body.style.overflow=""}
   var blankDraft=!draft.id&&!SAFE.meaningful(draft);if(blankDraft)step=1;
-  renderAdd0();renderTasks();coachApply();renderLbCase();
+  renderAdd0();renderTasks();coachApply();
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;
@@ -3642,6 +3692,7 @@ document.addEventListener("click",function(e){
   else if(a==="step"){step=n;coachApply();window.scrollTo(0,0)}
   else if(a==="copyfinal"){copyText(finalText(draft)).then(function(ok){toast(ok?"Final summary copied":"Copy failed")})}
   else if(a==="tn"){openSheet()}
+  else if(a==="mp"){var mpc=document.querySelector('#v-add details[data-sec="lga"]');if(mpc&&!mpc.classList.contains("hide")){mpc.open=true;secOpen.lga=true;try{mpc.scrollIntoView({block:"start"})}catch(x){}}else openSheet()}
   else if(a==="svundo"){if(lastRS){draft.role=lastRS.role||"";draft.sv=lastRS.sv;lastRS=null;syncLga()}}
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
@@ -4172,7 +4223,7 @@ function renderAdd0(){
   finalHTML()+
   sec("dx","t-dx","Diagnosis",
     '<label for="dxin">Working diagnosis (if known yet)</label><div class="fw"><input id="dxin" data-f="dx" value="'+esc(d.dx)+'" placeholder="e.g. Community-acquired pneumonia" autocomplete="off"><button type="button" class="libgo hide" data-libgo="dxin" title="Open in Library"><i class=bk></i> Read</button></div>'+
-    '<div class="lbl">My part</div><p class="small mypart" style="margin:2px 0 4px">'+esc(mypartLine(d))+'</p><button type="button" class="chip" data-xact="tn">Edit in Tasks &amp; Notes</button>'+
+    '<div class="lbl">My part</div><p class="small mypart" style="margin:2px 0 4px">'+esc(mypartLine(d))+'</p><button type="button" class="chip" data-xact="mp">Edit my part</button>'+
     '<label>Status</label>'+seg("status",["Open","Closed"],d.status)+'<div id="fdxwrap" class="'+(d.status==="Closed"?"":"hide")+'"><label for="fdxin">Final diagnosis (after closing)</label><div class="fw"><input id="fdxin" data-f="fdx" value="'+esc(d.fdx)+'" placeholder="What it turned out to be" autocomplete="off"><button type="button" class="libgo hide" data-libgo="fdxin" title="Open in Library"><i class=bk></i> Read</button></div></div>')+
   '<div id="plancard">'+planHTML()+'</div>'+
   fuHTML()+
@@ -5654,7 +5705,7 @@ function secBadge(k,d){
     case "fu":return (d.fu||[]).length||"";
     case "lp":return ((has(d.lp)?1:0)+(d.rd||[]).length)||"";
     case "nt":return has(d.notes)?"✓":"";
-    case "lga":return [d.sv,d.sn,d.rn,d.ln].filter(has).length||"";
+    case "lga":return d.role?"✓":"";
   }
   return "";
 }
@@ -6609,6 +6660,7 @@ function caseView(id){
   meta.push(esc(fmtDate(c.date)));
   var h='<div class="sheethead"><b>'+esc(c.tag||"Case")+'</b><button class="btn mini" data-xact="cvclose">Close</button></div><div class="sheetbody">';
   h+='<div class="card"><div class="small muted" style="margin-bottom:6px">'+meta.join(" · ")+'</div>'+dxLine(c);
+  var _mp=mypartLine(c);if(_mp&&_mp!=="Not set")h+='<div class="small muted" style="margin-bottom:6px">My part: '+esc(_mp)+'</div>';
   if(st)h+='<div class="small muted" style="margin-bottom:6px">'+st.done+'/'+st.total+' history sections'+(st.flags.length?' · '+st.flags.length+(st.flags.length===1?' flag':' flags'):'')+'</div>';
   h+='<div class="small muted" style="margin-bottom:6px">'+pend+' open task'+(pend===1?'':'s')+'</div>';
   h+='<pre class="small" style="white-space:pre-wrap;font-family:inherit;margin:0 0 10px">'+esc(sumText(c))+'</pre>';
@@ -6618,6 +6670,7 @@ function caseView(id){
   h+='<button class="btn s" data-xact="cvcopy" data-id="'+esc(id)+'">Copy note</button>';
   h+='<button class="btn s" data-xact="cvprint" data-id="'+esc(id)+'">Print or save as PDF</button>';
   h+='<button class="btn s" data-xact="cvtoggle" data-id="'+esc(id)+'">'+(c.status==="Open"?"Close case":"Reopen case")+'</button></div>'+'<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e3e3e3"><button class="btn s" data-xact="cvdel" data-id="'+esc(id)+'" style="color:#b3261e;border-color:#b3261e;width:100%">Delete case</button></div>'+'</div></div>';
+  var _tl=tlHTML(c);if(_tl)h+='<div class="card">'+_tl+'</div>';
   hoSheet(h);
 }
 function noteText(c){var t='';try{t=finalText(c)}catch(e){t=sumText(c)}return t}
@@ -6875,7 +6928,7 @@ var LBK="wardlog.lb";
 var LB=readJSON(LBK,{logbooks:[],reqs:[]});
 if(!LB||typeof LB!=="object")LB={};if(!Array.isArray(LB.logbooks))LB.logbooks=[];if(!Array.isArray(LB.reqs))LB.reqs=[];
 function lbSave(){writeJSON(LBK,LB);if(typeof SAFE!=="undefined")SAFE.touch()}
-var lbS={id:"",edit:"",open:"",filter:"all"}, lbCaseOpen=false;
+var lbS={id:"",edit:"",open:"",filter:"all"};
 function lbById(id){return LB.logbooks.find(function(l){return l.id===id})}
 function lbReqs(id){return LB.reqs.filter(function(r){return r.lb===id}).sort(function(a,b){return (a.order||0)-(b.order||0)})}
 function lvRank(v){return LEVELS.indexOf(v)}
@@ -6899,30 +6952,6 @@ function tlHTML(c){
   if(ev.length<2)return "";
   return '<h2>Timeline</h2><p class="hint" style="margin-top:0"></p>'+ev.map(function(e){return '<div class="small" style="margin:6px 0;padding-left:8px;border-left:3px solid var(--acc)"><b>'+esc(e[0]?fmtDate(e[0]):"")+'</b> '+esc(e[1])+'</div>'}).join("");
 }
-function renderLbCase(){
-  var el=document.getElementById("lbcase");if(!el)return;
-  var act=lbActive(),ks=draft.lbk||[],n=0;
-  act.forEach(function(l){if(ks.some(function(k){return k.l===l.id}))n++});
-  var sum=!act.length?'No logbooks yet &middot; <span style="text-decoration:underline;cursor:pointer" data-lb="new">New logbook</span>':(n?"Counts in: "+n+(n===1?" logbook":" logbooks"):"Not counted");
-  var h='<details id="lbdet"'+(lbCaseOpen?" open":"")+'><summary><b>Logbooks</b> <span class="pill'+(n?" acc":"")+'">'+esc(sum)+'</span></summary>';
-  if(!act.length)h+='<p class="hint">A case counts in a logbook only when switched on here.</p>';
-  act.forEach(function(l){
-    var on=ks.some(function(k){return k.l===l.id});
-    h+='<div class="lbrow"><button type="button" class="btn '+(on?"":"s")+'" data-lb="ctog" data-l="'+l.id+'" aria-pressed="'+on+'">'+(on?"✓ Counts in ":"Count this case in ")+esc(l.name)+'</button>';
-    if(on){
-      var rs=lbReqs(l.id);
-      if(!rs.length)h+='<p class="hint">No requirements in this logbook yet. Add them in Log > Logbooks.</p>';
-      rs.forEach(function(r){
-        var sel=ks.some(function(k){return k.l===l.id&&k.r===r.id}),s=lbReqStat(r);
-        h+='<button type="button" class="lbreq'+(sel?" on":"")+'" data-lb="creq" data-l="'+l.id+'" data-r="'+r.id+'" aria-pressed="'+sel+'"><span class="ck">'+(sel?"✓":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+s.shown+'/'+s.t+'</span></button>'+(sel&&!lbOk(r,draft)?'<p class="hint">Needs "'+esc(r.min)+'" or above (set it in Tasks &amp; Notes > My part). Not counted until then.</p>':'');
-      });
-      if(!ks.some(function(k){return k.l===l.id&&k.r}))h+='<p class="hint">Counted in this logbook, not yet tied to a requirement.</p>';
-    }
-    h+='</div>';
-  });
-  h+='<p class="hint">A case is counted only after you save it.</p></details>';
-  el.innerHTML=h+tlHTML(draft);
-}
 function lbCaseAct(a,l,r){
   var ks=(draft.lbk=draft.lbk||[]),lg=lbById(l);
   if(a==="ctog"){
@@ -6940,7 +6969,7 @@ function lbCaseAct(a,l,r){
     }
     if(!draft.lbk.some(function(k){return k.l===l}))draft.lbk.push({l:l,r:"",t:Date.now()});
   }
-  lbCaseOpen=true;renderLbCase();try{SAFE.saveDraft&&SAFE.saveDraft(draft)}catch(e){}
+  renderLbMine();try{SAFE.saveDraft&&SAFE.saveDraft(draft)}catch(e){}
 }
 /* logbook list (Log tab) */
 function lbListHTML(){
@@ -6953,9 +6982,9 @@ function lbListHTML(){
   return h+'<button type="button" class="btn s" data-lb="new" style="width:100%;margin-top:8px">New logbook</button></div>';
 }
 /* detail sheet */
-function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!cfm("dellb"+id,"Delete this logbook?","The cases stay; only this list is removed.","Delete",function(){if(lbDelete(id)){lbClose();renderLog()}}))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});lbSave();toast("Logbook deleted");return true}
+function lbDelete(id){var lg=lbById(id);if(!lg)return false;if(!cfm("dellb"+id,"Delete this logbook?","The cases stay; only this list is removed.","Delete",function(){if(lbDelete(id)){lbClose();renderLog()}}))return false;LB.reqs=LB.reqs.filter(function(x){return x.lb!==id});LB.logbooks=LB.logbooks.filter(function(x){return x.id!==id});var n=0;cases.forEach(function(c){if((c.lbk||[]).some(function(k){return k.l===id})){c.lbk=c.lbk.filter(function(k){return k.l!==id});c.updated=Date.now();n++}});if(n)persist();lbSave();toast("Logbook deleted");return true}
 function lbSheet(){var sh=document.getElementById("lbsheet");if(!sh){sh=document.createElement("div");sh.id="lbsheet";sh.className="sheet hide";document.body.appendChild(sh)}return sh}
-function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";renderLog()}
+function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.add("hide");document.body.style.overflow="";lbS.id="";try{if(typeof renderLbMine==="function")renderLbMine()}catch(e){}renderLog()}
 function lbField(id,label,val,type,ph){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'></label>'}
 function lbRender(){
   var l=lbById(lbS.id),sh=lbSheet();if(!l){lbClose();return}
@@ -6986,7 +7015,7 @@ function lbRender(){
        '<label class="lbf">Minimum supervision level (optional)<select id="rqm"><option value="">Any level</option>'+LEVELS.map(function(v){return '<option'+(r.min===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label><p class="hint">Cases below this level stay linked but are not counted.</p>'+'<div class="stack"><button class="btn" data-lb="saverq" data-r="'+r.id+'">Save</button><button class="btn s" data-lb="cancel">Cancel</button><button class="btn d" data-lb="delrq" data-r="'+r.id+'">Delete requirement</button></div></div>';return}
     h+='<div class="card lbq"><button type="button" class="lbreq'+(st.done?" on":"")+'" data-lb="rqopen" data-r="'+r.id+'"><span class="ck">'+(st.done?"✓":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+st.shown+'/'+st.t+'</span></button>'+lbBar(st.n,st.t);
     if(st.n>st.t)h+='<p class="hint">'+(st.n-st.t)+' extra counted beyond the target.</p>';
-    if(lbS.open===r.id){var ls=lbLinked(l.id,r.id);var bl=lbLinkedAll(l.id,r.id).filter(function(c){return !lbOk(r,c)});h+='<div class="lbcases">'+(bl.length?'<div class="hint">Not counted (level too low or not set):'+bl.map(function(c){return '<div>'+esc(c.tag||fmtDate(c.date))+(c.sv?' ('+esc(c.sv)+')':' (level not set)')+(c.sv?'':'<div class="chips">'+LEVELS.map(function(v){return '<button class="chip" data-lb="setlv" data-c="'+esc(c.id)+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>')+'</div>'}).join('')+'</div>':'')+(ls.length?ls.map(function(c){return '<div class="small">'+lbCaseLine(c)+'</div>'}).join(""):'<p class="hint">No cases counted here yet. Switch it on inside a case, under Logbooks.</p>')+'</div>'}
+    if(lbS.open===r.id){var ls=lbLinked(l.id,r.id);var bl=lbLinkedAll(l.id,r.id).filter(function(c){return !lbOk(r,c)});h+='<div class="lbcases">'+(bl.length?'<div class="hint">Not counted (level too low or not set):'+bl.map(function(c){return '<div>'+esc(c.tag||fmtDate(c.date))+(c.sv?' ('+esc(c.sv)+')':' (level not set)')+(c.sv?'':'<div class="chips">'+LEVELS.map(function(v){return '<button class="chip" data-lb="setlv" data-c="'+esc(c.id)+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>')+'</div>'}).join('')+'</div>':'')+(ls.length?ls.map(function(c){return '<div class="small">'+lbCaseLine(c)+'</div>'}).join(""):'<p class="hint">No cases counted here yet. Switch it on inside a case, under My part.</p>')+'</div>'}
     h+='<div class="chips"><button class="chip" data-lb="editrq" data-r="'+r.id+'">Edit</button><button class="chip" aria-label="Move up" data-lb="up" data-r="'+r.id+'"'+(i?'':' disabled')+'>↑</button><button class="chip" aria-label="Move down" data-lb="dn" data-r="'+r.id+'"'+(i<rs.length-1?'':' disabled')+'>↓</button></div></div>';
   });
   h+='<div class="card"><button class="btn s" data-lb="pick" style="width:100%">Add existing cases</button></div>';
@@ -7116,7 +7145,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-lb]");if(!b)return;
   var a=b.dataset.lb,l=b.dataset.l,r=b.dataset.r,lg=lbById(lbS.id),rq=r&&LB.reqs.find(function(x){return x.id===r});
   if(a==="ctog"||a==="creq"){lbCaseAct(a,l,r);return}
-  if(a==="new"){appField({title:"New logbook",ph:"Name, e.g. Cardiology rotation",ok:"Create",check:function(v){return LB.logbooks.some(function(x){return (x.name||"").trim().toLowerCase()===v.toLowerCase()})?"You already have a logbook with this name.":""}},function(nm){var o={id:uid(),name:nm.slice(0,80),place:"",start:"",end:"",archived:false,created:Date.now(),updated:Date.now()};LB.logbooks.push(o);lbSave();lbOpenSheet(o.id)});return}
+  if(a==="new"){appField({title:"New logbook",ph:"Name, e.g. Cardiology rotation",ok:"Create",check:function(v){return LB.logbooks.some(function(x){return (x.name||"").trim().toLowerCase()===v.toLowerCase()})?"You already have a logbook with this name.":""}},function(nm){var o={id:uid(),name:nm.slice(0,80),place:"",start:"",end:"",archived:false,created:Date.now(),updated:Date.now()};LB.logbooks.push(o);lbSave();try{if(typeof renderLbMine==="function")renderLbMine()}catch(x){}lbOpenSheet(o.id)});return}
   if(a==="open"){lbOpenSheet(l);return}
   if(a==="dellist"){if(lbDelete(l))renderLog();return}
   if(a==="close"){lbClose();return}
@@ -7157,7 +7186,7 @@ function lbMerge(data){
 document.addEventListener("input",function(e){
   var t=e.target;
   if(t.dataset&&t.dataset.f==="agein"){ageSet(t.value);var _am=plAge(t.value,draft.au);if(_am){draft.age="";draft.ar=""}plMsg(t,_am);refreshVits();if(typeof cpRefresh==="function")cpRefresh();return}
-   if(t.dataset&&t.dataset.f){draft[t.dataset.f]=t.value;if(t.id==="dnnum")syncDur();if(t.dataset.f==="age")refreshVits();return}
+   if(t.dataset&&t.dataset.f){draft[t.dataset.f]=t.value;if(t.id==="dnnum")syncDur();if(t.dataset.f==="age")refreshVits();if(t.dataset.f==="date"&&typeof renderLbMine==="function")renderLbMine();return}
   if(t.dataset&&t.dataset.ddx!==undefined){draft.ddx[parseInt(t.dataset.ddx,10)]=t.value;return}
   if(t.id==="dnrange"){var rv=parseInt(t.value,10);draft.dn=rv>0?String(rv):"";var nn=$("#dnnum");if(nn)nn.value=draft.dn;return}
   if(t.dataset&&t.dataset.vit){
@@ -11027,7 +11056,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.146";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.147";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
