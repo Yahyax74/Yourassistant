@@ -437,8 +437,8 @@ nav button.on{color:var(--acc);font-weight:600}
 .bar .tr i{display:block;height:100%;background:var(--acc);border-radius:6px}
 .bar .v{flex:0 0 26px;text-align:right;font-weight:600}
 .warn{margin:8px 12px 0;padding:9px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
-.toast.on{opacity:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}.toast.ok::before{content:"\2713 ";font-weight:700}button,.btn,.chip,.seg button,nav button{-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .08s ease}button:active,.btn:active,.chip:active,.seg button:active,nav button:active{transform:scale(.96);filter:brightness(.9)}.btn[disabled]:active,button[disabled]:active{transform:none;filter:none}
 .lbl{font-size:12px;color:var(--muted);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.5px}
 .lbl:first-child{margin-top:0}
 .chip.grp{background:var(--acc-soft);color:var(--acc);font-weight:600;border-color:transparent}
@@ -3297,7 +3297,9 @@ function toastUndo(m,fn){
   d.querySelector("button").onclick=function(){if(done)return;done=true;d.remove();fn()};
   setTimeout(function(){done=true;if(d.parentNode)d.remove()},6000);
 }
-function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
+function toast(m){var t=$("#toast");t.classList.remove("ok");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
+/* ack: the answer for a button whose effect is not visible on this screen (copy, add elsewhere, clear) */
+function ack(m){var t=$("#toast");t.classList.add("ok");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on");t.classList.remove("ok")},2200)}
 function persist(){var ok=writeJSON(KEY,cases);if(typeof SAFE!=="undefined")SAFE.touch();return ok}
 
 /* ---------- Phase 1: data safety (safety copies, draft autosave, recently deleted) ---------- */
@@ -4055,7 +4057,7 @@ document.addEventListener("click",function(e){
   else if(a==="scclose")scanClose();
   else if(a==="scphoto"){var f=document.getElementById("scfile");if(f)f.click()}
   else if(a==="scpaste"){scanClose();setTab("bk");setTimeout(function(){var t=$("#ho-paste");if(t)t.focus()},100)}
-  else if(a==="hocopyraw"){copyText(window._hoRaw||"").then(function(ok){toast(ok?"Link copied. Open the app and paste it in Settings > Receive a handover":"Copy failed")})}
+  else if(a==="hocopyraw"){copyText(window._hoRaw||"").then(function(ok){ok?ack("Link copied. Paste it in Settings > Receive a handover"):toast("Copy failed")})}
 });
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="scfile"){scanPhoto(e.target.files&&e.target.files[0]);e.target.value=""}});
 function isStandalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}
@@ -4112,7 +4114,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-xact]");if(!b)return;var a=b.dataset.xact;
   if(a==="printlog")printLogbook();
   else if(a==="printport")printPortfolio();
-  else if(a==="copyport"){copyText(portfolioText()).then(function(ok){toast(ok?"Portfolio copied":"Copy failed")})}
+  else if(a==="copyport"){copyText(portfolioText()).then(function(ok){ok?ack("Portfolio copied"):toast("Copy failed")})}
   else if(a==="exportmd"){if(!cases.length){toast("No cases yet");return}download("yourlog-"+stamp()+".md",mdLogbook(),"text/markdown");toast("Text file downloaded")}
 });
 
@@ -10605,20 +10607,20 @@ document.addEventListener("click",function(e){
   else if(a==="all"){CXL.showAll=true;CS.only=null;CS.meta=null;CS.id="";CS.v={};calcRefresh()}
   else if(a==="tog"){CS.v[b.dataset.k]=!CS.v[b.dataset.k];calcRefresh()}
   else if(a==="sel"){CS.v[b.dataset.k]=b.dataset.p;calcRefresh()}
-  else if(a==="copy"&&c){copyText(calcText(c)).then(function(ok){toast(ok?"Result copied":"Copy failed")})}
+  else if(a==="copy"&&c){copyText(calcText(c)).then(function(ok){ok?ack("Result copied"):toast("Copy failed. Select the result and copy it by hand")})}
   else if(a==="addplan"&&c){
     var tp=calcText(c);if(!tp)return;
     if((draft.plan||[]).indexOf(tp)<0){draft.plan=draft.plan||[];draft.plan.push(tp)}
     if(typeof renderPlan==="function")renderPlan();
-    toast("Added to Plan");
+    ack("Added to Plan");
   }
   else if(a==="pin"&&c){var _p=cxlPins(),_i=_p.indexOf(c.id);if(_i>-1)_p.splice(_i,1);else _p.unshift(c.id);try{localStorage.setItem("wardlog.pincalc",JSON.stringify(_p.slice(0,8)))}catch(e){}toast(_i>-1?"Unpinned":"Pinned");calcRefresh()}
-  else if(a==="addsum"&&c){var _l=cxlSumLine(c);if(!_l)return;draft.sc=(draft.sc||[]).filter(function(x){return x.indexOf(c.name+": ")!==0});draft.sc.push(_l);if(typeof updSum==="function")updSum();toast("Added to summary")}
+  else if(a==="addsum"&&c){var _l=cxlSumLine(c);if(!_l)return;draft.sc=(draft.sc||[]).filter(function(x){return x.indexOf(c.name+": ")!==0});draft.sc.push(_l);if(typeof updSum==="function")updSum();ack("Added to summary")}
   else if(a==="addnote"&&c){
     var t=calcText(c);if(!t)return;
     draft.notes=(draft.notes?draft.notes+"\n":"")+t;
     var ta=document.querySelector('textarea[data-f="notes"]');if(ta)ta.value=draft.notes;
-    toast("Added to case notes");
+    ack("Added to case notes");
   }
 });
 document.addEventListener("input",function(e){
@@ -11025,7 +11027,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.145";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.146";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
