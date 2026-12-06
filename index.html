@@ -679,6 +679,7 @@ body{padding-bottom:88px}
 .lbpi b{display:block;font-size:14px;overflow-wrap:anywhere}
 .lbpi small{color:var(--muted);font-size:12px}
 
+.lbnote{font-size:12px;line-height:1.35;color:var(--muted,#6B7280);padding:2px 14px 10px 46px;margin-top:-4px}
 .lbgrp2{display:flex;align-items:center;gap:8px;margin:14px 0 2px;font-size:14px;font-weight:700}
 .lbgrp2 .gt{flex:1;min-width:0}
 .lbgrp2 .gn{font-size:12px;color:var(--muted,#6B7280);font-variant-numeric:tabular-nums}
@@ -6999,7 +7000,9 @@ function lbReqStat(r){
   var n=direct+kn,t=Math.max(1,r.target||1);
   return {n:n,t:t,shown:Math.min(n,t),done:n>=t,direct:direct,kids:kids,kn:kn};
 }
-function lbStat(id){var us=lbUnits(id),d=0,sum=0,tot=0;us.forEach(function(r){var s=lbReqStat(r);if(s.done)d++;sum+=s.shown;tot+=s.t});return {done:d,total:us.length,sum:sum,tot:tot,units:us,nested:lbReqs(id).some(function(r){return r.parent})}}
+function lbStat(id){var us=lbUnits(id),d=0,sum=0,tot=0,dir=0;us.forEach(function(r){var s=lbReqStat(r);if(s.done)d++;sum+=s.shown;tot+=s.t});
+  lbTop(id).forEach(function(r){var s=lbReqStat(r);if(s.kids.length&&s.direct){sum+=s.direct;dir+=s.direct}});
+  return {done:d,total:us.length,sum:sum,tot:tot,units:us,direct:dir,nested:lbReqs(id).some(function(r){return r.parent})}}
 function lbBar(n,t){var p=t?Math.round(100*Math.min(n,t)/t):0;return '<span class="lbbar"><i style="width:'+p+'%"></i></span>'}
 function lbNames(c){var o=[];(c.lbk||[]).forEach(function(k){var l=lbById(k.l);if(l&&o.indexOf(l.name)<0)o.push(l.name)});return o}
 function lbActive(){return LB.logbooks.filter(function(l){return !l.archived})}
@@ -7157,9 +7160,11 @@ function lbHome(l){
       var kk=kids.filter(pass),pst=lbReqStat(r);
       if(!kk.length&&!pass(r))return;
       rows.push({r:r,d:0,grp:true});
+      if(pst.direct)rows.push({note:pst.direct===1?"1 case is counted directly in this heading":pst.direct+" cases are counted directly in this heading"});
       kk.forEach(function(k){rows.push({r:k,d:1})});
     });
     h+='<div class="lblist">'+(rows.length?rows.map(function(x){
+      if(x.note)return '<div class="lbnote">'+esc(x.note)+'</div>';
       var st=lbReqStat(x.r),cls=(st.done?"done":(st.n>0?"part":""));
       return '<button type="button" class="lbr '+cls+(x.d?' lbkid':'')+(x.grp?' lbgrp':'')+'" data-lb="rqopen" data-r="'+x.r.id+'"><span class="dot">'+(st.done?"\u2713":"")+'</span><span class="t">'+esc(x.r.title)+'</span><span class="n">'+st.shown+'/'+st.t+'</span><span class="chev">\u203a</span></button>'}).join(""):'<div class="lbempty">'+(lbS.filter==="done"?"Nothing is done yet.":lbS.filter==="remaining"?"Every requirement is done.":"No requirements yet.")+'</div>')+'</div>';
   }
@@ -11390,7 +11395,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.156";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.157";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

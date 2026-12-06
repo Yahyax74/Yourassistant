@@ -115,6 +115,33 @@ function seed() {
   await shot("n3-print");
   check("N21 no page errors", errs.length === 0, errs.join(" | "));
 
+  // a case tied straight to a heading must not drop out of the summary when the heading gains a child
+  const seed2 = {
+    lb: { logbooks: [{ id: "lbQ", name: "Surgery", place: "", start: "", end: "", archived: false, created: 1, updated: 1 }], reqs: [
+      { id: "qTr", lb: "lbQ", title: "Trauma", target: 2, notes: "", type: "count", min: "", order: 0, updated: 1 },
+      { id: "qCh", lb: "lbQ", title: "Chest pain", target: 5, notes: "", type: "count", min: "", order: 1, updated: 1 },
+    ] },
+    cases: [
+      { id: "q1", date: "2026-11-02", tag: "S1", age: "30", sex: "M", setting: "Ward", cc: "Trauma", role: "Clerked", sv: "Observation", status: "Open", outcome: "", dx: "D", notes: "", created: 1, updated: 1, lbk: [{ l: "lbQ", r: "qTr", t: 1 }] },
+      { id: "q2", date: "2026-11-03", tag: "S2", age: "31", sex: "F", setting: "Ward", cc: "Chest pain", role: "Clerked", sv: "Observation", status: "Open", outcome: "", dx: "D", notes: "", created: 2, updated: 2, lbk: [{ l: "lbQ", r: "qCh", t: 1 }] },
+    ],
+  };
+  await page.evaluate((x) => { localStorage.setItem("wardlog.v1", JSON.stringify(x.cases)); localStorage.setItem("wardlog.lb", JSON.stringify(x.lb)); }, seed2);
+  await page.reload({ waitUntil: "networkidle2" }); await page.waitForSelector("#v-today .card", { timeout: 8000 });
+  await page.evaluate(() => { const b = document.querySelector('nav [data-tab="log"]'); if (b) b.click(); }); await sleep2();
+  await click('[data-lb="open"][data-l="lbQ"]');
+  const h1 = await txt("#lbsheet");
+  const n1 = parseInt((h1.match(/(\d+) of \d+ cases? counted/) || [0, "0"])[1], 10);
+  await shot("n8-before-child");
+  await click('[data-lb="rqopen"][data-r="qTr"]'); await click('[data-lb="addsub"]');
+  await page.evaluate(() => { const e = document.getElementById("nrt"); if (e) { e.value = "RTA"; e.dispatchEvent(new Event("input", { bubbles: true })); } });
+  await click('[data-lb="addone"]'); await click('[data-lb="back"]'); await click('[data-lb="back"]');
+  const h2 = await txt("#lbsheet");
+  const n2 = parseInt((h2.match(/(\d+) of \d+ cases? counted/) || [0, "0"])[1], 10);
+  check("N22 a direct case stays in the header total when the heading gains a child", n2 === n1, n1 + " -> " + n2);
+  check("N23 the heading row says the case is counted there", /counted directly in this heading/.test(h2), (h2.match(/\d+ cases? (?:is|are) counted directly[^\n]*/) || [""])[0]);
+  await shot("n9-after-child");
+
   const bad = results.filter((r) => !r.ok);
   console.log("\n" + (results.length - bad.length) + "/" + results.length + " checks passed");
   await browser.close(); srv.close();
