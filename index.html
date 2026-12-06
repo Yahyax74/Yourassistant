@@ -679,6 +679,11 @@ body{padding-bottom:88px}
 .lbpi b{display:block;font-size:14px;overflow-wrap:anywhere}
 .lbpi small{color:var(--muted);font-size:12px}
 
+.lbgrp2{display:flex;align-items:center;gap:8px;margin:14px 0 2px;font-size:14px;font-weight:700}
+.lbgrp2 .gt{flex:1;min-width:0}
+.lbgrp2 .gn{font-size:12px;color:var(--muted,#6B7280);font-variant-numeric:tabular-nums}
+.lbgrp2.done .gt{color:var(--muted,#6B7280)}
+.lbreq.lbkid2{margin-left:14px}
 #printview{display:none}
 @media print{html{background:#fff!important}body.printing>*:not(#printview){display:none!important}body.printing #printview{display:block!important;padding:0}body.printing{background:#fff;padding:0}
 #printview table{width:100%;border-collapse:collapse;font-size:11px}#printview th,#printview td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top}#printview td.sg{width:90px}@page{size:A4 landscape;margin:10mm}@page note{size:A4 portrait;margin:14mm}#printview.pnote{page:note}#printview.pnote pre{white-space:pre-wrap;font:13px/1.5 Georgia,serif;margin:0}#printview.pnote .pcase{break-inside:avoid;border-top:1px solid #999;padding:6px 0;font-size:12px;line-height:1.45}#printview.pnote .psg{margin-top:8px;color:#333}#printview.pnote h1{font-size:17px;margin:0 0 2px}#printview.pnote .pm{font-size:12px;margin:0 0 12px;color:#333}}
@@ -3613,9 +3618,14 @@ function lbMineInner(d){
     var rs=lbReqs(l.id);
     if(!rs.length){h+='<p class="hint">No requirements in this logbook yet.</p><button type="button" class="chip" data-lb="open" data-l="'+l.id+'">Add requirements</button>';return}
     h+='<div class="lbsub">';
-    rs.forEach(function(r){
-      var sel=ks.some(function(k){return k.l===l.id&&k.r===r.id}),st2=lbReqStat(r);
-      h+='<button type="button" class="lbreq'+(sel?(lbOk(r,d)?" on":" warn"):"")+'" data-lb="creq" data-l="'+l.id+'" data-r="'+r.id+'" aria-pressed="'+sel+'"><span class="ck">'+(sel?"\u2713":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+st2.shown+'/'+st2.t+'</span></button>';
+    lbTree(l.id).forEach(function(x){
+      var r=x.r,kids=lbKids(l.id,r.id),sel=ks.some(function(k){return k.l===l.id&&k.r===r.id}),st2=lbReqStat(r);
+      if(kids.length&&x.d===0){
+        h+='<div class="lbgrp2'+(st2.done?" done":"")+'"><span class="gt">'+esc(r.title)+'</span><span class="gn">'+st2.shown+'/'+st2.t+'</span></div>';
+        if(sel)h+='<button type="button" class="lbreq on lbkid2" data-lb="creq" data-l="'+l.id+'" data-r="'+r.id+'" aria-pressed="true"><span class="ck">\u2713</span><span class="tx">Counted directly in this heading</span><span class="ct"></span></button>';
+        return;
+      }
+      h+='<button type="button" class="lbreq'+(x.d?" lbkid2":"")+(sel?(lbOk(r,d)?" on":" warn"):"")+'" data-lb="creq" data-l="'+l.id+'" data-r="'+r.id+'" aria-pressed="'+sel+'"><span class="ck">'+(sel?"\u2713":"")+'</span><span class="tx">'+esc(r.title)+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</span><span class="ct">'+st2.shown+'/'+st2.t+'</span></button>';
       if(sel&&!lbOk(r,d))h+='<p class="hint">Needs "'+esc(r.min)+'" or above. Not counted at your level.</p>';
     });
     if(!ks.some(function(k){return k.l===l.id&&k.r}))h+='<p class="hint">Counted in this logbook, not yet tied to a requirement.</p>';
@@ -6973,13 +6983,23 @@ function lbSave(){writeJSON(LBK,LB);if(typeof SAFE!=="undefined")SAFE.touch()}
 var lbS={id:"",view:"",rq:"",pickR:"",rqEdit:false,addMode:"one",edit:"",open:"",filter:"all",msg:"",pf:"",pt:""};
 function lbById(id){return LB.logbooks.find(function(l){return l.id===id})}
 function lbReqs(id){return LB.reqs.filter(function(r){return r.lb===id}).sort(function(a,b){return (a.order||0)-(b.order||0)})}
+function lbHas(id,rid){return LB.reqs.some(function(x){return x.lb===id&&x.id===rid})}
+function lbKids(id,rid){if(!rid)return [];return LB.reqs.filter(function(r){return r.lb===id&&r.parent===rid}).sort(function(a,b){return (a.order||0)-(b.order||0)})}
+function lbTop(id){return LB.reqs.filter(function(r){return r.lb===id&&(!r.parent||!lbHas(id,r.parent))}).sort(function(a,b){return (a.order||0)-(b.order||0)})}
+function lbTree(id){var o=[];lbTop(id).forEach(function(r){o.push({r:r,d:0});lbKids(id,r.id).forEach(function(k){o.push({r:k,d:1})})});return o}
+function lbUnits(id){var o=[];lbTop(id).forEach(function(r){var k=lbKids(id,r.id);if(k.length)o=o.concat(k);else o.push(r)});return o}
 function lvRank(v){return LEVELS.indexOf(v)}
 function lbOk(r,c){return !r||!r.min||lvRank(c.sv)>=lvRank(r.min)}
 function lbLinkedAll(lb,rq){return cases.filter(function(c){return (c.lbk||[]).some(function(k){return k.l===lb&&k.r===rq})})}
 function lbLinked(lb,rq){var r=LB.reqs.find(function(x){return x.id===rq});return lbLinkedAll(lb,rq).filter(function(c){return lbOk(r,c)})}
 function lbCaseLine(c){return esc(fmtDate(c.date))+' · '+esc(c.tag||"no code")+' · '+esc(ccLabel(c)||c.dx||"")+(c.sv?' · '+esc(c.sv):'')+(c.sn?' · '+esc(c.sn):'')}
-function lbReqStat(r){var n=lbLinked(r.lb,r.id).length,t=Math.max(1,r.target||1);return {n:n,t:t,shown:Math.min(n,t),done:n>=t}}
-function lbStat(id){var rs=lbReqs(id),d=0,sum=0,tot=0;rs.forEach(function(r){var s=lbReqStat(r);if(s.done)d++;sum+=s.shown;tot+=s.t});return {done:d,total:rs.length,sum:sum,tot:tot}}
+function lbReqStat(r){
+  var direct=lbLinked(r.lb,r.id).length,kids=lbKids(r.lb,r.id),kn=0;
+  kids.forEach(function(k){kn+=lbLinked(k.lb,k.id).length});
+  var n=direct+kn,t=Math.max(1,r.target||1);
+  return {n:n,t:t,shown:Math.min(n,t),done:n>=t,direct:direct,kids:kids,kn:kn};
+}
+function lbStat(id){var us=lbUnits(id),d=0,sum=0,tot=0;us.forEach(function(r){var s=lbReqStat(r);if(s.done)d++;sum+=s.shown;tot+=s.t});return {done:d,total:us.length,sum:sum,tot:tot,units:us,nested:lbReqs(id).some(function(r){return r.parent})}}
 function lbBar(n,t){var p=t?Math.round(100*Math.min(n,t)/t):0;return '<span class="lbbar"><i style="width:'+p+'%"></i></span>'}
 function lbNames(c){var o=[];(c.lbk||[]).forEach(function(k){var l=lbById(k.l);if(l&&o.indexOf(l.name)<0)o.push(l.name)});return o}
 function lbActive(){return LB.logbooks.filter(function(l){return !l.archived})}
@@ -7057,6 +7077,9 @@ var LBCSS='<style>'+
  '#lbsheet .lbquiet{display:block;width:100%;min-height:44px;margin:10px 0 0;background:none;border:0;color:var(--muted,#6B7280);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}'+
  '#lbsheet .btn[disabled]{opacity:.5}'+
  '#lbsheet .row .lbf{flex:1 1 0;min-width:0}'+
+ '#lbsheet .lbr.lbkid{padding-left:34px}'+
+ '#lbsheet .lbr.lbkid .t{font-size:14px;font-weight:500}'+
+ '#lbsheet .lbr.lbkid .dot{width:18px;height:18px;border-width:1.5px}'+
  '#lbsheet .row .lbf input{width:100%}'+
  '#lbsheet .lbdanger{color:#b3261e;text-decoration:none;font-weight:600;border:1px solid rgba(179,38,30,.35);border-radius:12px;margin-top:10px;background:transparent;font:inherit;font-size:14px;min-height:44px;cursor:pointer}'+
  '#lbsheet .lbrqsum{display:flex;align-items:center;gap:8px;margin:8px 0 0}'+
@@ -7076,8 +7099,9 @@ function lbClose(){var sh=document.getElementById("lbsheet");if(sh)sh.classList.
 function lbField(id,label,val,type,ph){return '<label class="lbf">'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'></label>'}
 function lbFmtDates(l){var a=l.start?fmtDate(l.start):"",b=l.end?fmtDate(l.end):"";if(a&&b)return a+" to "+b;if(a)return "from "+a;if(b)return "to "+b;return ""}
 function lbPct(n,t){return t?Math.round(100*Math.min(n,t)/t):0}
-function lbNext(l){var rs=lbReqs(l.id);for(var i=0;i<rs.length;i++){var s=lbReqStat(rs[i]);if(!s.done)return {title:rs[i].title,n:s.n,t:s.t}}return null}
+function lbNext(l){var us=lbUnits(l.id);for(var i=0;i<us.length;i++){var s=lbReqStat(us[i]);if(!s.done)return {title:us[i].title,n:s.n,t:s.t}}return null}
 function lbDelReq(lb,rid){
+  lbKids(lb,rid).forEach(function(k){k.parent="";k.updated=Date.now()});
   LB.reqs=LB.reqs.filter(function(x){return x.id!==rid});
   cases.forEach(function(c){
     if(!(c.lbk||[]).some(function(k){return k.r===rid}))return;
@@ -7091,13 +7115,14 @@ function lbDelReq(lb,rid){
 }
 function lbUncounted(l,r){var rq=LB.reqs.find(function(x){return x.id===r.id});return lbLinkedAll(l.id,r.id).filter(function(c){return !lbOk(rq,c)})}
 function lbGoBack(){
+  if(lbS.view==="add"&&lbS.parent){lbS.parent="";lbS.view="rq";lbS.rq=lbS.rq||"";lbRender();return}
   if(lbS.view==="rq"&&lbS.rqEdit){lbS.rqEdit=false;lbRender();return}
   if(lbS.view==="pick"&&lbS.pickR){lbS.pickR="";lbS.view="rq";lbRender();return}
   lbS.view="";lbS.rq="";lbS.pickR="";lbS.rqEdit=false;lbRender();
 }
 function lbHead(l){
   var back=lbS.view?'<button type="button" class="btn mini" data-lb="back">Back</button>':'<span></span>';
-  var t=lbS.view==="add"?"Add requirement":lbS.view==="rq"?"Requirement":lbS.view==="more"?"Manage logbook":lbS.view==="pick"?"Add cases":lbS.view==="editlb"?"Edit logbook":l.name;
+  var t=lbS.view==="add"?(lbS.parent?"Add sub-requirement":"Add requirement"):lbS.view==="rq"?"Requirement":lbS.view==="more"?"Manage logbook":lbS.view==="pick"?"Add cases":lbS.view==="editlb"?"Edit logbook":l.name;
   return '<div class="sheethead">'+back+'<b>'+esc(t)+'</b><button type="button" class="btn mini" data-lb="close">Done</button></div>';
 }
 function lbBody(l){
@@ -7109,26 +7134,34 @@ function lbBody(l){
   return lbHome(l);
 }
 function lbHome(l){
-  var s=lbStat(l.id),rs=lbReqs(l.id),h="";
+  var s=lbStat(l.id),h="";
   if(lbS.msg){h+='<div class="card" style="background:var(--ok-soft)"><b class="small">'+esc(lbS.msg)+'</b></div>';lbS.msg=""}
   var p=lbPct(s.done,s.total),dt=lbFmtDates(l);
   h+='<div class="lbprog"><div class="lbring" style="--p:'+p+'"><b>'+s.done+'</b><i>of '+s.total+'</i></div><div class="lbmeta">'+
      '<b>'+s.done+' of '+s.total+' requirement'+(s.total===1?"":"s")+' done</b>'+
      '<span>'+s.sum+' of '+s.tot+' case'+(s.tot===1?"":"s")+' counted</span>'+
+     (s.nested?'<span>Sub-requirements count; a heading with children does not.</span>':'')+
      (dt||l.place?'<span>'+esc([l.place,dt].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
      ((l.so||l.sd)?'<span>Signed off '+esc([l.so,l.sd?fmtDate(l.sd):""].filter(Boolean).join(" \u00b7 "))+'</span>':'')+
      '</div></div>';
-  if(rs.length){
-    var cnt={all:rs.length,remaining:0,done:0};
-    rs.forEach(function(r){var st=lbReqStat(r);if(st.done)cnt.done++;else cnt.remaining++});
+  if(!LB.reqs.filter(function(r){return r.lb===l.id}).length){
+    h+='<div class="card"><p class="hint" style="margin:0">No requirements yet. Add the list your rotation asks for, one at a time or by pasting it.</p></div>';
+  }else{
     h+='<div class="seg">'+[["all","All"],["remaining","Remaining"],["done","Done"]].map(function(x){
       return '<button type="button" data-lb="filt" data-f="'+x[0]+'" class="'+(lbS.filter===x[0]?"on":"")+'" aria-pressed="'+(lbS.filter===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
-    var shown=rs.filter(function(r){var st=lbReqStat(r);if(lbS.filter==="remaining")return !st.done;if(lbS.filter==="done")return st.done;return true});
-    h+='<div class="lblist">'+(shown.length?shown.map(function(r){
-      var st=lbReqStat(r),cls=st.done?"done":(st.n>0?"part":"");
-      return '<button type="button" class="lbr '+cls+'" data-lb="rqopen" data-r="'+r.id+'"><span class="dot">'+(st.done?"\u2713":"")+'</span><span class="t">'+esc(r.title)+'</span><span class="n">'+st.shown+'/'+st.t+'</span><span class="chev">\u203a</span></button>'}).join(""):'<div class="lbempty">'+(lbS.filter==="done"?"Nothing is done yet.":lbS.filter==="remaining"?"Every requirement is done.":"No requirements yet.")+'</div>')+'</div>';
-  }else{
-    h+='<div class="card"><p class="hint" style="margin:0">No requirements yet. Add the list your rotation asks for, one at a time or by pasting it.</p></div>';
+    function pass(r){var st=lbReqStat(r);if(lbS.filter==="remaining")return !st.done;if(lbS.filter==="done")return st.done;return true}
+    var rows=[];
+    lbTop(l.id).forEach(function(r){
+      var kids=lbKids(l.id,r.id);
+      if(!kids.length){if(pass(r))rows.push({r:r,d:0});return}
+      var kk=kids.filter(pass),pst=lbReqStat(r);
+      if(!kk.length&&!pass(r))return;
+      rows.push({r:r,d:0,grp:true});
+      kk.forEach(function(k){rows.push({r:k,d:1})});
+    });
+    h+='<div class="lblist">'+(rows.length?rows.map(function(x){
+      var st=lbReqStat(x.r),cls=(st.done?"done":(st.n>0?"part":""));
+      return '<button type="button" class="lbr '+cls+(x.d?' lbkid':'')+(x.grp?' lbgrp':'')+'" data-lb="rqopen" data-r="'+x.r.id+'"><span class="dot">'+(st.done?"\u2713":"")+'</span><span class="t">'+esc(x.r.title)+'</span><span class="n">'+st.shown+'/'+st.t+'</span><span class="chev">\u203a</span></button>'}).join(""):'<div class="lbempty">'+(lbS.filter==="done"?"Nothing is done yet.":lbS.filter==="remaining"?"Every requirement is done.":"No requirements yet.")+'</div>')+'</div>';
   }
   h+='<button type="button" class="btn" data-lb="addopen" style="width:100%;margin-top:6px">Add requirement</button>'+
      '<button type="button" class="btn s" data-lb="pick" style="width:100%;margin-top:8px">Add cases you already logged</button>'+
@@ -7138,18 +7171,31 @@ function lbHome(l){
 function lbReqView(l){
   var r=LB.reqs.find(function(x){return x.id===lbS.rq});if(!r){lbS.view="";lbS.rq="";return lbHome(l)}
   if(lbS.rqEdit)return lbReqForm(l,r);
-  var st=lbReqStat(r),unc=lbUncounted(l,r),cs=lbLinked(l.id,r.id),h="";
+  var st=lbReqStat(r),unc=lbUncounted(l,r),cs=lbLinked(l.id,r.id),kids=st.kids,h="";
   h+='<div class="card"><div class="lbrqt">'+esc(r.title)+'</div><div class="lbrqsum"><b>'+Math.min(st.n,st.t)+' of '+st.t+' counted</b>'+(st.done?'<span class="pill">Done</span>':'')+'</div>'+lbBar(st.n,st.t)+
      (st.n>st.t?'<p class="hint">'+st.n+' cases counted, '+(st.n-st.t)+' more than the target.</p>':'')+
+     (kids.length?'<p class="small muted" style="margin:8px 0 0">'+st.direct+' counted directly, '+st.kn+' under its sub-requirements.</p>':'')+
      (r.min?'<p class="small muted" style="margin:8px 0 0">Counts only at '+esc(r.min)+' or above.</p>':'')+
      (r.notes?'<p class="small" style="margin:8px 0 0"><span class="muted">What counts:</span> '+esc(r.notes)+'</p>':'')+
      '<button type="button" class="btn s" data-lb="rqedit" style="width:100%;margin-top:12px">Edit requirement</button></div>';
-  h+='<div class="card"><h2>Cases here <span class="cnt">'+cs.length+'</span></h2>'+
+  if(kids.length){
+    var need=0;kids.forEach(function(k){need+=Math.max(1,k.target||1)});
+    h+='<div class="card"><h2>Sub-requirements <span class="cnt">'+kids.length+'</span></h2>'+
+      '<div class="lblist lbin">'+kids.map(function(k){
+        var ks=lbReqStat(k),kc=(ks.done?"done":(ks.n>0?"part":""));
+        return '<button type="button" class="lbr '+kc+'" data-lb="rqopen" data-r="'+k.id+'"><span class="dot">'+(ks.done?"\u2713":"")+'</span><span class="t">'+esc(k.title)+'</span><span class="n">'+ks.shown+'/'+ks.t+'</span><span class="chev">\u203a</span></button>'}).join("")+'</div>'+
+      (need!==Math.max(1,r.target||1)?'<p class="hint">Its sub-requirements add up to '+need+'; this heading says '+Math.max(1,r.target||1)+'. <button type="button" class="chip" data-lb="setneed">Set to '+need+'</button></p>':'')+
+      '<button type="button" class="btn s" data-lb="addsub" style="width:100%;margin-top:12px">Add a sub-requirement</button></div>';
+  }else if(!r.parent){
+    h+='<div class="card"><button type="button" class="btn s" data-lb="addsub" style="width:100%">Add a sub-requirement</button><p class="hint" style="margin:8px 0 0">Optional. A heading can hold its own counters, and a case counted in one rolls up to it.</p></div>';
+  }
+  h+='<div class="card"><h2>'+(kids.length?"Counted directly here":"Cases here")+' <span class="cnt">'+cs.length+'</span></h2>'+
      (cs.length?cs.map(function(c){return '<div class="small lbcase">'+lbCaseLine(c)+'</div>'}).join(""):'<p class="hint" style="margin:0">No case counted here yet.</p>')+
      '<button type="button" class="btn s" data-lb="rqpick" style="width:100%;margin-top:12px">Add a case</button></div>';
   if(unc.length)h+='<div class="card"><h2>Not counted <span class="cnt">'+unc.length+'</span></h2><p class="hint" style="margin-top:0">Linked to this requirement, but below the level it asks for.</p>'+
      unc.map(function(c){return '<div class="small" style="margin:8px 0">'+esc(c.tag||fmtDate(c.date))+(c.sv?' ('+esc(c.sv)+')':' (level not set)')+(c.sv?'':'<div class="chips">'+LEVELS.map(function(v){return '<button type="button" class="chip" data-lb="setlv" data-c="'+esc(c.id)+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>')+'</div>'}).join("")+'</div>';
   h+='<div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn s" data-lb="up" data-r="'+r.id+'">Move up</button><button type="button" class="btn s" data-lb="dn" data-r="'+r.id+'">Move down</button></div>'+
+     (r.parent?'<button type="button" class="btn s" data-lb="moveout" data-r="'+r.id+'" style="width:100%;margin-top:8px">Move out to the top level</button>':'')+
      '<button type="button" class="lbdanger" data-lb="delrq" data-r="'+r.id+'" style="width:100%">Delete this requirement</button>';
   return h;
 }
@@ -7165,8 +7211,10 @@ function lbReqForm(l,r){
    '<button type="button" class="btn s" data-lb="cancelrq" style="width:100%;margin-top:8px">Cancel</button></div>';
 }
 function lbAddView(l){
-  var n=lbReqs(l.id).length;
-  var h='<div class="seg">'+[["one","One at a time"],["paste","Paste a list"]].map(function(x){
+  var par=lbS.parent&&LB.reqs.find(function(x){return x.id===lbS.parent});
+  var n=par?lbKids(l.id,par.id).length:lbTop(l.id).length;
+  var h=(par?'<div class="card" style="background:var(--acc-soft)"><b class="small">Under '+esc(par.title)+'</b><p class="hint" style="margin:4px 0 0">A case counted here also counts toward '+esc(par.title)+'.</p></div>':'')+
+   '<div class="seg">'+[["one","One at a time"],["paste","Paste a list"]].map(function(x){
     return '<button type="button" data-lb="addmode" data-m="'+x[0]+'" class="'+(lbS.addMode===x[0]?"on":"")+'" aria-pressed="'+(lbS.addMode===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
   if(lbS.addMode==="paste"){
     h+='<div class="card"><p class="hint" style="margin-top:0">One per line. End a line with 5x to set how many. Rows copied from a spreadsheet work too.</p>'+
@@ -7180,7 +7228,7 @@ function lbAddView(l){
      '<label class="lbf">What counts (optional)<textarea id="nro" rows="2" placeholder="Ischaemic chest pain worked up in the ED"></textarea></label>'+
      '<button type="button" class="btn" data-lb="addone" style="width:100%;margin-top:10px">Add</button></div>';
   }
-  return h+'<p class="hint">'+(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.</p>';
+  return h+'<p class="hint">'+(par?(n?par.title+' has '+n+' sub-requirement'+(n===1?"":"s")+'. ':'')+'Its own number is the sum of theirs.':(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.')+'</p>';
 }
 function lbMoreView(l){
   var h='<div class="lblist">'+
@@ -7267,7 +7315,7 @@ function lbPrint(saveOnly){
   var st=lbStat(l.id);
   pv.innerHTML='<h1 style="font-size:18px;margin:0 0 4px">'+esc(l.name)+'</h1><div style="font-size:12px;margin-bottom:10px">'+esc([l.place,(l.start||l.end)?(l.start||"")+" to "+(l.end||""):""].filter(Boolean).join(" · "))+' &middot; Printed '+esc(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+' &middot; '+st.done+' of '+st.total+' requirements done</div>'+((l.so||l.sd)?'<div style="font-size:12px;margin-bottom:8px">Personal sign-off note: '+esc([l.so,l.sd].filter(Boolean).join(", "))+' (not an official signature)</div>':'')+
    '<table><thead><tr><th>Requirement</th><th>Target</th><th>Done</th><th>Cases (date, code, level, supervisor)</th></tr></thead><tbody>'+
-   rs.map(function(r){var x=lbReqStat(r);return '<tr><td>'+esc(r.title)+(r.min?'<br><small>Min level: '+esc(r.min)+'</small>':'')+'</td><td>'+x.t+'</td><td>'+x.shown+(x.done?' ✓':'')+'</td><td>'+lbLinked(l.id,r.id).map(function(c){return esc(c.date||"")+' '+esc(c.tag||"")+(c.sv?' · '+esc(c.sv):'')+(c.sn?' · '+esc(c.sn):'')}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
+   lbTree(l.id).map(function(x0){var r=x0.r,q=lbReqStat(r);return '<tr><td'+(x0.d?' style="padding-left:18px"':'')+'>'+(x0.d?'\u2013 ':'')+esc(r.title)+(r.min?'<br><small>Min level: '+esc(r.min)+'</small>':'')+(q.kids.length?'<br><small>Includes its sub-requirements</small>':'')+'</td><td>'+q.t+'</td><td>'+q.shown+(q.done?' \u2713':'')+'</td><td>'+lbLinked(l.id,r.id).map(function(c){return esc(c.date||'')+' '+esc(c.tag||'')+(c.sv?' \u00b7 '+esc(c.sv):'')+(c.sn?' \u00b7 '+esc(c.sn):'')}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Trainee signature: ____________________ &nbsp;&nbsp; Supervisor name: ____________________ &nbsp;&nbsp; Supervisor signature: ____________________ &nbsp;&nbsp; Date: ____________</div><div style="font-size:10px;margin-top:6px">Personal record made by the trainee. Not an official document.</div>';
   var nm="YourLog-"+(l.name||"logbook")+"-logbook";
   if(saveOnly){printCopy(pv,nm);return}
@@ -7279,8 +7327,10 @@ function lbhSummary(c){return [(c.au==="Days"&&c.ar&&c.age)?c.ar+"-day-old":c.ag
 function lbhBuild(l,sel){
   var o={app:"wardlog-logbook",v:1,name:l.name,inc:[]},idx={},cs=[];
   if(l.place)o.place=l.place;if(l.start)o.start=l.start;if(l.end)o.end=l.end;
-  o.reqs=lbReqs(l.id).map(function(r){
-    var x=lbReqStat(r),q={t:r.title,n:x.t,d:x.n};if(r.min)q.m=r.min;
+  var tidx={},ri=0;
+  o.reqs=lbTree(l.id).map(function(x0){
+    var r=x0.r,x=lbReqStat(r),q={t:r.title,n:x.t,d:x.n};if(r.min)q.m=r.min;
+    if(x0.d===1&&tidx[r.parent]!==undefined)q.p=tidx[r.parent];else tidx[r.id]=ri++;
     if(sel.cases){q.c=lbLinked(l.id,r.id).map(function(c){
       if(idx[c.id]===undefined){idx[c.id]=cs.length;var e={s:lbhSummary(c)};
         if(sel.date)e.d=c.date;if(sel.tag&&c.tag)e.g=c.tag;if(sel.role&&c.role)e.r=c.role;if(sel.sv&&c.sv)e.v=c.sv;
@@ -7328,7 +7378,7 @@ function lbhClean(o){
   function S(x,n){return typeof x==="string"?x.slice(0,n):""}
   var r={name:S(o.name,80)||"Logbook",place:S(o.place,120),start:/^\d{4}-\d{2}-\d{2}$/.test(o.start)?o.start:"",end:/^\d{4}-\d{2}-\d{2}$/.test(o.end)?o.end:"",inc:(Array.isArray(o.inc)?o.inc:[]).slice(0,20).map(function(x){return S(x,60)})};
   r.cases=(Array.isArray(o.cases)?o.cases:[]).slice(0,500).map(function(e){e=e||{};return {s:S(e.s,300),d:/^\d{4}-\d{2}-\d{2}$/.test(e.d)?e.d:"",g:S(e.g,40),r:ROLES.indexOf(e.r)>=0?e.r:"",v:LEVELS.indexOf(e.v)>=0?e.v:"",p:S(e.p,80),w:S(e.w,120),k:S(e.k,500)}});
-  r.reqs=o.reqs.slice(0,200).map(function(q){q=q||{};return {t:S(q.t,120),n:Math.max(1,Math.min(999,parseInt(q.n,10)||1)),d:Math.max(0,Math.min(9999,parseInt(q.d,10)||0)),m:LEVELS.indexOf(q.m)>=0?q.m:"",c:(Array.isArray(q.c)?q.c:[]).filter(function(i){return Number.isInteger(i)&&i>=0&&i<r.cases.length}).slice(0,500)}});
+  r.reqs=o.reqs.slice(0,200).map(function(q,qi){q=q||{};var o2={t:S(q.t,120),n:Math.max(1,Math.min(999,parseInt(q.n,10)||1)),d:Math.max(0,Math.min(9999,parseInt(q.d,10)||0)),m:LEVELS.indexOf(q.m)>=0?q.m:"",c:(Array.isArray(q.c)?q.c:[]).filter(function(i){return Number.isInteger(i)&&i>=0&&i<r.cases.length}).slice(0,500)};if(Number.isInteger(q.p)&&q.p>=0&&q.p<qi)o2.p=q.p;return o2});
   return r;
 }
 function lbhCaseHTML(e,hasMeta){
@@ -7343,7 +7393,7 @@ function lbhView(o){
    ((o.inc||[]).length?'<p class="small muted" style="margin:8px 0 2px">Included</p><div class="chips">'+o.inc.map(function(n){return '<span class="chip sm">'+esc(n)+'</span>'}).join("")+'</div>':'')+
    '<button class="btn s" data-xact="lbhprint" style="width:100%;margin-top:8px">Print / save as PDF</button></div>';
   o.reqs.forEach(function(q){
-    h+='<div class="card"><div class="lbreq'+(q.d>=q.n?' on':'')+'" style="margin:0"><span class="ck">'+(q.d>=q.n?"✓":"")+'</span><span class="tx">'+esc(q.t)+(q.m?'<small>Minimum level: '+esc(q.m)+'</small>':'')+'</span><span class="ct">'+Math.min(q.d,q.n)+'/'+q.n+'</span></div>'+lbBar(q.d,q.n)+q.c.map(function(i){return lbhCaseHTML(o.cases[i])}).join("")+'</div>';
+    h+='<div class="card"'+(Number.isInteger(q.p)?' style="margin-left:16px"':'')+'><div class="lbreq'+(q.d>=q.n?' on':'')+'" style="margin:0"><span class="ck">'+(q.d>=q.n?"✓":"")+'</span><span class="tx">'+esc(q.t)+(q.m?'<small>Minimum level: '+esc(q.m)+'</small>':'')+'</span><span class="ct">'+Math.min(q.d,q.n)+'/'+q.n+'</span></div>'+lbBar(q.d,q.n)+q.c.map(function(i){return lbhCaseHTML(o.cases[i])}).join("")+'</div>';
   });
   hoSheet(h+'</div>');window._lbhIn=o;
 }
@@ -7375,7 +7425,23 @@ function lbCsvParse(t){
 }
 var lbCsvOk=[];
 function lbParse(line){var pm=line.match(/^\s*(\d{1,3})\s*[x×]\s+(.+)$/i);if(pm)return {title:pm[2].trim(),target:parseInt(pm[1],10)};var m=line.match(/^(.*?)\s*(?:[x×]\s*(\d{1,3})|(\d{1,3})\s*[x×])\s*$/i);if(m&&(m[1]||"").trim())return {title:m[1].trim(),target:parseInt(m[2]||m[3],10)};return {title:line.trim(),target:1}}
-function lbAddReq(title,target,notes,type){if(!title)return false;var rs=lbReqs(lbS.id);LB.reqs.push({id:uid(),lb:lbS.id,title:title,type:type||"count",target:Math.max(1,Math.min(999,target||1)),notes:notes||"",order:rs.length?rs[rs.length-1].order+1:0,updated:Date.now()});return true}
+function lbAddReq(title,target,notes,type,parent){
+  if(!title)return false;
+  var par=(parent===undefined)?(lbS.parent||""):parent;
+  if(par&&!lbHas(lbS.id,par))par="";
+  if(par&&LB.reqs.some(function(x){return x.lb===lbS.id&&x.id===par&&x.parent}))par="";
+  var sib=par?lbKids(lbS.id,par):lbTop(lbS.id);
+  LB.reqs.push({id:uid(),lb:lbS.id,title:title,type:type||"count",target:Math.max(1,Math.min(999,target||1)),notes:notes||"",order:sib.length?sib[sib.length-1].order+1:0,updated:Date.now(),parent:par});
+  if(par)lbLiftParent(par);
+  return true;
+}
+function lbKidsNeed(id,rid){var n=0;lbKids(id,rid).forEach(function(k){n+=Math.max(1,k.target||1)});return n}
+function lbLiftParent(rid){
+  var p=LB.reqs.find(function(x){return x.id===rid});if(!p)return 0;
+  var need=lbKidsNeed(p.lb,rid),had=Math.max(1,p.target||1);
+  if(need>had){p.target=need;p.updated=Date.now();lbSave();return need}
+  return 0;
+}
 document.addEventListener("change",function(e){if(e.target.id==="csvfile"&&e.target.files[0]){var f=new FileReader();f.onload=function(){var _pb=document.getElementById("lbpaste")||document.getElementById("csvtxt");if(_pb)_pb.value=String(f.result||"").slice(0,200000);try{lbPastePreview()}catch(x){}};f.readAsText(e.target.files[0])}});
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-lb]");if(!b)return;
@@ -7387,7 +7453,10 @@ document.addEventListener("click",function(e){
   if(a==="close"){lbClose();return}
   if(a==="back"){lbGoBack();return}
   if(a==="more"){lbS.view="more";lbRender();return}
-  if(a==="addopen"){lbS.view="add";lbS.addMode="one";lbRender();return}
+  if(a==="addopen"){lbS.view="add";lbS.parent="";lbS.addMode="one";lbRender();return}
+  if(a==="addsub"){lbS.view="add";lbS.parent=lbS.rq;lbS.addMode="one";lbRender();return}
+  if(a==="moveout"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});rq.parent="";lbTouch(rq);lbSave();lbS.view="";lbS.rq="";toast("Moved to the top level");lbRender();return}
+  if(a==="setneed"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});var nd=lbKidsNeed(lg.id,rq.id);rq.target=Math.max(1,nd);lbTouch(rq);lbSave();toast("Now needs "+Math.max(1,nd));lbRender();return}
   if(a==="addmode"){lbS.addMode=b.dataset.m==="paste"?"paste":"one";lbRender();return}
   if(a==="step"){var si=document.getElementById("nrn");if(si){var sv=parseInt(si.value,10);if(!(sv>=1))sv=1;sv+=(parseInt(b.dataset.d,10)||0);if(sv<1)sv=1;if(sv>999)sv=999;si.value=String(sv)}return}
   if(a==="rqopen"){lbS.ret=lbSheet().scrollTop;lbS.view="rq";lbS.rq=r;lbS.rqEdit=false;lbS._k="";lbRender();return}
@@ -7407,7 +7476,7 @@ document.addEventListener("click",function(e){
   else if(a==="dellb"){if(!lbDelete(lg.id))return;lbClose();return}
   else if(a==="setlv"){var cc=cases.find(function(x){return x.id===b.dataset.c});if(cc){cc.sv=b.dataset.v;cc.updated=Date.now();persist()}}
   else if(a==="saverq"&&rq){var t=lbVal("rqt");if(!t){toast("Type a title first");return}rq.title=t;var ty=lbVal("rqy");rq.type=ty==="specific"||ty==="procedure"?ty:"count";rq.target=rq.type==="specific"?1:Math.max(1,Math.min(999,parseInt(lbVal("rqn"),10)||1));rq.notes=lbVal("rqo");rq.min=lbVal("rqm");lbTouch(rq);lbSave();lbS.rqEdit=false}
-  else if(a==="delrq"&&rq){var rid=rq.id,rlb=rq.lb,n3=lbLinked(rlb,rid).length;cfm("delrq"+rid,"Delete this requirement?",rq.title+(n3?". "+n3+" counted case"+(n3===1?"":"s")+" will stay in your log but stop counting here.":"."),"Delete",function(){lbDelReq(rlb,rid)});return}
+  else if(a==="delrq"&&rq){var rid=rq.id,rlb=rq.lb,n3=lbLinked(rlb,rid).length,k3=lbKids(rlb,rid).length;cfm("delrq"+rid,"Delete this requirement?",rq.title+(n3?". "+n3+" counted case"+(n3===1?"":"s")+" will stay in your log but stop counting here.":".")+(k3?". Its "+k3+" sub-requirement"+(k3===1?"":"s")+" move up to the top level.":""),"Delete",function(){lbDelReq(rlb,rid)});return}
   else if(a==="addone"){var t2=lbVal("nrt");if(!t2){toast("Type a title first");return}lbAddReq(t2,parseInt(lbVal("nrn"),10)||1,lbVal("nro"));lbSave();toast("Added "+t2)}
   else if(a==="paste"){var lines=(document.getElementById("lbpaste").value||"").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),c2=0;lines.forEach(function(x){var p=lbParseAny(x);if(p&&lbAddReq(p.title,p.target,p.notes,p.type))c2++});if(!c2){toast("Nothing to add");return}lbSave();lbS.view="";toast("Added "+c2+" requirement"+(c2===1?"":'s'))}
   else if(a==="csvprev"){var tx=document.getElementById("csvtxt").value,pr=lbCsvParse(tx);lbCsvOk=pr.ok;var pv=document.getElementById("csvprev");pv.innerHTML=(pr.ok.length||pr.bad?'<p class="small">'+pr.ok.length+' ready'+(pr.bad?', '+pr.bad+' row'+(pr.bad===1?"":"s")+' skipped (empty title, bad number or unknown type)':'')+'.</p>'+pr.ok.slice(0,8).map(function(x){return '<div class="small">'+esc(x.title)+' \u00b7 '+x.target+' \u00b7 '+x.type+'</div>'}).join("")+(pr.ok.length?'<button type="button" class="btn" data-lb="csvadd" style="width:100%;margin-top:6px">Import '+pr.ok.length+'</button>':''):'<p class="hint">Nothing to import.</p>');return}
@@ -7415,7 +7484,7 @@ document.addEventListener("click",function(e){
   else if(a==="print"){lbPrint();return}
   else if(a==="printcopy"){lbPrint(true);return}
   else if(a==="hand"){lbhShareUI();return}
-  else if((a==="up"||a==="dn")&&rq){var rs=lbReqs(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
+  else if((a==="up"||a==="dn")&&rq){var rs=rq.parent?lbKids(lg.id,rq.parent):lbTop(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
   lbRender();
 });
 function lbParseAny(line){
@@ -11321,7 +11390,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.155";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.156";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

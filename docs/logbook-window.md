@@ -89,3 +89,18 @@ The installed app (home-screen, `display: standalone`) cannot open the print
 dialog on iOS at all, so the logbook sheet also offers "Save a printable copy":
 the same page as a self-contained `.html` file that prints from any browser.
 The same file is saved automatically when `window.print` is missing or throws.
+
+## Sub-requirements (2.16.156)
+
+A requirement can hold other requirements. A case counted in a child rolls up:
+the parent's number is the sum of what is counted in its children plus any case
+tied straight to the parent, so one DT case reads DT 1/2 and Trauma 1/5. The
+parent's target is the sum of its children's; adding a child lifts the parent to
+fit, and when the two disagree the parent's page offers one tap to set it to the
+sum. A heading with children is a heading, not a countable row: the logbook
+progress counts the leaves, and a case can still be tied to the heading itself.
+Nesting is opt-in. A requirement with no children is exactly what it was:
+same row, same target, same counting, and the flat list renders unchanged.
+Children can be moved back to the top level, and deleting a heading moves its
+children up rather than deleting them. The print page and the handover file
+carry the nesting.
