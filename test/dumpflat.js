@@ -30,7 +30,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    const rows=[].slice.call(sh.querySelectorAll('.lbr[data-lb="rqopen"]')).map(r=>({text:r.innerText.replace(/\n/g,' | '),html:r.innerHTML}));
    const head=sh.querySelector('.sheethead')?sh.querySelector('.sheethead').innerText:'';
    const ring=sh.innerText.split('\n').slice(0,6).join(' | ');
-   return {rows:rows,head:head,ring:ring};
+   return {rows:rows,head:head,ring:ring,sheet:sh.innerText};
  });
  const before=await snap();
  let after=null;
@@ -42,7 +42,13 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    await click('[data-lb="back"]');await sleep(500);
    after=await snap();
  }
- fs.writeFileSync(OUT,JSON.stringify({ver:(await p.evaluate(()=>window.APPV||'')),before:before,after:after,errs:errs},null,1));
+  let setneed=null;
+ if(process.env.ADDSUB==="1"){
+   await click('[data-lb="rqopen"][data-r="rE0"]');
+   setneed=await p.evaluate(()=>{const b=document.querySelector('[data-lb="setneed"]');return b?b.innerText.trim():null});
+   await click('[data-lb="back"]');
+ }
+fs.writeFileSync(OUT,JSON.stringify({ver:(await p.evaluate(()=>window.APPV||'')),before:before,after:after,setneed:setneed,errs:errs},null,1));
  await p.screenshot({path:OUT.replace(/\.json$/,'')+'-'+process.env.TAG+'.png'});
  console.log('wrote',OUT,'appv',await p.evaluate(()=>window.APPV||''));
  await b.close();srv.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
