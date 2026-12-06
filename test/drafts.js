@@ -17,7 +17,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await p.reload({waitUntil:'domcontentloaded'});await sleep(800);
  const txt=async s=>p.evaluate(s=>{const e=document.querySelector(s);return e?e.innerText:''},s);
  // empty: no draft row
- await p.click('nav [data-tab="bk"]');await sleep(500);
+ await p.click('nav [data-tab="bk"]');await sleep(500);await p.evaluate(()=>{const d=document.querySelector('details[data-fold="drafts"]');if(d){d.open=true;d.dispatchEvent(new Event('toggle'))}});await sleep(300);
  let d=await txt('#draftlist');
  ck('S1 Settings lists no draft when nothing was written',/No drafts/.test(d),d);
  // write one draft, park it
@@ -25,7 +25,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await p.evaluate(()=>{const el=document.querySelector('[data-f="notes"]');el.focus();el.value='chest pain, rule out ACS';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
  await sleep(200);
  await p.click('nav [data-tab="lib"]');await sleep(600);
- await p.click('nav [data-tab="bk"]');await sleep(600);
+ await p.click('nav [data-tab="bk"]');await sleep(600);await p.evaluate(()=>{const d=document.querySelector('details[data-fold="drafts"]');if(d){d.open=true;d.dispatchEvent(new Event('toggle'))}});await sleep(300);
  d=await txt('#draftlist');
  ck('S2 Settings lists the parked draft with its text',/chest pain/.test(d),d);
  ck('S3 the entry carries a time',/6 Dec|Dec/.test(d),d);
@@ -37,7 +37,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  ck('S4 Open from Settings puts the text back in the form',opened&&formTxt==='chest pain, rule out ACS',formTxt);
  // discard from Settings
  await p.click('nav [data-tab="lib"]');await sleep(500);
- await p.click('nav [data-tab="bk"]');await sleep(600);
+ await p.click('nav [data-tab="bk"]');await sleep(600);await p.evaluate(()=>{const d=document.querySelector('details[data-fold="drafts"]');if(d){d.open=true;d.dispatchEvent(new Event('toggle'))}});await sleep(300);
  await p.evaluate(()=>{const b=document.querySelector('[data-dr="drop"]');if(b)b.click()});await sleep(400);
  const asked=await p.evaluate(()=>{const sh=document.getElementById('chsheet');return sh&&!sh.classList.contains('hide')?sh.innerText:''});
  ck('S5 Discard asks first',/Discard this draft/.test(asked),asked);

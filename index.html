@@ -6381,9 +6381,16 @@ var SETCSS='<style>'+
  '#v-bk .rowline:first-child{border-top:0}'+
  '#v-bk .rowline .t{min-width:0;font-size:14px;flex:1}'+'#v-bk .rowline .tt{display:block;white-space:normal;overflow-wrap:anywhere}'+
  '#v-bk .rowline .m{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:2px;white-space:normal}'+
- '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+'#v-bk .pill{display:inline-block;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);margin-left:6px;white-space:nowrap;vertical-align:1px}'+
+ '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+'#v-bk details.card>summary{display:flex;align-items:center;gap:8px;min-height:44px}'+'#v-bk details.card>summary h2{margin:0;flex:1;min-width:0}'+'#v-bk .cnt{font-size:12px;font-weight:700;color:var(--muted,#6B7280);background:var(--chip,#F1F3F4);border-radius:999px;padding:2px 8px;margin-right:6px}'+'#v-bk .clearwrap{margin-top:10px}'+'#v-bk .pill{display:inline-block;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);margin-left:6px;white-space:nowrap;vertical-align:1px}'+
  '</style>';
 function bkSec(t,inner){return '<div class="sec">'+esc(t)+'</div>'+inner}
+function foldState(){try{var o=JSON.parse(localStorage.getItem("wardlog.setFold")||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+function setFoldState(k,v){try{var o=foldState();o[k]=v;localStorage.setItem("wardlog.setFold",JSON.stringify(o))}catch(e){}}
+function setFold(k,title,count,body){
+  var o=foldState(),open=!!o[k];
+  return '<details class="card" data-fold="'+k+'"'+(open?" open":"")+'><summary><h2>'+esc(title)+'</h2>'+
+    '<span class="cnt" id="cnt-'+k+'">'+esc(count==null?"":count)+'</span></summary>'+body+'</details>';
+}
 function bkHelp(sum,body){return '<details class="help"><summary>'+esc(sum)+'</summary><p>'+body+'</p></details>'}
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
@@ -6404,18 +6411,21 @@ function renderBk(){
          '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
          '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
        '</div></div>'+
-     '<div class="card"><h2>Automatic safety copies</h2>'+
+     setFold("snaps","Automatic safety copies","", 
        '<p class="small muted">Made as you work. Not a backup file.</p>'+
        bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too, and Delete all clears every copy on this phone.")+
        '<div id="snaplist" class="small muted" style="margin-top:8px">Loading...</div>'+
        '<p class="small muted" id="persistline" style="margin-top:6px"></p>'+
-       '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button></div>'+
-     '<div class="card"><h2>Recently deleted</h2>'+
+       '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button>'+
+       '<div class="clearwrap"><button class="btn d mini" data-clear="snaps">Delete all safety copies</button></div>')+
+     setFold("trash","Recently deleted",String(SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length),
        '<p class="small muted">Kept 30 days, most recent 50.</p>'+
-       '<div id="triplist" class="small muted" style="margin-top:6px"></div></div>'+
-     '<div class="card"><h2>Drafts</h2>'+
+       '<div id="triplist" class="small muted" style="margin-top:6px"></div>'+
+       '<div class="clearwrap"><button class="btn d mini" data-clear="trash">Empty Recently deleted</button></div>')+
+     setFold("drafts","Drafts",String(draftRows().length),
        '<p class="small muted">Cases you started and did not save.</p>'+
-       '<div id="draftlist" class="small muted" style="margin-top:6px"></div></div>')+
+       '<div id="draftlist" class="small muted" style="margin-top:6px"></div>'+
+       '<div class="clearwrap"><button class="btn d mini" data-clear="drafts">Delete all drafts</button></div>'))+
    bkSec("Writing",
      '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin-top:8px">Coach: six steps. Full form: everything on one page.</p></div>')+
    bkSec("Security",
@@ -6426,7 +6436,39 @@ function renderBk(){
      '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
   fillSafety();
 }
+document.addEventListener("toggle",function(e){
+  var d=e.target;
+  if(d&&d.tagName==="DETAILS"&&d.dataset&&d.dataset.fold)setFoldState(d.dataset.fold,d.open);
+},true);
 document.addEventListener("click",function(e){
+  var cb=e.target.closest&&e.target.closest("[data-clear]");
+  if(cb){
+    var kind=cb.dataset.clear;
+    if(cb.dataset.armed!=="1"){
+      cb.dataset.armed="1";cb.dataset.label=cb.textContent;
+      cb.textContent="Tap again to delete";
+      clearTimeout(cb._t);
+      cb._t=setTimeout(function(){if(cb&&cb.isConnected){cb.dataset.armed="0";cb.textContent=cb.dataset.label}},5000);
+      return;
+    }
+    cb.dataset.armed="0";cb.textContent=cb.dataset.label||"Delete";
+    if(kind==="drafts"){
+      try{SAFE.clearDraft()}catch(x){}
+      try{localStorage.removeItem("wardlog.draftHist")}catch(x){}
+      try{draft=blank();ccq="";openGroup="";step=1;window._draftT=null}catch(x){}
+      try{if(tab==="add")renderAdd()}catch(x){}
+      toast("Drafts deleted");
+    }else if(kind==="snaps"){
+      try{meta.wipedAt=Date.now();writeJSON(META,meta)}catch(x){}
+      try{SAFE.clearSnaps().then(function(){try{renderBk()}catch(x){}})}catch(x){}
+      toast("Safety copies deleted");
+    }else if(kind==="trash"){
+      try{localStorage.removeItem("wardlog.trash")}catch(x){}
+      toast("Recently deleted emptied");
+    }
+    try{renderBk();draftNotice()}catch(x){}
+    return;
+  }
   var ib=e.target.closest&&e.target.closest("#impbtn");
   if(ib){var iw=document.getElementById("impwrap");if(iw)iw.classList.toggle("hide");return}
   var hb=e.target.closest&&e.target.closest('[data-xact="hoopen"]');
@@ -6466,6 +6508,7 @@ function fillSafety(){
     tl.innerHTML=tr.length?tr.map(function(x){return '<div class="rowline"><span class="t">'+esc(ccLabel(x.c)||x.c.dx||"Case")+(x.c.tag?' <span class="muted">'+esc(x.c.tag)+'</span>':'')+'<span class="m">deleted '+esc(fmtWhen(x.t))+'</span></span><button class="btn s mini" data-sact="untrash" data-id="'+esc(x.c.id)+'">Restore</button></div>'}).join(""):"Nothing deleted in the last 30 days."}
   SAFE.list().then(function(a){
     var el=$("#snaplist");if(!el)return;
+    var _c=document.getElementById("cnt-snaps");if(_c)_c.textContent=String(a.length);
     el.innerHTML=a.length?a.map(function(s){return '<div class="rowline"><span class="t">'+s.n+' case'+(s.n===1?"":"s")+'<span class="m">'+esc(fmtWhen(s.t))+' · '+esc(s.why)+'</span></span><button class="btn s mini" data-sact="snaprestore" data-t="'+s.t+'">Restore</button></div>'}).join(""):"No copies yet. One is made a few seconds after you save a case.";
   });
   try{fillDrafts()}catch(e){}
@@ -10982,7 +11025,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.144";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.145";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
