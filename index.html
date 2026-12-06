@@ -6359,7 +6359,7 @@ function renderBk(){
    '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin:6px 0 0">Coach walks you through six steps. Full form shows everything on one page.</p></div>'+
    '<div class="card"><h2>App version</h2><p class="small" style="margin:0 0 8px">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn" id="updnow" onclick="wlUpdateNow()">Update now</button><p class="small muted" style="margin:6px 0 0">Updates the app. Your cases are kept.</p></div>'+
    '<div class="card"><h2>Backup</h2>'+
-   '<p class="small muted" style="margin-top:0">Cases are stored only in this browser on this phone. Clearing browser data or changing phones erases them. Export a backup regularly.</p>'+
+   '<p class="small muted" style="margin-top:0">Cases are stored only in this browser on this phone. Clearing browser data or changing phones erases them. Export a backup regularly.</p>'+'<p class="small muted">A backup file holds your cases and logbooks, plus the draft in the form, Recently deleted, and your reading list and reading positions. Restoring it brings those back.</p>'+
    '<p class="small">Last backup: <b>'+esc(lb)+'</b></p>'+
    '<div class="stack">'+
      '<button class="btn" data-xact="exportpick">Export</button>'+'</div><div class="stack hide">'+
@@ -6373,8 +6373,8 @@ function renderBk(){
    '<p class="small muted" style="margin-top:0">Pick a backup file. Existing cases are kept; new ones are added.</p>'+
    '<input type="file" id="impfile" accept=".json,application/json"></div>'+
    '<div class="card"><h2>Receive a handover</h2><p class="small muted" style="margin-top:0">Paste a handover link to preview and add the case.</p><textarea id="ho-paste" placeholder="Paste the handover link" style="min-height:60px"></textarea><div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="hopaste">Preview case</button><button class="btn mini" data-xact="scan">Scan QR with camera</button></div></div>'+
-   '<div class="card"><h2>Automatic safety copies</h2><p class="small muted" style="margin-top:0">Safety copies are kept in the browser as you work. They are not a backup file: clearing browser data removes them too.</p><div id="snaplist" class="small muted">Loading...</div><p class="small muted" id="persistline"></p><button class="btn s mini hide" id="persistask" data-sact="askpersist">Ask the browser to keep my data</button></div>'+
-   '<div class="card"><h2>Recently deleted</h2><p class="hint" style="margin-top:0">Deleted cases stay here for 30 days and can be restored.</p><div id="triplist" class="small muted"></div></div>'+
+   '<div class="card"><h2>Automatic safety copies</h2><p class="small muted" style="margin-top:0">Safety copies are kept in the browser as you work. They are not a backup file: clearing browser data removes them too. Up to 12 automatic copies are kept, plus 10 you pin; older ones drop off.</p><div id="snaplist" class="small muted">Loading...</div><p class="small muted" id="persistline"></p><button class="btn s mini hide" id="persistask" data-sact="askpersist">Ask the browser to keep my data</button></div>'+
+   '<div class="card"><h2>Recently deleted</h2><p class="hint" style="margin-top:0">Deleted cases stay here for 30 days and can be restored. The list keeps the most recent 50; older ones drop off.</p><div id="triplist" class="small muted"></div></div>'+
    '<div class="card"><h2>Drafts</h2><p class="hint" style="margin-top:0">A draft is a case you started and have not saved. Opening one puts it back in the form. Discarding deletes its text.</p><div id="draftlist" class="small muted"></div></div>'+
    '<div class="card"><h2>Danger zone</h2><button class="btn d mini" data-act="wipe">Delete all cases</button></div>';
   fillSafety();
@@ -6584,7 +6584,16 @@ function toggleStatus(id){
   persist(); updateCount(); renderList();
 }
 function stamp(){return new Date().toISOString().slice(0,10)}
-function payload(){return JSON.stringify({app:"ward-log",version:2,exported:new Date().toISOString(),cases:cases,logbooks:LB.logbooks,lbreqs:LB.reqs},null,1)}
+function bkState(){
+  var o={},keys=["wardlog.lib.active","wardlog.savedf","wardlog.un.recent","wardlog.un.fav","wardlog.un.read","wardlog.un.pos","wardlog.un.lpos","wardlog.un.sort","wardlog.un.mine","wardlog.un.fs","wardlog.un.offnote","wardlog.un.kseen","wardlog.rx.star","wardlog.lb.recent","wardlog.mode","wardlog.glcard"];
+  keys.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}});
+  return o;
+}
+function payload(){
+  var d=null;try{if(SAFE.meaningful(draft))d={t:window._draftT||Date.now(),draft:draft}}catch(e){}
+  var tr=[];try{tr=SAFE.trash()}catch(e){}
+  return JSON.stringify({app:"ward-log",version:3,exported:new Date().toISOString(),cases:cases,logbooks:LB.logbooks,lbreqs:LB.reqs,draft:d,trash:tr,state:bkState()},null,1);
+}
 function markBackup(){meta.lastBackup=Date.now();writeJSON(META,meta)}
 
 /* ---------- one draft, one word, one notice ---------- */
@@ -6699,6 +6708,33 @@ function exportCSV(){
     return [c.date,c.tag,c.age,c.sex,c.setting,ccLabel(c),c.dx,c.role,c.status,c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),(c.fu||[]).map(function(f){return f.d+": "+f.t}).join(" | "),c.notes,durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sumText(c),c.sv||"",c.sn||"",c.rn||"",c.ln||""].map(csvCell).join(",")});
   download("yourlog-"+stamp()+".csv","﻿"+head.join(",")+"\r\n"+rows.join("\r\n"),"text/csv;charset=utf-8");
 }
+function impExtra(data){
+  var added=0;
+  try{
+    if(data.state&&typeof data.state==="object"){
+      Object.keys(data.state).forEach(function(k){
+        if(k.indexOf("wardlog.")!==0)return;
+        try{if(localStorage.getItem(k)===null)localStorage.setItem(k,data.state[k])}catch(e){}
+      });
+    }
+  }catch(e){}
+  try{
+    if(Array.isArray(data.trash)){
+      var have={};SAFE.trash().forEach(function(x){if(x&&x.c)have[x.c.id]=1});
+      data.trash.forEach(function(x){if(x&&x.c&&!have[x.c.id]){SAFE.toTrash(x.c);added++}});
+    }
+  }catch(e){}
+  var draftBack=false;
+  try{
+    if(data.draft&&data.draft.draft&&!SAFE.meaningful(draft)&&!draftEmpty(data.draft.draft)){
+      draft=Object.assign(blank(),data.draft.draft);try{plAlias(draft)}catch(x){}
+      window._draftT=data.draft.t||Date.now();try{localStorage.setItem("wardlog.draft",JSON.stringify({t:window._draftT,draft:draft}))}catch(e){}draftBack=true;
+    }
+  }catch(e){}
+  try{renderBk()}catch(e){}
+  try{draftNotice()}catch(e){}
+  toast(draftBack?"Backup restored, including your unsaved draft":(added?"Backup restored, including "+added+" deleted case"+(added===1?"":"s"):"Nothing new in that file"));
+}
 function importFile(file){
   var r=new FileReader();
   r.onload=function(){
@@ -6714,7 +6750,10 @@ function importFile(file){
         if((c.updated||0)>(cases[idx[c.id]].updated||0)){plan.push({c:c,u:idx[c.id]});nUpd++}else nSame++;
       }else{plan.push({c:c});nNew++}
     });
-    if(!nNew&&!nUpd){if(lbn){toast("Logbooks merged");renderBk();renderLog();return}toast(nBad&&!nSame?"No usable cases in that file":"Nothing new to add");return}
+    var hasExtra=!Array.isArray(data)&&(data&&(data.draft||data.trash||data.state));
+    if(!nNew&&!nUpd){if(lbn){toast("Logbooks merged");renderBk();renderLog();return}
+      if(hasExtra){impExtra(data);return}
+      toast(nBad&&!nSame?"No usable cases in that file":"Nothing new to add");return}
     var msg="Backup file: "+arr.length+" cases.\n"+nNew+" new, "+nUpd+" newer than yours, "+nSame+" already here"+(nBad?", "+nBad+" unreadable":"")+".\nAdd the new ones and replace the newer ones? Your current list is saved first.";
     appChoice("Import backup",msg.replace(/\n/g," "),["Import","Cancel"],function(i){if(i===0)impGo()});return;
     function impGo(){SAFE.snap("before import",true,true).then(function(){
@@ -6727,6 +6766,7 @@ function importFile(file){
       });
       persist(); updateCount(); renderBk();
       toast("Imported "+nNew+" new, "+nUpd+" updated"+(lbn?", logbooks merged":""));renderLog();
+      if(hasExtra){try{impExtra(data)}catch(e){}}
     })}
   };
   r.readAsText(file);
@@ -10861,7 +10901,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.138";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.139";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

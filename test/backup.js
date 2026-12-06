@@ -1,0 +1,53 @@
+const puppeteer=require('puppeteer-core');const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT='/tmp/yl';const MIME={'.html':'text/html','.js':'text/javascript','.png':'image/png'};
+const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
+ fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end('x');return}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+let pass=0,fail=0;const ck=(n,ok,i)=>{console.log((ok?'PASS ':'FAIL ')+n+(i!==undefined?'  ['+String(i).slice(0,170)+']':''));ok?pass++:fail++};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const DL='/tmp/dl-bk';
+const C1={id:'c1',tag:'B12',notes:'deleted one',dx:'pneumonia',date:'2026-12-01',created:1,status:'Open'};
+const C2={id:'c2',tag:'B13',notes:'case that stays',dx:'asthma',date:'2026-12-02',created:2,status:'Open'};
+(async()=>{await new Promise(r=>srv.listen(8134,r));
+ fs.rmSync(DL,{recursive:true,force:true});fs.mkdirSync(DL,{recursive:true});
+ const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage'],defaultViewport:{width:360,height:800}});
+ const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+ const cdp=await p.target().createCDPSession();
+ await cdp.send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:DL});
+ const base='http://localhost:8134/index.html';
+ await p.goto(base,{waitUntil:'domcontentloaded'});
+ await p.evaluate((c1,c2)=>{localStorage.clear();
+   localStorage.setItem('wardlog.mode','form');
+   localStorage.setItem('wardlog.v1',JSON.stringify([c2]));
+   localStorage.setItem('wardlog.trash',JSON.stringify([{t:Date.now(),c:c1}]));
+   localStorage.setItem('wardlog.un.pos','{"rx1":3}');
+   localStorage.setItem('wardlog.draft',JSON.stringify({t:Date.now(),draft:{id:'',tasks:[],date:'2026-12-05',tag:'',tags:'',age:'',sex:'',setting:'Ward',cc:'',ccOther:'',chk:[],qa:{},hs:{},cu:{},pcs:{},dn:'',du:'Days',pm:{},ps:{},meds:'',fh:'',fht:'',pl:'',pi:'',v:{},vn:false,ru:'mg/dL',plan:[],pdone:[],fu:[],outcome:'',dx:'',role:'',status:'Open',notes:'unsaved draft text',sc:[],ddx:['','',''],fdx:'',lp:'',rd:[],alt:{}}}));
+ },C1,C2);
+ await p.reload({waitUntil:'domcontentloaded'});await sleep(1000);
+ // export through Settings > Export picker > Backup file (JSON)
+ await p.click('nav [data-tab="bk"]');await sleep(800);
+ await p.evaluate(()=>{const b=document.querySelector('[data-xact="exportpick"]');if(b)b.click()});await sleep(600);
+ const picked=await p.evaluate(()=>{const sh=document.getElementById('chsheet');if(!sh||sh.classList.contains('hide'))return 'no sheet';const b=sh.querySelector('[data-ch="0"]');if(!b)return 'no button';b.click();return 'clicked'});
+ await sleep(2000);
+ const files=fs.readdirSync(DL).filter(f=>/\.json$/.test(f));
+ ck('B0 the export picker writes a backup file',picked==='clicked'&&files.length===1,picked+' files='+files.join(','));
+ let o={};const bkPath=path.join(DL,files[0]||'none.json');
+ if(files.length){o=JSON.parse(fs.readFileSync(bkPath,'utf8'))}
+ ck('B1 the backup holds the unsaved draft',!!(o.draft&&o.draft.draft&&/unsaved draft/.test(o.draft.draft.notes||'')),JSON.stringify(o.draft&&o.draft.draft&&o.draft.draft.notes));
+ ck('B2 the backup holds Recently deleted',Array.isArray(o.trash)&&o.trash.length===1,'len='+((o.trash||[]).length));
+ ck('B3 the backup holds reading state',!!(o.state&&o.state['wardlog.un.pos']),JSON.stringify(o.state&&o.state['wardlog.un.pos']));
+ ck('B3b the backup holds the cases',Array.isArray(o.cases)&&o.cases.length===1,'len='+((o.cases||[]).length));
+ // import into a clean profile
+ await p.evaluate(()=>{localStorage.clear();localStorage.setItem('wardlog.mode','form')});
+ await p.reload({waitUntil:'domcontentloaded'});await sleep(900);
+ await p.click('nav [data-tab="bk"]');await sleep(800);
+ const inp=await p.$('#impfile');await inp.uploadFile(bkPath);await sleep(1500);
+ const grab=()=>p.evaluate(()=>({draft:localStorage.getItem('wardlog.draft'),trash:localStorage.getItem('wardlog.trash'),pos:localStorage.getItem('wardlog.un.pos'),cases:(JSON.parse(localStorage.getItem('wardlog.v1')||'[]')).length}));
+ let after=await grab();
+ if(after.cases===0){await p.evaluate(()=>{const sh=document.getElementById('chsheet');if(sh&&!sh.classList.contains('hide')){const b=sh.querySelector('[data-ch="0"]');if(b)b.click()}});await sleep(1800);after=await grab()}
+ ck('B4 importing restores the cases',after.cases>=1,'cases='+after.cases);
+ ck('B5 importing restores the draft',!!after.draft&&/unsaved draft/.test(after.draft),after.draft&&after.draft.slice(0,60));
+ ck('B6 importing restores Recently deleted',!!after.trash&&/deleted one/.test(after.trash),(after.trash||'').slice(0,60));
+ ck('B7 importing keeps reading state that was missing',after.pos==='{"rx1":3}',after.pos);
+ ck('Z no page errors',errs.length===0,errs.slice(0,2).join(' | '));
+ console.log(pass+'/'+(pass+fail)+' checks passed');
+ await b.close();srv.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

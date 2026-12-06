@@ -1,0 +1,15 @@
+const puppeteer=require('puppeteer-core');const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT='/tmp/yl';const MIME={'.html':'text/html','.js':'text/javascript','.png':'image/png'};
+const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
+ fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end('x');return}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(r=>srv.listen(8131,r));
+ const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage'],defaultViewport:{width:360,height:800}});
+ const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+ p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text().slice(0,120))});
+ await p.goto('http://localhost:8131/index.html',{waitUntil:'domcontentloaded'});
+ await p.evaluate(()=>{localStorage.clear();localStorage.setItem('wardlog.mode','form')});
+ await p.reload({waitUntil:'domcontentloaded'});await new Promise(r=>setTimeout(r,900));
+ await p.click('nav [data-tab="bk"]');await new Promise(r=>setTimeout(r,900));
+ console.log('errs',errs.slice(0,3));
+ console.log(await p.evaluate(()=>({xacts:[].slice.call(document.querySelectorAll('[data-xact]')).map(x=>x.dataset.xact).join(','),bk:(document.getElementById('v-bk')||{}).innerText? 'has text':'empty',body:document.body.innerText.slice(0,120)})));
+ await b.close();srv.close();process.exit(0)})();
