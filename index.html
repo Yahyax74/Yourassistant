@@ -7265,7 +7265,7 @@ function lbAddView(l){
      '<label class="lbf">What counts (optional)<textarea id="nro" rows="2" placeholder="Ischaemic chest pain worked up in the ED"></textarea></label>'+
      '<button type="button" class="btn" data-lb="addone" style="width:100%;margin-top:10px">Add</button></div>';
   }
-  return h+'<p class="hint">'+(par?(n?par.title+' has '+n+' sub-requirement'+(n===1?"":"s")+'. ':'')+'Its own number is the sum of theirs.':(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.')+'</p>';
+  return h+'<p class="hint">'+(par?(n?par.title+' has '+n+' sub-requirement'+(n===1?"":"s")+'. ':'')+'Sub-requirements add to its number.':(n?'This logbook has '+n+' requirement'+(n===1?"":"s")+'. ':'')+'The list is yours, not an official one.')+'</p>';
 }
 function lbTieView(l){
   var n=cases.filter(function(c){return (c.lbk||[]).some(function(k){return k.l===l.id&&!k.r})}).length;
@@ -7375,7 +7375,7 @@ function lbhBuild(l,sel){
   if(l.place)o.place=l.place;if(l.start)o.start=l.start;if(l.end)o.end=l.end;
   var tidx={},ri=0;
   o.reqs=lbTree(l.id).map(function(x0){
-    var r=x0.r,x=lbReqStat(r),q={t:r.title,n:x.t,d:x.n};if(r.min)q.m=r.min;
+    var r=x0.r,x=lbReqStat(r),q={t:r.title,n:x.t,d:x.n};if(r.min)q.m=r.min;if(x.direct)q.x=x.direct;
     if(x0.d===1&&tidx[r.parent]!==undefined)q.p=tidx[r.parent];else tidx[r.id]=ri++;
     if(sel.cases){q.c=lbLinked(l.id,r.id).map(function(c){
       if(idx[c.id]===undefined){idx[c.id]=cs.length;var e={s:lbhSummary(c)};
@@ -7424,7 +7424,7 @@ function lbhClean(o){
   function S(x,n){return typeof x==="string"?x.slice(0,n):""}
   var r={name:S(o.name,80)||"Logbook",place:S(o.place,120),start:/^\d{4}-\d{2}-\d{2}$/.test(o.start)?o.start:"",end:/^\d{4}-\d{2}-\d{2}$/.test(o.end)?o.end:"",inc:(Array.isArray(o.inc)?o.inc:[]).slice(0,20).map(function(x){return S(x,60)})};
   r.cases=(Array.isArray(o.cases)?o.cases:[]).slice(0,500).map(function(e){e=e||{};return {s:S(e.s,300),d:/^\d{4}-\d{2}-\d{2}$/.test(e.d)?e.d:"",g:S(e.g,40),r:ROLES.indexOf(e.r)>=0?e.r:"",v:LEVELS.indexOf(e.v)>=0?e.v:"",p:S(e.p,80),w:S(e.w,120),k:S(e.k,500)}});
-  r.reqs=o.reqs.slice(0,200).map(function(q,qi){q=q||{};var o2={t:S(q.t,120),n:Math.max(1,Math.min(999,parseInt(q.n,10)||1)),d:Math.max(0,Math.min(9999,parseInt(q.d,10)||0)),m:LEVELS.indexOf(q.m)>=0?q.m:"",c:(Array.isArray(q.c)?q.c:[]).filter(function(i){return Number.isInteger(i)&&i>=0&&i<r.cases.length}).slice(0,500)};if(Number.isInteger(q.p)&&q.p>=0&&q.p<qi)o2.p=q.p;return o2});
+  r.reqs=o.reqs.slice(0,200).map(function(q,qi){q=q||{};var o2={t:S(q.t,120),n:Math.max(1,Math.min(999,parseInt(q.n,10)||1)),d:Math.max(0,Math.min(9999,parseInt(q.d,10)||0)),m:LEVELS.indexOf(q.m)>=0?q.m:"",c:(Array.isArray(q.c)?q.c:[]).filter(function(i){return Number.isInteger(i)&&i>=0&&i<r.cases.length}).slice(0,500)};if(Number.isInteger(q.p)&&q.p>=0&&q.p<qi)o2.p=q.p;if(Number.isInteger(q.x)&&q.x>0&&q.x<=999)o2.x=q.x;return o2});
   return r;
 }
 function lbhCaseHTML(e,hasMeta){
@@ -7434,6 +7434,7 @@ function lbhCaseHTML(e,hasMeta){
 function lbhView(o){
   var isp={};o.reqs.forEach(function(q,i){if(Number.isInteger(q.p))isp[q.p]=1});
   var done=0,units=0,sumD=0,sumT=0;o.reqs.forEach(function(q,i){if(isp[i])return;units++;if(q.d>=q.n)done++;sumD+=Math.min(q.d,q.n);sumT+=q.n});
+  o.reqs.forEach(function(q,i){if(!isp[i])return;var kid=0;o.reqs.forEach(function(x){if(x.p===i)kid+=x.d});sumD+=(Number.isInteger(q.x)?q.x:Math.max(0,q.d-kid))});
   var h='<div class="sheethead"><b>Logbook from a trainee</b><button class="btn mini" data-xact="hocancel">Close</button></div><div class="sheetbody">'+
    '<div class="card"><h2>'+esc(o.name)+'</h2>'+(o.place||o.start||o.end?'<p class="small muted" style="margin:0">'+esc([o.place,(o.start||o.end)?(o.start||"…")+" to "+(o.end||"…"):""].filter(Boolean).join(" · "))+'</p>':'')+
    lbBar(done,units)+'<b>'+done+' of '+units+' requirement'+(units===1?"":"s")+' done</b><p class="small muted" style="margin:4px 0 0">'+sumD+' of '+sumT+' case'+(sumT===1?"":"s")+' counted</p><p class="hint">Read-only view. Nothing is saved on this phone.</p>'+
@@ -11447,7 +11448,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.161";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.162";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
