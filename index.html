@@ -3906,6 +3906,7 @@ var HO_GROUPS=[
  ["tag","Bed / code"],["date","Date"],["basics","Age, sex and setting"],["cc","Chief complaint and duration"],
  ["hist","History answers, past history, drugs"],["labs","Previous labs and imaging"],["vit","Vitals"],["exam","Examination"],
  ["red","Red flags"],["dx","Differential and diagnosis"],["plan","Plan / orders"],["fu","Follow-up updates"],
+ ["res","Results (waiting and back)"],
  ["tasks","Tasks and reminders"],["lp","Learning point and reading list"],["notes","My notes"]];
 function hoHistKey(k){return /Q\d+_\d+$/.test(k)||!!CPHK[k]}
 function hoExamKey(k){return /X(I|P|A|Pe|S)\d+$/.test(k)||!!CPEK[k]}
@@ -3933,7 +3934,8 @@ function hoBuild(c,sel,note){
   if(on("dx")){put("dx",c.dx);put("fdx",c.fdx);put("ddx",(c.ddx||[]).filter(Boolean));put("status",c.status);put("outcome",c.outcome)}
   if(on("plan")){put("plan",c.plan);put("pcs",c.pcs)}
   if(on("fu"))put("fu",(c.fu||[]).map(function(f){return {d:f.d,t:f.t}}));
-  if(on("tasks"))put("tasks",(c.tasks||[]).map(function(t){var o={t:t.t,due:t.due,done:!!t.done};if(isRes(t)){o.k="res";o.o=t.o||"";o.val=t.val||"";o.rn=t.rn||"";o.rd=t.rd||""}return o}));
+  if(on("tasks"))put("tasks",(c.tasks||[]).filter(function(t){return !isRes(t)}).map(function(t){return {t:t.t,due:t.due,done:!!t.done}}));
+  if(on("res")){var _rr=(c.tasks||[]).filter(isRes).map(function(t){return {t:t.t,due:t.due,done:!!t.done,k:"res",o:t.o||"",val:t.val||"",rn:t.rn||"",rd:t.rd||""}});if(_rr.length)o.tasks=(o.tasks||[]).concat(_rr)}
   if(on("lp")){put("lp",c.lp);put("rd",(c.rd||[]).map(function(r){return {t:r.t,done:!!r.done}}))}
   if(on("notes"))put("notes",c.notes);
   HO_GROUPS.forEach(function(g){if(on(g[0]))o.inc.push(g[1])});
@@ -4024,7 +4026,7 @@ function hoHas(g){
     case "exam":return Object.keys(hoPick(c.qa,hoExamKey)).length>0||Object.keys(hoPick(c.cu,function(k){return /^X/.test(k)})).length>0;
     case "red":return (c.chk||[]).length>0||Object.keys((c.cu||{}).R||{}).length>0;
     case "dx":return !!(c.dx||c.fdx||(c.ddx||[]).some(Boolean));case "plan":return (c.plan||[]).length>0;
-    case "fu":return (c.fu||[]).length>0;case "tasks":return (c.tasks||[]).length>0;case "lp":return !!(c.lp||(c.rd||[]).length);case "notes":return !!c.notes;
+    case "fu":return (c.fu||[]).length>0;case "res":return (c.tasks||[]).some(isRes);case "tasks":return (c.tasks||[]).some(function(t){return !isRes(t)});case "lp":return !!(c.lp||(c.rd||[]).length);case "notes":return !!c.notes;
   }
   return false;
 }
@@ -6706,6 +6708,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.169",n:["A handover now carries a test that is still waiting for its result, and one that has come back, in its own section that is ticked by default. Before, results travelled only when Tasks and reminders was ticked, and that box is off by default, so a case could arrive without the test that is still out.","Tasks and reminders works as before for plain tasks."]},
  {v:"2.16.168",n:["Pending results: mark a planned test as waiting for a result and it waits on Today until it comes back. Tap it, type the value and an optional note, and the case follow-up gets a line.","The printed logbook gains a Waiting on column only when something is waiting, and the spreadsheet gains two columns at the end.","A case can be closed with results still out; its row shows how many are waiting."]},
  {v:"2.16.167",n:["The case summary button no longer floats over the case form on a tablet or a wide window. It was already hidden on a phone; now it is hidden at every width."]},
  {v:"2.16.166",n:["Jump to a section: a button at the top of the case form lists the form\u2019s own sections, and tapping one takes you straight there.","A long case now keeps a small header in view with the bed or code and the complaint, and a Back to top button."]},
@@ -11795,7 +11798,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.168";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.169";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
