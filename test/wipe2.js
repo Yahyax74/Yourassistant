@@ -32,7 +32,7 @@ const wipe=async p=>{await js(p,'nav [data-tab="bk"]');await sleep(700);await js
  /* the confirm names the copy before it happens */
  await js(p,'[data-act="wipe"]');await sleep(400);
  const body=await p.evaluate(()=>document.getElementById('fsheet').innerText);
- ck('W1 the confirm names where the full copy goes and that safety copies are deleted',/saves one full copy of every case in Settings > Automatic safety copies/i.test(body)&&/automatic safety copies made from them/i.test(body),body.replace(/\n/g,' | ').slice(0,240));
+ ck('W1 the confirm names both copies and says the safety copies go too',/saves one full copy of every case in Settings > Automatic safety copies/i.test(body)&&/downloads a backup file/i.test(body)&&/automatic safety copies made from them/i.test(body),body.replace(/\n/g,' | ').slice(0,260));
  await js(p,'#fscn');await sleep(300);
 
  /* 60 cases, more than Recently deleted can hold */
@@ -67,6 +67,30 @@ const wipe=async p=>{await js(p,'nav [data-tab="bk"]');await sleep(700);await js
  const kept=await p2.evaluate(()=>JSON.parse(localStorage.getItem('wardlog.v1')||'[]').length);
  const t2=await p2.evaluate(()=>document.getElementById('toast').textContent);
  ck('W9 a failed full copy refuses the delete',kept===5&&/nothing was deleted/i.test(t2),'cases='+kept+' toast='+t2);
+
+ /* the file download is additive: if the browser blocks it, the wipe still runs on the verified store copy */
+ const p4=await b.newPage();p4.on('pageerror',e=>errs.push(String(e)));
+ await p4.goto('http://localhost:8172/index.html',{waitUntil:'domcontentloaded'});
+ await p4.evaluate(n=>{localStorage.clear();localStorage.setItem('wardlog.mode','form');localStorage.setItem('wardlog.v1',JSON.stringify(n))},mk(3));
+ await p4.reload({waitUntil:'domcontentloaded'});await sleep(900);
+ await p4.evaluate(()=>{URL.createObjectURL=function(){throw new Error('downloads blocked')}});
+ await wipe(p4);
+ const gone=await p4.evaluate(()=>JSON.parse(localStorage.getItem('wardlog.v1')||'[]').length);
+ const sn4=await snaps(p4);
+ ck('W10 a blocked file download does not stop the wipe',gone===0&&sn4.filter(x=>/before Delete all/i.test(x.why||'')).length===1,'cases='+gone+' snaps='+JSON.stringify(sn4));
+
+ /* the file copy really lands, with every case in it */
+ const p5=await b.newPage();p5.on('pageerror',e=>errs.push(String(e)));
+ const cl=await p5.target().createCDPSession();
+ try{await cl.send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:'/tmp/yl/dl'})}catch(e){await cl.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:'/tmp/yl/dl'})}
+ fs.mkdirSync('/tmp/yl/dl',{recursive:true});fs.readdirSync('/tmp/yl/dl').forEach(f=>fs.unlinkSync('/tmp/yl/dl/'+f));
+ await p5.goto('http://localhost:8172/index.html',{waitUntil:'domcontentloaded'});
+ await p5.evaluate(n=>{localStorage.clear();localStorage.setItem('wardlog.mode','form');localStorage.setItem('wardlog.v1',JSON.stringify(n))},mk(3));
+ await p5.reload({waitUntil:'domcontentloaded'});await sleep(900);
+ await wipe(p5);await sleep(1200);
+ const files=fs.readdirSync('/tmp/yl/dl');
+ let inFile=null;try{inFile=JSON.parse(fs.readFileSync('/tmp/yl/dl/'+files[0],'utf8')).cases.length}catch(e){}
+ ck('W11 the backup file lands with every case in it',files.length===1&&/^yourlog-before-delete-all-.*\.json$/.test(files[0])&&inFile===3,files.join(',')+' cases='+inFile);
 
  ck('Z no page errors',errs.length===0,errs.slice(0,2).join(' | '));
  console.log(pass+'/'+(pass+fail)+' checks passed');

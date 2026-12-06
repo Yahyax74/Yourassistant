@@ -7317,10 +7317,12 @@ document.addEventListener("click",function(e){
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
   else if(act==="wipe"){
-    appField({title:"Delete all cases?",body:"This deletes every case on this phone, and the automatic safety copies made from them. Before it deletes anything it saves one full copy of every case in Settings > Automatic safety copies, so there is always a way back. Recently deleted keeps the newest 50 for 30 days.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){
+    appField({title:"Delete all cases?",body:"This deletes every case on this phone, and the automatic safety copies made from them. Before it deletes anything it saves one full copy of every case in Settings > Automatic safety copies, and downloads a backup file, so there is always a way back. Recently deleted keeps the newest 50 for 30 days.",label:"Type DELETE to confirm",ok:"Delete all",need:"DELETE"},function(){
       var n=cases.length,pre=n?JSON.stringify(cases):"";
       (pre?SAFE.snapPre("before Delete all",pre,n):Promise.resolve(0)).then(function(kept){
         if(pre&&!kept){toast("Could not save the full copy, so nothing was deleted");return}
+        /* a second copy outside the app. It never decides anything: the store copy above is the gate. */
+        try{download("yourlog-before-delete-all-"+stamp()+".json",payload(),"application/json")}catch(e){}
         cases.slice().forEach(function(c){try{SAFE.toTrash(c)}catch(e){}});
         cases=[];
         try{meta.wipedAt=Date.now();writeJSON(META,meta)}catch(e){}
@@ -10977,8 +10979,12 @@ function cxlSumLine(c){var s=calcScore(c);if(s===null)return "";var f=calcFmt(c,
 var LK=(function(){try{return JSON.parse(localStorage.getItem("wardlog.lock")||"null")}catch(e){return null}})();
 function lkOn(){return !!(LK&&LK.on&&(LK.h||LK.pin))}
 function lkSave(){try{localStorage.setItem("wardlog.lock",JSON.stringify(LK))}catch(e){}}
-function lkHash(v){
-  var s="yl-lock:"+String(v||"");
+function lkSalt(){
+  try{if(window.crypto&&crypto.getRandomValues){var a=new Uint8Array(16);crypto.getRandomValues(a);var o="";for(var i=0;i<a.length;i++)o+=(a[i]<16?"0":"")+a[i].toString(16);return o}}catch(e){}
+  return Date.now().toString(16)+Math.floor(Math.random()*1e9).toString(36);
+}
+function lkHash(v,salt){
+  var s=salt?("yl-lock2:"+salt+":"+String(v||"")):("yl-lock:"+String(v||""));
   try{
     if(window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.TextEncoder){
       return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(h){
@@ -10989,14 +10995,14 @@ function lkHash(v){
   }catch(e){}
   var h1=5381,h2=52711,i;
   for(i=0;i<s.length;i++){h1=((h1*33)^s.charCodeAt(i))>>>0;h2=((h2*31)+s.charCodeAt(i)*7)>>>0}
-  return Promise.resolve("w"+h1.toString(16)+"-"+h2.toString(16)+"-"+s.length.toString(16));
+  return Promise.resolve((salt?"w2":"w")+h1.toString(16)+"-"+h2.toString(16)+"-"+s.length.toString(16));
 }
 function lkSame(a,b){
   if(!a||!b||a.length!==b.length)return false;
   var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
   return d===0;
 }
-function lkSetPin(v){return lkHash(v).then(function(h){LK={on:true,h:h,v:1};lkSave();return h})}
+function lkSetPin(v){var salt=lkSalt();return lkHash(v,salt).then(function(h){LK={on:true,h:h,s:salt,v:2};lkSave();return h})}
 function lkMigrate(){if(LK&&LK.on&&LK.pin&&!LK.h)lkSetPin(String(LK.pin)).catch(function(){})}
 function lkWipe(){
   var ks=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("wardlog.")===0||k==="yl.inst"))ks.push(k)}}catch(e){}
@@ -11024,7 +11030,7 @@ function lkTry(){
   function good(){var d=document.getElementById("lkshade");if(d)d.classList.add("hide");lkInert(false);document.body.classList.remove("lkon");document.body.style.overflow="";if(e)e.textContent="";lkResetIdle()}
   function bad(){if(e)e.textContent="That PIN is not right.";i.value="";i.focus()}
   var v=i.value;
-  if(LK&&LK.h){lkHash(v).then(function(h){if(lkSame(h,LK.h))good();else bad()});return}
+  if(LK&&LK.h){lkHash(v,LK.s).then(function(h){if(lkSame(h,LK.h)){good();if(!LK.s)lkSetPin(v).catch(function(){})}else bad()});return}
   if(LK&&LK.pin){if(String(v)===String(LK.pin)){good();lkSetPin(v)}else bad();return}
   bad();
 }
@@ -11060,7 +11066,7 @@ document.addEventListener("click",function(e){
       lkSetPin(nv).then(function(){toast("PIN changed");renderBk()});
     }
     var ov=o?String(o.value):"";
-    if(LK&&LK.h)lkHash(ov).then(function(h){lkChk(lkSame(h,LK.h))});
+    if(LK&&LK.h)lkHash(ov,LK.s).then(function(h){lkChk(lkSame(h,LK.h))});
     else lkChk(!!(LK&&LK.pin&&ov===String(LK.pin)))}
 });
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){lkResetIdle()},{passive:true})});
@@ -11072,7 +11078,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.149";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.150";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
