@@ -3546,7 +3546,8 @@ function renderToday0(){
     '<div class="big">'+(over.length+now.length?(over.length+now.length)+" task"+(over.length+now.length===1?" needs":"s need")+" you today":(cases.length?"Nothing urgent today":"Welcome. Log your first case"))+'</div>'+
     '<div class="stats"><div><b>'+open.length+'</b><span>open cases</span></div><div><b>'+(over.length+now.length)+'</b><span>tasks due</span></div><div><b>'+reads.length+'</b><span>to read</span></div></div>'+
     '<button class="btn light" data-xact="newcase">+ Start a new case</button><button class="btn light" data-xact="scan" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Scan a handover QR</button><button class="btn light" data-calc="openlist" style="margin-top:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">Calculators</button></div>';
-  if(cases.length&&backupStale())h+='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)"><h2 style="color:var(--warn)">Back up your cases</h2><div class="small" style="margin-bottom:8px">'+(meta.lastBackup?'Your last backup was more than a week ago.':'You have not saved a backup file yet.')+' Cases live only on this phone.</div><button class="btn mini" data-tab-go="bk">Open Backup</button></div>';
+  h+=wnCard();
+  if(cases.length&&backupStale())h+='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)"><h2 style="color:var(--warn)">Back up your cases</h2><div class="small" style="margin-bottom:8px">'+(meta.lastBackup?'Your last backup was more than a week ago.':'You have not saved a backup file yet.')+' Cases live only on this phone.</div>'+(bkShareOK()?'<button class="btn mini" data-act="share-json">Share backup</button><button class="btn s mini" data-tab-go="bk" style="margin-top:6px">Open Backup</button>':'<button class="btn mini" data-tab-go="bk">Open Backup</button>')+'</div>';
   if(over.length||now.length)h+='<div class="card"><h2>Due now</h2>'+list(over,"over",function(x){return "Overdue "+Math.abs(daysBetween(td,x.t.due))+"d"})+list(now,"now",function(){return "Today"})+'</div>';
   if(soon.length)h+='<div class="card"><h2>Coming up (7 days)</h2>'+list(soon.sort(function(a,b){return a.t.due<b.t.due?-1:1}),"soon",function(x){return fmtDate(x.t.due)})+'</div>';
   h+='<div class="card"><h2>Open cases</h2>'+(open.length?open.sort(function(a,b){return a.date<b.date?-1:1}).map(function(c){
@@ -3709,7 +3710,10 @@ document.addEventListener("click",function(e){
   else if(a==="tnclose"){closeSheet();renderTasks()}
   else if(a==="mode"){closeSheet();coach=!coach;try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}coachApply();window.scrollTo(0,0)}
   else if(a==="setmode"){coach=b.dataset.v==="coach";try{localStorage.setItem("wardlog.mode",coach?"coach":"form")}catch(x){}renderBk()}
-  else if(a==="exportpick"){appChoice("Export","Choose a format.",["Backup file (JSON)","Text (.md)","Spreadsheet (CSV)","Logbook table (print / PDF)","Portfolio for sign-off (print / PDF)","Copy backup as text","Copy portfolio as text","Cancel"],function(i){var m=["exp-json","md","exp-csv","print","printport","copy-json","copyport"][i];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else if(m==="printport"||m==="copyport")t.dataset.xact=m;else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
+  else if(a==="exportpick"){var _op=[["Backup file (JSON)","exp-json"]];if(bkShareOK())_op.push(["Share backup file","share-json"]);_op=_op.concat([["Text (.md)","md"],["Spreadsheet (CSV)","exp-csv"],["Logbook table (print / PDF)","print"],["Portfolio for sign-off (print / PDF)","printport"],["Copy backup as text","copy-json"],["Copy portfolio as text","copyport"]]);appChoice("Export","Choose a format.",_op.map(function(x){return x[0]}).concat(["Cancel"]),function(i){var m=_op[i]&&_op[i][1];if(!m)return;var t=document.createElement("button");t.style.display="none";if(m==="md")t.dataset.xact="exportmd";else if(m==="print")t.dataset.xact="printlog";else if(m==="printport"||m==="copyport")t.dataset.xact=m;else t.dataset.act=m;document.body.appendChild(t);t.click();t.remove()})}
+  else if(a==="wnopen"){wnMark();wnSheet()}
+  else if(a==="wnclose"){hoClose()}
+  else if(a==="wndismiss"){wnMark();try{renderToday()}catch(e){}}
   else if(a==="instno"){try{localStorage.setItem("yl.inst","1")}catch(x){}var ic=document.getElementById("instcard");if(ic)ic.remove()}
   else if(a==="clearsearch"){q="";filter="All";lbF="";renderCases()}
   else if(a==="newcase"){newCaseStart()}
@@ -6520,6 +6524,37 @@ function wipeAllCases(){
   try{hideNotice()}catch(e){}
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
+var WN=[
+ {v:"2.16.163",n:["Backup: Share backup sends the same backup file to Messages, Mail or Drive, wherever your phone can share files. The download is still there.","Settings > About now has a What's new list, so you can read what changed in each version."]},
+ {v:"2.16.162",n:["Logbook handover: the copy your supervisor opens counts a case logged straight on a heading, so its case total matches your own sheet."]},
+ {v:"2.16.161",n:["The logbook your supervisor opens shows the same summary figures as your own."]},
+ {v:"2.16.160",n:["The case summary no longer floats over Settings, a sheet, or the case form."]},
+ {v:"2.16.159",n:["Requirement totals stay right when you add, edit or delete one.","Handover counts and print indents match the app.","Cancelling a restore writes nothing.","A case with no requirement stays visible.","Printing still works when the browser blocks the dialog."]},
+ {v:"2.16.157",n:["A case counted straight on a heading stays in the logbook total when the heading gains a sub-requirement."]},
+ {v:"2.16.156",n:["Requirements can hold sub-requirements, and a case logged in one counts toward the heading too."]},
+ {v:"2.16.155",n:["Print / save as PDF opens on the tap, and saves a copy when the browser blocks printing."]},
+ {v:"2.16.154",n:["Add cases searches by case code, complaint or diagnosis, and opens on every case you have logged."]},
+ {v:"2.16.153",n:["The logbook is a list you read, with a separate page for changes."]},
+ {v:"2.16.151",n:["Delete all takes two taps and moves every case to Recently deleted."]},
+ {v:"2.16.150",n:["Delete all saves a backup file first.","The PIN is stored more safely on this phone."]}
+];
+function wnSeen(){try{return localStorage.getItem("wardlog.seenv")||""}catch(e){return ""}}
+function wnMark(){try{localStorage.setItem("wardlog.seenv",window.APPV||"")}catch(e){}}
+function wnEntry(v){for(var i=0;i<WN.length;i++)if(WN[i].v===v)return WN[i];return null}
+function wnLines(e){return (e&&e.n?e.n:[]).map(function(t){return '<div class="small" style="margin:5px 0 0">'+esc(t)+'</div>'}).join("")}
+function wnSheet(){
+  hoSheet('<div class="sheethead"><b>What\'s new</b><button class="btn mini" data-xact="wnclose">Close</button></div><div class="sheetbody">'+
+    '<p class="hint" style="margin:0 0 10px">Newest first. This phone has version '+esc(window.APPV||"?")+'.</p>'+
+    WN.map(function(e){return '<div class="card"><h2>Version '+esc(e.v)+(e.v===window.APPV?' <span class="small muted">on this phone</span>':'')+'</h2>'+wnLines(e)+'</div>'}).join("")+'</div>');
+}
+function wnCard(){
+  var v=window.APPV||"";if(!v)return "";
+  var s=wnSeen();if(!s||s===v)return "";
+  var e=wnEntry(v);if(!e)return "";
+  return '<div class="card" id="wncard"><h2>What\'s new in '+esc(v)+'</h2>'+wnLines(e)+
+   '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s mini" data-xact="wnopen">Read all</button><button class="btn s mini" data-xact="wndismiss">Got it</button></div></div>';
+}
+window.wnRefresh=function(){try{renderToday()}catch(e){}};
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
   $("#v-bk").innerHTML=SETCSS+
@@ -6528,6 +6563,7 @@ function renderBk(){
        '<p class="small muted">Cases live only in this browser. Last backup: <b>'+esc(lb)+'</b></p>'+
        bkHelp("What a backup holds","Your cases and logbooks, the draft in the form, Recently deleted, and your reading list and positions. Clearing browser data or changing phones erases everything on this phone.")+
        '<div class="btnrow"><button class="btn" data-xact="exportpick">Export a backup</button>'+
+       (bkShareOK()?'<button class="btn s" data-act="share-json" type="button">Share backup</button>':'')+
        '<button class="btn s" id="impbtn" type="button">Restore from a file</button>'+
        '<button class="btn s" data-xact="hoopen" type="button">Receive a handover</button></div>'+
        '<div id="impwrap" class="hide" style="margin-top:10px"><input type="file" id="impfile" accept=".json,application/json"></div>'+
@@ -6563,7 +6599,7 @@ function renderBk(){
      '<div class="clearwrap"><button class="btn d mini" data-clear="cases">Delete all cases</button></div></div>')+
    bkSec("Appearance", appearanceHTML())+
    bkSec("About",
-     '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
+     '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" data-xact="wnopen" style="margin-top:10px">What\'s new</button><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
   fillSafety();
 }
 document.addEventListener("toggle",function(e){
@@ -6917,6 +6953,16 @@ function download(name,text,type){
   var b=new Blob([text],{type:type}), a=document.createElement("a");
   a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+}
+function bkShareOK(){
+  try{return !!(navigator.canShare&&navigator.share&&typeof File==="function"&&navigator.canShare({files:[new File(["{}"],"yourlog-backup.json",{type:"application/json"})]}))}catch(e){return false}
+}
+function shareBk(){
+  if(!bkShareOK()){toast("This browser cannot share files. Download the backup instead.");return}
+  var name="yourlog-backup-"+stamp()+".json",f;
+  try{f=new File([payload()],name,{type:"application/json"})}catch(e){toast("Could not build the backup file");return}
+  var p;try{p=navigator.share({files:[f],title:"YourLog backup"})}catch(e){toast("Sharing failed. Use the download");return}
+  Promise.resolve(p).then(function(){markBackup();try{renderBk()}catch(e){}toast("Backup shared")}).catch(function(e){if(e&&e.name==="AbortError")return;toast("Sharing failed. Use the download")});
 }
 function copyText(text){
   function fallback(){
@@ -7701,6 +7747,7 @@ document.addEventListener("click",function(e){
   else if(act==="cancel")cancelEdit()
   else if(act==="del")deleteCase();
   else if(act==="exp-json"){download("yourlog-backup-"+stamp()+".json",payload(),"application/json");markBackup();renderBk();toast("Backup downloaded")}
+  else if(act==="share-json"){shareBk()}
   else if(act==="copy-json"){copyText(payload()).then(function(ok){if(ok){markBackup();renderBk();toast("Copied")}else toast("Copy failed. Use the download button")})}
   else if(act==="exp-csv")exportCSV();
 });
@@ -11448,7 +11495,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.162";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.163";try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
