@@ -4142,8 +4142,37 @@ function printPortfolio(){
       (c.status==="Closed"&&c.outcome?'<div>Outcome: '+esc(c.outcome)+'</div>':'')+(c.lp?'<div>Learning point: '+esc(oneLine(c.lp))+'</div>':'')+
       '<div class="psg">Supervisor sign: ____________________ &nbsp; Date: ____________</div></div>'}).join("")+
    '<p class="pm" style="margin-top:16px">Trainee signature: ____________________ &nbsp;&nbsp; Date: ____________</p>';
+  if(!printFire(pv))printCopy(pv,"YourLog-case-notes");
+}
+/* ---------- Printing ----------
+   The dialog has to open inside the tap: iOS Safari ignores window.print() when it is
+   called from a timer, and the installed app on iOS cannot open it at all. When the
+   dialog cannot open, the same page is saved as a file that prints from a browser. */
+function printFire(pv){
+  if(typeof pv==="string")pv=document.getElementById(pv);
+  if(!pv||typeof window.print!=="function")return false;
   document.body.classList.add("printing");
-  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing");pv.className=""},500)},50);
+  var fin=function(){document.body.classList.remove("printing");if(pv)pv.className=""};
+  var once=function(){try{window.removeEventListener("afterprint",once)}catch(e){}fin()};
+  try{window.addEventListener("afterprint",once)}catch(e){}
+  setTimeout(function(){try{window.removeEventListener("afterprint",once)}catch(e){}fin()},20000);
+  try{window.print()}catch(e){try{window.removeEventListener("afterprint",once)}catch(x){}fin();return false}
+  return true;
+}
+function printCopy(pv,base){
+  if(!pv)return;
+  var t=String(base||"YourLog-print").replace(/[^A-Za-z0-9._-]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"YourLog-print";
+  var cls=pv.className?' class="'+pv.className+'"':"";
+  var doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(t)+'</title><style>'+
+    'html{background:#fff}body{margin:16px;color:#111;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}'+
+    'h1{font-size:18px;margin:0 0 4px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top}'+
+    'pre{white-space:pre-wrap;font:13px/1.5 Georgia,serif;margin:0}'+
+    '.pnote h1{font-size:17px;margin:0 0 2px}.pnote .pm{font-size:12px;margin:0 0 12px;color:#333}.pnote .pcase{break-inside:avoid;border-top:1px solid #999;padding:6px 0;font-size:12px;line-height:1.45}'+
+    '.phint{background:#F3EDE2;border:1px solid #e2d9c8;padding:8px 10px;border-radius:8px;font-size:12px;margin:0 0 12px}'+
+    '@page{size:A4 landscape;margin:10mm}@media print{.phint{display:none}}'+
+    '</style></head><body><p class="phint">Saved from YourLog. Print this page from the browser menu to keep a PDF or send it to a printer.</p><div'+cls+'>'+pv.innerHTML+'</div></body></html>';
+  download(t+".html",doc,"text/html");
+  toast("Saved "+t+".html to your downloads");
 }
 function printLogbook(){
   var rows=logRows(),pv=document.getElementById("printview");
@@ -4152,8 +4181,7 @@ function printLogbook(){
    '<table><thead><tr><th>#</th><th>Date</th><th>Code</th><th>Age / sex</th><th>Setting</th><th>Complaint</th><th>Diagnosis</th><th>Role</th><th>Supervision</th><th>Supervisor</th><th>Place</th><th>Outcome</th><th>Supervisor sign</th></tr></thead><tbody>'+
    rows.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(c.date||"")+'</td><td>'+esc(c.tag||"")+'</td><td>'+esc((c.age||"")+(c.sex?" / "+c.sex:""))+'</td><td>'+esc(c.setting||"")+'</td><td>'+esc(ccLabel(c))+'</td><td>'+esc(c.fdx||c.dx||"")+'</td><td>'+esc(c.role||"")+'</td><td>'+esc(c.sv||"")+'</td><td>'+esc(c.sn||"")+'</td><td>'+esc(c.rn||"")+'</td><td>'+esc(c.outcome||(c.status==="Open"?"Open":""))+'</td><td class="sg"></td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Trainee signature: ____________________ &nbsp;&nbsp; Supervisor signature: ____________________ &nbsp;&nbsp; Date: ____________</div>';
-  document.body.classList.add("printing");
-  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing")},500)},50);
+  if(!printFire(pv))printCopy(pv,"YourLog-case-logbook");
 }
 function mdLogbook(){
   var rows=logRows();
@@ -6694,8 +6722,7 @@ function printNote(c){
   var meta=[];if(c.date)meta.push('Date: '+fmtDate(c.date));if(c.tag)meta.push('Code: '+c.tag);
   pv.className="pnote";
   pv.innerHTML='<h1>Case note</h1><p class="pm">'+esc(meta.join('  \u00b7  '))+'</p><pre>'+esc(noteText(c))+'</pre>';
-  document.body.classList.add("printing");
-  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing");pv.className=""},500)},50);
+  if(!printFire(pv))printCopy(pv,"YourLog-case-note");
 }
 function deleteCase(){
   if(!draft.id)return;
@@ -7159,11 +7186,13 @@ function lbMoreView(l){
   var h='<div class="lblist">'+
    '<button type="button" class="lbr" data-lb="editlb"><span class="t">Name, dates, sign-off note</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="print"><span class="t">Print or save as PDF</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="printcopy"><span class="t">Save a printable copy</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="hand"><span class="t">Hand over to a supervisor</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="pick"><span class="t">Add cases you already logged</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="arch"><span class="t">'+(l.archived?"Unarchive this logbook":"Archive this logbook")+'</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr danger" data-lb="dellb"><span class="t">Delete this logbook</span><span class="chev">\u203a</span></button>'+
-   '</div><p class="hint">Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.</p>';
+   '</div>'+(isStandalone()?'<p class="hint">Printing needs a browser tab. On a phone, save a printable copy here and print it, or open YourLog in Safari or Chrome.</p>':'')+
+   '<p class="hint">Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.</p>';
   return h;
 }
 function lbEditLb(l){
@@ -7232,7 +7261,7 @@ function lbRender(){
   if(lbS.view==="pick")lbPickList();
   sh.scrollTop=keep;
 }
-function lbPrint(){
+function lbPrint(saveOnly){
   var l=lbById(lbS.id);if(!l)return;
   var rs=lbReqs(l.id),pv=document.getElementById("printview");if(!pv){pv=document.createElement("div");pv.id="printview";document.body.appendChild(pv)}
   var st=lbStat(l.id);
@@ -7240,8 +7269,9 @@ function lbPrint(){
    '<table><thead><tr><th>Requirement</th><th>Target</th><th>Done</th><th>Cases (date, code, level, supervisor)</th></tr></thead><tbody>'+
    rs.map(function(r){var x=lbReqStat(r);return '<tr><td>'+esc(r.title)+(r.min?'<br><small>Min level: '+esc(r.min)+'</small>':'')+'</td><td>'+x.t+'</td><td>'+x.shown+(x.done?' ✓':'')+'</td><td>'+lbLinked(l.id,r.id).map(function(c){return esc(c.date||"")+' '+esc(c.tag||"")+(c.sv?' · '+esc(c.sv):'')+(c.sn?' · '+esc(c.sn):'')}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Trainee signature: ____________________ &nbsp;&nbsp; Supervisor name: ____________________ &nbsp;&nbsp; Supervisor signature: ____________________ &nbsp;&nbsp; Date: ____________</div><div style="font-size:10px;margin-top:6px">Personal record made by the trainee. Not an official document.</div>';
-  document.body.classList.add("printing");
-  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing")},500)},50);
+  var nm="YourLog-"+(l.name||"logbook")+"-logbook";
+  if(saveOnly){printCopy(pv,nm);return}
+  if(!printFire(pv))printCopy(pv,nm);
 }
 /* ---------- Logbook handover (read-only view for a supervisor) ---------- */
 var LBH_G=[["req","Requirements and progress"],["cases","Cases: de-identified summary"],["date","Case date"],["tag","Case code"],["role","Role"],["sv","Supervision"],["sn","Supervisor name"],["rn","Rotation or place"],["ln","Logbook note"]];
@@ -7325,8 +7355,7 @@ function lbhPrint(){
    '<table><thead><tr><th>Requirement</th><th>Target</th><th>Done</th><th>Cases</th></tr></thead><tbody>'+
    o.reqs.map(function(q){return '<tr><td>'+esc(q.t)+(q.m?'<br><small>Min level: '+esc(q.m)+'</small>':'')+'</td><td>'+q.n+'</td><td>'+Math.min(q.d,q.n)+(q.d>=q.n?' ✓':'')+'</td><td>'+q.c.map(function(i){var e=o.cases[i];return esc([e.d,e.g,e.s,e.r,e.v,e.p,e.w,e.k].filter(Boolean).join(" · "))}).join('<br>')+'</td></tr>'}).join("")+'</tbody></table>'+
    '<div style="margin-top:18px;font-size:12px">Supervisor name: ____________________ &nbsp;&nbsp; Signature: ____________________ &nbsp;&nbsp; Date: ____________</div><div style="font-size:10px;margin-top:6px">Personal record made by the trainee. Not an official document.</div>';
-  document.body.classList.add("printing");
-  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing")},500)},50);
+  if(!printFire(pv))printCopy(pv,"YourLog-logbook");
 }
 
 function lbOpenSheet(id){lbS={id:id,view:"",rq:"",pickR:"",rqEdit:false,addMode:"one",edit:"",open:"",filter:"all",msg:"",pf:"",pt:""};var sh=lbSheet();lbRender();sh.classList.remove("hide");document.body.style.overflow="hidden";sh.scrollTop=0}
@@ -7384,6 +7413,7 @@ document.addEventListener("click",function(e){
   else if(a==="csvprev"){var tx=document.getElementById("csvtxt").value,pr=lbCsvParse(tx);lbCsvOk=pr.ok;var pv=document.getElementById("csvprev");pv.innerHTML=(pr.ok.length||pr.bad?'<p class="small">'+pr.ok.length+' ready'+(pr.bad?', '+pr.bad+' row'+(pr.bad===1?"":"s")+' skipped (empty title, bad number or unknown type)':'')+'.</p>'+pr.ok.slice(0,8).map(function(x){return '<div class="small">'+esc(x.title)+' \u00b7 '+x.target+' \u00b7 '+x.type+'</div>'}).join("")+(pr.ok.length?'<button type="button" class="btn" data-lb="csvadd" style="width:100%;margin-top:6px">Import '+pr.ok.length+'</button>':''):'<p class="hint">Nothing to import.</p>');return}
   else if(a==="csvadd"){lbCsvOk.forEach(function(x){lbAddReq(x.title,x.target,x.notes,x.type)});var n2=lbCsvOk.length;lbCsvOk=[];lbSave();toast("Imported "+n2)}
   else if(a==="print"){lbPrint();return}
+  else if(a==="printcopy"){lbPrint(true);return}
   else if(a==="hand"){lbhShareUI();return}
   else if((a==="up"||a==="dn")&&rq){var rs=lbReqs(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
   lbRender();
@@ -11291,7 +11321,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.154";(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.155";(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

@@ -75,3 +75,17 @@ diagnosis, and dates that apply as you set them instead of behind a button.
 Ticks survive searching away and back, the button says how many are selected,
 and each empty state says which one it is: no cases at all, everything already
 counted here, or nothing matching what you typed, with one tap to clear it.
+
+## Printing (2.16.155)
+
+Every print page (logbook, case note, case logbook, handover) called
+`window.print()` from a 50 ms timer. iOS Safari only opens the print dialog for
+a call made inside the tap, so on a phone the button did nothing, and the class
+that hides the app was dropped 500 ms later, before the preview had drawn. The
+dialog now opens synchronously inside the tap, the print page stays up until
+`afterprint`, and the app returns if that event never comes.
+
+The installed app (home-screen, `display: standalone`) cannot open the print
+dialog on iOS at all, so the logbook sheet also offers "Save a printable copy":
+the same page as a self-contained `.html` file that prints from any browser.
+The same file is saved automatically when `window.print` is missing or throws.
