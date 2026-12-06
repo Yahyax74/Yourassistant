@@ -3724,6 +3724,7 @@ document.addEventListener("click",function(e){
   else if(a==="cvtask"){var cvid=b.dataset.id;hoClose();if(loadCaseQuiet(cvid))openSheet()}
   else if(a==="cvcopy"){var cvc=cases.find(function(x){return x.id===b.dataset.id});if(cvc)copyText(noteText(cvc)).then(function(ok){toast(ok?"Note copied":"Copy failed")})}
   else if(a==="cvprint"){var cvp=cases.find(function(x){return x.id===b.dataset.id});if(cvp){hoClose();printNote(cvp)}}
+  else if(a==="cvcs"){var cvc=cases.find(function(x){return x.id===b.dataset.id});if(cvc){hoClose();csvOneCase(cvc)}}
   else if(a==="cvho"){var cvid2=b.dataset.id;hoClose();if(loadCaseQuiet(cvid2))hoShareUI()}
   else if(a==="cvtoggle"){var cvid3=b.dataset.id;var cvc=cases.find(function(x){return x.id===cvid3});if(cvc){var closing=cvc.status==="Open";appChoice(closing?"Close this case?":"Reopen this case?",closing?"The case moves to Closed and leaves the open list.":"The case returns to the open list.",[closing?"Close case":"Reopen case","Cancel"],function(i){if(i===0){toggleStatus(cvid3);hoClose();toast(closing?"Case closed":"Case reopened")}})}}
   else if(a==="cvdel"){var cvd=cases.find(function(x){return x.id===b.dataset.id});if(cvd)deleteCaseById(cvd.id)}
@@ -6525,6 +6526,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.164",n:["Spreadsheet (CSV) for a case, for one logbook, or for all your cases: one row per case, with the logbook requirement path beside it.","It opens in Excel and Numbers with Arabic and accents intact."]},
  {v:"2.16.163",n:["Backup: Share backup sends the same backup file to Messages, Mail or Drive, wherever your phone can share files. The download is still there.","Settings > About now has a What's new list, so you can read what changed in each version."]},
  {v:"2.16.162",n:["Logbook handover: the copy your supervisor opens counts a case logged straight on a heading, so its case total matches your own sheet."]},
  {v:"2.16.161",n:["The logbook your supervisor opens shows the same summary figures as your own."]},
@@ -6784,6 +6786,7 @@ function caseView(id){
   h+='<button class="btn s" data-xact="cvho" data-id="'+esc(id)+'">Hand over</button>';
   h+='<button class="btn s" data-xact="cvcopy" data-id="'+esc(id)+'">Copy note</button>';
   h+='<button class="btn s" data-xact="cvprint" data-id="'+esc(id)+'">Print or save as PDF</button>';
+  h+='<button class="btn s" data-xact="cvcs" data-id="'+esc(id)+'">Save as spreadsheet (CSV)</button>';
   h+='<button class="btn s" data-xact="cvtoggle" data-id="'+esc(id)+'">'+(c.status==="Open"?"Close case":"Reopen case")+'</button></div>'+'<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e3e3e3"><button class="btn s" data-xact="cvdel" data-id="'+esc(id)+'" style="color:#b3261e;border-color:#b3261e;width:100%">Delete case</button></div>'+'</div></div>';
   var _tl=tlHTML(c);if(_tl)h+='<div class="card">'+_tl+'</div>';
   hoSheet(h);
@@ -6976,12 +6979,68 @@ function copyText(text){
   return Promise.resolve(fallback());
 }
 function csvCell(v){v=String(v==null?"":v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+/* ---------- case list spreadsheet (CSV) ---------- */
+var CSV_HEAD=["date","bed_code","age","sex","setting","chief_complaint","diagnosis","role","status","outcome","history_answered","red_flags_present","findings_present","findings_absent","vitals","plan","followup","notes","duration","past_medical","past_surgical","drugs_allergies","family_history","previous_labs","previous_imaging","differential","final_diagnosis","learning_point","reading_list","summary","supervision_level","supervisor","rotation","logbook_note","requirement_path"];
+function csvSlug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"logbook"}
+function csvCell(v){var t=(v===null||v===undefined)?"":String(v);return '"'+t.replace(/"/g,'""')+'"'}
+function csvLine(a){return a.map(csvCell).join(",")}
+function csvAgeOf(c){var t="";try{t=ageShow(c)}catch(e){}return t||c.age||""}
+function csvFu(c){
+  var a=[];
+  (c.fu||[]).forEach(function(f){if(f&&(f.t||f.d))a.push((f.d?f.d+": ":"")+(f.t||""))});
+  (c.tasks||[]).forEach(function(t){if(t&&!t.done)a.push("Task: "+(t.t||"")+(t.due?" ("+t.due+")":""))});
+  return a.join(" | ");
+}
+function csvReqPaths(c,lbId){
+  var out=[];
+  (c.lbk||[]).forEach(function(k){
+    if(!k||!k.r)return;
+    if(lbId&&k.l!==lbId)return;
+    var r=LB.reqs.find(function(x){return x.id===k.r});if(!r)return;
+    var parts=[r.title],p=r.parent,guard=0;
+    while(p&&guard++<20){var pr=LB.reqs.find(function(x){return x.id===p});if(!pr)break;parts.unshift(pr.title);p=pr.parent}
+    var s=parts.join(" > ");
+    if(!lbId){var lg=LB.logbooks.find(function(x){return x.id===k.l});if(lg)s=lg.name+": "+s}
+    if(out.indexOf(s)<0)out.push(s);
+  });
+  return out.join("; ");
+}
+function csvRowsFor(list,lbId){
+  return list.map(function(c){
+    var st=null;try{st=gstats(c)}catch(e){}
+    var q={pos:[],neg:[]};try{q=qaText(c)}catch(e){}
+    var sm="";try{sm=sumText(c)}catch(e){}
+    return [c.date||"",c.tag||"",c.age||"",c.sex||"",c.setting||"",ccLabel(c)||"",c.dx||"",c.role||"",c.status||"",c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),csvFu(c),c.notes||"",durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sm,c.sv||"",c.sn||"",c.rn||"",c.ln||"",csvReqPaths(c,lbId)];
+  });
+}
+function csvText(rows){
+  var head=CSV_HEAD.map(csvCell).join(","),body=rows.map(csvLine).join("\r\n");
+  return "\ufeff"+head+"\r\n"+body+(body?"\r\n":"");
+}
+function csvSave(rows,name){
+  // the same identifier check the handover uses, before the file leaves the app.
+  // Dates are stripped first: a date is a long number, and every case has one.
+  var w=lbhRisk({cases:rows.map(function(r){
+    var txt=[r[5],r[6],r[17],r[26],r[27],r[29]].join(" ").replace(/\b\d{4}-\d{2}-\d{2}\b/g," ");
+    return {s:txt,g:r[1],w:r[32],k:r[33]};
+  })});
+  var go=function(){download(name,csvText(rows),"text/csv;charset=utf-8");toast("Spreadsheet saved")};
+  if(w.length){appChoice("Check before saving","This file is about to leave the app. "+w.join(" "),["Save the file","Cancel"],function(i){if(i===0)go()})}
+  else go();
+}
+function csvOneCase(c){
+  if(!c){toast("Case not found");return}
+  csvSave(csvRowsFor([c],null),"yourlog-case-"+stamp()+".csv");
+}
+function csvLogbook(l){
+  if(!l){toast("Logbook not found");return}
+  var list=cases.filter(function(c){return (c.lbk||[]).some(function(k){return k.l===l.id})}).sort(function(a,b){return a.date<b.date?-1:1});
+  csvSave(csvRowsFor(list,l.id),"yourlog-logbook-"+csvSlug(l.name)+"-"+stamp()+".csv");
+}
 function exportCSV(){
-  var head=["date","bed_code","age","sex","setting","chief_complaint","diagnosis","role","status","outcome","history_answered","red_flags_present","findings_present","findings_absent","vitals","plan","followup","notes","duration","past_medical","past_surgical","drugs_allergies","family_history","previous_labs","previous_imaging","differential","final_diagnosis","learning_point","reading_list","summary","supervision_level","supervisor","rotation","logbook_note"];
-  var rows=cases.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(c){
-    var st=gstats(c), q=qaText(c);
-    return [c.date,c.tag,c.age,c.sex,c.setting,ccLabel(c),c.dx,c.role,c.status,c.outcome||"",(st?st.done+"/"+st.total:""),(st?st.flags.map(flagText).join("; "):""),q.pos.join("; "),q.neg.join("; "),csvVit(c),(c.plan||[]).join("; "),(c.fu||[]).map(function(f){return f.d+": "+f.t}).join(" | "),c.notes,durText(c),Object.keys(c.pm||{}).filter(function(t){return c.pm[t]===1}).join("; "),Object.keys(c.ps||{}).filter(function(t){return c.ps[t]===1}).join("; "),c.meds||"",c.fh?(c.fh+(c.fht?": "+c.fht:"")):"",c.pl||"",c.pi||"",(c.ddx||[]).filter(Boolean).join("; "),c.fdx||"",c.lp||"",(c.rd||[]).map(function(r){return (r.done?"[x] ":"[ ] ")+r.t}).join("; "),sumText(c),c.sv||"",c.sn||"",c.rn||"",c.ln||""].map(csvCell).join(",")});
-  download("yourlog-"+stamp()+".csv","﻿"+head.join(",")+"\r\n"+rows.join("\r\n"),"text/csv;charset=utf-8");
+  var list=cases.slice().sort(function(a,b){return a.date<b.date?-1:1});
+  if(!list.length){toast("No cases yet");return}
+  csvSave(csvRowsFor(list,null),"yourlog-cases-"+stamp()+".csv");
 }
 function impExtra(data){
   var added=0;
@@ -7328,6 +7387,7 @@ function lbMoreView(l){
    '</div>'+(isStandalone()?'<p class="hint" style="margin:8px 2px 12px">The installed app cannot open the print dialog on a phone. Save a printable copy and print it, or open YourLog in Safari or Chrome.</p>':'')+
    '<div class="lblist">'+
    '<button type="button" class="lbr" data-lb="printcopy"><span class="t">Save a printable copy</span><span class="chev">\u203a</span></button>'+
+   '<button type="button" class="lbr" data-lb="lbcsv"><span class="t">Spreadsheet (CSV)</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="hand"><span class="t">Hand over to a supervisor</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="pick"><span class="t">Add cases you already logged</span><span class="chev">\u203a</span></button>'+
    '<button type="button" class="lbr" data-lb="arch"><span class="t">'+(l.archived?"Unarchive this logbook":"Archive this logbook")+'</span><span class="chev">\u203a</span></button>'+
@@ -7588,6 +7648,7 @@ document.addEventListener("click",function(e){
   else if(a==="tieuntied"){lbS.view="tie";lbRender();return}
   else if(a==="tieto"&&(rq||lbS.rq)){rq=rq||LB.reqs.find(function(x){return x.id===lbS.rq});var _n=0;cases.forEach(function(c){(c.lbk||[]).forEach(function(k){if(k.l===lg.id&&!k.r){k.r=rq.id;k.t=Date.now();_n++;c.updated=Date.now()}})});if(_n)persist();if(rq.parent)lbSyncUp(rq.parent);lbSave();lbS.view="";toast("Tied "+_n+" case"+(_n===1?"":"s")+" to "+rq.title);lbRender();return}
   else if(a==="hand"){lbhShareUI();return}
+  else if(a==="lbcsv"){csvLogbook(lg);return}
   else if((a==="up"||a==="dn")&&rq){var rs=rq.parent?lbKids(lg.id,rq.parent):lbTop(lg.id),i=rs.indexOf(rq),j=a==="up"?i-1:i+1;if(rs[j]){var t3=rs[i].order;rs[i].order=rs[j].order;rs[j].order=t3;if(rs[i].order===rs[j].order)rs[j].order+=a==="up"?1:-1;lbTouch(rs[i]);lbTouch(rs[j]);lbSave()}}
   lbRender();
 });
@@ -11495,7 +11556,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.163";try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.164";try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});

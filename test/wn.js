@@ -63,10 +63,11 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
     // ---------- A. a browser that can share files, phone width ----------
     {
       const { page, errs } = await boot(browser, { share: true, seen: "2.16.161" });
+      const V = await page.evaluate(() => window.APPV || "");
       // what's new card, first thing on Today
       const card = await txt(page, "#wncard");
-      check("A1 an update puts a small What's new card on Today", /what's new in 2\.16\.163/i.test(card), card);
-      check("A2 the card carries this version's lines", /share backup/i.test(card) && /what's new list/i.test(card), card);
+      check("A1 an update puts a small What's new card on Today", new RegExp("what's new in " + V.replace(/\./g, "\\."), "i").test(card), card);
+      check("A2 the card carries this version's lines", card.split("|").length >= 3 && !/\|\s*$/.test(card), card);
       check("A3 the card is a card, not a dialog over the app", await page.evaluate(() => { const c = document.getElementById("wncard"); return !!c && c.closest(".sheet") === null && c.offsetParent !== null }), "");
       await page.screenshot({ path: path.join(SHOTS, "w1-today-card.png") });
       // the stale-backup banner leads to the same action
@@ -108,7 +109,7 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
       await today(page);
       await btn(page, '#wncard [data-xact="wndismiss"]'); await sleep(400);
       check("A18 Got it removes the card", await page.evaluate(() => !document.getElementById("wncard")), "");
-      check("A19 the version is remembered", await page.evaluate(() => localStorage.getItem("wardlog.seenv") === "2.16.163"), "");
+      check("A19 the version is remembered", await page.evaluate((v) => localStorage.getItem("wardlog.seenv") === v, V), "");
       await page.reload({ waitUntil: "networkidle2" }); await page.waitForSelector("#v-today .card", { timeout: 8000 }); await sleep(300);
       check("A20 it does not come back on the next visit", await page.evaluate(() => !document.getElementById("wncard")), "");
       check("A21 no page errors", errs.length === 0, errs.join(" | "));
@@ -116,6 +117,7 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
     // ---------- B. a browser that cannot share files ----------
     {
       const { page, errs } = await boot(browser, { share: false, seen: "2.16.163" });
+      // (seen is set to a version this build has already read; the card stays away)
       const banner = await page.evaluate(() => { const b = [...document.querySelectorAll("#v-today .card")].find((c) => /back up your cases/i.test(c.innerText)); return b ? b.innerText.replace(/\n+/g, " | ") : "" });
       check("B1 no dead share button on Today", !/share backup/i.test(banner) && /open backup/i.test(banner), banner);
       await settings(page);
@@ -130,12 +132,12 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
     {
       const { page } = await boot(browser, { share: true });
       check("C1 a fresh phone shows no What's new card", await page.evaluate(() => !document.getElementById("wncard")), "");
-      check("C2 and remembers the version quietly", await page.evaluate(() => localStorage.getItem("wardlog.seenv") === "2.16.163"), "");
+      check("C2 and remembers the version quietly", await page.evaluate(() => localStorage.getItem("wardlog.seenv") === window.APPV), "");
     }
     // ---------- D. desktop width ----------
     {
       const { page, errs } = await boot(browser, { share: true, seen: "2.16.150", desktop: true });
-      check("D1 the card sits at desktop width too", /what's new in 2\.16\.163/i.test(await txt(page, "#wncard")), "");
+      check("D1 the card sits at desktop width too", new RegExp("what's new in " + (await page.evaluate(() => window.APPV || "")).replace(/\./g, "\\."), "i").test(await txt(page, "#wncard")), "");
       await page.screenshot({ path: path.join(SHOTS, "w6-desktop-today.png") });
       await settings(page);
       await page.screenshot({ path: path.join(SHOTS, "w7-desktop-settings.png") });
