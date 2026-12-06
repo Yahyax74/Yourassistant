@@ -6681,11 +6681,19 @@ function appearanceHTML(){
 }
 function appearHTML(){return lockHTML()+appearanceHTML()}
 var SETCSS='<style>'+
- '#v-bk .sec{margin:20px 12px 2px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc,#0F766E)}'+
- '#v-bk .sec:first-of-type{margin-top:8px}'+
- '#v-bk .card{margin:8px 12px;padding:14px}'+
+ '#v-bk{padding-bottom:24px}'+
+ '#v-bk .sec{margin:24px 12px 6px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc,#0F766E)}'+
+ '#v-bk .sec:first-of-type{margin-top:6px}'+
+ '#v-bk .sec .n{color:var(--muted,#6B7280);font-weight:700;letter-spacing:0;text-transform:none;margin-left:6px}'+
+ '#v-bk .card{margin:8px 12px;padding:14px;border-radius:14px}'+
  '#v-bk .card h2{margin:0 0 2px;font-size:13px}'+
  '#v-bk .card p{margin:0}'+
+ '#v-bk .bstat{display:flex;align-items:center;gap:8px;margin:0 0 6px}'+
+ '#v-bk .bstat b{font-size:16px;line-height:1.2}'+
+ '#v-bk .bstat .tag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}'+
+ '#v-bk .bstat.ok .tag{background:#E6F4F1;color:#0F766E}'+
+ '#v-bk .bstat.warn .tag{background:#FDF3E1;color:#8A5A00}'+
+ '#v-bk .bstat.bad .tag{background:#FDECEA;color:#B3261E}'+
  '#v-bk details.help{margin-top:6px}'+
  '#v-bk details.help summary{font-size:12px;color:var(--muted,#6B7280);cursor:pointer;list-style:none}'+
  '#v-bk details.help summary::-webkit-details-marker{display:none}'+
@@ -6695,14 +6703,26 @@ var SETCSS='<style>'+
  '#v-bk .rowline:first-child{border-top:0}'+
  '#v-bk .rowline .t{min-width:0;font-size:14px;flex:1}'+'#v-bk .rowline .tt{display:block;white-space:normal;overflow-wrap:anywhere}'+
  '#v-bk .rowline .m{display:block;font-size:12px;color:var(--muted,#6B7280);margin-top:2px;white-space:normal}'+
- '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+'#v-bk details.card>summary{display:flex;align-items:center;gap:8px;min-height:44px}'+'#v-bk details.card>summary h2{margin:0;flex:1;min-width:0}'+'#v-bk .cnt{font-size:12px;font-weight:700;color:var(--muted,#6B7280);background:var(--chip,#F1F3F4);border-radius:999px;padding:2px 8px;margin-right:6px}'+'#v-bk .clearwrap{margin-top:10px}'+'#v-bk .pill{display:inline-block;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);margin-left:6px;white-space:nowrap;vertical-align:1px}'+
+ '#v-bk .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}'+
+ '#v-bk details.card>summary{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center;min-height:54px;cursor:pointer;list-style:none}'+
+ '#v-bk details.card>summary::-webkit-details-marker{display:none}'+
+ '#v-bk details.card>summary h2{grid-column:1;grid-row:1;margin:0;font-size:14px}'+
+ '#v-bk details.card>summary .sub{grid-column:1;grid-row:2;font-size:12px;color:var(--muted,#6B7280);white-space:normal}'+
+ '#v-bk details.card>summary .cnt{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;font-weight:700;color:var(--muted,#6B7280);background:var(--chip,#F1F3F4);border-radius:999px;padding:3px 10px;white-space:nowrap}'+
+ '#v-bk .clearwrap{margin-top:10px}'+
+ '#v-bk .pill{display:inline-block;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--acc-soft,#E6F4F1);color:var(--acc,#0F766E);margin-left:6px;white-space:nowrap;vertical-align:1px}'+
+ '#v-bk .danger{margin-top:30px;border-top:1px solid var(--line,#E5E7EB);padding-top:2px}'+
+ '#v-bk .danger .sec{color:#B3261E}'+
+ '#v-bk .danger .card{border-color:#E7B4AE;background:#FDF6F5}'+
+ '#v-bk .danger .card h2{color:#B3261E}'+
  '</style>';
 function bkSec(t,inner){return '<div class="sec">'+esc(t)+'</div>'+inner}
 function foldState(){try{var o=JSON.parse(localStorage.getItem("wardlog.setFold")||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
 function setFoldState(k,v){try{var o=foldState();o[k]=v;localStorage.setItem("wardlog.setFold",JSON.stringify(o))}catch(e){}}
-function setFold(k,title,count,body){
+function setFold(k,title,count,body,sub){
   var o=foldState(),open=!!o[k];
   return '<details class="card" data-fold="'+k+'"'+(open?" open":"")+'><summary><h2>'+esc(title)+'</h2>'+
+    (sub?'<span class="sub">'+esc(sub)+'</span>':'')+
     '<span class="cnt" id="cnt-'+k+'">'+esc(count==null?"":count)+'</span></summary>'+body+'</details>';
 }
 function bkHelp(sum,body){return '<details class="help"><summary>'+esc(sum)+'</summary><p>'+body+'</p></details>'}
@@ -6718,6 +6738,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.172",n:["Settings is grouped into Your cases, Writing, Security, Appearance and About, so a section reads as part of a set instead of another card in one long list.","Backup now says where you stand in one line: backed up today, yesterday, three days ago, or Stale when the file is more than a week old.","Each collapsible section says what it holds and what its number counts, so 9 copies, 2 deleted and 1 draft mean something without opening them.","Delete all cases sits in its own Danger zone under a red heading, clear of the app lock card.","The app lock asks for a PIN with a labelled field and the 4 to 8 digit rule as a hint under it."]},
  {v:"2.16.171",n:["Forty-one diagnoses added from the GP Society prescriptions, each with its own findings, so each one scores and shows under Suggested with its own prescription.","Three new complaints: hair, nail and pigmentation problems; breastfeeding problems; and pregnancy care and supplements.","The diagnoses that come from a channel post open that post; five protocol topics carry no structured prescription line, and onychomycosis has no post in the channel."]},
  {v:"2.16.170",n:["Saving a result a second time now replaces its line in the follow-up instead of adding the same line again, so correcting a typo fixes the line.","A long result value such as a platelet count of 150000 no longer trips the long-number warning when you export or hand over; that warning still covers free text.","Today's headline and its due number now count a result whose day has come, so the screen no longer says nothing is urgent above a Due now card that lists two results.","A result ordered on a case you are entering for an earlier day is stamped with the case date, not today.","The Plan step no longer shows a second Waiting for result list: the R beside each order does that, with one line under the plan saying so. On a complaint plan the R now sits on the order row itself."]},
  {v:"2.16.169",n:["A handover now carries a test that is still waiting for its result, and one that has come back, in its own section that is ticked by default. Before, results travelled only when Tasks and reminders was ticked, and that box is off by default, so a case could arrive without the test that is still out.","Tasks and reminders works as before for plain tasks."]},
@@ -6759,10 +6780,21 @@ window.wnRefresh=function(){try{renderToday()}catch(e){}};
 window.wlTab=function(){try{return tab||""}catch(e){return ""}};
 function renderBk(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
+  var bkDays=meta.lastBackup?Math.floor((Date.now()-meta.lastBackup)/86400000):null;
+  var bkWord,bkTag,bkCls;
+  if(bkDays===null){bkWord="No backup file yet";bkTag="Never";bkCls="bad"}
+  else if(bkDays<=0){bkWord="Backed up today";bkTag="Today";bkCls="ok"}
+  else if(bkDays===1){bkWord="Backed up yesterday";bkTag="1 day ago";bkCls="ok"}
+  else if(bkDays<=7){bkWord="Backed up "+bkDays+" days ago";bkTag=bkDays+" days ago";bkCls="ok"}
+  else{bkWord="Backed up "+bkDays+" days ago";bkTag="Stale";bkCls="warn"}
+  var nSnap=0,nTrash=0,nDraft=0;
+  try{nTrash=SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length}catch(e){}
+  try{nDraft=draftRows().length}catch(e){}
   $("#v-bk").innerHTML=SETCSS+
    bkSec("Your cases",
      '<div class="card"><h2>Backup</h2>'+
-       '<p class="small muted">Cases live only in this browser. Last backup: <b>'+esc(lb)+'</b></p>'+
+       '<div class="bstat '+bkCls+'"><b>'+esc(bkWord)+'</b><span class="tag">'+esc(bkTag)+'</span></div>'+
+       '<p class="small muted">A backup file is the only copy that survives a cleared browser or a new phone. Last backup: <b>'+esc(meta.lastBackup?lb:"never")+'</b>.</p>'+
        bkHelp("What a backup holds","Your cases and logbooks, the draft in the form, Recently deleted, and your reading list and positions. Clearing browser data or changing phones erases everything on this phone.")+
        '<div class="btnrow"><button class="btn" data-xact="exportpick">Export a backup</button>'+
        (bkShareOK()?'<button class="btn s" data-act="share-json" type="button">Share backup</button>':'')+
@@ -6777,28 +6809,30 @@ function renderBk(){
          '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
          '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
        '</div></div>'+
-     setFold("snaps","Automatic safety copies","", 
+     setFold("snaps","Automatic safety copies","0 copies",
        '<p class="small muted">Made as you work. Not a backup file.</p>'+
        bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too. Delete all clears every copy on this phone.")+
        '<div id="snaplist" class="small muted" style="margin-top:8px">Loading...</div>'+
        '<p class="small muted" id="persistline" style="margin-top:6px"></p>'+
        '<button class="btn s mini hide" id="persistask" data-sact="askpersist" style="margin-top:8px">Ask the browser to keep my data</button>'+
-       '<div class="clearwrap"><button class="btn d mini" data-clear="snaps">Delete all safety copies</button></div>')+
-     setFold("trash","Recently deleted",String(SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length),
-
+       '<div class="clearwrap"><button class="btn d mini" data-clear="snaps">Delete all safety copies</button></div>',
+       "Rolling copies kept on this phone")+
+     setFold("trash","Recently deleted",String(nTrash)+" deleted",
        '<div id="triplist" class="small muted" style="margin-top:6px"></div>'+
-       '<div class="clearwrap"><button class="btn d mini" data-clear="trash">Empty Recently deleted</button></div>')+
-     '<p class="small muted" style="margin:-2px 2px 12px">Shows the last 50 deleted cases, kept for 30 days.</p>'+
-     setFold("drafts","Drafts",String(draftRows().length),
+       '<div class="clearwrap"><button class="btn d mini" data-clear="trash">Empty Recently deleted</button></div>',
+       "Last 50 cases, kept for 30 days")+
+     setFold("drafts","Drafts",String(nDraft)+(nDraft===1?" draft":" drafts"),
        '<p class="small muted">Cases you started and did not save.</p>'+
        '<div id="draftlist" class="small muted" style="margin-top:6px"></div>'+
-       '<div class="clearwrap"><button class="btn d mini" data-clear="drafts">Delete all drafts</button></div>'))+
+       '<div class="clearwrap"><button class="btn d mini" data-clear="drafts">Delete all drafts</button></div>',
+       "Started and not saved"))+
    bkSec("Writing",
      '<div class="card"><h2>Case form</h2><div class="chips"><button type="button" class="chip'+(coach?" on":"")+'" data-xact="setmode" data-v="coach">Coach</button><button type="button" class="chip'+(coach?"":" on")+'" data-xact="setmode" data-v="form">Full form</button></div><p class="small muted" style="margin-top:8px">Coach: six steps. Full form: everything on one page.</p></div>')+
    bkSec("Security",
-     lockHTML()+
+     lockHTML())+
+   '<div class="danger">'+bkSec("Danger zone",
      '<div class="card"><h2>Delete all cases</h2><p class="small muted">Every case on this phone moves to Recently deleted, where it stays for 30 days or until you empty it. The automatic safety copies are deleted now.</p>'+
-     '<div class="clearwrap"><button class="btn d mini" data-clear="cases">Delete all cases</button></div></div>')+
+     '<div class="clearwrap"><button class="btn d mini" data-clear="cases">Delete all cases</button></div></div>')+'</div>'+
    bkSec("Appearance", appearanceHTML())+
    bkSec("About",
      '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" data-xact="wnopen" style="margin-top:10px">What\'s new</button><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
@@ -6878,7 +6912,7 @@ function fillSafety(){
     tl.innerHTML=tr.length?tr.map(function(x){return '<div class="rowline"><span class="t">'+esc(ccLabel(x.c)||x.c.dx||"Case")+(x.c.tag?' <span class="muted">'+esc(x.c.tag)+'</span>':'')+'<span class="m">deleted '+esc(fmtWhen(x.t))+'</span></span><button class="btn s mini" data-sact="untrash" data-id="'+esc(x.c.id)+'">Restore</button></div>'}).join(""):"Nothing deleted in the last 30 days."}
   SAFE.list().then(function(a){
     var el=$("#snaplist");if(!el)return;
-    var _c=document.getElementById("cnt-snaps");if(_c)_c.textContent=String(a.length);
+    var _c=document.getElementById("cnt-snaps");if(_c)_c.textContent=a.length+(a.length===1?" copy":" copies");
     el.innerHTML=a.length?a.map(function(s){return '<div class="rowline"><span class="t">'+s.n+' case'+(s.n===1?"":"s")+'<span class="m">'+esc(fmtWhen(s.t))+' · '+esc(s.why)+'</span></span><button class="btn s mini" data-sact="snaprestore" data-t="'+s.t+'">Restore</button></div>'}).join(""):"No copies yet. One is made a few seconds after you save a case.";
   });
   try{fillDrafts()}catch(e){}
@@ -11777,12 +11811,12 @@ function lockHTML(){
   if(!lkOn()){
     h+='<p class="small muted">Hides the screen when you leave the app. It does not encrypt your notes.</p>';
     h+=bkHelp("If I forget the PIN","The only way back in is wiping the app, which deletes all cases and the safety copies. Keep a backup.");
-    h+='<div class="lbl">Choose a PIN, 4 to 8 digits</div><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><div id="lkperr" class="small" style="color:var(--bad);min-height:18px;margin-top:4px"></div>';
+    h+='<label class="lbl" for="lkpin">PIN</label><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 to 8 digits" aria-describedby="lkpinhelp" style="width:100%;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><p class="small muted" id="lkpinhelp" style="margin:4px 0 0">4 to 8 digits. You are asked for it when you come back to the app.</p><div id="lkperr" class="small" style="color:var(--bad);min-height:18px;margin-top:4px"></div>';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkset" type="button">Turn on lock</button></div>';
   }else{
     h+='<p class="small muted">Lock is on. It does not encrypt your notes.</p>';
-    h+='<div class="lbl">Current PIN</div><input id="lkold" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
-    h+='<div class="lbl">New PIN, or leave empty to turn the lock off</div><input id="lknew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<label class="lbl" for="lkold">Current PIN</label><input id="lkold" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
+    h+='<label class="lbl" for="lknew">New PIN, or leave empty to turn the lock off</label><input id="lknew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:170px;min-height:44px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 10px">';
     h+='<div class="row" style="margin-top:8px"><button class="btn s mini" data-xact="lkchg" type="button">Save</button></div>';
   }
   return h+'</div>';
@@ -11813,7 +11847,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.171";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.172";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
