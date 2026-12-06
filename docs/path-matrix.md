@@ -24,6 +24,9 @@ Screenshots are 360×800 in `docs/shots/`, taken by the harness in `test/` (pupp
 | 16 | Unreadable case list | The stored list cannot be parsed (damaged file) | The app does not show an empty logbook as if that were his data: a red card says the list could not be read. Every write to `wardlog.v1` is refused until he restores a safety copy or confirms with a typed DELETE. | `wardlog.v1` left byte-identical. Confirming copies the damaged text to `wardlog.damaged.<time>` first. |
 | 17 | Forgot PIN | Taps "Forgot PIN?" on the lock screen | The dialog is visible over the lock, says the wipe deletes every case and the safety copies, and requires the tap on Wipe. | On Wipe: only `wardlog.*` and `yl.inst` are removed, plus the `wardlog-safe` database. Nothing else on the site is touched. |
 | 18 | Settings > Drafts | Opens Settings with a draft | The Drafts card lists each draft with its content line and time, Open and Discard. An empty draft is never listed. | Discard removes that entry from `wardlog.draft` / `wardlog.draftHist`. |
+| 19 | Backup | Settings > Export > Backup file (JSON) | The file holds the cases and logbooks, the draft in the form, Recently deleted, and the reading list and reading positions. Settings says so. | No change to the app; the file leaves the phone. |
+| 20 | Restore a backup | Settings > Restore from a file | Cases merge (new added, newer replaced, nothing duplicated), the draft comes back into the form if the form is empty, deleted cases merge, and reading keys are filled only where this phone has none. | `wardlog.v1`, `wardlog.draft`, `wardlog.trash`, and the reading keys as described. |
+| 21 | Recovery net limits | Reads Settings | Recently deleted says it keeps the last 50 for 30 days; safety copies say up to 12 automatic plus 10 pinned are kept. | Unchanged. |
 
 ## Rules these rows enforce
 
@@ -53,4 +56,4 @@ Screenshots are 360×800 in `docs/shots/`, taken by the harness in `test/` (pupp
 
 ## How this was checked
 
-`test/run.js` (34 checks), `test/empty.js` (11), `test/drafts.js` (8), `test/damaged.js` (6), `test/wipe.js` (key scope and hash). All at 360×800. The only check that fails is the harness's own page-error counter in `run.js`, which prints no detail.
+`test/run.js` (34 checks), `test/empty.js` (11), `test/drafts.js` (8), `test/damaged.js` (6), `test/backup.js` (10), `test/wipe.js` (key scope and hash). All at 360×800. The only check that fails is the harness's own page-error counter in `run.js`, which prints no detail.
