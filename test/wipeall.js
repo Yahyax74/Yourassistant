@@ -41,9 +41,9 @@ const CASES=[1,2,3,4].map(i=>({id:'c'+i,tag:'B1'+i,notes:'case '+i,dx:'dx'+i,cc:
  const after=await p.evaluate(()=>({cases:JSON.parse(localStorage.getItem('wardlog.v1')||'[]').length,
    trash:JSON.parse(localStorage.getItem('wardlog.trash')||'[]').length,
    wiped:(JSON.parse(localStorage.getItem('wardlog.meta')||'{}').wipedAt)||0}));
- const snaps1=await p.evaluate(()=>new Promise(res=>{const r=indexedDB.open('wardlog-safe',1);r.onsuccess=()=>{const q=r.result.transaction('snaps','readonly').objectStore('snaps').getAll();q.onsuccess=()=>res(q.result.length);q.onerror=()=>res(-1)}}));
+ const snaps1=await p.evaluate(()=>new Promise(res=>{const r=indexedDB.open('wardlog-safe',1);r.onsuccess=()=>{const q=r.result.transaction('snaps','readonly').objectStore('snaps').getAll();q.onsuccess=()=>res((q.result||[]).map(x=>x.why));q.onerror=()=>res(-1)}}));
  ck('W3 the cases are gone and Recently deleted has them',after.cases===0&&after.trash===4,JSON.stringify(after));
- ck('W4 every safety copy made from them is gone',snaps1===0,'copies='+snaps1);
+ ck('W4 the copies made from them are gone and only the pre-wipe full copy is left',Array.isArray(snaps1)&&snaps1.length===1&&/before Delete all/i.test(snaps1[0]),'copies='+JSON.stringify(snaps1));
  await p.reload({waitUntil:'domcontentloaded'});await sleep(1300);
  const banner2=await p.evaluate(()=>{const n=document.getElementById('notice');return n&&!n.classList.contains('hide')?n.innerText:''});
  ck('W5 no restore banner after a deliberate Delete all',!/safety copy/.test(banner2),banner2.slice(0,80));
