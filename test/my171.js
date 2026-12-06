@@ -72,6 +72,7 @@ const txtOf=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);return e?e
    check('B4 it opens the aphthous ulcer post (p. 52)',/Aphthous Ulcer/i.test(sheet)&&/\b52\b/.test(sheet),sheet.replace(/\n+/g,' | ').slice(0,300));
    const dxblock=(sheet.split(/WIDER LIST FOR THIS COMPLAINT/i)[0]||'');
    check('B5 the post it opens is this diagnosis\'s own, not another diagnosis\'s',/Recurrent Aphthous Ulcer/.test(dxblock)&&!/Herpetic|Gingivostomatitis|Oral herpes/i.test(dxblock),dxblock.replace(/\n+/g,' | ').slice(0,220));
+   check('B5b a 34 year old is not shown the paediatric aphthous entry',!/Ped Aphthous/i.test(sheet),sheet.replace(/\n+/g,' | ').slice(0,200));
    check('B6 no page errors',errs.length===0,errs.join(' | '));
    await p.screenshot({path:'/tmp/yl/shots/my171-rx.png'});
    await p.close();
