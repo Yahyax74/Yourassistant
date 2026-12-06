@@ -260,6 +260,43 @@ async function openEdit(page) {
       check("B9 saving from the full form still writes the case", ok, "");
       check("B10 no page errors on the desktop", errs.length === 0, errs.join(" | "));
     }
+    // ---------- C. the case summary button never sits on the case form ----------
+    {
+      const { page, errs } = await boot(browser, { desktop: true });
+      const opened = await openEdit(page);
+      const widths = [360, 500, 700, 1024];
+      for (const w of widths) {
+        await page.setViewport({ width: w, height: 800, deviceScaleFactor: 1 });
+        await sleep(300);
+        await page.evaluate(() => window.scrollTo(0, 900)); await sleep(800);
+        const r = await page.evaluate(() => {
+          const f = document.getElementById("fab");
+          if (!f) return { present: false };
+          const cs = getComputedStyle(f), fr = f.getBoundingClientRect();
+          const shown = cs.display !== "none" && cs.visibility !== "hidden" && fr.width > 0 && fr.height > 0;
+          const hit = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
+          let over = [];
+          if (shown) [].forEach.call(document.querySelectorAll("#v-add *"), (el) => {
+            const q = el.getBoundingClientRect();
+            if (q.width < 1 || q.height < 1) return;
+            if (hit(fr, q)) over.push(el.tagName + ":" + (el.innerText || "").replace(/\s+/g, " ").slice(0, 24));
+          });
+          const ab = document.getElementById("actionbar").getBoundingClientRect();
+          return { present: true, shown, over: over.slice(0, 5), n: over.length, overAB: shown && hit(fr, ab) };
+        });
+        check("C" + (widths.indexOf(w) + 1) + " the case summary button covers nothing on the form at " + w + "px", !r.shown || (r.n === 0 && !r.overAB), JSON.stringify(r));
+        if (w === 1024) await page.screenshot({ path: path.join(SHOTS, "f6-form-1024-no-summary.png") });
+      }
+      // and it is still there, and still works, away from the form
+      await page.setViewport({ width: 1024, height: 800, deviceScaleFactor: 1 });
+      await page.evaluate(() => { const b = document.querySelector('nav [data-tab="cases"]'); if (b) b.click() }); await sleep(900);
+      const away = await page.evaluate(() => { const f = document.getElementById("fab"); if (!f) return { shown: false }; const cs = getComputedStyle(f), r = f.getBoundingClientRect(); return { shown: cs.display !== "none" && r.width > 0 } });
+      check("C5 the summary button still shows on the case list", away.shown, JSON.stringify(away));
+      await page.evaluate(() => { const f = document.getElementById("fab"); if (f) f.click() }); await sleep(500);
+      const sheet = await page.evaluate(() => { const s = document.getElementById("sheet"); return !!s && !s.classList.contains("hide") && s.innerText.replace(/\s+/g, " ").slice(0, 60) });
+      check("C6 tapping it still opens the summary", !!sheet && sheet.length > 5, String(sheet));
+      check("C7 no page errors while checking the summary button", errs.length === 0, errs.join(" | "));
+    }
   } finally {
     await browser.close(); srv.close();
   }

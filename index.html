@@ -539,8 +539,8 @@ ul.tl li{margin:3px 0;font-size:14px}
 .durrow{margin:0 0 6px}
 .durrow input{width:130px}
 .sumtext{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:#FFFDF8;border:1px solid var(--chipline);border-radius:10px;padding:12px}
-@media(max-width:420px){#fab.wlhide{display:none!important}
-#fab.wloff{display:none!important}}
+#fab.wlhide{display:none!important}
+@media(max-width:420px){#fab.wloff{display:none!important}}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#0F766E;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:60;display:none;align-items:center;justify-content:center;font:600 12px/1 system-ui;transition:opacity .18s,transform .18s;touch-action:none}
 #fab.show{display:flex}
 #fab.left{left:16px;right:auto}
@@ -6610,6 +6610,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.167",n:["The case summary button no longer floats over the case form on a tablet or a wide window. It was already hidden on a phone; now it is hidden at every width."]},
  {v:"2.16.166",n:["Jump to a section: a button at the top of the case form lists the form\u2019s own sections, and tapping one takes you straight there.","A long case now keeps a small header in view with the bed or code and the complaint, and a Back to top button."]},
  {v:"2.16.165",n:["The identifier check before a spreadsheet leaves the app now reads every column, not only the note and the diagnosis.","A backup counts as made only when the save finishes.","Update now keeps the screen you were on."]},
  {v:"2.16.164",n:["Spreadsheet (CSV) for a case, for one logbook, or for all your cases: one row per case, with the logbook requirement path beside it.","It opens in Excel and Numbers with Arabic and accents intact."]},
@@ -11682,7 +11683,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.166";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.167";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}if(rl)return;rl=true;location.reload()});
