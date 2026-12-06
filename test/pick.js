@@ -3,8 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 
-const ROOT = "/tmp/yl";
-const PORT = 8141;
+const ROOT = process.env.YL_ROOT || path.resolve(__dirname, "..");
+const PORT = parseInt(process.env.YL_PORT || "8141", 10);
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".css": "text/css" };
 function serve() {
   return new Promise((res) => {
