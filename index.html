@@ -3121,7 +3121,7 @@ var GROUPS=[
   {n:"Women's health",i:["Missed or absent periods","Abnormal vaginal bleeding","Breast lump or change","Pregnancy emergency","Postpartum fever or bleeding","Breastfeeding problems","Pregnancy care and supplements"]},
   {n:"Mind & behaviour",i:["Deliberate self-harm","Violent patient","Low mood","High mood or mania","Psychosis or strange beliefs"]}
 ];
-var CCRET={"Burns":"Burn","Joint swelling":"Joint pain","Polyuria":"Polydipsia","Vertigo":"Dizziness"};var CCPREF={"cq63":"cq52","cq34":"cq35","cq40":"cq41","cq26":"cq25"};
+var CCRET={"Burns":"Burn","Vertigo":"Dizziness"};var CCPREF={"cq63":"cq52","cq26":"cq25"};
 function ccBase(x){return CCRET[x]||x}
 function ccRetHit(x,s){if(!s||s.length<3)return false;for(var r in CCRET){if(CCRET[r]===x&&r.toLowerCase().indexOf(s)>-1)return true}return false}
 GROUPS.forEach(function(g){var seen={};g.i=g.i.map(function(x){return CCRET[x]||x}).filter(function(x){if(seen[x])return false;seen[x]=1;return true})});
@@ -6744,6 +6744,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
+ {v:"2.16.175",n:["Joint swelling and Polyuria are their own complaints again: each opens with its own findings, its own diagnoses and its own prescription.","Burns stays inside Burn and Vertigo inside Dizziness, as before."]},
  {v:"2.16.174",n:["Rxology can now show a second source beside its own content: a prescription for the conditions it has none for, and doses and approximate brand prices on the drugs it already covers.","Everything that comes from it is marked other source, with its disclaimer."]},
  {v:"2.16.173",n:["A diagnosis only gets a prescription that was built from that same diagnosis in that same pathway and under the same name. Where there is none, the sheet says there is no prescription for this condition.","The wider list for this complaint is gone: it showed the prescriptions of other diagnoses under a diagnosis that had none.","Paediatric prescriptions show only for a case under 12."]},
  {v:"2.16.172",n:["Settings is grouped into Your cases, Writing, Security, Appearance and About, so a section reads as part of a set instead of another card in one long list.","Backup now says where you stand in one line: backed up today, yesterday, three days ago, or Stale when the file is more than a week old.","Each collapsible section says what it holds and what its number counts, so 9 copies, 2 deleted and 1 draft mean something without opening them.","Delete all cases sits in its own Danger zone under a red heading, clear of the app lock card.","The app lock asks for a PIN with a labelled field and the 4 to 8 digit rule as a hint under it."]},
@@ -11996,7 +11997,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.174";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.175";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
