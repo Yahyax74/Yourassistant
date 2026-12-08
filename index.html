@@ -793,7 +793,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}#sheet .shbody{padd
 .blk .chip{white-space:normal;text-align:left}
 </style>
 <header>
-  <div><h1>YourLog</h1></div>
+  <div style="display:flex;align-items:center;gap:8px"><h1>YourLog</h1><button type="button" class="tourbtn" id="tourbtn" aria-label="Replay the tour" title="Replay the tour">!</button></div>
   <div class="sp"></div>
   <div class="cnt" id="ncount" data-tab-go="cases" style="cursor:pointer"></div>
 </header>
@@ -6857,7 +6857,7 @@ function renderBk(){
    bkSec("Your cases",
      '<div class="card"><h2>Backup</h2>'+
        '<div class="bstat '+bkCls+'"><b>'+esc(bkWord)+'</b><span class="tag">'+esc(bkTag)+'</span></div>'+
-       '<p class="small muted">A backup file is the only copy that survives a cleared browser or a new phone. Last backup: <b>'+esc(meta.lastBackup?lb:"never")+'</b>.</p>'+
+       '<p class="small muted">A backup file is the only copy that survives a cleared browser or a new phone. Last backup: <b>'+esc(meta.lastBackup?lb:"never")+'</b>.</p><p class="small muted">A backup holds your cases. To share only the logbook structure, use Logbook framework below.</p>'+
        bkHelp("What a backup holds","Your cases and logbooks, the draft in the form, Recently deleted, and your reading list and positions. Clearing browser data or changing phones erases everything on this phone.")+
        '<div class="btnrow"><button class="btn" data-xact="exportpick">Export a backup</button>'+
        (bkShareOK()?'<button class="btn s" data-act="share-json" type="button">Share backup</button>':'')+
@@ -6872,6 +6872,7 @@ function renderBk(){
          '<button class="btn s" data-xact="printlog">Print logbook / save as PDF</button>'+
          '<button class="btn s" data-xact="exportmd">Download as text (.md)</button>'+
        '</div></div>'+
+     fwCardHTML()+
      setFold("snaps","Automatic safety copies","0 copies",
        '<p class="small muted">Made as you work. Not a backup file.</p>'+
        bkHelp("How many are kept","Up to 12 automatic copies, plus 10 you pin. Older ones drop off. Clearing browser data removes them too. Delete all clears every copy on this phone.")+
@@ -12048,10 +12049,211 @@ document.addEventListener("visibilitychange",function(){
   else{if(lkWasHidden&&lkOn())lkShade();lkWasHidden=false;lkResetIdle()}
 });
 lkMigrate();if(lkOn())lkShade();else lkResetIdle();
+/* ===== logbook framework: structure only, never cases ===== */
+var FWKIND="yourlog-framework",FWTYPES=["count","specific","procedure"];
+function fwBuild(){
+  var out={kind:FWKIND,format:1,app:window.APPV||"",note:"Logbook structure only. This is not a backup and holds no cases.",logbooks:[]};
+  lbActive().forEach(function(l){
+    var rs=lbReqs(l.id),keys={},n=0,items=[];
+    var tops=rs.filter(function(r){return !r.parent||!lbHas(l.id,r.parent)||(rs.some(function(x){return x.id===r.parent&&x.parent}))});
+    var topIds={};tops.forEach(function(r){topIds[r.id]=1});
+    function add(r,par){
+      n++;var k="r"+n;keys[r.id]=k;
+      items.push({key:k,title:String(r.title||"").slice(0,120),type:FWTYPES.indexOf(r.type)>-1?r.type:"count",target:Math.max(1,Math.min(999,parseInt(r.target,10)||1)),min:LEVELS.indexOf(r.min)>-1?r.min:"",notes:String(r.notes||"").slice(0,300),parent:par||"",order:items.filter(function(x){return x.parent===(par||"")}).length});
+    }
+    tops.forEach(function(r){
+      if(!String(r.title||"").trim())return;
+      add(r,"");
+      lbKids(l.id,r.id).forEach(function(c){if(String(c.title||"").trim())add(c,keys[r.id])});
+    });
+    out.logbooks.push({name:String(l.name||"").slice(0,80),reqs:items});
+  });
+  return out;
+}
+function fwCheck(d){
+  function bad(m){var e=new Error(m);e.fw=1;throw e}
+  var TOP={kind:1,format:1,app:1,note:1,logbooks:1},LBK={name:1,reqs:1},RQK={key:1,title:1,type:1,target:1,min:1,notes:1,parent:1,order:1};
+  if(!d||typeof d!=="object"||Array.isArray(d))bad("not a framework file");
+  Object.keys(d).forEach(function(k){if(!TOP[k])bad("unexpected field "+k)});
+  if(d.kind!==FWKIND)bad("not a framework file");
+  if(d.format!==1)bad("unsupported version");
+  if(!Array.isArray(d.logbooks)||!d.logbooks.length||d.logbooks.length>50)bad("no logbooks");
+  var total=0;
+  d.logbooks.forEach(function(l){
+    if(!l||typeof l!=="object"||Array.isArray(l))bad("bad logbook");
+    Object.keys(l).forEach(function(k){if(!LBK[k])bad("unexpected field "+k)});
+    if(typeof l.name!=="string"||!l.name.trim()||l.name.length>80)bad("bad logbook name");
+    if(!Array.isArray(l.reqs)||l.reqs.length>300)bad("bad requirements");
+    var seen={},tops={};
+    l.reqs.forEach(function(r){
+      if(!r||typeof r!=="object"||Array.isArray(r))bad("bad requirement");
+      Object.keys(r).forEach(function(k){if(!RQK[k])bad("unexpected field "+k)});
+      if(typeof r.key!=="string"||!/^[A-Za-z0-9]{1,12}$/.test(r.key)||seen[r.key])bad("bad key");
+      if(typeof r.title!=="string"||!r.title.trim()||r.title.length>120)bad("bad title");
+      if(FWTYPES.indexOf(r.type)<0)bad("bad type");
+      if(typeof r.target!=="number"||r.target%1!==0||r.target<1||r.target>999)bad("bad target");
+      if(typeof r.min!=="string"||(r.min!==""&&LEVELS.indexOf(r.min)<0))bad("bad level");
+      if(typeof r.notes!=="string"||r.notes.length>300)bad("bad note");
+      if(typeof r.order!=="number"||r.order%1!==0||r.order<0||r.order>999)bad("bad order");
+      if(typeof r.parent!=="string")bad("bad parent");
+      if(r.parent){if(!tops[r.parent])bad("bad parent")}else tops[r.key]=1;
+      seen[r.key]=1;total++;
+    });
+  });
+  return total;
+}
+function fwDownload(){
+  var d=fwBuild();if(!d.logbooks.length){toast("No logbooks to export");return null}
+  return d;
+}
+function fwExport(share){
+  var d=fwDownload();if(!d)return;
+  var txt=JSON.stringify(d,null,2),name="yourlog-framework-"+today()+".json";
+  if(share){
+    var f;try{f=new File([txt],name,{type:"application/json"})}catch(e){download(name,txt,"application/json");return}
+    navigator.share({files:[f],title:"YourLog logbook framework"}).catch(function(e){if(e&&e.name==="AbortError")return;download(name,txt,"application/json")});
+    return;
+  }
+  download(name,txt,"application/json");toast("Framework file saved");
+}
+function fwImport(file){
+  if(!file)return;
+  if(file.size>1048576){toast("Framework not applied: file too large");return}
+  var r=new FileReader();
+  r.onload=function(){
+    var d,total;
+    try{d=JSON.parse(r.result);total=fwCheck(d)}
+    catch(e){toast("Framework not applied: not a valid framework file");return}
+    var names=LB.logbooks.map(function(l){return String(l.name||"").trim().toLowerCase()}),plan=[],notes=[];
+    d.logbooks.forEach(function(l){
+      var nm=l.name.trim(),fin=nm;
+      if(names.indexOf(fin.toLowerCase())>-1){
+        fin=nm+" (shared)";var i=2;
+        while(names.indexOf(fin.toLowerCase())>-1){fin=nm+" (shared "+i+")";i++}
+        notes.push(nm);
+      }
+      names.push(fin.toLowerCase());
+      plan.push({name:fin.slice(0,80),reqs:l.reqs});
+    });
+    var msg="Framework file: "+plan.length+(plan.length===1?" logbook":" logbooks")+", "+total+(total===1?" requirement":" requirements")+". "+plan.map(function(p){return p.name+" ("+p.reqs.length+")"}).join(", ")+". "+(notes.length?notes.join(", ")+(notes.length===1?" already exists here, so it is added under a new name. ":" already exist here, so they are added under new names. "):"")+"No cases are added, changed or deleted, and your existing logbooks stay as they are.";
+    appChoice("Add logbook framework",msg,["Add to my logbooks","Cancel"],function(i){
+      if(i!==0)return;
+      var addedL=[],stamp=Date.now(),seq=0;
+      function nid(){seq++;return uid()+seq.toString(36)}
+      plan.forEach(function(p){
+        var lid=nid(),map={};
+        LB.logbooks.push({id:lid,name:p.name,place:"",start:"",end:"",archived:false,created:stamp,updated:stamp});addedL.push(lid);
+        p.reqs.forEach(function(q){map[q.key]=nid()});
+        p.reqs.forEach(function(q){
+          LB.reqs.push({id:map[q.key],lb:lid,title:q.title.trim(),type:q.type,target:q.target,notes:q.notes,order:q.order,updated:stamp,parent:q.parent?map[q.parent]:"",min:q.min});
+        });
+      });
+      lbSave();try{renderBk()}catch(e){}try{renderLog()}catch(e){}
+      toastUndo("Framework added.",function(){
+        LB.reqs=LB.reqs.filter(function(x){return addedL.indexOf(x.lb)<0});
+        LB.logbooks=LB.logbooks.filter(function(x){return addedL.indexOf(x.id)<0});
+        lbSave();try{renderBk()}catch(e){}try{renderLog()}catch(e){}
+      });
+    });
+  };
+  r.onerror=function(){toast("Framework not applied: could not read the file")};
+  r.readAsText(file);
+}
+function fwCardHTML(){
+  return '<div class="card" id="fwcard"><h2>Logbook framework</h2>'+
+    '<p class="small muted">Only the structure of your logbooks: their names and requirements. No cases, dates or places. This is not a backup.</p>'+
+    '<div class="btnrow"><button type="button" class="btn s" data-fw="export">Export framework</button>'+
+    (bkShareOK()?'<button type="button" class="btn s" data-fw="share">Share framework</button>':'')+
+    '<button type="button" class="btn s" data-fw="import">Import framework</button></div>'+
+    '<input type="file" id="fwfile" accept=".json,application/json" class="hide"></div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-fw]");if(!b)return;
+  var a=b.dataset.fw;
+  if(a==="export")fwExport(false);else if(a==="share")fwExport(true);
+  else if(a==="import"){var f=document.getElementById("fwfile");if(f){f.value="";f.click()}}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;if(t&&t.id==="fwfile"){var f=t.files&&t.files[0];t.value="";fwImport(f)}
+});
+/* ===== first-run tour ===== */
+var TOURK="wardlog.tour",tour=null;
+var TDEMO={
+ order:'<div class="small muted" dir="rtl" lang="ar" style="margin:0 0 6px">مثال</div><div class="lbl" style="margin-top:0">Labs</div><div class="chips"><span class="plw"><button type="button" class="chip sm on" tabindex="-1">CBC</button><button type="button" class="plres" tabindex="-1">R</button></span><span class="plw"><button type="button" class="chip sm" tabindex="-1">LFT</button><button type="button" class="plres" tabindex="-1">R</button></span><span class="plw"><button type="button" class="chip sm" tabindex="-1">CRP</button><button type="button" class="plres" tabindex="-1">R</button></span></div>',
+ wait:'<div class="small muted" dir="rtl" lang="ar" style="margin:0 0 6px">مثال</div><h2 style="margin:0 0 4px">Follow-up</h2><div class="lbl xl" style="margin-top:0">Results</div><div class="resrow"><div class="rt"><b>CBC</b><small>Expected tomorrow</small></div><button type="button" class="btn mini" tabindex="-1">Result</button><button type="button" class="xbtn" tabindex="-1">&#10005;</button></div><div class="resrow"><div class="rt"><b>LFT</b><small>Expected tomorrow</small></div><button type="button" class="btn mini" tabindex="-1">Result</button><button type="button" class="xbtn" tabindex="-1">&#10005;</button></div>',
+ result:'<div class="small muted" dir="rtl" lang="ar" style="margin:0 0 6px">مثال</div><h2 style="margin:0 0 4px">Follow-up</h2><div class="lbl xl" style="margin-top:0">Results</div><div class="resrow"><div class="rt"><b>LFT</b><small>Expected tomorrow</small></div><button type="button" class="btn mini" tabindex="-1">Result</button><button type="button" class="xbtn" tabindex="-1">&#10005;</button></div><div class="resrow back"><div class="rt"><b>CBC</b><small>8 Dec</small></div><span class="rv">12.4</span></div>'
+};
+var TSTEPS=[
+ {tab:"today",sel:"#v-today .today-hero",t:'هذي صفحتك الرئيسية: تشوف اللي مطلوب منك اليوم، والحالات المفتوحة، والنتائج اللي تنتظرها.'},
+ {tab:"add",sel:"#v-add .stepbar,#v-add .card",t:'من <b dir="ltr">New</b> تسجل حالة جديدة على ست خطوات. فوق تلقى <b dir="ltr">Calculators</b> ، <b dir="ltr">Tasks &amp; Notes</b> ، <b dir="ltr">Summary</b>.'},
+ {tab:"cases",sel:'nav button[data-tab="cases"]',t:'في <b dir="ltr">Cases</b> كل حالاتك، وتفتح أي حالة تقرأها أو تعدلها.'},
+ {tab:"log",sel:'nav button[data-tab="log"]',t:'في <b dir="ltr">Log</b> تشوف أرقامك حسب الشكوى والدور والمكان.'},
+ {tab:"lib",sel:'nav button[data-tab="lib"]',t:'<b dir="ltr">Library</b> فيها مراجع جاهزة تقرأها وقت ما تحتاج.'},
+ {tab:"bk",sel:"#v-bk .card",t:'البرنامج يشتغل بدون إنترنت، ولهذا بياناتك تنحفظ في المتصفح على هذا الجوال فقط. لو مسحت بيانات المتصفح تنحذف كلها، فاحفظ نسخة احتياطية من <b dir="ltr">Export a backup</b>.'},
+ {tab:"bk",sel:'nav button[data-tab="bk"]',t:'في <b dir="ltr">Settings</b> تلقى النسخ الاحتياطي والمظهر. وزر <b dir="ltr">!</b> فوق يعيد هذي الجولة.'}
+];
+function tourEl(){var s=TSTEPS[tour.i];return document.querySelector(s.sel)}
+function tourPos(){
+  if(!tour)return;
+  var el=tourEl(),sp=tour.spot,bb=tour.bub,vw=window.innerWidth,vh=window.innerHeight;
+  if(!el){sp.style.display="none";bb.style.top=Math.max(20,vh/2-90)+"px";return}
+  var r=el.getBoundingClientRect(),pad=6;
+  var rad="14px";try{var cr=parseFloat(getComputedStyle(el).borderTopLeftRadius);if(cr>=40)rad="999px";else rad=(Math.max(cr,8)+pad)+"px"}catch(e){}
+  sp.style.cssText="display:block;left:"+(r.left-pad)+"px;top:"+(r.top-pad)+"px;width:"+(r.width+pad*2)+"px;height:"+(r.height+pad*2)+"px;border-radius:"+rad;
+  var bh=bb.offsetHeight,below=(r.top+r.height/2)<vh/2,top,dm=document.getElementById("tdemo"),bot=dm?dm.getBoundingClientRect().bottom-pad:r.bottom;
+  if(below)top=Math.min(bot+pad+12,vh-bh-12);else top=Math.max(12,r.top-pad-12-bh);
+  bb.style.top=top+"px";
+}
+function tourShow(i){
+  tour.i=i;var s=TSTEPS[i];
+  var d=document.getElementById("tdemo");if(d)d.remove();
+  try{hoClose()}catch(e){}
+  try{if(tab!==s.tab)setTab(s.tab)}catch(e){}
+  window.scrollTo(0,0);
+  if(s.demo){var dm=document.createElement("div");dm.id="tdemo";dm.className="tdemo";dm.innerHTML=TDEMO[s.demo];tour.root.appendChild(dm)}
+  var b=tour.bub;
+  b.querySelector(".tn").textContent=(i+1)+" / "+TSTEPS.length;
+  b.querySelector("p").innerHTML=s.t;
+  b.querySelector(".tprev").style.visibility=i?"visible":"hidden";
+  b.querySelector(".tnext").textContent=i===TSTEPS.length-1?"تم":"التالي";
+  tour.spot.style.display="none";
+  setTimeout(function(){
+    if(!tour||tour.i!==i)return;
+    var el=tourEl();if(el&&!s.demo){try{var rr=el.getBoundingClientRect();if(rr.top<60||rr.bottom>window.innerHeight-90)el.scrollIntoView({block:"center"})}catch(e){}}
+    tourPos();
+  },i===0?60:380);
+}
+function tourEnd(){
+  if(!tour)return;
+  var back=tour.prev;tour.root.remove();tour=null;
+  document.removeEventListener("keydown",tourKey,true);window.removeEventListener("resize",tourPos);
+  try{setTab(back||"today")}catch(e){}
+}
+function tourKey(e){if(!tour)return;if(e.key==="Escape"){e.preventDefault();tourEnd()}else if(e.key==="ArrowRight"){e.preventDefault();tourGo(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(-1)}}
+function tourGo(n){if(!tour)return;var i=tour.i+n;if(i<0)return;if(i>=TSTEPS.length){tourEnd();return}tourShow(i)}
+function tourStart(auto){
+  if(tour)return;
+  try{if(lkLocked())return}catch(e){}
+  if(auto){var hs=document.getElementById("hosheet");if(hs&&!hs.classList.contains("hide"))return}
+  try{localStorage.setItem(TOURK,"1")}catch(e){}
+  try{hoClose()}catch(e){}
+  var root=document.createElement("div");root.id="tour";root.className="tour";
+  root.innerHTML='<div class="tblock"></div><div class="tspot"></div><div class="tbub" role="dialog" aria-modal="true" aria-label="Tour"><button type="button" class="tclose" aria-label="Close the tour">&#10005;</button><div class="tn"></div><p dir="rtl" lang="ar"></p><div class="tbtn"><button type="button" class="btn s mini tprev">السابق</button><button type="button" class="btn s mini tskip">تخطي</button><button type="button" class="btn mini tnext">التالي</button></div></div>';
+  document.body.appendChild(root);
+  tour={root:root,i:0,prev:tab,spot:root.querySelector(".tspot"),bub:root.querySelector(".tbub")};
+  root.querySelector(".tclose").addEventListener("click",tourEnd);
+  root.querySelector(".tskip").addEventListener("click",tourEnd);
+  root.querySelector(".tprev").addEventListener("click",function(){tourGo(-1)});
+  root.querySelector(".tnext").addEventListener("click",function(){tourGo(1)});
+  document.addEventListener("keydown",tourKey,true);window.addEventListener("resize",tourPos);
+  tourShow(0);
+}
+(function(){var tb=document.getElementById("tourbtn");if(tb)tb.addEventListener("click",function(){tourStart(false)})})();
+setTimeout(function(){try{if(!localStorage.getItem(TOURK))tourStart(true)}catch(e){}},1500);
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.181";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.182";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
@@ -12167,5 +12369,19 @@ main:has(#actionbar){padding-bottom:46px}
 
 /* inline pill icons (no emoji font dependency) */
 .pill .pico{width:12px;height:12px;vertical-align:-2px;margin-right:4px;flex:none}
+/* first-run tour */
+header .tourbtn{position:relative;flex:0 0 auto;width:22px;height:22px;min-width:22px;padding:0;border-radius:50%;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:700 12px/1 inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+header .tourbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+header .tourbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tour .tblock{position:fixed;inset:0;z-index:90;background:transparent}
+.tour .tspot{position:fixed;z-index:92;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.58);border:2px solid var(--acc);display:none;transition:left .2s,top .2s,width .2s,height .2s}
+.tour .tdemo{position:fixed;z-index:91;left:14px;right:14px;top:96px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;pointer-events:none}
+.tour .tbub{position:fixed;z-index:93;left:12px;right:12px;max-width:380px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px;box-shadow:0 14px 34px rgba(0,0,0,.28);top:20px}
+.tour .tbub p{margin:6px 30px 10px 0;font-size:15px;line-height:1.75}
+.tour .tbub .tn{font-size:12px;color:var(--muted);font-weight:650}
+.tour .tbub .tclose{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;border-radius:50%}
+.tour .tbub .tbtn{display:flex;gap:8px;align-items:center}
+.tour .tbub .tbtn .btn{width:auto;margin:0;flex:0 0 auto}
+.tour .tbub .tskip{margin-right:auto}
 </style>
 </body></html>
