@@ -90,7 +90,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  let cd=await txt();
  console.log('   GP condition page:',JSON.stringify(cd.replace(/\n+/g,' | ')).slice(0,1200));
  ck('GP condition page shows a full prescription',/Prescription/i.test(cd)&&/Salbutamol/i.test(cd));
- ck('GP condition page carries label and disclaimer, no source name',/other source/.test(cd)&&/educational purposes only/i.test(cd)&&!/Mohamed|gpscope/i.test(cd));
+ ck('GP condition page carries label and disclaimer, no source name',/other source/.test(cd)&&/educational purposes only/i.test(cd)&&!/Mohamed|GPdrugs1/i.test(cd));
  await p.screenshot({path:SHOTS+'/05-condition-gp.png'});
  await p.evaluate(()=>window.scrollTo(0,700));await sleep(400);
  await p.screenshot({path:SHOTS+'/05b-condition-gp-lines.png'});

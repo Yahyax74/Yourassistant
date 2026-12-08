@@ -7,7 +7,7 @@ const ROOT='/tmp/ya',PORT=8431,SHOTS='/tmp/shots';
 const MIME={'.html':'text/html','.js':'text/javascript','.png':'image/png','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const res=[];const ck=(n,ok,d)=>{res.push({n,ok});console.log((ok?'PASS ':'FAIL ')+n+(d!==undefined?'  ['+String(d).slice(0,400)+']':''))};
-const GP=JSON.parse(fs.readFileSync(ROOT+'/rx/gpscope.json','utf8'));
+const GP=JSON.parse(fs.readFileSync(ROOT+'/rx/GPdrugs1.json','utf8'));
 // what the page behind each linked name must show (link text -> text expected on that page)
 const TOK={'Pethidine':'Pethedin','Oral Iron':'Iron','Oral Calcium':'Calcium','Vitamin D3':'Vitamin D',
  'Bran Tablets':'Bran','Amoxicillin / Clavulanate':'Amoxicillin','Amoxicillin / Clavulanic Acid':'Amoxicillin',

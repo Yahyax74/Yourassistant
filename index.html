@@ -10181,7 +10181,7 @@ function rxlFetch(first,cb){
   var lp=fetch(rxlBase()+"drug_links.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   var sp=fetch(rxlBase()+"sections.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   var pp=fetch(rxlBase()+"protocol_dx.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-  var gp=fetch(rxlBase()+"gpscope.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  var gp=fetch(rxlBase()+"GPdrugs1.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   Promise.all([fetch(rxlBase()+"rx.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}),lp,sp,pp,gp]).then(function(res){
     var d=res[0],lk=res[1],sc=res[2];
     rxl.secmap=rxlSecMap(sc);
@@ -11997,7 +11997,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.175";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.176";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
