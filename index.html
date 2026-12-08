@@ -710,6 +710,12 @@ details.card>summary h2 .bdg{margin-left:0}
 .plres::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:999px}
 .plres:hover,.plres:focus-visible{opacity:1;color:var(--acc);border-color:var(--acc)}
 .plres.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);opacity:1}
+.resrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+.resrow .rt{flex:1;min-width:0}
+.resrow .rt b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resrow .rt small{display:block;color:var(--muted);font-size:11.5px}
+.resrow .btn.mini{flex:0 0 auto}
+.resrow .rv{flex:0 1 auto;min-width:0;max-width:45%;font-weight:700;font-size:12px;color:var(--acc);background:var(--acc-soft);border-radius:99px;padding:3px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jumprow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .jumprow button{border:1px solid var(--chipline);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
 .jlist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -3549,8 +3555,8 @@ function resAdd(label){
   draft.tasks=draft.tasks||[];
   var dup=draft.tasks.some(function(x){return isRes(x)&&!x.done&&String(x.t||"").trim().toLowerCase()===t.toLowerCase()});
   if(dup){toast("Already waiting for "+t);return}
-  draft.tasks.push({t:t,k:"res",o:(draft.date||today()),due:addDays(1),done:false,val:"",rn:"",rd:""});
-  renderTasks();syncTasks();try{renderPlan()}catch(e){}toast("Waiting for "+t+" \u00b7 expected "+fmtDate(addDays(1)));
+  draft.tasks.push({t:t,k:"res",o:today(),due:addDays(1),done:false,val:"",rn:"",rd:""});
+  renderTasks();syncTasks();try{renderPlan()}catch(e){}try{renderFU()}catch(e){}toast("Waiting for "+t+" \u00b7 expected "+fmtDate(addDays(1)));
 }
 function resIdx(label){
   var t=String(label||"").trim().toLowerCase(),ts=draft.tasks||[];
@@ -3558,13 +3564,35 @@ function resIdx(label){
   return -1;
 }
 function resOn(label){return resIdx(label)>-1}
+function resBtnHTML(label){
+  if(resOn(label))return "";
+  return '<button type="button" class="plres" data-plres="'+esc(label)+'" title="Waiting for result" aria-label="Waiting for result: '+esc(label)+'">R</button>';
+}
+function resTrunc(s,n){var x=String(s||"");n=n||18;return x.length>n?x.slice(0,n-1)+"\u2026":x}
+function resBoxHTML(){
+  var ts=draft.tasks||[],wait=[],back=[];
+  ts.forEach(function(t,i){if(!isRes(t))return;if(t.done)back.push({t:t,i:i});else wait.push({t:t,i:i})});
+  if(!wait.length&&!back.length)return "";
+  var h='<div class="lbl xl">Results</div>';
+  wait.sort(function(a,b){return String(a.t.due||"")<String(b.t.due||"")?-1:1});
+  wait.forEach(function(o){
+    h+='<div class="resrow"><div class="rt"><b>'+esc(o.t.t)+'</b><small>'+esc(resWhen(o.t,today()))+'</small></div>'+
+       '<button type="button" class="btn mini" data-xact="taskres" data-i="'+o.i+'">Result</button>'+
+       '<button type="button" class="xbtn" data-xact="taskdel" data-i="'+o.i+'" aria-label="Stop waiting for this result">&#10005;</button></div>';
+  });
+  back.forEach(function(o){
+    h+='<div class="resrow back"><div class="rt"><b>'+esc(o.t.t)+'</b><small>'+esc(o.t.rd?fmtDate(o.t.rd):"")+'</small></div>'+
+       '<span class="rv" title="'+esc(o.t.val||"")+'">'+esc(resTrunc(o.t.val,18))+'</span></div>';
+  });
+  return h;
+}
 function resToggle(label){
   var t=String(label||"").trim().slice(0,120);if(!t)return;
   draft.tasks=draft.tasks||[];
   var i=resIdx(t);
   if(i>-1){
     draft.tasks.splice(i,1);
-    renderTasks();syncTasks();try{renderPlan()}catch(e){}
+    renderTasks();syncTasks();try{renderPlan()}catch(e){}try{renderFU()}catch(e){}
     toast("Removed "+t);
     return;
   }
@@ -3572,7 +3600,7 @@ function resToggle(label){
 }
 function resFind(id,i){
   var c=id?(cases.find(function(x){return x.id===id})||null):null;
-  var src=c||draft,t=(src.tasks||[])[+i];
+  var src=(c&&draft&&draft.id===c.id)?draft:(c||draft),t=(src.tasks||[])[+i];
   return (t&&isRes(t))?{c:c,src:src,t:t,i:+i}:null;
 }
 function resOpen(id,i){
@@ -3584,7 +3612,7 @@ function resOpen(id,i){
    '<label style="margin-top:10px">Note (optional)</label><input id="resnote" value="'+esc(t.rn||"")+'" placeholder="e.g. repeat in 3 hours" autocomplete="off" maxlength="120">'+
    '<div id="reswarn" class="small" style="color:#a3341f;margin-top:8px;display:none"></div>'+
    '<button class="btn" data-xact="ressave" data-id="'+esc(id||"")+'" data-i="'+i+'" style="width:100%;margin-top:12px">Save result</button>'+
-   '<p class="hint">Saving adds a line to the case follow-up and marks this result received.</p></div></div>');
+   '<p class="hint">Saving marks this result received and shows it in Follow-up.</p></div></div>');
 }
 function resSave(id,i){
   var f=resFind(id,i);if(!f)return;
@@ -3592,16 +3620,12 @@ function resSave(id,i){
   if(!val){toast("Type the result first");return}
   var w=idTextWarn(rn);
   if(w){var e=$("#reswarn");if(e){e.style.display="";e.textContent=w}toast("Check the note before saving");return}
-  var t=f.t,src=f.src,wasDone=!!t.done;
+  var t=f.t,src=f.src;
   t.val=val;t.rn=rn;t.rd=today();t.done=true;
-  src.fu=src.fu||[];
-  var line="Result: "+t.t+" "+val+(rn?" - "+rn:"");
-  var hit=-1;
-  if(wasDone){for(var k=src.fu.length-1;k>=0;k--){var fe=src.fu[k];if(fe&&String(fe.t||"").indexOf("Result: "+t.t+" ")===0){hit=k;break}}}
-  if(hit>-1)src.fu[hit]={d:today(),t:line};
-  else src.fu.push({d:today(),t:line});
   src.updated=Date.now();
-  if(f.c){persist();updateCount();}else{try{renderFU()}catch(e){}syncTasks();}
+  if(f.c&&f.src!==draft){persist();updateCount();}else{syncTasks();if(f.c)updateCount();}
+  try{renderFU()}catch(e){}
+  try{renderPlan()}catch(e){}
   hoClose();
   try{renderTasks()}catch(e){}
   try{renderToday()}catch(e){}
@@ -3930,7 +3954,7 @@ document.addEventListener("click",function(e){
     $("#tasknew").value="";renderTasks();syncTasks();toast(taskKind==="res"?"Waiting for result":(draft.id?"Task saved":"Task added"))}
   else if(a==="tasktog"){draft.tasks[n].done=!draft.tasks[n].done;renderTasks();syncTasks()}
   else if(a==="nnbulk"){nnRun()}
-  else if(a==="taskdel"){var _rt=draft.tasks.splice(n,1)[0];renderTasks();syncTasks();toastUndo("Task deleted.",function(){draft.tasks=draft.tasks||[];draft.tasks.splice(Math.min(n,draft.tasks.length),0,_rt);renderTasks();syncTasks()})}
+  else if(a==="taskdel"){var _rt=draft.tasks.splice(n,1)[0];renderTasks();syncTasks();try{renderFU()}catch(e){}try{renderPlan()}catch(e){}toastUndo("Task deleted.",function(){draft.tasks=draft.tasks||[];draft.tasks.splice(Math.min(n,draft.tasks.length),0,_rt);renderTasks();syncTasks();try{renderFU()}catch(e){}try{renderPlan()}catch(e){}})}
   else if(a==="ttoday"){var c=cases.find(function(x){return x.id===b.dataset.id});if(c&&c.tasks&&c.tasks[n]){c.tasks[n].done=true;c.updated=Date.now();persist();renderToday();toast("Done")}}
 });
 
@@ -5047,7 +5071,7 @@ function plRowHTML(p,hot,_pshk,PSHKX){
   var bx=(p.lt==='proh'?'<span class="pbx"></span>':'<span class="bx"></span>');
   var _btn='<button type="button" class="'+cls+'" data-cpl="'+esc(p.l)+'" data-dxs="'+esc((p.dx||[]).join(" "))+'">'+bx+'<span class="gt">'+lead+esc(p.l)+small+(p.lt==='proh'?'':'<span class="hotdot"> \u25CF</span>')+note+'</span></button>';
   if(p.lt==='proh')return _btn;
-  return '<span class="plrow">'+_btn+'<button type="button" class="plres'+(resOn(p.l)?" on":"")+'" data-plres="'+esc(p.l)+'" aria-pressed="'+(resOn(p.l)?"true":"false")+'" title="Waiting for result" aria-label="Waiting for result: '+esc(p.l)+'">R</button></span>';
+  return '<span class="plrow">'+_btn+resBtnHTML(p.l)+'</span>';
 }
 function cpPlanHTML(){
   plAlias(draft);
@@ -5090,7 +5114,7 @@ function cpPlanHTML(){
   var loose=draft.plan.filter(function(x){return fp.indexOf(x)<0&&CPG.every(function(g){return (draft.pcs||{})[x]!==g[0]})});
   if(loose.length)h+='<div class="lbl xl">Other</div><div class="chips">'+loose.map(function(x){return '<button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>';
   setTimeout(plNitApply,0);setTimeout(plWhenApply,0);setTimeout(cpHidRender,0);setTimeout(function(){try{plRollup()}catch(e){}},0);
-  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result, and again to remove it.</p>';
+  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result. It moves to Follow-up until the result is in.</p>';
   h+='<div id="cphid"></div>';h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function cpHidRender(){
@@ -5413,11 +5437,11 @@ function planHTML(){
   PLAN.forEach(function(sec){
     var custom=draft.plan.filter(function(x){return fp.indexOf(x)<0&&(draft.pcs||{})[x]===sec[0]});
     h+='<div class="lbl">'+esc(sec[0])+'</div><div class="chips">'+sec[1].concat(custom).map(function(x){
-      return '<span class="plw"><button type="button" class="chip sm'+(draft.plan.indexOf(x)>-1?" on":"")+'" data-pl="'+esc(x)+'">'+esc(x)+'</button><button type="button" class="plres'+(resOn(x)?" on":"")+'" data-plres="'+esc(x)+'" aria-pressed="'+(resOn(x)?"true":"false")+'" title="Waiting for result" aria-label="Waiting for result: '+esc(x)+'">R</button></span>';
+      return '<span class="plw"><button type="button" class="chip sm'+(draft.plan.indexOf(x)>-1?" on":"")+'" data-pl="'+esc(x)+'">'+esc(x)+'</button>'+resBtnHTML(x)+'</span>';
     }).join("")+othBtn("plan:"+sec[0])+'</div>'+orow("plan:"+sec[0]);
   });
-  if(loose.length)h+='<div class="lbl">Other</div><div class="chips">'+loose.map(function(x){return '<span class="plw"><button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button><button type="button" class="plres'+(resOn(x)?" on":"")+'" data-plres="'+esc(x)+'" aria-pressed="'+(resOn(x)?"true":"false")+'" title="Waiting for result" aria-label="Waiting for result: '+esc(x)+'">R</button></span>'}).join("")+'</div>';
-  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result, and again to remove it.</p>';
+  if(loose.length)h+='<div class="lbl">Other</div><div class="chips">'+loose.map(function(x){return '<span class="plw"><button type="button" class="chip sm on" data-pl="'+esc(x)+'">'+esc(x)+'</button>'+resBtnHTML(x)+'</span>'}).join("")+'</div>';
+  h+='<p class="hint" style="margin:6px 0 0">Tap R beside an order to wait for its result. It moves to Follow-up until the result is in.</p>';
   h+='<div id="pdonebox"></div>';setTimeout(plDoneRender,0);return sec("plan","t-plan",'Plan / orders <span class="x small muted">optional</span>',h,draft.plan.length>0);
 }
 function renderHist(){
@@ -6525,12 +6549,13 @@ function vitalsHTML(){
     }).join("")+'</div><div style="margin-top:10px"><div class="lbl" style="margin-top:0">RBS unit</div>'+seg("ru",["mg/dL","mmol/L"],draft.ru||"mg/dL")+'</div><p class="hint" id="vhint">'+esc(vitHint(draft.age))+'</p>');
 }
 function fuHTML(){
-  return sec("fu","t-fu","Follow-up",'<div id="fulist"></div>'+
+  return sec("fu","t-fu","Follow-up",'<div id="resbox"></div><div id="fulist"></div>'+
    '<div class="row" style="margin-top:8px"><input id="funew" placeholder="Add an update (e.g. CXR done, improving)" autocomplete="off"><button type="button" class="btn mini" data-act="fuadd">Add</button></div>'+
    '<p class="hint">'+(draft.id?"Updates are saved to this case immediately.":"Saved when you press Save case.")+'</p>'+
    '<div id="outwrap" class="'+(draft.status==="Closed"?"":"hide")+'" style="margin-top:10px"><label>Outcome</label>'+seg("outcome",OUTCOMES,draft.outcome)+'</div>');
 }
 function renderFU(){
+  var rb=$("#resbox"); if(rb)rb.innerHTML=resBoxHTML();
   var el=$("#fulist"); if(!el)return;
   el.innerHTML=draft.fu.length?draft.fu.map(function(f,i){
     return '<div class="fu"><span class="fd">'+esc(fmtDate(f.d))+'</span><span class="ft">'+esc(f.t)+'</span><button type="button" class="xbtn" data-fudel="'+i+'" aria-label="Delete">&#10005;</button></div>';
@@ -12026,7 +12051,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.180";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.181";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
