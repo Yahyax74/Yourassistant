@@ -12133,9 +12133,13 @@ function fwImport(file){
         notes.push(nm);
       }
       names.push(fin.toLowerCase());
-      plan.push({name:fin.slice(0,80),reqs:l.reqs});
+      var pk={};l.reqs.forEach(function(q){if(q.parent)pk[q.parent]=1});
+      var grp=Object.keys(pk).length;
+      plan.push({name:fin.slice(0,80),reqs:l.reqs,groups:grp,leaves:l.reqs.length-grp});
     });
-    var msg="Framework file: "+plan.length+(plan.length===1?" logbook":" logbooks")+", "+total+(total===1?" requirement":" requirements")+". "+plan.map(function(p){return p.name+" ("+p.reqs.length+")"}).join(", ")+". "+(notes.length?notes.join(", ")+(notes.length===1?" already exists here, so it is added under a new name. ":" already exist here, so they are added under new names. "):"")+"No cases are added, changed or deleted, and your existing logbooks stay as they are.";
+    var tl=0;plan.forEach(function(p){tl+=p.leaves});
+    function cnt(n,g){return n+(n===1?" requirement":" requirements")+(g?" in "+g+(g===1?" group":" groups"):"")}
+    var msg="Framework file: "+plan.length+(plan.length===1?" logbook":" logbooks")+", "+cnt(tl,0)+" to log, the same count the logbook card shows. "+plan.map(function(p){return p.name+" ("+cnt(p.leaves,p.groups)+")"}).join(", ")+". "+(notes.length?notes.join(", ")+(notes.length===1?" already exists here, so it is added under a new name. ":" already exist here, so they are added under new names. "):"")+"No cases are added, changed or deleted, and your existing logbooks stay as they are.";
     appChoice("Add logbook framework",msg,["Add to my logbooks","Cancel"],function(i){
       if(i!==0)return;
       var addedL=[],stamp=Date.now(),seq=0;
