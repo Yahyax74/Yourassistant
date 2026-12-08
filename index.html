@@ -4254,12 +4254,14 @@ function hoAddDo(c,mode,old){
   toast(mode==="replace"?"Case replaced from handover":"Case added from handover");setTab("today");
 }
 function hoFromText(t){
+  if(/#f=/.test(String(t||""))&&!/#[hl]=/.test(String(t||""))){fwLinkOpen(t);return}
   var lm=String(t||"").match(/#l=([A-Za-z0-9_-]+)/);
   if(lm){hoDecode(lm[1]).then(function(o){var r=lbhClean(o);if(!r){toast("Not a YourLog logbook");return}lbhView(r)}).catch(function(){toast("Link damaged or incomplete")});return}
   var m=String(t||"").match(/#h=([A-Za-z0-9_-]+)/);if(!m){toast("No handover link found");return}
   hoDecode(m[1]).then(function(o){var c=hoClean(o);if(!c){toast("Not a YourLog handover");return}hoPreview(c)}).catch(function(){toast("Link damaged or incomplete")});
 }
 function hoCheckHash(){
+  if(location.hash.indexOf("#f=")===0){window._hoRaw=location.href;hoFromText(location.hash);try{history.replaceState(null,"",hoBase())}catch(e){}}
   if(location.hash.indexOf("#l=")===0){window._hoRaw=location.href;hoFromText(location.hash);try{history.replaceState(null,"",hoBase())}catch(e){}}
   if(location.hash.indexOf("#h=")===0){window._hoRaw=location.href;hoFromText(location.hash);try{history.replaceState(null,"",hoBase())}catch(e){}}
 }
@@ -12120,10 +12122,12 @@ function fwImport(file){
   if(!file)return;
   if(file.size>1048576){toast("Framework not applied: file too large");return}
   var r=new FileReader();
-  r.onload=function(){
-    var d,total;
-    try{d=JSON.parse(r.result);total=fwCheck(d)}
-    catch(e){toast("Framework not applied: not a valid framework file");return}
+  r.onload=function(){var d;try{d=JSON.parse(r.result);fwCheck(d)}catch(e){toast("Framework not applied: not a valid framework file");return}fwReview(d,"file")};
+  r.onerror=function(){toast("Framework not applied: could not read the file")};
+  r.readAsText(file);
+}
+/* one preview and one apply path for a framework file and a framework link; d has already passed fwCheck */
+function fwReview(d,what){
     var names=LB.logbooks.map(function(l){return String(l.name||"").trim().toLowerCase()}),plan=[],notes=[];
     d.logbooks.forEach(function(l){
       var nm=l.name.trim(),fin=nm;
@@ -12139,7 +12143,7 @@ function fwImport(file){
     });
     var tl=0;plan.forEach(function(p){tl+=p.leaves});
     function cnt(n,g){return n+(n===1?" requirement":" requirements")+(g?" in "+g+(g===1?" group":" groups"):"")}
-    var msg="Framework file: "+plan.length+(plan.length===1?" logbook":" logbooks")+", "+cnt(tl,0)+" to log, the same count the logbook card shows. "+plan.map(function(p){return p.name+" ("+cnt(p.leaves,p.groups)+")"}).join(", ")+". "+(notes.length?notes.join(", ")+(notes.length===1?" already exists here, so it is added under a new name. ":" already exist here, so they are added under new names. "):"")+"No cases are added, changed or deleted, and your existing logbooks stay as they are.";
+    var msg="Framework "+what+": "+plan.length+(plan.length===1?" logbook":" logbooks")+", "+cnt(tl,0)+" to log, the same count the logbook card shows. "+plan.map(function(p){return p.name+" ("+cnt(p.leaves,p.groups)+")"}).join(", ")+". "+(notes.length?notes.join(", ")+(notes.length===1?" already exists here, so it is added under a new name. ":" already exist here, so they are added under new names. "):"")+"No cases are added, changed or deleted, and your existing logbooks stay as they are.";
     appChoice("Add logbook framework",msg,["Add to my logbooks","Cancel"],function(i){
       if(i!==0)return;
       var addedL=[],stamp=Date.now(),seq=0;
@@ -12159,22 +12163,54 @@ function fwImport(file){
         lbSave();try{renderBk()}catch(e){}try{renderLog()}catch(e){}
       });
     });
-  };
-  r.onerror=function(){toast("Framework not applied: could not read the file")};
-  r.readAsText(file);
+}
+/* ---- framework as a link: same payload as the file, kept in the URL fragment (#f=), never sent to a server ---- */
+var FW_LINK_MAX=2000,FW_CODE_MAX=4000;
+function fwSum(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return ("0000000"+h.toString(36)).slice(-7)}
+function fwLinkBuild(d){
+  return hoEncode(d).then(function(code){return {url:hoBase()+"#f="+code+"."+fwSum(code),code:code}});
+}
+function fwLinkOpen(t){
+  var m=String(t||"").match(/#f=([A-Za-z0-9_-]+)\.([0-9a-z]{7})(?![A-Za-z0-9_-])/);
+  function no(){toast("Framework not applied: link damaged, incomplete or not a framework link")}
+  if(!m||m[1].length>FW_CODE_MAX||fwSum(m[1])!==m[2]){no();return}
+  hoDecode(m[1]).then(function(d){
+    try{fwCheck(d)}catch(e){if(e&&e.message==="unsupported version")toast("Framework not applied: made by a newer version of YourLog. Update the app, or ask for the file.");else no();return}
+    fwReview(d,"link");
+  }).catch(no);
+}
+function fwLinkMake(){
+  var out=document.getElementById("fwlinkout");if(!out)return;
+  var d=fwDownload();if(!d)return;
+  fwLinkBuild(d).then(function(r){
+    window._fwUrl="";
+    if(r.url.length>FW_LINK_MAX){
+      out.innerHTML='<p class="small" style="color:#a3341f">This framework is too big for a link that chat apps carry reliably ('+r.url.length+' characters, the limit is '+FW_LINK_MAX+'). Use Export framework and send the file instead.</p>';
+      return;
+    }
+    window._fwUrl=r.url;
+    out.innerHTML='<label>Link ('+r.url.length+' characters)</label><textarea readonly id="fw-url" style="min-height:70px;font-size:12px">'+esc(r.url)+'</textarea>'+
+      '<div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" class="btn mini" data-fw="linkcopy">Copy link</button>'+(navigator.share?'<button type="button" class="btn s mini" data-fw="linkshare">Share...</button>':"")+'</div>'+
+      '<p class="hint">The link holds logbook names and requirements only, no cases. Anyone with the link can read those names and requirement notes.</p>';
+  }).catch(function(){out.innerHTML='<p class="small" style="color:#a3341f">Could not make a link. Use Export framework instead.</p>'});
 }
 function fwCardHTML(){
   return '<div class="card" id="fwcard"><h2>Logbook framework</h2>'+
     '<p class="small muted">Only the structure of your logbooks: their names and requirements. No cases, dates or places. This is not a backup.</p>'+
     '<div class="btnrow"><button type="button" class="btn s" data-fw="export">Export framework</button>'+
     (bkShareOK()?'<button type="button" class="btn s" data-fw="share">Share framework</button>':'')+
+    '<button type="button" class="btn s" data-fw="link">Share as link</button>'+
     '<button type="button" class="btn s" data-fw="import">Import framework</button></div>'+
+    '<div id="fwlinkout" style="margin-top:10px"></div>'+
     '<input type="file" id="fwfile" accept=".json,application/json" class="hide"></div>';
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-fw]");if(!b)return;
   var a=b.dataset.fw;
   if(a==="export")fwExport(false);else if(a==="share")fwExport(true);
+  else if(a==="link")fwLinkMake();
+  else if(a==="linkcopy")copyText(window._fwUrl||"").then(function(ok){toast(ok?"Link copied":"Copy failed")});
+  else if(a==="linkshare")navigator.share({title:"YourLog logbook framework",url:window._fwUrl}).catch(function(){});
   else if(a==="import"){var f=document.getElementById("fwfile");if(f){f.value="";f.click()}}
 });
 document.addEventListener("change",function(e){
@@ -12253,11 +12289,11 @@ function tourStart(auto){
   tourShow(0);
 }
 (function(){var tb=document.getElementById("tourbtn");if(tb)tb.addEventListener("click",function(){tourStart(false)})})();
-setTimeout(function(){try{if(!localStorage.getItem(TOURK))tourStart(true)}catch(e){}},1500);
+setTimeout(function(){try{if(!localStorage.getItem(TOURK)&&!window._hoRaw)tourStart(true)}catch(e){}},1500);
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.182";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.183";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
