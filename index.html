@@ -6539,6 +6539,13 @@ function csvVit(c){
   var o=[];VITS.forEach(function(x){var v=(c.v||{})[x[0]];if(v!==undefined&&v!=="")o.push(x[2]+" "+v+(x[0]==="rbs"?" "+(c.ru==="mmol/L"?"mmol/L":"mg/dL"):""))});
   return o.join(", ");
 }
+function pico(k){
+  var a='<svg class="pico" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">';
+  if(k==="lb")a+='<rect x="2" y="1.5" width="8" height="9" rx="1.6"/><path d="M4.6 1.5v9"/>';
+  else if(k==="note")a+='<path d="M2.1 8.5 7.8 2.8l1.4 1.4-5.7 5.7-1.9.5z" fill="currentColor" stroke="none"/>';
+  else a+='<path d="M3.3 1.6h5.4v9L6 8.4l-2.7 2.2z" fill="currentColor" stroke="none"/>';
+  return a+'</svg>';
+}
 function renderList(){
   var list=filtered(), el=$("#clist");if(!el)return;
   if(!list.length){el.innerHTML='<div class="empty">'+(cases.length?"No cases match this search.":"No cases yet. Add your first one from New.")+'</div>'+(cases.length?'<button class="btn s" data-xact="clearsearch" style="width:100%;margin-top:8px">Clear search</button>':"");return}
@@ -6552,9 +6559,9 @@ function renderList(){
     if(c.status==="Closed"&&c.outcome)pills+='<span class="pill acc">'+esc(c.outcome)+'</span>';
     if(st){pills+='<span class="pill">✓ '+st.done+'/'+st.total+'</span>';if(st.flags.length)pills+='<span class="pill red">Flags '+st.flags.length+'</span>'}
     pills+=vitPills(c);
-    lbNames(c).forEach(function(n){pills+='<span class="pill acc">📒 '+esc(n)+'</span>'});
-    if(c.fu&&c.fu.length)pills+='<span class="pill">📝 '+c.fu.length+'</span>';
-    var ur=(c.rd||[]).filter(function(r){return !r.done}).length; if(ur)pills+='<span class="pill">📖 '+ur+'</span>';
+    lbNames(c).forEach(function(n){pills+='<span class="pill acc">'+pico("lb")+esc(n)+'</span>'});
+    if(c.fu&&c.fu.length)pills+='<span class="pill">'+pico("note")+c.fu.length+'</span>';
+    var ur=(c.rd||[]).filter(function(r){return !r.done}).length; if(ur)pills+='<span class="pill">'+pico("read")+ur+'</span>';
     var rw=resWait(c).length;if(rw)pills+='<span class="pill acc">'+rw+' result'+(rw===1?'':'s')+' waiting</span>';
     if(c.status==="Open"){var ds=daysSince(lastTouch(c));if(ds>=2)pills+='<span class="pill red">No update '+ds+'d</span>'}
     var qline=(q.pos.length||q.neg.length)?'<div class="note">'+(q.pos.length?'+ '+esc(q.pos.join(", ")):'')+(q.pos.length&&q.neg.length?' · ':'')+(q.neg.length?'− '+esc(q.neg.join(", ")):'')+'</div>':'';
@@ -6647,7 +6654,7 @@ function renderCases(){
   $("#v-cases").innerHTML=
    (backupStale()?'<div class="warn" style="margin:0 0 10px;cursor:pointer" data-tab-go="bk">No backup yet. Tap to save one.</div>':'')+
    '<div class="card"><h2>Cases</h2>'+
-   '<input type="search" id="csearch" placeholder="Search code, complaint, diagnosis, findings" value="'+esc(q)+'">'+
+   '<input type="search" id="csearch" placeholder="Search code or complaint" value="'+esc(q)+'">'+
    '<div style="margin-top:8px">'+seg("filter",["All","Open","Closed"],filter)+'</div>'+
    '<label class="lbf">Sort<select id="sortsel">'+[["new","Newest first"],["old","Oldest first"],["open","Open first"],["cc","Complaint A to Z"]].map(function(o){return '<option value="'+o[0]+'"'+(sortBy===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
    (savedF.length||q||filter!=="All"||lbF||sortBy!=="new"?'<div class="sfrow">'+savedF.map(function(f){return '<span class="sfchip"><button type="button" data-sf="'+esc(f.id)+'">'+esc(f.name)+'</button><button type="button" class="sfx" data-sfdel="'+esc(f.id)+'" aria-label="Remove saved view">×</button></span>'}).join('')+'<button type="button" class="sfadd" data-sfadd="1">+ Save this view</button></div>':'')+
@@ -11997,7 +12004,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.177";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.178";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
@@ -12096,7 +12103,7 @@ nav button.on b{background:var(--acc-soft)!important}
 nav button svg{width:20px!important;height:20px!important}
 html[data-theme=dark] nav{background:rgba(26,25,38,.94)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important}
 @media(prefers-color-scheme:dark){html[data-theme=auto] nav{background:rgba(26,25,38,.94)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important}}
-#fab{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;box-shadow:0 14px 34px rgba(31,29,60,.18)!important;bottom:calc(88px + var(--sab))!important;font-weight:700!important;font-family:var(--sans)!important}
+#fab{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;box-shadow:0 14px 34px rgba(31,29,60,.18)!important;font-weight:700!important;font-family:var(--sans)!important}
 
 .card[style*="warn-soft"]{background:var(--warn-soft)!important}
 .card[style*="warn-soft"] h2{color:var(--warn)!important}
@@ -12110,5 +12117,12 @@ html[data-theme=dark] .fu .btn,html[data-theme=dark] .fu .btn.mini{color:var(--a
 .actionbar{bottom:calc(94px + env(safe-area-inset-bottom))!important;padding:10px 18px 4px!important;background:linear-gradient(transparent,var(--bg) 45%)!important}
 .actionbar .in{gap:10px;max-width:720px}
 main:has(#actionbar){padding-bottom:46px}
+
+/* inline pill icons (no emoji font dependency) */
+.pill .pico{width:12px;height:12px;vertical-align:-2px;margin-right:4px;flex:none}
+
+/* the summary button has no case context on Today, and the app's own collision
+   fallback parks it over a case row there; keep it off that tab */
+body:has(#v-today:not(.hide)) #fab{display:none!important}
 </style>
 </body></html>
