@@ -726,6 +726,8 @@ details.card>summary h2 .bdg{margin-left:0}
 .stepbar .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .stepbar .top b{font-size:16px}
 .stepbar .top button{border:1px solid var(--chipline);background:var(--chip);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+.stepbar .tb button{padding:5px 6px}
+@media(max-width:359px){.stepbar .tb button{padding:5px 4px;font-size:11px}.stepbar .tb .calcbtn svg{width:16px;height:16px}.stepbar .tb .calcbtn{gap:3px}}
 .pills{display:flex;gap:4px}
 .pills button{flex:1;height:8px;border:0;border-radius:99px;background:var(--chipline);padding:0;cursor:pointer}
 .pills button.done{background:#7FBDB5}.pills button.on{background:var(--acc)}
@@ -12024,7 +12026,7 @@ lkMigrate();if(lkOn())lkShade();else lkResetIdle();
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.179";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="2.16.180";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
