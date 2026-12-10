@@ -214,6 +214,13 @@ const CASES=[
 ['Diabetic foot problem','جرح قدم ما يلتيم مع سكري وتنميل قدمين',{as_numb:1}],
 ['Chest pain','pressure pain, pain 8/10, ecg done, troponin sent, aspirin given',{ch_press:1}],
 ['Fever','حرارة 39.5 مع قشعريرة وكحة، عملنا مزرعة دم ومضاد حيوي',{on_rigor:1,ce_cough:1}],
+/* --- 3.9.1 context: exam sign vs weather trigger --- */
+['Chest pain','بالفحص تعرق وبارد',{in_sweat:1,in_cool:1}],
+['Chest pain','فحصه بارد ومتعرق',{in_sweat:1}],
+['Chest pain','البرد يثيره',{tr_cold:1}],
+['Chest pain','يزيد مع البرد',{tr_cold:1}],
+['Chest pain','on exam sweaty and cold',{in_sweat:1,in_cool:1}],
+['Chest pain','cold weather triggers it',{tr_cold:1}],
 ];
 
 let tp=0,fp=0,fn=0,reversedNeg=0,amb=0,checkedTp=0,checkedFp=0;
@@ -256,6 +263,26 @@ for(const [cc,text] of [['Chest pain','مافي تعرق ولا غثيان ول�
   const r=QIN.parseFree(text,D.H.concat(D.E),cc);
   const yes=r.suggestions.filter(s=>s.polarity===1&&!s.ambiguous);
   ok(yes.length===0,'all-negated '+text+' -> '+yes.map(s=>s.id).join(','));
+}
+
+/* context routing must not cross: exam «بارد» is never Cold weather,
+   trigger «البرد يثيره» is never the clammy/cold-hands sign */
+for(const [text,mustNot] of [['بالفحص تعرق وبارد',['tr_cold']],
+  ['فحصه تعرق وبارد',['tr_cold']],['on exam sweaty and cold',['tr_cold']],
+  ['البرد يثيره',['in_sweat','in_cool']],['يزيد مع البرد',['in_sweat','in_cool']],
+  ['cold weather triggers it',['in_sweat','in_cool']]]){
+  const D=CPX['Chest pain'];D.H.forEach(x=>x._part='H');D.E.forEach(x=>x._part='E');
+  const ids=QIN.parseFree(text,D.H.concat(D.E),'Chest pain').suggestions.map(x=>x.id);
+  mustNot.forEach(id=>ok(!ids.includes(id),'context '+text+' must not suggest '+id+' got '+ids.join(',')));
+}
+/* plan orders: «اطلب تخطيط» alone is an ECG order; ekg too */
+{
+  const D=CPX['Chest pain'];
+  const p1=QIN.parsePlan('اطلب تخطيط وتروبونين',D.PL);
+  ok(p1.some(p=>/ECG/i.test(p.label)),'اطلب تخطيط -> ECG plan, got '+p1.map(p=>p.label).join(' | '));
+  ok(p1.some(p=>/troponin/i.test(p.label)),'تروبونين -> troponin plan');
+  ok(QIN.parsePlan('order an ekg',D.PL).some(p=>/ECG/i.test(p.label)),'ekg -> ECG plan');
+  ok(QIN.parsePlan('ECG please',D.PL).some(p=>/ECG/i.test(p.label)),'ECG -> ECG plan');
 }
 
 /* ---- complaint search: every selectable complaint by its main synonym ---- */

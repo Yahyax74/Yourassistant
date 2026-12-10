@@ -30,12 +30,12 @@ const qinFile = fs.readFileSync(path.join(root, 'qin.js'), 'utf8');
 let fails = 0, checks = 0;
 function ok(c, m) { checks++; if (!c) { fails++; console.log('FAIL', m); } }
 
-/* ---- 1. bridge + version-stamped external qin.js (3.9.0: inlining
+/* ---- 1. bridge + version-stamped external qin.js (3.9.1: inlining
    pushed index.html over the push size limit, HTTP 413; the ?v= stamp
    + network-first SW prevent version skew, as with i18n/cpx2/r3rx) ---- */
 ok(html.includes('window.QINAPP={get CP2(){return CP2},get draft(){return draft}'),
    'QINAPP bridge published from inside the app IIFE');
-ok(html.includes('<script src="qin.js?v=3.9.0"></script>'), 'qin.js loaded version-stamped');
+ok(html.includes('<script src="qin.js?v=3.9.1"></script>'), 'qin.js loaded version-stamped');
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const inline = qinFile;
 
@@ -214,6 +214,18 @@ const scored = CP2.DX.map(d => {
 }).sort((x, y) => y.s - x.s);
 console.log('DDx from applied findings:', scored.slice(0, 3).map(x => x.name + '=' + x.s).join(' · '));
 ok(scored[0].id === 'dx_acs', 'ACS suggested first, got ' + scored[0].name);
+
+/* 3.9.1: «اطلب تخطيط وتروبونين» suggests ECG + troponin plan items and
+   neither word is also listed as not matched */
+threw = fire('click', btn({ qinopen: 'H' }));
+els.qintext.value = 'اطلب تخطيط وتروبونين';
+threw = fire('click', btn({ qinsuggest: '1' }));
+ok(!threw, 'plan-order Suggest does not throw' + (threw ? ': ' + threw.message : ''));
+const planHTML = els.qinsug.innerHTML;
+ok(/ECG within 10 minutes/.test(planHTML), 'تخطيط suggests the ECG plan item');
+ok(/Troponin/.test(planHTML), 'تروبونين suggests a troponin plan item');
+ok(!/Not matched[^<]*(تخطيط|تروبونين)/.test(planHTML),
+   'matched plan words are not listed as not matched: ' + planHTML.slice(-300));
 
 console.log(checks + ' checks, ' + fails + ' failures');
 process.exit(fails ? 1 : 0);

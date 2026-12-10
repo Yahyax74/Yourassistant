@@ -127,3 +127,32 @@ Revisit only as authored, reviewed presets — never auto-generated.
   one sentence proposes grouped History + Examination + Plan,
   plan unchecked by default and applied only when confirmed, sheet
   closes after confirm; swipe CSS/rows/fade asserted.
+
+## 3.9.1 — visible scroll cue, exam context, ECG order words
+- Browser test of 3.9.0: the 30px mask fade was not visible (chips
+  cut abruptly; +Other wholly off-screen with no partial chip), and
+  «بالفحص تعرق وبارد» pre-checked Cold weather. Fixes:
+- Scroll cue: strips are wrapped in `.blkw`; a tinted gradient with
+  a chevron overlays the physical edge that still has options beyond
+  it (design, not a button), widened chip mask 30->46px. cpStripOne
+  is RTL-aware (Chrome negative scrollLeft) and updates on scroll.
+  test/strip-fade.js (17 checks) drives the shipped updater with
+  browser-geometry values LTR/RTL at start/middle/end/no-overflow.
+  Local Chrome cannot launch in this VM (WebGL domain policy), so
+  the visual screenshot check is the parent browser test.
+- Context routing: exam cue (بالفحص/فحصه/on exam/o/e) routes «بارد»
+  to Sweaty/clammy + Cold hands and suppresses weather/trigger
+  history items; trigger cue (البرد يثيره/يزيد مع البرد/cold weather)
+  routes to Cold weather and suppresses the clammy/cold signs.
+  New clammy + cold-weather concepts.
+- Plan words: «اطلب تخطيط» (تخطيط alone) and ekg match ECG plan
+  items; words matched as plan/numbers are removed from the
+  not-matched list (تروبونين was suggested yet listed unmatched);
+  a plan-only sentence now renders its plan suggestions instead of
+  "No findings matched".
+- Corpus 191 sentences: recall 359/371 (96.8%), reversed-negation 0,
+  checked precision 50.9%. Gates: compat, compat-fixtures,
+  round2/3/4, ui-ddx, split-or (1295), quick-entry, quick-entry-dom
+  (50), corpus (251 checks), tour-i18n, i18n-structural,
+  i18n-tabs-dom, update-settings, strip-fade (17) OK.
+  Version 3.9.1, v3 only; main and un/ untouched.
