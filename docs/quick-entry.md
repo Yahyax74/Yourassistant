@@ -2,7 +2,11 @@
 
 Three layers over the existing chip form; no data or saved-case format
 change. Selections still go through `cpTap` into `qa[P_itemid]`.
-Implementation: `qin.js` (offline, cached by the service worker).
+Implementation: `qin.js`, inlined verbatim into `index.html` (3.6.1) so
+preview/service-worker can never serve a mismatched module version; the
+app publishes a `window.QINAPP` bridge from inside its IIFE, which is
+the only way qin.js reaches CP2/draft/cpTap (they are not globals —
+referencing them bare was the 3.6.0 dead-in-browser bug).
 
 ## 1. Instant finding search
 A search box above History and above Examination filters the current

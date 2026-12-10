@@ -396,10 +396,22 @@ window.QIN={norm:norm,search:search,parseFree:parseFree,parseDuration:parseDurat
 
 /* ---------------- UI (browser only) ---------------- */
 if(typeof document==="undefined")return;
+/* The main app lives inside an IIFE in index.html, so A().CP2/A().draft/cpTap/...
+   are NOT globals. Everything app-side is reached through the explicit
+   window.QINAPP bridge the app publishes. (3.6.0 referenced the bare
+   names: the bar and ordering rendered, but every input/click handler
+   threw ReferenceError and quick entry was dead in the browser.) */
+function A(){return window.QINAPP||{}}
+function qinFail(where,e){
+  if(window.console&&console.error)console.error("quick entry "+where,e);
+  var box=document.getElementById(where==="suggest"?"qinsug":"qinresH")||document.getElementById("qinresE");
+  if(box)box.innerHTML='<p class="hint">Quick entry hit an error — tap the findings below instead.</p>';
+}
 var Q={H:"",E:""}, FREE={text:"",res:null,checked:{}};
-function escQ(s){return typeof esc==="function"?esc(s):String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function itemsFor(part){return part==="H"?CP2.H:CP2.E}
+function escQ(s){return typeof A().esc==="function"?A().esc(s):String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function itemsFor(part){return part==="H"?A().CP2.H:A().CP2.E}
 window.qinBar=function(part){
+  if(!window.QINAPP)return '<p class="hint">Quick entry unavailable — tap the findings below.</p>';
   var ph=part==="H"?"Find a finding… ابحث: sweating / تعرق / SOB":"Find an exam finding… ابحث";
   var h='<div class="qinbar"><input type="search" data-qinsearch="'+part+'" value="'+escQ(Q[part])+'" placeholder="'+ph+'" autocomplete="off" aria-label="Find a finding">'+
     (Q[part]?'<button type="button" class="btn s mini" data-qinclear="'+part+'">Clear</button>':"")+'</div>'+
@@ -419,8 +431,8 @@ function qinResults(part){
   var q=Q[part];
   var listEl=document.getElementById(part==="H"?"hist":"findings");
   if(!q){box.innerHTML="";if(listEl)listEl.classList.remove("qinfilter");return}
-  var hits=search(itemsFor(part),q).filter(function(x){return !cpAgeHid(draft,x.id)&&(!(x.dep||x.hid)||(draft.qa||{})[cpq(x.id)])});
-  box.innerHTML=hits.length?('<div class="lbl xl">'+hits.length+' matching</div><div class="blk" style="--r:2">'+hits.map(function(x){return cpChip(x)}).join("")+'</div>')
+  var hits=search(itemsFor(part),q).filter(function(x){return !A().cpAgeHid(A().draft,x.id)&&(!(x.dep||x.hid)||(A().draft.qa||{})[A().cpq(x.id)])});
+  box.innerHTML=hits.length?('<div class="lbl xl">'+hits.length+' matching</div><div class="blk" style="--r:2">'+hits.map(function(x){return A().cpChip(x).replace('chip sm','chip sm qinhit')}).join("")+'</div>')
     :'<p class="hint">No finding matches “'+escQ(q)+'” in this complaint.</p>';
 }
 window.qinAfterRender=function(part){qinResults(part)};
@@ -430,7 +442,7 @@ function qinSugHTML(){
     return '<p class="hint">No findings matched. Try other words, or tap the chips below.'+(r.unmatched.length?' Not matched: '+escQ(r.unmatched.join("، ")):"")+'</p>';
   var h='<div class="lbl xl">Review, then confirm — راجع ثم أكّد</div>';
   r.suggestions.forEach(function(s,i){
-    var cur=(draft.qa||{})[cpq(s.id)]||0;
+    var cur=(A().draft.qa||{})[A().cpq(s.id)]||0;
     var already=cur===s.polarity;
     h+='<label class="qinsugrow"><input type="checkbox" data-qinpick="'+i+'"'+(FREE.checked[i]&&!already?" checked":"")+(already?" disabled":"")+'>'+
       '<span class="pill '+(s.polarity===1?"":"neg")+'">'+(s.polarity===1?"Yes":"No")+'</span> '+
@@ -450,19 +462,19 @@ function qinSugHTML(){
 function qinSuggest(){
   var ta=document.getElementById("qintext");if(!ta)return;
   FREE.text=ta.value;
-  CP2.H.forEach(function(x){x._part='H'});CP2.E.forEach(function(x){x._part='E'});FREE.res=parseFree(FREE.text,CP2.H.concat(CP2.E),draft&&draft.cc);
+  A().CP2.H.forEach(function(x){x._part='H'});A().CP2.E.forEach(function(x){x._part='E'});FREE.res=parseFree(FREE.text,A().CP2.H.concat(A().CP2.E),A().draft&&A().draft.cc);
   FREE.checked={};
   FREE.res.suggestions.forEach(function(s,i){FREE.checked[i]=!s.conflict&&!s.dup});
   FREE.checked.dur=!!FREE.res.duration;
   var box=document.getElementById("qinsug");if(box)box.innerHTML=qinSugHTML();
 }
 function qinSet(id,val){
-  var cur=(draft.qa||{})[cpq(id)]||0;
+  var cur=(A().draft.qa||{})[A().cpq(id)]||0;
   if(cur===val)return;
-  if(typeof cpAuto==="function"&&cpAuto(draft,id))return;
+  if(typeof A().cpAuto==="function"&&A().cpAuto(A().draft,id))return;
   /* drive the real tap path so single/normal/ONEOF/gn rules all apply */
   var guard=0;
-  while(((draft.qa||{})[cpq(id)]||0)!==val&&guard++<3)cpTap(id);
+  while(((A().draft.qa||{})[A().cpq(id)]||0)!==val&&guard++<3)A().cpTap(id);
 }
 function qinApply(){
   if(!FREE.res)return;
@@ -473,30 +485,31 @@ function qinApply(){
   });
   var dc=document.querySelector("[data-qindur]");
   if(dc&&dc.checked&&FREE.res.duration){
-    draft.dn=String(FREE.res.duration.value);
-    draft.du=FREE.res.duration.unit.charAt(0).toUpperCase()+FREE.res.duration.unit.slice(1);
-    if(typeof syncDur==="function")try{syncDur()}catch(e){}
+    A().draft.dn=String(FREE.res.duration.value);
+    A().draft.du=FREE.res.duration.unit.charAt(0).toUpperCase()+FREE.res.duration.unit.slice(1);
+    if(typeof A().syncDur==="function")try{A().syncDur()}catch(e){}
     n++;
   }
-  if(typeof toast==="function")toast(n?n+" finding(s) added":"Nothing selected");
+  if(typeof A().toast==="function")A().toast(n?n+" finding(s) added":"Nothing selected");
   FREE.res=null;FREE.checked={};
-  if(typeof cpHist==="function")cpHist();
-  if(typeof cpExam==="function")cpExam();
-  if(typeof cpRefresh==="function")cpRefresh();
+  if(typeof A().cpHist==="function")A().cpHist();
+  if(typeof A().cpExam==="function")A().cpExam();
+  if(typeof A().cpRefresh==="function")A().cpRefresh();
 }
 function qinRestNegative(part,group){
-  var items=itemsFor(part).filter(function(x){return x.group===group&&!x.gn&&!x.normal&&!x.dep&&!x.hid&&!cpAgeHid(draft,x.id)});
+  var items=itemsFor(part).filter(function(x){return x.group===group&&!x.gn&&!x.normal&&!x.dep&&!x.hid&&!A().cpAgeHid(A().draft,x.id)});
   var rf={};
-  (CP2.RF||[]).forEach(function(r){(function walk(w){if(!w)return;if(typeof w==="string"){rf[w]=1;return}if(Array.isArray(w))return w.forEach(walk);["any","all","not"].forEach(function(k){walk(w[k])})})(r.when)});
-  var plain=items.filter(function(x){return !rf[x.id]&&!(draft.qa||{})[cpq(x.id)]});
-  var flagged=items.filter(function(x){return rf[x.id]&&!(draft.qa||{})[cpq(x.id)]});
-  function apply(list){list.forEach(function(x){qinSet(x.id,2)});cpRefresh();if(typeof toast==="function")toast(list.length+" set to No")}
-  if(flagged.length&&typeof cfm==="function"){
-    cfm("Rest negative","Set "+plain.length+" remaining to No. "+flagged.length+" of them feed red flags — include those too?",
+  (A().CP2.RF||[]).forEach(function(r){(function walk(w){if(!w)return;if(typeof w==="string"){rf[w]=1;return}if(Array.isArray(w))return w.forEach(walk);["any","all","not"].forEach(function(k){walk(w[k])})})(r.when)});
+  var plain=items.filter(function(x){return !rf[x.id]&&!(A().draft.qa||{})[A().cpq(x.id)]});
+  var flagged=items.filter(function(x){return rf[x.id]&&!(A().draft.qa||{})[A().cpq(x.id)]});
+  function apply(list){list.forEach(function(x){qinSet(x.id,2)});A().cpRefresh();if(typeof A().toast==="function")A().toast(list.length+" set to No")}
+  if(flagged.length&&typeof A().cfm==="function"){
+    A().cfm("Rest negative","Set "+plain.length+" remaining to No. "+flagged.length+" of them feed red flags — include those too?",
       function(){apply(plain.concat(flagged))},function(){apply(plain)});
   }else apply(plain);
 }
-document.addEventListener("input",function(e){
+document.addEventListener("input",function(e){try{qinInput(e)}catch(err){qinFail("search",err)}});
+function qinInput(e){
   var t=e.target;
   if(t&&t.dataset&&t.dataset.qinsearch!==undefined){
     var part=t.dataset.qinsearch;Q[part]=t.value;
@@ -507,11 +520,12 @@ document.addEventListener("input",function(e){
     qinResults(part);
   }
   if(t&&t.id==="qintext")FREE.text=t.value;
-});
-document.addEventListener("click",function(e){
+}
+document.addEventListener("click",function(e){try{qinClick(e)}catch(err){qinFail("suggest",err)}});
+function qinClick(e){
   var el=e.target.closest&&e.target.closest("button");if(!el||!el.dataset)return;
   var d=el.dataset;
-  if(d.qinclear!==undefined){Q[d.qinclear]="";if(d.qinclear==="H")cpHist();else cpExam();cpRefresh();return}
+  if(d.qinclear!==undefined){Q[d.qinclear]="";if(d.qinclear==="H")A().cpHist();else A().cpExam();A().cpRefresh();return}
   if(d.qinsuggest!==undefined){qinSuggest();return}
   if(d.qinapply!==undefined){qinApply();return}
   if(d.qinall!==undefined||d.qinnone!==undefined){
@@ -533,5 +547,5 @@ document.addEventListener("click",function(e){
     try{rec.start()}catch(err){el.textContent="🎙 Dictate"}
     return;
   }
-});
+}
 })();
