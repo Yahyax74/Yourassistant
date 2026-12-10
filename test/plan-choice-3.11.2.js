@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-/* Exact plan choices (3.11.3): no compound plan label is newly selectable
+/* Exact plan choices (3.11.4): no compound plan label is newly selectable
  * as a whole. Curated Smart-core parts (PLANLINK.choice) + parser fallback
  * for additions/More/Old/GUIDE; Other free text; More rename; old ambiguous
  * picks stay resolvable and are never auto-converted.
- * Usage: node test/plan-choice-3.11.3.js */
+ * Usage: node test/plan-choice-3.11.4.js */
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.3"', 'APPV 3.11.3');
-has(html, '{v:"3.11.3"', "what's-new 3.11.3 entry");
+has(html, 'var APPV="3.11.4"', 'APPV 3.11.4');
+has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.3"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.11.4"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -290,5 +290,5 @@ const FAKE = { v: 1, legacy: { cpT: 1 }, cc: { cpT: { core: ['ECG / SpO2'] } },
 has(qin, 'parsePlan(text,PL,partsFn)', 'qin parsePlan takes partsFn');
 has(qin, 'cpPlanTap(pl.label,pl.parent||null,pl.group||null)', 'qin confirms exact part with parent/group');
 
-console.log('plan-choice-3.11.3: ' + (checks - fails) + '/' + checks + ' passed');
+console.log('plan-choice-3.11.4: ' + (checks - fails) + '/' + checks + ' passed');
 if (fails) process.exit(1);

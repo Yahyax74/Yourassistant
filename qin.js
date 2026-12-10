@@ -1459,6 +1459,7 @@ function qinSuggest(){
   }
   A().CP2.H.forEach(function(x){x._part='H'});A().CP2.E.forEach(function(x){x._part='E'});
   FREE.res=parseFree(FREE.text,A().CP2.H.concat(A().CP2.E),A().draft&&A().draft.cc);
+  if(typeof A().cpAgeHid==="function")FREE.res.suggestions=FREE.res.suggestions.filter(function(sg){return !A().cpAgeHid(A().draft,sg.id)});
   /* short search (not a sentence): instant hits from every section —
      history, past history, examination and plan together — for the
      words parseFree cannot know (partial words, label words). Low
@@ -1479,9 +1480,10 @@ function qinSuggest(){
   FREE.res.suggestions.sort(function(a,b){
     return (QINSEC[qinSection(a.x)]-QINSEC[qinSection(b.x)])||b.score-a.score});
   FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[],A().plParts);
+  if(typeof A().plGateOut==="function")FREE.res.plan=FREE.res.plan.filter(function(pl){return !A().plGateOut(A().draft,pl.parent||pl.label)});
   if(short){
     var planHave={};FREE.res.plan.forEach(function(pl){planHave[pl.label]=1});
-    search((A().CP2.PL||[]).filter(function(pl){return pl.lt!=="proh"&&!pl.hid&&!pl.pt})
+    search((A().CP2.PL||[]).filter(function(pl){return pl.lt!=="proh"&&!pl.hid&&!pl.pt&&!(typeof A().plGateOut==="function"&&A().plGateOut(A().draft,pl.l))})
         .map(function(pl){return{label:pl.l,group:pl.g}}),FREE.text)
       .filter(function(pl){return !planHave[pl.label]&&pl.label.length<=90})
       .slice(0,4).forEach(function(pl){

@@ -364,6 +364,12 @@ function uiTr(t){
   if((m=t.match(/^Suggested from your entries \((\d+)\)$/)))return "مقترح من مدخلاتك ("+m[1]+")";
   if((m=t.match(/^More questions \((\d+)\)$/)))return "أسئلة إضافية ("+m[1]+")";
   if((m=t.match(/^Use these (\d+) as my list$/)))return "استخدم هذه "+m[1]+" كقائمتي";
+  if((m=t.match(/^(.+) does not fit the sex entered \((male|female)\)\. It is kept until you remove it — tap ✕ on it above to remove\.$/)))return m[1]+" لا يناسب الجنس المُدخل ("+(m[2]==="male"?"ذكر":"أنثى")+"). يبقى محفوظًا حتى تزيله — انقر ✕ عليه أعلاه للإزالة.";
+  if((m=t.match(/^Remove (.+)$/)))return "إزالة "+m[1];
+  if(t==="Remove")return "إزالة";
+  if((m=t.match(/^(.+) cannot be chosen for a (male|female) patient\.$/)))return m[1]+" لا يمكن اختيارها لحالة "+(m[2]==="male"?"ذكر":"أنثى")+".";
+  if((m=t.match(/^Sex changed\. (.*)$/)))return "تغيّر الجنس. "+(uiTr(m[1])||m[1]);
+  if((m=t.match(/^(.+) no longer fits and is kept until you remove it in Diagnoses\.$/)))return m[1]+" لم يعد يناسب، ويبقى محفوظًا حتى تزيله من التشخيصات.";
   if((m=t.match(/^Most likely \((\d+)\)$/)))return "الأكثر احتمالًا ("+m[1]+")";
   if((m=t.match(/^Supports: (.+)$/)))return "يدعم: "+m[1];
   if((m=t.match(/^Against: (.+)$/)))return "ضد: "+m[1];
@@ -511,6 +517,6 @@ function langCardHTML(){
      leaving the whole Settings page blank. */
   return '<div class="card"><h2>Interface language</h2>'+
     '<p class="small muted">Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.</p>'+
-    '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">'+(cur==="ar"?"✓ ":"")+'العربية</button>'+
-    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">'+(cur==="en"?"✓ ":"")+'English</button></div></div>';
+    '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar" aria-pressed="'+(cur==="ar")+'">'+(cur==="ar"?"✓ ":"")+'العربية</button>'+
+    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en" aria-pressed="'+(cur==="en")+'">'+(cur==="en"?"✓ ":"")+'English</button></div></div>';
 }

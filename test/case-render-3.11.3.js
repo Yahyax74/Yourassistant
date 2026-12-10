@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Case-page render regression (3.11.3).
+/* Case-page render regression (3.11.4).
  * 3.11.2 shipped with every case page broken: planchoice.js runs outside
  * the app IIFE and called othBtn()/orow() (and read draft/CP2/PLAN, esc,
  * cpIs, flatPlan, resBtnHTML, renderPlan, updSum), all private to that
@@ -17,7 +17,7 @@
  * failing on any ReferenceError. A static guard keeps every bare
  * app-private name planchoice.js uses inside the bridge list.
  * (No local Chrome in this env: live-browser check remains with parent.)
- * Run: node test/case-render-3.11.3.js */
+ * Run: node test/case-render-3.11.4.js */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -28,7 +28,7 @@ function ok(c, m, d) { checks++; if (!c) { fails++; console.log('FAIL', m, d ? '
 /* ---- version stamps agree (cache must not stick on broken 3.11.2) ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
 const swv = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/yourlog-([0-9.]+)/) || [])[1];
-ok(appv === '3.11.3' && swv === appv, 'APPV/sw version 3.11.3', appv + '/' + swv);
+ok(appv === '3.11.4' && swv === appv, 'APPV/sw version 3.11.4', appv + '/' + swv);
 ok(html.includes('<script src="planchoice.js?v=' + appv + '"></script>'),
    'planchoice.js loaded version-stamped ' + appv);
 
@@ -130,6 +130,16 @@ ok(!err, 'rename/delete/isCustom paths throw nothing', err && err.message);
 ctx.__setDraft({ cc: 'Chest pain', plan: ['ECG'], pcs: {}, pdone: [], tasks: [] });
 ok(ctx.draft.cc === 'Chest pain' && ctx.draft.plan[0] === 'ECG',
    'draft getter tracks reassignment (new/open case)');
+
+/* 3.11.4: sexfilter.js loads bare, before the main script, no app globals */
+ok(html.includes('<script src="sexfilter.js?v=' + appv + '"></script>'), 'sexfilter.js loaded version-stamped');
+ok(html.indexOf('sexfilter.js') < html.indexOf('var CPX='), 'sexfilter loads before main data/script');
+try {
+  const sx = { window: {} }; sx.window.window = sx.window;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'sexfilter.js'), 'utf8'), sx);
+  ok(sx.window.SEXF && Object.keys(sx.window.SEXF.F).length === 163 &&
+     Object.keys(sx.window.SEXF.M).length === 40, 'sexfilter bare load: 163F/40M names');
+} catch (e) { ok(false, 'sexfilter bare load throws nothing', e.message); }
 
 console.log('\n' + (checks - fails) + '/' + checks + ' checks passed');
 process.exit(fails ? 1 : 0);
