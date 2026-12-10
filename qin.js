@@ -1342,15 +1342,20 @@ function qinSheet(){
   var sh=document.getElementById("qinsheet");
   if(!sh){
     sh=document.createElement("div");sh.id="qinsheet";sh.className="sheet hide";
-    sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Type findings");
+    sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Smart entry");
     document.body.appendChild(sh);
   }
   return sh;
 }
+/* Microphone dictation: removed from the UI in 3.10.7 at Nasser's
+   request — recognition quality was poor and it had no need now.
+   The handler below is kept intact so it can return later by
+   flipping this one flag back to true. */
+var QIN_MIC=false;
 function qinOpen(part){
   var sh=qinSheet();
-  var mic=(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
-  sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Type findings — اكتب النتائج</b>'+
+  var mic=(QIN_MIC&&(window.SpeechRecognition||window.webkitSpeechRecognition))?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
+  sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Smart entry</b>'+
     '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
     '<div class="sheetbody"><p class="hint">Search or write one sentence — suggestions come from every section together: history, past history, examination, red flags and plan. '+
     'Grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
@@ -1360,7 +1365,7 @@ function qinOpen(part){
     '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
     '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
     '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div>'
-    :'<p class="hint">Pick a complaint first, then اكتب النتائج can search all of its sections.</p>')+'</div></div>';
+    :'<p class="hint">Pick a complaint first, then Smart entry can search all of its sections.</p>')+'</div></div>';
   sh.classList.remove("hide");
   if(document.body&&document.body.style)document.body.style.overflow="hidden";
   sh.scrollTop=0;
@@ -1380,7 +1385,7 @@ function qinSugHTML(){
   var lastPart="";
   r.suggestions.forEach(function(s,i){
     var part=qinSection(s.x);
-    if(part!==lastPart){lastPart=part;h+='<div class="lbl xl" style="margin-top:10px">'+part+'</div>'}
+    if(part!==lastPart){lastPart=part;h+='<div class="lbl xl qinsec" data-part="'+part+'" style="margin-top:10px">'+part+'</div>'}
     var cur=(A().draft.qa||{})[A().cpq(s.id)]||0;
     var already=cur===s.polarity;
     h+='<label class="qinsugrow"><input type="checkbox" data-qinpick="'+i+'"'+(FREE.checked[i]&&!already?" checked":"")+(already?" disabled":"")+'>'+
@@ -1389,14 +1394,14 @@ function qinSugHTML(){
       (s.conflict?' · alternative in same group — check only if this is the one':"")+(s.dup?' · same finding on exam — check if you found it there too':"")+(already?" · already set":"")+'</small></label>';
   });
   if(r.flags&&r.flags.length){
-    h+='<div class="lbl xl" style="margin-top:10px">Red flags — follow confirmed findings</div>';
+    h+='<div class="lbl xl qinsec" data-part="Red flags" style="margin-top:10px">Red flags — follow confirmed findings</div>';
     r.flags.forEach(function(fl){
-      h+='<div class="qinsugrow"><span class="pill neg">⚠ Flag</span> <b>'+escQ(fl.label)+'</b> <small class="muted">'+
+      h+='<div class="qinsugrow"><span class="pill red">⚠ Flag</span> <b>'+escQ(fl.label)+'</b> <small class="muted">'+
         (fl.fedBy.length?'raised by: '+escQ(fl.fedBy.join(", ")):'matches your search — raised by its findings, not ticked from text')+'</small></div>';
     });
   }
   if(r.plan&&r.plan.length){
-    h+='<div class="lbl xl" style="margin-top:10px">Plan mentioned — check only if ordered</div>';
+    h+='<div class="lbl xl qinsec" data-part="Plan" style="margin-top:10px">Plan mentioned — check only if ordered</div>';
     r.plan.forEach(function(pl,i){
       var already=(A().draft.plan||[]).indexOf(pl.label)>-1;
       h+='<label class="qinsugrow"><input type="checkbox" data-qinplan="'+i+'"'+(FREE.planKeep[pl.label]&&!already?" checked":"")+(already?" disabled":"")+'>'+
@@ -1553,6 +1558,7 @@ function qinClick(e){
   }
   if(d.qinrest!==undefined){var p=d.qinrest.split(":");qinRestNegative(p[0],p.slice(1).join(":"));return}
   if(d.qinmic!==undefined){
+    if(!QIN_MIC)return; /* dictation disabled 3.10.7; see QIN_MIC */
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
     var rec=new SR();rec.lang=/[\u0600-\u06ff]/.test(FREE.text||"")?"ar-SA":"en-US";rec.interimResults=false;
     el.textContent="🎙 Listening…";

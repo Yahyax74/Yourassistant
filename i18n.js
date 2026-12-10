@@ -29,12 +29,12 @@ var UIAR={
 "Working diagnosis (if known yet)":"التشخيص المبدئي (إن عُرف)","Final diagnosis (after closing)":"التشخيص النهائي (بعد الإغلاق)",
 "My part":"دوري","Status":"الحالة","Open":"مفتوحة","Closed":"مغلقة",
 "Plan and follow-up...":"الخطة والمتابعة...","Add a score from a calculator":"إضافة نتيجة من حاسبة",
-"Type findings — اكتب النتائج":"اكتب النتائج","✎ Type findings — اكتب النتائج":"✎ اكتب النتائج",
+"Smart entry":"الإدخال الذكي","✎ Smart entry":"✎ الإدخال الذكي","Full":"الكامل",
 "history + exam + plan in one sentence":"التاريخ والفحص والخطة في جملة واحدة",
-"✎ اكتب النتائج":"✎ اكتب النتائج","Past history":"التاريخ السابق",
+"Past history":"التاريخ السابق",
 "Red flags — follow confirmed findings":"علامات الخطر — تتبع البنود المؤكدة",
 "Search or write one sentence — suggestions come from every section together: history, past history, examination, red flags and plan. Grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.":"ابحث أو اكتب جملة واحدة — الاقتراحات تأتي من كل الأقسام معًا: التاريخ والتاريخ السابق والفحص وعلامات الخطر والخطة، مصنفة للمراجعة، ولا يُحفظ شيء قبل تأكيدك. علامات الخطر تتبع البنود المؤكدة تلقائيًا.",
-"Pick a complaint first, then اكتب النتائج can search all of its sections.":"اختر شكوى أولًا، ثم يستطيع «اكتب النتائج» البحث في كل أقسامها.",
+"Pick a complaint first, then Smart entry can search all of its sections.":"اختر شكوى أولًا، ثم يستطيع «الإدخال الذكي» البحث في كل أقسامها.",
 "Plan mentioned — check only if ordered":"خطة مذكورة — حدّد فقط إن طُلبت فعلًا","Numbers":"أرقام","Number":"رقم",
 "Review, then confirm — راجع ثم أكّد":"راجع ثم أكّد",
 "One sentence can cover history, examination, plan orders and numbers. Suggestions are grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.":"جملة واحدة قد تغطي التاريخ والفحص وأوامر الخطة والأرقام. الاقتراحات مصنفة للمراجعة، ولا يُحفظ شيء قبل تأكيدك. علامات الخطر تتبع البنود المؤكدة تلقائيًا.",
@@ -42,6 +42,9 @@ var UIAR={
 "Select all":"تحديد الكل","Select none":"إلغاء التحديد","Clear":"مسح",
 "Nothing is saved until you confirm.":"لا يُحفظ شيء قبل التأكيد.",
 "Type or dictate the findings — يُترجم لبنود للمراجعة":"اكتب أو املِ النتائج — تُترجم لبنود للمراجعة",
+"Appearance and language":"المظهر واللغة","Theme, text size and interface language":"المظهر وحجم النص ولغة الواجهة",
+"How a case is entered":"طريقة إدخال الحالة","Your data":"بياناتك","Backup, restore, handover and safety copies":"النسخ الاحتياطي والاستعادة والتسليم ونسخ الأمان",
+"App lock on this phone":"قفل التطبيق على هذا الهاتف","Version and updates":"الإصدار والتحديثات","Delete everything on this phone":"حذف كل شيء على هذا الهاتف",
 "Interface language":"لغة الواجهة",
 "Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.":
 "تغيّر الإعدادات والجولة والعناوين فقط. الأسئلة والتشخيص التفريقي والمحتوى الطبي تبقى كما هي.",
@@ -430,8 +433,7 @@ function langCardHTML(){
   /* Self-contained section markup: the section helper is private to the app IIFE,
      and calling it from here threw ReferenceError inside the Settings renderer,
      leaving the whole Settings page blank. */
-  return '<div class="sec">Language</div>'+
-    '<div class="card"><h2>Interface language</h2>'+
+  return '<div class="card"><h2>Interface language</h2>'+
     '<p class="small muted">Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.</p>'+
     '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">'+(cur==="ar"?"✓ ":"")+'العربية</button>'+
     '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">'+(cur==="en"?"✓ ":"")+'English</button></div></div>';

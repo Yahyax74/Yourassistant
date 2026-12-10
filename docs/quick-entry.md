@@ -17,8 +17,7 @@ chip tap (yes / no / clear). Clearing restores the full list with its
 state untouched.
 
 ## 2. Free text → suggested findings
-Type or dictate (Web Speech where the browser supports it; absence
-breaks nothing) a sentence in Arabic, English or mixed, e.g.
+Type a sentence in Arabic, English or mixed, e.g.
 «ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس».
 Offline matching against the complaint's own items plus an Arabic
 clinical synonym dictionary proposes findings marked Yes/No, with the
@@ -189,3 +188,22 @@ Revisit only as authored, reviewed presets — never auto-generated.
   and one sentence proposing History + Past history + Examination +
   derived Red flags + Plan, confirmed through cpTap with ACS first.
   Version 3.10.6, v3 only; main and un/ untouched.
+
+## 3.10.7 — renamed Smart entry / الإدخال الذكي, five buttons one row
+- The feature is now «الإدخال الذكي» in Arabic and "Smart entry" in
+  English everywhere the user sees it: top button, sheet title,
+  tour, i18n dictionary. Historical What's-new entries keep the old
+  name. Internal ids/classes (qin, data-qinopen) are unchanged.
+- The five top buttons (Smart entry, Calculators, Tasks & Notes,
+  Summary, Full form) always sit in a single row: title on its own
+  line, buttons share the full width (flex nowrap, min-width:0),
+  short labels Calcs / Tasks / Full below 640px with full names in
+  aria-label/title, Smart entry filled violet and wider. In Full
+  form mode Smart entry stays in the same row beside Switch to
+  Coach. Asserted in test/colors-settings.js and
+  test/quick-entry-dom.js.
+- The microphone/dictation button was removed from the sheet in
+  3.10.7 at Nasser's request: recognition quality was poor and it
+  had no need now. The Web Speech handler is kept intact behind
+  `QIN_MIC=false` in qin.js, so restoring it later is flipping that
+  one flag (button markup, handler and i18n strings all remain).

@@ -120,7 +120,9 @@ const INVENTORY = [
   'Who is the patient? Use a bed number or your own code only.',
   'Ask what the prompts suggest. Tap present, absent or skip.',
   // settings: every section + explanations
-  'Language','Interface language','Your cases','Writing','Security','Appearance','About',
+  'Appearance and language','Theme, text size and interface language','How a case is entered',
+  'Your data','Backup, restore, handover and safety copies','Security','App lock on this phone',
+  'About','Version and updates','Delete everything on this phone','Interface language','Smart entry','Full','Tasks',
   'Danger zone','Backup','Logbook framework','Case form','App lock','Theme and text','Theme',
   'Light','Dark','Match phone','Text size','Normal','Large','Version',"What's new",'Update now',
   'Your cases are kept.','Automatic safety copies','Recently deleted','Drafts','Delete all cases',

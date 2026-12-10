@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* QA sweep (3.10.5): sheets must sit ABOVE app chrome.
- * Nasser's screenshot: Type findings opened under the sticky step card
+ * Nasser's screenshot: Smart entry opened under the sticky step card
  * (step bar covering the text box, huge white void below). Root cause:
  * .sheet z-index:30 from before the redesign, while the redesign raised
  * header(40)/stepbar(35)/actionbar(44)/nav(45) above it — so EVERY sheet
- * (Type findings, Tasks & Notes, Calculators, handover, Library, scan)
+ * (Smart entry, Tasks & Notes, Calculators, handover, Library, scan)
  * opened under the chrome. This test pins the layering order, the
  * Type-findings panel geometry, nav/action geometry at phone widths,
  * and that no data-xact button is dead. */
@@ -37,7 +37,7 @@ ok(Z.rxsheet > Z.nav, 'Rx sheet above nav');
 ok(Z.addbar > Z.header, 'back-to-top bar above header (was hidden under it)');
 ok(/\.sheet\{z-index:80!important\}/.test(rd), '.sheet z !important beats inline zIndex=40 on hosheet');
 
-/* Type findings panel: content-sized, dvh-capped, static button row */
+/* Smart entry panel: content-sized, dvh-capped, static button row */
 ok(/#qinsheet\{[^}]*background:rgba\(20,16,45,\.45\)!important/.test(rd), 'qinsheet dimmed backdrop');
 ok(/\.qinpanel\{[^}]*max-height:calc\(100dvh/.test(rd), 'qinpanel capped by dynamic viewport (keyboard)');
 ok(/\.qinpanel\{[^}]*overflow-y:auto/.test(rd), 'qinpanel scrolls itself');

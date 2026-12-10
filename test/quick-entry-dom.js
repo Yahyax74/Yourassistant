@@ -19,7 +19,7 @@
  *     captured input/click listeners with element objects parsed from
  *     the rendered HTML;
  *  3. fails if the display does not change. Since 3.10.6 there is ONE
- *     «اكتب النتائج» button at the top beside Calculators / Tasks &
+ *     «الإدخال الذكي» (Smart entry) button at the top beside Calculators / Tasks &
  *     Notes / Summary / Full form and no button or search box inside
  *     any section; typing in its sheet must suggest live from every
  *     section together (history + past history + examination + red
@@ -129,12 +129,13 @@ ok(!html.includes('qinBar(') && !html.includes('qinBtn(') && !html.includes('dat
    'no Type-findings button or search box inside History/Exam/Red flags/Plan/Past history');
 const calcAt = html.indexOf('data-calc="opencase"');
 const tb = html.slice(html.lastIndexOf('<span class="tb">', calcAt), html.indexOf('</span></div>', calcAt));
-ok((tb.match(/data-qinopen="ALL"/g) || []).length === 1, 'exactly one اكتب النتائج button in the top bar');
-ok(tb.includes('اكتب النتائج'), 'top button labelled اكتب النتائج');
+ok((tb.match(/data-qinopen="ALL"/g) || []).length === 1, 'exactly one Smart entry button in the top bar');
+ok(tb.includes('✎ Smart entry'), 'top button labelled Smart entry');
+ok(!tb.includes('اكتب النتائج') && !tb.includes('Type findings'), 'old name gone from top bar');
 for (const b of ['Calculators', 'Tasks &amp; Notes', 'Summary', 'Full form'])
   ok(tb.includes(b), 'top bar still has ' + b + ' beside it');
 ok(tb.indexOf('data-qinopen="ALL"') < tb.indexOf('data-calc="opencase"'),
-   'اكتب النتائج sits beside the four top buttons');
+   'Smart entry sits beside the four top buttons');
 ok((html.match(/data-qinopen="ALL"/g) || []).length === 2,
    'coach + full-form step bars each carry the one top button (only one bar renders at a time)');
 ok(html.includes('querySelectorAll(".stepbar,.coachnote")'),
@@ -166,9 +167,11 @@ ok(els.qinsug.innerHTML === '', 'clearing the text clears live suggestions');
 
 /* ---- 3. one sentence -> H + past + E + flags + plan -> confirm ---- */
 threw = fire('click', btn({ qinopen: 'ALL' }));
-ok(!threw, 'Type findings click does not throw' + (threw ? ': ' + threw.message : ''));
+ok(!threw, 'Smart entry click does not throw' + (threw ? ': ' + threw.message : ''));
 ok(els.qinsheet && els.qinsheet.innerHTML.includes('id="qintext"'), 'sheet opens with textarea');
 ok(els.qinsheet.innerHTML.includes('data-qinsuggest'), 'sheet has Suggest findings');
+ok(!els.qinsheet.innerHTML.includes('data-qinmic') && !els.qinsheet.innerHTML.includes('Dictate'),
+   'no microphone button in the sheet (removed 3.10.7, poor quality)');
 ok(!els.qinsheet._cls.has('hide'), 'sheet visible after open');
 mkEl('qintext'); mkEl('qinsug');
 els.qintext.value = 'ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس، عنده ربو، بالفحص خرخرة، عملنا تخطيط قلب';

@@ -33,10 +33,13 @@ with the design edge-fade is unchanged; touch height 44px.
 - The mystery floating "S" button is gone: **Summary** is a labelled
   pill inside the header, so it covers nothing, ever. Its badge and
   sheet behaviour are unchanged.
-- "Type findings" (اكتب النتائج) was a sticky dark pill within thumb
-  reach; since 3.10.6 (Nasser) it is one button at the top of the
-  case form beside Calculators / Tasks & Notes / Summary / Full form,
-  searching every section together — see docs/quick-entry.md.
+- Smart entry (الإدخال الذكي, renamed in 3.10.7 from اكتب النتائج /
+  Type findings) is one filled-violet button at the top of the case
+  form; the five top buttons (Smart entry, Calculators, Tasks &
+  Notes, Summary, Full form) always sit in a single row — short
+  labels (Calcs / Tasks / Full) until 640px, full names in
+  aria-label/title — searching every section together. See
+  docs/quick-entry.md.
 
 ## Review
 Red-flag card carries real danger colour with larger checkboxes.
@@ -48,7 +51,30 @@ Read/Rx/Calculator actions unified as pills.
 ## Screens
 Today: calmer hero, proportional stats, compact notices. Empty
 Cases/Log states are centred cards with a clear next action.
-Settings: same cards/eyebrows, language buttons show ✓ on the
-active choice, danger zone fully visible. Draft timestamps are
+Settings (3.10.7): organised groups with coloured icons and a
+one-line description each — Appearance and language, Case form,
+Your data (backup/restore/handover/safety copies), Security,
+About, and the Danger zone separated last. Every control kept its
+handler and saved value; language buttons show ✓ on the active
+choice. Draft timestamps are
 bidi-isolated so they read correctly inside Arabic. Motion is a
 uniform 180ms, disabled under prefers-reduced-motion.
+
+## 3.10.7 — colour as wayfinding (best of both)
+Nasser: the redesign is beautiful and smooth, but stripping the
+colours removed what distinguished one thing from another and gave
+the app life. Layout, calm and chip semantics stay; colour returns
+as a distinguishing signal only, from one token set (`--c-*`,
+light + dark + auto, contrast asserted in test/colors-settings.js):
+History violet (identity), Examination green, Red flags red,
+Plan sky, DDx indigo, Diagnosis amber, Past history terracotta,
+Family pink, Labs olive, Imaging slate, Vitals purple, Chief
+complaint teal, Patient amber-brown, Follow-up/tasks olive-amber,
+Notes warm grey, Learning rose, Library plum, Calculators cyan.
+Each section card reads its colour from `--sec`: side border,
+heading + dot, count badge, group chips, segmented control and
+focus ring, over a 6% tint — never a full coloured background.
+Steps, bottom-nav icons/active tab, library tile edges, DDx meter,
+Smart-entry group headings and Settings group icons carry the same
+colours. Positive chips stay filled violet ✓, negative grey-blue
+✕, red stays reserved for red flags / can't-miss / danger.
