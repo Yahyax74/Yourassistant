@@ -9,7 +9,7 @@ function ok(c, m) { checks++; if (!c) { fails++; console.log('FAIL', m); } }
 
 /* ---- load the i18n layer exactly as shipped ---- */
 const i18nSrc = fs.readFileSync(__dirname + '/../i18n.js', 'utf8');
-ok(html.includes('<script src="i18n.js"></script>'), 'index loads i18n.js');
+ok(/i18n\.js\?v=/.test(html), 'index loads version-stamped i18n.js');
 ok(i18nSrc.includes('var UIAR={') && i18nSrc.includes('function uiTr'), 'i18n module present');
 const store = { 'wardlog.lang': 'ar' };
 

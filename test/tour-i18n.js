@@ -10,7 +10,7 @@ ok(html.includes('tourChoice()'),'! button opens tour choice');
 ok(html.includes('جولة مختصرة')&&html.includes('جولة مفصّلة'),'both tour options labelled');
 const i18nSrc=fs.readFileSync(path.join(root,'i18n.js'),'utf8');
 ok(i18nSrc.includes('wardlog.lang'),'language persisted');
-ok(html.includes('<script src="i18n.js"></script>'),'index loads i18n.js');
+ok(/i18n\.js\?v=/.test(html),'index loads version-stamped i18n.js');
 ok(html.includes('langCardHTML()'),'language card in Settings');
 
 /* extract and run the i18n/tour module with stubs */
