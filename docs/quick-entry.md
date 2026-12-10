@@ -54,3 +54,30 @@ Not built. A preset derived from a diagnosis's top evidence would be
 filler that pre-answers findings the clinician has not taken, and a
 hand-built template set needs clinical authoring per complaint.
 Revisit only as authored, reviewed presets — never auto-generated.
+
+## 3.7.0 — deeper language understanding + complaint search synonyms
+- Negation is token-scope based in Arabic (fusha + Saudi/Gulf, Egyptian,
+  Levantine: مافي/ما فيه/بدون/مش عنده/ينفي/أنكر/خالٍ من/ولا...ولا) and
+  English (no/not/denies/without/negative for/free of/absent/nil/-ve,
+  neither...nor, no X or Y), including postposed forms (ضيق تنفس: لا,
+  SOB negative) and list scope (بدون تعرق وغثيان both No; بدون تعرق مع
+  غثيان resets). Exceptions (ما في ألم إلا عند المشي), double negation
+  (لا ينفي) and "ruled out" are flagged ambiguous and left unchecked.
+  Inability is positive: مش قادر يتنفس / ما يقدر يبلع.
+- Spelling: hamza/taa-marbuta/alef-maqsura, tatweel, Arabic-Indic and
+  Eastern digits, joined writing (ضيقتنفس), one-letter slips on long
+  words (low confidence, unchecked), US/UK spelling, abbreviations and
+  note symbols (SOB, CP, N/V, c/o, o/e, PMH, +ve/-ve, ↑↓, w/, w/o, x2d,
+  3/7). Dialect synonyms expanded across concepts (كتمة/نهجان، ترجيع،
+  لوعة، سخونة، زغللة...). Each suggestion shows the matched phrase and a
+  confidence level; low/ambiguous/conflict/duplicate start unchecked.
+- Complaint search: CCSYN gives every one of the 215 selectable
+  complaints abbreviations and Arabic/English/dialect synonyms
+  (SOB/كتمة، CP، HA، LOC، N/V، PR/PV bleeding، كحة، ترجيع، سخونة،
+  دوخة...). Ambiguous abbreviations (CP, LOC, MS, PE, N/V) show all
+  reasonable candidates ranked, with the matched term shown on the chip.
+- Tests: test/quick-entry-corpus.js — 134 Arabic/English/mixed
+  sentences: recall 261/273 (96%), reversed-negation errors 0 in both
+  languages, checked-by-default precision 55% (extras are mostly
+  reasonable alternatives shown for review; nothing saves unconfirmed).
+  Complaint search verified for all 215 complaints by main synonym.
