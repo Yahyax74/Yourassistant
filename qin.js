@@ -25,6 +25,16 @@ var STOP={the:1,a:1,an:1,of:1,or:1,and:1,in:1,on:1,with:1,to:1,for:1,at:1,by:1,i
    A term beginning with "!" is an inherently negated form (e.g. "لا يخف")
    that affirms an item whose label is itself negative. */
 var CONCEPTS=[
+[["cxr","chest x"],["cxr","chest x ray","x ray","اشعه صدر","اكس راي"]],
+[["ecg"],["ecg","ekg","تخطيط قلب","رسم قلب"]],
+[["fbc","cbc","full blood"],["fbc","cbc","full blood count","صوره دم"]],
+[["lft","liver function"],["lft","lfts","liver function","وظائف كبد"]],
+[["tft","thyroid function"],["tft","tfts","thyroid function","وظائف درقيه"]],
+[["ultrasound","sonogram"],["ultrasound","sonogram","سونار","التراساوند"]],
+[["blood gas","abg","vbg"],["blood gas","abg","vbg","غازات دم"]],
+[["urinalysis","dipstick"],["urinalysis","dipstick","تحليل بول","شريط بول"]],
+[["oxygen"],["oxygen","o2","اكسجين"]],
+[["troponin"],["troponin","تروبونين"]],
 [["sweating","sweat","diaphor"],["sweating","sweat","diaphoretic","تعرق","عرق","يعرق","تعرق شديد"]],
 [["short of breath","shortness of breath","breathless","dyspnoea","dyspnea"],["sob","shortness of breath","breathless","dyspnea","dyspnoea","ضيق نفس","ضيق تنفس","كتمه","كتمة نفس","نهجان","يتنفس بصعوبه"]],
 [["breathless lying","orthopnoea","orthopnea","lying flat"],["orthopnea","orthopnoea","pnd","ضيق عند الاستلقاء","ينام علي مخدات","مخدات","يصحي من النوم مخنوق"]],
@@ -1219,16 +1229,23 @@ function ccSearch(list,q){
    unchecked by default (an order is a decision, not a finding).
    Red flags are not ticked from text: they derive from the findings
    themselves, so confirming a finding raises its flag automatically. */
-var PLANKW=[["ecg","ecg|ekg|تخطيط قلب|تخطيط|رسم قلب"],["troponin","troponin|تروبونين"],["chest x","cxr|chest x ray|اشعه صدر"],
-["ct","ct scan|اشعه مقطعيه"],["mri","mri|رنين مغناطيسي"],["ultrasound","ultrasound|سونار|التراساوند"],
-["aspirin","aspirin|اسبرين"],["oxygen","oxygen|اكسجين"],["iv access","iv access|كانيولا"],
-["bloods","bloods|تحاليل دم|فحوصات دم"],["fbc","fbc|صوره دم"],
-["glucose","glucose|قياس سكر"],["antibiotic","antibiotic|مضاد حيوي"],["analgesia","analgesia|مسكن"],
-["antiemetic","antiemetic|مضاد قيء"],["fluids","iv fluids|محاليل وريديه|سوائل وريديه"],
-["admit","admit|تنويم|ادخال المستشفي"],["refer","referral|تحويل|احاله"],["senior","senior review|مراجعه استشاري"],
-["monitor","monitor|مونيتور"],["catheter","catheter|قسطره"],["urinalysis","urinalysis|تحليل بول"],
-["culture","culture|مزرعه"],["echo","echo|ايكو|موجات قلب"],["d dimer","d dimer|دي دايمر"],
-["blood gas","blood gas|غازات دم"],["lactate","lactate|لاكتات"],["ketones","ketones|كيتون"],
+var PLANKW=[["ecg","ecg|ekg|تخطيط قلب|تخطيط|رسم قلب"],["troponin","troponin|تروبونين"],
+["chest x","cxr|chest x ray|x ray|اشعه صدر|اكس راي"],["cxr","cxr|chest x ray|x ray|اشعه صدر|اكس راي"],
+["x-ray","x ray|اشعه|اكس راي"],
+["ct","ct|ct scan|cat scan|اشعه مقطعيه|مقطعيه"],["mri","mri|رنين مغناطيسي|رنين"],
+["ultrasound","ultrasound|sonogram|سونار|التراساوند|موجات فوق صوتيه"],["sonogram","ultrasound|sonogram|سونار"],
+["cbc","cbc|fbc|full blood count|صوره دم"],["lft","lft|lfts|liver function|وظائف كبد"],
+["tft","tft|tfts|thyroid function|وظائف درقيه"],["u e","u e|urea|electrolytes|وظائف كلي|املاح"],
+["abg","abg|blood gas|غازات دم"],["vbg","vbg|blood gas|غازات دم"],
+["dipstick","dipstick|urinalysis|تحليل بول|شريط بول"],
+["aspirin","aspirin|اسبرين"],["oxygen","oxygen|o2|اكسجين"],["iv access","iv access|كانيولا"],
+["bloods","bloods|blood tests|تحاليل دم|فحوصات دم"],["fbc","fbc|cbc|full blood count|صوره دم"],
+["glucose","glucose|blood sugar|قياس سكر|سكر الدم"],["antibiotic","antibiotic|مضاد حيوي"],["analgesia","analgesia|مسكن"],
+["antiemetic","antiemetic|مضاد قيء"],["fluids","iv fluids|fluids|محاليل وريديه|سوائل وريديه|محاليل"],
+["admit","admit|admission|تنويم|ادخال المستشفي|حجز"],["refer","refer|referral|تحويل|احاله"],["senior","senior review|مراجعه استشاري"],
+["monitor","monitor|مونيتور"],["catheter","catheter|قسطره"],["urinalysis","urinalysis|dipstick|تحليل بول|شريط بول"],
+["culture","culture|blood culture|مزرعه|مزرعه دم"],["echo","echo|echocardiogram|ايكو|موجات قلب|سونار قلب"],["d dimer","d dimer|دي دايمر"],
+["blood gas","blood gas|abg|vbg|غازات دم"],["lactate","lactate|لاكتات"],["ketones","ketones|كيتون"],
 ["steroid","steroid|كورتيزون"],["nebuliser","nebuliser|nebulizer|جلسه بخار"],["insulin","insulin|انسولين"],
 ["anticoagulant","anticoagulant|مميع"],["thrombolysis","thrombolysis|مذيب جلطه"],["surgery","surgery|عمليه جراحيه"]];
 function parsePlan(text,PL,partsFn){
@@ -1265,7 +1282,7 @@ function parsePlan(text,PL,partsFn){
   });
   out=out.filter(function(o){return o.label.length<=90});
   var seen={},dedup=[];
-  out.forEach(function(o){var k=o.label+"|"+(o.parent||"");if(!seen[k]){seen[k]=1;dedup.push(o)}});
+  out.forEach(function(o){var k=(typeof plSynCanon==="function"?plSynCanon(o.label):o.label);if(!seen[k]){seen[k]=1;dedup.push(o)}});
   dedup.sort(function(a,b){return a.label.length-b.label.length});
   return dedup.slice(0,8);
 }

@@ -16,13 +16,13 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.11.6"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.11.6"', 'APPV 3.11.4');
-has(html, 'id="appver" dir="ltr">v3.11.6<', 'header version 3.11.6');
+has(html, '<script src="planlink.js?v=3.11.7"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.11.7"', 'APPV 3.11.4');
+has(html, 'id="appver" dir="ltr">v3.11.7<', 'header version 3.11.7');
 for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.11.6', f + ' fingerprint 3.11.6');
-has(sw, 'yourlog-3.11.6', 'sw cache 3.11.6');
-has(sw, '"planlink.js?v=3.11.6"', 'sw FILES includes planlink.js');
+  has(html, f + '.js?v=3.11.7', f + ' fingerprint 3.11.7');
+has(sw, 'yourlog-3.11.7', 'sw cache 3.11.7');
+has(sw, '"planlink.js?v=3.11.7"', 'sw FILES includes planlink.js');
 has(html, '{v:"3.11.4",', "what's-new entry 3.11.4");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');
@@ -136,7 +136,7 @@ function makeCtx(opts) {
   has(h, 'data-plmode="smart"', 'Smart button shown');
   has(h, 'class="plmb on" data-plmode="smart"', 'Smart button on by default');
   has(h, 'data-plmode="old"', 'Old button shown');
-  for (const l of ['ABCDE, monitor, IV access', 'CXR', 'Admit', 'Do not delay'])
+  for (const l of ['ABCDE, monitor, IV access', 'Chest X-ray', 'Admit', 'Do not delay'])
     has(h, l, 'smart shows ' + l);
   for (const l of ['Antibiotic', 'CTPA', 'Rare thing', 'Child A'])
     hasnt(h, 'data-cpl="' + l + '"', 'smart hides ' + l);
@@ -147,7 +147,7 @@ function makeCtx(opts) {
   has(h, 'data-cpl="Monitor"', 'exact part Monitor selectable');
   has(h, 'Tap exactly what you did:', 'exact-choice prompt shown');
   has(h, 'data-oth="plan:Other"', 'Other free-entry always visible while collapsed');
-  has(h, 'data-plres="CXR"', 'R button kept on smart rows');
+  has(h, 'data-plres="Chest X-ray"', 'R button kept on smart rows');
 }
 
 /* 2) More reveals the rest; Show less folds back */
@@ -189,7 +189,7 @@ function makeCtx(opts) {
   has(c.__plan, 'For</span> Pneumonia', 'dx addition badge names the diagnosis');
   ok((c.__plan.match(/For<\/span> Pneumonia/g) || []).length >= 3,
     'core rows claimed by dx are badged too (ABCDE/CXR/Admit + additions)');
-  has(c.__plan, 'data-cpl="CXR"', 'badged core row still shown once');
+  has(c.__plan, 'data-cpl="Chest X-ray"', 'badged core row still shown once');
   has(c.__plan, 'data-cpl="Child A"', 'dx addition child shown');
   has(c.__plan, 'Choice parent', 'parent heading dragged in by child');
   ok(c.__plan.indexOf('Choice parent') < c.__plan.indexOf('data-cpl="Child A"'),
@@ -243,7 +243,7 @@ function makeCtx(opts) {
   const c = makeCtx({ P: 'cpFuture', draft: { cc: 'Future complaint', pmode: 'old' } });
   const h = c.cpPlanHTML();
   hasnt(h, 'data-plmode', 'future complaint has no Smart/Old buttons');
-  has(h, 'data-cpl="CXR"', 'future complaint smart core shown');
+  has(h, 'data-cpl="Chest X-ray"', 'future complaint smart core shown');
   hasnt(h, 'data-cpl="Antibiotic"', 'future complaint stays Smart despite pmode old');
   has(h, 'data-plmore', 'future complaint still gets More');
 }
@@ -263,7 +263,7 @@ function makeCtx(opts) {
   const c = makeCtx({ draft: { cc: 'RTA' } });
   const h = c.planHTML();
   has(h, 'data-plmode="smart"', 'GUIDE-only Smart/Old buttons');
-  for (const l of ['CBC', 'IV fluids', 'Admit']) has(h, 'data-pl="' + l + '"', 'GUIDE smart core ' + l);
+  for (const l of ['FBC', 'IV fluids', 'Admit']) has(h, 'data-pl="' + l + '"', 'GUIDE smart core ' + l);
   for (const l of ['LFT', 'Troponin', 'Antibiotics', 'Discharge'])
     hasnt(h, 'data-pl="' + l + '"', 'GUIDE smart hides ' + l);
   has(h, 'More (4)', 'GUIDE More count');
@@ -292,15 +292,15 @@ function makeCtx(opts) {
   const c = makeCtx({ planlink: link });
   const h = c.cpPlanHTML();
   ok(h.indexOf('data-cpl="D-dimer"') > -1 &&
-     h.indexOf('data-cpl="D-dimer"') < h.indexOf('data-cpl="CXR"'),
+     h.indexOf('data-cpl="D-dimer"') < h.indexOf('data-cpl="Chest X-ray"'),
     'smart display follows declared core order, not p order');
   c.plSetMode('old');
-  ok(c.__plan.indexOf('data-cpl="CXR"') < c.__plan.indexOf('data-cpl="D-dimer"'),
+  ok(c.__plan.indexOf('data-cpl="Chest X-ray"') < c.__plan.indexOf('data-cpl="D-dimer"'),
     'Old display keeps original p order');
   const g = makeCtx({ draft: { cc: 'RTA' }, planlink: { v: 1, legacy: { rt: 1 },
     cc: { rt: { core: ['Troponin', 'CBC'] } }, dx: {} } });
   const gh = g.planHTML();
-  ok(gh.indexOf('data-pl="Troponin"') < gh.indexOf('data-pl="CBC"'),
+  ok(gh.indexOf('data-pl="Troponin"') < gh.indexOf('data-pl="FBC"'),
     'GUIDE smart display follows declared core order within section');
 }
 
@@ -354,7 +354,7 @@ function makeCtx(opts) {
   /* side-only data (no cc entry) still works */
   const sideOnly = makeCtx({ draft: { cc: 'Side complaint' },
     planlink: { v: 1, legacy: { cpT: 1 }, ccSide: { 'Side complaint': { core: ['CXR'] } } } });
-  has(sideOnly.cpPlanHTML(), 'data-cpl="CXR"', 'ccSide-only core works without cc');
+  has(sideOnly.cpPlanHTML(), 'data-cpl="Chest X-ray"', 'ccSide-only core works without cc');
 }
 
 /* 15) exact labels: a pt parent never expands to its children in Smart;
@@ -368,7 +368,7 @@ function makeCtx(opts) {
   const c = makeCtx({ planlink: link });
   const h = c.cpPlanHTML();
   has(h, 'Choice parent', 'core parent heading shown in Smart');
-  has(h, 'data-cpl="CXR"', 'core sibling row shown in Smart');
+  has(h, 'data-cpl="Chest X-ray"', 'core sibling row shown in Smart');
   hasnt(h, 'data-cpl="Child A"', 'core parent does not expand to Child A in Smart');
   hasnt(h, 'data-cpl="Child B"', 'core parent does not expand to Child B in Smart');
   has(h, 'More (9)', 'unexpanded children counted behind More');

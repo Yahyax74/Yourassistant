@@ -28,7 +28,7 @@ function ok(c, m, d) { checks++; if (!c) { fails++; console.log('FAIL', m, d ? '
 /* ---- version stamps agree (cache must not stick on broken 3.11.2) ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
 const swv = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/yourlog-([0-9.]+)/) || [])[1];
-ok(appv === '3.11.5' && swv === appv, 'APPV/sw version 3.11.5', appv + '/' + swv);
+ok(appv === '3.11.7' && swv === appv, 'APPV/sw version 3.11.7', appv + '/' + swv);
 ok(html.includes('<script src="planchoice.js?v=' + appv + '"></script>'),
    'planchoice.js loaded version-stamped ' + appv);
 

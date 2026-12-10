@@ -353,3 +353,257 @@ function plDeletePlan(label){
   if(plEditOld===label)plEditOld=null;
   renderPlan();updSum();
 }
+
+/* Synonyms (3.11.7): the same action under two names shows once in
+   Smart, and plan search understands abbreviations, Arabic names,
+   spacing/hyphen variants and common misspellings, so typing
+   "x ray" finds CXR. PL_SYN_CANON is deliberately narrow: only
+   labels that are the identical action merge (ECG = 12-lead ECG,
+   CXR = Chest X-ray, FBC = CBC). Clinically different things never
+   merge (ABG vs VBG vs generic blood gas, urinalysis vs dipstick,
+   erect CXR vs CXR, electrolytes vs U&E). PL_SYN_GROUPS is wider:
+   it only widens search, never display or selection. */
+var PL_SYN_CANON={
+ 'ecg':'12-lead ECG','12 lead ecg':'12-lead ECG','ecg now':'12-lead ECG',
+ 'check ecg':'12-lead ECG','ekg':'12-lead ECG',
+ 'cxr':'Chest X-ray','chest x ray':'Chest X-ray','chest xray':'Chest X-ray',
+ 'fbc':'FBC','cbc':'FBC','full blood count':'FBC','complete blood count':'FBC',
+ 'lft':'LFT','lfts':'LFT','liver function tests':'LFT','liver function test':'LFT',
+ 'tft':'TFT','tfts':'TFT','thyroid function tests':'TFT','thyroid function test':'TFT',
+ 'urea and electrolytes':'U&E','urea electrolytes':'U&E',
+ 'ultrasound':'Ultrasound','us':'Ultrasound','sonogram':'Ultrasound','ultra sound':'Ultrasound',
+ 'oxygen':'Oxygen','o2':'Oxygen',
+ 'blood cultures':'Blood cultures','blood culture':'Blood cultures'};
+function plNormQ(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[ً-ٰٟ]/g,'').replace(/ـ/g,'')
+    .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'')
+    .replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)})
+    .replace(/&/g,' and ')
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function plSynCanon(label){
+  var n=plNormQ(label);
+  if(n==='u and e')return 'U&E';
+  return PL_SYN_CANON[n]||label;
+}
+function plSynKey(label){return plNormQ(plSynCanon(label))}
+function plSynForms(label){
+  var canon=plSynCanon(label),out=[canon];
+  Object.keys(PL_SYN_CANON).forEach(function(k){
+    if(PL_SYN_CANON[k]===canon){
+      var form=k.replace(/\b\w/g,function(c){return c.toUpperCase()});
+      if(out.indexOf(form)<0)out.push(form);
+    }});
+  if(canon==='U&E')out.push('U&E');
+  if(label&&out.indexOf(label)<0)out.push(label);
+  return out;
+}
+/* Search-only synonym groups: [concept, terms...], matched as whole
+   phrases on normalised text, both sides. A concept may imply a
+   broader one (CXR is an X-ray) via PL_SYN_IMPLIES. */
+var PL_SYN_GROUPS=[
+ ['cxr','cxr','chest x ray','chest xray','x ray chest','chest film','اشعه صدر','اكس راي صدر','صوره صدر'],
+ ['xray','x ray','xray','radiograph','cxr','chest x ray','اشعه','اكس راي','سينيه'],
+ ['ecg','ecg','ekg','12 lead','electrocardiogram','تخطيط قلب','تخطيط القلب','رسم قلب','رسم القلب'],
+ ['fbc','fbc','cbc','full blood count','complete blood count','صوره دم','تحليل دم شامل'],
+ ['ue','u and e','urea and electrolytes','kidney function','renal function','urea','electrolytes','creatinine','وظائف كلي','وظائف كلى','يوريا وكرياتينين','املاح الدم'],
+ ['lft','lft','lfts','liver function','liver tests','وظائف كبد','وظائف الكبد'],
+ ['tft','tft','tfts','thyroid function','thyroid tests','وظائف غده درقيه','وظائف الغده الدرقيه','وظائف درقيه'],
+ ['ct','ct','ct scan','cat scan','computed tomography','اشعه مقطعيه','مقطعيه','سي تي'],
+ ['mri','mri','mri scan','magnetic resonance','رنين','رنين مغناطيسي','ام ار اي'],
+ ['us','ultrasound','sonogram','ultra sound','سونار','التراساوند','موجات فوق صوتيه','اشعه تلفزيونيه'],
+ ['gas','blood gas','abg','vbg','arterial blood gas','venous blood gas','غازات دم','غازات الدم'],
+ ['urine','urinalysis','urine dipstick','dipstick','urine test','تحليل بول','شريط بول','فحص بول'],
+ ['culture','blood culture','blood cultures','culture','مزرعه دم','مزرعه','زرع دم'],
+ ['oxygen','oxygen','o2','اكسجين'],
+ ['spo2','spo2','oxygen saturation','sats','تشبع اكسجين','نسبه الاكسجين'],
+ ['bp','bp','blood pressure','ضغط الدم','قياس الضغط'],
+ ['glucose','glucose','blood sugar','blood glucose','سكر الدم','قياس سكر','جلوكوز'],
+ ['hba1c','hba1c','a1c','سكر تراكمي'],
+ ['crp','crp','c reactive protein','سي ار بي'],
+ ['esr','esr','سرعه ترسيب'],
+ ['troponin','troponin','تروبونين'],
+ ['echo','echo','echocardiogram','echocardiography','ايكو','موجات قلب','سونار قلب'],
+ ['doppler','doppler','دوبلر'],
+ ['biopsy','biopsy','خزعه'],
+ ['endoscopy','endoscopy','gastroscopy','منظار معده','منظار علوي'],
+ ['colonoscopy','colonoscopy','منظار قولون'],
+ ['antibiotic','antibiotic','antibiotics','antimicrobial','مضاد حيوي','مضادات حيويه'],
+ ['analgesia','analgesia','pain relief','painkiller','مسكن','مسكنات'],
+ ['antiemetic','antiemetic','مضاد قيء','مضاد غثيان'],
+ ['fluids','iv fluids','intravenous fluids','محاليل وريديه','سوائل وريديه','محلول وريدي'],
+ ['ivaccess','iv access','cannula','كانيولا'],
+ ['catheter','catheter','urinary catheter','قسطره بوليه','قسطره'],
+ ['transfusion','transfusion','blood transfusion','نقل دم'],
+ ['admit','admit','admission','تنويم','ادخال المستشفي','حجز'],
+ ['refer','refer','referral','تحويل','احاله'],
+ ['discharge','discharge','خروج'],
+ ['pregnancytest','pregnancy test','bhcg','beta hcg','اختبار حمل','تحليل حمل'],
+ ['lactate','lactate','لاكتات'],
+ ['ketones','ketones','ketone','كيتون'],
+ ['insulin','insulin','انسولين'],
+ ['steroid','steroid','steroids','كورتيزون','ستيرويد'],
+ ['nebuliser','nebuliser','nebulizer','جلسه بخار'],
+ ['anticoagulant','anticoagulant','blood thinner','مميع','مضاد تخثر'],
+ ['aspirin','aspirin','اسبرين'],
+ ['senior','senior review','senior','مراجعه استشاري','استشاري'],
+ ['monitor','monitor','monitoring','مونيتور','مراقبه'],
+ ['surgery','surgery','operation','عمليه','جراحه'],
+ ['bloods','bloods','blood tests','تحاليل دم','فحوصات دم'],
+ ['ferritin','ferritin','فيريتين','مخزون حديد'],
+ ['calcium','calcium','كالسيوم'],
+ ['magnesium','magnesium','مغنيسيوم'],
+ ['potassium','potassium','بوتاسيوم'],
+ ['sodium','sodium','صوديوم'],
+ ['platelets','platelets','صفائح'],
+ ['coag','coagulation','clotting','inr','تجلط','سيوله'],
+ ['hiv','hiv','ايدز'],
+ ['spirometry','spirometry','peak flow','وظائف تنفس','قياس تنفس'],
+ ['lp','lumbar puncture','بزل قطني'],
+ ['eeg','eeg','تخطيط مخ','رسم مخ'],
+ ['mammogram','mammogram','mammography','ماموجرام','اشعه ثدي'],
+ ['dexa','dexa','bone density','هشاشه عظام','كثافه عظام'],
+ ['pet','pet scan','pet ct','مسح ذري'],
+ ['angiography','angiography','angiogram','قسطره قلب','تصوير شرايين'],
+ ['dialysis','dialysis','غسيل كلي','غسيل كلى'],
+ ['vaccination','vaccination','vaccine','immunisation','immunization','تطعيم','لقاح'],
+ ['physio','physiotherapy','physio','علاج طبيعي'],
+ ['dietitian','dietitian','dietician','اخصائي تغذيه'],
+ ['safetynet','safety net','safety netting','تعليمات رجوع','علامات خطر'],
+ ['followup','follow up','followup','متابعه'],
+ ['cholesterol','cholesterol','lipids','كوليسترول','دهون دم'],
+ ['uricacid','uric acid','urate','حمض يوريك'],
+ ['cortisol','cortisol','كورتيزول'],
+ ['psa','psa','prostate specific','مستضد بروستاتا'],
+ ['bnp','bnp','nt probnp','probnp'],
+ ['ddimer','d dimer','ddimer','دي دايمر'],
+ ['amylase','amylase','اميليز'],
+ ['lipase','lipase','ليباز'],
+ ['bilirubin','bilirubin','بيليروبين'],
+ ['albumin','albumin','البومين'],
+ ['egfr','egfr','gfr','معدل ترشيح'],
+ ['acr','acr','albumin creatinine ratio'],
+ ['msu','msu','midstream urine'],
+ ['stoolculture','stool culture','مزرعه براز'],
+ ['fit','fit','faecal immunochemical','fecal immunochemical','دم خفي براز'],
+ ['calprotectin','calprotectin','كالبروتكتين'],
+ ['sputumculture','sputum culture','مزرعه بلغم'],
+ ['bloodfilm','blood film','فيلم دم','مسحه دم'],
+ ['b12','b12','vitamin b12','فيتامين ب12'],
+ ['folate','folate','folic acid','حمض فوليك'],
+ ['vitd','vitamin d','فيتامين د'],
+ ['iron','iron studies','ferritin','حديد'],
+ ['thyroxine','levothyroxine','thyroxine','ثيروكسين'],
+ ['contraception','contraception','contraceptive','منع حمل'],
+ ['ppi','ppi','proton pump','مثبط مضخه'],
+ ['nsaid','nsaid','nsaids','مضاد التهاب'],
+ ['opioid','opioid','morphine','مورفين'],
+ ['bronchodilator','bronchodilator','salbutamol','سالبوتامول','موسع قصبات'],
+ ['diuretic','diuretic','furosemide','مدر بول'],
+ ['statin','statin','ستاتين'],
+ ['antihistamine','antihistamine','مضاد حساسيه'],
+ ['antifungal','antifungal','مضاد فطريات'],
+ ['antiviral','antiviral','مضاد فيروسات'],
+ ['adrenaline','adrenaline','epinephrine','ادرينالين'],
+ ['nitrate','nitrate','gtn','glyceryl trinitrate','نيتروجليسرين'],
+ ['thrombolysis','thrombolysis','thrombolytic','مذيب جلطه'],
+ ['naloxone','naloxone','نالوكسون'],
+ ['glucagon','glucagon','جلوكاجون'],
+ ['dextrose','dextrose','دكستروز'],
+ ['saline','saline','normal saline','محلول ملحي'],
+ ['intubation','intubation','تنبيب'],
+ ['ventilation','ventilation','ventilator','تنفس صناعي'],
+ ['cpap','cpap','سيباب'],
+ ['chestdrain','chest drain','انبوب صدري'],
+ ['centralline','central line','قسطره مركزيه'],
+ ['ngtube','ng tube','nasogastric','انبوب انفي معدي','رايل'],
+ ['stent','stent','دعامه'],
+ ['pacemaker','pacemaker','منظم ضربات'],
+ ['cpr','cpr','resuscitation','انعاش'],
+ ['abcde','abcde'],
+ ['news','news2','news score'],
+ ['curb','curb 65','curb65'],
+ ['wells','wells score'],
+ ['nihss','nihss'],
+ ['mmse','mmse'],
+ ['moca','moca'],
+ ['phq','phq 9','phq9','مقياس اكتئاب'],
+ ['gad','gad 7','gad7','مقياس قلق'],
+ ['vte','vte','dvt prophylaxis','وقايه جلطات'],
+ ['sepsis','sepsis','septic','تعفن دم','انتان'],
+ ['axr','abdominal x ray','axr','اشعه بطن'],
+ ['mrcp','mrcp'],
+ ['ercp','ercp'],
+ ['cystoscopy','cystoscopy','منظار مثانه'],
+ ['bronchoscopy','bronchoscopy','منظار قصبات'],
+ ['laparoscopy','laparoscopy','منظار بطن'],
+ ['sigmoidoscopy','sigmoidoscopy','منظار مستقيم'],
+ ['barium','barium','باريوم'],
+ ['fluoroscopy','fluoroscopy','تنظير اشعاعي'],
+ ['hearing','hearing test','audiometry','فحص سمع'],
+ ['visiontest','vision test','visual acuity','فحص نظر'],
+ ['dental','dental','dentist','اسنان','طبيب اسنان'],
+ ['podiatry','podiatry','عنايه قدم'],
+ ['occupational','occupational therapy','علاج وظيفي'],
+ ['speechtherapy','speech therapy','speech and language','علاج نطق'],
+ ['psychiatry','psychiatry','psychiatric','طب نفسي'],
+ ['psychology','psychology','psychologist','اخصائي نفسي'],
+ ['palliative','palliative','تلطيفي'],
+ ['safeguarding','safeguarding','حمايه'],
+ ['antenatal','antenatal','متابعه حمل'],
+ ['postnatal','postnatal','بعد ولاده','نفاس'],
+ ['breastfeeding','breastfeeding','رضاعه'],
+ ['cervicalscreen','cervical screening','smear','مسحه عنق رحم'],
+ ['breastscreen','breast screening','فحص ثدي'],
+ ['diabeticeye','diabetic eye','فحص عين سكري'],
+ ['footcheck','foot check','فحص قدم'],
+ ['temperature','temperature','temp','حراره','درجه حراره'],
+ ['pulse','pulse','heart rate','نبض'],
+ ['gcs','gcs','glasgow coma'],
+ ['weight','weight','وزن'],
+ ['bmi','bmi','body mass index','مؤشر كتله'],
+ ['pain','pain score','pain','الم','وجع']
+];
+var PL_SYN_IMPLIES={cxr:['xray'],axr:['xray'],mammogram:['xray']};
+function plSynConcepts(normText){
+  var padded=' '+normText+' ',out=[];
+  PL_SYN_GROUPS.forEach(function(g){
+    for(var i=1;i<g.length;i++){
+      var t=plNormQ(g[i]);
+      if(t&&padded.indexOf(' '+t+' ')>-1){out.push(g[0]);break}
+    }});
+  out.slice().forEach(function(c){
+    (PL_SYN_IMPLIES[c]||[]).forEach(function(b){if(out.indexOf(b)<0)out.push(b)});
+  });
+  return out;
+}
+function plSearchHit(query,texts){
+  var q=plNormQ(query);if(!q)return true;
+  var hay=plNormQ((texts||[]).join(' '));
+  if((' '+hay+' ').indexOf(' '+q+' ')>-1)return true;
+  var qConcepts=plSynConcepts(q),hayConcepts=plSynConcepts(hay);
+  /* A query concept counts only if a synonym phrase actually appears
+     in the query (not merely implied), and every such concept must
+     be present in the item. Remaining words must also match, so
+     "x ray abdomen" does not match chest X-ray on xray alone. */
+  var explicit=qConcepts.filter(function(c){
+    return PL_SYN_GROUPS.some(function(g){
+      return g[0]===c&&g.slice(1).some(function(t){
+        return (' '+q+' ').indexOf(' '+plNormQ(t)+' ')>-1});
+    })});
+  if(explicit.length&&explicit.every(function(c){return hayConcepts.indexOf(c)>-1})){
+    var synWords={};
+    PL_SYN_GROUPS.forEach(function(g){
+      if(explicit.indexOf(g[0])>-1)
+        g.slice(1).forEach(function(t){plNormQ(t).split(' ').forEach(function(w){synWords[w]=1})});
+    });
+    var rest=q.split(' ').filter(function(w){return !synWords[w]});
+    if(!rest.length)return true;
+    return rest.every(function(w){
+      return hay.split(' ').some(function(h){return h.indexOf(w)===0})});
+  }
+  return q.split(' ').every(function(w){
+    return hay.split(' ').some(function(h){return h.indexOf(w)===0});
+  });
+}

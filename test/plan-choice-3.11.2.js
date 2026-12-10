@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.6"', 'APPV 3.11.4');
+has(html, 'var APPV="3.11.7"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.6"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.11.7"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -185,7 +185,7 @@ for (const [label, row] of actionable) {
   const h = base.plRowHTML(row, false, null, null, '');
   if (h.includes('data-cpl="' + base.esc(label) + '"')) { renderedBad++; if (renderedBad < 5) console.log('parent selectable:', label); }
   for (const p of parts)
-    if (!h.includes('data-cpl="' + base.esc(p) + '"')) { renderedBad++; if (renderedBad < 5) console.log('part missing:', label, '->', p); }
+    if (!h.includes('data-cpl="' + base.esc(base.plSynCanon ? base.plSynCanon(p) : p) + '"')) { renderedBad++; if (renderedBad < 5) console.log('part missing:', label, '->', p); }
 }
 eq(renderedBad, 0, 'zero compound parent selectable / all parts rendered (' + compound + ' compound, ' + singleCount + ' single of ' + actionable.size + ')');
 for (const label of genericLabels) {
@@ -210,7 +210,7 @@ const FAKE = { v: 1, legacy: { cpT: 1 }, cc: { cpT: { core: ['ECG / SpO2'] } },
 {
   const c = makeCtx({ cp2: { P: 'cpT', PL, DX: [{ id: 'dx1', name: 'Pneumonia' }] }, cpg: CPG, planlink: FAKE });
   let h = c.cpPlanHTML();
-  has(h, 'data-cpl="ECG"', 'Smart core exact part ECG');
+  has(h, 'data-cpl="12-lead ECG"', 'Smart core exact part ECG');
   has(h, 'data-cpl="SpO2"', 'Smart core exact part SpO2');
   hasnt(h, 'data-cpl="ECG / SpO2"', 'Smart core parent not selectable');
   has(h, 'More (3)', 'More count hides rest');
