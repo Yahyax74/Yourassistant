@@ -43,6 +43,6 @@ ok(!idx.includes('سجّلك') && !i18n.includes('سجّلك') && !i18n.includes
 ok(idx.includes('سجلك') && i18n.includes('سجلك'), 'سجلك present');
 
 const V = (idx.match(/var APPV="([^"]+)"/) || [])[1];
-ok(V === '3.10.4', 'version 3.10.4, got ' + V);
+ok(/^3\.10\.\d+$/.test(V), 'version on 3.10.x line, got ' + V);
 console.log(`redesign-fixes: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);

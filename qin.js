@@ -1326,7 +1326,7 @@ function qinSheet(){
 function qinOpen(part){
   var sh=qinSheet();
   var mic=(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
-  sh.innerHTML='<div class="sheethead"><b>Type findings — اكتب النتائج</b>'+
+  sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Type findings — اكتب النتائج</b>'+
     '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
     '<div class="sheetbody"><p class="hint">One sentence can cover history, examination, plan orders and numbers. '+
     'Suggestions are grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
@@ -1334,7 +1334,7 @@ function qinOpen(part){
     'placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، مافي ضيق تنفس، بالفحص تعرق وخرخرة، عملنا تخطيط قلب وتروبونين">'+escQ(FREE.text)+'</textarea>'+
     '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
     '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
-    '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div></div>';
+    '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div></div></div>';
   sh.classList.remove("hide");
   if(document.body&&document.body.style)document.body.style.overflow="hidden";
   sh.scrollTop=0;
@@ -1480,6 +1480,7 @@ function qinInput(e){
 }
 document.addEventListener("click",function(e){try{qinClick(e)}catch(err){qinFail("suggest",err)}});
 function qinClick(e){
+  if(e.target&&e.target.id==="qinsheet"){qinClose();return}
   var el=e.target.closest&&e.target.closest("button");if(!el||!el.dataset)return;
   var d=el.dataset;
   if(d.qinclear!==undefined){Q[d.qinclear]="";if(d.qinclear==="H")A().cpHist();else A().cpExam();A().cpRefresh();return}
