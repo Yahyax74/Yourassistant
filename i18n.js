@@ -29,7 +29,9 @@ var UIAR={
 "Working diagnosis (if known yet)":"التشخيص المبدئي (إن عُرف)","Final diagnosis (after closing)":"التشخيص النهائي (بعد الإغلاق)",
 "My part":"دوري","Status":"الحالة","Open":"مفتوحة","Closed":"مغلقة",
 "Plan and follow-up...":"الخطة والمتابعة...","Add a score from a calculator":"إضافة نتيجة من حاسبة",
-"Smart entry":"الإدخال الذكي","✎ Smart entry":"✎ الإدخال الذكي","Full":"الكامل",
+"Smart entry":"الإدخال الذكي","Smart":"ذكي","Old":"قديم","For":"لـ",
+"Smart starts with a short list for this complaint; a chosen diagnosis marks its items in that list and adds up to 10 more. Items that stop fitting your answers fold away, and Other shows the rest.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى؛ والتشخيص المختار يميّز بنوده فيها ويضيف حتى 10 بنود أخرى. والبنود التي لم تعد تناسب إجاباتك تُطوى، و«أخرى» يعرض الباقي.",
+"Smart starts with a short list for this complaint. Other shows the rest.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى. و«أخرى» يعرض الباقي.","✎ Smart entry":"✎ الإدخال الذكي","Full":"الكامل",
 "history + exam + plan in one sentence":"التاريخ والفحص والخطة في جملة واحدة",
 "Past history":"التاريخ السابق",
 "Red flags — follow confirmed findings":"علامات الخطر — تتبع البنود المؤكدة",
@@ -303,6 +305,7 @@ var UIAR={
 function uiTr(t){
   if(UIAR[t])return UIAR[t];
   var m;
+  if((m=t.match(/^Other \((\d+)\)$/)))return "أخرى ("+m[1]+")";
   if((m=t.match(/^Step (\d+) of 6: (.+)$/)))return "الخطوة "+m[1]+" من 6: "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^(\d+) of 6 · (.+)$/)))return m[1]+" من 6 · "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^Next: (.+)$/)))return "التالي: "+(UIAR[m[1]]||m[1]);
