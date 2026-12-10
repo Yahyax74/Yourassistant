@@ -14,12 +14,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.10.12'), 'header version 3.10.12');
-ok(idx.includes('var APPV="3.10.12"'), 'APPV 3.10.10');
+ok(idx.includes('id="appver" dir="ltr">v3.10.13'), 'header version 3.10.13');
+ok(idx.includes('var APPV="3.10.13"'), 'APPV 3.10.10');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.10.12'), f2 + ' fingerprint 3.10.12');
-ok(sw.includes('yourlog-3.10.12') && sw.includes('qin.js?v=3.10.12'), 'sw 3.10.12');
-ok(idx.includes('{v:"3.10.12"'), "what's-new entry 3.10.12");
+  ok(idx.includes(f2 + '.js?v=3.10.13'), f2 + ' fingerprint 3.10.13');
+ok(sw.includes('yourlog-3.10.13') && sw.includes('qin.js?v=3.10.13'), 'sw 3.10.13');
+ok(idx.includes('{v:"3.10.13"'), "what's-new entry 3.10.13");
 
 /* ---- merged header line ---- */
 ok(idx.includes('id="hdrstep"'), 'step title slot in header line');
@@ -174,9 +174,9 @@ for (const tok of ['--c-calc', '--c-task', '--c-ddx', '--c-nt']) {
   const count = (idx.match(new RegExp(tok + ':', 'g')) || []).length;
   ok(count >= 3, tok + ' defined light+dark+auto (' + count + ')');
 }
-ok(idx.includes('تصغر بألوانها فقط أثناء التمرير'),
+ok(idx.includes('إلى ألوانها فقط'),
    'tour mentions shrink-to-colours');
-ok(idx.includes('shrink to their colours only while you scroll down'),
+ok(idx.includes('shrink to their colours only'),
    'tour EN mentions shrink-to-colours');
 
 console.log(`compact-3.10.10: ${n - f}/${n} passed`);
