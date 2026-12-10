@@ -33,8 +33,10 @@ with the design edge-fade is unchanged; touch height 44px.
 - The mystery floating "S" button is gone: **Summary** is a labelled
   pill inside the header, so it covers nothing, ever. Its badge and
   sheet behaviour are unchanged.
-- "Type findings" is a sticky dark pill within thumb reach above
-  the action bar while scrolling History/Exam/Red flags/Plan.
+- "Type findings" (اكتب النتائج) was a sticky dark pill within thumb
+  reach; since 3.10.6 (Nasser) it is one button at the top of the
+  case form beside Calculators / Tasks & Notes / Summary / Full form,
+  searching every section together — see docs/quick-entry.md.
 
 ## Review
 Red-flag card carries real danger colour with larger checkboxes.

@@ -1290,30 +1290,54 @@ if(typeof document==="undefined")return;
 function A(){return window.QINAPP||{}}
 function qinFail(where,e){
   if(window.console&&console.error)console.error("quick entry "+where,e);
-  var box=document.getElementById(where==="suggest"?"qinsug":"qinresH")||document.getElementById("qinresE");
+  var box=document.getElementById("qinsug");
   if(box)box.innerHTML='<p class="hint">Quick entry hit an error — tap the findings below instead.</p>';
 }
-var Q={H:"",E:""}, FREE={text:"",res:null,checked:{}};
+var FREE={text:"",res:null,checked:{},keep:{},planKeep:{}};
 function escQ(s){return typeof A().esc==="function"?A().esc(s):String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function itemsFor(part){return part==="H"?A().CP2.H:A().CP2.E}
-/* Free-text entry is a button opening a sheet (like Full form), not a
-   permanent bar eating page height. The button sits in History, Exam,
-   Red flags and Plan; one sheet parses one sentence against ALL of the
-   complaint: history + exam findings together, plan orders mentioned,
-   explicit numbers and duration. Nothing saved without confirmation. */
-window.qinBtn=function(part){
-  if(!window.QINAPP)return "";
-  return '<div class="qinrow" style="margin:0 0 8px"><button type="button" class="btn s mini qinopen" data-qinopen="'+part+'" aria-haspopup="dialog">✎ Type findings — اكتب النتائج</button>'+
-    '<span class="small muted">history + exam + plan in one sentence</span></div>';
-};
-window.qinBar=function(part){
-  if(!window.QINAPP)return '<p class="hint">Quick entry unavailable — tap the findings below.</p>';
-  var ph=part==="H"?"Find a finding… ابحث: sweating / تعرق / SOB":"Find an exam finding… ابحث";
-  var h='<div class="qinbar"><input type="search" data-qinsearch="'+part+'" value="'+escQ(Q[part])+'" placeholder="'+ph+'" autocomplete="off" aria-label="Find a finding">'+
-    (Q[part]?'<button type="button" class="btn s mini" data-qinclear="'+part+'">Clear</button>':"")+'</div>'+
-    '<div id="qinres'+part+'"></div>'+window.qinBtn(part);
-  return h;
-};
+/* Free-text entry is ONE button at the top of the case form, beside
+   Calculators / Tasks & Notes / Summary / Full form (3.10.6, Nasser:
+   not a button inside every box showing only that box). It opens a
+   sheet whose search suggests from EVERY section of the current
+   complaint together — history, past history, examination, red flags
+   (derived, never ticked from text) and plan — live as you type, and
+   a full sentence is parsed across all of them too. Nothing is saved
+   without confirmation. The button markup lives in coachApply's
+   step bar in index.html (data-qinopen="ALL"); there are no
+   per-section buttons or per-section search boxes any more. */
+function qinSection(x){
+  if(x&&x._part==="E")return "Examination";
+  var g=(x&&x.group)||"", D=A().CP2||{};
+  if((D.PMH||[]).indexOf(g)>-1||g===D.FH||g===D.PSH||
+     /past history|past surgical|family history|drugs and allergy/i.test(g))
+    return "Past history";
+  return "History";
+}
+var QINSEC={"History":0,"Past history":1,"Examination":2};
+function qinRfIds(w,out){
+  if(!w)return out;
+  if(typeof w==="string"){out.push(w);return out}
+  if(Array.isArray(w)){w.forEach(function(v){qinRfIds(v,out)});return out}
+  ["any","all","not"].forEach(function(k){qinRfIds(w[k],out)});
+  return out;
+}
+/* Red flags that the currently suggested positive findings would
+   raise, plus flags whose own label matches a short search. Display
+   only: flags derive from confirmed findings, never ticked here. */
+function qinFlags(suggestions,text){
+  var D=A().CP2||{}, out=[], short=toks(text).length<=3;
+  (D.RF||[]).forEach(function(r){
+    if(r.hid)return;
+    var ids=qinRfIds(r.when,[]), fed=[];
+    suggestions.forEach(function(sg){
+      if(sg.polarity===1&&ids.indexOf(sg.id)>-1&&fed.indexOf(sg.label)<0)fed.push(sg.label);
+    });
+    var labelHit=short&&text.trim().length>=2&&search([{label:r.label}],text).length>0;
+    if(fed.length||labelHit)out.push({label:r.label,fedBy:fed});
+  });
+  return out.slice(0,6);
+}
 function qinSheet(){
   var sh=document.getElementById("qinsheet");
   if(!sh){
@@ -1328,13 +1352,15 @@ function qinOpen(part){
   var mic=(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
   sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Type findings — اكتب النتائج</b>'+
     '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
-    '<div class="sheetbody"><p class="hint">One sentence can cover history, examination, plan orders and numbers. '+
-    'Suggestions are grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
+    '<div class="sheetbody"><p class="hint">Search or write one sentence — suggestions come from every section together: history, past history, examination, red flags and plan. '+
+    'Grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
+    (A().CP2?
     '<textarea id="qintext" rows="3" style="width:100%;box-sizing:border-box" '+
     'placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، مافي ضيق تنفس، بالفحص تعرق وخرخرة، عملنا تخطيط قلب وتروبونين">'+escQ(FREE.text)+'</textarea>'+
     '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
     '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
-    '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div></div></div>';
+    '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div>'
+    :'<p class="hint">Pick a complaint first, then اكتب النتائج can search all of its sections.</p>')+'</div></div>';
   sh.classList.remove("hide");
   if(document.body&&document.body.style)document.body.style.overflow="hidden";
   sh.scrollTop=0;
@@ -1346,24 +1372,14 @@ function qinClose(){
   if(document.body&&document.body.style)document.body.style.overflow="";
 }
 window.qinOpen=qinOpen;window.qinClose=qinClose;
-function qinResults(part){
-  var box=document.getElementById("qinres"+part);if(!box)return;
-  var q=Q[part];
-  var listEl=document.getElementById(part==="H"?"hist":"findings");
-  if(!q){box.innerHTML="";if(listEl)listEl.classList.remove("qinfilter");return}
-  var hits=search(itemsFor(part),q).filter(function(x){return !A().cpAgeHid(A().draft,x.id)&&(!(x.dep||x.hid)||(A().draft.qa||{})[A().cpq(x.id)])});
-  box.innerHTML=hits.length?('<div class="lbl xl">'+hits.length+' matching</div><div class="blkw"><div class="blk" style="--r:2">'+hits.map(function(x){return A().cpChip(x).replace('chip sm','chip sm qinhit')}).join("")+'</div></div>')
-    :'<p class="hint">No finding matches “'+escQ(q)+'” in this complaint.</p>';
-}
-window.qinAfterRender=function(part){qinResults(part)};
 function qinSugHTML(){
   var r=FREE.res;if(!r)return"";
-  if(!r.suggestions.length&&!r.duration&&!(r.plan&&r.plan.length)&&!(r.nums&&r.nums.length))
+  if(!r.suggestions.length&&!r.duration&&!(r.plan&&r.plan.length)&&!(r.nums&&r.nums.length)&&!(r.flags&&r.flags.length))
     return '<p class="hint">No findings matched. Try other words, or tap the chips below.'+(r.unmatched.length?' Not matched: '+escQ(r.unmatched.join("، ")):"")+'</p>';
   var h='<div class="lbl xl">Review, then confirm — راجع ثم أكّد</div>';
   var lastPart="";
   r.suggestions.forEach(function(s,i){
-    var part=s.x&&s.x._part==="E"?"Examination":"History";
+    var part=qinSection(s.x);
     if(part!==lastPart){lastPart=part;h+='<div class="lbl xl" style="margin-top:10px">'+part+'</div>'}
     var cur=(A().draft.qa||{})[A().cpq(s.id)]||0;
     var already=cur===s.polarity;
@@ -1372,11 +1388,18 @@ function qinSugHTML(){
       '<b>'+escQ(s.label)+'</b> <small class="muted">'+escQ(s.group||"")+' · “'+escQ(s.phrase||s.term)+'” · '+(s.confidence||"")+' confidence'+(s.ambiguous?' · ⚠ '+(s.note||"ambiguous — check"):"")+(s.fuzzy?' · spelling match':"")+
       (s.conflict?' · alternative in same group — check only if this is the one':"")+(s.dup?' · same finding on exam — check if you found it there too':"")+(already?" · already set":"")+'</small></label>';
   });
+  if(r.flags&&r.flags.length){
+    h+='<div class="lbl xl" style="margin-top:10px">Red flags — follow confirmed findings</div>';
+    r.flags.forEach(function(fl){
+      h+='<div class="qinsugrow"><span class="pill neg">⚠ Flag</span> <b>'+escQ(fl.label)+'</b> <small class="muted">'+
+        (fl.fedBy.length?'raised by: '+escQ(fl.fedBy.join(", ")):'matches your search — raised by its findings, not ticked from text')+'</small></div>';
+    });
+  }
   if(r.plan&&r.plan.length){
     h+='<div class="lbl xl" style="margin-top:10px">Plan mentioned — check only if ordered</div>';
     r.plan.forEach(function(pl,i){
       var already=(A().draft.plan||[]).indexOf(pl.label)>-1;
-      h+='<label class="qinsugrow"><input type="checkbox" data-qinplan="'+i+'"'+(already?" disabled":"")+'>'+
+      h+='<label class="qinsugrow"><input type="checkbox" data-qinplan="'+i+'"'+(FREE.planKeep[pl.label]&&!already?" checked":"")+(already?" disabled":"")+'>'+
         '<span class="pill">Plan</span> <b>'+escQ(pl.label)+'</b> <small class="muted">'+escQ(pl.group||"")+' · “'+escQ(pl.term)+'”'+(already?" · already in plan":"")+'</small></label>';
     });
   }
@@ -1400,20 +1423,65 @@ function qinSugHTML(){
 function qinSuggest(){
   var ta=document.getElementById("qintext");if(!ta)return;
   FREE.text=ta.value;
-  A().CP2.H.forEach(function(x){x._part='H'});A().CP2.E.forEach(function(x){x._part='E'});FREE.res=parseFree(FREE.text,A().CP2.H.concat(A().CP2.E),A().draft&&A().draft.cc);
-  FREE.res.suggestions.sort(function(a,b){return ((a.x._part==="E")-(b.x._part==="E"))||b.score-a.score});
+  var box=document.getElementById("qinsug");
+  if(!A().CP2){if(box)box.innerHTML='<p class="hint">Pick a complaint first.</p>';return}
+  if(!FREE.text.trim()){FREE.res=null;FREE.checked={};if(box)box.innerHTML="";return}
+  /* preserve the user's own tick/untick choices across live re-renders */
+  if(FREE.res){
+    FREE.res.suggestions.forEach(function(sg,i){
+      var cb=document.querySelector('[data-qinpick="'+i+'"]');
+      if(cb&&!cb.disabled)FREE.keep[sg.id+"|"+sg.polarity]=!!cb.checked;
+    });
+    (FREE.res.plan||[]).forEach(function(pl,i){
+      var cb=document.querySelector('[data-qinplan="'+i+'"]');
+      if(cb&&!cb.disabled)FREE.planKeep[pl.label]=!!cb.checked;
+    });
+  }
+  A().CP2.H.forEach(function(x){x._part='H'});A().CP2.E.forEach(function(x){x._part='E'});
+  FREE.res=parseFree(FREE.text,A().CP2.H.concat(A().CP2.E),A().draft&&A().draft.cc);
+  /* short search (not a sentence): instant hits from every section —
+     history, past history, examination and plan together — for the
+     words parseFree cannot know (partial words, label words). Low
+     confidence, so unchecked until the user chooses them. */
+  var short=toks(FREE.text).length<=3&&FREE.text.trim().length>=2;
+  if(short){
+    var have={};FREE.res.suggestions.forEach(function(sg){have[sg.id]=1});
+    var neg=/^\s*(no|not|لا|مافي|ما فيه|بدون|ينفي)\b/i.test(FREE.text);
+    search(A().CP2.H.concat(A().CP2.E),FREE.text)
+      .filter(function(x){return !have[x.id]&&!x.dep&&!x.hid&&!x.gn&&!x.normal&&!x.hs&&
+        !(typeof A().cpAgeHid==="function"&&A().cpAgeHid(A().draft,x.id))})
+      .slice(0,8).forEach(function(x){
+        FREE.res.suggestions.push({x:x,id:x.id,label:x.label,group:x.group,score:3,
+          term:FREE.text.trim(),phrase:FREE.text.trim(),polarity:neg?2:1,
+          confidence:"low",ambiguous:false,note:"search match — check if present",fuzzy:false});
+      });
+  }
+  FREE.res.suggestions.sort(function(a,b){
+    return (QINSEC[qinSection(a.x)]-QINSEC[qinSection(b.x)])||b.score-a.score});
   FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[]);
+  if(short){
+    var planHave={};FREE.res.plan.forEach(function(pl){planHave[pl.label]=1});
+    search((A().CP2.PL||[]).filter(function(pl){return pl.lt!=="proh"&&!pl.hid&&!pl.pt})
+        .map(function(pl){return{label:pl.l,group:pl.g}}),FREE.text)
+      .filter(function(pl){return !planHave[pl.label]&&pl.label.length<=70})
+      .slice(0,4).forEach(function(pl){
+        FREE.res.plan.push({label:pl.label,group:pl.group,term:FREE.text.trim()});});
+  }
   FREE.res.nums=parseNums(FREE.text,A().CP2.NUM||[]);
+  FREE.res.flags=qinFlags(FREE.res.suggestions,FREE.text);
   /* a word matched as a plan order or a number is matched: never
      also list it as not matched (تروبونين suggested yet "unmatched") */
   var covered={};
-  FREE.res.plan.forEach(function(p){canonAr(p.term).split(" ").forEach(function(w){covered[w]=1})});
+  FREE.res.plan.forEach(function(pl){canonAr(pl.term).split(" ").forEach(function(w){covered[w]=1})});
   FREE.res.nums.forEach(function(n){canonAr(n.label).split(" ").forEach(function(w){covered[w]=1})});
   FREE.res.unmatched=FREE.res.unmatched.filter(function(w){return !covered[canonAr(w)]});
   FREE.checked={};
-  FREE.res.suggestions.forEach(function(s,i){FREE.checked[i]=!s.conflict&&!s.dup&&!s.ambiguous&&s.confidence!=="low"});
+  FREE.res.suggestions.forEach(function(sg,i){
+    var k=sg.id+"|"+sg.polarity;
+    FREE.checked[i]=(k in FREE.keep)?FREE.keep[k]
+      :(!sg.conflict&&!sg.dup&&!sg.ambiguous&&sg.confidence!=="low");});
   FREE.checked.dur=!!FREE.res.duration;
-  var box=document.getElementById("qinsug");if(box)box.innerHTML=qinSugHTML();
+  if(box)box.innerHTML=qinSugHTML();
 }
 function qinSet(id,val){
   var cur=(A().draft.qa||{})[A().cpq(id)]||0;
@@ -1446,7 +1514,7 @@ function qinApply(){
     n++;
   }
   if(typeof A().toast==="function")A().toast(n?n+" finding(s) added":"Nothing selected");
-  FREE.res=null;FREE.checked={};
+  FREE.res=null;FREE.checked={};FREE.keep={};FREE.planKeep={};
   if(typeof A().cpHist==="function")A().cpHist();
   if(typeof A().cpExam==="function")A().cpExam();
   if(typeof A().renderPlan==="function")try{A().renderPlan()}catch(e){}
@@ -1468,22 +1536,13 @@ function qinRestNegative(part,group){
 document.addEventListener("input",function(e){try{qinInput(e)}catch(err){qinFail("search",err)}});
 function qinInput(e){
   var t=e.target;
-  if(t&&t.dataset&&t.dataset.qinsearch!==undefined){
-    var part=t.dataset.qinsearch;Q[part]=t.value;
-    var bar=t.closest(".qinbar");
-    if(bar&&t.value&&!bar.querySelector("[data-qinclear]")){
-      var b=document.createElement("button");b.type="button";b.className="btn s mini";b.dataset.qinclear=part;b.textContent="Clear";bar.appendChild(b);
-    }
-    qinResults(part);
-  }
-  if(t&&t.id==="qintext")FREE.text=t.value;
+  if(t&&t.id==="qintext"){FREE.text=t.value;qinSuggest()}
 }
 document.addEventListener("click",function(e){try{qinClick(e)}catch(err){qinFail("suggest",err)}});
 function qinClick(e){
   if(e.target&&e.target.id==="qinsheet"){qinClose();return}
   var el=e.target.closest&&e.target.closest("button");if(!el||!el.dataset)return;
   var d=el.dataset;
-  if(d.qinclear!==undefined){Q[d.qinclear]="";if(d.qinclear==="H")A().cpHist();else A().cpExam();A().cpRefresh();return}
   if(d.qinopen!==undefined){qinOpen(d.qinopen);return}
   if(d.qinclose!==undefined){qinClose();return}
   if(d.qinsuggest!==undefined){qinSuggest();return}

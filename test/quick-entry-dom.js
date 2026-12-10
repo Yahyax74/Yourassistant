@@ -15,13 +15,17 @@
  *  1. asserts index.html carries the QINAPP bridge inside the app IIFE
  *     and an inlined copy of qin.js identical to the qin.js file
  *     (no preview/service-worker version skew);
- *  2. runs that inlined script against a stub document, renders the bar
- *     the way cpHist does, and drives the REAL captured input/click
- *     listeners with element objects parsed from the rendered HTML;
- *  3. fails if the display does not change: search "sweat" must filter
- *     and highlight Sweating, Clear must clear, the Arabic sentence must
- *     propose positive and negative findings, and Confirm must apply
- *     them through cpTap so the DDx evidence puts ACS first.
+ *  2. runs that script against a stub document and drives the REAL
+ *     captured input/click listeners with element objects parsed from
+ *     the rendered HTML;
+ *  3. fails if the display does not change. Since 3.10.6 there is ONE
+ *     «اكتب النتائج» button at the top beside Calculators / Tasks &
+ *     Notes / Summary / Full form and no button or search box inside
+ *     any section; typing in its sheet must suggest live from every
+ *     section together (history + past history + examination + red
+ *     flags + plan), the Arabic sentence must propose positive and
+ *     negative findings, and Confirm must apply them through cpTap so
+ *     the DDx evidence puts ACS first.
  */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -108,32 +112,33 @@ const QINAPP = {
   cpAuto: () => false,
   cpChip: x => '<button type="button" class="chip sm" data-cp="' + x.id + '">' + x.label + '</button>',
   cpTap(id) { const k = cpq(id), cur = draft.qa[k] || 0; draft.qa[k] = cur === 0 ? 1 : cur === 1 ? 2 : 0; if (!draft.qa[k]) delete draft.qa[k]; },
-  cpHist() { histRenders++; renderBar(); },
+  cpHist() { histRenders++; },
   cpExam() {}, cpRefresh() {}, toast() {}, cfm() {}, syncDur() {}, renderPlan() {},
   cpPlanTap(l) { if (!draft.plan.includes(l)) draft.plan.push(l); },
 };
 const windowStub = { QINAPP };
 vm.runInNewContext(inline, { window: windowStub, document: documentStub, console });
-ok(typeof windowStub.qinBar === 'function', 'qinBar defined by qin.js');
+ok(typeof windowStub.qinOpen === 'function', 'qinOpen defined by qin.js');
 ok(listeners.input && listeners.input.length === 1, 'input listener registered');
 ok(listeners.click && listeners.click.length === 1, 'click listener registered');
 
-function renderBar() {
-  const h = windowStub.qinBar('H');
-  mkEl('hist').innerHTML = h;
-  /* cpHist re-renders the whole section: fresh empty result/suggestion
-     boxes, then qinAfterRender repaints any active search */
-  mkEl('qinresH').innerHTML = '';
-  if (typeof windowStub.qinAfterRender === 'function') windowStub.qinAfterRender('H');
-  return h;
-}
-let barHTML = renderBar();
-ok(barHTML.includes('data-qinsearch="H"'), 'search input rendered');
-ok(barHTML.includes('data-qinopen="H"'), 'Type findings button rendered in History (sheet, not a permanent bar)');
-ok(!barHTML.includes('<textarea'), 'no permanent free-text area in History');
-ok(windowStub.qinBar('E').includes('data-qinopen="E"'), 'Type findings button rendered in Exam');
-ok(windowStub.qinBtn('R').includes('data-qinopen="R"'), 'Type findings button for Red flags');
-ok(windowStub.qinBtn('P').includes('data-qinopen="P"'), 'Type findings button for Plan');
+/* ---- 2. ONE top button beside the four; nothing inside the boxes ---- */
+ok(typeof windowStub.qinBar === 'undefined' && typeof windowStub.qinBtn === 'undefined',
+   'no per-section qinBar/qinBtn any more');
+ok(!html.includes('qinBar(') && !html.includes('qinBtn(') && !html.includes('data-qinsearch'),
+   'no Type-findings button or search box inside History/Exam/Red flags/Plan/Past history');
+const calcAt = html.indexOf('data-calc="opencase"');
+const tb = html.slice(html.lastIndexOf('<span class="tb">', calcAt), html.indexOf('</span></div>', calcAt));
+ok((tb.match(/data-qinopen="ALL"/g) || []).length === 1, 'exactly one اكتب النتائج button in the top bar');
+ok(tb.includes('اكتب النتائج'), 'top button labelled اكتب النتائج');
+for (const b of ['Calculators', 'Tasks &amp; Notes', 'Summary', 'Full form'])
+  ok(tb.includes(b), 'top bar still has ' + b + ' beside it');
+ok(tb.indexOf('data-qinopen="ALL"') < tb.indexOf('data-calc="opencase"'),
+   'اكتب النتائج sits beside the four top buttons');
+ok((html.match(/data-qinopen="ALL"/g) || []).length === 2,
+   'coach + full-form step bars each carry the one top button (only one bar renders at a time)');
+ok(html.includes('querySelectorAll(".stepbar,.coachnote")'),
+   'coachApply removes the old step bar before inserting the new one (never two top buttons)');
 /* swipe strips: 2-3 rows, sideways scroll, fade cue, no wrap override */
 ok(html.includes('.blk.swipe{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,3),auto)'),
    'option strips are swipeable grids capped at 2-3 rows');
@@ -142,36 +147,31 @@ ok(!html.includes('/* chipWrap */'), 'chipWrap wrap override removed');
 ok(html.includes('.blk.fr{-webkit-mask-image:linear-gradient'), 'fade-at-edge design cue present (no button/text)');
 ok(html.includes('var swipe=n>6, rows=n>9?3:2;'), 'many options swipe in 2-3 rows, few wrap');
 
-/* ---- 2. search "sweat" filters + highlights, even though Sweating
-        lives in a folded "More questions" section in the real form ---- */
-const searchEl = {
-  dataset: { qinsearch: 'H' }, value: 'sweat', id: '',
-  closest(sel) { return sel === '.qinbar' ? barEl : null; },
-};
-const barEl = { querySelector: () => null, appendChild(b) { barEl.clearBtn = b; } };
-let threw = fire('input', searchEl);
-ok(!threw, 'input event does not throw' + (threw ? ': ' + threw.message : ''));
-const resHTML = els.qinresH.innerHTML;
-ok(resHTML.includes('matching'), 'search shows matching count: ' + resHTML.slice(0, 80));
-ok(resHTML.includes('Sweating'), 'search finds Sweating');
-ok(resHTML.includes('qinhit'), 'Sweating highlighted (qinhit)');
-ok(resHTML.includes('data-cp="as_sweat"'), 'result is the real tappable chip');
+/* live typing in the sheet: one short search suggests from several
+   sections together, before any Suggest click */
+let threw = fire('click', btn({ qinopen: 'ALL' }));
+ok(!threw, 'top button click does not throw' + (threw ? ': ' + threw.message : ''));
+ok(els.qinsheet && els.qinsheet.innerHTML.includes('id="qintext"'), 'sheet opens with textarea');
+mkEl('qintext'); mkEl('qinsug');
+els.qintext.value = 'sweat';
+threw = fire('input', els.qintext);
+ok(!threw, 'typing does not throw' + (threw ? ': ' + threw.message : ''));
+ok(els.qinsug.innerHTML.includes('Sweating'), 'live search finds Sweating as you type');
+ok(els.qinsug.innerHTML.includes('>History<') && els.qinsug.innerHTML.includes('>Examination<'),
+   'one search returns History + Examination together: ' +
+   [...els.qinsug.innerHTML.matchAll(/lbl xl[^>]*>([^<]+)</g)].map(m => m[1]).join(' | '));
+els.qintext.value = '';
+fire('input', els.qintext);
+ok(els.qinsug.innerHTML === '', 'clearing the text clears live suggestions');
 
-/* ---- Clear clears ---- */
-threw = fire('click', btn({ qinclear: 'H' }));
-ok(!threw, 'Clear click does not throw' + (threw ? ': ' + threw.message : ''));
-ok(els.qinresH.innerHTML === '', 'Clear empties results');
-ok(!renderBar().includes('value="sweat"'), 'Clear empties the search box');
-
-/* ---- 3. button opens sheet; one sentence -> H + E + plan -> confirm ---- */
-renderBar();
-threw = fire('click', btn({ qinopen: 'H' }));
+/* ---- 3. one sentence -> H + past + E + flags + plan -> confirm ---- */
+threw = fire('click', btn({ qinopen: 'ALL' }));
 ok(!threw, 'Type findings click does not throw' + (threw ? ': ' + threw.message : ''));
 ok(els.qinsheet && els.qinsheet.innerHTML.includes('id="qintext"'), 'sheet opens with textarea');
 ok(els.qinsheet.innerHTML.includes('data-qinsuggest'), 'sheet has Suggest findings');
 ok(!els.qinsheet._cls.has('hide'), 'sheet visible after open');
 mkEl('qintext'); mkEl('qinsug');
-els.qintext.value = 'ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس، بالفحص خرخرة، عملنا تخطيط قلب';
+els.qintext.value = 'ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس، عنده ربو، بالفحص خرخرة، عملنا تخطيط قلب';
 threw = fire('click', btn({ qinsuggest: '1' }));
 ok(!threw, 'Suggest click does not throw' + (threw ? ': ' + threw.message : ''));
 const sugHTML = els.qinsug.innerHTML;
@@ -180,6 +180,9 @@ ok(sugHTML.includes('data-qinpick='), 'suggestion checkboxes rendered');
 ok(/pill neg">No/.test(sugHTML), 'negated finding proposed as No (لا ضيق نفس)');
 ok(sugHTML.includes('data-qinapply'), 'Confirm selected rendered');
 ok(sugHTML.includes('>History<') && sugHTML.includes('>Examination<'), 'suggestions grouped History + Examination');
+ok(sugHTML.includes('>Past history<'), 'past-history items grouped under Past history (ربو)');
+ok(sugHTML.includes('Red flags — follow confirmed findings'), 'red flags shown as derived from confirmed findings');
+ok(!/data-qinpick[^>]*>\s*<span class="pill neg">⚠/.test(sugHTML), 'red flags have no checkbox (never ticked from text)');
 ok(sugHTML.includes('Plan mentioned'), 'plan orders mentioned are suggested separately');
 planEls = [...sugHTML.matchAll(/<input type="checkbox" data-qinplan="(\d+)"( checked)?( disabled)?>/g)]
   .map(m => ({ dataset: { qinplan: m[1] }, checked: !!m[2], disabled: !!m[3] }));
@@ -200,9 +203,9 @@ ok(draft.qa[cpq('as_sob')] === 2, 'shortness of breath applied No');
 ok(draft.dn === '2' && draft.du === 'Hours', 'duration applied: ' + draft.dn + ' ' + draft.du);
 ok(draft.plan.some(l => /ECG/i.test(l)), 'confirmed plan order applied: ' + draft.plan.join(','));
 ok(els.qinsheet._cls.has('hide'), 'sheet closes after confirm');
-/* reopening from Exam works too */
-threw = fire('click', btn({ qinopen: 'E' }));
-ok(!threw && !els.qinsheet._cls.has('hide'), 'sheet reopens from Exam button');
+/* reopening from the top button works too */
+threw = fire('click', btn({ qinopen: 'ALL' }));
+ok(!threw && !els.qinsheet._cls.has('hide'), 'sheet reopens from the top button');
 threw = fire('click', btn({ qinclose: '1' }));
 ok(!threw && els.qinsheet._cls.has('hide'), 'Done closes the sheet');
 
@@ -218,7 +221,7 @@ ok(scored[0].id === 'dx_acs', 'ACS suggested first, got ' + scored[0].name);
 
 /* 3.9.1: «اطلب تخطيط وتروبونين» suggests ECG + troponin plan items and
    neither word is also listed as not matched */
-threw = fire('click', btn({ qinopen: 'H' }));
+threw = fire('click', btn({ qinopen: 'ALL' }));
 els.qintext.value = 'اطلب تخطيط وتروبونين';
 threw = fire('click', btn({ qinsuggest: '1' }));
 ok(!threw, 'plan-order Suggest does not throw' + (threw ? ': ' + threw.message : ''));

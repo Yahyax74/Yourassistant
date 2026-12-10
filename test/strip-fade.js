@@ -23,7 +23,7 @@ ok(/\.blk\.fr\{-webkit-mask-image:linear-gradient\(to right,#000 calc\(100% - 46
 /* strips are wrapped so the overlay can sit over the scroll area */
 ok(html.includes("'<div class=\"blkw\"><div class=\"blk '"), 'cpChips wraps strip in .blkw');
 ok(html.includes("'<div class=\"lbl\">Groups</div><div class=\"blkw\"><div class=\"strip\">'"), 'Groups strip wrapped');
-ok(qin.includes('<div class="blkw"><div class="blk"'), 'quick-entry results wrapped');
+ok(!qin.includes('qinresH') && !qin.includes('qinresE'), 'no per-section quick-entry results strip (3.10.6: one top button, sheet search across all sections)');
 
 /* shipped updater, driven with browser-measured geometry */
 const a = html.indexOf('function cpStripOne(s){');

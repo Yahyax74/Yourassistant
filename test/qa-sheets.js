@@ -87,7 +87,7 @@ ctx.window = ctx;
 ctx.window.QINAPP = { CP2: { H: [], E: [], PL: [], NUM: [] }, draft: { qa: {} }, esc: s => String(s) };
 vm.createContext(ctx);
 vm.runInContext(qin, ctx);
-for (const part of ['H', 'E']) {
+for (const part of ['ALL']) {  /* 3.10.6: one top button, no per-section buttons */
   ctx.window.qinOpen(part);
   ok(els.qinsheet && !els.qinsheet.classList.contains('hide'), 'sheet opens from ' + part);
   ok(els.qinsheet.innerHTML.includes('qinpanel') && els.qinsheet.innerHTML.includes('id="qintext"'),
@@ -97,7 +97,7 @@ for (const part of ['H', 'E']) {
   ok(els.qinsheet.classList.contains('hide'), 'backdrop tap closes sheet');
   ok(ctx.document.body.style.overflow === '', 'body scroll restored');
 }
-ctx.window.qinOpen('H');
+ctx.window.qinOpen('ALL');
 const doneBtn = { dataset: { qinclose: '1' } };
 listeners.click.forEach(f => f({ target: { closest: () => doneBtn } }));
 ok(els.qinsheet.classList.contains('hide'), 'Done closes sheet');

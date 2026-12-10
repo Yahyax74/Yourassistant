@@ -156,3 +156,36 @@ Revisit only as authored, reviewed presets — never auto-generated.
   (50), corpus (251 checks), tour-i18n, i18n-structural,
   i18n-tabs-dom, update-settings, strip-fade (17) OK.
   Version 3.9.1, v3 only; main and un/ untouched.
+
+## 3.10.6 — one «اكتب النتائج» button at the top, search across every box
+- Nasser, after trying it: the button should be one button at the top
+  beside the four top buttons, and its search should suggest from
+  every box together, not a button in each box showing only that box.
+- The four top buttons in the case-form step bar are Calculators,
+  Tasks & Notes, Summary and Full form; «✎ اكتب النتائج» now sits
+  beside them (coach step bar, and the full-form bar beside Switch to
+  Coach — only one bar renders at a time). All per-section
+  «اكتب النتائج» buttons (History, Exam, Red flags, Plan, Past
+  history) and the per-section instant-search boxes are removed;
+  their function moved into the one sheet.
+- Inside the sheet, typing suggests live (no need to tap Suggest):
+  a short search returns instant hits from history, past history,
+  examination and plan together; a full sentence is parsed across all
+  sections as before (negation, synonyms, numbers, duration).
+  Suggestions are grouped under History / Past history / Examination
+  headings with Yes/No, then a Red flags group (flags the suggested
+  positive findings would raise, or whose label matches the search —
+  display only, flags still derive from confirmed findings and are
+  never ticked from text), then Plan (separate group, unchecked by
+  default, prohibitions never suggested), Numbers and Duration.
+  Safety rules unchanged: nothing saves before confirmation;
+  ambiguous/conflict/duplicate/low-confidence (including instant
+  search hits) start unchecked; unmatched words stay visible; the
+  user's own tick/untick choices survive live re-renders while typing.
+- Tour steps and structural Arabic updated to describe the single
+  top button. test/quick-entry-dom.js (56 checks) asserts exactly one
+  top button beside the four, no button/search box inside any
+  section, one live search returning History + Examination together,
+  and one sentence proposing History + Past history + Examination +
+  derived Red flags + Plan, confirmed through cpTap with ACS first.
+  Version 3.10.6, v3 only; main and un/ untouched.
