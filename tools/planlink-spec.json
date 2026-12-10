@@ -2934,7 +2934,7 @@
   "cq92": "TIA side: DAPT only for high-risk TIA or minor stroke (label states condition); stroke side has no antiplatelet core item."
  },
  "choice": {
-  "note": "Exact-choice specification for compound plan labels (3.11.2). split: curated exact parts for every Smart core/ccSide/GUIDE core label that contains alternatives or multiple distinct actions; the parent label remains in PL/PLAN as heading/context and for old cases, but is never newly selectable whole — only a part is saved. single: core labels kept as one selectable item because punctuation is scope/criteria/conditions of one action, a safety-net symptom list, referral/admission criteria, a standard named panel/procedure, an examination-scope list ticked only when all listed sites were examined, a population/qualifier, or a dose/unit slash. Non-core labels (diagnosis additions, More, Old) use the parser in index.html (plPartsParse) with the same rules; see docs/linking-concept.md.",
+  "note": "Exact-choice specification for compound plan labels (3.11.2). split: curated exact parts for every Smart core/ccSide/GUIDE core label that contains alternatives or multiple distinct actions; the parent label remains in PL/PLAN as heading/context and for old cases, but is never newly selectable whole — only a part is saved. single: core labels kept as one selectable item because punctuation is scope/criteria/conditions of one action, a safety-net symptom list, referral/admission criteria, a standard named panel/procedure, an examination-scope list ticked only when all listed sites were examined, a population/qualifier, or a dose/unit slash. Non-core labels (diagnosis additions, More, Old) use the parser in index.html (plPartsParse) with the same rules; see docs/linking-concept.md. Single also covers a few non-core labels kept whole for the same reasons (3.11.8: the three sepsis tree steps, the two named amoxicillin backbones, and the Cough antibiotic row whose choice lives in its note).",
   "split": {
    "ABC and abdomen": [
     "ABC assessment",
@@ -5598,7 +5598,7 @@
     "Compare X-ray with the other side in the young"
    ]
   },
-  "single": [
+    "single": [
    "12-lead ECG",
    "24-hour urine volume",
    "ABCDE",
@@ -5609,6 +5609,7 @@
    "Acuity in each eye",
    "Acuity, pupils and RAPD, confrontation fields, pressure",
    "Acuity, pupils, fields, fundus",
+   "Add IV vancomycin if shocked or MRSA risk",
    "Admit",
    "Admit all drownings",
    "Admit if malaria, dengue warning signs, jaundice, AKI or unwell",
@@ -5622,11 +5623,14 @@
    "Airway with spine protected",
    "Airway, breathing, circulation",
    "Alcohol, drug, herbal and supplement timeline documented with doses/dates",
+   "Amoxicillin with a macrolide",
+   "Amoxicillin with doxycycline",
    "Analgesia",
    "Analgesia early",
    "Anterior septum, turbinates, nasal bones",
    "Anti-D",
    "Antibiotic prophylaxis by risk, not for every trivial bite",
+   "Antibiotics for pneumonia",
    "Antibiotics if septic",
    "Antibiotics only if pneumonia / infective exacerbation criteria",
    "Antiemetic",
@@ -5850,6 +5854,7 @@
    "Pulses, sensation, joints",
    "Pupils, limb neurology",
    "Pus culture before antibiotics where possible",
+   "Reassess after treatment",
    "Reassess at 6-12 weeks",
    "Reassess in a few days",
    "Reassure",
@@ -5930,6 +5935,7 @@
    "Sleep diary",
    "Sleep hygiene advice",
    "Sleep referral: witnessed pauses, sleepiness, resistant HTN/AF, high STOP-Bang, pregnancy with HTN",
+   "Source control",
    "SpO2, BP, pulse, RR",
    "Speech and language therapy referral",
    "Stain both eyes with fluorescein",
@@ -5995,6 +6001,6 @@
    "X-ray in two views",
    "X-ray shoulder (AP and axillary) after trauma or deformity",
    "obstruction signs"
-  ]
+]
  }
 }

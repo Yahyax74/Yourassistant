@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.7"', 'APPV 3.11.4');
+has(html, 'var APPV="3.11.8"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.7"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.11.8"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -134,7 +134,7 @@ for (const e of Object.values(PLANLINK.cc)) (e.core || []).forEach(l => coreLabe
 for (const e of Object.values(PLANLINK.ccSide || {})) (e.core || []).forEach(l => coreLabels.add(l));
 const split = PLANLINK.choice.split, single = new Set(PLANLINK.choice.single);
 eq(Object.keys(split).length, 493, 'curated split core labels');
-eq(single.size, 396, 'curated single core labels');
+eq(single.size, 402, 'curated single core labels');
 eq(coreLabels.size, 889, 'unique core labels');
 let partCount = 0;
 for (const l of coreLabels)

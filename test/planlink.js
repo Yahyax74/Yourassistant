@@ -278,8 +278,23 @@ for (const [P, o] of structures) {
         fail(key + ' (' + d.name + '): dose-list child visible: ' + JSON.stringify(l));
       }
     }
-    if (adds.size > 10) fail(key + ' (' + d.name + '): ' + adds.size + ' visible additions exceeds cap 10');
-    maxAdds = Math.max(maxAdds, adds.size);
+    /* Tree packages (3.11.8): steps of a visible package render inside
+       the package, not as flat additions — same definition as plDxPlan,
+       where a pt parent never consumes a cap slot. The cap counts flat
+       rows only; the template/bundle/dose checks above still run over
+       every addition, steps included. */
+    const flatAdds = new Set(adds);
+    for (const l of adds) {
+      const row = o.src.PL.find(p => p.l === l);
+      if (row && row.par) {
+        const par = byId[row.par];
+        if (par && ((par.dx || []).includes(d.id) || (ov.add || []).includes(par.l))
+            && !(ov.hide || []).includes(par.l) && !par.hid && par.lt !== 'proh')
+          flatAdds.delete(l);
+      }
+    }
+    if (flatAdds.size > 10) fail(key + ' (' + d.name + '): ' + flatAdds.size + ' visible additions exceeds cap 10');
+    maxAdds = Math.max(maxAdds, flatAdds.size);
     addsByKey.set(key, adds);
     if (!adds.size) {
       emptyAdds++; emptyKeys.add(key);

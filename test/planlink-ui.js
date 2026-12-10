@@ -16,13 +16,13 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.11.7"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.11.7"', 'APPV 3.11.4');
-has(html, 'id="appver" dir="ltr">v3.11.7<', 'header version 3.11.7');
+has(html, '<script src="planlink.js?v=3.11.8"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.11.8"', 'APPV 3.11.4');
+has(html, 'id="appver" dir="ltr">v3.11.8<', 'header version 3.11.8');
 for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.11.7', f + ' fingerprint 3.11.7');
-has(sw, 'yourlog-3.11.7', 'sw cache 3.11.7');
-has(sw, '"planlink.js?v=3.11.7"', 'sw FILES includes planlink.js');
+  has(html, f + '.js?v=3.11.8', f + ' fingerprint 3.11.8');
+has(sw, 'yourlog-3.11.8', 'sw cache 3.11.8');
+has(sw, '"planlink.js?v=3.11.8"', 'sw FILES includes planlink.js');
 has(html, '{v:"3.11.4",', "what's-new entry 3.11.4");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');
@@ -62,7 +62,10 @@ function extractFn(name) {
 const FN = ['blank', 'sec', 'othBtn', 'orow', 'flatPlan', 'plInfo', 'plMode',
   'plModeBtns', 'plTitle','plStripEmptyGroups','plSearchMatch','plSearchHTML', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
   'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged',
-  'plRowHTML', 'cpPlanHTML', 'planHTML', 'cpDdxPick'];
+  'plRowHTML', 'cpPlanHTML', 'planHTML', 'cpDdxPick',
+  'altGroupsFor', 'altNoteHTML', 'plPtCount', 'plAltPlanTarget', 'plAltHeal',
+  'plAltClearForRemoved', 'plAltOrphanLines', 'plHasStepAlt', 'plStepAltHTML',
+  'plAltDisplay', 'altToggle'];
 const VARS = fs.readFileSync(path.join(root, 'planchoice.js'), 'utf8');
 const src = VARS + '\n' + FN.map(n => { const s = extractFn(n); ok(!!s, 'extract ' + n); return s || ''; }).join('\n');
 
@@ -117,6 +120,7 @@ function makeCtx(opts) {
     clearTimeout() {},
     __timers: timers, __renders: 0, __plan: '',
   };
+  ctx.window = ctx; ctx.ALTMAP = [];
   if (!opts.noPlanlink) ctx.PLANLINK = opts.planlink || FAKE;
   ctx.renderPlan = () => { ctx.__renders++; ctx.__plan = ctx.planHTML(); };
   vm.createContext(ctx);
@@ -194,7 +198,7 @@ function makeCtx(opts) {
   has(c.__plan, 'Choice parent', 'parent heading dragged in by child');
   ok(c.__plan.indexOf('Choice parent') < c.__plan.indexOf('data-cpl="Child A"'),
     'parent heading stays before its child in smart order');
-  hasnt(c.__plan, 'data-cpl="Child B"', 'sibling child stays hidden');
+  has(c.__plan, 'data-cpl="Child B"', 'sibling child shown in the tree (3.11.8: a visible package shows all its steps)');
   c.draft.plan.push('Antibiotic'); c.draft.pcs['Antibiotic'] = 'Treat';
   c.cpDdxPick('Pneumonia'); /* unpick */
   has(c.__plan, 'data-cpl="Antibiotic"', 'picked addition stays after unpicking dx');
@@ -357,21 +361,22 @@ function makeCtx(opts) {
   has(sideOnly.cpPlanHTML(), 'data-cpl="Chest X-ray"', 'ccSide-only core works without cc');
 }
 
-/* 15) exact labels: a pt parent never expands to its children in Smart;
- * PLANLINK.dx hide beats any parent/child expansion; an actually picked
- * item always stays visible despite hide (and cap, see 13). Old is the
- * untouched full list, children included. */
+/* 15) exact labels (3.11.8): a visible pt parent shows ALL its steps in
+ * place, numbered and selectable — a package is a tree, not a heading
+ * with hidden children. PLANLINK.dx hide still beats expansion per
+ * child; an actually picked item always stays visible despite hide
+ * (and cap, see 13). Old is the untouched full list, children included. */
 {
-  /* parent in core, children not listed: heading only in Smart */
+  /* parent in core: heading plus all its steps in Smart (3.11.8 tree) */
   const link = { v: 1, legacy: { cpT: 1 },
     cc: { cpT: { core: ['Choice parent', 'CXR'] } }, dx: {} };
   const c = makeCtx({ planlink: link });
   const h = c.cpPlanHTML();
   has(h, 'Choice parent', 'core parent heading shown in Smart');
   has(h, 'data-cpl="Chest X-ray"', 'core sibling row shown in Smart');
-  hasnt(h, 'data-cpl="Child A"', 'core parent does not expand to Child A in Smart');
-  hasnt(h, 'data-cpl="Child B"', 'core parent does not expand to Child B in Smart');
-  has(h, 'More (9)', 'unexpanded children counted behind More');
+  has(h, 'data-cpl="Child A"', 'core parent expands to Child A in Smart (3.11.8 tree)');
+  has(h, 'data-cpl="Child B"', 'core parent expands to Child B in Smart (3.11.8 tree)');
+  has(h, 'More (7)', 'expanded children no longer counted behind More');
   c.plSetMode('old');
   has(c.__plan, 'data-cpl="Child A"', 'Old shows Child A (unchanged full list)');
   has(c.__plan, 'data-cpl="Child B"', 'Old shows Child B (unchanged full list)');
@@ -387,7 +392,7 @@ function makeCtx(opts) {
   const h = c.cpPlanHTML();
   has(h, 'Choice parent', 'dx-addition parent heading shown');
   hasnt(h, 'data-cpl="Child A"', 'hide child not shown despite parent dx addition');
-  hasnt(h, 'data-cpl="Child B"', 'sibling child not expanded by parent dx addition');
+  has(h, 'data-cpl="Child B"', 'visible sibling step shown in the tree; only the hidden child stays out (3.11.8)');
   has(h, 'data-cpl="Antibiotic"', 'other dx additions still shown');
   const inCore = makeCtx({ draft: { ddx: ['Pneumonia', '', ''] },
     planlink: { v: 1, legacy: { cpT: 1 },
@@ -414,7 +419,7 @@ function makeCtx(opts) {
   const h = c.cpPlanHTML();
   has(h, 'data-cpl="Child A"', 'picked child shown despite hide');
   has(h, 'Choice parent', 'picked child keeps its parent heading');
-  hasnt(h, 'data-cpl="Child B"', 'picked child does not expand sibling');
+  has(h, 'data-cpl="Child B"', 'picked child expands the tree; sibling step shown (3.11.8)');
 }
 
 /* 17) cap counts actionable additions only: a hid row and a pt parent

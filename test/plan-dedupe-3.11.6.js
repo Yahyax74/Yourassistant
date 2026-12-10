@@ -12,7 +12,8 @@ function extractFn(name){const i=html.indexOf('function '+name+'(');if(i<0)retur
  for(let k=j;k<html.length;k++){if(html[k]==='{')d++;else if(html[k]==='}'&&--d===0)return html.slice(i,k+1)}return null}
 const FN=['sec','othBtn','orow','flatPlan','plInfo','plMode','plModeBtns','plTitle',
  'plStripEmptyGroups','plSearchMatch','plSearchHTML','plSetMode','plToggleMore','plToggleOther','plMoreBtn','plOtherBtn',
- 'plDxPlan','plDxAdds','plSmartOn','plDxChanged','plRowHTML','cpPlanHTML','planHTML','cpNumHTML','plAlias','cpBlkVis','cpChips','cpChip','cpHist','cpExam','cpPmh','cpFh','cpSection','cpAgeHid','cpGateHid','cpq'];
+ 'plDxPlan','plDxAdds','plSmartOn','plDxChanged','plRowHTML','cpPlanHTML','planHTML','cpNumHTML','plAlias','cpBlkVis','cpChips','cpChip','cpHist','cpExam','cpPmh','cpFh','cpSection','cpAgeHid','cpGateHid','cpq',
+ 'altGroupsFor','altNoteHTML','plPtCount','plAltPlanTarget','plAltHeal','plAltClearForRemoved','plAltOrphanLines','plHasStepAlt','plStepAltHTML','plAltDisplay','altToggle'];
 const src=fs.readFileSync(path.join(root,'planchoice.js'),'utf8')+'\n'+
  FN.map(n=>{const s=extractFn(n);ok(!!s,'extract '+n);return s||''}).join('\n');
 const PL=[
@@ -45,7 +46,7 @@ function makeCtx(opts){opts=opts||{};
   plNitApply(){},plWhenApply(){},cpHidRender(){},plRollup(){},plDoneRender(){},
   cpRefresh(){},libBtns(){},toast(){},document:{querySelectorAll:()=>[]},
   setTimeout:fn=>1,clearTimeout(){},PLANLINK:FAKE};
- ctx.renderPlan=()=>{};vm.createContext(ctx);vm.runInContext(src,ctx);return ctx}
+ ctx.renderPlan=()=>{};ctx.window=ctx;ctx.ALTMAP=[];vm.createContext(ctx);vm.runInContext(src,ctx);return ctx}
 function dupCpl(h){const seen={},dups=[];
  for(const m of h.matchAll(/data-cpl="([^"]+)"/g)){if(seen[m[1]])dups.push(m[1]);seen[m[1]]=1}return dups}
 function count(h,s){return h.split(s).length-1}

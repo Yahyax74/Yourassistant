@@ -126,7 +126,8 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.11.7') && html.includes('APPV="3.11.7"') && html.includes('{v:"3.11.7"'), 'version 3.11.7');
+ok(html.includes('v3.11.8') && html.includes('APPV="3.11.8"') && html.includes('{v:"3.11.8"'), 'version 3.11.8');
+ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
 function sweep(age, sex) {
