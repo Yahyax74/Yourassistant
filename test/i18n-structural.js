@@ -78,8 +78,10 @@ const inp = body.append(new El('input')); inp.placeholder = 'Search code or comp
 const aria = body.append(new El('button', 'btn', '!')); aria.setAttribute('aria-label', 'Replay the tour');
 aria.setAttribute('title', 'Replay the tour');
 
+const brandEl = { innerHTML: 'Your<span class="lg">Log</span>' };
 const documentStub = {
-  body,
+  body, title: 'YourLog',
+  getElementById: id => (id === 'brandname' ? brandEl : null),
   documentElement: { setAttribute() {} },
   addEventListener() {},
   createTreeWalker(root) {
@@ -209,7 +211,7 @@ for (const s of ['Logbook framework','Case form','App lock','Theme and text',
 /* ---- medical content must NOT translate ---- */
 for (const med of ['Chest pain','Sweating','Short of breath','Heart attack / ACS','Fever',
                    'Gout','Stroke','TIA','Floaters','Flashes','Knee pain','SOB','DDx',
-                   'Rxology','UptoNow','YourLog','English','CBC','CRP'])
+                   'Rxology','UptoNow','English','CBC','CRP'])
   ok(X.uiTr(med) === null && !(med in X.UIAR), 'medical untouched: ' + med);
 
 /* ---- real DOM run ---- */
@@ -228,6 +230,14 @@ ok(lib.text() === 'Chest pain', 'library body untouched');
 ok(AR.test(inp.placeholder), 'placeholder translated: ' + inp.placeholder);
 ok(AR.test(aria.getAttribute('aria-label')), 'aria-label translated');
 ok(AR.test(aria.getAttribute('title')), 'title translated');
+/* app name: سجّلك in Arabic, YourLog in English */
+ok(X.uiTr('YourLog') === 'سجّلك', 'app name translates to سجّلك');
+ok(brandEl.innerHTML.includes('سجّل') && brandEl.innerHTML.includes('>ك<'), 'header brand Arabic: ' + brandEl.innerHTML);
+ok(documentStub.title === 'سجّلك', 'tab title Arabic');
+X.setLang('en');
+ok(brandEl.innerHTML.includes('Your') && brandEl.innerHTML.includes('Log'), 'header brand back to YourLog');
+ok(documentStub.title === 'YourLog', 'tab title back to YourLog');
+X.setLang('ar');
 
 /* language switch back re-renders (no stuck Arabic chrome) */
 ok(i18nSrc.includes('window.I18NAPP') && !/\bbkSec\(/.test(i18nSrc),
