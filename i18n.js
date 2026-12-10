@@ -6,7 +6,7 @@ var LANG=(function(){try{return localStorage.getItem(LANGK)||""}catch(e){return 
 function uiLang(){return LANG==="ar"?"ar":"en"}
 function tourLang(){return LANG==="en"?"en":"ar"} /* legacy default: tour was Arabic */
 var UIAR={
-"YourLog":"سجّلك",
+"YourLog":"سجلك",
 "Today":"اليوم","New":"جديد","Cases":"الحالات","Log":"السجل","Library":"المكتبة","Settings":"الإعدادات",
 "History":"التاريخ المرضي","Examination":"الفحص","Exam":"الفحص","Review":"المراجعة","Notes":"الملاحظات",
 "Calculator":"الحاسبة","Calculators":"الحاسبات","Chief complaint":"الشكوى الرئيسية","Patient":"المريض",
@@ -66,7 +66,7 @@ var UIAR={
 "open cases":"حالات مفتوحة","due today":"مستحق اليوم","to read":"للقراءة",
 "No open cases. Cases you mark Open appear here so nothing is forgotten.":"لا حالات مفتوحة. الحالات التي تعلّمها مفتوحة تظهر هنا حتى لا يُنسى شيء.","Reading list":"قائمة القراءة","Read":"قراءة",
 "Back up your cases":"انسخ حالاتك احتياطيًا","Open Backup":"فتح النسخ الاحتياطي","Scan a handover QR":"مسح QR التسليم",
-"Add YourLog to your home screen so it works offline.":"أضف سجّلك إلى شاشتك الرئيسية ليعمل دون اتصال.","Not now":"ليس الآن","Nothing urgent today":"لا شيء عاجل اليوم",
+"Add YourLog to your home screen so it works offline.":"أضف سجلك إلى شاشتك الرئيسية ليعمل دون اتصال.","Not now":"ليس الآن","Nothing urgent today":"لا شيء عاجل اليوم",
 "Welcome. Log your first case":"مرحبًا. سجّل حالتك الأولى","Your last backup was more than a week ago.":"آخر نسخة احتياطية لك قبل أكثر من أسبوع.","You have not saved a backup file yet.":"لم تحفظ ملف نسخة احتياطية بعد.",
 "Cases live only on this phone.":"الحالات موجودة على هذا الهاتف فقط.","No backup yet. Tap to save one.":"لا نسخة بعد. اضغط لحفظ واحدة.","Outcomes (closed cases)":"النتائج (الحالات المغلقة)",
 "No cases yet.":"لا حالات بعد.","Start a new case":"بدء حالة جديدة","+ Start a new case":"+ بدء حالة جديدة",
@@ -111,7 +111,7 @@ var UIAR={
 "Delete":"حذف","Only the structure of your logbooks: their names and requirements. No cases, dates or places. This is not a backup.":"بنية سجلاتك فقط: أسماؤها ومتطلباتها. لا حالات ولا تواريخ ولا أماكن. هذه ليست نسخة احتياطية.","Export framework":"تصدير الإطار",
 "Share framework":"مشاركة الإطار","Share as link":"مشاركة كرابط","Import framework":"استيراد الإطار",
 "Copy link":"نسخ الرابط","Share...":"مشاركة...","The link holds logbook names and requirements only, no cases. Anyone with the link can read those names and requirement notes.":"الرابط يحوي أسماء السجلات ومتطلباتها فقط، لا حالات. أي شخص معه الرابط يمكنه قراءة تلك الأسماء وملاحظات المتطلبات.",
-"Could not make a link. Use Export framework instead.":"تعذّر إنشاء رابط. استخدم تصدير الإطار بدلًا من ذلك.","YourLog is locked":"سجّلك مقفل","Enter PIN.":"أدخل الرقم السري.",
+"Could not make a link. Use Export framework instead.":"تعذّر إنشاء رابط. استخدم تصدير الإطار بدلًا من ذلك.","YourLog is locked":"سجلك مقفل","Enter PIN.":"أدخل الرقم السري.",
 "Unlock":"فتح القفل","Forgot PIN?":"نسيت الرقم السري؟","Hides the screen when you leave the app. It does not encrypt your notes.":"يخفي الشاشة عند مغادرة التطبيق. لا يشفّر ملاحظاتك.",
 "PIN":"الرقم السري","4 to 8 digits. You are asked for it when you come back to the app.":"من 4 إلى 8 أرقام. يُطلب منك عند عودتك إلى التطبيق.","4 to 8 digits":"من 4 إلى 8 أرقام",
 "Turn on lock":"تفعيل القفل","Lock is on. It does not encrypt your notes.":"القفل مفعّل. لا يشفّر ملاحظاتك.","Current PIN":"الرقم السري الحالي",
@@ -151,7 +151,7 @@ var UIAR={
 "How many":"كم العدد","Minimum supervision level":"الحد الأدنى لمستوى الإشراف","Any level":"أي مستوى",
 "A case below this level stays linked but is not counted.":"الحالة دون هذا المستوى تبقى مرتبطة لكن لا تُحسب.","Count: N cases of this":"العدّ: N حالة من هذا","Specific: one named item":"محدد: بند واحد مسمى",
 "Procedure: N times":"إجراء: N مرة","One per line. End a line with 5x to set how many. Rows copied from a spreadsheet work too.":"واحد في كل سطر. اختم السطر بـ 5x لتحديد العدد. الصفوف المنسوخة من جدول تعمل أيضًا.","Add these lines":"إضافة هذه الأسطر",
-"Add selected":"إضافة المختار","Every case counted here without a requirement goes to the one you pick.":"كل حالة محسوبة هنا دون متطلب تذهب إلى ما تختاره.","The installed app cannot open the print dialog on a phone. Save a printable copy and print it, or open YourLog in Safari or Chrome.":"التطبيق المثبّت لا يستطيع فتح حوار الطباعة على الهاتف. احفظ نسخة قابلة للطباعة واطبعها، أو افتح سجّلك في Safari أو Chrome.",
+"Add selected":"إضافة المختار","Every case counted here without a requirement goes to the one you pick.":"كل حالة محسوبة هنا دون متطلب تذهب إلى ما تختاره.","The installed app cannot open the print dialog on a phone. Save a printable copy and print it, or open YourLog in Safari or Chrome.":"التطبيق المثبّت لا يستطيع فتح حوار الطباعة على الهاتف. احفظ نسخة قابلة للطباعة واطبعها، أو افتح سجلك في Safari أو Chrome.",
 "Save a printable copy":"حفظ نسخة قابلة للطباعة","Hand over to a supervisor":"تسليم إلى مشرف","Delete this logbook":"حذف هذا السجل",
 "Deleting a logbook never deletes your cases. Archiving hides it and keeps everything.":"حذف سجل لا يحذف حالاتك أبدًا. الأرشفة تخفيه وتبقي كل شيء.","Archive this logbook":"أرشفة هذا السجل","Unarchive this logbook":"إلغاء أرشفة هذا السجل",
 "Personal sign-off note":"ملاحظة اعتماد شخصية","Your own record that a supervisor signed this logbook. It is not an official signature.":"سجلك الخاص بأن مشرفًا وقّع هذا السجل. ليست توقيعًا رسميًا.","No cases yet. Write a case first, then count it here.":"لا حالات بعد. اكتب حالة أولًا، ثم احسبها هنا.",
@@ -209,8 +209,8 @@ var UIAR={
 "Lock is off":"القفل متوقف","Lock is on":"القفل مفعّل","Logbook deleted":"تم حذف السجل",
 "Logbook not found":"السجل غير موجود","Logbooks merged":"تم دمج السجلات","Marked as read":"عُلّم كمقروء",
 "Moved to the top level":"نُقل إلى المستوى الأعلى","No cases yet":"لا حالات بعد","No handover link found":"لم يُوجد رابط تسليم",
-"No logbooks to export":"لا سجلات للتصدير","No safety copy to restore":"لا نسخة أمان للاستعادة","Not a YourLog handover":"ليس تسليم سجّلك",
-"Not a YourLog logbook":"ليس سجل سجّلك","Not a valid backup file":"ليس ملف نسخة احتياطية صالحًا","Nothing to add":"لا شيء لإضافته",
+"No logbooks to export":"لا سجلات للتصدير","No safety copy to restore":"لا نسخة أمان للاستعادة","Not a YourLog handover":"ليس تسليم سجلك",
+"Not a YourLog logbook":"ليس سجل سجلك","Not a valid backup file":"ليس ملف نسخة احتياطية صالحًا","Nothing to add":"لا شيء لإضافته",
 "Nothing to export":"لا شيء لتصديره","PIN changed":"تم تغيير الرقم السري","Portfolio copied":"تم نسخ ملف الاعتماد",
 "Recently deleted emptied":"تم إفراغ المحذوفة مؤخرًا","Requirement deleted":"تم حذف المتطلب","Result saved":"تم حفظ النتيجة",
 "Safety copies deleted":"تم حذف نسخ الأمان","Safety copy is damaged":"نسخة الأمان تالفة","That safety copy is damaged too":"نسخة الأمان تلك تالفة أيضًا",
@@ -229,7 +229,7 @@ var UIAR={
 "The case returns to the open list.":"تعود الحالة إلى قائمة المفتوحة.","Case closed":"أُغلقت الحالة","Case reopened":"أُعيد فتح الحالة",
 "Final summary copied":"تم نسخ الملخص النهائي","Note copied":"تم نسخ الملاحظة","Pick a chief complaint or enter a diagnosis":"اختر شكوى رئيسية أو أدخل تشخيصًا",
 "Task saved":"تم حفظ المهمة","Task added":"تمت إضافة المهمة","Framework not applied: could not read the file":"لم يُطبق الإطار: تعذّرت قراءة الملف",
-"Framework not applied: file too large":"لم يُطبق الإطار: الملف كبير جدًا","Framework not applied: link damaged, incomplete or not a framework link":"لم يُطبق الإطار: الرابط تالف أو ناقص أو ليس رابط إطار","Framework not applied: made by a newer version of YourLog. Update the app, or ask for the file.":"لم يُطبق الإطار: صُنع بإصدار أحدث من سجّلك. حدّث التطبيق، أو اطلب الملف.",
+"Framework not applied: file too large":"لم يُطبق الإطار: الملف كبير جدًا","Framework not applied: link damaged, incomplete or not a framework link":"لم يُطبق الإطار: الرابط تالف أو ناقص أو ليس رابط إطار","Framework not applied: made by a newer version of YourLog. Update the app, or ask for the file.":"لم يُطبق الإطار: صُنع بإصدار أحدث من سجلك. حدّث التطبيق، أو اطلب الملف.",
 "Framework not applied: not a valid framework file":"لم يُطبق الإطار: ليس ملف إطار صالحًا","Not saved: too large for this phone's storage. Split it into smaller topics.":"لم يُحفظ: كبير جدًا لتخزين هذا الهاتف. قسّمه إلى مواضيع أصغر.","Kept on this phone for 14 days. Star it to keep it for good.":"محفوظ على هذا الهاتف 14 يومًا. ميّزه بنجمة للاحتفاظ به دائمًا.",
 "Saving is blocked in this browser (private mode or restricted file access). Cases will be lost when you close the page. Use Backup often, or open the file in your normal browser.":"الحفظ محظور في هذا المتصفح (وضع خاص أو وصول مقيد للملفات). ستُفقد الحالات عند إغلاق الصفحة. استخدم النسخ الاحتياطي كثيرًا، أو افتح الملف في متصفحك العادي.","Your saved cases could not be read":"تعذّرت قراءة حالاتك المحفوظة","The list stored on this phone is damaged, so the app is showing an empty list. Nothing will be saved over it: new saves are refused until you restore a safety copy or start a new list.":"القائمة المخزنة على هذا الهاتف تالفة، لذا يعرض التطبيق قائمة فارغة. لن يُحفظ شيء فوقها: الحفظ الجديد مرفوض حتى تستعيد نسخة أمان أو تبدأ قائمة جديدة.",
 "Delete the damaged list":"حذف القائمة التالفة","Restore a safety copy":"استعادة نسخة أمان","Restore safety copy":"استعادة نسخة الأمان",
@@ -361,11 +361,11 @@ function applyI18n(){
     document.documentElement.setAttribute("dir",ar?"rtl":"ltr");
     document.documentElement.setAttribute("lang",ar?"ar":"en");
   }catch(e){}
-  /* App name: سجّلك in Arabic, YourLog in English (header + tab title). */
+  /* App name: سجلك in Arabic, YourLog in English (header + tab title). */
   try{
     var bn=document.getElementById&&document.getElementById("brandname");
     if(bn)bn.innerHTML=ar?'سجّل<span class="lg">ك</span>':'Your<span class="lg">Log</span>';
-    document.title=ar?"سجّلك":"YourLog";
+    document.title=ar?"سجلك":"YourLog";
   }catch(e){}
   if(!ar||typeof document==="undefined"||!document.body)return;
   var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
