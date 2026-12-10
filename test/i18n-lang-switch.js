@@ -57,7 +57,7 @@ ok(!idx.includes('class="lbl-short"') && !idx.includes('class="lbl-long"'),
 for (const b of ['✎ Smart entry', '>Calcs</button>', '>Notes</button>', '>Summary</button>', '>Full</button>'])
   ok(idx.includes(b), 'visible short label ' + b);
 ok(idx.includes('<div class="sheethead"><b>Notes</b>'), 'sheet title is Notes');
-ok(/@media\(max-width:479px\)\{\.stepbar \.tb \.calcbtn svg\{display:none\}\}/.test(idx),
+ok(/@media\(max-width:639px\)\{\.stepbar \.tb \.calcbtn svg\{display:none\}\}/.test(idx),
    'calc icon hidden on narrow widths so الحاسبات/Calcs fits unclipped');
 ok(/\.stepbar \.tb\{display:flex!important;flex-wrap:nowrap!important/.test(idx),
    'five buttons still one row (nowrap)');
@@ -107,12 +107,14 @@ const heads = ['Step 1 of 6: Patient', 'Appearance and language', 'Case form',
 const chip = body.append(new El('button', 'chip', 'Sweating'));
 const sum = body.append(new El('div', 'sumtext', 'History'));
 const inp = body.append(new El('input')); inp.placeholder = 'Search code or complaint';
-const brandEl = { innerHTML: 'Your<span class="lg">Log</span>' };
+const brandEl = { innerHTML: 'Your<span class="lg">Log</span>', textContent: 'YourLog', className: '', attrs: {},
+  getAttribute(a) { return a in this.attrs ? this.attrs[a] : null; },
+  setAttribute(a, v) { this.attrs[a] = v; } };
 const htmlAttrs = {};
 const documentStub = {
   body, title: 'YourLog',
   getElementById: id => (id === 'brandname' ? brandEl : null),
-  documentElement: { setAttribute(k, v) { htmlAttrs[k] = v; } },
+  documentElement: { setAttribute(k, v) { htmlAttrs[k] = v; }, getAttribute(k) { return k in htmlAttrs ? htmlAttrs[k] : null; } },
   addEventListener() {},
   createTreeWalker(root) {
     const texts = [];
@@ -160,7 +162,7 @@ function expectArabic(tag) {
   ok(heads[0].text() === 'الخطوة 1 من 6: المريض' && AR.test(heads[1].text()) &&
      heads[6].text() === 'منطقة الخطر', tag + ' headings Arabic');
   ok(AR.test(inp.placeholder), tag + ' placeholder Arabic');
-  ok(brandEl.innerHTML.replace(/<[^>]+>/g, '') === 'سجلك' && documentStub.title === 'سجلك',
+  ok(brandEl.textContent === 'سجلك' && documentStub.title === 'سجلك',
      tag + ' brand سجلك');
   ok(htmlAttrs.dir === 'rtl' && htmlAttrs.lang === 'ar', tag + ' dir/lang rtl/ar');
   ok(chip.text() === 'Sweating' && sum.text() === 'History', tag + ' medical/summary untouched');

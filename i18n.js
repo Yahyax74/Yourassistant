@@ -121,6 +121,13 @@ var UIAR={
 "Could not make a link. Use Export framework instead.":"تعذّر إنشاء رابط. استخدم تصدير الإطار بدلًا من ذلك.","YourLog is locked":"سجلك مقفل","Enter PIN.":"أدخل الرقم السري.",
 "Unlock":"فتح القفل","Forgot PIN?":"نسيت الرقم السري؟","Hides the screen when you leave the app. It does not encrypt your notes.":"يخفي الشاشة عند مغادرة التطبيق. لا يشفّر ملاحظاتك.",
 "PIN":"الرقم السري","4 to 8 digits. You are asked for it when you come back to the app.":"من 4 إلى 8 أرقام. يُطلب منك عند عودتك إلى التطبيق.","4 to 8 digits":"من 4 إلى 8 أرقام",
+"If I forget the PIN":"إذا نسيت الرقم السري","The only way back in is wiping the app, which deletes all cases and the safety copies. Keep a backup.":"الطريقة الوحيدة للعودة هي مسح التطبيق، ما يحذف كل الحالات ونسخ الأمان. احتفظ بنسخة احتياطية.",
+"Save as spreadsheet (CSV)":"حفظ كجدول (CSV)","Note (optional)":"ملاحظة (اختياري)","Section (optional)":"القسم (اختياري)",
+"What counts (optional)":"ما يُحتسب (اختياري)","Cases (date, code, level, supervisor)":"الحالات (التاريخ، الرمز، المستوى، المشرف)",
+"Handover note (what to watch, what is pending)":"ملاحظة التسليم (ما يُراقب وما هو معلّق)",
+"Tap one option in a dashed group. Tap it again to clear.":"اضغط خيارًا واحدًا في مجموعة متقطعة الحدود. اضغطه مجددًا للمسح.",
+"Or pick your own (up to three)":"أو اختر بنفسك (حتى ثلاثة)","None of these apply (score 0)":"لا ينطبق أي منها (النتيجة 0)",
+"Management by diagnosis (from the books)":"التدبير حسب التشخيص (من الكتب)","Not found in the books (needs a source)":"غير موجود في الكتب (يحتاج مصدرًا)",
 "Turn on lock":"تفعيل القفل","Lock is on. It does not encrypt your notes.":"القفل مفعّل. لا يشفّر ملاحظاتك.","Current PIN":"الرقم السري الحالي",
 "New PIN, or leave empty to turn the lock off":"رقم سري جديد، أو اتركه فارغًا لإيقاف القفل","Starred":"المميزة بنجمة","Specialties":"التخصصات",
 "Clear recent":"مسح الأخيرة","Jump to letter":"الانتقال إلى حرف","Show all":"عرض الكل",
@@ -360,6 +367,8 @@ function uiTr(t){
   if((m=t.match(/^(\d+) requirement(?:s)? done$/)))return m[1]+" متطلب منجز";
   if((m=t.match(/^(\d+) of (\d+) requirement(?:s)? done$/)))return m[1]+" من "+m[2]+" متطلب منجز";
   if((m=t.match(/^Search (.+)$/)))return "ابحث في "+m[1];
+  if((m=t.match(/^(\d+) open cases?$/)))return m[1]+(m[1]==="1"?" حالة مفتوحة":" حالات مفتوحة");
+  if((m=t.match(/^Newest first\. This phone has version (.+)\.$/)))return "الأحدث أولًا. إصدار هذا الهاتف "+m[1]+".";
   return null;
 }
 /* Reversible translation: every text node / placeholder / aria-label /
@@ -382,20 +391,37 @@ function i18nAttr(el,key,ar,get,set){
     else{rec.orig=v;rec.ar=null}
   }else if(rec.ar&&v===rec.ar&&rec.orig!=null)set(rec.orig);
 }
+var _i18nApplying=false;
 function applyI18n(){
+  if(_i18nApplying)return;
+  _i18nApplying=true;
+  try{applyI18nInner()}finally{_i18nApplying=false}
+}
+function applyI18nInner(){
   var ar=uiLang()==="ar";
   try{
-    document.documentElement.setAttribute("dir",ar?"rtl":"ltr");
-    document.documentElement.setAttribute("lang",ar?"ar":"en");
+    var de=document.documentElement,dir=ar?"rtl":"ltr",lang=ar?"ar":"en";
+    if(de.getAttribute("dir")!==dir)de.setAttribute("dir",dir);
+    if(de.getAttribute("lang")!==lang)de.setAttribute("lang",lang);
   }catch(e){}
-  /* App name: سجلك in Arabic, YourLog in English (header + tab title). */
+  /* App name: سجلك in Arabic, YourLog in English (header + tab title).
+     Arabic is ONE text node: splitting سجل/ك across a span breaks the
+     letter joining (سجل ك) and rewriting it on every applyI18n call fed
+     the MutationObserver a childList change every 30ms — the flicker
+     Nasser saw. Write only on an actual language change; the colour
+     touch is a CSS gradient on the single word (.brand-ar). */
   try{
     var bn=document.getElementById&&document.getElementById("brandname");
-    if(bn)bn.innerHTML=ar?'سجل<span class="lg">ك</span>':'Your<span class="lg">Log</span>';
-    document.title=ar?"سجلك":"YourLog";
+    if(bn&&bn.getAttribute("data-brand")!==lang){
+      bn.setAttribute("data-brand",lang);
+      if(ar){bn.className="brand-ar";bn.textContent="سجلك"}
+      else{bn.className="";bn.innerHTML='Your<span class="lg">Log</span>'}
+    }
+    var ttl=ar?"سجلك":"YourLog";
+    if(document.title!==ttl)document.title=ttl;
   }catch(e){}
   if(typeof document==="undefined"||!document.body)return;
-  var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+  var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1};
   var walker;
   try{walker=document.createTreeWalker(document.body,4)}catch(e){return}
   var nodes=[],n;
@@ -403,10 +429,13 @@ function applyI18n(){
   nodes.forEach(function(node){
     var p=node.parentElement;
     if(!p||skip[p.tagName])return;
-    if(p.closest&&p.closest(".sumtext,.chip,.tbub,#tour,.ddxrow,.libbody,.unbody,.rxbody"))return;
+    if(p.closest&&p.closest("#brandname,.sumtext,.tbub,#tour,.ddxrow,.libbody,.unbody,.rxbody"))return;
+    /* Medical finding chips are never translated, but structural chips
+       (Coach / Full form mode switch) are UI chrome and must switch. */
+    if(p.closest&&p.closest(".chip")&&!p.closest('[data-xact="setmode"]'))return;
     var st=i18nStore(node),t=node.nodeValue;
     if(!ar){
-      if(st.ar&&t===st.ar&&st.orig!=null)node.nodeValue=st.orig;
+      if(st.ar&&t===st.ar&&st.orig!=null&&t!==st.orig)node.nodeValue=st.orig;
       return;
     }
     if(st.ar&&t===st.ar)return;
@@ -415,26 +444,35 @@ function applyI18n(){
     var tr=null;
     if(trim==="Open"&&p.tagName==="BUTTON")tr="فتح";
     else tr=uiTr(trim);
-    if(tr&&tr!==trim){st.orig=t;st.ar=t.replace(trim,tr);node.nodeValue=st.ar}
+    if(tr&&tr!==trim){st.orig=t;st.ar=t.replace(trim,tr);if(node.nodeValue!==st.ar)node.nodeValue=st.ar}
     else{st.orig=t;st.ar=null}
   });
   document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(function(el){
     if(el.closest&&el.closest(".sumtext,.libbody"))return;
-    i18nAttr(el,"ph",ar,function(){return el.placeholder},function(v){el.placeholder=v});
+    i18nAttr(el,"ph",ar,function(){return el.placeholder},function(v){if(el.placeholder!==v)el.placeholder=v});
   });
   document.querySelectorAll("[aria-label],[title]").forEach(function(el){
-    if(el.closest&&el.closest(".sumtext,.chip,.ddxrow,.libbody"))return;
+    if(el.closest&&el.closest("#brandname,.sumtext,.ddxrow,.libbody"))return;
+    if(el.closest&&el.closest(".chip")&&!el.closest('[data-xact="setmode"]'))return;
     ["aria-label","title"].forEach(function(a){
       i18nAttr(el,a,ar,function(){return el.getAttribute&&el.getAttribute(a)},
-        function(v){el.setAttribute(a,v)});
+        function(v){if(el.getAttribute(a)!==v)el.setAttribute(a,v)});
     });
   });
 }
 var _i18nBusy=false;
 function i18nWatch(){
   if(typeof MutationObserver==="undefined"||!document.body)return;
-  var mo=new MutationObserver(function(){
-    if(_i18nBusy)return;
+  var mo=new MutationObserver(function(muts){
+    if(_i18nBusy||_i18nApplying)return;
+    /* Ignore mutations that are only inside the brand name: applyI18n
+       owns it and writes it once per language change. */
+    var outside=muts.some(function(m){
+      var t=m.target;
+      return !(t&&t.closest&&t.closest("#brandname"))&&
+             !(t&&t.parentElement&&t.parentElement.closest&&t.parentElement.closest("#brandname"));
+    });
+    if(!outside)return;
     _i18nBusy=true;
     setTimeout(function(){try{applyI18n()}catch(e){}_i18nBusy=false},30);
   });

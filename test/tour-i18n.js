@@ -52,6 +52,8 @@ for(const med of ['Chest pain','Heart attack / ACS','Sweating','Short of breath'
   ok(!(med in X.UIAR),'medical not translated: '+med);
 for(const ui of ['History','Notes','Calculator','Settings','Library'])
   ok(!!X.UIAR[ui],'structural translated: '+ui);
-ok(i18nSrc.includes('.sumtext,.chip'),'i18n skips summary and chips');
+ok(i18nSrc.includes('.sumtext') && i18nSrc.includes('closest(".chip")') &&
+   i18nSrc.includes('[data-xact="setmode"]'),
+   'i18n skips summary and medical chips (structural setmode chips switch)');
 console.log(checks+' checks, '+fails+' failures');
 process.exit(fails?1:0);

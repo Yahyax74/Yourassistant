@@ -112,3 +112,37 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
   320/360/390/402/430/500/640/768/960/1200px, en→ar→en twice over
   nav/top buttons/headings/aria/placeholder/brand/dir, duration
   reflection, folded Settings groups.
+
+## 3.10.9 — brand flicker, button overlap, stuck-language texts, full sweep
+- Arabic brand flickered سجل ك/سجلك: applyI18n rewrote
+  `سجل<span class="lg">ك</span>` into #brandname on every call, the
+  split span broke Arabic letter joining, and each rewrite was a
+  childList mutation that re-triggered i18nWatch after 30ms — an
+  endless write/observe loop. Fix: Arabic brand is one text node
+  «سجلك» (gradient colour via .brand-ar background-clip, no span),
+  written only on actual language change; dir/lang/title likewise
+  write-on-change only; applyI18n is re-entrancy-guarded; the
+  observer ignores brand-only mutations; the translation walker
+  skips #brandname. English YourLog unchanged and equally stable.
+- Five top buttons at 500px Arabic: left edge of «الحاسبات» was
+  covered/clipped behind Smart entry (calc icon + label too wide,
+  strong smart-entry shadow). Calc icon now hidden under 640px,
+  shadow softened, narrow widths (<=380px) use 10.5px/gap 3 so
+  Summary/الحاسبات fit at 320px. Geometry regression in
+  test/qa-3.10.9.js at 320/360/390/402/430/500/640/768px, both
+  languages: sequential rects, no overlap, every label fits.
+- Structural texts stuck in the wrong language: «1 open case»
+  (dynamic pattern added; updateCount writes only on change and
+  re-applies i18n), sort <option>s (walker no longer skips OPTION;
+  dict-only matches), Coach/Full form structural chips (chip skip
+  now exempts data-xact=setmode; medical chips still untouched),
+  PIN help strings, what's-new hint pattern, plus a dictionary
+  sweep of structural labels. Medical content stays untranslated.
+- Periodic writers guarded to write-on-change: wlAriaSync
+  aria-pressed, fabNoCover positioning styles, updateCount.
+- Sweep: all six tabs, six coach steps, full form, sheets
+  (Smart entry/Notes/Summary/calculators/library/tour), folded
+  Settings, language round-trip x2, light/dark tokens, dead-button
+  hooks, console-error-free script parsing — via the full gate
+  suite plus test/qa-3.10.9.js (131 checks incl. zero DOM writes
+  after settling in both languages).

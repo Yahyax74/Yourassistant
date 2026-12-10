@@ -78,11 +78,13 @@ const inp = body.append(new El('input')); inp.placeholder = 'Search code or comp
 const aria = body.append(new El('button', 'btn', '!')); aria.setAttribute('aria-label', 'Replay the tour');
 aria.setAttribute('title', 'Replay the tour');
 
-const brandEl = { innerHTML: 'Your<span class="lg">Log</span>' };
+const brandEl = { innerHTML: 'Your<span class="lg">Log</span>', textContent: 'YourLog', className: '', attrs: {},
+  getAttribute(a) { return a in this.attrs ? this.attrs[a] : null; },
+  setAttribute(a, v) { this.attrs[a] = v; } };
 const documentStub = {
   body, title: 'YourLog',
   getElementById: id => (id === 'brandname' ? brandEl : null),
-  documentElement: { setAttribute() {} },
+  documentElement: { attrs:{}, setAttribute(k,v){this.attrs[k]=v}, getAttribute(k){return k in this.attrs?this.attrs[k]:null} },
   addEventListener() {},
   createTreeWalker(root) {
     const texts = [];
@@ -234,7 +236,7 @@ ok(AR.test(aria.getAttribute('aria-label')), 'aria-label translated');
 ok(AR.test(aria.getAttribute('title')), 'title translated');
 /* app name: سجلك in Arabic, YourLog in English */
 ok(X.uiTr('YourLog') === 'سجلك', 'app name translates to سجلك');
-ok(brandEl.innerHTML.replace(/<[^>]+>/g,'') === 'سجلك' && !brandEl.innerHTML.includes('ّ'), 'header brand Arabic rendered سجلك no shadda: ' + brandEl.innerHTML);
+ok(brandEl.textContent === 'سجلك' && !brandEl.textContent.includes('ّ') && !brandEl.textContent.includes(' '), 'header brand Arabic one joined word سجلك no shadda/space: ' + brandEl.textContent);
 ok(documentStub.title === 'سجلك', 'tab title Arabic');
 X.setLang('en');
 ok(brandEl.innerHTML.includes('Your') && brandEl.innerHTML.includes('Log'), 'header brand back to YourLog');
