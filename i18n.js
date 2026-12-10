@@ -8,9 +8,9 @@ function tourLang(){return LANG==="en"?"en":"ar"} /* legacy default: tour was Ar
 var UIAR={
 "YourLog":"سجلك",
 "Today":"اليوم","New":"جديد","Cases":"الحالات","Log":"السجل","Library":"المكتبة","Settings":"الإعدادات",
-"History":"التاريخ المرضي","Examination":"الفحص","Exam":"الفحص","Review":"المراجعة","Notes":"الملاحظات",
+"History":"التاريخ المرضي","Examination":"الفحص","Exam":"الفحص","Review":"المراجعة","Notes":"ملاحظات",
 "Calculator":"الحاسبة","Calculators":"الحاسبات","Chief complaint":"الشكوى الرئيسية","Patient":"المريض",
-"Diagnosis":"التشخيص","Plan":"الخطة","Tasks":"المهام","Tasks & Notes":"المهام والملاحظات",
+"Diagnosis":"التشخيص","Plan":"الخطة","Tasks":"المهام","Tasks & Notes":"ملاحظات",
 "Follow-up":"المتابعة","Summary":"الملخص","Final summary":"الملخص النهائي",
 "Differential diagnosis":"التشخيص التفريقي","Red flags":"علامات الخطر","Backup":"النسخ الاحتياطي",
 "Appearance":"المظهر","Language":"اللغة","Your cases":"حالاتك","Writing":"الكتابة","Security":"الأمان",
@@ -362,6 +362,26 @@ function uiTr(t){
   if((m=t.match(/^Search (.+)$/)))return "ابحث في "+m[1];
   return null;
 }
+/* Reversible translation: every text node / placeholder / aria-label /
+   title we translate remembers its English original (WeakMap), so
+   switching back to English restores it in place. The old version
+   returned early in English and relied on five renderers, leaving
+   static chrome (bottom nav, header, sheets) stuck in Arabic. */
+var _i18nOrig=(typeof WeakMap!=="undefined")?new WeakMap():null;
+function i18nStore(obj){
+  if(!_i18nOrig)return obj._i18n||(obj._i18n={});
+  var v=_i18nOrig.get(obj); if(!v){v={};_i18nOrig.set(obj,v)} return v;
+}
+function i18nAttr(el,key,ar,get,set){
+  var st=i18nStore(el),rec=st[key]||(st[key]={}),v=get();
+  if(v==null)return;
+  if(ar){
+    if(rec.ar&&v===rec.ar)return;
+    var tr=uiTr(String(v).trim());
+    if(tr&&tr!==String(v).trim()){rec.orig=v;rec.ar=tr;set(tr)}
+    else{rec.orig=v;rec.ar=null}
+  }else if(rec.ar&&v===rec.ar&&rec.orig!=null)set(rec.orig);
+}
 function applyI18n(){
   var ar=uiLang()==="ar";
   try{
@@ -374,7 +394,7 @@ function applyI18n(){
     if(bn)bn.innerHTML=ar?'سجل<span class="lg">ك</span>':'Your<span class="lg">Log</span>';
     document.title=ar?"سجلك":"YourLog";
   }catch(e){}
-  if(!ar||typeof document==="undefined"||!document.body)return;
+  if(typeof document==="undefined"||!document.body)return;
   var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
   var walker;
   try{walker=document.createTreeWalker(document.body,4)}catch(e){return}
@@ -384,21 +404,29 @@ function applyI18n(){
     var p=node.parentElement;
     if(!p||skip[p.tagName])return;
     if(p.closest&&p.closest(".sumtext,.chip,.tbub,#tour,.ddxrow,.libbody,.unbody,.rxbody"))return;
-    var t=node.nodeValue,trim=t.trim();
+    var st=i18nStore(node),t=node.nodeValue;
+    if(!ar){
+      if(st.ar&&t===st.ar&&st.orig!=null)node.nodeValue=st.orig;
+      return;
+    }
+    if(st.ar&&t===st.ar)return;
+    var trim=t.trim();
     if(!trim)return;
     var tr=null;
     if(trim==="Open"&&p.tagName==="BUTTON")tr="فتح";
     else tr=uiTr(trim);
-    if(tr&&tr!==trim)node.nodeValue=t.replace(trim,tr);
+    if(tr&&tr!==trim){st.orig=t;st.ar=t.replace(trim,tr);node.nodeValue=st.ar}
+    else{st.orig=t;st.ar=null}
   });
   document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(function(el){
-    var tr=uiTr(el.placeholder);if(tr)el.placeholder=tr;
+    if(el.closest&&el.closest(".sumtext,.libbody"))return;
+    i18nAttr(el,"ph",ar,function(){return el.placeholder},function(v){el.placeholder=v});
   });
   document.querySelectorAll("[aria-label],[title]").forEach(function(el){
     if(el.closest&&el.closest(".sumtext,.chip,.ddxrow,.libbody"))return;
     ["aria-label","title"].forEach(function(a){
-      var v=el.getAttribute&&el.getAttribute(a);if(!v)return;
-      var tr=uiTr(v.trim());if(tr)el.setAttribute(a,tr);
+      i18nAttr(el,a,ar,function(){return el.getAttribute&&el.getAttribute(a)},
+        function(v){el.setAttribute(a,v)});
     });
   });
 }
@@ -406,7 +434,7 @@ var _i18nBusy=false;
 function i18nWatch(){
   if(typeof MutationObserver==="undefined"||!document.body)return;
   var mo=new MutationObserver(function(){
-    if(_i18nBusy||uiLang()!=="ar")return;
+    if(_i18nBusy)return;
     _i18nBusy=true;
     setTimeout(function(){try{applyI18n()}catch(e){}_i18nBusy=false},30);
   });

@@ -120,22 +120,21 @@ ok(idx.includes('الإدخال الذكي'), 'Arabic name in tour / What\'s new
 const calcAt = idx.indexOf('data-calc="opencase"');
 const tb = idx.slice(idx.lastIndexOf('<span class="tb">', calcAt), idx.indexOf('</span></div>', calcAt));
 ok((tb.match(/<button/g) || []).length === 5, 'exactly five top buttons in coach bar');
-for (const b of ['✎ Smart entry', 'Calculators', 'Tasks &amp; Notes', 'Summary', 'Full form'])
-  ok(tb.includes(b), 'top row has ' + b);
-ok(tb.includes('aria-label="Tasks &amp; Notes"') && tb.includes('aria-label="Full form"') &&
+for (const b of ['✎ Smart entry', '>Calcs</button>', '>Notes</button>', '>Summary</button>', '>Full</button>'])
+  ok(tb.includes(b), 'top row short label ' + b);
+ok(tb.includes('aria-label="Notes"') && tb.includes('aria-label="Full form"') &&
    tb.includes('aria-label="Calculators"') && tb.includes('aria-label="Smart entry"'),
-   'full names kept in aria-label');
-ok(tb.includes('<span class="lbl-short">Tasks</span>') &&
-   tb.includes('<span class="lbl-short">Full</span>') &&
-   tb.includes('<span class="lbl-short">Calcs</span>'), 'short labels for narrow widths');
+   'full names kept in aria-label where they add meaning');
+ok(!tb.includes('lbl-short') && !tb.includes('lbl-long') && !tb.includes('Tasks &amp; Notes'),
+   'one short label each, no short/long pair, no Tasks & Notes');
 ok(/\.stepbar \.tb\{display:flex!important;flex-wrap:nowrap!important/.test(css),
    'top row flex nowrap — never wraps');
 ok(/\.stepbar \.tb button\{flex:1 1 0;min-width:0;min-height:44px/.test(css),
    'buttons share width, min-width:0, 44px touch height');
 ok(css.includes('.stepbar .tb .qinopen{flex:1.5 1 0;'), 'Smart entry wider and distinct');
-ok(css.includes('@media(min-width:640px)') && css.includes('.stepbar .lbl-long{display:inline}'),
-   'long labels return when there is room');
-for (const vw of [320, 360, 390]) { /* main padding 12px each side */
+ok(!css.includes('.lbl-long{') && !css.includes('.lbl-short{'),
+   'no lbl-short/lbl-long display rules anywhere (names cannot blank/clip)');
+for (const vw of [320, 360, 390, 402, 430, 500, 640, 768]) { /* main padding 12px each side */
   const inner = vw - 24, gap = vw <= 380 ? 4 : 5;
   const unit = (inner - 4 * gap) / 5.5, smart = unit * 1.5;
   ok(unit >= 48 && smart >= 72, `one row fits @${vw}px (button ${unit.toFixed(0)}px, Smart entry ${smart.toFixed(0)}px)`);
@@ -152,7 +151,7 @@ ok(!idxNow.includes('تملي') && !idxNow.includes('typed/dictated'), 'tour no 
 
 /* ---- version stamps ---- */
 const V = (idx.match(/var APPV="([^"]+)"/) || [])[1];
-ok(V === '3.10.7', 'version 3.10.7, got ' + V);
+ok(V === '3.10.8', 'version 3.10.8, got ' + V);
 ok(idx.includes('v' + V) && sw.includes('yourlog-' + V), 'version visible + SW cache');
 for (const f of ['cpx2.js', 'r3rx.js', 'i18n.js', 'qin.js'])
   ok(idx.includes(f + '?v=' + V) && sw.includes(f + '?v=' + V), f + ' stamped ' + V);

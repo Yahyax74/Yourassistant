@@ -1297,7 +1297,7 @@ var FREE={text:"",res:null,checked:{},keep:{},planKeep:{}};
 function escQ(s){return typeof A().esc==="function"?A().esc(s):String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function itemsFor(part){return part==="H"?A().CP2.H:A().CP2.E}
 /* Free-text entry is ONE button at the top of the case form, beside
-   Calculators / Tasks & Notes / Summary / Full form (3.10.6, Nasser:
+   Calcs / Notes / Summary / Full (3.10.6, Nasser:
    not a button inside every box showing only that box). It opens a
    sheet whose search suggests from EVERY section of the current
    complaint together — history, past history, examination, red flags

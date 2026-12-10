@@ -78,3 +78,37 @@ Steps, bottom-nav icons/active tab, library tile edges, DDx meter,
 Smart-entry group headings and Settings group icons carry the same
 colours. Positive chips stay filled violet ✓, negative grey-blue
 ✕, red stays reserved for red flags / can't-miss / danger.
+
+## 3.10.8 — button names, reversible language, folded Settings
+- Top-button names blanked at 400–639px: a legacy global
+  `@media(min-width:400px)` rule hid `.lbl-short` while the stepbar
+  rule hid `.lbl-long` until 640px, so both labels vanished (Nasser's
+  screenshot; live check confirmed at 500px, long Arabic label also
+  clipped when wide). Fix at the root: one short label per button,
+  always — Smart entry / Calcs / Notes / Summary / Full
+  (الإدخال الذكي / الحاسبات / ملاحظات / الملخص / الكامل) — no
+  short/long pair, no display rules that can hide a name, calc icon
+  hidden under 480px so the name fits. «المهام والملاحظات / Tasks &
+  Notes» shortened to «ملاحظات / Notes» (button, sheet title, tour)
+  at Nasser's request; full names stay in aria-label/title where
+  they add meaning (Calculators, Full form).
+- Language switching is reversible: applyI18n remembers each
+  translated text node / placeholder / aria-label / title's English
+  original in a WeakMap and restores it when switching back. Before,
+  it returned early in English and relied on five renderers, leaving
+  static chrome (bottom nav, header, sheets) stuck in Arabic.
+  Medical content, questions, DDx and summary remain untranslated.
+- Settings groups (all six) are collapsed by default on entering
+  Settings: native details/summary with coloured icon, name,
+  description and rotating chevron visible while folded. Open state
+  survives internal re-renders (language/theme) and resets when
+  arriving at Settings. Every control unchanged.
+- Smart-entry duration now reflects in the complaint duration field
+  and unit segment: syncDur() updates #dnnum and the unit buttons,
+  not only a #dnrange slider that is no longer rendered (it returned
+  early without it, leaving "0 Days" on screen while the draft and
+  summary already held 2 hours).
+- Regression test test/i18n-lang-switch.js: label cascade at
+  320/360/390/402/430/500/640/768/960/1200px, en→ar→en twice over
+  nav/top buttons/headings/aria/placeholder/brand/dir, duration
+  reflection, folded Settings groups.

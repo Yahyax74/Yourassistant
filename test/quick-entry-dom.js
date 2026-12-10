@@ -132,7 +132,7 @@ const tb = html.slice(html.lastIndexOf('<span class="tb">', calcAt), html.indexO
 ok((tb.match(/data-qinopen="ALL"/g) || []).length === 1, 'exactly one Smart entry button in the top bar');
 ok(tb.includes('✎ Smart entry'), 'top button labelled Smart entry');
 ok(!tb.includes('اكتب النتائج') && !tb.includes('Type findings'), 'old name gone from top bar');
-for (const b of ['Calculators', 'Tasks &amp; Notes', 'Summary', 'Full form'])
+for (const b of ['Calculators', 'Notes', 'Summary', 'Full form'])
   ok(tb.includes(b), 'top bar still has ' + b + ' beside it');
 ok(tb.indexOf('data-qinopen="ALL"') < tb.indexOf('data-calc="opencase"'),
    'Smart entry sits beside the four top buttons');

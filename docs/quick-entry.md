@@ -207,3 +207,14 @@ Revisit only as authored, reviewed presets — never auto-generated.
   had no need now. The Web Speech handler is kept intact behind
   `QIN_MIC=false` in qin.js, so restoring it later is flipping that
   one flag (button markup, handler and i18n strings all remain).
+
+## 3.10.8 — short names, duration reflection
+- Top row labels shortened at Nasser's request and shown always:
+  Smart entry / Calcs / Notes / Summary / Full (الإدخال الذكي /
+  الحاسبات / ملاحظات / الملخص / الكامل). «Tasks & Notes» is now
+  «Notes» / «ملاحظات» on the button, its sheet title and the tour.
+  The short/long label pair that blanked names at 400–639px is gone.
+- A confirmed duration (e.g. «من ساعتين» → 2 hours) now reflects in
+  the complaint duration number field and unit segment as well as
+  the summary: syncDur() writes #dnnum and toggles the unit buttons
+  instead of only a removed range slider.
