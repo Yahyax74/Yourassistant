@@ -8,7 +8,9 @@ let fails=0,checks=0;
 function ok(c,m){checks++;if(!c){fails++;console.log('FAIL',m)}}
 ok(html.includes('tourChoice()'),'! button opens tour choice');
 ok(html.includes('جولة مختصرة')&&html.includes('جولة مفصّلة'),'both tour options labelled');
-ok(html.includes('wardlog.lang'),'language persisted');
+const i18nSrc=fs.readFileSync(path.join(root,'i18n.js'),'utf8');
+ok(i18nSrc.includes('wardlog.lang'),'language persisted');
+ok(html.includes('<script src="i18n.js"></script>'),'index loads i18n.js');
 ok(html.includes('langCardHTML()'),'language card in Settings');
 
 /* extract and run the i18n/tour module with stubs */
@@ -26,7 +28,7 @@ const ctx={
 };
 ctx.window=ctx;
 vm.createContext(ctx);
-vm.runInContext(html.slice(start,end)+';this.__x={TSTEPS_FULL,UIAR,setLang,uiLang,tourLang,tourDemoStart,tourDemoEnd,getDraft:()=>draft};',ctx);
+vm.runInContext(i18nSrc+html.slice(start,end)+';this.__x={TSTEPS_FULL,UIAR,setLang,uiLang,tourLang,tourDemoStart,tourDemoEnd,getDraft:()=>draft};',ctx);
 const X=ctx.__x;
 ok(X.TSTEPS_FULL.length>=18,'detailed tour steps '+X.TSTEPS_FULL.length);
 ok(X.TSTEPS_FULL.every(s=>s.ar&&s.en&&s.tab&&s.sel),'every step bilingual with tab+selector');
@@ -50,6 +52,6 @@ for(const med of ['Chest pain','Heart attack / ACS','Sweating','Short of breath'
   ok(!(med in X.UIAR),'medical not translated: '+med);
 for(const ui of ['History','Notes','Calculator','Settings','Library'])
   ok(!!X.UIAR[ui],'structural translated: '+ui);
-ok(html.includes('.sumtext,.chip'),'i18n skips summary and chips');
+ok(i18nSrc.includes('.sumtext,.chip'),'i18n skips summary and chips');
 console.log(checks+' checks, '+fails+' failures');
 process.exit(fails?1:0);
