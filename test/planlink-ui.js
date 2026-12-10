@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Smart plan UI (3.11.2): Smart/Old/More/Other display over the existing
+/* Smart plan UI (3.11.3): Smart/Old/More/Other display over the existing
  * PL/PLAN rows, driven by PLANLINK data (planlink.js, built separately).
  * Extracts the real plan functions from index.html and runs them on a
  * light DOM-free harness with fake PLANLINK data; if the real
@@ -16,14 +16,14 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.11.2"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.11.2"', 'APPV 3.11.2');
-has(html, 'id="appver" dir="ltr">v3.11.2<', 'header version 3.11.2');
+has(html, '<script src="planlink.js?v=3.11.3"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.11.3"', 'APPV 3.11.3');
+has(html, 'id="appver" dir="ltr">v3.11.3<', 'header version 3.11.3');
 for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.11.2', f + ' fingerprint 3.11.2');
-has(sw, 'yourlog-3.11.2', 'sw cache 3.11.2');
-has(sw, '"planlink.js?v=3.11.2"', 'sw FILES includes planlink.js');
-has(html, '{v:"3.11.2",', "what's-new entry 3.11.2");
+  has(html, f + '.js?v=3.11.3', f + ' fingerprint 3.11.3');
+has(sw, 'yourlog-3.11.3', 'sw cache 3.11.3');
+has(sw, '"planlink.js?v=3.11.3"', 'sw FILES includes planlink.js');
+has(html, '{v:"3.11.3",', "what's-new entry 3.11.3");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');
 has(i18nSrc, '"For":"لـ"', 'i18n For');

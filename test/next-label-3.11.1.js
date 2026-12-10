@@ -1,4 +1,4 @@
-/* 3.11.2 regression (Nasser screenshot, deferred until the smart-plan
+/* 3.11.3 regression (Nasser screenshot, deferred until the smart-plan
    round finished): "Next: Final" wrapped onto two lines and spilled
    out of its 40px button frame in the Back/Cancel/Draft saved/Next
    bar; the step is now called Management, longer still. Root cause:
@@ -19,12 +19,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.11.2'), 'header version 3.11.2');
-ok(idx.includes('var APPV="3.11.2"'), 'APPV 3.11.2');
+ok(idx.includes('id="appver" dir="ltr">v3.11.3'), 'header version 3.11.3');
+ok(idx.includes('var APPV="3.11.3"'), 'APPV 3.11.3');
 for (const f2 of ['cpx2', 'r3rx', 'planlink', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.11.2'), f2 + ' fingerprint 3.11.2');
-ok(sw.includes('yourlog-3.11.2') && sw.includes('qin.js?v=3.11.2'), 'sw 3.11.2');
-ok(idx.includes('{v:"3.11.2"'), "what's-new entry 3.11.2");
+  ok(idx.includes(f2 + '.js?v=3.11.3'), f2 + ' fingerprint 3.11.3');
+ok(sw.includes('yourlog-3.11.3') && sw.includes('qin.js?v=3.11.3'), 'sw 3.11.3');
+ok(idx.includes('{v:"3.11.3"'), "what's-new entry 3.11.3");
 ok(idx.includes('{v:"3.11.0"'), "what's-new entry 3.11.0 kept");
 
 /* ---- label structure: short word + hideable suffix, full aria ---- */
@@ -105,5 +105,5 @@ for (const vw of [320, 360, 390, 402, 430, 500, 640, 768]) {
   }
 }
 
-console.log(`next-label-3.11.2: ${n - f}/${n} passed`);
+console.log(`next-label-3.11.3: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);
