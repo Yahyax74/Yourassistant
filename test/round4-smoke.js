@@ -34,7 +34,7 @@ for (const cc in D.CPX) {
 console.log({ complaints: Object.keys(D.CPX).length, dx, read, readJust, rxCards, rxJust, rxWarn, rxNone: bad.length });
 if (bad.length) { console.error('Rx NONE:', bad.slice(0, 20)); process.exit(1); }
 if (!DXM.cq158_dx_gout_foot || !DXM.cq158_dx_gout_foot[1].length) throw new Error('gout foot reading missing');
-if (!html.includes('No library topic is linked to this diagnosis yet')) throw new Error('read justification not displayed in picks');
+if (html.includes('No library topic is linked to this diagnosis yet')) throw new Error('empty Read justification still displayed in picks (3.11.5: absence is absence)');
 if (html.includes('Use these 3 as my list') || html.includes('top 3</span>')) throw new Error('static top-3 text remains');
 if (!html.includes('x.s >= 2 && top.indexOf(x) < 0')) throw new Error('DDx floor missing');
 if (!html.includes('Title matches so far')) throw new Error('progressive title results missing');

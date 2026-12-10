@@ -17,7 +17,7 @@ const results=[];const check=(n,ok,d)=>{results.push(ok);console.log((ok?'PASS '
    return {btn:/nopresc/.test(btn)?'NOPRESC':(/data-rx=/.test(btn)?'RX':'none'),text:sh.innerText.replace(/\n+/g,' | '),ents:[...sh.querySelectorAll('.rxent b')].map(e=>e.innerText),
     postlinks:[...sh.querySelectorAll('[data-rxl]')].map(e=>e.dataset.rxl+':'+(e.dataset.v||'')).slice(0,12)}},P,dx,name,age);
  let r=await open('cq37','dx_acute','Acute blood loss','34');
- check('1 Acute blood loss shows no prescription (button + sheet)',r.btn==='NOPRESC'&&/No prescription for this condition/.test(r.text)&&!/rxent/.test('')&&r.ents.length===0,r.btn+' | '+r.text);
+ check('1 Acute blood loss: no Rx button at all (3.11.5)',r.btn==='none'&&!/No prescription for this condition/.test(r.text)&&!/rxent/.test('')&&r.ents.length===0,r.btn+' | '+r.text);
  check('1b no urticaria/antihistamine/steroid text on it',!/urticaria|antihistamine|Fenistil|Dermatop|Corticosteroid|anemia|B12/i.test(r.text));
  r=await open('cp2','dx_pe','Pulmonary embolism','34');console.log('   ',r.text.slice(0,260),r.postlinks);
  check('2 cp2 Pulmonary embolism gets the embolism post (372), not oedema',r.ents.indexOf('Pulmonary Embolism')>-1&&!/Edema|oedema/i.test(r.text),r.ents.join(' ; '));
@@ -30,15 +30,15 @@ const results=[];const check=(n,ok,d)=>{results.push(ok);console.log((ok?'PASS '
   check('4b '+pw+' Pulmonary embolism opens the same post',r.btn==='RX'&&r.ents.indexOf('Pulmonary Embolism')>-1,r.btn+' | '+r.ents.join(' ; '));
  }
  r=await open('cq22','dx_pe','Massive PE','34');
- check('4c cq22 "Massive PE" is not the same name: still refused',r.btn==='NOPRESC'&&r.ents.length===0,r.btn+' | '+r.ents.join(' ; '));
+ check('4c cq22 "Massive PE" is not the same name: still refused',r.btn==='none'&&r.ents.length===0,r.btn+' | '+r.ents.join(' ; '));
  r=await open('cq21','dx_pe','Pulmonary oedema','34');
  check('4d cq21 oedema keeps the oedema post and does not get the embolism one',r.ents.indexOf('Acute Pulmonary Edema')>-1&&r.ents.indexOf('Pulmonary Embolism')<0,r.ents.join(' ; '));
  r=await open('cq64','dx_pneu','Pneumothorax','34');
- check('5 Pneumothorax (dx_pneu in cq64) refuses',r.btn==='NOPRESC'&&r.ents.length===0);
+ check('5 Pneumothorax (dx_pneu in cq64) refuses',r.btn==='none'&&r.ents.length===0);
  r=await open('cq49','dx_acute','Acute urticaria','34');
  check('6 cq49 Acute urticaria opens Urticaria',r.ents.indexOf('Urticaria')>-1||r.ents.indexOf('urticaria')>-1,r.ents.join(' ; '));
  r=await open('cq37','dx_acute','Acute hives (allergy)','34');
- check('7 the right id but another pathway name (cq37 asked as "Acute hives (allergy)") is refused',r.btn==='NOPRESC'&&r.ents.length===0,r.btn);
+ check('7 the right id but another pathway name (cq37 asked as "Acute hives (allergy)") is refused',r.btn==='none'&&r.ents.length===0,r.btn);
  r=await open('cq9','dx_pneu','Pneumonia','34');
  check('8 cq9 Pneumonia keeps its own prescription',r.ents.length>0&&r.ents.some(x=>/^Respiratory infection/.test(x)),r.ents.slice(0,4).join(' ; '));
  r=await open('cq60','dx_aphth','Recurrent aphthous ulcer','34');

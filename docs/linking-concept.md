@@ -94,9 +94,29 @@ fields and are **not** linked to the plan.
 
 Read/Rx/calculator buttons hang off the same position key: Read via
 `CPX[cc].LIB` and `DXM2["<P>_<dx id>"]` (GPology + UptoNow topic ids),
-Rx via `RXD`/`RXWARN`/`RXJUST["<P>_<dx id>"]`, calculators via
-`CPX[cc].CALC`. A diagnosis with no Rx card shows its justification text
-instead of a dead button; doses are never invented (§4, §8).
+Rx via `RXD`/`RXWARN`["<P>_<dx id>"], calculators via
+`CPX[cc].CALC`. Since 3.11.5 the Rx button appears only when it opens real
+prescription content (a curated card or Rxology content), including a
+genuinely related card — synonym, subtype, parent or close clinical
+picture, e.g. Acute Gastritis for Erosions/gastritis — approved in
+`RXREL` (`r3rx.js`) after clinical review. The button itself stays plain
+"Rx"; inside the sheet a Related banner names the original card and warns
+it is not an exact match. A related card whose treatment differs
+materially is rejected in `RXREL.hide` (gallstone card for an
+appendicitis/cholangitis picture, intestinal-tapeworm card for
+neurocysticercosis, pregnancy spiramycin for cerebral toxoplasmosis,
+topical drops alone for gonococcal conjunctivitis, typhoid card where
+malaria/TB is the other limb, chronic-gastritis card for functional
+dyspepsia, memory-improvement card for dementia, IBS card for
+reflux/ulcer pain, diabetic-foot card for a generic infected ulcer):
+no button opens it, its safety warning stays as text. A no-card
+justification (`RXJUST`, kept as audit data) never creates a button, and a
+real safety warning with no card stays visible as plain warning text.
+Counts at 3.11.5 (age/sex unknown): 304 of 3,352 positions open Rx
+(88 of them Related-labelled inside), 33 warning-only, 3,015 nothing;
+unique names 268 / 30 / 2,371 of 2,669.
+Read and Calculator likewise appear only with real content. Doses are
+never invented (§4, §8).
 
 ### 1.2 Link B — complaint → plan (the core)
 
@@ -688,8 +708,9 @@ built to the same standard as existing ones — no patchwork. Steps:
    plus a content-round `PL` row is the honest route.
 3. **Read/Rx/calculators.** Link a Read topic (`LIB`/`DXM2` key
    `<P>_<id>`; UptoNow topic id if one exists — link, never copy), an
-   Rx card or an honest `RXJUST` justification (plus `RXWARN` if there
-   is a safety warning), and a calculator in `CALC` if relevant. A
+   Rx card if real prescription content exists (`RXWARN` if there is a
+   safety warning; `RXJUST` alone never shows a button), and a calculator
+   in `CALC` if relevant. A
    critical diagnosis must end with a plan and a reading link; the
    round smoke tests enforce this.
 4. **Rebuild and test** (§7), updating the hard-coded diagnosis-position

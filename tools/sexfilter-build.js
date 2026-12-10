@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-/* Sex-filter builder (3.11.4). Regenerates sexfilter.js from the reviewed
+/* Sex-filter builder (3.11.5). Regenerates sexfilter.js from the reviewed
  * classification below + item/plan/red-flag position rules.
  * Diagnosis lists: independent audit of all 3,352 diagnosis positions
  * (174 structures), reviewed name by name — NOT runtime keywords.
- * Mixed names stay visible to both sexes (documented in MIXED).
+ * Mixed names (MIXED) are split by VAR into sex-specific variants:
+ * only the limb(s) that fit the case sex are shown, each variant is a
+ * separate exact pick, and a position with no limb for that sex hides.
  * Run: node tools/sexfilter-build.js  (writes sexfilter.js, prints counts) */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -33,6 +35,34 @@ const F_NAMES = ["Abnormal uterine bleeding, ovulatory dysfunction", "Abuse duri
 const M_NAMES = ["Acute prostatitis", "Benign prostatic obstruction / urinary retention", "Cancer in undescended testis", "Enlarged prostate", "Enlarged prostate (BPH)", "Epididymal cyst", "Epididymo-orchitis", "Erectile dysfunction", "Gynaecomastia", "Hernia into the scrotum", "Ischaemic priapism", "Klinefelter syndrome", "Low testosterone", "Male breast cancer", "Male hypogonadism (incl. anabolic/testosterone suppression)", "Male hypogonadism / low testosterone", "Male obstructive / ejaculatory / erectile cause", "Male spermatogenic failure (incl. varicocele, undescended, genetic)", "Peyronie disease", "Phimosis or foreskin problem", "Posterior urethral valves (baby)", "Premature ejaculation", "Priapism", "Prostate cancer", "Prostate cancer, spread", "Prostate enlargement or cancer", "Prostatic abscess", "Prostatic enlargement", "Prostatitis", "Recent ejaculation effect", "Retrograde ejaculation", "Sperm granuloma", "TB of the epididymis", "Testicular cancer", "Testicular cancer / mass needing exclusion", "Testicular torsion", "Testicular tumour", "Torted testicular appendage", "Undescended testis", "Varicocele"];
 const POS = {"cq102|dx_hydrocele_cord": "m", "cq107|dx_haematocele": "m", "cq107|dx_hydrocele": "m", "cq115|dx_breastabs": "f", "cq115|dx_coagpp": "f", "cq115|dx_gentrau": "f", "cq115|dx_mastitis": "f", "cq120|dx_abscess": "f", "cq120|dx_nipplefiss": "f", "cq120|dx_thrush_vasospasm": "f", "cq121|dx_gdm_pc": "f", "cq139|dx_lipschutz": "f", "cq142|dx_thyroid_systemic": "f", "cq152|dx_hrt": "f", "cq152|dx_urinary_rectal": "f", "cq162|dx_enterocele": "f", "cq162|dx_pelvic_mass": "f", "cq162|dx_retention_uti": "f", "cq164|dx_5ari_masked": "m", "cq164|dx_assay_variation": "m", "cq164|dx_cycling_perineal": "m", "cq164|dx_instrumentation": "m", "cq86|dx_btb": "f", "cq86|dx_ext": "f", "cq86|dx_fb": "f", "cq86|dx_pid": "f", "cq86|dx_poly": "f", "cq86|dx_prec": "f", "cq88|dx_birth": "f"};
 const MIXED = ["Adrenal or ovarian tumour", "Anal sphincter injury (obstetric / surgical)", "Androgen-secreting tumour (ovary / adrenal)", "Bladder or prostate cancer", "Drug-induced gynaecomastia / discharge", "Endometriosis / pelvic disease", "Hypertensive crisis / pre-eclampsia", "Infection (UTI, prostatitis)", "Malignancy-related ascites (peritoneal / ovarian / GI)", "Menopause or ageing", "Non-liver ALP: bone growth/disease, healing fracture, placenta", "Normal discharge", "Ovarian or pelvic mass", "Pelvic or gynaecological cause", "Possible urine or prostate cancer", "Postpartum or painless thyroiditis", "Pregnancy or pelvic mass", "Prostate or pelvic cancer", "Pseudoascites (obesity, gas, constipation, bladder, pregnancy, cyst/mass)", "Rectal/vaginal foreign body", "Retained foreign object", "Surgical abdomen or ectopic", "Thin vaginal skin or urethritis", "Torsion (ovary, testis) / PID", "Vaginal infection or pelvic cause"];
+const VAR = {
+  "cq2|dx_gyn": {m:["Testicular torsion"], f:["Ovarian torsion","Pelvic inflammatory disease (PID)"]},
+  "cq3|dx_htn": {m:["Hypertensive crisis"], f:["Hypertensive crisis","Pre-eclampsia"]},
+  "cq14|dx_cyc": {m:[], f:["Endometriosis","Other pelvic disease"]},
+  "cq19|dx_preg": {m:["Pelvic mass"], f:["Pregnancy","Pelvic mass"]},
+  "cq20|dx_pelv": {m:["Pelvic mass"], f:["Ovarian mass","Non-ovarian pelvic mass"]},
+  "cq22|dx_surg": {m:["Surgical abdomen"], f:["Surgical abdomen","Ectopic pregnancy"]},
+  "cq27|dx_ca": {m:["Bladder cancer","Prostate cancer"], f:["Bladder cancer"]},
+  "cq27|dx_vag": {m:[], f:["Vaginal infection","Other pelvic cause"]},
+  "cq31|dx_pca": {m:["Prostate cancer","Non-prostate pelvic cancer"], f:["Pelvic cancer"]},
+  "cq31|dx_uti": {m:["Urinary tract infection","Prostatitis"], f:["Urinary tract infection"]},
+  "cq33|dx_pelvic": {m:[], f:["Gynaecological cause","Other pelvic cause"]},
+  "cq69|dx_atro": {m:[], f:["Thin vaginal skin (atrophic vaginitis)"]},
+  "cq69|dx_ca": {m:["Possible urinary tract cancer","Possible prostate cancer"], f:["Possible urinary tract cancer"]},
+  "cq87|dx_drug": {m:["Drug-induced gynaecomastia"], f:[]},
+  "cq88|dx_meno": {m:[], f:["Menopause","Ageing"]},
+  "cq100|dx_phys": {m:[], f:["Normal vaginal discharge"]},
+  "cq100|dx_fb": {m:[], f:["Retained vaginal foreign object"]},
+  "cq113|dx_adrenalca": {m:["Adrenal tumour"], f:["Adrenal tumour","Ovarian tumour"]},
+  "cq141|dx_malignancy": {m:["Peritoneal malignancy-related ascites","Gastrointestinal malignancy-related ascites"], f:["Peritoneal malignancy-related ascites","Ovarian malignancy-related ascites","Gastrointestinal malignancy-related ascites"]},
+  "cq141|dx_pseudo": {m:["Pseudoascites from obesity","Pseudoascites from bowel gas","Pseudoascites from constipation","Pseudoascites from a distended bladder","Pseudoascites from a cyst","Pseudoascites from a mass"], f:["Pseudoascites from obesity","Pseudoascites from bowel gas","Pseudoascites from constipation","Pseudoascites from a distended bladder","Pseudoascites in pregnancy","Pseudoascites from a cyst","Pseudoascites from a mass"]},
+  "cq143|dx_bone_alp": {m:["Raised ALP from bone growth","Raised ALP from bone disease","Raised ALP from a healing fracture"], f:["Raised ALP from bone growth","Raised ALP from bone disease","Raised ALP from a healing fracture","Raised ALP from the placenta in pregnancy"]},
+  "cq137|dx_sphincter_injury": {m:["Surgical anal sphincter injury"], f:["Obstetric anal sphincter injury","Surgical anal sphincter injury"]},
+  "cq136|dx_rectal_fb": {m:["Rectal foreign body"], f:["Rectal foreign body","Vaginal foreign body"]},
+  "cq151|dx_androgen_tumour": {m:["Androgen-secreting adrenal tumour"], f:["Androgen-secreting ovarian tumour","Androgen-secreting adrenal tumour"]},
+  "cq163|dx_postpartum_thyroiditis": {m:["Painless thyroiditis"], f:["Postpartum thyroiditis","Painless thyroiditis"]},
+  "cq167|dx_pelvic_mass": {m:["Pelvic mass"], f:["Ovarian mass","Non-ovarian pelvic mass"]}
+};
 const CCF = ["Pregnancy emergency","Pregnancy care and supplements","Postpartum fever or bleeding",
   "Postpartum fever","Postpartum bleeding","Breastfeeding problems","Missed or absent periods",
   "Missed periods","Absent periods","Abnormal vaginal bleeding","Bleeding after the menopause",
@@ -104,8 +134,8 @@ function obj(o) { return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) 
 function nameObj(list) { return '{' + list.slice().sort().map(n => JSON.stringify(n) + ':1').join(',') + '}'; }
 const out = '/* Sex classification data (3.11.4) — generated by tools/sexfilter-build.js\n' +
   ' * from a reviewed audit of all ' + dxTot + ' diagnosis positions (174 structures):\n' +
-  ' * ' + dxF + ' female-only + ' + dxM + ' male-only positions; mixed names (MIXED) and\n' +
-  ' * shared diagnoses stay visible to both sexes. Blank sex hides nothing.\n' +
+  ' * ' + dxF + ' female-only + ' + dxM + ' male-only positions. Mixed names (MIXED)\n' +
+  ' * split by VAR into sex-specific exact variants; blank sex hides nothing.\n' +
   ' * F/M: diagnosis names. POS: position overrides "P|dxid" -> f/m.\n' +
   ' * IPOS/PPOS/RPOS: history-exam / plan / red-flag positions -> f/m.\n' +
   ' * CCF/CCM: complaints that cannot be chosen for a male/female patient.\n' +
@@ -113,9 +143,9 @@ const out = '/* Sex classification data (3.11.4) — generated by tools/sexfilte
   'window.SEXF={F:' + nameObj(F_NAMES) + ',M:' + nameObj(M_NAMES) +
   ',POS:' + obj(POS) + ',IPOS:' + obj(IPOS) + ',PPOS:' + obj(PPOS) + ',RPOS:' + obj(RPOS) +
   ',CCF:' + JSON.stringify(CCF) + ',CCM:' + JSON.stringify(CCM) +
-  ',MIXED:' + JSON.stringify(MIXED) + '};\n';
+  ',MIXED:' + JSON.stringify(MIXED) + ',VAR:' + JSON.stringify(VAR) + '};\n';
 fs.writeFileSync(path.join(root, 'sexfilter.js'), out);
 console.log({ structures: Object.keys(seen).length, dxTot, dxF, dxM,
   fNames: F_NAMES.length, mNames: M_NAMES.length, pos: Object.keys(POS).length,
   ipos: Object.keys(IPOS).length, ppos: Object.keys(PPOS).length, rpos: Object.keys(RPOS).length,
-  bytes: out.length });
+  mixedVar: Object.keys(VAR).length, bytes: out.length });

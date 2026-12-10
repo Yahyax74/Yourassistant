@@ -156,7 +156,7 @@ var UIAR={
 "Add to Plan":"إضافة إلى الخطة","Add to case notes":"إضافة إلى ملاحظات الحالة","Add to summary":"إضافة إلى الملخص",
 "Copy result":"نسخ النتيجة","For this diagnosis":"لهذا التشخيص","Wider list for this complaint":"القائمة الأوسع لهذه الشكوى",
 "No prescription for this condition.":"لا وصفة لهذه الحالة.","Safety:":"السلامة:","Adult doses shown - confirm age.":"جرعات البالغين معروضة — تأكد من العمر.",
-"From the prescription book, as printed. A suggestion only - it is not added to the order.":"من كتاب الوصفات كما هو مطبوع. اقتراح فقط — لا يُضاف إلى الطلب.","Check dose":"تحقق من الجرعة","Hidden for this patient":"مخفي لهذا المريض",
+"For learning only \u2014 check the dose and current guidance before prescribing.":"للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف.","Check dose":"تحقق من الجرعة","Hidden for this patient":"مخفي لهذا المريض",
 "Hide":"إخفاء","Logbook":"السجل","Logbooks":"السجلات",
 "Timeline":"الخط الزمني","Archived":"تمت الأرشفة","New logbook":"سجل جديد",
 "Create a logbook":"إنشاء سجل","A logbook lists the cases required in a rotation. You decide what counts.":"السجل يضم الحالات المطلوبة في دورة تدريبية. أنت تقرر ما يُحسب.","No logbooks yet. A logbook is the list of cases your rotation requires.":"لا سجلات بعد. السجل هو قائمة الحالات التي تتطلبها دورتك.",

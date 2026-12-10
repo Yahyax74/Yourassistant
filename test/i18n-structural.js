@@ -170,7 +170,7 @@ const INVENTORY = [
   'Tap R beside an order to wait for its result. It moves to Follow-up until the result is in.',
   'Add a score from a calculator','Delete this case','All calculators','General tools',
   'No calculators linked to this complaint.','Pinned','How it works','Sources','Add to Plan',
-  'Copy result','For this diagnosis','No prescription for this condition.','Check dose',
+  'Copy result','For this diagnosis','For learning only \u2014 check the dose and current guidance before prescribing.','Check dose',
   // library chrome
   'Starred','Specialties','Clear recent','Jump to letter','Show all','Sections','you are here',
   'This topic has one section.','CONTINUE READING','Resume','Favourites','Recent','Recent topics',

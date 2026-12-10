@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.4"', 'APPV 3.11.4');
+has(html, 'var APPV="3.11.5"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.4"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.11.5"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');

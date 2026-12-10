@@ -72,9 +72,9 @@ code += main.slice(prior, main.indexOf('\n', prior)) + '\n';
 const unl = main.indexOf('var UNL=');
 code += main.slice(unl, main.indexOf('\n', unl)) + '\n';
 for (const f of ['vitRange', 'vitAbn', 'cpSet', 'cpq', 'cpNum', 'cpPair', 'cpCond', 'cpAuto', 'cpAuto1',
-  'sexOfName','dxSex','dxSexOut','dxSexOutName','cpSexApply','cpArmAbsent', 'cpAgeGate', 'cpGateX', 'cpGateHid', 'cpAgeHid', 'cpPres', 'cpAbs', 'cpIs', 'cpEval',
+  'sexOfName','dxSex','dxVar','dxVariants','dxDisplay','dxByPick','dxPickSex','dxSexOut','dxSexOutName','cpSexApply','cpArmAbsent', 'cpAgeGate', 'cpGateX', 'cpGateHid', 'cpAgeHid', 'cpPres', 'cpAbs', 'cpIs', 'cpEval',
   'cpRfIds', 'cpFlags', 'cpSection', 'cpPeers', 'cpNormalOf', 'cpTap', 'cpLibByName', 'dxKey', 'cpReadBtn',
-  'calcById', 'cpCalcList', 'cpCalcBtn', 'rxWarnFor', 'rxJustFor', 'cpRxKey', 'cpRxBtn', 'cpCeil', 'cpPrep',
+  'calcById', 'cpCalcList', 'cpCalcBtn', 'rxWarnFor', 'rxJustFor', 'cpRxKey','rxRelFor','rxRelatedTitles','rxRelFor','rxRelatedTitles', 'cpRxBtn', 'cpCeil', 'cpPrep',
   'cpEffW', 'cpScoreAll', 'cpRank', 'cpNextQ', 'cpDissUnlikely', 'cpStern', 'cpDxAgeEx', 'cpDxRow',
   'cpDdxRender', 'cpRefresh', 'gstats', 'updG', 'draftParked'])
   code += extractFn(f) + '\n';
@@ -95,8 +95,8 @@ const CPX = vm.runInContext('CPX', ctx);
 let n = 0, f = 0;
 function ok(c, msg) { n++; if (!c) { f++; console.error('FAIL', msg); } }
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-ok(html.includes('v3.11.4') && html.includes('APPV="3.11.4"'), 'version 3.11.4');
-ok(html.includes('sexfilter.js?v=3.11.4') && sw.includes('yourlog-3.11.4') && sw.includes('sexfilter.js?v=3.11.4'), 'sexfilter fingerprinted + in sw');
+ok(html.includes('v3.11.5') && html.includes('APPV="3.11.5"'), 'version 3.11.5');
+ok(html.includes('sexfilter.js?v=3.11.5') && sw.includes('yourlog-3.11.5') && sw.includes('sexfilter.js?v=3.11.5'), 'sexfilter fingerprinted + in sw');
 ok(html.includes('{v:"3.11.4"') && html.includes('{v:"3.11.3"'), "what's-new 3.11.4 above 3.11.3");
 
 function scenario(cc, sex, ids, ddx) {
@@ -120,7 +120,7 @@ ok(!names(r.rank.top).some(x => /ovarian|ectopic/i.test(x)), 'male: no ovarian/e
 ok(!names(r.rank.cant).some(x => /ovarian|ectopic/i.test(x)), 'male: no ovarian/ectopic in DO NOT MISS: ' + names(r.rank.cant));
 ok(!names(r.all).some(x => /ovarian cyst|ectopic pregnancy|fibroids/i.test(x)), 'male: none scored at all');
 ok(!/Ectopic pregnancy|ovarian cyst/i.test(r.html), 'male: absent from rendered DDx incl. own picks');
-ok(names(r.all).includes('Torsion (ovary, testis) / PID'), 'male: mixed torsion name kept (testicular limb)');
+ok(r.html.includes('Testicular torsion') && !r.html.includes('Torsion (ovary, testis) / PID'), 'male: torsion shown as Testicular torsion only');
 let nq = vm.runInContext('cpNextQ(draft, cpRank(draft), {})', ctx);
 ok(!nq || !/pregnan|period|vagina|ovary/i.test(nq.label), 'male: Hmm? does not ask female finding: ' + (nq && nq.label));
 
@@ -132,7 +132,7 @@ ok(names(r.rank.cant).includes('Ectopic pregnancy'), 'blank sex: ectopic still D
 /* Female opposite: no male-only diagnoses. */
 r = scenario('Dysuria', 'F', []);
 ok(!names(r.all).some(x => /prostatitis|epididym|testic/i.test(x)), 'female dysuria: no prostatitis/epididymal dx scored');
-ok(names(r.all).includes('Bladder or prostate cancer'), 'female dysuria: mixed bladder/prostate name kept (bladder limb)');
+ok(r.html.includes('Bladder cancer') && !r.html.includes('Bladder or prostate cancer') && !r.html.includes('Prostate cancer'), 'female dysuria: bladder cancer only, no mixed name');
 ok(!/Acute prostatitis|Epididymo-orchitis/.test(r.html), 'female dysuria: absent from rendered DDx/picks');
 r = scenario('Waterworks problems', 'F', []);
 ok(!names(r.all).some(x => /prostate|prostatic/i.test(x)), 'female waterworks: no prostate dx');

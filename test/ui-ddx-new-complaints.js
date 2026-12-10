@@ -84,8 +84,8 @@ const unl = main.indexOf('var UNL=');
 code += main.slice(unl, main.indexOf('\n', unl)) + '\n';
 for (const f of ['vitRange', 'vitAbn', 'cpSet', 'cpq', 'cpNum', 'cpPair', 'cpCond', 'cpAuto', 'cpAuto1',
   'cpArmAbsent', 'cpAgeGate', 'cpGateX', 'cpGateHid', 'cpAgeHid', 'cpPres', 'cpAbs', 'cpIs', 'cpEval',
-  'cpRfIds', 'cpFlags', 'cpSection', 'cpPeers', 'cpNormalOf', 'cpTap', 'cpLibByName', 'dxKey', 'cpReadBtn',
-  'calcById', 'cpCalcList', 'cpCalcBtn', 'rxWarnFor', 'rxJustFor', 'cpRxKey', 'cpRxBtn', 'cpCeil', 'cpPrep',
+  'cpRfIds', 'cpFlags', 'cpSection', 'cpPeers', 'cpNormalOf', 'cpTap', 'dxVar','dxVariants','dxDisplay','dxByPick','dxPickSex','dxVar','dxVariants','dxDisplay','dxByPick','dxPickSex','cpLibByName', 'dxKey', 'cpReadBtn',
+  'calcById', 'cpCalcList', 'cpCalcBtn', 'rxWarnFor', 'rxJustFor', 'cpRxKey','rxRelFor','rxRelatedTitles','rxRelFor','rxRelatedTitles', 'cpRxBtn', 'cpCeil', 'cpPrep',
   'cpEffW', 'cpScoreAll', 'cpRank', 'cpNextQ', 'cpDissUnlikely', 'cpStern', 'cpDxAgeEx', 'cpDxRow',
   'cpDdxRender', 'cpRefresh', 'gstats', 'updG', 'draftParked'])
   code += extractFn(f) + '\n';
