@@ -95,8 +95,8 @@ const CPX = vm.runInContext('CPX', ctx);
 let n = 0, f = 0;
 function ok(c, msg) { n++; if (!c) { f++; console.error('FAIL', msg); } }
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-ok(html.includes('v3.11.5') && html.includes('APPV="3.11.5"'), 'version 3.11.5');
-ok(html.includes('sexfilter.js?v=3.11.5') && sw.includes('yourlog-3.11.5') && sw.includes('sexfilter.js?v=3.11.5'), 'sexfilter fingerprinted + in sw');
+ok(html.includes('v3.11.6') && html.includes('APPV="3.11.6"'), 'version 3.11.6');
+ok(html.includes('sexfilter.js?v=3.11.6') && sw.includes('yourlog-3.11.6') && sw.includes('sexfilter.js?v=3.11.6'), 'sexfilter fingerprinted + in sw');
 ok(html.includes('{v:"3.11.4"') && html.includes('{v:"3.11.3"'), "what's-new 3.11.4 above 3.11.3");
 
 function scenario(cc, sex, ids, ddx) {

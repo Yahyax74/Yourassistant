@@ -167,7 +167,7 @@ const INVENTORY = [
   'Against: Fever','Read about your picks','Suggest findings','Confirm selected',
   'Select all','Select none','Clear','Diagnosis','Plan','Tasks','Follow-up','Notes',
   'Differential diagnosis','Red flags','What did I learn from this case?','My list','up to 3',
-  'Tap R beside an order to wait for its result. It moves to Follow-up until the result is in.',
+  'Tap R to wait for a result in Follow-up.',
   'Add a score from a calculator','Delete this case','All calculators','General tools',
   'No calculators linked to this complaint.','Pinned','How it works','Sources','Add to Plan',
   'Copy result','For this diagnosis','For learning only \u2014 check the dose and current guidance before prescribing.','Check dose',

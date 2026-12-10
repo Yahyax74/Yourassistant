@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.5"', 'APPV 3.11.4');
+has(html, 'var APPV="3.11.6"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.5"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.11.6"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -90,7 +90,7 @@ function extractFn(name) {
 }
 const parserSrc = fs.readFileSync(path.join(root, 'planchoice.js'), 'utf8');
 const FN = ['sec', 'othBtn', 'orow', 'flatPlan', 'plInfo', 'plMode', 'plModeBtns',
-  'plTitle', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
+  'plTitle','plStripEmptyGroups','plSearchMatch','plSearchHTML', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
   'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged', 'plRowHTML', 'cpPlanHTML',
   'planHTML', 'cpPlanTap', 'addOther', 'plAltDisplay', 'plSummaryGroups', 'finalText'];
 const src = parserSrc + '\n' + FN.map(extractFn).join('\n');
@@ -102,7 +102,7 @@ function makeCtx(opts) {
     CPG: opts.cpg || [['Now', []], ['Tests', []], ['Treat', []], ['Disposition', []]],
     CP2: opts.cp2 || { P: 'cpT', PL: [], DX: [] },
     draft: Object.assign({ cc: 'Chest pain', plan: [], pcs: {}, pdone: [], pforce: [], alt: {}, ddx: ['', '', ''], pmode: 'smart', v: {}, fu: [] }, opts.draft || {}),
-    plMore: {}, _plDxSig: null, _plDxT: null, secOpen: { plan: true }, cpSig: {},
+    plMore: {}, plSearchOpen:false, plSearchQ:'', _plDxSig: null, _plDxT: null, secOpen: { plan: true }, cpSig: {},
     esc: s => String(s == null ? '' : s).replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
     cpIs: c => !!(c && opts.cp !== false && c.cc !== 'Other'),
     plAlias() {}, cpRank: () => ({ top: [], cant: [] }), RXPDE: () => false,

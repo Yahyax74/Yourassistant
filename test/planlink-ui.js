@@ -16,19 +16,19 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.11.5"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.11.5"', 'APPV 3.11.4');
-has(html, 'id="appver" dir="ltr">v3.11.5<', 'header version 3.11.5');
+has(html, '<script src="planlink.js?v=3.11.6"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.11.6"', 'APPV 3.11.4');
+has(html, 'id="appver" dir="ltr">v3.11.6<', 'header version 3.11.6');
 for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.11.5', f + ' fingerprint 3.11.5');
-has(sw, 'yourlog-3.11.5', 'sw cache 3.11.5');
-has(sw, '"planlink.js?v=3.11.5"', 'sw FILES includes planlink.js');
+  has(html, f + '.js?v=3.11.6', f + ' fingerprint 3.11.6');
+has(sw, 'yourlog-3.11.6', 'sw cache 3.11.6');
+has(sw, '"planlink.js?v=3.11.6"', 'sw FILES includes planlink.js');
 has(html, '{v:"3.11.4",', "what's-new entry 3.11.4");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');
 has(i18nSrc, '"For":"لـ"', 'i18n For');
-has(i18nSrc, 'Smart starts with a short list for this complaint; a chosen diagnosis marks its items',
-  'i18n honest smart hint');
+has(i18nSrc, 'Smart shows the common plan for this complaint and your chosen diagnoses. "More" shows everything else.',
+  'i18n short smart hint');
 hasnt(html, 'most usual orders appear first', 'whats-new does not overclaim core');
 hasnt(html, 'Smart shows the usual orders', 'no overclaiming smart hint');
 
@@ -60,7 +60,7 @@ function extractFn(name) {
   return null;
 }
 const FN = ['blank', 'sec', 'othBtn', 'orow', 'flatPlan', 'plInfo', 'plMode',
-  'plModeBtns', 'plTitle', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
+  'plModeBtns', 'plTitle','plStripEmptyGroups','plSearchMatch','plSearchHTML', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
   'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged',
   'plRowHTML', 'cpPlanHTML', 'planHTML', 'cpDdxPick'];
 const VARS = fs.readFileSync(path.join(root, 'planchoice.js'), 'utf8');
@@ -100,7 +100,7 @@ function makeCtx(opts) {
     CP2: { P: opts.P || 'cpT', PL: opts.pl || PL,
       DX: opts.dx || [{ id: 'dx_pna', name: 'Pneumonia' }, { id: 'dx_pe', name: 'Pulmonary embolism' }] },
     draft: Object.assign({ cc: 'Chest pain', plan: [], pcs: {}, ddx: ['', '', ''], pmode: 'smart', v: {} }, opts.draft || {}),
-    plMore: {}, _plDxSig: null, _plDxT: null, secOpen: { plan: true }, cpSig: {},
+    plMore: {}, plSearchOpen:false, plSearchQ:'', _plDxSig: null, _plDxT: null, secOpen: { plan: true }, cpSig: {},
     esc: s => String(s == null ? '' : s).replace(/[&<>"]/g,
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
     today: () => '2026-12-10',

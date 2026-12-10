@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.11.5') && html.includes('APPV="3.11.5"') && html.includes('{v:"3.11.5"'), 'version 3.11.5');
+ok(html.includes('v3.11.6') && html.includes('APPV="3.11.6"') && html.includes('{v:"3.11.6"'), 'version 3.11.6');
 
 /* ---- inventory over every position, age/sex unknown ---- */
 function sweep(age, sex) {
@@ -268,7 +268,7 @@ render('Abdominal pain', 'M');
 R('cpDdxPick("Testicular torsion")');
 ok(ctx.draft.ddx[0] === 'Testicular torsion', 'summary name is exact variant');
 const badge = R('plDxPlan(plInfo()).badge');
-ok(Object.values(badge).every(v => v === 'Testicular torsion'), 'plan additions badged with exact variant');
+ok(Object.values(badge).every(v => (Array.isArray(v)?v:[v]).every(x=>x==='Testicular torsion')), 'plan additions badged with exact variant');
 ok(R('dxSexOutName(draft,"Testicular torsion")') === false, 'variant fits male');
 ctx.draft.sex = 'F';
 ok(R('dxSexOutName(draft,"Testicular torsion")') === true, 'variant flagged after sex change, kept removable');

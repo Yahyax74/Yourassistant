@@ -1372,15 +1372,14 @@ function qinOpen(part){
   var mic=(QIN_MIC&&(window.SpeechRecognition||window.webkitSpeechRecognition))?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
   sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Smart entry</b>'+
     '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
-    '<div class="sheetbody"><p class="hint">Search or write one sentence — suggestions come from every section together: history, past history, examination, red flags and plan. '+
-    'Grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
+    '<div class="sheetbody"><p class="hint">Search, or write one sentence. Nothing is saved until you confirm.</p>'+
     (A().CP2?
     '<textarea id="qintext" rows="3" style="width:100%;box-sizing:border-box" '+
     'placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، مافي ضيق تنفس، بالفحص تعرق وخرخرة، عملنا تخطيط قلب وتروبونين">'+escQ(FREE.text)+'</textarea>'+
     '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
     '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
     '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div>'
-    :'<p class="hint">Pick a complaint first, then Smart entry can search all of its sections.</p>')+'</div></div>';
+    :'<p class="hint">Pick a complaint first.</p>')+'</div></div>';
   sh.classList.remove("hide");
   if(document.body&&document.body.style)document.body.style.overflow="hidden";
   sh.scrollTop=0;
