@@ -146,3 +146,36 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
   hooks, console-error-free script parsing — via the full gate
   suite plus test/qa-3.10.9.js (131 checks incl. zero DOM writes
   after settling in both languages).
+
+## 3.10.10 — compact chrome (content area back)
+- Nasser: the middle content felt small because of the bottom menus,
+  the top buttons and the app logo. The step title repeated four
+  times (header, "Step 3 of 6", progress segments, step names,
+  instruction, card title).
+- Header is now one slim line (40px, 34px while scrolled): smaller
+  brand + version + tour button + compact step title ("3 of 6 ·
+  History", in the header via #hdrstep, write-on-change, cleared
+  outside case entry). Step names no longer render under the
+  progress segments; segments stay tappable with the full name in
+  aria-label/title, 16px hit height over a 5px visual bar.
+- Step instruction shows once per step ever (wardlog.stepnotes),
+  stays for that visit, never takes permanent height again.
+- Five top buttons: full names in one row at 40px at the top of a
+  step; scrolling down shrinks them to coloured pills only (26px,
+  names hidden, each keeping its colour — Smart entry violet,
+  Calcs cyan, Notes amber, Summary indigo, Full warm grey), still
+  tappable with full aria-labels and a ~44px hit area; scrolling
+  up or reaching the top restores the names. Hysteresis + one
+  class toggle write-on-change (no periodic DOM writes), smooth
+  transition, prefers-reduced-motion honoured.
+- Bottom during case entry: main nav is icons-only (44px), action
+  bar slimmer and lower. Draft autosave is real (queueDraft ->
+  SAFE.saveDraft 1.2s after input/click/change, plus pagehide), so
+  "Save now" became a small "Draft saved ✓ / مسودة محفوظة ✓"
+  indicator; tapping it still saves the case immediately.
+- Chrome heights at 402x874 (CSS-derived): top 214 -> 114px full
+  (94px mini), bottom 130 -> 106px; ~124px reclaimed for content
+  at rest, ~144px while scrolling.
+- Regression test test/compact-3.10.10.js (157 checks): scroll
+  state machine run for real with write counting, note-once,
+  geometry at 320-768px both languages, dark tokens, heights.
