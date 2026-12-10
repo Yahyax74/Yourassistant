@@ -7167,7 +7167,7 @@ function wnCard(){
 }
 window.wnRefresh=function(){try{renderToday()}catch(e){}};
 window.wlTab=function(){try{return tab||""}catch(e){return ""}};
-function renderBk(){
+function renderBk0(){
   var lb=meta.lastBackup?new Date(meta.lastBackup).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"never";
   var bkDays=meta.lastBackup?Math.floor((Date.now()-meta.lastBackup)/86400000):null;
   var bkWord,bkTag,bkCls;
@@ -7179,7 +7179,7 @@ function renderBk(){
   var nSnap=0,nTrash=0,nDraft=0;
   try{nTrash=SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length}catch(e){}
   try{nDraft=draftRows().length}catch(e){}
-  $("#v-bk").innerHTML=SETCSS+langCardHTML()+
+  $("#v-bk").innerHTML=SETCSS+((typeof langCardHTML==="function")?langCardHTML():"")+
    bkSec("Your cases",
      '<div class="card"><h2>Backup</h2>'+
        '<div class="bstat '+bkCls+'"><b>'+esc(bkWord)+'</b><span class="tag">'+esc(bkTag)+'</span></div>'+
@@ -7227,6 +7227,21 @@ function renderBk(){
    bkSec("About",
      '<div class="card"><h2>Version</h2><p class="small muted">Version <b>'+esc(window.APPV||"?")+'</b></p><button class="btn s" data-xact="wnopen" style="margin-top:10px">What\'s new</button><button class="btn s" id="updnow" onclick="wlUpdateNow()" style="margin-top:10px">Update now</button><p class="small muted" style="margin-top:6px">Your cases are kept.</p></div>');
   fillSafety();
+}
+/* Settings must never render blank: any render error is shown in-page
+   (with the language card, so the user can switch back) instead of
+   leaving an empty tab. Root cause of the 3.8.1 blank page:
+   langCardHTML() in i18n.js called bkSec(), private to this IIFE. */
+function renderBk(){
+  try{renderBk0()}
+  catch(e){
+    if(window.console&&console.error)console.error("renderBk",e);
+    var el=$("#v-bk");if(!el)return;
+    var ar=false;try{ar=(typeof uiLang==="function"&&uiLang()==="ar")}catch(x){}
+    var card="";try{card=(typeof langCardHTML==="function")?langCardHTML():""}catch(x){}
+    el.innerHTML=SETCSS+card+'<div class="card"><h2>'+(ar?"تعذّر عرض الإعدادات":"Settings could not be shown")+'</h2><p class="small muted">'+(ar?"حدث خطأ أثناء الرسم. حالاتك محفوظة. جرّب إعادة فتح التبويب أو تبديل اللغة.":"A rendering error occurred. Your cases are kept. Try reopening the tab or switching language.")+'</p><p class="small muted" dir="ltr">'+esc(String(e&&e.message||e))+'</p></div>';
+    try{if(typeof applyI18n==="function")applyI18n()}catch(x){}
+  }
 }
 document.addEventListener("toggle",function(e){
   var d=e.target;
@@ -7321,12 +7336,21 @@ function setTab(t,opt){
   ["today","add","cases","log","lib","bk"].forEach(function(n){$("#v-"+n).classList.toggle("hide",n!==t)});
   document.querySelectorAll("nav button").forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   $("#actionbar").classList.toggle("hide",t!=="add");
-  if(t==="today")renderToday();
-  if(t==="add"){syncDraftRD();renderAdd()}
-  if(t==="cases")renderCases();
-  if(t==="log")renderLog();
-  if(t==="lib"){if(true){lib.id=null;if(un.view==="topic"||un.view==="mine"||un.view==="mineEdit"){un.view="home";un.id=null}un.q="";un.more=60}renderLib();}
-  if(t==="bk")renderBk();
+  try{
+    if(t==="today")renderToday();
+    if(t==="add"){syncDraftRD();renderAdd()}
+    if(t==="cases")renderCases();
+    if(t==="log")renderLog();
+    if(t==="lib"){if(true){lib.id=null;if(un.view==="topic"||un.view==="mine"||un.view==="mineEdit"){un.view="home";un.id=null}un.q="";un.more=60}renderLib();}
+    if(t==="bk")renderBk();
+  }catch(e){
+    if(window.console&&console.error)console.error("setTab "+t,e);
+    var _el=document.getElementById("v-"+t);
+    if(_el&&!_el.innerText.trim()){
+      var _ar=false;try{_ar=(typeof uiLang==="function"&&uiLang()==="ar")}catch(x){}
+      _el.innerHTML='<div class="card"><h2>'+(_ar?"تعذّر عرض هذه الصفحة":"This page could not be shown")+'</h2><p class="small muted">'+(_ar?"حدث خطأ أثناء الرسم. بياناتك محفوظة.":"A rendering error occurred. Your data is kept.")+'</p><p class="small muted" dir="ltr">'+esc(String(e&&e.message||e))+'</p></div>';
+    }
+  }
   var y=(opt.y!==undefined)?opt.y:((opt.keepY&&tabScroll[t]!==undefined)?tabScroll[t]:0);
   try{window.scrollTo(0,y)}catch(x){}
   if(opt.keepY&&y)setTimeout(function(){try{window.scrollTo(0,y)}catch(x){}},60);
@@ -12748,6 +12772,7 @@ setTimeout(function(){try{if(!localStorage.getItem(TOURK)&&!window._hoRaw)tourSt
 try{applyI18n();i18nWatch()}catch(e){}
 /* Quick-entry bridge: qin.js runs outside this IIFE, so publish exactly
    what it needs. Getters because draft/CP2 are reassigned. */
+window.I18NAPP={renderBk:renderBk,renderToday:renderToday,renderCases:renderCases,renderLog:renderLog,renderAdd:renderAdd,toast:toast};
 window.QINAPP={get CP2(){return CP2},get draft(){return draft},
  cpHist:cpHist,cpExam:cpExam,cpRefresh:cpRefresh,cpTap:cpTap,cpChip:cpChip,
  cpq:cpq,cpAgeHid:cpAgeHid,cpAuto:cpAuto,esc:esc,toast:toast,cfm:cfm,syncDur:syncDur};
@@ -13845,7 +13870,7 @@ function qinClick(e){
 }
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.8.1";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.8.2";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
