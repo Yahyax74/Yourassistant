@@ -39,6 +39,11 @@ function extract(html) {
   const ctx = {}; vm.createContext(ctx);
   const out = {};
   for (const k of ['GROUPS', 'GUIDE', 'CPX']) out[k] = vm.runInContext('(' + literal(main, k) + ')', ctx);
+  const extra = path.join(path.dirname(htmlPath), 'cpx2.js');
+  if (fs.existsSync(extra)) {
+    const w = {}; vm.runInNewContext(fs.readFileSync(extra, 'utf8'), { window: w });
+    Object.assign(out.CPX, w.CPX2 || {});
+  }
   return out;
 }
 function snapshot(d) {
