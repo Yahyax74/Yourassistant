@@ -422,6 +422,6 @@ function langCardHTML(){
   return '<div class="sec">Language</div>'+
     '<div class="card"><h2>Interface language</h2>'+
     '<p class="small muted">Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.</p>'+
-    '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">العربية</button>'+
-    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">English</button></div></div>';
+    '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">'+(cur==="ar"?"✓ ":"")+'العربية</button>'+
+    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">'+(cur==="en"?"✓ ":"")+'English</button></div></div>';
 }
