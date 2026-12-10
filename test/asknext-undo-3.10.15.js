@@ -108,9 +108,9 @@ uiLang = () => 'en';
 ok(draftIndText('saved') === 'Draft saved ✓', 'English draft text');
 
 /* ---- version ---- */
-ok(html.includes('v3.11.0') && html.includes('APPV="3.11.0"'), 'version 3.11.0');
-ok((html.match(/\.js\?v=3\.11\.0/g) || []).length === 5, 'script fingerprints');
-ok(sw.includes('yourlog-3.11.0'), 'service worker cache');
+ok(html.includes('v3.11.1') && html.includes('APPV="3.11.1"'), 'version 3.11.1');
+ok((html.match(/\.js\?v=3\.11\.1/g) || []).length === 5, 'script fingerprints');
+ok(sw.includes('yourlog-3.11.1'), 'service worker cache');
 
 console.log(`asknext-undo-3.10.15: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

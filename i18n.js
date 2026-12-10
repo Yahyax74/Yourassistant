@@ -309,6 +309,8 @@ function uiTr(t){
   if((m=t.match(/^Step (\d+) of 6: (.+)$/)))return "الخطوة "+m[1]+" من 6: "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^(\d+) of 6 · (.+)$/)))return m[1]+" من 6 · "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^Next: (.+)$/)))return "التالي: "+(UIAR[m[1]]||m[1]);
+  if((m=t.match(/^: (.+)$/)))return ": "+(UIAR[m[1]]||m[1]);
+  if(t==="changes")return "التغييرات";
   if((m=t.match(/^Go to step (\d+): (.+)$/)))return "الذهاب إلى الخطوة "+m[1]+": "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^Backed up (\d+) days ago$/)))return "نُسخ احتياطيًا قبل "+m[1]+" يوم";
   if((m=t.match(/^(\d+) days ago$/)))return "قبل "+m[1]+" يوم";
