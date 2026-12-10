@@ -212,3 +212,25 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
 - Regression test test/compact-3.10.11.js (64 checks): header/note
   hide+return, cascade order vs c3skin, nav geometry 320-768px,
   draft state machine run for real, zero steady-state DOM writes.
+
+## 3.10.12 — action bar sits on the nav, smaller buttons
+- Nasser (screenshot, 3.10.11 scrolling): «Back next والازرار هذي
+  بعيد عن القائمة اللي بالاسفل ومفروض حجمها اصغر» — the Back /
+  Draft saved / Save case bar floated far above the bottom nav with
+  content showing in the gap, buttons big.
+- Root cause: an older layer set .actionbar bottom:94px !important
+  (sized for the old 66px nav), silently beating the plain
+  bottom:50px rule from 3.10.11, so the bar sat ~50px above the
+  38px nav. Same cascade trap as the nav labels in 3.10.11.
+- Fix: one shared var set (:root --navh:38px; --navoff:6px;
+  --actgap:7px; --acth:40px) drives nav height/offset, action-bar
+  bottom (navoff+navh+actgap+safe-area, !important, padding 0),
+  button height and content clearance (main padding-bottom =
+  navoff+navh+actgap+acth+14px+safe-area = 105px+safe), so the bar
+  can never drift from the nav again when either height changes.
+- Buttons 44px -> 40px, padding 8px 12px, font 13.5px (draft
+  indicator 11.5px); Next/Save case stays filled violet, Back clear,
+  draft indicator tappable to save the case.
+- Regression test test/compact-3.10.12.js: cascade order vs the
+  94px layer, gap 7px constant and geometry at 320-768px, content
+  clearance, no periodic writers.

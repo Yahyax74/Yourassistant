@@ -14,12 +14,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.10.11'), 'header version 3.10.11');
-ok(idx.includes('var APPV="3.10.11"'), 'APPV 3.10.10');
+ok(idx.includes('id="appver" dir="ltr">v3.10.12'), 'header version 3.10.12');
+ok(idx.includes('var APPV="3.10.12"'), 'APPV 3.10.10');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.10.11'), f2 + ' fingerprint 3.10.11');
-ok(sw.includes('yourlog-3.10.11') && sw.includes('qin.js?v=3.10.11'), 'sw 3.10.11');
-ok(idx.includes('{v:"3.10.11"'), "what's-new entry 3.10.11");
+  ok(idx.includes(f2 + '.js?v=3.10.12'), f2 + ' fingerprint 3.10.12');
+ok(sw.includes('yourlog-3.10.12') && sw.includes('qin.js?v=3.10.12'), 'sw 3.10.12');
+ok(idx.includes('{v:"3.10.12"'), "what's-new entry 3.10.12");
 
 /* ---- merged header line ---- */
 ok(idx.includes('id="hdrstep"'), 'step title slot in header line');
@@ -118,7 +118,7 @@ ok(idx.includes('document.body.classList.toggle("incase",t==="add")'),
    'incase body class on add tab');
 ok(/body\.incase nav button\{font-size:0!important;min-height:0!important;height:34px!important/.test(idx),
    'nav icons only during case entry');
-ok(/body\.incase \.actionbar\{bottom:calc\(50px/.test(idx),
+ok(/body\.incase \.actionbar\{bottom:calc\(var\(--navoff\)/.test(idx),
    'action bar sits above slimmed nav');
 ok(coachSeg.includes('draftIndText(_draftInd)') && coachSeg.includes('sv.dataset.act="save"'),
    'draft-saved indicator, tap still saves the case');
