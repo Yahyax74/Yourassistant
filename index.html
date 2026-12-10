@@ -5296,12 +5296,15 @@ function cpDdxRender(){
   var rk=cpRank(draft), st=cpStern(draft), du=cpDissUnlikely(draft), d3=draft.ddx||["","",""];
   var sig=JSON.stringify([rk.top.map(function(x){return x.k+":"+x.s+":"+x.m.length+":"+x.rank.toFixed(2)}),rk.cant.map(function(x){return x.k+":"+x.s}),rk.cantMore,st&&[st.n,st.pct,st.why],du,d3,draft.age,draft.sex,rk.all.some(function(x){return x.s>0}),JSON.stringify(draft.qa||{})]);
   if(cpSig.ddx===sig)return; cpSig.ddx=sig;
-  var h='<div class="lbl xl" style="margin-top:0">Suggested from your entries'+(rk.top.length?' ('+rk.top.length+')':'')+'</div>';
+  /* Order (Nasser): Ask next first so it is answered, then DO NOT
+     MISS in plain sight, then suggested diagnoses, then own picks. */
+  var h='', _nq=cpNextQ(draft,rk);
+  if(_nq)h+='<div class="dxnote" style="margin-top:0">Ask next: <b>'+esc(_nq.label)+'</b> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="1">Yes</button> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="2">No</button></div>';
+  if(rk.cant.length){h+='<div class="lbl xl redl">Do not miss</div>';rk.cant.forEach(function(x){h+=cpDxRow(x,true,100*Math.exp((x.rank-rk.cant[0].rank)/3))});if(rk.cantMore)h+='<div class="small muted">+'+rk.cantMore+' weaker critical matches</div>'}
+  h+='<div class="lbl xl"'+(h?'':' style="margin-top:0"')+'>Suggested from your entries'+(rk.top.length?' ('+rk.top.length+')':'')+'</div>';
   if(!rk.top.length)h+='<div class="small muted">Diagnoses appear as you tap findings.</div>';
   else{rk.top.forEach(function(x){h+=cpDxRow(x,false,100*Math.exp((x.rank-rk.top[0].rank)/3))});
     h+='<div class="row" style="margin-top:8px"><button type="button" class="btn s mini" data-cpuse="1">'+(rk.top.length===1?'Use this as my list':'Use these '+rk.top.length+' as my list')+'</button></div>'}
-  if(rk.cant.length){h+='<div class="lbl xl redl">Do not miss</div>';rk.cant.forEach(function(x){h+=cpDxRow(x,true,100*Math.exp((x.rank-rk.cant[0].rank)/3))});if(rk.cantMore)h+='<div class="small muted">+'+rk.cantMore+' weaker critical matches</div>'}
-  var _nq=cpNextQ(draft,rk);if(_nq)h+='<div class="dxnote">Ask next: <b>'+esc(_nq.label)+'</b> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="1">Yes</button> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="2">No</button></div>';
   (CP2.NOTES||[]).forEach(function(nt){if(cpEval(draft,nt.when))h+='<div class="dxnote'+(nt.ok?' ok':'')+'">'+esc(nt.text)+'</div>'});
   if(du)h+='<div class="dxnote ok">Aortic dissection is unlikely: no tearing pain, no wide mediastinum, no unequal pulses or arm BPs.</div>';
   if(st){h+='<div class="dxnote"><b>Pain pattern: '+esc(st.lab)+'</b> ('+st.n+' of 3: behind the breastbone, brought on by effort, eased by rest).'+(st.pct!==null?' About '+st.pct+'% chance of heart artery disease for this age group and sex.':' '+esc(st.why))+'</div>'}
@@ -7276,7 +7279,7 @@ function wipeAllCases(){
   toast(n>50?"All cases deleted. The newest 50 are in Settings > Recently deleted":"All cases deleted. They are in Settings > Recently deleted");
 }
 var WN=[
- {v:"3.10.14",n:["شرائح اختيار التشخيصات في المراجعة صارت تمرَّر جانبيًا في سطرين أو ثلاثة مثل خيارات الأسئلة، واختياراتك ظاهرة دائمًا فوقها بترتيبها.","بطاقات التشخيصات المقترحة و«لا تفوّت» صارت أصغر وأنحف، وبقيت كلها ظاهرة دون إخفاء."]},
+ {v:"3.10.14",n:["شرائح اختيار التشخيصات في المراجعة صارت تمرَّر جانبيًا في سطرين أو ثلاثة مثل خيارات الأسئلة، واختياراتك ظاهرة دائمًا فوقها بترتيبها.","بطاقات التشخيصات المقترحة و«لا تفوّت» صارت أصغر وأنحف، وبقيت كلها ظاهرة دون إخفاء.","«اسأل التالي» صار في بداية قسم التشخيصات، ثم «لا تفوّت»، ثم المقترحات، ثم اختيارك."]},
  {v:"3.10.13",n:["الجولة التعريفية صارت بلغة أبسط موجهة لك: ماذا تستطيع أن تفعل بكل ميزة ومتى تفيدك، بمثال قصير. المختصرة للأساسيات، والمفصّلة لكل ما هو متاح في التطبيق."]},
  {v:"3.10.13",n:["أزرار الرجوع والتالي صارت أصغر وتجلس مباشرة فوق القائمة السفلية دون فراغ بينهما، فتكبر شاشة المحتوى أكثر."]},
  {v:"3.10.11",n:["أثناء التمرير لأسفل يختفي سطر الشعار وعنوان الخطوة وسطر التعليمات مع تصغير الأزرار الخمسة إلى ألوانها فقط، وتعود كلها عند التمرير لأعلى، فتكبر شاشة المحتوى أكثر.","شريط التنقل السفلي أثناء إدخال الحالة صار صغيرًا جدًا بأيقوناته فقط دون كلمات، ومؤشر «مسودة محفوظة ✓» صار يظهر في كل الخطوات والنموذج الكامل ويعكس حالة الحفظ التلقائي فعلًا."]},
@@ -12825,8 +12828,8 @@ var TSTEPS_FULL=[
   en:"<b>Examination is just as quick.</b> Vitals, labs and imaging sit in their own coloured sections and tap the same way as history — and Smart entry reaches them all too."},
  {tab:"add",sel:"#redf",ar:"<b>علامات الخطر تنبّهك بنفسها.</b> متى دلّت إجاباتك على خطر، ظهرت هنا بالأحمر وربطتك بالتشخيصات التي لا يجوز تفويتها، حتى لا تمرّ عليك وأنت مشغول.",
   en:"<b>Red flags raise themselves.</b> When your answers point to danger, they appear here in red, linked to the diagnoses you must not miss — so busyness cannot bury them."},
- {tab:"add",sel:"#v-add .card.t-ddx,#hist",ar:"<b>تشخيصات مقترحة تشرح نفسها.</b> تراها مرتبة، ومع كل واحد ما يدعمه وما يعارضه من إجاباتك، وقسم «لا تفوّت / DO NOT MISS» ظاهر دائمًا. وإن أردت اختيار تشخيصاتك بنفسك فمرّر شرائحها جانبيًا في سطرين أو ثلاثة. واقتراح «اسأل التالي» يدلّك على السؤال الذي يفرّق أكثر بين الاحتمالات.",
-  en:"<b>Suggested diagnoses that explain themselves.</b> They are ranked for you, each with what supports and what argues against it from your answers, plus a DO NOT MISS section that always stays in view. To pick your own diagnoses, swipe their chips sideways in two or three rows. “Ask next” points to the question that separates the possibilities best."},
+ {tab:"add",sel:"#v-add .card.t-ddx,#hist",ar:"<b>تشخيصات مقترحة تشرح نفسها.</b> تراها مرتبة، ومع كل واحد ما يدعمه وما يعارضه من إجاباتك، وقسم «لا تفوّت / DO NOT MISS» ظاهر دائمًا بعده مباشرة. وإن أردت اختيار تشخيصاتك بنفسك فمرّر شرائحها جانبيًا في سطرين أو ثلاثة. وفي أعلى القسم «اسأل التالي» يدلّك على السؤال الذي يفرّق أكثر بين الاحتمالات، فتجيب عنه أولًا.",
+  en:"<b>Suggested diagnoses that explain themselves.</b> They are ranked for you, each with what supports and what argues against it from your answers, plus a DO NOT MISS section that always stays in view right after it. To pick your own diagnoses, swipe their chips sideways in two or three rows. At the top, “Ask next” points to the question that separates the possibilities best, so you answer it first."},
  {tab:"add",sel:"#v-add .card.t-ddx,#hist",ar:"<b>اقرأ واحسب واصف من نفس المكان.</b> بجانب كل تشخيص: Read لموضوع من المكتبة، وRx لوصفة موثقة أو شرح صادق إن لم توجد، وحاسبة مناسبة مثل HEART. ومتى أغلقتها عدت إلى خطوتك كما تركتها.",
   en:"<b>Read, calculate and prescribe from one place.</b> Beside each diagnosis: Read for a library topic, Rx for a documented prescription — or an honest note when there is none — and a fitting calculator such as HEART. Close it and you are back at your step."},
  {tab:"add",sel:"#plancard",ar:"<b>خطتك ونتائجك المنتظرة.</b> اختر الفحوصات والعلاج، وانقر حرف R بجانب أي طلب تنتظر نتيجته، فيتابعها التطبيق معك وتظهر في «اليوم» حتى تصل.",
