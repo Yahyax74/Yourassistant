@@ -5,7 +5,7 @@ context. This file explains the three links that hold the clinical content
 together, how the Smart plan lists were built, the rules that keep saved
 cases safe, and exactly what to do when adding a complaint, a diagnosis or
 a plan item. It is practical, not aspirational: every count below was
-checked against the code and data at version 3.11.0 (branch `v3`).
+checked against the code and data at version 3.11.2 (branch `v3`).
 
 The app is bilingual. Structural UI text switches between English and
 Arabic («سجلك» is the Arabic app name); medical content — complaint names,
@@ -18,12 +18,13 @@ are given below where the user actually sees them.
 |---|---|
 | `index.html` | The app. Complaint structures `CPX`, generic `PLAN`, `GUIDE`, `GROUPS`, `CCSPLIT`, `PLALIAS`, all rendering (`cpRank`, `cpDdxRender`, `cpPlanHTML`, `planHTML`, `plInfo`/`plMode`/`plDxPlan`), saving, summary. |
 | `cpx2.js` | Later complaint structures (`window.CPX2`, prefixes `cq122`–`cq173`, merged into `CPX` at boot) plus Read-link data (`DXM2`, `UNT2`). |
-| `planlink.js` | **Generated** Smart-plan data: `window.PLANLINK={v:1,legacy,cc,dx}` plus optional `ccSide` (below). Never edit by hand. |
-| `tools/planlink-spec.json` | Editable specification (v2): 29 families, **authored** per-complaint `core` (+ `sides` where split sides differ), `dxAdd`/`dxHide` diagnosis overrides, documented silent-position exceptions, documented safety exceptions. |
+| `planlink.js` | **Generated** Smart-plan data: `window.PLANLINK={v:1,legacy,cc,ccSide,choice,dx}`. Never edit by hand. |
+| `tools/planlink-spec.json` | Editable specification (v2): 29 families, **authored** per-complaint `core` (+ `sides` where split sides differ), `choice` exact parts for compound core labels, `dxAdd`/`dxHide` diagnosis overrides, documented silent-position exceptions, documented safety exceptions. |
 | `tools/planlink-build.js` | Pure-node builder: spec + complaint structures → `planlink.js`. `--check` validates without writing. |
 | `test/planlink.js` | Data gate for `planlink.js` against the live structures. |
-| `test/planlink-ui.js` | Behaviour gate for Smart/Old/Other, using the real plan functions extracted from `index.html`. |
+| `test/planlink-ui.js` | Behaviour gate for Smart/Old/More/Other, using the real plan functions extracted from `index.html`. |
 | `r3rx.js` | Rx safety warnings / no-card justifications (`RXWARN`, `RXJUST`), keyed `<P>_<dx id>`. |
+| `planchoice.js` | Exact-choice parser + Other free-text helpers (§5.1); loaded before the main script, stubbed in `index.html` if it fails to load. |
 | `qin.js` | Smart entry («الإدخال الذكي»): free text → suggested findings/plan items. |
 | `i18n.js` | Structural-text translation dictionary (e.g. `Smart`→«ذكي», `Old`→«قديم», `For`→«لـ»). |
 | `docs/compatibility.md` | Saved-case compatibility rules. Read it before touching content. |
@@ -106,7 +107,7 @@ Example: Shortness of breath (`cq1`) core is `ABCDE, sit up, monitor`,
 `Admit / refer by cause`, `Blood gas` — and deliberately **not**
 `Antibiotics by CURB-65`, because breathlessness alone is not pneumonia,
 and not `FBC, U&E, glucose, echo`, because that bundled label would
-teach echo for every breathless patient (it stays behind Other).
+teach echo for every breathless patient (it stays behind More).
 
 Data: `PLANLINK.cc[P] = {f:"family", core:[label, …]}` in generated
 `planlink.js`; authored in `tools/planlink-spec.json` (§3). Current
@@ -122,7 +123,7 @@ vs Leg pain on walking, Spreading skin redness vs Skin abscess, TIA vs
 Stroke). When an entry exists for the exact selectable complaint name
 the user chose, `plInfo()` prefers it over `cc[P]`; `ccSide` may exist
 without a `cc[P]` entry and still works; `legacy` (Smart/Old buttons)
-is still decided by `P`, and the Other fold is remembered per side.
+is still decided by `P`, and the More fold is remembered per side.
 Sides that need the same items share the `cc[P]` core — do not author a
 side core that merely trims shared items (Assault/Abuse both need
 injury care, documentation, STI/pregnancy follow-up and safety
@@ -132,7 +133,7 @@ planning, so they share one core).
 rows render grouped under Now/Tests/Treat/Disposition as before, but
 inside each group core rows follow the order they are declared in the
 core array, then diagnosis additions in priority order (§1.3), then
-anything else (pinned picks, expanded Other) by curated `p`. Parent
+anything else (pinned picks, expanded More) by curated `p`. Parent
 headings stay attached to their children. Old mode is unchanged (`p`
 order). The same within-section core order applies to the GUIDE-only
 generic `PLAN`. (Before this, core order was decorative: display sorted
@@ -196,7 +197,7 @@ prioritised — Now > Treat > Tests > Disposition, override `add` first
 within a group, then rows linked to fewest diagnoses (specific beats
 generic bundle), then curated `p` — and **at most 10 additions are shown**
 across the chosen diagnoses, taken round-robin so one diagnosis cannot
-starve the others. The rest stay behind **Other (n)** (and are counted
+starve the others. The rest stay behind **More (n)** (and are counted
 in `n`); an addition the user has actually picked is never capped away
 and keeps its badge. `hide` overrides suppress both an addition and a
 core badge for that diagnosis.
@@ -239,7 +240,7 @@ stale (position no longer silent).
 ## 2. Why a classification layer over the existing PL, not new items
 
 Smart plan adds **no plan items and changes no labels**. It classifies
-existing `PL`/`PLAN` rows into core / diagnosis-addition / behind-Other.
+existing `PL`/`PLAN` rows into core / diagnosis-addition / behind-More.
 This is forced by how saving works:
 
 - **Picks are saved by label text.** `draft.plan` is an array of labels;
@@ -428,7 +429,7 @@ where clinical. Do not weaken them to make a list look complete.
 
 1. **Core size 3–10 in practice** (builder/gate allow 3–12; median 5). "Very
    common for this complaint" is the bar; everything else is one tap
-   away behind Other. A core that needs to be bigger usually means the
+   away behind More. A core that needs to be bigger usually means the
    complaint structure's `PL` needs work, not a bigger core.
 2. **No antibiotic in a general complaint core** — antibiotics belong to
    a likely bacterial source, i.e. usually a diagnosis addition.
@@ -464,12 +465,12 @@ where clinical. Do not weaken them to make a list look complete.
    core and never diagnosis additions, but the Do-not band renders in
    Smart (collapsed or expanded) and Old alike, subject only to the
    pre-existing `gate`/`hid` filtering. Safety text must not hide
-   behind Other.
+   behind More.
 7. **Already-picked items are pinned.** Anything in `draft.plan` —
-   core, addition, behind-Other, free-text/custom, loose — stays
+   core, addition, behind-More, free-text/custom, loose — stays
    visible in Smart. Unpicking a diagnosis removes its badge and hides
    its *unpicked* additions; it never deletes a pick. Switching
-   Smart/Old, folding Other, or changing complaint likewise never
+   Smart/Old, folding More, or changing complaint likewise never
    touches `plan`/`pcs`/`pdone`. Display is display.
 8. Existing row machinery still applies on top of Smart visibility:
    `w` folds ("N not applicable now", `pforce` when picked anyway),
@@ -481,7 +482,7 @@ where clinical. Do not weaken them to make a list look complete.
 ## 5. UI behaviour
 
 Implemented in `index.html` (`plInfo`, `plMode`, `plModeBtns`,
-`plTitle`, `plSetMode`, `plToggleOther`, `plOtherBtn`, `plDxAdds`,
+`plTitle`, `plSetMode`, `plToggleMore`, `plMoreBtn`, `plParts`, `plDxAdds`,
 `plSmartOn`, `plDxChanged`; rendering in `cpPlanHTML` for CPX
 complaints and `planHTML` for GUIDE-only). `planlink.js` is loaded
 before the main script, version-stamped (`planlink.js?v=<APPV>`), and
@@ -492,17 +493,27 @@ listed in `sw.js` `FILES`.
   core (side core from `ccSide` when present, §1.2; declared order
   within each group; `w` rows folding only when definitely not
   applicable) + chosen-diagnosis items — core rows badged in place,
-  up to 10 prioritised additions shown, the rest behind Other —
+  up to 10 prioritised additions shown, the rest behind More —
   (badged `For <dx>` / «لـ <dx>`) + pinned picks + custom/loose picks +
   the Do-not band, grouped under the usual Now/Tests/Treat/Disposition
   headings.
-- **Other (n)** («أخرى (n)») at the bottom reveals the rest of `PL`
-  (n = hidden non-parent rows) plus the per-group free-entry buttons;
-  expanded, it becomes **Show less** («عرض أقل»). Free entry is hidden
-  while collapsed — Other is the way in.
-- **Old** is the pre-Smart plan exactly: every row, free entry, no
-  Other button. It exists so users with saved habits/cases are never
-  forced into the new view.
+- **More (n)** («المزيد (n)») at the bottom reveals the rest of `PL`
+  (n = hidden non-parent rows); expanded, it becomes **Show less**
+  («عرض أقل»). It was called Other before 3.11.2; the name changed
+  because revealing the rest is what it does.
+- **Other** («أخرى») is now only the free-text box at the bottom of
+  the Plan card, always visible in Smart (collapsed or expanded),
+  Old, GUIDE and no-`PLANLINK` states: type anything not listed
+  (up to 80 characters) and it becomes a selected plan item in your
+  exact words, shown in the summary/handover, editable (Edit) and
+  deletable (×), saved with the case/draft and kept across
+  Smart/Old switching and diagnosis pick/unpick. It reuses
+  `draft.plan` + `draft.pcs` (loose = Other group); there is no
+  separate field to drift out of sync.
+- **Old** shows every row with no More button. It exists so users
+  with saved habits/cases are never forced into the new view. Since
+  3.11.2 it still applies exact-choice specification (§5.1) — Old is
+  the full list, not a licence to record a vague bundle.
 - **`draft.pmode`** (`"smart"|"old"`, default `"smart"` in `blank()`)
   remembers the choice per case. A case saved before 3.11 has no
   `pmode`: if it already has plan picks it opens **Old** (do not hide
@@ -514,7 +525,7 @@ listed in `sw.js` `FILES`.
   with a spec entry but not in `legacy`) is Smart-only with no buttons,
   even if `pmode` says `"old"` — `plMode` forces `"smart"` for
   non-legacy. See §6.1 for the builder/test changes this requires.
-- **No `planlink.js` = old behaviour, no buttons.** Every consumer is
+- **No `planlink.js` = full list, no Smart/Old/More buttons (exact-choice specification and Other free text still work; the parser needs no data file).** Every consumer is
   behind a `typeof PLANLINK` guard (`plInfo()` returns `null`); a
   missing/failed data file (e.g. preview mirrors) degrades to the exact
   pre-Smart plan. `Other` complaint likewise gets no buttons.
@@ -533,6 +544,87 @@ listed in `sw.js` `FILES`.
   (`plDxChanged`, 250 ms). Structural strings go through `i18n.js`;
   diagnosis names and plan labels are medical content and are not
   translated.
+
+### 5.1 Exact choices: no ambiguous plan bundle is newly selectable (3.11.2)
+
+Nasser's rule: a case read later, after forgetting it, must never leave
+the reader wondering what was actually done. A plan label that joins
+alternatives or several distinct actions with `or` / `/` / `and` / `+` /
+commas / semicolons — `ECG / SpO2`, `Admit / refer`,
+`Blood gas (VBG/ABG)`, `Sepsis screen + lactate + cultures`, `FBC/U&E`,
+long paragraph labels — is therefore **never newly selectable as a
+whole**, in Smart core, diagnosis additions, More, Old, GUIDE generic
+`PLAN`, or Smart-entry suggestions.
+
+How it works:
+
+- The compound parent label stays in `PL`/`PLAN` unchanged (ids and
+  labels frozen) and is rendered as a heading/context with the prompt
+  "Tap exactly what you did:" («حدّد ما فعلته بالضبط:»). Under it, each
+  exact part is its own chip with its own R (awaited-result) button.
+  Only the part text is saved (`draft.plan`, with `draft.pcs[part]` =
+  the parent row's group, so summary grouping is unchanged), and only
+  the part appears in the summary/handover — e.g. `Oral fluids` or
+  `IV fluids`, never `Oral or IV fluids`.
+- **Smart core parts are curated**, not parsed: `choice.split` in
+  `tools/planlink-spec.json` covers 493 of the 889 unique core/ccSide/
+  GUIDE-core labels with 1,675 exact parts (shared verb/object/
+  condition distributed to each part); `choice.single` lists the other
+  396 core labels kept as one item (below). The builder fails unless
+  every core label is covered exactly once. Generated data:
+  `PLANLINK.choice`.
+- **Everything else** (diagnosis additions, More, Old, generic `PLAN`)
+  uses the parser in `planchoice.js` (`plPartsParse`, wrapped by
+  `plParts` which prefers curated `PLANLINK.choice`): semicolon
+  clauses, colon context, comma segments, then `and`/`+` conjuncts and
+  `or`/`/` alternatives, distributing shared verbs, modalities
+  (`X-ray elbow/wrist/hand` → each site), suffix nouns
+  (`Urology or oncology referral` → each referral), conditions and
+  for/by tails. Inventory at 3.11.2: 4,558 unique actionable labels
+  (4,538 complaint `PL` + 34 generic `PLAN`, overlapping); the parser
+  splits 3,438 and leaves 1,120 single (321 by an explicit
+  single-justification rule, the rest with no compound separator).
+  Diagnosis-addition cap still counts parent additions (max 10);
+  parts inside a shown parent are all available and do not consume
+  extra slots. A picked part pins its parent group visible in Smart
+  even if the diagnosis is unpicked or More is folded.
+- **Kept single, with justification** (ticking means the whole stated
+  thing; punctuation is not a choice): safety-net symptom lists
+  (return triggers for one advice item); referral/admission/discharge
+  criteria and conditional triggers (`Blood gas if severe, hypoxic,
+  COPD or not responding`); standard named panels/procedures (`U&E`,
+  `Group & crossmatch`, `Kidney function & electrolytes`,
+  `Lying and standing BP`, `V/Q scan`); examination-scope lists
+  ticked only when every listed site was examined (`Pulses, sensation,
+  joints`); population/qualifier commas (`Pregnancy test, women`);
+  dose/unit slashes and titration orders (`mg/kg`, `80 units/kg
+  bolus, then 18 units/kg/h`); prohibition rows (never selectable,
+  never split into orders). Lab lists are **not** kept as panels:
+  `FBC, U&E, glucose, lipids` splits per test, because a later reader
+  must know which tests were done.
+- **Old cases are never rewritten.** A case/draft that already picked
+  a compound parent keeps that exact label, shown pinned as
+  "Previously selected — tap to remove" («مختار سابقًا — اضغط
+  للإزالة»); tapping removes it, nothing auto-converts it to one or
+  all parts (that would fabricate what was done), and its saved
+  summary snapshot (`snap`) is untouched until the user re-saves.
+  New picks can only be exact parts, a justified single, or Other
+  free text.
+- **Note alternatives (`ALTMAP`)** (dashed options inside a note, e.g.
+  antibiotic choice) now store the exact chosen string (legacy numeric
+  index still read) and appear in the summary in parentheses after
+  the picked item/part, once. Before 3.11.2 the choice was lost in
+  the summary.
+- **Smart entry** suggests exact parts, not compound parents: a text
+  mention matching one part suggests that part; an unmatched compound
+  mention suggests its parts unchecked for the user to choose.
+  Confirming goes through `cpPlanTap(part, parent, group)`.
+- Adding a complaint/diagnosis/plan label (§6) must keep this true:
+  a new core label needs a `choice.split` or `choice.single` entry
+  (builder enforces coverage); a new non-core compound label must
+  parse into stand-alone parts or gain a curated entry — check it
+  with `test/plan-choice-3.11.2.js`, which asserts zero compound
+  parent is rendered selectable in Smart/More/Old/GUIDE.
 
 ## 6. How to extend
 
@@ -558,7 +650,9 @@ built to the same standard as existing ones — no patchwork. Steps:
    from its `PL` labels verbatim — there is no scorer to propose one.
    Add `sides` only where split sides genuinely differ. Apply §4: no
    antibiotic/CT/antithrombotic in core without a reasoned entry in
-   the matching exception list.
+   the matching exception list. Add a `choice.split` (exact parts) or
+   `choice.single` (justified single, §5.1) entry for every new core
+   label — the builder fails without one.
 3. **Do not add it to `legacy`.** The new complaint is Smart-only, no
    Smart/Old buttons. ⚠️ Current tooling assumes the 3.11.0 world: the
    builder hard-fails unless there are exactly 173 structures + 5
@@ -614,8 +708,8 @@ Never edit a label in place. Per `docs/compatibility.md` rule 3:
    sides at boot; key it by the compound/parent name as existing
    entries do.
 3. **Update the spec in the same change**: any `core`/`sides`,
-   `dxAdd`/`dxHide` or exception text naming the old label must name the
-   new one, then rebuild `planlink.js`. This is the one place the
+   `dxAdd`/`dxHide`, `choice` or exception text naming the old label
+   must name the new one, then rebuild `planlink.js`. This is the one place the
    classification layer can silently rot — the builder/test turn a
    forgotten update into a loud failure (missing label), which is the
    point. Do not "fix" that failure by reverting the label change.
@@ -665,12 +759,12 @@ What the two planlink gates prove:
   it is a debt count, not a coverage claim.
 - **`test/planlink-ui.js`** (183 checks): extracts the real
   plan functions from `index.html` and drives them on a DOM-free
-  harness — Smart default (core + proh + `Other (n)`, rest hidden, R
-  buttons kept), Other expand/fold with free entry, Old shows all,
+  harness — Smart default (core + proh + `More (n)`, rest hidden, R
+  buttons kept), More expand/fold, Other free entry always visible, Old shows all,
   picks pinned and surviving mode switches, diagnosis pick badges core
   rows in place and adds badged rows (including dragging a parent
   heading in for a child, heading before child) and unpicking keeps
-  picks, additions capped at 10 by priority with the overflow in Other
+  picks, additions capped at 10 by priority with the overflow in More
   and a picked addition never capped, declared core order respected
   within group/section in Smart (Old keeps `p` order), `ccSide`
   preferred over `cc[P]` (including side-only data, legacy buttons

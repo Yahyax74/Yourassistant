@@ -30,8 +30,11 @@ var UIAR={
 "My part":"دوري","Status":"الحالة","Open":"مفتوحة","Closed":"مغلقة",
 "Plan and follow-up...":"الخطة والمتابعة...","Add a score from a calculator":"إضافة نتيجة من حاسبة",
 "Smart entry":"الإدخال الذكي","Smart":"ذكي","Old":"قديم","For":"لـ",
-"Smart starts with a short list for this complaint; a chosen diagnosis marks its items in that list and adds up to 10 more. Items that stop fitting your answers fold away, and Other shows the rest.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى؛ والتشخيص المختار يميّز بنوده فيها ويضيف حتى 10 بنود أخرى. والبنود التي لم تعد تناسب إجاباتك تُطوى، و«أخرى» يعرض الباقي.",
-"Smart starts with a short list for this complaint. Other shows the rest.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى. و«أخرى» يعرض الباقي.","✎ Smart entry":"✎ الإدخال الذكي","Full":"الكامل",
+"Smart starts with a short list for this complaint; a chosen diagnosis marks its items in that list and adds up to 10 more. Items that stop fitting your answers fold away, and More shows the rest. Compound items ask you to tap exactly what you did.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى؛ والتشخيص المختار يميّز بنوده فيها ويضيف حتى 10 بنود أخرى. والبنود التي لم تعد تناسب إجاباتك تُطوى، و«المزيد» يعرض الباقي. والبنود المركّبة تطلب منك تحديد ما فعلته بالضبط.",
+"Smart starts with a short list for this complaint. More shows the rest. Compound items ask you to tap exactly what you did.":"«ذكي» يبدأ بقائمة قصيرة لهذه الشكوى. و«المزيد» يعرض الباقي. والبنود المركّبة تطلب منك تحديد ما فعلته بالضبط.",
+"Tap exactly what you did:":"حدّد ما فعلته بالضبط:",
+"Previously selected — tap to remove":"مختار سابقًا — اضغط للإزالة",
+"+ Other":"+ أخرى","More":"المزيد","✎ Smart entry":"✎ الإدخال الذكي","Full":"الكامل",
 "history + exam + plan in one sentence":"التاريخ والفحص والخطة في جملة واحدة",
 "Past history":"التاريخ السابق",
 "Red flags — follow confirmed findings":"علامات الخطر — تتبع البنود المؤكدة",
@@ -305,7 +308,7 @@ var UIAR={
 function uiTr(t){
   if(UIAR[t])return UIAR[t];
   var m;
-  if((m=t.match(/^Other \((\d+)\)$/)))return "أخرى ("+m[1]+")";
+  if((m=t.match(/^More \((\d+)\)$/)))return "المزيد ("+m[1]+")";
   if((m=t.match(/^Step (\d+) of 6: (.+)$/)))return "الخطوة "+m[1]+" من 6: "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^(\d+) of 6 · (.+)$/)))return m[1]+" من 6 · "+(UIAR[m[2]]||m[2]);
   if((m=t.match(/^Next: (.+)$/)))return "التالي: "+(UIAR[m[1]]||m[1]);
@@ -439,7 +442,7 @@ function applyI18nInner(){
     if(p.closest&&p.closest("#brandname,.sumtext,.tbub,#tour,.ddxrow,.libbody,.unbody,.rxbody"))return;
     /* Medical finding chips are never translated, but structural chips
        (Coach / Full form mode switch) are UI chrome and must switch. */
-    if(p.closest&&p.closest(".chip")&&!p.closest('[data-xact="setmode"]'))return;
+    if(p.closest&&p.closest(".chip")&&!p.closest('[data-xact="setmode"]')&&!p.closest("[data-oth]"))return;
     var st=i18nStore(node),t=node.nodeValue;
     if(!ar){
       if(st.ar&&t===st.ar&&st.orig!=null&&t!==st.orig)node.nodeValue=st.orig;
@@ -460,7 +463,7 @@ function applyI18nInner(){
   });
   document.querySelectorAll("[aria-label],[title]").forEach(function(el){
     if(el.closest&&el.closest("#brandname,.sumtext,.ddxrow,.libbody"))return;
-    if(el.closest&&el.closest(".chip")&&!el.closest('[data-xact="setmode"]'))return;
+    if(el.closest&&el.closest(".chip")&&!el.closest('[data-xact="setmode"]')&&!el.closest("[data-oth]"))return;
     ["aria-label","title"].forEach(function(a){
       i18nAttr(el,a,ar,function(){return el.getAttribute&&el.getAttribute(a)},
         function(v){if(el.getAttribute(a)!==v)el.setAttribute(a,v)});

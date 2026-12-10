@@ -1231,7 +1231,7 @@ var PLANKW=[["ecg","ecg|ekg|تخطيط قلب|تخطيط|رسم قلب"],["tropo
 ["blood gas","blood gas|غازات دم"],["lactate","lactate|لاكتات"],["ketones","ketones|كيتون"],
 ["steroid","steroid|كورتيزون"],["nebuliser","nebuliser|nebulizer|جلسه بخار"],["insulin","insulin|انسولين"],
 ["anticoagulant","anticoagulant|مميع"],["thrombolysis","thrombolysis|مذيب جلطه"],["surgery","surgery|عمليه جراحيه"]];
-function parsePlan(text,PL){
+function parsePlan(text,PL,partsFn){
   if(!PL||!PL.length)return[];
   var t=" "+canonAr(text)+" ", out=[];
   PL.forEach(function(p){
@@ -1248,11 +1248,26 @@ function parsePlan(text,PL){
       var ct2=toks(text), inter=lt.filter(function(w){return ct2.indexOf(w)>-1});
       if(lt.length>=2&&inter.length>=2&&inter.length>=Math.ceil(lt.length*0.6))hit=inter.join(" ");
     }
-    if(hit)out.push({label:p.l,group:p.g,term:hit});
+    if(hit){
+      var parts=null;
+      try{parts=partsFn?partsFn(p.l):null}catch(e){}
+      if(parts&&parts.length>1){
+        var matched=parts.filter(function(part){
+          var np=norm(part);
+          return PLANKW.some(function(kw){return np.indexOf(kw[0])>-1&&kw[1].split("|").some(function(term){var ct=canonAr(term);return ct&&t.indexOf(" "+ct+" ")>-1})})
+            ||toks(part).filter(function(w){return w.length>3}).some(function(w){return toks(text).indexOf(w)>-1});
+        });
+        (matched.length?matched:parts).forEach(function(part){
+          out.push({label:part,parent:p.l,group:p.g,term:hit});
+        });
+      }else out.push({label:p.l,group:p.g,term:hit});
+    }
   });
-  out=out.filter(function(o){return o.label.length<=70});
-  out.sort(function(a,b){return a.label.length-b.label.length});
-  return out.slice(0,6);
+  out=out.filter(function(o){return o.label.length<=90});
+  var seen={},dedup=[];
+  out.forEach(function(o){var k=o.label+"|"+(o.parent||"");if(!seen[k]){seen[k]=1;dedup.push(o)}});
+  dedup.sort(function(a,b){return a.label.length-b.label.length});
+  return dedup.slice(0,8);
 }
 /* Explicit numbers for numeric fields that exist in this complaint
    (pain score, temperature, SpO2, glucose, Hb, electrolytes...). */
@@ -1405,7 +1420,7 @@ function qinSugHTML(){
     r.plan.forEach(function(pl,i){
       var already=(A().draft.plan||[]).indexOf(pl.label)>-1;
       h+='<label class="qinsugrow"><input type="checkbox" data-qinplan="'+i+'"'+(FREE.planKeep[pl.label]&&!already?" checked":"")+(already?" disabled":"")+'>'+
-        '<span class="pill">Plan</span> <b>'+escQ(pl.label)+'</b> <small class="muted">'+escQ(pl.group||"")+' · “'+escQ(pl.term)+'”'+(already?" · already in plan":"")+'</small></label>';
+        '<span class="pill">Plan</span> <b>'+escQ(pl.label)+'</b> <small class="muted">'+escQ(pl.group||"")+(pl.parent?' · '+escQ(pl.parent):"")+' · “'+escQ(pl.term)+'”'+(already?" · already in plan":"")+'</small></label>';
     });
   }
   if(r.nums&&r.nums.length){
@@ -1463,14 +1478,20 @@ function qinSuggest(){
   }
   FREE.res.suggestions.sort(function(a,b){
     return (QINSEC[qinSection(a.x)]-QINSEC[qinSection(b.x)])||b.score-a.score});
-  FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[]);
+  FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[],A().plParts);
   if(short){
     var planHave={};FREE.res.plan.forEach(function(pl){planHave[pl.label]=1});
     search((A().CP2.PL||[]).filter(function(pl){return pl.lt!=="proh"&&!pl.hid&&!pl.pt})
         .map(function(pl){return{label:pl.l,group:pl.g}}),FREE.text)
-      .filter(function(pl){return !planHave[pl.label]&&pl.label.length<=70})
+      .filter(function(pl){return !planHave[pl.label]&&pl.label.length<=90})
       .slice(0,4).forEach(function(pl){
-        FREE.res.plan.push({label:pl.label,group:pl.group,term:FREE.text.trim()});});
+        var parts=null;try{parts=A().plParts?A().plParts(pl.label):null}catch(e){}
+        if(parts&&parts.length>1){
+          parts.forEach(function(part){
+            if(!planHave[part])FREE.res.plan.push({label:part,parent:pl.label,group:pl.group,term:FREE.text.trim()});
+          });
+        }else FREE.res.plan.push({label:pl.label,group:pl.group,term:FREE.text.trim()});
+      });
   }
   FREE.res.nums=parseNums(FREE.text,A().CP2.NUM||[]);
   FREE.res.flags=qinFlags(FREE.res.suggestions,FREE.text);
@@ -1505,7 +1526,7 @@ function qinApply(){
   });
   (FREE.res.plan||[]).forEach(function(pl,i){
     var cb=document.querySelector('[data-qinplan="'+i+'"]');
-    if(cb&&cb.checked&&!cb.disabled&&(A().draft.plan||[]).indexOf(pl.label)<0&&typeof A().cpPlanTap==="function"){A().cpPlanTap(pl.label);n++}
+    if(cb&&cb.checked&&!cb.disabled&&(A().draft.plan||[]).indexOf(pl.label)<0&&typeof A().cpPlanTap==="function"){A().cpPlanTap(pl.label,pl.parent||null,pl.group||null);n++}
   });
   (FREE.res.nums||[]).forEach(function(nm,i){
     var cb=document.querySelector('[data-qinnum="'+i+'"]');

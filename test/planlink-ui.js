@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Smart plan UI (3.11.0): Smart/Old/Other display over the existing
+/* Smart plan UI (3.11.2): Smart/Old/More/Other display over the existing
  * PL/PLAN rows, driven by PLANLINK data (planlink.js, built separately).
  * Extracts the real plan functions from index.html and runs them on a
  * light DOM-free harness with fake PLANLINK data; if the real
@@ -16,14 +16,14 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.11.1"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.11.1"', 'APPV 3.11.1');
-has(html, 'id="appver" dir="ltr">v3.11.1<', 'header version 3.11.1');
-for (const f of ['cpx2', 'r3rx', 'planlink', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.11.1', f + ' fingerprint 3.11.1');
-has(sw, 'yourlog-3.11.1', 'sw cache 3.11.1');
-has(sw, '"planlink.js?v=3.11.1"', 'sw FILES includes planlink.js');
-has(html, '{v:"3.11.1",', "what's-new entry 3.11.1");
+has(html, '<script src="planlink.js?v=3.11.2"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.11.2"', 'APPV 3.11.2');
+has(html, 'id="appver" dir="ltr">v3.11.2<', 'header version 3.11.2');
+for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
+  has(html, f + '.js?v=3.11.2', f + ' fingerprint 3.11.2');
+has(sw, 'yourlog-3.11.2', 'sw cache 3.11.2');
+has(sw, '"planlink.js?v=3.11.2"', 'sw FILES includes planlink.js');
+has(html, '{v:"3.11.2",', "what's-new entry 3.11.2");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');
 has(i18nSrc, '"For":"لـ"', 'i18n For');
@@ -42,7 +42,9 @@ hasnt(html, 'Smart shows the usual orders', 'no overclaiming smart hint');
   ok(ctx.__uiTr('Smart') === 'ذكي', 'uiTr Smart -> ذكي');
   ok(ctx.__uiTr('Old') === 'قديم', 'uiTr Old -> قديم');
   ok(ctx.__uiTr('For') === 'لـ', 'uiTr For -> لـ');
-  ok(ctx.__uiTr('Other (7)') === 'أخرى (7)', 'uiTr Other (7) -> أخرى (7)');
+  ok(ctx.__uiTr('More (7)') === 'المزيد (7)', 'uiTr More (7) -> المزيد (7)');
+  ok(ctx.__uiTr('Other') === 'أخرى', 'uiTr Other -> أخرى');
+  ok(ctx.__uiTr('Tap exactly what you did:') === 'حدّد ما فعلته بالضبط:', 'uiTr exact-choice prompt');
   ok(ctx.__uiTr('Show less') === 'عرض أقل', 'uiTr Show less');
 }
 
@@ -58,10 +60,11 @@ function extractFn(name) {
   return null;
 }
 const FN = ['blank', 'sec', 'othBtn', 'orow', 'flatPlan', 'plInfo', 'plMode',
-  'plModeBtns', 'plTitle', 'plSetMode', 'plToggleOther', 'plOtherBtn',
-  'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged', 'plRowHTML', 'cpPlanHTML',
-  'planHTML', 'cpDdxPick'];
-const src = FN.map(n => { const s = extractFn(n); ok(!!s, 'extract ' + n); return s || ''; }).join('\n');
+  'plModeBtns', 'plTitle', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
+  'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged',
+  'plRowHTML', 'cpPlanHTML', 'planHTML', 'cpDdxPick'];
+const VARS = fs.readFileSync(path.join(root, 'planchoice.js'), 'utf8');
+const src = VARS + '\n' + FN.map(n => { const s = extractFn(n); ok(!!s, 'extract ' + n); return s || ''; }).join('\n');
 
 const PLAN = [['Labs', ['CBC', 'LFT', 'Troponin']],
   ['Treatment', ['IV fluids', 'Antibiotics']],
@@ -127,7 +130,7 @@ function makeCtx(opts) {
   ok(c.blank().pmode === 'smart', 'blank() pmode smart');
 }
 
-/* 1) Smart is the default: core + proh + Other (n), rest hidden */
+/* 1) Smart is the default: core + proh + More (n), rest hidden, Other free text always visible */
 {
   const c = makeCtx(); const h = c.cpPlanHTML();
   has(h, 'data-plmode="smart"', 'Smart button shown');
@@ -137,19 +140,25 @@ function makeCtx(opts) {
     has(h, l, 'smart shows ' + l);
   for (const l of ['Antibiotic', 'CTPA', 'Rare thing', 'Child A'])
     hasnt(h, 'data-cpl="' + l + '"', 'smart hides ' + l);
-  has(h, 'Other (7)', 'Other button with remaining count');
-  hasnt(h, 'data-oth="plan:', 'no free-entry button while collapsed');
+  has(h, 'More (7)', 'More button with remaining count');
+  has(h, 'data-plmore="1"', 'More button data hook');
+  hasnt(h, 'data-cpl="ABCDE, monitor, IV access"', 'compound core parent is not selectable whole');
+  has(h, 'data-cpl="ABCDE"', 'exact part ABCDE selectable');
+  has(h, 'data-cpl="Monitor"', 'exact part Monitor selectable');
+  has(h, 'Tap exactly what you did:', 'exact-choice prompt shown');
+  has(h, 'data-oth="plan:Other"', 'Other free-entry always visible while collapsed');
   has(h, 'data-plres="CXR"', 'R button kept on smart rows');
 }
 
-/* 2) Other reveals the rest + free entry; Show less folds back */
+/* 2) More reveals the rest; Show less folds back */
 {
   const c = makeCtx(); c.cpPlanHTML();
   c.plToggleOther();
-  has(c.__plan, 'data-cpl="Antibiotic"', 'Other reveals Antibiotic');
-  has(c.__plan, 'data-cpl="Rare thing"', 'Other reveals Rare thing');
-  has(c.__plan, 'data-oth="plan:Tests"', 'Other reveals free entry');
-  has(c.__plan, 'Show less', 'expanded Other becomes Show less');
+  has(c.__plan, 'data-cpl="Antibiotic"', 'More reveals Antibiotic');
+  has(c.__plan, 'data-cpl="Rare thing"', 'More reveals Rare thing');
+  has(c.__plan, 'data-oth="plan:Other"', 'Other free entry still visible expanded');
+  hasnt(c.__plan, 'data-oth="plan:Tests"', 'no per-group free entry duplicate');
+  has(c.__plan, 'Show less', 'expanded More becomes Show less');
   c.plToggleOther();
   hasnt(c.__plan, 'data-cpl="Antibiotic"', 'Show less folds back');
 }
@@ -163,8 +172,8 @@ function makeCtx(opts) {
   ok(c.draft.pmode === 'old', 'pmode remembered as old');
   for (const l of ['Antibiotic', 'CTPA', 'Child B', 'Rare thing'])
     has(c.__plan, 'data-cpl="' + l + '"', 'Old shows ' + l);
-  hasnt(c.__plan, 'data-plother', 'no Other button in Old');
-  has(c.__plan, 'data-oth="plan:Tests"', 'Old keeps free entry');
+  hasnt(c.__plan, 'data-plmore', 'no More button in Old');
+  has(c.__plan, 'data-oth="plan:Other"', 'Old keeps Other free entry');
   has(c.__plan, 'class="plmb on" data-plmode="old"', 'Old button on');
   c.plSetMode('smart');
   ok(c.draft.plan.join() === 'Rare thing', 'picks survive mode switching');
@@ -219,7 +228,8 @@ function makeCtx(opts) {
   ok(c.plInfo() === null, 'plInfo null without PLANLINK');
   const h = c.cpPlanHTML();
   hasnt(h, 'data-plmode', 'no Smart/Old buttons without PLANLINK');
-  hasnt(h, 'data-plother', 'no Other button without PLANLINK');
+  hasnt(h, 'data-plmore', 'no More button without PLANLINK');
+  has(h, 'data-oth="plan:Other"', 'Other free entry without PLANLINK');
   for (const l of ['Antibiotic', 'CTPA', 'Rare thing', 'Child B'])
     has(h, 'data-cpl="' + l + '"', 'old plan shows ' + l);
   const g = makeCtx({ noPlanlink: true, draft: { cc: 'RTA' } });
@@ -235,7 +245,7 @@ function makeCtx(opts) {
   hasnt(h, 'data-plmode', 'future complaint has no Smart/Old buttons');
   has(h, 'data-cpl="CXR"', 'future complaint smart core shown');
   hasnt(h, 'data-cpl="Antibiotic"', 'future complaint stays Smart despite pmode old');
-  has(h, 'data-plother', 'future complaint still gets Other');
+  has(h, 'data-plmore', 'future complaint still gets More');
 }
 
 /* 9) case saved before pmode existed: plan -> Old, empty -> Smart */
@@ -248,7 +258,7 @@ function makeCtx(opts) {
   ok(e.plMode(e.plInfo()) === 'smart', 'old case without plan opens Smart');
 }
 
-/* 10) GUIDE-only complaint: core from general PLAN, Other for the rest */
+/* 10) GUIDE-only complaint: core from general PLAN, More for the rest */
 {
   const c = makeCtx({ draft: { cc: 'RTA' } });
   const h = c.planHTML();
@@ -256,13 +266,13 @@ function makeCtx(opts) {
   for (const l of ['CBC', 'IV fluids', 'Admit']) has(h, 'data-pl="' + l + '"', 'GUIDE smart core ' + l);
   for (const l of ['LFT', 'Troponin', 'Antibiotics', 'Discharge'])
     hasnt(h, 'data-pl="' + l + '"', 'GUIDE smart hides ' + l);
-  has(h, 'Other (4)', 'GUIDE Other count');
+  has(h, 'More (4)', 'GUIDE More count');
   c.plToggleOther();
-  has(c.__plan, 'data-pl="LFT"', 'GUIDE Other reveals LFT');
-  has(c.__plan, 'data-oth="plan:Labs"', 'GUIDE Other reveals free entry');
+  has(c.__plan, 'data-pl="LFT"', 'GUIDE More reveals LFT');
+  has(c.__plan, 'data-oth="plan:Other"', 'GUIDE Other free entry visible');
   c.plSetMode('old');
   has(c.__plan, 'data-pl="Discharge"', 'GUIDE Old shows everything');
-  hasnt(c.__plan, 'data-plother', 'GUIDE Old has no Other button');
+  hasnt(c.__plan, 'data-plmore', 'GUIDE Old has no More button');
 }
 
 /* 11) Other complaint: no buttons, as today */
@@ -270,7 +280,8 @@ function makeCtx(opts) {
   const c = makeCtx({ draft: { cc: 'Other' } });
   const h = c.planHTML();
   hasnt(h, 'data-plmode', 'Other complaint has no buttons');
-  hasnt(h, 'data-plother', 'Other complaint has no Other button');
+  hasnt(h, 'data-plmore', 'Other complaint has no More button');
+  has(h, 'data-oth="plan:Other"', 'Other complaint still gets Other free entry');
   has(h, 'data-pl="LFT"', 'Other complaint shows full PLAN');
 }
 
@@ -309,20 +320,20 @@ function makeCtx(opts) {
   const c = makeCtx(opts); const h = c.cpPlanHTML();
   has(h, 'For</span> Big dx', 'core row badged for Big dx');
   for (let i = 1; i <= 10; i++) has(h, 'data-cpl="Treat ' + i + '"', 'capped-in Treat ' + i);
-  hasnt(h, 'data-cpl="Generic test"', 'generic Tests addition capped to Other');
-  hasnt(h, 'data-cpl="Specific test"', '11th+ addition capped to Other');
-  has(h, 'Other (2)', 'capped additions counted in Other');
+  hasnt(h, 'data-cpl="Generic test"', 'generic Tests addition capped to More');
+  hasnt(h, 'data-cpl="Specific test"', '11th+ addition capped to More');
+  has(h, 'More (2)', 'capped additions counted in More');
   ok(h.indexOf('data-cpl="Treat 2"') < h.indexOf('data-cpl="Treat 1"'),
     'specific addition ordered before generic one in same group');
   c.plToggleOther();
-  has(c.__plan, 'data-cpl="Generic test"', 'capped addition reachable via Other');
+  has(c.__plan, 'data-cpl="Generic test"', 'capped addition reachable via More');
   const picked = makeCtx(Object.assign({}, opts,
     { draft: { ddx: ['Big dx', '', ''], plan: ['Generic test'], pcs: { 'Generic test': 'Tests' } } }));
   const ph = picked.cpPlanHTML();
   has(ph, 'data-cpl="Generic test"', 'picked addition shown despite cap');
   ok(ph.includes('Generic test') && ph.includes('For</span> Big dx'),
     'picked capped addition keeps its badge');
-  has(ph, 'Other (1)', 'only the unpicked capped addition stays in Other');
+  has(ph, 'More (1)', 'only the unpicked capped addition stays in More');
 }
 
 /* 14) ccSide preferred over cc[P] for the chosen side; legacy unchanged */
@@ -360,7 +371,7 @@ function makeCtx(opts) {
   has(h, 'data-cpl="CXR"', 'core sibling row shown in Smart');
   hasnt(h, 'data-cpl="Child A"', 'core parent does not expand to Child A in Smart');
   hasnt(h, 'data-cpl="Child B"', 'core parent does not expand to Child B in Smart');
-  has(h, 'Other (9)', 'unexpanded children counted behind Other');
+  has(h, 'More (9)', 'unexpanded children counted behind More');
   c.plSetMode('old');
   has(c.__plan, 'data-cpl="Child A"', 'Old shows Child A (unchanged full list)');
   has(c.__plan, 'data-cpl="Child B"', 'Old shows Child B (unchanged full list)');
