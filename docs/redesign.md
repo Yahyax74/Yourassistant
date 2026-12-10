@@ -253,3 +253,7 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
   Typical card ~110px -> ~81px. Red cant-miss border/pill kept.
 - Regression test test/ddx-scroll-3.10.14.js (33 checks) +
   strip-fade extended.
+- Ask next moved to the top of DDx (Nasser: it was buried under
+  DO NOT MISS): order is now Ask next, DO NOT MISS in plain sight,
+  suggested diagnoses, then own picks. Yes/No still updates DDx
+  and the next question as before.

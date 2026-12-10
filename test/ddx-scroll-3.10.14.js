@@ -41,6 +41,12 @@ ok(html.includes('if(_ndx&&_dxSl!==null){_ndx._selShown=1;_ndx.scrollLeft=_dxSl;
 /* safety: suggested + DO NOT MISS cards are never in a sideways strip */
 const ddx = html.slice(html.indexOf('function cpDdxRender()'), html.indexOf('function cpDdxPick'));
 ok(ddx.includes("h+='<div class=\"lbl xl redl\">Do not miss</div>'"), 'DO NOT MISS section present');
+ok(ddx.indexOf('Ask next:') > -1 && ddx.indexOf('Ask next:') < ddx.indexOf('Do not miss'),
+   'Ask next is first in DDx, before DO NOT MISS');
+ok(ddx.indexOf('Do not miss') < ddx.indexOf('Suggested from your entries'),
+   'DO NOT MISS right after Ask next, before suggested');
+ok(ddx.indexOf('Suggested from your entries') < ddx.indexOf('Or pick your own'),
+   'suggested before own picks');
 ok(ddx.indexOf('Do not miss') < ddx.indexOf('blk dxpick'),
    'DO NOT MISS cards render before (outside) the pick strip');
 ok(!/\.dxr\{[^}]*overflow/.test(html), 'diagnosis cards have no overflow hiding');
