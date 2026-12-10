@@ -52,7 +52,7 @@ var UIAR={
 "Choose a tour":"اختر الجولة","Skip":"تخطي","Back":"رجوع","Next":"التالي","Finish":"إنهاء","Close":"إغلاق",
 "Complaint":"الشكوى","Final":"النهائي","Calcs":"الحاسبات",
 "Full form":"النموذج الكامل","Switch to Coach":"التبديل إلى الموجّه","Coach":"الموجّه",
-"Save now":"احفظ الآن","Draft saved ✓":"مسودة محفوظة ✓","Draft autosaved — tap to save the case now":"المسودة محفوظة تلقائيًا — انقر لحفظ الحالة الآن","Loading...":"جارٍ التحميل...","This page needs JavaScript enabled.":"هذه الصفحة تحتاج تفعيل JavaScript.",
+"Save now":"احفظ الآن","Draft saved ✓":"مسودة محفوظة ✓","Saving draft…":"جارٍ حفظ المسودة…","Draft not saved":"المسودة غير محفوظة","Draft autosaved — tap to save the case now":"المسودة محفوظة تلقائيًا — انقر لحفظ الحالة الآن","Loading...":"جارٍ التحميل...","This page needs JavaScript enabled.":"هذه الصفحة تحتاج تفعيل JavaScript.",
 "Who is the patient? Use a bed number or your own code only.":"من المريض؟ استخدم رقم السرير أو رمزك الخاص فقط.","What brought the patient in? Pick the main complaint and how long.":"ما الذي أحضر المريض؟ اختر الشكوى الرئيسية ومدتها.","Ask what the prompts suggest. Tap present, absent or skip.":"اسأل ما تقترحه الإرشادات. اضغط: موجود، غائب، أو تخطَّ.",
 "Vitals and examination. 1 tap present, 2 taps absent.":"العلامات الحيوية والفحص. ضغطة: موجود، ضغطتان: غائب.","Check the red flags, read the summary, and pick your differential.":"راجع علامات الخطر، واقرأ الملخص، واختر تشخيصك التفريقي.","Read the final case summary, then set the diagnosis, plan and follow-up below it. Use Tasks & Notes for reminders and what you learned.":"اقرأ ملخص الحالة النهائي، ثم حدّد التشخيص والخطة والمتابعة أسفله. استخدم المهام والملاحظات للتذكيرات وما تعلمته.",
 "Jump to a section":"الانتقال إلى قسم","Jump to":"الانتقال إلى","Back to top":"العودة للأعلى",
@@ -350,6 +350,7 @@ function uiTr(t){
   if((m=t.match(/^Last edited (.+)$/)))return "آخر تعديل "+m[1];
   if((m=t.match(/^Started (.+)$/)))return "بدأ "+m[1];
   if((m=t.match(/^Kept\. Last edited (.+)$/)))return "محفوظة. آخر تعديل "+m[1];
+  if((m=t.match(/^Draft saved automatically — case not saved yet\. Started (.+)$/)))return "المسودة محفوظة تلقائيًا — الحالة لم تُحفظ بعد. بدأت "+m[1];
   if((m=t.match(/^Not saved\. Started (.+)$/)))return "غير محفوظة. بدأت "+m[1];
   if((m=t.match(/^Draft — (.+)$/)))return "مسودة — "+m[1];
   if((m=t.match(/^Suggested from your entries \((\d+)\)$/)))return "مقترح من مدخلاتك ("+m[1]+")";

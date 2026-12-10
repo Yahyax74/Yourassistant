@@ -179,3 +179,36 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
 - Regression test test/compact-3.10.10.js (157 checks): scroll
   state machine run for real with write counting, note-once,
   geometry at 320-768px both languages, dark tokens, heights.
+
+## 3.10.11 — header line hides on scroll; nav truly icons-only
+- Nasser (screenshot, scrolling): «السطر اللي فوق فيه اسم التطبيق
+  و 3 of 6 شايفه مفروض كمان يختفي وقت التمرير» and «والقائمة اللي
+  تحت تصغر جدا وتبقى شعاراتها بدون كلام».
+- Same tbmini state now also slides the whole header line away
+  (brand + tour + step title, transform/opacity/visibility, flow
+  height kept so nothing jumps) and collapses the step instruction;
+  the stepbar rises to the safe-area top so the coloured pills are
+  fully visible, never clipped under the header. Scroll up/top
+  restores everything. Note collapse is compensated by stepbar
+  margin-bottom via --noteh, so content does not jump.
+- Bottom nav during case entry is now actually icons-only and tiny:
+  38px, 19px icons, no words in either language, active tab coloured,
+  full names in aria-label/title. Root cause it was not before: the
+  c3skin layer's nav height:66px / button font-size:9px !important
+  silently beat the plain 3.10.10 body.incase rules — his screenshot
+  still showed Today/New/Cases/Log/Library/Settings. Fixed with
+  !important + body.incase specificity after that layer; action bar
+  lowered to bottom:50px.
+- Draft indicator truthfulness (browser check): it only appeared on
+  coach steps 1-5 with cc/dx/tag, and the home banner said a bare
+  "Not saved" although the draft autosaves. Now the indicator shows
+  on every coach step and in full form whenever the draft is
+  meaningful, its text follows the real autosave state
+  (Saving draft… / Draft saved ✓ / Draft not saved, danger styling
+  on failure, write-on-change), and the banner reads "Draft saved
+  automatically — case not saved yet."
+- Scrolling chrome: top visual 94px -> 62px (+~23px instruction when
+  present), bottom 106px -> 94px, nav itself 66px -> 38px.
+- Regression test test/compact-3.10.11.js (64 checks): header/note
+  hide+return, cascade order vs c3skin, nav geometry 320-768px,
+  draft state machine run for real, zero steady-state DOM writes.

@@ -14,12 +14,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.10.10'), 'header version 3.10.10');
-ok(idx.includes('var APPV="3.10.10"'), 'APPV 3.10.10');
+ok(idx.includes('id="appver" dir="ltr">v3.10.11'), 'header version 3.10.11');
+ok(idx.includes('var APPV="3.10.11"'), 'APPV 3.10.10');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.10.10'), f2 + ' fingerprint 3.10.10');
-ok(sw.includes('yourlog-3.10.10') && sw.includes('qin.js?v=3.10.10'), 'sw 3.10.10');
-ok(idx.includes('{v:"3.10.10"'), "what's-new entry 3.10.10");
+  ok(idx.includes(f2 + '.js?v=3.10.11'), f2 + ' fingerprint 3.10.11');
+ok(sw.includes('yourlog-3.10.11') && sw.includes('qin.js?v=3.10.11'), 'sw 3.10.11');
+ok(idx.includes('{v:"3.10.11"'), "what's-new entry 3.10.11");
 
 /* ---- merged header line ---- */
 ok(idx.includes('id="hdrstep"'), 'step title slot in header line');
@@ -59,7 +59,7 @@ for (const [sel, tok] of [['data-calc', '--c-calc'], ['data-xact="tn"', '--c-tas
      'mini colour kept: ' + sel + ' ' + tok);
 ok(idx.includes('body.tbmini .stepbar .tb .qinopen{color:transparent}'),
    'smart entry mini keeps violet gradient, name hidden');
-ok(/@media\(prefers-reduced-motion:reduce\)\{\s*\.stepbar \.tb button\{transition:none\}/.test(idx),
+ok(/@media\(prefers-reduced-motion:reduce\)\{\s*\.stepbar \.tb button,header,\.stepbar,\.stepbar \.coachnote\{transition:none\}/.test(idx),
    'reduced motion respected');
 for (const h of ['data-qinopen="ALL"', 'data-calc="opencase"', 'data-xact="tn"',
                  'data-xact="sum"', 'data-xact="mode"'])
@@ -116,11 +116,11 @@ ok(JSON.parse(store['wardlog.stepnotes']).join(',') === '3,4',
 /* ---- bottom: icons-only nav in case entry; draft indicator ---- */
 ok(idx.includes('document.body.classList.toggle("incase",t==="add")'),
    'incase body class on add tab');
-ok(/body\.incase nav button\{font-size:0;min-height:44px/.test(idx),
+ok(/body\.incase nav button\{font-size:0!important;min-height:0!important;height:34px!important/.test(idx),
    'nav icons only during case entry');
-ok(/body\.incase \.actionbar\{bottom:calc\(62px/.test(idx),
+ok(/body\.incase \.actionbar\{bottom:calc\(50px/.test(idx),
    'action bar sits above slimmed nav');
-ok(coachSeg.includes('"Draft saved ✓"') && coachSeg.includes('sv.dataset.act="save"'),
+ok(coachSeg.includes('draftIndText(_draftInd)') && coachSeg.includes('sv.dataset.act="save"'),
    'draft-saved indicator, tap still saves the case');
 ok(idx.includes('queueDraft') && idx.includes('SAFE.saveDraft'),
    'draft autosave is real (queueDraft -> SAFE.saveDraft)');
