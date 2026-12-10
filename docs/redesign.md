@@ -234,3 +234,22 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
 - Regression test test/compact-3.10.12.js: cascade order vs the
   94px layer, gap 7px constant and geometry at 320-768px, content
   clearance, no periodic writers.
+
+## 3.10.14 — DDx pick chips swipe; smaller diagnosis cards
+- Nasser (screenshot, Review): «Ddx يبي لها نطبق قاعدة التمرير هي
+  كمان», then «ما يخفى ال do not miss لكن هل ممكن نصغر شوي
+  المربعات؟ حاسها كبيره مره».
+- "Or pick your own (up to three)" chips now use the same .blk
+  swipe rule as question options: 2 rows (3 when >9), sideways
+  swipe inside the same space, edge fade + chevron cue, wrap when
+  few. Picks stay visible in an always-shown summary above the
+  strip with their 1/2/3 order; strip scroll position survives
+  re-render, and cpStrips reveals an off-screen selected chip by
+  physical rects (RTL-safe).
+- Suggested and DO NOT MISS cards are never hidden in a sideways
+  strip; they are smaller instead: padding 13/14->8/10, margin
+  10->7, name 15.5->14px, meter 5->4px with tighter margins,
+  Supports/Against 12px, Read/Rx/calculator buttons 42->34px.
+  Typical card ~110px -> ~81px. Red cant-miss border/pill kept.
+- Regression test test/ddx-scroll-3.10.14.js (33 checks) +
+  strip-fade extended.

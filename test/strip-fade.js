@@ -23,6 +23,7 @@ ok(/\.blk\.fr\{-webkit-mask-image:linear-gradient\(to right,#000 calc\(100% - 46
 /* strips are wrapped so the overlay can sit over the scroll area */
 ok(html.includes("'<div class=\"blkw\"><div class=\"blk '"), 'cpChips wraps strip in .blkw');
 ok(html.includes("'<div class=\"lbl\">Groups</div><div class=\"blkw\"><div class=\"strip\">'"), 'Groups strip wrapped');
+ok(html.includes('class="blk dxpick '), 'DDx pick-your-own chips use the same swipe strip (3.10.14)');
 ok(!qin.includes('qinresH') && !qin.includes('qinresE'), 'no per-section quick-entry results strip (3.10.6: one top button, sheet search across all sections)');
 
 /* shipped updater, driven with browser-measured geometry */
