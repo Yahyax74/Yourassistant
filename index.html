@@ -360,7 +360,7 @@ body.lkon>*:not(#lkshade):not(#chsheet):not(#fsheet){visibility:hidden}
 .rxlgpb{display:inline-block;font-size:12.5px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 6px 6px 0}
 .rxlgpb .egp{color:var(--muted);font-size:11.5px}
 .rxlgpfoot{margin-top:14px}
-</style><style>
+html[dir=rtl] .chip,html[dir=rtl] .sumtext,html[dir=rtl] .ddxrow,html[dir=rtl] input,html[dir=rtl] textarea{direction:ltr;unicode-bidi:isolate}html[dir=rtl] nav button{direction:rtl}</style><style>
 #rxsheet{position:fixed;inset:0;z-index:60;background:var(--bg,#fff);overflow:auto;padding:12px 14px 40px}
 .rxhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .rxent{background:var(--card,#fff);border:1px solid var(--line,var(--line));border-radius:12px;padding:10px 12px;margin-bottom:8px}
@@ -7179,7 +7179,7 @@ function renderBk(){
   var nSnap=0,nTrash=0,nDraft=0;
   try{nTrash=SAFE.trash().filter(function(x){return Date.now()-x.t<30*86400000}).length}catch(e){}
   try{nDraft=draftRows().length}catch(e){}
-  $("#v-bk").innerHTML=SETCSS+
+  $("#v-bk").innerHTML=SETCSS+langCardHTML()+
    bkSec("Your cases",
      '<div class="card"><h2>Backup</h2>'+
        '<div class="bstat '+bkCls+'"><b>'+esc(bkWord)+'</b><span class="tag">'+esc(bkTag)+'</span></div>'+
@@ -12567,6 +12567,196 @@ document.addEventListener("click",function(e){
 document.addEventListener("change",function(e){
   var t=e.target;if(t&&t.id==="fwfile"){var f=t.files&&t.files[0];t.value="";fwImport(f)}
 });
+/* ===== UI language (structural text only) + detailed tour =====
+   Language affects Settings, the tours, tabs/steps/headings/buttons.
+   It never translates questions, complaints, diagnoses/DDx, red flags,
+   plans, Read/Rx, the generated summary, or library content: those
+   nodes are skipped by applyI18n (chips, summary text, inputs). */
+var LANGK="wardlog.lang";
+var LANG=(function(){try{return localStorage.getItem(LANGK)||""}catch(e){return ""}})();
+function uiLang(){return LANG==="ar"?"ar":"en"}
+function tourLang(){return LANG==="en"?"en":"ar"} /* legacy default: tour was Arabic */
+var UIAR={
+"Today":"اليوم","New":"جديد","Cases":"الحالات","Log":"السجل","Library":"المكتبة","Settings":"الإعدادات",
+"History":"التاريخ المرضي","Examination":"الفحص","Exam":"الفحص","Review":"المراجعة","Notes":"الملاحظات",
+"Calculator":"الحاسبة","Calculators":"الحاسبات","Chief complaint":"الشكوى الرئيسية","Patient":"المريض",
+"Diagnosis":"التشخيص","Plan":"الخطة","Tasks":"المهام","Tasks & Notes":"المهام والملاحظات",
+"Follow-up":"المتابعة","Summary":"الملخص","Final summary":"الملخص النهائي",
+"Differential diagnosis":"التشخيص التفريقي","Red flags":"علامات الخطر","Backup":"النسخ الاحتياطي",
+"Appearance":"المظهر","Language":"اللغة","Your cases":"حالاتك","Writing":"الكتابة","Security":"الأمان",
+"Danger zone":"منطقة الخطر","About":"حول التطبيق","New case":"حالة جديدة","Edit case":"تعديل الحالة",
+"Save case":"حفظ الحالة","Save changes":"حفظ التغييرات","Cancel":"إلغاء","Delete this case":"حذف هذه الحالة",
+"Export a backup":"تصدير نسخة احتياطية","Share backup":"مشاركة النسخة","Restore from a file":"الاستعادة من ملف",
+"Receive a handover":"استلام تسليم","Download backup file (.json)":"تنزيل ملف النسخة (.json)",
+"Copy backup as text":"نسخ النسخة كنص","Download as spreadsheet (.csv)":"تنزيل كجدول (.csv)",
+"Print logbook / save as PDF":"طباعة السجل / حفظ PDF","Download as text (.md)":"تنزيل كنص (.md)",
+"Automatic safety copies":"نسخ الأمان التلقائية","Recently deleted":"المحذوفة مؤخرًا",
+"Frequent":"الأكثر استخدامًا","Groups":"المجموعات","Other":"أخرى","Selected":"المختارة",
+"Change complaint":"تغيير الشكوى","Search all complaints":"ابحث في كل الشكاوي",
+"Bed / code":"السرير / الرمز","Date":"التاريخ","Tags":"الوسوم","Age":"العمر","Sex":"الجنس",
+"Age unit":"وحدة العمر","Days":"أيام","Months":"أشهر","Years":"سنوات",
+"Setting (where you saw the patient)":"المكان (أين رأيت المريض)",
+"Working diagnosis (if known yet)":"التشخيص المبدئي (إن عُرف)","Final diagnosis (after closing)":"التشخيص النهائي (بعد الإغلاق)",
+"My part":"دوري","Status":"الحالة","Open":"مفتوحة","Closed":"مغلقة",
+"Plan and follow-up...":"الخطة والمتابعة...","Add a score from a calculator":"إضافة نتيجة من حاسبة",
+"Rest negative":"الباقي سلبي","Suggest findings":"اقتراح البنود","Confirm selected":"تأكيد المختار",
+"Select all":"تحديد الكل","Select none":"إلغاء التحديد","Clear":"مسح",
+"Nothing is saved until you confirm.":"لا يُحفظ شيء قبل التأكيد.",
+"Type or dictate the findings — يُترجم لبنود للمراجعة":"اكتب أو املِ النتائج — تُترجم لبنود للمراجعة",
+"Interface language":"لغة الواجهة",
+"Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.":
+"تغيّر الإعدادات والجولة والعناوين فقط. الأسئلة والتشخيص التفريقي والمحتوى الطبي تبقى كما هي.",
+"Replay the tour":"إعادة الجولة التعليمية","Short tour":"جولة مختصرة","Detailed tour":"جولة مفصّلة",
+"Choose a tour":"اختر الجولة","Skip":"تخطي","Back":"رجوع","Next":"التالي","Finish":"إنهاء","Close":"إغلاق"
+};
+function applyI18n(){
+  var ar=uiLang()==="ar";
+  try{
+    document.documentElement.setAttribute("dir",ar?"rtl":"ltr");
+    document.documentElement.setAttribute("lang",ar?"ar":"en");
+  }catch(e){}
+  if(!ar||typeof document==="undefined"||!document.body)return;
+  var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1};
+  var walker;
+  try{walker=document.createTreeWalker(document.body,4)}catch(e){return}
+  var nodes=[],n;
+  while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){
+    var p=node.parentElement;
+    if(!p||skip[p.tagName])return;
+    if(p.closest&&p.closest(".sumtext,.chip,.tbub,#tour,.ddxrow,.libbody"))return;
+    var t=node.nodeValue,trim=t.trim();
+    if(UIAR[trim])node.nodeValue=t.replace(trim,UIAR[trim]);
+  });
+  document.querySelectorAll("input[placeholder]").forEach(function(el){
+    if(UIAR[el.placeholder])el.placeholder=UIAR[el.placeholder];
+  });
+}
+var _i18nBusy=false;
+function i18nWatch(){
+  if(typeof MutationObserver==="undefined"||!document.body)return;
+  var mo=new MutationObserver(function(){
+    if(_i18nBusy||uiLang()!=="ar")return;
+    _i18nBusy=true;
+    setTimeout(function(){try{applyI18n()}catch(e){}_i18nBusy=false},30);
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+}
+function setLang(l){
+  LANG=l;
+  try{localStorage.setItem(LANGK,l)}catch(e){}
+  try{renderBk()}catch(e){}
+  applyI18n();
+  if(uiLang()==="en"){try{renderBk()}catch(e){}}
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-lang]");
+  if(b)setLang(b.dataset.lang);
+});
+function langCardHTML(){
+  var cur=uiLang();
+  return bkSec("Language",
+    '<div class="card"><h2>Interface language</h2>'+
+    '<p class="small muted">Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.</p>'+
+    '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">العربية</button>'+
+    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">English</button></div></div>');
+}
+/* Detailed tour: every feature, with a worked demo case. The demo uses
+   clearly-labelled dummy data, snapshots the user's draft + draft
+   storage first, and restores both exactly on exit — nothing demo is
+   saved into the user's real data. */
+var _tourDemo=null;
+function tourDemoStart(){
+  _tourDemo={draft:draft,ccq:ccq,openGroup:openGroup,tab:tab,store:{}};
+  ["wardlog.draft","wardlog.draftHist"].forEach(function(k){
+    try{_tourDemo.store[k]=localStorage.getItem(k)}catch(e){}
+  });
+  draft=blank();
+  draft.tag="DEMO";draft.age="58";draft.sex="M";draft.setting="ER";
+  draft.cc="Chest pain";draft.dn="2";draft.du="Hours";
+  ccq="";openGroup="";
+  try{renderAdd()}catch(e){}
+  /* fill findings through the real tap path */
+  try{
+    ["ch_press","ra_larm","as_sweat","si_retro"].forEach(function(id){
+      if(((draft.qa||{})[cpq(id)]||0)!==1)cpTap(id);
+    });
+    if(((draft.qa||{})[cpq("as_sob")]||0)!==2){cpTap("as_sob");cpTap("as_sob")}
+  }catch(e){}
+  try{renderAdd()}catch(e){}
+}
+function tourDemoEnd(){
+  if(!_tourDemo)return;
+  draft=_tourDemo.draft;ccq=_tourDemo.ccq;openGroup=_tourDemo.openGroup;
+  Object.keys(_tourDemo.store).forEach(function(k){
+    try{
+      if(_tourDemo.store[k]==null)localStorage.removeItem(k);
+      else localStorage.setItem(k,_tourDemo.store[k]);
+    }catch(e){}
+  });
+  _tourDemo=null;
+  try{renderAdd()}catch(e){}
+}
+var TSTEPS_FULL=[
+ {tab:"today",sel:"nav",ar:"التبويبات الستة: <b>Today</b> لليوم، <b>New</b> لحالة جديدة، <b>Cases</b> لحالاتك، <b>Log</b> لسجل متطلباتك، <b>Library</b> للمراجع، <b>Settings</b> للإعدادات والنسخ الاحتياطي. سنملأ الآن حالة تجريبية كاملة ببيانات وهمية معلّمة DEMO، ولن تُحفظ في بياناتك.",
+  en:"Six tabs: <b>Today</b>, <b>New</b> case, <b>Cases</b>, <b>Log</b> (logbook), <b>Library</b>, <b>Settings</b> (incl. backup). We will now fill a complete demo case with clearly-labelled dummy data (DEMO) — it is never saved into your data."},
+ {tab:"today",sel:"#v-today .today-hero,nav",ar:"<b>Today</b>: ما المطلوب منك اليوم، الحالات المفتوحة، النتائج المنتظرة والمهام المستحقة.",
+  en:"<b>Today</b>: what needs you today — open cases, awaited results, due tasks."},
+ {tab:"add",sel:"#v-add .card",ar:"<b>New</b>: بدأنا حالة DEMO: رمز السرير، العمر، الجنس، المكان. لا أسماء مرضى ولا أرقام ملفات — رمزك الخاص فقط.",
+  en:"<b>New</b>: we started the DEMO case — bed/code, age, sex, setting. No patient names or file numbers, only your own code."},
+ {tab:"add",sel:"#ccsearch",ar:"بحث الشكوى يفهم الاختصار والمرادف: جرّب <b>SOB</b> أو <b>كتمة</b> لضيق النفس، <b>CP</b> لألم الصدر، <b>صداع</b>. اخترنا هنا Chest pain، وكل شكوى «or» مفصولة حتى يقول الملخص ما قصدته واحدًا.",
+  en:"Complaint search understands abbreviations and synonyms: try <b>SOB</b> or <b>كتمة</b>, <b>CP</b>, <b>صداع</b>. We picked Chest pain; every 'or' complaint is split so the summary names the one you meant."},
+ {tab:"add",sel:"#hist",ar:"<b>History</b> (التاريخ المرضي): انقر البند = نعم، مرة ثانية = لا، ثالثة = مسح. البنود مرتبة بعقلانية: الضروري أولًا داخل كل قسم منطقي، ثم الأكثر تمييزًا. عبّينا: ألم ضاغط، يمتد لليد اليسرى، تعرق، ولا ضيق نفس.",
+  en:"<b>History</b>: tap = yes, again = no, third = clear. Items are ordered rationally: essential first inside each logical section, then most discriminating. We filled: pressure pain, to left arm, sweating, no breathlessness."},
+ {tab:"add",sel:".qinbar",ar:"إدخال سريع: ابحث عن بند بالعربي أو الإنجليزي أو الاختصار (sweating / تعرق / SOB) بدل التمرير.",
+  en:"Quick entry: search a finding in Arabic, English or abbreviation (sweating / تعرق / SOB) instead of scrolling."},
+ {tab:"add",sel:".qinfree",ar:"إدخال حر: اكتب أو املِ جملة واحدة «ألم ضاغط من ساعتين مع تعرق، مافي ضيق تنفس» فيقترح البنود إيجابًا وسلبًا مع ثقة وعبارة المطابقة، ولا يُحفظ شيء قبل تأكيدك. يفهم النفي بلهجاته وبالإنجليزية.",
+  en:"Free text: type or dictate one sentence — 'pressure pain for 2 hours with sweating, no SOB' — and it proposes positive/negative findings with confidence and the matched phrase. Nothing saves before you confirm. Negation is understood in Arabic dialects and English."},
+ {tab:"add",sel:"#hist",ar:"زر <b>Rest negative</b> لكل قسم يضع الباقي «لا» دفعة واحدة، وبنود علامات الخطر لا تدخل إلا بتأكيد صريح.",
+  en:"<b>Rest negative</b> per section sets the remainder to No in one tap; red-flag items need explicit confirmation."},
+ {tab:"add",sel:"#findings",ar:"<b>Examination</b> (الفحص) بنفس منطق النقر والبحث والإدخال السريع، مع العلامات الحيوية والمختبرات والتصوير في أقسامها.",
+  en:"<b>Examination</b> uses the same tap/search/quick-entry logic, with vitals, labs and imaging in their sections."},
+ {tab:"add",sel:"#redf",ar:"<b>Red flags</b> (علامات الخطر) تظهر تلقائيًا من إجاباتك — هنا ألم ضاغط أكثر من 30 دقيقة. لا تتجاهلها؛ هي مربوطة بتشخيصات لا يجوز تفويتها.",
+  en:"<b>Red flags</b> fire automatically from your answers — here, pressure pain over 30 minutes. They link to can't-miss diagnoses."},
+ {tab:"add",sel:"#v-add .card.t-ddx,#hist",ar:"<b>DDx</b>: اقتراحات مرتبة بالشيوع والأدلة، مع Supports/Against لكل اقتراح، وقسم DO NOT MISS، و«اسأل التالي» بأعلى معلومة. هنا ACS أولًا كما يجب.",
+  en:"<b>DDx</b>: suggestions ranked by commonness and evidence, Supports/Against per suggestion, a DO NOT MISS section, and next-question by information gain. Here ACS ranks first, as it should."},
+ {tab:"add",sel:"#v-add .card.t-ddx,#hist",ar:"بجانب كل تشخيص: <b>Read</b> لمواضيع مهنية من المكتبة، <b>Rx</b> لوصفة موثقة أو مبرر صادق بلا جرعات مخترعة، و<b>Calculators</b> (الحاسبات) المناسبة مثل HEART — وإغلاقها يعيدك لخطوتك.",
+  en:"Beside each diagnosis: <b>Read</b> (professional library topics), <b>Rx</b> (documented prescription or an honest justification, never invented doses), and fitting <b>Calculators</b> such as HEART — closing returns you to your step."},
+ {tab:"add",sel:"#plancard",ar:"<b>Plan</b> (الخطة) والمهام والمتابعة: بنود مرتبطة بتشخيصاتك، نتائج منتظرة بتذكير، ومهام بمواعيد تظهر في Today.",
+  en:"<b>Plan</b>, tasks and follow-up: items linked to your diagnoses, awaited results with reminders, dated tasks surfacing in Today."},
+ {tab:"add",sel:"#v-add .card.t-sum,#hist",ar:"<b>Summary</b> (الملخص) يتولد من إجاباتك، ويُحفظ بلقطة عند الحفظ فلا يتغير بأثر رجعي. شاركه أو اطبعه PDF أو اعرض QR أو سلّمه handover لزميل.",
+  en:"The <b>Summary</b> is generated from your answers and snapshotted at save, so it never changes retrospectively. Share it, print/PDF, show a QR, or hand it over to a colleague."},
+ {tab:"cases",sel:'nav button[data-tab="cases"]',ar:"<b>Cases</b>: حالاتك المحفوظة، المسودات، والمحذوفة مؤخرًا (30 يومًا). بحث بالرمز أو الشكوى أو التشخيص. حالة DEMO لن تظهر هنا لأنها لم تُحفظ.",
+  en:"<b>Cases</b>: saved cases, drafts, and recently deleted (30 days). Search by code, complaint or diagnosis. The DEMO case will not appear here — it was never saved."},
+ {tab:"log",sel:'nav button[data-tab="log"]',ar:"<b>Log</b>: سجل متطلباتك حسب الشكوى والدور والمكان، وإطار logbook قابل للمشاركة دون حالاتك.",
+  en:"<b>Log</b>: your logbook requirements by complaint, role and setting; the framework can be shared without your cases."},
+ {tab:"lib",sel:'nav button[data-tab="lib"]',ar:"<b>Library</b>: مكتبة مراجع كبيرة، بحث فوري بالعناوين ثم النص الكامل، وقراءة لاحقة ومواضع محفوظة. أزرار Read في الحالة تصل بك لموضوع التشخيص مباشرة.",
+  en:"<b>Library</b>: a large reference library, instant title search then full text, read-later and saved positions. Read buttons in a case jump straight to the diagnosis topic."},
+ {tab:"bk",sel:"#v-bk .card",ar:"<b>Settings</b> (الإعدادات): النسخ الاحتياطي والنقل لجهاز آخر، نسخ الأمان التلقائية، المظهر، اللغة، وPIN لقفل التطبيق. بياناتك على هذا الجهاز فقط وتعمل أوفلاين؛ النسخة الاحتياطية هي نجاتك عند مسح المتصفح أو تغيير الجوال.",
+  en:"<b>Settings</b>: backup and device transfer, automatic safety copies, appearance, language, and a PIN lock. Your data lives only on this device and works offline; a backup file is your rescue if the browser is cleared or you change phones."},
+ {tab:"bk",sel:"#tourbtn",ar:"ثبّت التطبيق على الشاشة الرئيسية من متصفحك ليعمل كتطبيق كامل أوفلاين. وزر <b>!</b> هنا يعيد الجولة: مختصرة أو مفصّلة كما الآن. انتهت الجولة — ستعود مسودتك كما كانت تمامًا.",
+  en:"Install the app to your home screen from the browser for full offline use. The <b>!</b> button replays the tour: short or detailed, as now. Tour over — your draft returns exactly as it was."}
+];
+function tourChoice(){
+  if(tour)return;
+  try{if(lkLocked())return}catch(e){}
+  var ar=tourLang()==="ar";
+  var root=document.createElement("div");root.id="tour";root.className="tour";
+  root.innerHTML='<div class="tblock"></div><div class="tbub" role="dialog" aria-modal="true" aria-label="Tour" style="top:30%">'+
+    '<button type="button" class="tclose" aria-label="Close">&#10005;</button>'+
+    '<p dir="'+(ar?"rtl":"ltr")+'" lang="'+(ar?"ar":"en")+'"><b>'+(ar?"اختر الجولة":"Choose a tour")+'</b></p>'+
+    '<div class="tbtn" style="flex-direction:column;align-items:stretch;gap:8px">'+
+    '<button type="button" class="btn mini tshort">'+(ar?"جولة مختصرة":"Short tour")+'</button>'+
+    '<button type="button" class="btn mini tfull">'+(ar?"جولة مفصّلة — كل المميزات مع مثال تجريبي":"Detailed tour — every feature with a demo case")+'</button>'+
+    '</div></div>';
+  document.body.appendChild(root);
+  function close(){root.remove()}
+  root.querySelector(".tclose").addEventListener("click",close);
+  root.querySelector(".tblock").addEventListener("click",close);
+  root.querySelector(".tshort").addEventListener("click",function(){close();tourStart(false,false)});
+  root.querySelector(".tfull").addEventListener("click",function(){close();tourStart(false,true)});
+}
+
 /* ===== first-run tour ===== */
 var TOURK="wardlog.tour",tour=null;
 var TDEMO={
@@ -12583,7 +12773,7 @@ var TSTEPS=[
  {tab:"bk",sel:"#v-bk .card",t:'البرنامج يشتغل بدون إنترنت، ولهذا بياناتك تنحفظ في المتصفح على هذا الجوال فقط. لو مسحت بيانات المتصفح تنحذف كلها، فاحفظ نسخة احتياطية من <b dir="ltr">Export a backup</b>.'},
  {tab:"bk",sel:'nav button[data-tab="bk"]',t:'في <b dir="ltr">Settings</b> تلقى النسخ الاحتياطي والمظهر. وزر <b dir="ltr">!</b> فوق يعيد هذي الجولة.'}
 ];
-function tourEl(){var s=TSTEPS[tour.i];return document.querySelector(s.sel)}
+function tourEl(){var s=tour.steps[tour.i];return document.querySelector(s.sel)}
 function tourPos(){
   if(!tour)return;
   var el=tourEl(),sp=tour.spot,bb=tour.bub,vw=window.innerWidth,vh=window.innerHeight;
@@ -12596,17 +12786,17 @@ function tourPos(){
   bb.style.top=top+"px";
 }
 function tourShow(i){
-  tour.i=i;var s=TSTEPS[i];
+  tour.i=i;var s=tour.steps[i];
   var d=document.getElementById("tdemo");if(d)d.remove();
   try{hoClose()}catch(e){}
   try{if(tab!==s.tab)setTab(s.tab)}catch(e){}
   window.scrollTo(0,0);
   if(s.demo){var dm=document.createElement("div");dm.id="tdemo";dm.className="tdemo";dm.innerHTML=TDEMO[s.demo];tour.root.appendChild(dm)}
   var b=tour.bub;
-  b.querySelector(".tn").textContent=(i+1)+" / "+TSTEPS.length;
-  b.querySelector("p").innerHTML=s.t;
+  b.querySelector(".tn").textContent=(i+1)+" / "+tour.steps.length;
+  var _ar=tourLang()==="ar";b.querySelector("p").setAttribute("dir",_ar?"rtl":"ltr");b.querySelector("p").setAttribute("lang",_ar?"ar":"en");b.querySelector("p").innerHTML=s.t||(_ar?s.ar:s.en);b.querySelector(".tprev").textContent=_ar?"السابق":"Back";b.querySelector(".tskip").textContent=_ar?"تخطي":"Skip";
   b.querySelector(".tprev").style.visibility=i?"visible":"hidden";
-  b.querySelector(".tnext").textContent=i===TSTEPS.length-1?"تم":"التالي";
+  b.querySelector(".tnext").textContent=i===tour.steps.length-1?(_ar?"إنهاء":"Finish"):(_ar?"التالي":"Next");
   tour.spot.style.display="none";
   setTimeout(function(){
     if(!tour||tour.i!==i)return;
@@ -12616,13 +12806,14 @@ function tourShow(i){
 }
 function tourEnd(){
   if(!tour)return;
-  var back=tour.prev;tour.root.remove();tour=null;
+  var back=tour.prev,wasFull=tour.full;tour.root.remove();tour=null;
+  if(wasFull)tourDemoEnd();
   document.removeEventListener("keydown",tourKey,true);window.removeEventListener("resize",tourPos);
   try{setTab(back||"today")}catch(e){}
 }
 function tourKey(e){if(!tour)return;if(e.key==="Escape"){e.preventDefault();tourEnd()}else if(e.key==="ArrowRight"){e.preventDefault();tourGo(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(-1)}}
-function tourGo(n){if(!tour)return;var i=tour.i+n;if(i<0)return;if(i>=TSTEPS.length){tourEnd();return}tourShow(i)}
-function tourStart(auto){
+function tourGo(n){if(!tour)return;var i=tour.i+n;if(i<0)return;if(i>=tour.steps.length){tourEnd();return}tourShow(i)}
+function tourStart(auto,full){
   if(tour)return;
   try{if(lkLocked())return}catch(e){}
   if(auto){var hs=document.getElementById("hosheet");if(hs&&!hs.classList.contains("hide"))return}
@@ -12631,7 +12822,8 @@ function tourStart(auto){
   var root=document.createElement("div");root.id="tour";root.className="tour";
   root.innerHTML='<div class="tblock"></div><div class="tspot"></div><div class="tbub" role="dialog" aria-modal="true" aria-label="Tour"><button type="button" class="tclose" aria-label="Close the tour">&#10005;</button><div class="tn"></div><p dir="rtl" lang="ar"></p><div class="tbtn"><button type="button" class="btn s mini tprev">السابق</button><button type="button" class="btn s mini tskip">تخطي</button><button type="button" class="btn mini tnext">التالي</button></div></div>';
   document.body.appendChild(root);
-  tour={root:root,i:0,prev:tab,spot:root.querySelector(".tspot"),bub:root.querySelector(".tbub")};
+  tour={root:root,i:0,prev:tab,steps:full?TSTEPS_FULL:TSTEPS,full:!!full,spot:root.querySelector(".tspot"),bub:root.querySelector(".tbub")};
+  if(full)tourDemoStart();
   root.querySelector(".tclose").addEventListener("click",tourEnd);
   root.querySelector(".tskip").addEventListener("click",tourEnd);
   root.querySelector(".tprev").addEventListener("click",function(){tourGo(-1)});
@@ -12639,8 +12831,9 @@ function tourStart(auto){
   document.addEventListener("keydown",tourKey,true);window.addEventListener("resize",tourPos);
   tourShow(0);
 }
-(function(){var tb=document.getElementById("tourbtn");if(tb)tb.addEventListener("click",function(){tourStart(false)})})();
+(function(){var tb=document.getElementById("tourbtn");if(tb)tb.addEventListener("click",function(){tourChoice()})})();
 setTimeout(function(){try{if(!localStorage.getItem(TOURK)&&!window._hoRaw)tourStart(true)}catch(e){}},1500);
+try{applyI18n();i18nWatch()}catch(e){}
 /* Quick-entry bridge: qin.js runs outside this IIFE, so publish exactly
    what it needs. Getters because draft/CP2 are reassigned. */
 window.QINAPP={get CP2(){return CP2},get draft(){return draft},
@@ -13740,7 +13933,7 @@ function qinClick(e){
 }
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.7.0";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.8.0";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
