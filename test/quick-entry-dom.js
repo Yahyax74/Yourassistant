@@ -30,14 +30,14 @@ const qinFile = fs.readFileSync(path.join(root, 'qin.js'), 'utf8');
 let fails = 0, checks = 0;
 function ok(c, m) { checks++; if (!c) { fails++; console.log('FAIL', m); } }
 
-/* ---- 1. bridge + inlined copy ---- */
+/* ---- 1. bridge + version-stamped external qin.js (3.9.0: inlining
+   pushed index.html over the push size limit, HTTP 413; the ?v= stamp
+   + network-first SW prevent version skew, as with i18n/cpx2/r3rx) ---- */
 ok(html.includes('window.QINAPP={get CP2(){return CP2},get draft(){return draft}'),
    'QINAPP bridge published from inside the app IIFE');
-ok(!html.includes('<script src="qin.js">'), 'qin.js no longer loaded as external file');
+ok(html.includes('<script src="qin.js?v=3.9.0"></script>'), 'qin.js loaded version-stamped');
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const inline = scripts.find(s => s.includes('Quick finding entry'));
-ok(!!inline, 'inlined quick-entry script present');
-ok(inline && inline.includes(qinFile.trim()), 'inlined copy identical to qin.js');
+const inline = qinFile;
 
 /* ---- real Chest pain data ---- */
 const main = scripts.reduce((a, b) => b.length > a.length ? b : a, '');
@@ -47,27 +47,38 @@ const CPX = eval('(' + main.slice(a, braceEnd(main, a)) + ')');
 const CP2 = CPX['Chest pain'];
 CP2.H.forEach(x => { if (x.gi !== undefined) x.group = CP2.HG[x.gi]; });
 CP2.E.forEach(x => { if (x.gi !== undefined) x.group = CP2.ES[x.gi]; });
-const draft = { cc: 'Chest pain', qa: {}, dn: '', du: 'Days', age: '58', sex: 'M' };
+CP2.PL = CP2.PL || []; CP2.NUM = CP2.NUM || [];
+const draft = { cc: 'Chest pain', qa: {}, dn: '', du: 'Days', age: '58', sex: 'M', plan: [], v: {} };
 const cpq = id => CP2.P + '_' + id;
 
 /* ---- stub DOM: element registry + captured listeners ---- */
 const els = {};
 function mkEl(id) {
-  return els[id] || (els[id] = {
+  if (!els[id]) els[id] = {
     id, innerHTML: '', textContent: '', value: '', checked: false, disabled: false,
-    dataset: {}, classList: { add() {}, remove() {} },
+    dataset: {}, style: {}, scrollTop: 0, _cls: new Set(),
+    classList: { add(c) { this._o._cls.add(c) }, remove(c) { this._o._cls.delete(c) },
+      contains(c) { return this._o._cls.has(c) }, toggle(c, f) { f ? this._o._cls.add(c) : this._o._cls.delete(c) } },
+    setAttribute() {}, focus() {},
     closest() { return null; }, querySelector() { return null; }, appendChild() {},
-  });
+  };
+  els[id].classList._o = els[id];
+  return els[id];
 }
 const listeners = {};
 const documentStub = {
   addEventListener(t, f) { (listeners[t] = listeners[t] || []).push(f); },
   getElementById(id) { return els[id] || null; },
   createElement() { return mkEl('created' + Math.random()); },
+  body: { style: {}, appendChild(el) { els[el.id] = el; } },
   querySelector(sel) {
     const m = sel.match(/data-qinpick="(\d+)"/);
     if (m) return pickEls[+m[1]] || null;
     if (sel === '[data-qindur]') return durEl;
+    const mp = sel.match(/data-qinplan="(\d+)"/);
+    if (mp) return planEls[+mp[1]] || null;
+    const mn = sel.match(/data-qinnum="(\d+)"/);
+    if (mn) return numEls[+mn[1]] || null;
     return null;
   },
   querySelectorAll(sel) {
@@ -75,7 +86,7 @@ const documentStub = {
     return [];
   },
 };
-let pickEls = [], durEl = null;
+let pickEls = [], durEl = null, planEls = [], numEls = [];
 function fire(type, target) {
   let threw = null;
   (listeners[type] || []).forEach(f => { try { f({ target }); } catch (e) { threw = e; } });
@@ -97,11 +108,12 @@ const QINAPP = {
   cpChip: x => '<button type="button" class="chip sm" data-cp="' + x.id + '">' + x.label + '</button>',
   cpTap(id) { const k = cpq(id), cur = draft.qa[k] || 0; draft.qa[k] = cur === 0 ? 1 : cur === 1 ? 2 : 0; if (!draft.qa[k]) delete draft.qa[k]; },
   cpHist() { histRenders++; renderBar(); },
-  cpExam() {}, cpRefresh() {}, toast() {}, cfm() {}, syncDur() {},
+  cpExam() {}, cpRefresh() {}, toast() {}, cfm() {}, syncDur() {}, renderPlan() {},
+  cpPlanTap(l) { if (!draft.plan.includes(l)) draft.plan.push(l); },
 };
 const windowStub = { QINAPP };
 vm.runInNewContext(inline, { window: windowStub, document: documentStub, console });
-ok(typeof windowStub.qinBar === 'function', 'qinBar defined by inlined script');
+ok(typeof windowStub.qinBar === 'function', 'qinBar defined by qin.js');
 ok(listeners.input && listeners.input.length === 1, 'input listener registered');
 ok(listeners.click && listeners.click.length === 1, 'click listener registered');
 
@@ -110,16 +122,24 @@ function renderBar() {
   mkEl('hist').innerHTML = h;
   /* cpHist re-renders the whole section: fresh empty result/suggestion
      boxes, then qinAfterRender repaints any active search */
-  mkEl('qinresH').innerHTML = ''; mkEl('qinsug').innerHTML = '';
+  mkEl('qinresH').innerHTML = '';
   if (typeof windowStub.qinAfterRender === 'function') windowStub.qinAfterRender('H');
-  const ta = mkEl('qintext');
-  const m = h.match(/<textarea id="qintext"[^>]*>([\s\S]*?)<\/textarea>/);
-  ta.value = m ? m[1] : '';
   return h;
 }
 let barHTML = renderBar();
 ok(barHTML.includes('data-qinsearch="H"'), 'search input rendered');
-ok(barHTML.includes('data-qinsuggest'), 'Suggest findings button rendered');
+ok(barHTML.includes('data-qinopen="H"'), 'Type findings button rendered in History (sheet, not a permanent bar)');
+ok(!barHTML.includes('<textarea'), 'no permanent free-text area in History');
+ok(windowStub.qinBar('E').includes('data-qinopen="E"'), 'Type findings button rendered in Exam');
+ok(windowStub.qinBtn('R').includes('data-qinopen="R"'), 'Type findings button for Red flags');
+ok(windowStub.qinBtn('P').includes('data-qinopen="P"'), 'Type findings button for Plan');
+/* swipe strips: 2-3 rows, sideways scroll, fade cue, no wrap override */
+ok(html.includes('.blk.swipe{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,3),auto)'),
+   'option strips are swipeable grids capped at 2-3 rows');
+ok(html.includes('overflow-x:auto;overflow-y:hidden'), 'strips scroll sideways, not lengthening the page');
+ok(!html.includes('/* chipWrap */'), 'chipWrap wrap override removed');
+ok(html.includes('.blk.fr{-webkit-mask-image:linear-gradient'), 'fade-at-edge design cue present (no button/text)');
+ok(html.includes('var swipe=n>6, rows=n>9?3:2;'), 'many options swipe in 2-3 rows, few wrap');
 
 /* ---- 2. search "sweat" filters + highlights, even though Sweating
         lives in a folded "More questions" section in the real form ---- */
@@ -142,9 +162,15 @@ ok(!threw, 'Clear click does not throw' + (threw ? ': ' + threw.message : ''));
 ok(els.qinresH.innerHTML === '', 'Clear empties results');
 ok(!renderBar().includes('value="sweat"'), 'Clear empties the search box');
 
-/* ---- 3. Arabic free text -> suggestions -> confirm -> ACS ---- */
+/* ---- 3. button opens sheet; one sentence -> H + E + plan -> confirm ---- */
 renderBar();
-els.qintext.value = 'ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس';
+threw = fire('click', btn({ qinopen: 'H' }));
+ok(!threw, 'Type findings click does not throw' + (threw ? ': ' + threw.message : ''));
+ok(els.qinsheet && els.qinsheet.innerHTML.includes('id="qintext"'), 'sheet opens with textarea');
+ok(els.qinsheet.innerHTML.includes('data-qinsuggest'), 'sheet has Suggest findings');
+ok(!els.qinsheet._cls.has('hide'), 'sheet visible after open');
+mkEl('qintext'); mkEl('qinsug');
+els.qintext.value = 'ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس، بالفحص خرخرة، عملنا تخطيط قلب';
 threw = fire('click', btn({ qinsuggest: '1' }));
 ok(!threw, 'Suggest click does not throw' + (threw ? ': ' + threw.message : ''));
 const sugHTML = els.qinsug.innerHTML;
@@ -152,6 +178,14 @@ ok(sugHTML.length > 0, 'suggestions rendered (display changed)');
 ok(sugHTML.includes('data-qinpick='), 'suggestion checkboxes rendered');
 ok(/pill neg">No/.test(sugHTML), 'negated finding proposed as No (لا ضيق نفس)');
 ok(sugHTML.includes('data-qinapply'), 'Confirm selected rendered');
+ok(sugHTML.includes('>History<') && sugHTML.includes('>Examination<'), 'suggestions grouped History + Examination');
+ok(sugHTML.includes('Plan mentioned'), 'plan orders mentioned are suggested separately');
+planEls = [...sugHTML.matchAll(/<input type="checkbox" data-qinplan="(\d+)"( checked)?( disabled)?>/g)]
+  .map(m => ({ dataset: { qinplan: m[1] }, checked: !!m[2], disabled: !!m[3] }));
+ok(planEls.length > 0 && planEls.every(c => !c.checked), 'plan suggestions unchecked by default');
+if (planEls[0]) planEls[0].checked = true; /* user confirms the ECG order */
+numEls = [...sugHTML.matchAll(/<input type="checkbox" data-qinnum="(\d+)"( checked)?>/g)]
+  .map(m => ({ dataset: { qinnum: m[1] }, checked: !!m[2] }));
 /* parse the rendered checkboxes the way the browser would hold them */
 pickEls = [...sugHTML.matchAll(/<input type="checkbox" data-qinpick="(\d+)"( checked)?( disabled)?>/g)]
   .map(m => ({ dataset: { qinpick: m[1] }, checked: !!m[2], disabled: !!m[3] }));
@@ -163,6 +197,13 @@ ok(!threw, 'Confirm click does not throw' + (threw ? ': ' + threw.message : ''))
 ok(draft.qa[cpq('as_sweat')] === 1, 'sweating applied Yes, qa=' + JSON.stringify(draft.qa));
 ok(draft.qa[cpq('as_sob')] === 2, 'shortness of breath applied No');
 ok(draft.dn === '2' && draft.du === 'Hours', 'duration applied: ' + draft.dn + ' ' + draft.du);
+ok(draft.plan.some(l => /ECG/i.test(l)), 'confirmed plan order applied: ' + draft.plan.join(','));
+ok(els.qinsheet._cls.has('hide'), 'sheet closes after confirm');
+/* reopening from Exam works too */
+threw = fire('click', btn({ qinopen: 'E' }));
+ok(!threw && !els.qinsheet._cls.has('hide'), 'sheet reopens from Exam button');
+threw = fire('click', btn({ qinclose: '1' }));
+ok(!threw && els.qinsheet._cls.has('hide'), 'Done closes the sheet');
 
 /* DDx evidence from the applied findings puts ACS first */
 const scored = CP2.DX.map(d => {

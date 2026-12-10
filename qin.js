@@ -171,8 +171,9 @@ var CONCEPTS=[
 [["blood pressure low","hypotension"],["hypotension","low bp","ضغط منخفض","ضغطه واطي"]],
 [["tachycard","fast pulse"],["tachycardia","fast pulse","نبض سريع","دقات سريعه"]],
 [["oxygen","spo2","saturation"],["spo2","oxygen saturation","اكسجين","تشبع"]],
-[["ecg","st elevation","st depression"],["ecg","st elevation","تخطيط قلب","رسم قلب"]],
-[["troponin"],["troponin","تروبونين","انزيمات قلب"]],
+[["st elevation","st depression"],["st elevation","ارتفاع قطعه","تخطيط فيه ارتفاع"]],
+[["ecg"],["ecg","تخطيط قلب","رسم قلب"]],
+[["troponin raised","troponin positive"],["troponin raised","تروبونين مرتفع","انزيمات قلب مرتفعه"]],
 [["glucose","sugar level","hypoglycaemia","hypoglycemia"],["glucose","blood sugar","hypoglycemia","سكر الدم","هبوط سكر"]],
 [["ketone"],["ketones","كيتون"]],
 [["creatinine","kidney function"],["creatinine","كرياتينين","وظائف كلي"]],
@@ -357,7 +358,241 @@ var CONCEPTS=[
 [["not eased","not relieved","unrelieved"],["!لا يخف","!ما يخف","!لا يتحسن","!not relieved","!unrelieved","!does not ease"]],
 [["still in pain","ongoing pain","pain now"],["still in pain","ongoing","لسا الالم موجود","الالم مستمر الان","ما زال الالم"]],
 [["sense of doom"],["sense of doom","احساس بالموت","خوف شديد"]],
-[["worst ever"],["worst ever","اسوا الم","اشد الم في حياته"]]
+[["worst ever"],["worst ever","اسوا الم","اشد الم في حياته"]],
+[["throbbing","pounding"],["throbbing","pounding headache","صداع نابض","نبض في الراس","يدق راسه"]],
+[["band-like","tight band"],["band like","tight band","رباط حول الراس","ضغط حول الراس","كان حزام علي راسه"]],
+[["worse lying","lying down worse"],["worse lying down","يزيد عند الاستلقاء","يزيد اذا نام"]],
+[["worse bending","bending over"],["worse bending","يزيد مع الانحناء","يزيد لما يوطي"]],
+[["worse coughing","coughing straining"],["worse coughing","يزيد مع الكحه","يزيد مع العطس"]],
+[["aura","flashing lights before"],["aura","هاله بصريه","نور قبل الصداع","زغلله قبل الصداع"]],
+[["watering eye","tearing"],["watering eye","teary eye","عينه تدمع","دموع من عينه"]],
+[["droopy eyelid","ptosis"],["ptosis","droopy eyelid","جفن نازل","جفنه نازل"]],
+[["unequal pupils","pupil bigger"],["unequal pupils","حدقه اكبر","بوبو مختلف"]],
+[["rigidity","lead pipe"],["rigidity","تيبس عضلي","عضلاته مشدوده"]],
+[["slow movement","bradykinesia"],["bradykinesia","slow movements","حركته بطيئه","بطء حركه"]],
+[["shuffling","small steps"],["shuffling gait","خطوات صغيره","يمشي بخطوات قصيره"]],
+[["resting tremor","tremor at rest"],["resting tremor","رعشه عند الراحه","يرتعش وهو مرتاح"]],
+[["intention tremor","tremor reaching"],["intention tremor","رعشه عند الحركه","يرتعش لما يمد ايده"]],
+[["ataxia","wobbly"],["ataxia","unsteady gait","ترنح","مشيته مهزوزه","ما يتوازن"]],
+[["clumsy","dropping things"],["clumsy","dropping things","يوقع الاشياء","ايده تخبط"]],
+[["shooting pain"],["shooting pain","الم نازل","الم يمتد","كهربا نازله"]],
+[["saddle numbness","between legs numb"],["saddle numbness","تنميل بين الرجلين","خدر حول الشرج"]],
+[["bladder control","wet himself"],["loss of bladder control","فقد التحكم في البول","يبول علي نفسه"]],
+[["morning back stiffness","stiff in morning"],["stiff back in morning","ظهره متيبس الصبح","تيبس ظهر صباحي"]],
+[["better moving","eases with movement"],["better with movement","يتحسن مع الحركه","يرتاح لما يتحرك"]],
+[["locking","knee locks","giving way"],["knee locking","giving way","ركبته تقفل","ركبته تخونه","ركبته تفلت"]],
+[["crepitus","grinding"],["crepitus","grinding knee","طقطقه ركبه","صوت طحن في المفصل"]],
+[["instability","unstable joint"],["unstable joint","مفصل غير ثابت","ركبته مش ثابته"]],
+[["deformity","deformed"],["deformity","deformed","تشوه","شكله متغير","معوج"]],
+[["unable to bear weight","cannot bear weight"],["cannot bear weight","cannot walk on it","ما يقدر يدوس عليها","ما يقدر يمشي عليها"]],
+[["swollen calf","calf swelling"],["swollen calf","سمانته متورمه","تورم سمانه"]],
+[["pitting"],["pitting edema","تورم يترك حفره","يضغط يترك علامه"]],
+[["spreading redness","cellulitis"],["spreading redness","احمرار ينتشر","خط احمر يمتد"]],
+[["abscess","boil","fluctuant"],["abscess","boil","خراج","دمل","تجمع صديد"]],
+[["non-healing","not healing"],["non healing wound","جرح ما يلتيم","جرح ما يطيب"]],
+[["gangrene","necrotic","black toes"],["gangrene","black toe","غرغرينا","اصبعه اسود"]],
+[["cold pale","pale cold"],["pale cold leg","رجله بيضا بارده","طرف شاحب بارد"]],
+[["absent pulse","no pulse"],["absent pulse","no pulse","ما فيه نبض","نبضه مش محسوس"]],
+[["bruit"],["bruit","لغط وعائي","صوت في الشريان"]],
+[["raised jvp","neck veins"],["raised jvp","distended neck veins","عروق رقبته بارزه","انتفاخ اورده الرقبه"]],
+[["displaced apex","apex beat"],["displaced apex","نبضه القلب مزاحه"]],
+[["gallop","third heart sound"],["gallop rhythm","صوت قلب ثالث"]],
+[["murmur"],["heart murmur","murmur","لغط قلب","نفخه قلبيه"]],
+[["pericardial rub"],["pericardial rub","احتكاك تامور"]],
+[["reduced air entry","silent chest"],["reduced air entry","silent chest","دخول هواء قليل","صدره ساكت"]],
+[["bronchial breathing"],["bronchial breathing","تنفس قصبي"]],
+[["dull to percussion","stony dull"],["stony dull","اصميه عند القرع","صوت مكتوم عند القرع"]],
+[["hyperresonant"],["hyperresonant","رنين زائد عند القرع"]],
+[["trachea deviated","tracheal deviation"],["tracheal deviation","قصبه هوائيه مزاحه","انحراف القصبه"]],
+[["accessory muscles"],["accessory muscles","يستخدم عضلات الرقبه للتنفس","يجهد في التنفس"]],
+[["tripod"],["tripod position","جالس منحني لقدام يتنفس"]],
+[["clubbing"],["clubbing","تعجر اصابع","اظافره مقوسه"]],
+[["splinter haemorrhages","splinter hemorrhages"],["splinter hemorrhages","خطوط دم تحت الاظافر"]],
+[["janeway","osler"],["janeway lesions","بقع في راحه اليد"]],
+[["conjunctival pallor","pale conjunctiva"],["conjunctival pallor","ملتحمه شاحبه","جفن عينه شاحب"]],
+[["angular stomatitis"],["angular stomatitis","تشقق زوايا الفم"]],
+[["glossitis","smooth tongue","sore tongue"],["glossitis","sore tongue","التهاب لسان","لسانه ناعم ويوجعه"]],
+[["koilonychia","spoon nails"],["koilonychia","اظافر ملعقيه"]],
+[["goitre","goiter","thyroid swelling"],["goitre","goiter","تضخم غده درقيه","ورم في الرقبه من قدام"]],
+[["lid lag","exophthalmos","proptosis"],["exophthalmos","proptosis","جحوظ عين","عيونه بارزه"]],
+[["fine tremor"],["fine tremor","رعشه خفيفه في اليدين"]],
+[["slow reflexes","delayed relaxation"],["delayed reflexes","منعكسات بطيئه"]],
+[["brisk reflexes","hyperreflexia"],["brisk reflexes","منعكسات زائده","منعكساته قويه"]],
+[["absent reflexes","areflexia"],["absent reflexes","منعكسات غائبه"]],
+[["upgoing plantar","babinski"],["upgoing plantar","babinski","منعكس اخمصي صاعد"]],
+[["wasting","muscle wasting","atrophy"],["muscle wasting","ضمور عضلات","عضلاته ضامره"]],
+[["fasciculation"],["fasciculations","نفضات عضليه","عضلاته تنفض"]],
+[["foot drop"],["foot drop","سقوط قدم","ما يقدر يرفع قدمه"]],
+[["wrist drop"],["wrist drop","سقوط رسغ","ايده نازله ما تترفع"]],
+[["ascites","shifting dullness"],["ascites","shifting dullness","ماء في البطن","استسقاء بطني"]],
+[["hepatomegaly","enlarged liver","liver edge"],["enlarged liver","hepatomegaly","كبد متضخم","حافه الكبد محسوسه"]],
+[["splenomegaly","enlarged spleen"],["enlarged spleen","splenomegaly","طحال متضخم"]],
+[["spider naevi","spider nevi"],["spider nevi","عناكب وعائيه علي الجلد"]],
+[["palmar erythema"],["palmar erythema","احمرار راحه اليد"]],
+[["asterixis","flapping tremor"],["asterixis","flapping tremor","رعشه خافقه","ايده تخفق"]],
+[["ketone breath","acetone breath"],["acetone breath","ريحه اسيتون","نفسه ريحه تفاح"]],
+[["kussmaul","deep breathing"],["kussmaul breathing","تنفس عميق سريع","يتنفس بسرعه وعمق"]],
+[["dehydrated","dry tongue","dry mucous"],["dehydrated","dry tongue","جفاف","لسانه ناشف","عطشان وناشف"]],
+[["sunken eyes"],["sunken eyes","عيونه غايره"]],
+[["skin turgor"],["reduced skin turgor","جلده ما يرجع بسرعه"]],
+[["capillary refill"],["capillary refill","رجوع الدم للظفر بطيء"]],
+[["mottled"],["mottled skin","جلد مرقط","جلده مبقع"]],
+[["petechiae","non-blanching","does not blanch"],["petechiae","non blanching rash","نقط حمرا ما تروح بالضغط","طفح ما يبيض بالضغط"]],
+[["urticaria","hives","wheals"],["hives","urticaria","شرى","ارتيكاريا","حبوب منتفخه تحكه"]],
+[["angioedema"],["angioedema","تورم شفايف ولسان","تورم وجه مفاجئ"]],
+[["vesicles"],["vesicles","حويصلات","فقاعات صغيره"]],
+[["pustules"],["pustules","بثور صديديه","حبوب بصديد"]],
+[["scaling","scaly"],["scaly skin","قشور جلد","جلده يقشر"]],
+[["changing mole","mole changed"],["changing mole","شامه تغيرت","خال كبر","شامه تكبر"]],
+[["bleeding lesion","lesion bleeds"],["bleeding mole","شامه تنزف","حبه تنزف"]],
+[["patchy hair"],["patchy hair loss","فراغات شعر","بقع صلع"]],
+[["excess hair","hirsutism"],["excess hair","hirsutism","شعر زائد","شعر في الوجه"]],
+[["acne"],["acne","حب شباب"]],
+[["stretch marks","striae"],["stretch marks","striae","علامات تمدد","خطوط علي البطن"]],
+[["moon face","central obesity","buffalo hump"],["moon face","وجه قمري","سمنه في البطن والوجه"]],
+[["hyperpigmentation","darkening skin"],["hyperpigmentation","اسمرار جلد","تصبغات داكنه"]],
+[["vitiligo","white patches"],["vitiligo","white patches","بهاق","بقع بيضا"]],
+[["photosensitivity","rash in sun"],["photosensitivity","حساسيه للشمس","طفح مع الشمس"]],
+[["raynaud","fingers white"],["raynaud","اصابعه تبيض في البرد","اصابعه يتغير لونها"]],
+[["dry eyes","gritty eyes"],["dry eyes","gritty eyes","جفاف عين","عينه ناشفه","رمل في عينه"]],
+[["parotid swelling"],["parotid swelling","تورم الغده النكفيه","خده متورم"]],
+[["genital ulcers"],["genital ulcers","قرح تناسليه","قرح في الاعضاء"]],
+[["urethral discharge"],["urethral discharge","افرازات من العضو","صديد من الاحليل"]],
+[["testicular lump"],["testicular lump","كتله في الخصيه","حبه في الخصيه"]],
+[["erectile dysfunction"],["erectile dysfunction","ضعف انتصاب","ما يقدر ينتصب"]],
+[["loss of libido","low libido"],["low libido","قله رغبه جنسيه"]],
+[["galactorrhoea","galactorrhea"],["galactorrhea","حليب من الحلمه","افراز حليبي"]],
+[["amenorrhoea"],["amenorrhea","انقطاع الدوره","ما تجيها الدوره"]],
+[["oligomenorrhoea","infrequent periods"],["infrequent periods","دوره متباعده","دورتها كل فتره طويله"]],
+[["intermenstrual bleeding","bleeding between periods"],["bleeding between periods","نزيف بين الدورات","دم بين الدورتين"]],
+[["postcoital bleeding","bleeding after sex"],["bleeding after sex","نزيف بعد الجماع","دم بعد العلاقه"]],
+[["pelvic mass"],["pelvic mass","كتله في الحوض"]],
+[["prolapse","bulge vagina"],["vaginal prolapse","هبوط مهبلي","شي نازل من تحت","احساس بكره في المهبل"]],
+[["vaginal dryness"],["vaginal dryness","جفاف مهبلي"]],
+[["infertility","cannot conceive"],["infertility","تاخر حمل","ما تحمل","يحاولون الحمل"]],
+[["miscarriage"],["miscarriage","اجهاض","فقدت الحمل"]],
+[["reduced fetal movements"],["reduced fetal movements","حركه الجنين قلت","البيبي ما يتحرك"]],
+[["waters broken","leaking fluid pregnancy"],["waters broken","نزل ماء الجنين","تسرب ماء الحمل"]],
+[["contractions","labour pains"],["contractions","طلق","انقباضات ولاده"]],
+[["mastitis","red breast"],["mastitis","التهاب ثدي","ثديها احمر ويوجعها"]],
+[["cracked nipples"],["cracked nipples","تشقق حلمات","حلمتها توجعها"]],
+[["witnessed apnoea","stops breathing sleep"],["witnessed apneas","يوقف نفسه وهو نايم","شخير عالي"]],
+[["daytime sleepiness"],["daytime sleepiness","نعاس بالنهار","ينام بالنهار"]],
+[["early waking"],["early waking","يصحي بدري وما ينام"]],
+[["nightmares"],["nightmares","كوابيس"]],
+[["hallucinations","hearing voices"],["hallucinations","hearing voices","يسمع اصوات","يشوف اشياء مش موجوده","هلاوس"]],
+[["paranoid"],["paranoid","يعتقد الناس ضده","شكاك في الناس"]],
+[["grandiosity","grandiose"],["grandiose","يعتقد عنده قدرات خاصه","افكار عظمه"]],
+[["racing thoughts"],["racing thoughts","افكاره سريعه","افكار متسارعه"]],
+[["pressured speech","talking fast"],["pressured speech","يتكلم بسرعه كثير","كلامه سريع ما يوقف"]],
+[["anhedonia","lost interest"],["lost interest","ما عاد يستمتع","فقد الاهتمام"]],
+[["guilt","worthless"],["feeling worthless","احساس بالذنب","يحس نفسه بلا قيمه"]],
+[["cannot concentrate","concentration poor"],["cannot concentrate","ما يركز","تشتت انتباه","صعوبه تركيز"]],
+[["disoriented"],["disoriented","مش عارف هو فين","تايه عن المكان والزمان"]],
+[["agitated"],["agitated","هياج","مش مستقر","متحرك كثير"]],
+[["withdrawn"],["withdrawn","منعزل","انسحب من الناس"]],
+[["binge eating"],["binge eating","نوبات اكل كثير","ياكل بشراهه"]],
+[["purging","vomiting after eating"],["self induced vomiting","يرجع نفسه بعد الاكل"]],
+[["fear of weight gain"],["fear of weight gain","خوف من زياده الوزن","يخاف يسمن"]],
+[["body image","feels fat"],["body image","يشوف نفسه سمين"]],
+[["needs drink morning","craving alcohol"],["morning drinking","يشرب من الصبح","يحتاج خمر عشان يهدا"]],
+[["withdrawal shakes"],["withdrawal shakes","رعشه لما يوقف الشرب"]],
+[["injecting drugs","needle sharing"],["injecting drugs","يتعاطي بالحقن","يشارك ابر"]],
+[["overdose taken","tablets taken"],["overdose","اخد جرعه زائده","بلع حبوب كثير"]],
+[["cut himself","cut herself","self harm cuts"],["cut himself","جرح نفسه","يقطع ايده"]],
+[["suicidal thoughts","want to die"],["suicidal thoughts","افكار انتحار","يفكر يموت نفسه","ما يبي يعيش"]],
+[["bereavement","grief"],["bereavement","فقد عزيز","مات له قريب","حزن علي وفاه"]],
+[["job loss","financial stress"],["job loss","فقد وظيفته","ضغط مادي","مشاكل فلوس"]],
+[["domestic abuse","partner hits"],["domestic abuse","زوجها يضربها","عنف اسري","يتعرض للضرب في البيت"]],
+[["keeps falling","falls recurrent"],["keeps falling","يقع كثير","سقوط متكرر"]],
+[["fear of falling"],["fear of falling","خوف من السقوط"]],
+[["walking aid","uses stick"],["walking stick","يستخدم عصا","يمشي بعكاز"]],
+[["faecal incontinence","bowel leakage"],["fecal incontinence","سلس براز","ما يمسك البراز"]],
+[["cannot chew","dentures"],["cannot chew","ما يقدر يمضغ","مشاكل اسنان وطقم"]],
+[["hearing aid"],["hearing aid","سماعه اذن","ضعف سمع"]],
+[["lives alone"],["lives alone","عايش لوحده","يسكن وحده"]],
+[["carer","caregiver"],["carer","عنده مرافق","مساعده في البيت"]],
+[["recent discharge","just discharged"],["recently discharged","طلع من المستشفي قريب","خرج من التنويم"]],
+[["frequent admissions"],["frequent admissions","يدخل المستشفي كثير","تنويم متكرر"]],
+[["vaccinated","immunisation"],["vaccinated","مطعم","اخد التطعيم"]],
+[["unvaccinated"],["unvaccinated","مش مطعم","ما اخد تطعيمات"]],
+[["mosquito"],["mosquito bites","لدغات ناموس","قرص بعوض"]],
+[["tick bite"],["tick bite","لدغه قراد"]],
+[["fresh water swimming"],["freshwater swimming","سبح في بحيره","سباحه في ماء عذب"]],
+[["unpasteurised","raw milk"],["raw milk","حليب غير مبستر","لبن خام"]],
+[["undercooked meat"],["undercooked meat","لحم مش مستوي","اكل لحم ني"]],
+[["recent antibiotics"],["recent antibiotics","اخد مضاد حيوي قريب"]],
+[["chemotherapy"],["chemotherapy","علاج كيماوي","ياخد كيماوي"]],
+[["immunosuppressed"],["immunosuppressed","مناعته ضعيفه","مثبط مناعه"]],
+[["neutropenic"],["neutropenic","نقص عدلات","كريات بيضاء نازله"]],
+[["central line","picc line"],["central line","قسطره وريديه مركزيه","لاين مركزي"]],
+[["urinary catheter","foley"],["urinary catheter","قسطره بوليه","فولي"]],
+[["stoma","colostomy","ileostomy"],["stoma","colostomy","فغر","كيس اخراج","ستوما"]],
+[["dialysis"],["dialysis","غسيل كلي","يغسل كلي"]],
+[["transplant"],["transplant","زراعه عضو","زارع كلي"]],
+[["prosthetic joint","joint replacement"],["joint replacement","مفصل صناعي","غير مفصل"]],
+[["pacemaker"],["pacemaker","منظم ضربات قلب","جهاز قلب"]],
+[["stent"],["stent","دعامه قلب","ركب دعامه"]],
+[["bypass surgery","cabg"],["bypass surgery","عمليه قلب مفتوح","مجازاه قلبيه"]],
+[["valve replacement"],["valve replacement","غير صمام قلب","صمام صناعي"]],
+[["insulin"],["insulin","انسولين","ياخد انسولين"]],
+[["metformin"],["metformin","ميتفورمين","منظم سكر"]],
+[["inhaler","puffer"],["inhaler","بخاخ صدر","يستخدم بخاخ"]],
+[["nebuliser","nebulizer"],["nebulizer","جلسه بخار","نيبولايزر"]],
+[["home oxygen"],["home oxygen","اكسجين في البيت"]],
+[["cpap"],["cpap","جهاز ضغط هوائي","سيباب"]],
+[["ace inhibitor","ramipril","lisinopril"],["ace inhibitor","راميبريل","دواء ضغط"]],
+[["beta blocker","bisoprolol"],["beta blocker","بيسوبرولول","حاصر بيتا"]],
+[["statin","atorvastatin"],["statin","اتورفاستاتين","دواء كوليسترول"]],
+[["aspirin","-allergy"],["aspirin","اسبرين"]],
+[["clopidogrel"],["clopidogrel","كلوبيدوجريل"]],
+[["apixaban","rivaroxaban"],["apixaban","rivaroxaban","مميع حديث"]],
+[["nsaid","ibuprofen","diclofenac"],["ibuprofen","diclofenac","بروفين","فولتارين","مضاد التهاب"]],
+[["opioid","morphine","tramadol"],["morphine","tramadol","مورفين","ترامادول","مسكن قوي"]],
+[["paracetamol"],["paracetamol","بنادول","باراسيتامول"]],
+[["penicillin allergy"],["penicillin allergy","حساسيه بنسلين"]],
+[["contrast allergy"],["contrast allergy","حساسيه صبغه اشعه"]],
+[["nut allergy","peanut allergy"],["nut allergy","حساسيه مكسرات","حساسيه فول سوداني"]],
+[["st elevation","st depression"],["st elevation","تخطيط فيه ارتفاع","رسم قلب متغير"]],
+[["troponin raised","troponin positive"],["troponin raised","تروبونين مرتفع","انزيمات قلب مرتفعه"]],
+[["d-dimer"],["d dimer","دي دايمر"]],
+[["ct scan","ct head","ct chest"],["ct scan","اشعه مقطعيه","سي تي"]],
+[["mri"],["mri","رنين مغناطيسي"]],
+[["ultrasound"],["ultrasound","سونار","موجات فوق صوتيه","التراساوند"]],
+[["chest x","cxr"],["chest x ray","اشعه صدر","اكس راي"]],
+[["blood culture"],["blood culture","مزرعه دم"]],
+[["dipstick","nitrites"],["urine dipstick","شريط بول","تحليل بول سريع"]],
+[["ketones"],["ketones","كيتونات","اسيتون في البول"]],
+[["lactate"],["lactate","لاكتات مرتفع"]],
+[["crp raised"],["crp raised","بروتين التهاب مرتفع","سي ار بي عالي"]],
+[["white cells high","leucocytosis"],["white cells high","كريات بيضاء مرتفعه"]],
+[["platelets low","thrombocytopenia"],["platelets low","صفايح نازله","نقص صفايح"]],
+[["low haemoglobin","hb low"],["low hemoglobin","هيموجلوبين نازل","فقر دم"]],
+[["sodium low","hyponatraemia"],["sodium low","صوديوم نازل"]],
+[["sodium high","hypernatraemia"],["sodium high","صوديوم عالي"]],
+[["potassium high","hyperkalaemia"],["potassium high","بوتاسيوم عالي"]],
+[["potassium low","hypokalaemia"],["potassium low","بوتاسيوم نازل"]],
+[["calcium high","hypercalcaemia"],["calcium high","كالسيوم عالي"]],
+[["calcium low","hypocalcaemia"],["calcium low","كالسيوم نازل"]],
+[["creatinine raised"],["creatinine raised","كرياتينين مرتفع","وظائف كلي مرتفعه"]],
+[["liver enzymes raised","transaminases"],["liver enzymes raised","انزيمات كبد مرتفعه"]],
+[["bilirubin raised"],["bilirubin raised","بيليروبين مرتفع","صفراء مرتفعه"]],
+[["albumin low"],["albumin low","البومين نازل"]],
+[["hba1c"],["hba1c","سكر تراكمي"]],
+[["psa raised","psa high"],["psa raised","تحليل بروستاتا مرتفع"]],
+[["cholesterol high","ldl high"],["cholesterol high","كوليسترول عالي","دهون مرتفعه"]],
+[["proteinuria"],["proteinuria","بروتين في البول","زلال بول"]],
+
+[["hot and red","red, hot","hot joint"],["hot swollen joint","سخنه ومتورمه","حار ومتورم","احمر وسخن","مفصل حار متورم"]],
+[["hair coming out","hair loss"],["hair loss","تساقط شعر","شعرها يطيح","شعره يقع","شعر يطيح بكميات"]],
+[["bald patch"],["bald patches","فراغات شعر","بقع صلع","صلع موضعي"]],
+[["appetite gone","no hunger"],["no appetite","شهيته مسدوده","ما له نفس للاكل","فقدان شهيه","ما يشتهي الاكل"]],
+[["weight lost","lost weight"],["lost weight","نقص وزنه","خس وزن","وزنه نزل"]],
+[["eating less","less than half"],["eating less","اكله قل","ياكل قليل","قله اكل","ياكل اقل من نص اكله"]],
+[["total blackout","lost vision","vision loss"],["lost vision","فقد البصر","راح نظره","عمى مفاجي","ما يشوف خالص"]],
+[["no eye pain"],["!بدون الم عين","!ما في الم في العين","!painless eye"]],
+[["proximal weakness","hard to rise"],["hard to rise","صعب يقوم من الكرسي","صعوبه رفع اليدين","ضعف قريب"]],
+
 ];
 /* Negation cues, Arabic (fusha + Saudi/Gulf, Egyptian, Levantine) and
    English, matched on canonical tokens. Scope is token-based below:
@@ -410,6 +645,9 @@ function polarityAt(clauseCanon,termStart,termEnd){
     if(/(^| )(لا|ما|مش|مو|not|never)( |$)/.test(before)){res.ambiguous=true;res.note="double negation — check";return res}
   }
   var between=toks.slice(cue.b,ti).map(function(x){return x.t});
+  /* idiom ما له نفس (no appetite/desire): negation is spent on نفس,
+     findings after it are positive: ما له نفس للاكل ونقص وزنه */
+  if(/^(ما|مش|مو)$/.test(cue.phrase)&&between[0]==="له"&&between[1]==="نفس")return res;
   /* inability is a positive finding: مش قادر يتنفس / ما يقدر يبلع */
   if(/^(ما|مو|مش|لا|not|cannot|can)$/.test(cue.phrase)&&between.some(function(t){return ABILITY.indexOf(t)>-1}))return res;
   /* positive reset between cue and term ends the scope,
@@ -531,8 +769,34 @@ function edit1(a,b){
   }
   return d+(a.length-i)+(b.length-j)<=1;
 }
+var SYNW={ache:["pain"],aches:["pain"],aching:["pain"],hurt:["pain"],hurts:["pain"],hurting:["pain"],sore:["pain"],
+swollen:["swell","swelling"],puffy:["swell","swelling"],bloated:["distension","bloat"],winded:["breathless"],
+tired:["fatigue"],exhausted:["fatigue"],dizzy:["dizziness"],fainted:["syncope","faint"],
+throwing:["vomit"],puking:["vomit"],runny:["diarrhoea","discharge"],loose:["diarrhoea"],
+blocked:["obstruction","retention","constipation"],stuck:["retention","obstruction"],leaking:["incontinence","leak"],
+shaking:["tremor","rigor"],shivering:["rigor","chills"],sweaty:["sweating"],clammy:["sweating"],
+yellow:["jaundice"],pale:["pallor"],red:["erythema","redness"],
+weak:["weakness"],numb:["numbness"],tingling:["paraesthesia","numbness"],blurry:["blurred"],
+ringing:["tinnitus"],itchy:["itch","itching"],lumpy:["lump"],bump:["lump"],
+peeing:["urine","urinary"],pee:["urine"],poo:["stool"],poop:["stool"],belly:["abdominal"],tummy:["abdominal"],
+breathing:["breath","respiratory"],coughing:["cough"],wheezy:["wheeze"],
+sleepy:["somnolence","sleepiness"],forgetful:["memory"],confused:["confusion"],sad:["depress","mood"],
+worried:["anxiety"],scared:["anxiety"],thirsty:["thirst","polydipsia"],
+hungry:["appetite"],heavy:["pressure"],tight:["pressure","tightness"],
+burning:["burn","dysuria"],stabbing:["sharp"],crushing:["pressure"],squeezing:["pressure"],
+radiating:["radiation","radiates"],spreading:["radiation","spread"],shooting:["radiation"]};
+function stemW(w){w=String(w||"");
+  if(w.length>5&&/ing$/.test(w))w=w.slice(0,-3);
+  else if(w.length>4&&/ed$/.test(w))w=w.slice(0,-2);
+  else if(w.length>4&&/es$/.test(w))w=w.slice(0,-2);
+  else if(w.length>3&&/s$/.test(w)&&!/ss$/.test(w))w=w.slice(0,-1);
+  if(w.length>4&&/e$/.test(w))w=w.slice(0,-1);
+  return w}
 function parseFree(text,items,ccName){
   var cls=clauses(text), best={}, matchedSpans=[];
+  var itemDf={};items.forEach(function(x){var seen={};
+    toks((x.label||"")+" "+(x.phrase_pos||"")).forEach(function(t){var s=stemW(t);
+      if(!seen[s]){seen[s]=1;itemDf[s]=(itemDf[s]||0)+1}})});
   var cand=[];
   /* the complaint's own name is context, not a finding: حمى inside Fever,
      ضيق نفس inside Shortness of breath, صداع inside Headache */
@@ -569,12 +833,20 @@ function parseFree(text,items,ccName){
           }
         }
       });
-      /* label/phrase token overlap (English dictation) */
+      /* label/phrase token overlap, derived from the item itself:
+         stemming + patient synonym words (ache/hurt->pain, swollen->
+         swelling) so every item of the current complaint is reachable
+         in English even without a concept entry; a single distinctive
+         token (rare within this complaint) suffices at medium score. */
       var lt=toks((x.label||"")+" "+(x.phrase_pos||"")).filter(function(t){return t.length>2});
-      var ct=toks(cl), inter=lt.filter(function(t){return ct.indexOf(t)>-1});
+      var ct=toks(cl), ctStem=ct.map(stemW), inter=[];
+      lt.forEach(function(t){var st=stemW(t);
+        if(ctStem.indexOf(st)>-1||ct.some(function(c){return (SYNW[c]||[]).indexOf(st)>-1}))inter.push(t)});
       var uniq={};inter=inter.filter(function(t){return uniq[t]?false:(uniq[t]=1)});
-      if(uniq && inter.length>=2&&inter.length>=Math.min(3,lt.length)){var s2=3+inter.length;if(s2>score){score=s2;hitTerm=inter.join(" ")}}
+      if(inter.length>=2&&inter.length>=Math.min(3,lt.length)){var s2=3+inter.length;if(s2>score){score=s2;hitTerm=inter.join(" ")}}
       else if(inter.length===1&&inter[0].length>=6&&lt.length<=3){if(4>score){score=4;hitTerm=inter[0]}}
+      else if(inter.length===1&&inter[0].length>=4&&(itemDf[stemW(inter[0])]||99)<=2){
+        if(4.2>score){score=4.2;hitTerm=inter[0]}}
       if(score<4)return;
       var pos=hitPos>-1?hitPos:ncl.indexOf(hitTerm.split(" ")[0]);
       var inherent=/^(not|no|none|never)\b/i.test(x.label||"")||/^!/.test(hitTerm);
@@ -616,7 +888,7 @@ function parseFree(text,items,ccName){
     else if(!seenTerm[k])seenTerm[k]=o;
   });
   out.sort(function(a,b){return b.score-a.score||String(a.label).localeCompare(String(b.label))});
-  out=out.slice(0,12);
+  out=out.slice(0,16);
   /* unmatched content words, shown to the user, never swallowed */
   var used={};
   matchedSpans.forEach(function(s){canonAr(s).split(" ").forEach(function(w){used[w]=1})});
@@ -930,7 +1202,71 @@ function ccSearch(list,q){
   out.sort(function(a,b){return b.score-a.score||a.idx-b.idx});
   return out.slice(0,30);
 }
-window.QIN={norm:norm,search:search,parseFree:parseFree,parseDuration:parseDuration,order:order,CONCEPTS:CONCEPTS,ccSearch:ccSearch,CCSYN:CCSYN};
+/* Plan items mentioned in free text: explicit orders/tests only.
+   Prohibition rows are never suggested; plan suggestions are shown
+   unchecked by default (an order is a decision, not a finding).
+   Red flags are not ticked from text: they derive from the findings
+   themselves, so confirming a finding raises its flag automatically. */
+var PLANKW=[["ecg","ecg|تخطيط قلب|رسم قلب"],["troponin","troponin|تروبونين"],["chest x","cxr|chest x ray|اشعه صدر"],
+["ct","ct scan|اشعه مقطعيه"],["mri","mri|رنين مغناطيسي"],["ultrasound","ultrasound|سونار|التراساوند"],
+["aspirin","aspirin|اسبرين"],["oxygen","oxygen|اكسجين"],["iv access","iv access|كانيولا"],
+["bloods","bloods|تحاليل دم|فحوصات دم"],["fbc","fbc|صوره دم"],
+["glucose","glucose|قياس سكر"],["antibiotic","antibiotic|مضاد حيوي"],["analgesia","analgesia|مسكن"],
+["antiemetic","antiemetic|مضاد قيء"],["fluids","iv fluids|محاليل وريديه|سوائل وريديه"],
+["admit","admit|تنويم|ادخال المستشفي"],["refer","referral|تحويل|احاله"],["senior","senior review|مراجعه استشاري"],
+["monitor","monitor|مونيتور"],["catheter","catheter|قسطره"],["urinalysis","urinalysis|تحليل بول"],
+["culture","culture|مزرعه"],["echo","echo|ايكو|موجات قلب"],["d dimer","d dimer|دي دايمر"],
+["blood gas","blood gas|غازات دم"],["lactate","lactate|لاكتات"],["ketones","ketones|كيتون"],
+["steroid","steroid|كورتيزون"],["nebuliser","nebuliser|nebulizer|جلسه بخار"],["insulin","insulin|انسولين"],
+["anticoagulant","anticoagulant|مميع"],["thrombolysis","thrombolysis|مذيب جلطه"],["surgery","surgery|عمليه جراحيه"]];
+function parsePlan(text,PL){
+  if(!PL||!PL.length)return[];
+  var t=" "+canonAr(text)+" ", out=[];
+  PL.forEach(function(p){
+    if(p.lt==="proh"||p.hid||p.pt)return;
+    var lab=norm(p.l), hit="";
+    PLANKW.forEach(function(kw){
+      if(lab.indexOf(kw[0])<0)return;
+      kw[1].split("|").forEach(function(term){
+        var ct=canonAr(term);
+        if(ct&&t.indexOf(" "+ct+" ")>-1&&ct.length>hit.length)hit=term;});
+    });
+    if(!hit){
+      var lt=toks(p.l).filter(function(w){return w.length>3});
+      var ct2=toks(text), inter=lt.filter(function(w){return ct2.indexOf(w)>-1});
+      if(lt.length>=2&&inter.length>=2&&inter.length>=Math.ceil(lt.length*0.6))hit=inter.join(" ");
+    }
+    if(hit)out.push({label:p.l,group:p.g,term:hit});
+  });
+  out=out.filter(function(o){return o.label.length<=70});
+  out.sort(function(a,b){return a.label.length-b.label.length});
+  return out.slice(0,6);
+}
+/* Explicit numbers for numeric fields that exist in this complaint
+   (pain score, temperature, SpO2, glucose, Hb, electrolytes...). */
+var NUMKW=[["pain","pain score|pain|الم|وجع"],["temp","temperature|temp|حراره"],["spo2","spo2|sats|oxygen saturation|اكسجين|تشبع"],
+["gluc","glucose|sugar|سكر"],["glucose","glucose|sugar|سكر"],["hb","haemoglobin|hemoglobin|hb|هيموجلوبين"],["k","potassium|بوتاسيوم"],
+["na","sodium|صوديوم"],["creat","creatinine|كرياتينين"],["crp","crp"],["ca","calcium|كالسيوم"],
+["bmi","bmi"],["wt","weight|وزن"],["pef","peak flow"],["iop","eye pressure|ضغط عين"]];
+function parseNums(text,NUM){
+  if(!NUM||!NUM.length)return[];
+  var raw=String(text||""), out=[];
+  var pm=raw.match(/(\d+(?:\.\d+)?)\s*\/\s*10\b/);
+  NUM.forEach(function(n){
+    var key=n.k.replace(/^n_/,"");
+    var kw=null;NUMKW.forEach(function(k){if(k[0]===key)kw=k[1]});
+    if(key==="pain"&&pm){out.push({k:n.k,label:n.label,value:pm[1]});return}
+    if(!kw)return;
+    var terms=kw.split("|");
+    for(var i=0;i<terms.length;i++){
+      var re=new RegExp("(?:^|[^a-z0-9])"+terms[i].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[^0-9]{0,12}(\\d+(?:\\.\\d+)?)","i");
+      var m=raw.match(re);
+      if(m){out.push({k:n.k,label:n.label,value:m[1]});return}
+    }
+  });
+  return out;
+}
+window.QIN={norm:norm,search:search,parseFree:parseFree,parseDuration:parseDuration,parsePlan:parsePlan,parseNums:parseNums,order:order,CONCEPTS:CONCEPTS,ccSearch:ccSearch,CCSYN:CCSYN};
 
 /* ---------------- UI (browser only) ---------------- */
 if(typeof document==="undefined")return;
@@ -948,22 +1284,56 @@ function qinFail(where,e){
 var Q={H:"",E:""}, FREE={text:"",res:null,checked:{}};
 function escQ(s){return typeof A().esc==="function"?A().esc(s):String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function itemsFor(part){return part==="H"?A().CP2.H:A().CP2.E}
+/* Free-text entry is a button opening a sheet (like Full form), not a
+   permanent bar eating page height. The button sits in History, Exam,
+   Red flags and Plan; one sheet parses one sentence against ALL of the
+   complaint: history + exam findings together, plan orders mentioned,
+   explicit numbers and duration. Nothing saved without confirmation. */
+window.qinBtn=function(part){
+  if(!window.QINAPP)return "";
+  return '<div class="qinrow" style="margin:0 0 8px"><button type="button" class="btn s mini qinopen" data-qinopen="'+part+'" aria-haspopup="dialog">✎ Type findings — اكتب النتائج</button>'+
+    '<span class="small muted">history + exam + plan in one sentence</span></div>';
+};
 window.qinBar=function(part){
   if(!window.QINAPP)return '<p class="hint">Quick entry unavailable — tap the findings below.</p>';
   var ph=part==="H"?"Find a finding… ابحث: sweating / تعرق / SOB":"Find an exam finding… ابحث";
   var h='<div class="qinbar"><input type="search" data-qinsearch="'+part+'" value="'+escQ(Q[part])+'" placeholder="'+ph+'" autocomplete="off" aria-label="Find a finding">'+
     (Q[part]?'<button type="button" class="btn s mini" data-qinclear="'+part+'">Clear</button>':"")+'</div>'+
-    '<div id="qinres'+part+'"></div>';
-  if(part==="H"){
-    var mic=(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
-    h+='<details class="qinfree"'+(FREE.text?" open":"")+'><summary>Type or dictate the findings — يُترجم لبنود للمراجعة</summary>'+
-      '<textarea id="qintext" rows="2" placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، لا ضيق نفس">'+escQ(FREE.text)+'</textarea>'+
-      '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
-      '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
-      '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div></details>';
-  }
+    '<div id="qinres'+part+'"></div>'+window.qinBtn(part);
   return h;
 };
+function qinSheet(){
+  var sh=document.getElementById("qinsheet");
+  if(!sh){
+    sh=document.createElement("div");sh.id="qinsheet";sh.className="sheet hide";
+    sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Type findings");
+    document.body.appendChild(sh);
+  }
+  return sh;
+}
+function qinOpen(part){
+  var sh=qinSheet();
+  var mic=(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
+  sh.innerHTML='<div class="sheethead"><b>Type findings — اكتب النتائج</b>'+
+    '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
+    '<div class="sheetbody"><p class="hint">One sentence can cover history, examination, plan orders and numbers. '+
+    'Suggestions are grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.</p>'+
+    '<textarea id="qintext" rows="3" style="width:100%;box-sizing:border-box" '+
+    'placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، مافي ضيق تنفس، بالفحص تعرق وخرخرة، عملنا تخطيط قلب وتروبونين">'+escQ(FREE.text)+'</textarea>'+
+    '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
+    '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
+    '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div></div>';
+  sh.classList.remove("hide");
+  if(document.body&&document.body.style)document.body.style.overflow="hidden";
+  sh.scrollTop=0;
+  var ta=document.getElementById("qintext");if(ta&&ta.focus)try{ta.focus()}catch(e){}
+}
+function qinClose(){
+  var sh=document.getElementById("qinsheet");
+  if(sh)sh.classList.add("hide");
+  if(document.body&&document.body.style)document.body.style.overflow="";
+}
+window.qinOpen=qinOpen;window.qinClose=qinClose;
 function qinResults(part){
   var box=document.getElementById("qinres"+part);if(!box)return;
   var q=Q[part];
@@ -979,7 +1349,10 @@ function qinSugHTML(){
   if(!r.suggestions.length&&!r.duration)
     return '<p class="hint">No findings matched. Try other words, or tap the chips below.'+(r.unmatched.length?' Not matched: '+escQ(r.unmatched.join("، ")):"")+'</p>';
   var h='<div class="lbl xl">Review, then confirm — راجع ثم أكّد</div>';
+  var lastPart="";
   r.suggestions.forEach(function(s,i){
+    var part=s.x&&s.x._part==="E"?"Examination":"History";
+    if(part!==lastPart){lastPart=part;h+='<div class="lbl xl" style="margin-top:10px">'+part+'</div>'}
     var cur=(A().draft.qa||{})[A().cpq(s.id)]||0;
     var already=cur===s.polarity;
     h+='<label class="qinsugrow"><input type="checkbox" data-qinpick="'+i+'"'+(FREE.checked[i]&&!already?" checked":"")+(already?" disabled":"")+'>'+
@@ -987,6 +1360,21 @@ function qinSugHTML(){
       '<b>'+escQ(s.label)+'</b> <small class="muted">'+escQ(s.group||"")+' · “'+escQ(s.phrase||s.term)+'” · '+(s.confidence||"")+' confidence'+(s.ambiguous?' · ⚠ '+(s.note||"ambiguous — check"):"")+(s.fuzzy?' · spelling match':"")+
       (s.conflict?' · alternative in same group — check only if this is the one':"")+(s.dup?' · same finding on exam — check if you found it there too':"")+(already?" · already set":"")+'</small></label>';
   });
+  if(r.plan&&r.plan.length){
+    h+='<div class="lbl xl" style="margin-top:10px">Plan mentioned — check only if ordered</div>';
+    r.plan.forEach(function(pl,i){
+      var already=(A().draft.plan||[]).indexOf(pl.label)>-1;
+      h+='<label class="qinsugrow"><input type="checkbox" data-qinplan="'+i+'"'+(already?" disabled":"")+'>'+
+        '<span class="pill">Plan</span> <b>'+escQ(pl.label)+'</b> <small class="muted">'+escQ(pl.group||"")+' · “'+escQ(pl.term)+'”'+(already?" · already in plan":"")+'</small></label>';
+    });
+  }
+  if(r.nums&&r.nums.length){
+    h+='<div class="lbl xl" style="margin-top:10px">Numbers</div>';
+    r.nums.forEach(function(nm,i){
+      h+='<label class="qinsugrow"><input type="checkbox" data-qinnum="'+i+'" checked>'+
+        '<span class="pill">Number</span> <b>'+escQ(nm.label)+': '+escQ(nm.value)+'</b></label>';
+    });
+  }
   if(r.duration){
     h+='<label class="qinsugrow"><input type="checkbox" data-qindur="1"'+(FREE.checked.dur?" checked":"")+'>'+
       '<span class="pill">Duration</span> <b>'+r.duration.value+" "+escQ(r.duration.unit)+'</b> <small class="muted">sets the complaint duration</small></label>';
@@ -1001,6 +1389,9 @@ function qinSuggest(){
   var ta=document.getElementById("qintext");if(!ta)return;
   FREE.text=ta.value;
   A().CP2.H.forEach(function(x){x._part='H'});A().CP2.E.forEach(function(x){x._part='E'});FREE.res=parseFree(FREE.text,A().CP2.H.concat(A().CP2.E),A().draft&&A().draft.cc);
+  FREE.res.suggestions.sort(function(a,b){return ((a.x._part==="E")-(b.x._part==="E"))||b.score-a.score});
+  FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[]);
+  FREE.res.nums=parseNums(FREE.text,A().CP2.NUM||[]);
   FREE.checked={};
   FREE.res.suggestions.forEach(function(s,i){FREE.checked[i]=!s.conflict&&!s.dup&&!s.ambiguous&&s.confidence!=="low"});
   FREE.checked.dur=!!FREE.res.duration;
@@ -1021,6 +1412,14 @@ function qinApply(){
     var cb=document.querySelector('[data-qinpick="'+i+'"]');
     if(cb&&cb.checked&&!cb.disabled){qinSet(s.id,s.polarity);n++}
   });
+  (FREE.res.plan||[]).forEach(function(pl,i){
+    var cb=document.querySelector('[data-qinplan="'+i+'"]');
+    if(cb&&cb.checked&&!cb.disabled&&(A().draft.plan||[]).indexOf(pl.label)<0&&typeof A().cpPlanTap==="function"){A().cpPlanTap(pl.label);n++}
+  });
+  (FREE.res.nums||[]).forEach(function(nm,i){
+    var cb=document.querySelector('[data-qinnum="'+i+'"]');
+    if(cb&&cb.checked){A().draft.v=A().draft.v||{};A().draft.v[nm.k]=nm.value;n++}
+  });
   var dc=document.querySelector("[data-qindur]");
   if(dc&&dc.checked&&FREE.res.duration){
     A().draft.dn=String(FREE.res.duration.value);
@@ -1032,7 +1431,9 @@ function qinApply(){
   FREE.res=null;FREE.checked={};
   if(typeof A().cpHist==="function")A().cpHist();
   if(typeof A().cpExam==="function")A().cpExam();
+  if(typeof A().renderPlan==="function")try{A().renderPlan()}catch(e){}
   if(typeof A().cpRefresh==="function")A().cpRefresh();
+  qinClose();
 }
 function qinRestNegative(part,group){
   var items=itemsFor(part).filter(function(x){return x.group===group&&!x.gn&&!x.normal&&!x.dep&&!x.hid&&!A().cpAgeHid(A().draft,x.id)});
@@ -1064,6 +1465,8 @@ function qinClick(e){
   var el=e.target.closest&&e.target.closest("button");if(!el||!el.dataset)return;
   var d=el.dataset;
   if(d.qinclear!==undefined){Q[d.qinclear]="";if(d.qinclear==="H")A().cpHist();else A().cpExam();A().cpRefresh();return}
+  if(d.qinopen!==undefined){qinOpen(d.qinopen);return}
+  if(d.qinclose!==undefined){qinClose();return}
   if(d.qinsuggest!==undefined){qinSuggest();return}
   if(d.qinapply!==undefined){qinApply();return}
   if(d.qinall!==undefined||d.qinnone!==undefined){

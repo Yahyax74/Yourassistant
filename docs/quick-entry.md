@@ -2,8 +2,9 @@
 
 Three layers over the existing chip form; no data or saved-case format
 change. Selections still go through `cpTap` into `qa[P_itemid]`.
-Implementation: `qin.js`, inlined verbatim into `index.html` (3.6.1) so
-preview/service-worker can never serve a mismatched module version; the
+Implementation: `qin.js` (inlined 3.6.1-3.8.3; external version-stamped
+`qin.js?v=…` from 3.9.0 because inlining pushed index.html over the
+push size limit — the stamp plus network-first SW prevent skew); the
 app publishes a `window.QINAPP` bridge from inside its IIFE, which is
 the only way qin.js reaches CP2/draft/cpTap (they are not globals —
 referencing them bare was the 3.6.0 dead-in-browser bug).
@@ -81,3 +82,48 @@ Revisit only as authored, reviewed presets — never auto-generated.
   languages, checked-by-default precision 55% (extras are mostly
   reasonable alternatives shown for review; nothing saves unconfirmed).
   Complaint search verified for all 215 complaints by main synonym.
+
+## 3.9.0 — swipe strips, free-text sheet everywhere, wider language
+- Option strips restored (Nasser): each question shows its options in
+  at most 2-3 rows; beyond that they scroll sideways by swipe inside
+  the same space instead of wrapping and lengthening the page. A
+  `chipWrap` CSS override (present on main too) had killed the
+  original `.blk` grid strip; other option rows (`.strip`, Rx/library
+  chips) still scrolled, which is the pattern restored. Few options
+  (<=6) wrap; many swipe (2 rows, 3 when >9). The cue that more
+  exists is design only — edge fade (`.blk.fr/.fl` masks, updated live
+  on scroll) and the last chip cut off — no button, no text. The
+  first selected chip is scrolled into view on render so a previous
+  selection is not hidden off-strip; instant search still surfaces
+  folded items above the list. Ordering unchanged (essential, then
+  discriminating, inside logical sections).
+- Free text is now a "Type findings — اكتب النتائج" button opening a
+  sheet (like Full form), not a permanent bar. The button is in
+  History, Exam, Red flags, Plan and Past history. One sentence is
+  parsed against everything: history + exam findings together
+  (grouped under their headings), plan orders/tests mentioned
+  (separate group, unchecked by default — an order is a decision;
+  prohibition rows never suggested; applied via cpPlanTap), explicit
+  numbers for numeric fields that exist in the complaint (pain
+  score, temperature, SpO2, glucose, Hb, electrolytes...), and
+  duration. Red flags are not ticked from text: they derive from
+  confirmed findings, so confirming a finding raises its flag.
+  Nothing saves without confirmation; ambiguous/low/conflict/
+  duplicate suggestions start unchecked; unmatched words stay visible.
+- Wider understanding: concept dictionary roughly doubled (~230 new
+  concepts: exam signs, labs, drug classes, gynae/psych/geriatric/
+  exposure phrasing, patient expressions in fusha + dialects), plus
+  derivation from the current complaint's own items — label/phrase
+  token matching with stemming and patient synonym words
+  (ache/hurt->pain, swollen->swelling, belly->abdominal...), and a
+  single distinctive token (rare within this complaint) suffices at
+  low confidence. Idiom scope fix: ما له نفس للاكل ونقص وزنه keeps
+  the weight loss positive without weakening ينفي ضيق النفس والتعرق.
+- Corpus: 185 sentences (51 new, varied sections): recall 351/363
+  (96.7%), reversed-negation errors 0, checked-by-default precision
+  50.8% honestly — broader matching proposes more plausible extras
+  for review; nothing saves unconfirmed. DOM test (48 checks) drives
+  the real listeners: button opens sheet from History and Exam,
+  one sentence proposes grouped History + Examination + Plan,
+  plan unchecked by default and applied only when confirmed, sheet
+  closes after confirm; swipe CSS/rows/fade asserted.
