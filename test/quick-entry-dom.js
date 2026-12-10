@@ -35,7 +35,7 @@ function ok(c, m) { checks++; if (!c) { fails++; console.log('FAIL', m); } }
    + network-first SW prevent version skew, as with i18n/cpx2/r3rx) ---- */
 ok(html.includes('window.QINAPP={get CP2(){return CP2},get draft(){return draft}'),
    'QINAPP bridge published from inside the app IIFE');
-ok(html.includes('<script src="qin.js?v=3.9.1"></script>'), 'qin.js loaded version-stamped');
+ok(html.includes('<script src="qin.js?v=4.0.0"></script>'), 'qin.js loaded version-stamped');
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const inline = qinFile;
 
