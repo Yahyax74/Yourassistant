@@ -5029,6 +5029,7 @@ function cpRank(c) {
   pool.sort(function (a, b) { return b.rank - a.rank || b.s - a.s || (b.d.critical ? 1 : 0) - (a.d.critical ? 1 : 0) || a.k - b.k; });
   var top = pool.slice(0, 3);
   if (top.length > 1) top = top.filter(function (x, i) { return i === 0 || x.rank >= top[0].rank - 7; });
+  if (top.length && top.length < 3) { var _rest = all.filter(function (x) { return x.s >= 2 && top.indexOf(x) < 0 && (!x.d.exclusion || (!anyFlag && crit0)); }).sort(function (a, b) { return b.rank - a.rank || b.s - a.s || a.k - b.k; }); for (var _fi = 0; _fi < _rest.length && top.length < 3; _fi++) top.push(_rest[_fi]); }
   var cantAll = all.filter(function (x) { return x.d.critical && x.s > 0 && top.indexOf(x) < 0; }).sort(function (a, b) { return b.rank - a.rank; });
   var cant = cantAll.slice(0, 5);
   return { top: top, cant: cant, cantMore: cantAll.length - cant.length, all: all, pool: pool };
@@ -5104,18 +5105,18 @@ function cpDdxRender(){
   var rk=cpRank(draft), st=cpStern(draft), du=cpDissUnlikely(draft), d3=draft.ddx||["","",""];
   var sig=JSON.stringify([rk.top.map(function(x){return x.k+":"+x.s+":"+x.m.length+":"+x.rank.toFixed(2)}),rk.cant.map(function(x){return x.k+":"+x.s}),rk.cantMore,st&&[st.n,st.pct,st.why],du,d3,draft.age,draft.sex,rk.all.some(function(x){return x.s>0}),JSON.stringify(draft.qa||{})]);
   if(cpSig.ddx===sig)return; cpSig.ddx=sig;
-  var h='<div class="lbl xl" style="margin-top:0">Suggested from your entries</div>';
+  var h='<div class="lbl xl" style="margin-top:0">Suggested from your entries'+(rk.top.length?' ('+rk.top.length+')':'')+'</div>';
   if(!rk.top.length)h+='<div class="small muted">Diagnoses appear as you tap findings.</div>';
   else{rk.top.forEach(function(x){h+=cpDxRow(x,false)});
-    h+='<div class="row" style="margin-top:8px"><button type="button" class="btn s mini" data-cpuse="1">Use these 3 as my list</button></div>'}
+    h+='<div class="row" style="margin-top:8px"><button type="button" class="btn s mini" data-cpuse="1">'+(rk.top.length===1?'Use this as my list':'Use these '+rk.top.length+' as my list')+'</button></div>'}
   if(rk.cant.length){h+='<div class="lbl xl redl">Do not miss</div>';rk.cant.forEach(function(x){h+=cpDxRow(x,true)});if(rk.cantMore)h+='<div class="small muted">+'+rk.cantMore+' weaker critical matches</div>'}
   var _nq=cpNextQ(draft,rk);if(_nq)h+='<div class="dxnote">Ask next: <b>'+esc(_nq.label)+'</b> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="1">Yes</button> <button type="button" class="btn s mini" data-cpnq="'+esc(_nq.id)+'" data-cpnqv="2">No</button></div>';
   (CP2.NOTES||[]).forEach(function(nt){if(cpEval(draft,nt.when))h+='<div class="dxnote'+(nt.ok?' ok':'')+'">'+esc(nt.text)+'</div>'});
   if(du)h+='<div class="dxnote ok">Aortic dissection is unlikely: no tearing pain, no wide mediastinum, no unequal pulses or arm BPs.</div>';
   if(st){h+='<div class="dxnote"><b>Pain pattern: '+esc(st.lab)+'</b> ('+st.n+' of 3: behind the breastbone, brought on by effort, eased by rest).'+(st.pct!==null?' About '+st.pct+'% chance of heart artery disease for this age group and sex.':' '+esc(st.why))+'</div>'}
   h+='<p class="hint">Ordered by matching findings.</p>';
-  h+='<div class="lbl xl">Or pick your own three</div><div class="chips">'+CP2.DX.filter(function(x){return !cpDxAgeEx(draft,x)}).map(function(x){var i=d3.indexOf(x.name);return '<button type="button" class="chip sm'+(i>-1?" on":"")+'" data-cpdx="'+x.id+'">'+(i>-1?(i+1)+" \u00b7 ":"")+esc(x.name)+'</button>'}).join("")+'</div>';
-  var rd=d3.map(function(n){var ids=cpLibByName(n);if(!ids.length)ids=libMatches(n).map(function(e){return e.id});var dxo=CP2.DX.filter(function(q){return q.name===n})[0],cb=dxo?cpCalcBtn(dxo.id,n):'';return (ids.length||cb||(dxo&&dxKey(dxo.id)))?'<span class="cprd"><span class="small">'+esc(n)+'</span> '+cpReadBtn(ids,n,dxo&&dxo.id)+cb+'</span>':''}).join("");
+  h+='<div class="lbl xl">Or pick your own (up to three)</div><div class="chips">'+CP2.DX.filter(function(x){return !cpDxAgeEx(draft,x)}).map(function(x){var i=d3.indexOf(x.name);return '<button type="button" class="chip sm'+(i>-1?" on":"")+'" data-cpdx="'+x.id+'">'+(i>-1?(i+1)+" \u00b7 ":"")+esc(x.name)+'</button>'}).join("")+'</div>';
+  var rd=d3.map(function(n){if(!n)return '';var ids=cpLibByName(n);if(!ids.length)ids=libMatches(n).map(function(e){return e.id});var dxo=CP2.DX.filter(function(q){return q.name===n})[0],cb=dxo?cpCalcBtn(dxo.id,n):'',rb=cpReadBtn(ids,n,dxo&&dxo.id);var just=rb?'':' <span class="small muted">No library topic is linked to this diagnosis yet \u2014 search the Library for \u201c'+esc(n)+'\u201d.</span>';return '<span class="cprd"><span class="small">'+esc(n)+'</span> '+rb+cb+just+'</span>'}).join("");
   if(rd)h+='<div class="lbl xl">Read about your picks</div>'+rd;
   el.innerHTML=h;
 }
@@ -6044,7 +6045,7 @@ function switchRU(prev){
 /* ---------- differential, learning, reading list ---------- */
 function ddxHTML(){
   var d=draft.ddx||["","",""];
-  return sec("ddx","t-ddx",'Differential diagnosis <span class="x small muted">top 3</span>',
+  return sec("ddx","t-ddx",'Differential diagnosis <span class="x small muted">up to 3</span>',
     '<div id="cpddx"></div><div class="lbl xl cpmy">My list</div>'+[0,1,2].map(function(i){
       return '<label for="ddx'+i+'">'+(i+1)+(i===0?' &middot; most likely':'')+'</label><div class="fw"><input id="ddx'+i+'" type="text" maxlength="80" data-ddx="'+i+'" value="'+esc(d[i])+'" placeholder="'+(i===0?"Your first thought":"Next possibility")+'" autocomplete="off"><button type="button" class="libgo hide" data-libgo="ddx'+i+'" title="Open in Library"><i class=bk></i> Read</button></div>';
     }).join("")+
@@ -9484,6 +9485,7 @@ var h=unSwitch("un")+unTopNote();
     else{h+='<div class="unload" role="status" aria-live="polite"><p class="hint" id="unloadp">Loading the library: reading the index.</p><div class="untiles"><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div><div class="untile skel"></div></div></div>';unLoad()}
     v.innerHTML=h+unFileIn();return}
   var sxk=un.data.set+"|"+((un.data.man&&un.data.man.updated)||"");if(un.data.src==="idb"&&un.sxFor!==sxk){un.sxFor=sxk;unSxInfo(un.data.set).then(function(i){var ok=i&&i.ok?i:null;if(JSON.stringify(ok)!==JSON.stringify(un.sx)){un.sx=ok;if(un.view==="home"&&unActive()==="un"&&!un.sxBusy)unRender()}})}
+  if(un.data&&unPartsList().length&&!un.sxmap&&!un.sxmapP&&!un._sxPre){un._sxPre=1;var _pre=function(){try{unSxPartsLoad()}catch(e){}};if(window.requestIdleCallback)requestIdleCallback(_pre,{timeout:4000});else setTimeout(_pre,2500)}
   var nd=unNode(),inSp=un.path.length>0;
   unKRefresh();
   if(inSp)h+='<div class="uncrumb" id="uncr">'+unCrumbQ()+'</div>';
@@ -9914,7 +9916,9 @@ function unSxRowsHtml(){
 function unSxPartsSearch(l){
   var tk=(un._sk=(un._sk||0)+1);
   var ntx=((un.data&&un.data.man&&un.data.man.topics)||0);
-    l.innerHTML='<p class="hint unbusy" role="status">Searching '+(ntx?ntx.toLocaleString()+" topics":"the library")+' for &ldquo;'+esc(un.q)+'&rdquo;&hellip;</p><button type="button" class="ghost unmore" data-un="sxcancel">Cancel</button>';
+  if(!unTokens(un.q).length){var _rs0=unSearch(un.q,un.scope?un.path[0]:null);l.innerHTML='<p class="hint">'+_rs0.length+' title match'+(_rs0.length===1?"":"es")+'.</p>'+unRows(_rs0,Math.max(50,un.more));return}
+  var _tq=unSearch(un.q,un.scope?un.path[0]:null);
+  l.innerHTML='<p class="hint unbusy" role="status">Searching '+(ntx?ntx.toLocaleString()+" topics":"the library")+' for &ldquo;'+esc(un.q)+'&rdquo;&hellip;'+(_tq.length?' Title matches so far:':'')+'</p><button type="button" class="ghost unmore" data-un="sxcancel">Cancel</button>'+(_tq.length?unRows(_tq,Math.max(50,un.more)):'');
   unSxPartsQuery(un.q).then(function(r){
     if(tk!==un._sk)return;
     var scp=(un.scope&&un.path.length)?un.path[0]:null;
@@ -9959,7 +9963,7 @@ function unSnip(rows){
       t.split("\n").forEach(function(l){if(!l)return;try{var o=JSON.parse(l);m[o.id]=o.text||""}catch(e){}});
       byChunk[k].forEach(function(r){
         var txt=m[r.id];if(!txt)return;
-        var el=document.querySelector('.unrow[data-v="'+r.id+'"] .note');
+        var el=document.querySelector('.unrow[data-v="'+r.id+'"] .dx');
         if(!el||el.parentNode.querySelector('.unsnip'))return;
         var d=document.createElement("div");d.className="note unsnip";d.innerHTML=unSnipMake(txt,terms);
         el.parentNode.insertBefore(d,el.nextSibling);
@@ -12133,11 +12137,14 @@ function rxDxValid(dxid,name){
 }
 function rxdOwn(dxid,name){
   if(!rxDxValid(dxid,name))return [];
-  var slug=RXCQ[CP2.P];if(!slug)return [];
-  var key=slug+":"+dxid,want=RXDN[key];
+  var W=window.RXWIRE||{};
+  var slug=RXCQ[CP2.P]||(W.rxcqAdd||{})[CP2.P];if(!slug)return [];
+  var key=slug+":"+dxid,want=RXDN[key]||(W.rxdnAdd||{})[key];
   if(!want||rxNm(want)!==rxNm(name))return [];
-  return RXD.dx[key]||[];
+  return RXD.dx[key]||(W.rxdDxAdd||{})[key]||[];
 }
+function rxWarnFor(key){return (window.RXWARN&&RXWARN[key])||((window.RXWIRE||{}).rxwarnAdd||{})[key]||null}
+function rxJustFor(key){return (window.RXJUST&&RXJUST[key])||((window.RXWIRE||{}).rxjustAdd||{})[key]||null}
 function cpRxKey(dxid){return CP2&&CP2.P?CP2.P+"_"+dxid:""}
 function cpRxBtn(dxid,name,crit){
   if(!CP2||!CP2.P)return "";
@@ -12150,8 +12157,8 @@ function cpRxBtn(dxid,name,crit){
     return true}
   dl=dl.filter(fit);
   var key=cpRxKey(dxid);
-  var hasJust=!!(window.RXJUST&&RXJUST[key]);
-  var hasWarn=!!(window.RXWARN&&RXWARN[key]);
+  var hasJust=!!rxJustFor(key);
+  var hasWarn=!!rxWarnFor(key);
   if(!dl.length&&!hasJust&&!hasWarn)return "";
   return '<button type="button" class="btn s mini cpread" data-rx="'+dxid+'" data-rxname="'+esc(name||"")+'"'+(crit?' data-rxcrit="1"':'')+'><i class=ca></i> Rx'+(hasWarn?' !':'')+'</button>';
 }
@@ -12202,8 +12209,8 @@ function rxOpen(dxid,name,crit){
   h+='<div class="small muted" style="margin:4px 0 8px">From the prescription book, as printed. A suggestion only - it is not added to the order.</div>';
   if(isNaN(age))h+='<div class="small" style="margin:0 0 8px">Adult doses shown - confirm age.</div>';
   var _rk=CP2&&CP2.P?CP2.P+'_'+dxid:'';
-  if(window.RXWARN&&RXWARN[_rk])RXWARN[_rk].forEach(function(w){h+='<div class="small" style="color:#a3341f;margin:0 0 8px"><b>Safety:</b> '+esc(w)+'</div>'});
-  if(!dxids.length&&window.RXJUST&&RXJUST[_rk])h+='<div class="small" style="margin:0 0 8px">'+esc(RXJUST[_rk])+' Management steps are in the Plan section.</div>';   if(_shk||RXPDE())h+='<div class="small" style="color:#a3341f;margin:0 0 8px">Nitrates are hidden for this case: '+(RXPDE()&&!_shk?'ED pill (sildenafil-type) use is ticked.':'the systolic BP is under 100 mmHg or shock is present, or an ED pill is ticked.')+'</div>';
+  if(window.RXWARN&&rxWarnFor(_rk))rxWarnFor(_rk).forEach(function(w){h+='<div class="small" style="color:#a3341f;margin:0 0 8px"><b>Safety:</b> '+esc(w)+'</div>'});
+  if(!dxids.length&&window.RXJUST&&rxJustFor(_rk))h+='<div class="small" style="margin:0 0 8px">'+esc(rxJustFor(_rk))+' Management steps are in the Plan section.</div>';   if(_shk||RXPDE())h+='<div class="small" style="color:#a3341f;margin:0 0 8px">Nitrates are hidden for this case: '+(RXPDE()&&!_shk?'ED pill (sildenafil-type) use is ticked.':'the systolic BP is under 100 mmHg or shock is present, or an ED pill is ticked.')+'</div>';
   if(!dxids.length&&!ccids.length)h+='<div class="small muted rxnone">No prescription for this condition.</div>';
   if(dxids.length){h+='<div class="lbl">For this diagnosis</div>'+dxids.map(rxCardHTML).join("")}
   if(ccids.length){h+='<div class="lbl" style="margin-top:10px">Wider list for this complaint</div>'+ccids.map(rxCardHTML).join("")}
@@ -12566,7 +12573,7 @@ setTimeout(function(){try{if(!localStorage.getItem(TOURK)&&!window._hoRaw)tourSt
 applyDir(document);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.3.0";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
+<script>(function(){var b=document.getElementById("boot");if(b)b.parentNode.removeChild(b)})();var APPV="3.3.1";try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}try{var _wsv=localStorage.getItem("wardlog.seenv");if(!_wsv)localStorage.setItem("wardlog.seenv",APPV);else if(_wsv!==APPV&&window.wnRefresh)window.wnRefresh()}catch(e){}(function(){
 
 if(!("serviceWorker"in navigator)||location.protocol.indexOf("http")!=0)return;
 var had=!!navigator.serviceWorker.controller;var rl=false;
