@@ -1526,18 +1526,6 @@ function qinApply(){
   if(typeof A().cpRefresh==="function")A().cpRefresh();
   qinClose();
 }
-function qinRestNegative(part,group){
-  var items=itemsFor(part).filter(function(x){return x.group===group&&!x.gn&&!x.normal&&!x.dep&&!x.hid&&!A().cpAgeHid(A().draft,x.id)});
-  var rf={};
-  (A().CP2.RF||[]).forEach(function(r){(function walk(w){if(!w)return;if(typeof w==="string"){rf[w]=1;return}if(Array.isArray(w))return w.forEach(walk);["any","all","not"].forEach(function(k){walk(w[k])})})(r.when)});
-  var plain=items.filter(function(x){return !rf[x.id]&&!(A().draft.qa||{})[A().cpq(x.id)]});
-  var flagged=items.filter(function(x){return rf[x.id]&&!(A().draft.qa||{})[A().cpq(x.id)]});
-  function apply(list){list.forEach(function(x){qinSet(x.id,2)});A().cpRefresh();if(typeof A().toast==="function")A().toast(list.length+" set to No")}
-  if(flagged.length&&typeof A().cfm==="function"){
-    A().cfm("Rest negative","Set "+plain.length+" remaining to No. "+flagged.length+" of them feed red flags — include those too?",
-      function(){apply(plain.concat(flagged))},function(){apply(plain)});
-  }else apply(plain);
-}
 document.addEventListener("input",function(e){try{qinInput(e)}catch(err){qinFail("search",err)}});
 function qinInput(e){
   var t=e.target;
@@ -1556,7 +1544,6 @@ function qinClick(e){
     document.querySelectorAll("[data-qinpick]").forEach(function(cb){if(!cb.disabled)cb.checked=d.qinall!==undefined});
     return;
   }
-  if(d.qinrest!==undefined){var p=d.qinrest.split(":");qinRestNegative(p[0],p.slice(1).join(":"));return}
   if(d.qinmic!==undefined){
     if(!QIN_MIC)return; /* dictation disabled 3.10.7; see QIN_MIC */
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;

@@ -65,7 +65,7 @@ stat.append(new El('span', '', 'Closed'));
 ['Today', 'New', 'Cases', 'Log', 'Library', 'Settings', 'Due now', 'Open cases',
  'Reading list', 'By chief complaint', 'My role', 'By setting', 'Supervision',
  'Starred', 'Specialties', 'Recent topics', 'Whole library', 'Suggested from your entries (3)',
- 'Do not miss', 'More questions (14)', 'Use these 3 as my list', 'Ask next: Sweating',
+ 'Do not miss', 'More questions (14)', 'Use these 3 as my list', 'Hmm?',
  'Supports: Sweating, To left arm', '3 copies', '2 deleted', '1 draft',
  'Backed up 5 days ago', "What's new in 3.8.1"]
   .forEach(t => body.append(new El('div', '', t)));
@@ -115,9 +115,9 @@ const X = ctx.__x;
 const INVENTORY = [
   // tabs / steps / navigation
   'Today','New','Cases','Log','Library','Settings','Patient','Complaint','History','Exam',
-  'Review','Final','Final summary','Calcs','Calculators','Tasks & Notes','Summary','Full form',
+  'Review','Final','Management','Calcs','Calculators','Tasks & Notes','Summary','Full form',
   'Switch to Coach','Coach','Save now','Save case','Save changes','Cancel','Back','Next',
-  'Step 3 of 6: History','Step 1 of 6: Patient','Step 6 of 6: Final summary','Next: Exam',
+  'Step 3 of 6: History','Step 1 of 6: Patient','Step 6 of 6: Management','Next: Exam',
   'Next: Final','Go to step 4: Exam','Jump to a section','Back to top','Loading...',
   'Who is the patient? Use a bed number or your own code only.',
   'Ask what the prompts suggest. Tap present, absent or skip.',
@@ -163,8 +163,8 @@ const INVENTORY = [
   'Status','Family history','Previous labs','Previous imaging','Duration','Duration of the complaint',
   'Pick a complaint in step 2.','Suggested from your entries','Suggested from your entries (3)',
   'Do not miss','Diagnoses appear as you tap findings.','More questions (14)',
-  'Use this as my list','Use these 3 as my list','Ask next: Sweating','Supports: Sweating',
-  'Against: Fever','Read about your picks','Rest negative','Suggest findings','Confirm selected',
+  'Use this as my list','Use these 3 as my list','Hmm?','Supports: Sweating',
+  'Against: Fever','Read about your picks','Suggest findings','Confirm selected',
   'Select all','Select none','Clear','Diagnosis','Plan','Tasks','Follow-up','Notes',
   'Differential diagnosis','Red flags','What did I learn from this case?','My list','up to 3',
   'Tap R beside an order to wait for its result. It moves to Follow-up until the result is in.',

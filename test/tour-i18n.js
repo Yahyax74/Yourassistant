@@ -35,7 +35,7 @@ ok(X.TSTEPS_FULL.every(s=>s.ar&&s.en&&s.tab&&s.sel),'every detailed step bilingu
 ok(X.TSTEPS.length>=6&&X.TSTEPS.length<X.TSTEPS_FULL.length,'short tour stays short: '+X.TSTEPS.length);
 ok(X.TSTEPS.every(s=>s.ar&&s.en&&s.tab&&s.sel&&!s.t),'every short step bilingual with tab+selector');
 const joined=X.TSTEPS_FULL.map(s=>s.ar+s.en).join(' ');
-for(const kw of ['SOB','كتمة','Rest negative','الباقي سلبي','DO NOT MISS','Read','Rx','HEART','QR','hand over','تسليم','Log','Library','المكتبة','PIN','DEMO','offline','أوفلاين','Smart entry','الإدخال الذكي','Notes','ملاحظات','Summary','الملخص','Full','الكامل','Calcs','الحاسبات','Draft saved','مسودة محفوظة','Recently deleted','المحذوفة مؤخرًا','backup','نسخة احتياطية','safety copies','نسخ أمان','text size','حجم النص','home screen','الشاشة الرئيسية','colours only','ألوانها فقط','Ask next','اسأل التالي','supports','يدعمه'])
+for(const kw of ['SOB','كتمة','DO NOT MISS','Read','Rx','HEART','QR','hand over','تسليم','Log','Library','المكتبة','PIN','DEMO','offline','أوفلاين','Smart entry','الإدخال الذكي','Notes','ملاحظات','Summary','الملخص','Full','الكامل','Calcs','الحاسبات','Draft saved','مسودة محفوظة','Recently deleted','المحذوفة مؤخرًا','backup','نسخة احتياطية','safety copies','نسخ أمان','text size','حجم النص','home screen','الشاشة الرئيسية','colours only','ألوانها فقط','Hmm?','همم؟','supports','يدعمه'])
   ok(joined.includes(kw),'detailed tour covers '+kw);
 const shortJoined=X.TSTEPS.map(s=>s.ar+s.en).join(' ');
 for(const kw of ['SOB','Smart entry','الإدخال الذكي','Summary','الملخص','Cases','Library','backup','نسخة احتياطية','offline','أوفلاين'])

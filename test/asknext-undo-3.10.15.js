@@ -60,7 +60,7 @@ ok(cpNqStack().length <= 30, 'stack capped at 30');
 
 /* ---- render source: order + button ---- */
 const seg = html.slice(html.indexOf('function cpDdxRender()'), html.indexOf('function cpDdxRender()') + 6000);
-const iAsk = seg.indexOf('Ask next: <b>');
+const iAsk = seg.indexOf('Hmm? <b>');
 const iMost = seg.indexOf("'>Most likely'");
 const iMiss = seg.indexOf('>Do not miss</div>');
 const iPick = seg.indexOf('Or pick your own');
@@ -87,17 +87,17 @@ const short = html.slice(html.indexOf('var TSTEPS=['), html.indexOf('function to
 ok((full.match(/stp:/g) || []).length >= 13, 'full tour steps carry coach step');
 ok((full.match(/grp:/g) || []).length === 3, 'full tour settings steps carry their group');
 ok(full.includes('grp:"data"') && full.includes('grp:"lock"') && full.includes('grp:"look"'), 'backup/security/appearance groups targeted');
-ok(full.includes('sel:"#ccsearch"') && full.includes('sel:"#hist .qinrest"') && full.includes('sel:"#cpddx .dxnote"'), 'precise selectors full');
+ok(full.includes('sel:"#ccsearch"') && full.includes('sel:"#hist .blk"') && full.includes('sel:"#cpddx .nqcard"'), 'precise selectors full');
 ok((short.match(/stp:/g) || []).length >= 5 && short.includes('grp:"data"'), 'short tour navigates too');
 ok(!full.includes('#v-add .card.t-ddx,#hist') && !full.includes('#v-bk .setgrp,#v-bk .card'), 'no vague fallback selectors left');
 ok(html.includes('if(s.tab==="add"&&s.stp)step=s.stp;') && html.includes('bkOpen[s.grp]=true;renderBk()'), 'tourShow navigates to step/group');
 ok(html.includes('prevStep:step') && html.includes('step=_ps;coach=_pc;bkOpen=_pb'), 'tour restores user place on exit');
 ok(short.includes('«الحالات»') && short.includes('«السجل»') && short.includes('«المكتبة»'), 'short Arabic uses Arabic UI names');
 ok(!short.includes('حالاتك في Cases'), 'no English tab names in Arabic short tour');
-ok(full.includes('زر «تراجع» بجانبه يلغي آخر إجابة له') && full.includes('the 3 most likely') && full.includes('then DO NOT MISS'), 'tour describes Undo + new order');
+ok(full.includes('«تخطي» يتجاوز سؤالًا') && full.includes('«تراجع» يلغي آخر إجابة أو تخطٍّ') && full.includes('the 3 most likely') && full.includes('DO NOT MISS in full view'), 'tour describes Undo + new order');
 
 /* ---- What's new + draft indicator bilingual ---- */
-ok(html.includes('{v:"3.10.15",') && html.includes('ar:["في بطاقة «اسأل التالي»') && html.includes('en:["The Ask next card now has an Undo button'), 'whats-new 3.10.15 bilingual');
+ok(html.includes('{v:"3.10.15",') && html.includes('ar:["في بطاقة «همم؟»') && html.includes('en:["The Hmm? card now has an Undo button'), 'whats-new 3.10.15 bilingual');
 ok(html.includes('(ar&&e.ar)?e.ar'), 'wnLines picks by UI language');
 const di = html.match(/function draftIndText\(s\)\{.*\}\n/);
 ok(!!di && di[0].includes('مسودة محفوظة') && di[0].includes('uiLang()'), 'draft indicator localized at source');
@@ -108,9 +108,9 @@ uiLang = () => 'en';
 ok(draftIndText('saved') === 'Draft saved ✓', 'English draft text');
 
 /* ---- version ---- */
-ok(html.includes('v3.10.15') && html.includes('APPV="3.10.15"'), 'version 3.10.15');
-ok((html.match(/\.js\?v=3\.10\.15/g) || []).length === 4, 'script fingerprints');
-ok(sw.includes('yourlog-3.10.15'), 'service worker cache');
+ok(html.includes('v3.10.16') && html.includes('APPV="3.10.16"'), 'version 3.10.16');
+ok((html.match(/\.js\?v=3\.10\.16/g) || []).length === 4, 'script fingerprints');
+ok(sw.includes('yourlog-3.10.16'), 'service worker cache');
 
 console.log(`asknext-undo-3.10.15: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

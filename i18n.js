@@ -11,7 +11,7 @@ var UIAR={
 "History":"التاريخ المرضي","Examination":"الفحص","Exam":"الفحص","Review":"المراجعة","Notes":"ملاحظات",
 "Calculator":"الحاسبة","Calculators":"الحاسبات","Chief complaint":"الشكوى الرئيسية","Patient":"المريض",
 "Diagnosis":"التشخيص","Plan":"الخطة","Tasks":"المهام","Tasks & Notes":"ملاحظات",
-"Follow-up":"المتابعة","Summary":"الملخص","Final summary":"الملخص النهائي",
+"Follow-up":"المتابعة","Summary":"الملخص","Management":"الخطة",
 "Differential diagnosis":"التشخيص التفريقي","Red flags":"علامات الخطر","Backup":"النسخ الاحتياطي",
 "Appearance":"المظهر","Language":"اللغة","Your cases":"حالاتك","Writing":"الكتابة","Security":"الأمان",
 "Danger zone":"منطقة الخطر","About":"حول التطبيق","New case":"حالة جديدة","Edit case":"تعديل الحالة",
@@ -38,7 +38,7 @@ var UIAR={
 "Plan mentioned — check only if ordered":"خطة مذكورة — حدّد فقط إن طُلبت فعلًا","Numbers":"أرقام","Number":"رقم",
 "Review, then confirm — راجع ثم أكّد":"راجع ثم أكّد",
 "One sentence can cover history, examination, plan orders and numbers. Suggestions are grouped for review; nothing is saved until you confirm. Red flags follow automatically from confirmed findings.":"جملة واحدة قد تغطي التاريخ والفحص وأوامر الخطة والأرقام. الاقتراحات مصنفة للمراجعة، ولا يُحفظ شيء قبل تأكيدك. علامات الخطر تتبع البنود المؤكدة تلقائيًا.",
-"Rest negative":"الباقي سلبي","Suggest findings":"اقتراح البنود","Confirm selected":"تأكيد المختار",
+"Suggest findings":"اقتراح البنود","Confirm selected":"تأكيد المختار",
 "Select all":"تحديد الكل","Select none":"إلغاء التحديد","Clear":"مسح",
 "Nothing is saved until you confirm.":"لا يُحفظ شيء قبل التأكيد.",
 "Type or dictate the findings — يُترجم لبنود للمراجعة":"اكتب أو املِ النتائج — تُترجم لبنود للمراجعة",
@@ -296,7 +296,7 @@ var UIAR={
 "Danger zone":"منطقة الخطر","Language":"اللغة",
 "General tools":"أدوات عامة","No calculators linked to this complaint.":"لا حاسبات مرتبطة بهذه الشكوى.","Pinned":"مثبّتة",
 "suggested":"مقترح","Tap: yes. Tap again: no. Once more: clear.":"ضغطة: نعم. ضغطة أخرى: لا. مرة أخرى: مسح.","Flags come from your entries. Tap to change.":"العلامات تأتي من مدخلاتك. اضغط للتغيير.",
-"Also watch for":"انتبه أيضًا إلى","from your entries":"من مدخلاتك","Ask next:":"اسأل التالي:","Most likely":"الأكثر احتمالًا","\u21a9 Undo":"\u21a9 تراجع",
+"Also watch for":"انتبه أيضًا إلى","from your entries":"من مدخلاتك","Hmm?":"همم؟","Not asked or examined yet":"ما لم يُسأل أو يُفحص بعد","Most likely":"الأكثر احتمالًا",
 "Ordered by matching findings.":"مرتبة حسب النتائج المطابقة.","Three already. Remove one first.":"ثلاثة مسبقًا. أزل واحدًا أولًا.","Add age and sex in step 1 to see the chance of heart artery disease.":"أضف العمر والجنس في الخطوة 1 لرؤية احتمال مرض شرايين القلب.",
 "Tests at bedside":"فحوصات بجانب السرير"
 };
@@ -356,7 +356,7 @@ function uiTr(t){
   if((m=t.match(/^Suggested from your entries \((\d+)\)$/)))return "مقترح من مدخلاتك ("+m[1]+")";
   if((m=t.match(/^More questions \((\d+)\)$/)))return "أسئلة إضافية ("+m[1]+")";
   if((m=t.match(/^Use these (\d+) as my list$/)))return "استخدم هذه "+m[1]+" كقائمتي";
-  if((m=t.match(/^Ask next: (.+)$/)))return "اسأل التالي: "+m[1];
+  if((m=t.match(/^Most likely \((\d+)\)$/)))return "الأكثر احتمالًا ("+m[1]+")";
   if((m=t.match(/^Supports: (.+)$/)))return "يدعم: "+m[1];
   if((m=t.match(/^Against: (.+)$/)))return "ضد: "+m[1];
   if((m=t.match(/^Differential diagnosis (\d+) \/ top (\d+)$/)))return "التشخيص التفريقي "+m[1]+" / الأعلى "+m[2];

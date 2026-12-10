@@ -1,4 +1,4 @@
-/* 3.10.15 regression (Nasser screenshot on 3.10.11): «Back next
+/* 3.10.16 regression (Nasser screenshot on 3.10.11): «Back next
    والازرار هذي بعيد عن القائمة اللي بالاسفل ومفروض حجمها اصغر».
    The Back / Draft saved / Save case bar floated far above the
    bottom nav with content showing in the gap, and its buttons were
@@ -17,12 +17,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.10.15'), 'header version 3.10.15');
-ok(idx.includes('var APPV="3.10.15"'), 'APPV 3.10.15');
+ok(idx.includes('id="appver" dir="ltr">v3.10.16'), 'header version 3.10.16');
+ok(idx.includes('var APPV="3.10.16"'), 'APPV 3.10.16');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.10.15'), f2 + ' fingerprint 3.10.15');
-ok(sw.includes('yourlog-3.10.15') && sw.includes('qin.js?v=3.10.15'), 'sw 3.10.15');
-ok(idx.includes('{v:"3.10.15"'), "what's-new entry 3.10.15");
+  ok(idx.includes(f2 + '.js?v=3.10.16'), f2 + ' fingerprint 3.10.16');
+ok(sw.includes('yourlog-3.10.16') && sw.includes('qin.js?v=3.10.16'), 'sw 3.10.16');
+ok(idx.includes('{v:"3.10.16"'), "what's-new entry 3.10.16");
 
 /* ---- shared vars, and they must WIN the cascade ---- */
 const old94 = idx.indexOf('.actionbar{bottom:calc(94px');
@@ -68,5 +68,5 @@ ok(idx.includes('scroll-padding-bottom:132px'),
 /* ---- no periodic writers introduced ---- */
 ok(!/setInterval\([^)]*actionbar/.test(idx), 'no interval touches the action bar');
 
-console.log(`compact-3.10.15: ${n - f}/${n} passed`);
+console.log(`compact-3.10.16: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);

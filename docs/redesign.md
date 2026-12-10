@@ -266,3 +266,39 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
   short-tour Arabic uses Arabic tab names; What's new current entry
   and the draft indicator follow the UI language.
   test/asknext-undo-3.10.15.js (45 checks).
+- 3.10.16 (Nasser): Skip inside the Ask next card («زر skip بعد ضيفه»)
+  and clean button shapes with no emoji/symbol («اللي حطيته شكله
+  خايس» — the ↩ is gone everywhere). Skip records no answer and the
+  skipped question is not offered again in that case; Undo steps back
+  over skips and answers alike; with no question left Skip is
+  disabled and Undo remains. Buttons are text only in one row: Yes
+  filled accent, No outlined, Skip/Undo lighter ghost text at the far
+  side, 40px touch height, narrower padding under 380px, dark/auto
+  contrast kept. Tour DDx step + bilingual What's new updated.
+  test/asknext-skip-3.10.16.js (35 checks).
+  Also (Nasser, same round): "Not asked or examined yet" starts
+  folded — coachApply no longer force-opens the gaps section, the
+  title badge shows the history+exam gap count (secBadge "gaps"),
+  tap title to open/fold; content and order unchanged. It appears
+  once, in Review (step 5) and the Full form. Its Arabic title
+  «ما لم يُسأل أو يُفحص بعد» was missing from i18n and is added.
+  Diagnosis section moved to the end of Final (Plan, Follow-up,
+  Diagnosis) with no functional change. Browser-check fixes:
+  "Most likely (n)" now translates with its count; DO NOT MISS shows
+  every critical match in full (the +N weaker-critical fold is
+  gone); Ask-next candidates include the displayed leaders, not only
+  the pool (chest-pain case had leaders but no pool pair, so no card
+  appeared), and tour/What's-new wording is conditional; tour DDx
+  step spotlights .nqcard (not Pain pattern), settings steps
+  spotlight the whole group with the bubble at the bottom and the
+  group scrolled to its start.
+  Step 6 renamed "Final summary" -> "Management" / «الخطة» (STEPS +
+  STEPT, so header title, Next button and progress aria follow; the
+  case Summary / «الملخص» name is untouched).
+  "Rest negative / الباقي سلبي" removed entirely (Nasser: too many
+  problems, no need): buttons in every History/Examination group
+  heading, its qin.js handler/function and CSS are gone; chips below
+  are fully visible and tappable. Recorded answers unchanged. Tour
+  step replaced with chip-colour meaning.
+  The Ask next card is renamed "Hmm?" / «همم؟» (title, aria-label,
+  tour, What's new; buttons unchanged).
