@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 3.10.14: DDx pick-your-own chips follow Nasser's swipe rule (2-3
+/* 3.10.15: DDx pick-your-own chips follow Nasser's swipe rule (2-3
    rows, sideways scroll inside the same space, edge fade as the cue),
    picks stay visible in an always-shown summary with their 1/2/3
    order, and suggested / DO NOT MISS cards are smaller but never
@@ -43,10 +43,11 @@ const ddx = html.slice(html.indexOf('function cpDdxRender()'), html.indexOf('fun
 ok(ddx.includes("h+='<div class=\"lbl xl redl\">Do not miss</div>'"), 'DO NOT MISS section present');
 ok(ddx.indexOf('Ask next:') > -1 && ddx.indexOf('Ask next:') < ddx.indexOf('Do not miss'),
    'Ask next is first in DDx, before DO NOT MISS');
-ok(ddx.indexOf('Do not miss') < ddx.indexOf('Suggested from your entries'),
-   'DO NOT MISS right after Ask next, before suggested');
-ok(ddx.indexOf('Suggested from your entries') < ddx.indexOf('Or pick your own'),
-   'suggested before own picks');
+ok(ddx.indexOf('Ask next:') < ddx.indexOf('Most likely') &&
+   ddx.indexOf('Most likely') < ddx.indexOf('Do not miss'),
+   'Ask next, then 3 most likely, then DO NOT MISS (3.10.15 order)');
+ok(ddx.indexOf('Do not miss') < ddx.indexOf('Or pick your own'),
+   'DO NOT MISS before own picks');
 ok(ddx.indexOf('Do not miss') < ddx.indexOf('blk dxpick'),
    'DO NOT MISS cards render before (outside) the pick strip');
 ok(!/\.dxr\{[^}]*overflow/.test(html), 'diagnosis cards have no overflow hiding');
@@ -106,9 +107,9 @@ ok(stripEl.scrollLeft === 0, 'visible pick: strip not moved');
 /* tour + version */
 ok(html.includes('مرّر شرائحها جانبيًا في سطرين أو ثلاثة'), 'Arabic tour mentions DDx swipe');
 ok(html.includes('swipe their chips sideways in two or three rows'), 'English tour mentions DDx swipe');
-ok(html.includes('v3.10.14</span>') && html.includes('APPV="3.10.14"'), 'version 3.10.14 in header/APPV');
-ok(sw.includes('yourlog-3.10.14') && sw.includes('qin.js?v=3.10.14'), 'sw cache + fingerprints bumped');
-ok(html.includes('{v:"3.10.14"'), "what's-new entry for 3.10.14");
+ok(html.includes('v3.10.15</span>') && html.includes('APPV="3.10.15"'), 'version 3.10.15 in header/APPV');
+ok(sw.includes('yourlog-3.10.15') && sw.includes('qin.js?v=3.10.15'), 'sw cache + fingerprints bumped');
+ok(html.includes('{v:"3.10.15"'), "what's-new entry for 3.10.15");
 
 console.log(checks + ' checks, ' + fails + ' failures');
 process.exit(fails ? 1 : 0);

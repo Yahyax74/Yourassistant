@@ -257,3 +257,12 @@ colours. Positive chips stay filled violet ✓, negative grey-blue
   DO NOT MISS): order is now Ask next, DO NOT MISS in plain sight,
   suggested diagnoses, then own picks. Yes/No still updates DDx
   and the next question as before.
+- 3.10.15 (Nasser): Undo inside the Ask next card only (step-by-step
+  stack of Ask-next answers, resets per case, disabled when empty;
+  never touches chips/picks/plan/Smart entry). DDx order now: Ask
+  next, 3 most likely (critical marked in place, never repeated),
+  DO NOT MISS in full view, own picks. Tour steps navigate to their
+  coach step / settings group and spotlight the described element;
+  short-tour Arabic uses Arabic tab names; What's new current entry
+  and the draft indicator follow the UI language.
+  test/asknext-undo-3.10.15.js (45 checks).

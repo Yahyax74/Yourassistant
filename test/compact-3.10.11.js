@@ -1,4 +1,4 @@
-/* 3.10.14 regression (Nasser screenshot on 3.10.10 + browser check):
+/* 3.10.15 regression (Nasser screenshot on 3.10.10 + browser check):
    (1) header line (brand + tour + "3 of 6 · History") hides while
        scrolling down, returns on scroll up/top, same tbmini state
        as the five coloured pills;
@@ -22,12 +22,12 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.10.14'), 'header version 3.10.14');
-ok(idx.includes('var APPV="3.10.14"'), 'APPV 3.10.14');
+ok(idx.includes('id="appver" dir="ltr">v3.10.15'), 'header version 3.10.15');
+ok(idx.includes('var APPV="3.10.15"'), 'APPV 3.10.15');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.10.14'), f2 + ' fingerprint 3.10.14');
-ok(sw.includes('yourlog-3.10.14') && sw.includes('qin.js?v=3.10.14'), 'sw 3.10.14');
-ok(idx.includes('{v:"3.10.14"'), "what's-new entry 3.10.14");
+  ok(idx.includes(f2 + '.js?v=3.10.15'), f2 + ' fingerprint 3.10.15');
+ok(sw.includes('yourlog-3.10.15') && sw.includes('qin.js?v=3.10.15'), 'sw 3.10.15');
+ok(idx.includes('{v:"3.10.15"'), "what's-new entry 3.10.15");
 
 /* ---- header line hides in mini state, returns full ---- */
 ok(/header\{transition:transform \.22s ease,opacity \.22s ease,visibility \.22s\}/.test(idx),
@@ -151,7 +151,7 @@ ok(i18nSrc.includes('"Saving draft…":"جارٍ حفظ المسودة…"') &&
 /* ---- heights: additional reclaim while scrolling ----
    3.10.10 mini top visual: header 34 + stepbar (6+26+21+6+1=60) = 94,
    plus instruction ~23 when present inside the bar.
-   3.10.14 mini top visual: header hidden 0 + stepbar
+   3.10.15 mini top visual: header hidden 0 + stepbar
    (8+26+21+6+1=62), note collapsed 0. Bottom actual on Nasser's
    phone: nav 66 + bottom 14, action bottom 62 + 44 = 106;
    now nav 38 + bottom 6, action bottom 50 + 44 = 94. */
@@ -167,5 +167,5 @@ console.log('scrolling chrome: top ' + miniTopBefore + '->' + miniTopNow +
 ok(idx.includes('يختفي السطر العلوي'), 'tour AR mentions header hiding');
 ok(idx.includes('top line hides'), 'tour EN mentions header hiding');
 
-console.log(`compact-3.10.14: ${n - f}/${n} passed`);
+console.log(`compact-3.10.15: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);

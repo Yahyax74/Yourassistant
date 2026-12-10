@@ -296,7 +296,7 @@ var UIAR={
 "Danger zone":"منطقة الخطر","Language":"اللغة",
 "General tools":"أدوات عامة","No calculators linked to this complaint.":"لا حاسبات مرتبطة بهذه الشكوى.","Pinned":"مثبّتة",
 "suggested":"مقترح","Tap: yes. Tap again: no. Once more: clear.":"ضغطة: نعم. ضغطة أخرى: لا. مرة أخرى: مسح.","Flags come from your entries. Tap to change.":"العلامات تأتي من مدخلاتك. اضغط للتغيير.",
-"Also watch for":"انتبه أيضًا إلى","from your entries":"من مدخلاتك","Ask next:":"اسأل التالي:",
+"Also watch for":"انتبه أيضًا إلى","from your entries":"من مدخلاتك","Ask next:":"اسأل التالي:","Most likely":"الأكثر احتمالًا","\u21a9 Undo":"\u21a9 تراجع",
 "Ordered by matching findings.":"مرتبة حسب النتائج المطابقة.","Three already. Remove one first.":"ثلاثة مسبقًا. أزل واحدًا أولًا.","Add age and sex in step 1 to see the chance of heart artery disease.":"أضف العمر والجنس في الخطوة 1 لرؤية احتمال مرض شرايين القلب.",
 "Tests at bedside":"فحوصات بجانب السرير"
 };
