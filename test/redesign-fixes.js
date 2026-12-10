@@ -39,10 +39,10 @@ ok(/\.gi\.red\.on\{background:var\(--bad-soft\)!important/.test(fix), 'selected 
 ok(/#v-bk \.danger \.btn\{background:var\(--bad-soft\)!important;color:var\(--bad\)!important/.test(fix), 'delete-all button red, not violet');
 
 /* Arabic name without shadda everywhere */
-ok(!idx.includes('سجّلك') && !i18n.includes('سجّلك'), 'no سجّلك with shadda');
+ok(!idx.includes('سجّلك') && !i18n.includes('سجّلك') && !i18n.includes('سجّل<span'), 'no shadda in app name, header included');
 ok(idx.includes('سجلك') && i18n.includes('سجلك'), 'سجلك present');
 
 const V = (idx.match(/var APPV="([^"]+)"/) || [])[1];
-ok(V === '3.10.3', 'version 3.10.3, got ' + V);
+ok(V === '3.10.4', 'version 3.10.4, got ' + V);
 console.log(`redesign-fixes: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);

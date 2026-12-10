@@ -364,7 +364,7 @@ function applyI18n(){
   /* App name: سجلك in Arabic, YourLog in English (header + tab title). */
   try{
     var bn=document.getElementById&&document.getElementById("brandname");
-    if(bn)bn.innerHTML=ar?'سجّل<span class="lg">ك</span>':'Your<span class="lg">Log</span>';
+    if(bn)bn.innerHTML=ar?'سجل<span class="lg">ك</span>':'Your<span class="lg">Log</span>';
     document.title=ar?"سجلك":"YourLog";
   }catch(e){}
   if(!ar||typeof document==="undefined"||!document.body)return;

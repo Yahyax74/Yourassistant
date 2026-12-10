@@ -232,7 +232,7 @@ ok(AR.test(aria.getAttribute('aria-label')), 'aria-label translated');
 ok(AR.test(aria.getAttribute('title')), 'title translated');
 /* app name: سجلك in Arabic, YourLog in English */
 ok(X.uiTr('YourLog') === 'سجلك', 'app name translates to سجلك');
-ok(brandEl.innerHTML.includes('سجّل') && brandEl.innerHTML.includes('>ك<'), 'header brand Arabic: ' + brandEl.innerHTML);
+ok(brandEl.innerHTML.replace(/<[^>]+>/g,'') === 'سجلك' && !brandEl.innerHTML.includes('ّ'), 'header brand Arabic rendered سجلك no shadda: ' + brandEl.innerHTML);
 ok(documentStub.title === 'سجلك', 'tab title Arabic');
 X.setLang('en');
 ok(brandEl.innerHTML.includes('Your') && brandEl.innerHTML.includes('Log'), 'header brand back to YourLog');
