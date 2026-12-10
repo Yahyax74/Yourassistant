@@ -167,6 +167,8 @@ var CONCEPTS=[
 [["hot","warm to touch"],["hot joint","warm","ساخن","حار عند اللمس"]],
 [["red","erythema"],["redness","erythema","احمرار","احمر"]],
 [["cold","perishing"],["cold leg","cold limb","بارد","بروده طرف"]],
+[["clammy","cold clammy","sweaty clammy"],["clammy","cold and clammy","بارد","جلده بارد","جسمه بارد","تعرق وبارد","عرق بارد","اطراف بارده"]],
+[["cold weather","provoked by cold"],["cold weather","cold wind","provoked by cold","البرد يثيره","يثيره البرد","يزيد مع البرد","يزيد في البرد","جو بارد","طقس بارد","هوا بارد","في البرد","مع البرد"]],
 [["pulse","pulseless","no pulse"],["pulse","pulseless","نبض","ما فيه نبض"]],
 [["blood pressure low","hypotension"],["hypotension","low bp","ضغط منخفض","ضغطه واطي"]],
 [["tachycard","fast pulse"],["tachycardia","fast pulse","نبض سريع","دقات سريعه"]],
@@ -808,6 +810,13 @@ function parseFree(text,items,ccName){
     });}
   cls.forEach(function(cl){
     var ncl=canonAr(cl);
+    /* Context decides ambiguous words: «بالفحص تعرق وبارد» is the
+       examination sign cold/clammy, not the trigger Cold weather;
+       «البرد يثيره» is the trigger, not a sign. Exam cue words are
+       فحص after canon (بالفحص/فحصه) or exam/o/e; trigger cues are
+       يثير/يزيد مع/جو بارد or cold weather/trigger in English. */
+    var examCue=/(^| )(فحص|exam|examination|o e)( |$|:)/.test(ncl)||/\bo\/e\b/i.test(cl);
+    var trigCue=/(يثير|يزيد مع|جو بارد|طقس بارد|هوا بارد|cold weather|cold wind|trigger|provoked)/.test(ncl);
     items.forEach(function(x){
       if(x.dep||x.hid||x.gn||x.normal||x.hs)return;
       var T=itemTerms(x), score=0, hitTerm="", hitPos=-1, fuzzy=false;
@@ -848,6 +857,9 @@ function parseFree(text,items,ccName){
       else if(inter.length===1&&inter[0].length>=4&&(itemDf[stemW(inter[0])]||99)<=2){
         if(4.2>score){score=4.2;hitTerm=inter[0]}}
       if(score<4)return;
+      if(examCue&&!trigCue&&x._part==="H"&&/weather|trigger/i.test((x.label||"")+" "+(x.group||"")))return;
+      if(trigCue&&!examCue&&x._part==="E"&&/clammy|cold/i.test(x.label||"")&&/بارد|cold/.test(hitTerm))return;
+      if(examCue&&x._part==="E")score+=1.5;
       var pos=hitPos>-1?hitPos:ncl.indexOf(hitTerm.split(" ")[0]);
       var inherent=/^(not|no|none|never)\b/i.test(x.label||"")||/^!/.test(hitTerm);
       var pol=inherent?{neg:false,ambiguous:false,note:""}:polarityAt(ncl,Math.max(0,pos),Math.max(0,pos)+hitTerm.length);
@@ -896,7 +908,7 @@ function parseFree(text,items,ccName){
   var dur=parseDuration(text);
   var unmatched=toks(canonAr(text)).filter(function(t){
     return !used[t]&&t.length>1&&!/^\d+$/.test(t)&&!(t in NUMW)&&
-      !/^(دقيقه|دقائق|ساعه|ساعات|ساعتين|يوم|ايام|يومين|اسبوع|شهر|سنه|minutes|hours|days|weeks|months|years|منذ|قبل|لها|له|صار|صارلها|صارله|since|for|ago|last|over|under|more|than|very|really|quite|جدا|كثير|قليل|شوي|شويه)$/.test(t);
+      !/^(دقيقه|دقائق|ساعه|ساعات|ساعتين|يوم|ايام|يومين|اسبوع|شهر|سنه|minutes|hours|days|weeks|months|years|منذ|قبل|لها|له|صار|صارلها|صارله|since|for|ago|last|over|under|more|than|very|really|quite|جدا|كثير|قليل|شوي|شويه|فحص|اطلب|طلبنا|طلب|عملنا|سوينا|عمل|exam|examination|ordered|requested|done|sent|given)$/.test(t);
   });
   var seen={};unmatched=unmatched.filter(function(t){return seen[t]?false:(seen[t]=1)});
   return{suggestions:out,duration:dur,unmatched:unmatched};
@@ -1207,7 +1219,7 @@ function ccSearch(list,q){
    unchecked by default (an order is a decision, not a finding).
    Red flags are not ticked from text: they derive from the findings
    themselves, so confirming a finding raises its flag automatically. */
-var PLANKW=[["ecg","ecg|تخطيط قلب|رسم قلب"],["troponin","troponin|تروبونين"],["chest x","cxr|chest x ray|اشعه صدر"],
+var PLANKW=[["ecg","ecg|ekg|تخطيط قلب|تخطيط|رسم قلب"],["troponin","troponin|تروبونين"],["chest x","cxr|chest x ray|اشعه صدر"],
 ["ct","ct scan|اشعه مقطعيه"],["mri","mri|رنين مغناطيسي"],["ultrasound","ultrasound|سونار|التراساوند"],
 ["aspirin","aspirin|اسبرين"],["oxygen","oxygen|اكسجين"],["iv access","iv access|كانيولا"],
 ["bloods","bloods|تحاليل دم|فحوصات دم"],["fbc","fbc|صوره دم"],
@@ -1340,13 +1352,13 @@ function qinResults(part){
   var listEl=document.getElementById(part==="H"?"hist":"findings");
   if(!q){box.innerHTML="";if(listEl)listEl.classList.remove("qinfilter");return}
   var hits=search(itemsFor(part),q).filter(function(x){return !A().cpAgeHid(A().draft,x.id)&&(!(x.dep||x.hid)||(A().draft.qa||{})[A().cpq(x.id)])});
-  box.innerHTML=hits.length?('<div class="lbl xl">'+hits.length+' matching</div><div class="blk" style="--r:2">'+hits.map(function(x){return A().cpChip(x).replace('chip sm','chip sm qinhit')}).join("")+'</div>')
+  box.innerHTML=hits.length?('<div class="lbl xl">'+hits.length+' matching</div><div class="blkw"><div class="blk" style="--r:2">'+hits.map(function(x){return A().cpChip(x).replace('chip sm','chip sm qinhit')}).join("")+'</div></div>')
     :'<p class="hint">No finding matches “'+escQ(q)+'” in this complaint.</p>';
 }
 window.qinAfterRender=function(part){qinResults(part)};
 function qinSugHTML(){
   var r=FREE.res;if(!r)return"";
-  if(!r.suggestions.length&&!r.duration)
+  if(!r.suggestions.length&&!r.duration&&!(r.plan&&r.plan.length)&&!(r.nums&&r.nums.length))
     return '<p class="hint">No findings matched. Try other words, or tap the chips below.'+(r.unmatched.length?' Not matched: '+escQ(r.unmatched.join("، ")):"")+'</p>';
   var h='<div class="lbl xl">Review, then confirm — راجع ثم أكّد</div>';
   var lastPart="";
@@ -1392,6 +1404,12 @@ function qinSuggest(){
   FREE.res.suggestions.sort(function(a,b){return ((a.x._part==="E")-(b.x._part==="E"))||b.score-a.score});
   FREE.res.plan=parsePlan(FREE.text,A().CP2.PL||[]);
   FREE.res.nums=parseNums(FREE.text,A().CP2.NUM||[]);
+  /* a word matched as a plan order or a number is matched: never
+     also list it as not matched (تروبونين suggested yet "unmatched") */
+  var covered={};
+  FREE.res.plan.forEach(function(p){canonAr(p.term).split(" ").forEach(function(w){covered[w]=1})});
+  FREE.res.nums.forEach(function(n){canonAr(n.label).split(" ").forEach(function(w){covered[w]=1})});
+  FREE.res.unmatched=FREE.res.unmatched.filter(function(w){return !covered[canonAr(w)]});
   FREE.checked={};
   FREE.res.suggestions.forEach(function(s,i){FREE.checked[i]=!s.conflict&&!s.dup&&!s.ambiguous&&s.confidence!=="low"});
   FREE.checked.dur=!!FREE.res.duration;
