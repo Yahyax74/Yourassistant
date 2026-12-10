@@ -101,8 +101,6 @@ const ctx = {
     setItem: (k, v) => { store[k] = v; },
   },
   document: documentStub, MutationObserver: undefined,
-  renderBk() {}, renderToday() {}, renderCases() {}, renderLog() {}, renderAdd() {},
-  bkSec: (t, i) => t + i,
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -232,8 +230,8 @@ ok(AR.test(aria.getAttribute('aria-label')), 'aria-label translated');
 ok(AR.test(aria.getAttribute('title')), 'title translated');
 
 /* language switch back re-renders (no stuck Arabic chrome) */
-ok(/renderToday\(\)/.test(i18nSrc.slice(i18nSrc.indexOf('function setLang'), i18nSrc.indexOf('function setLang') + 600)),
-   'setLang re-renders all screens');
+ok(i18nSrc.includes('window.I18NAPP') && !/\bbkSec\(/.test(i18nSrc),
+   'setLang re-renders via I18NAPP bridge, no bare app-private calls');
 
 console.log(checks + ' checks, ' + fails + ' failures');
 process.exit(fails ? 1 : 0);

@@ -21,9 +21,9 @@ var UIAR={
 "Print logbook / save as PDF":"طباعة السجل / حفظ PDF","Download as text (.md)":"تنزيل كنص (.md)",
 "Automatic safety copies":"نسخ الأمان التلقائية","Recently deleted":"المحذوفة مؤخرًا",
 "Frequent":"الأكثر استخدامًا","Groups":"المجموعات","Other":"أخرى","Selected":"المختارة",
-"Change complaint":"تغيير الشكوى","Search all complaints":"ابحث في كل الشكاوي",
+"Change complaint":"تغيير الشكوى","Search all complaints":"ابحث في كل الشكاوي","Search all topics":"ابحث في كل المواضيع","Search kept topics":"ابحث في المواضيع المحفوظة","Search here":"ابحث هنا",
 "Bed / code":"السرير / الرمز","Date":"التاريخ","Tags":"الوسوم","Age":"العمر","Sex":"الجنس",
-"Age unit":"وحدة العمر","Days":"أيام","Months":"أشهر","Years":"سنوات",
+"Age unit":"وحدة العمر","Hours":"ساعات","Days":"أيام","Weeks":"أسابيع","Months":"أشهر","Years":"سنوات",
 "Setting (where you saw the patient)":"المكان (أين رأيت المريض)",
 "Working diagnosis (if known yet)":"التشخيص المبدئي (إن عُرف)","Final diagnosis (after closing)":"التشخيص النهائي (بعد الإغلاق)",
 "My part":"دوري","Status":"الحالة","Open":"مفتوحة","Closed":"مغلقة",
@@ -346,6 +346,7 @@ function uiTr(t){
   if((m=t.match(/^(\d+) of (\d+) done$/)))return m[1]+" من "+m[2]+" منجز";
   if((m=t.match(/^(\d+) requirement(?:s)? done$/)))return m[1]+" متطلب منجز";
   if((m=t.match(/^(\d+) of (\d+) requirement(?:s)? done$/)))return m[1]+" من "+m[2]+" متطلب منجز";
+  if((m=t.match(/^Search (.+)$/)))return "ابحث في "+m[1];
   return null;
 }
 function applyI18n(){
@@ -395,11 +396,13 @@ function i18nWatch(){
 function setLang(l){
   LANG=l;
   try{localStorage.setItem(LANGK,l)}catch(e){}
-  try{renderBk()}catch(e){}
-  try{renderToday()}catch(e){}
-  try{renderCases()}catch(e){}
-  try{renderLog()}catch(e){}
-  try{renderAdd()}catch(e){}
+  /* App renderers live inside the app IIFE: reach them only through the
+     explicit window.I18NAPP bridge (bare names threw ReferenceError,
+     silently swallowed, so language switching never re-rendered). */
+  var A=window.I18NAPP||{};
+  ["renderBk","renderToday","renderCases","renderLog","renderAdd"].forEach(function(k){
+    try{if(typeof A[k]==="function")A[k]()}catch(e){if(window.console&&console.error)console.error("setLang "+k,e)}
+  });
   applyI18n();
 }
 document.addEventListener("click",function(e){
@@ -408,9 +411,12 @@ document.addEventListener("click",function(e){
 });
 function langCardHTML(){
   var cur=uiLang();
-  return bkSec("Language",
+  /* Self-contained section markup: the section helper is private to the app IIFE,
+     and calling it from here threw ReferenceError inside the Settings renderer,
+     leaving the whole Settings page blank. */
+  return '<div class="sec">Language</div>'+
     '<div class="card"><h2>Interface language</h2>'+
     '<p class="small muted">Changes Settings, the tour and headings only. Questions, DDx and medical content stay as they are.</p>'+
     '<div class="btnrow"><button type="button" class="btn'+(cur==="ar"?"":" s")+'" data-lang="ar">العربية</button>'+
-    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">English</button></div></div>');
+    '<button type="button" class="btn'+(cur==="en"?"":" s")+'" data-lang="en">English</button></div></div>';
 }

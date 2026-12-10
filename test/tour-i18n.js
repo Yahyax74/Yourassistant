@@ -23,8 +23,8 @@ const ctx={
   console,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},
   document:{body:null,documentElement:{setAttribute(){}},addEventListener(){},querySelectorAll:()=>[]},
   window:{},MutationObserver:undefined,
-  blank:()=>({cc:'',qa:{},tag:''}),renderAdd(){},renderBk(){},cpTap(){},cpq:id=>'cp2_'+id,
-  bkSec:(t,i)=>t+i,esc:s=>s,ccq:'',openGroup:'',tab:'today',draft,
+  blank:()=>({cc:'',qa:{},tag:''}),cpTap(){},cpq:id=>'cp2_'+id,
+  esc:s=>s,ccq:'',openGroup:'',tab:'today',draft,
 };
 ctx.window=ctx;
 vm.createContext(ctx);
