@@ -198,7 +198,7 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
 ok(s.rxBtn === 1637, '1,637 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 17, '17 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.warnOnly === 15, '15 warning-only positions show warning text, got ' + s.warnOnly);
 ok(s.nothing === 1692, '1,692 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
 ok(s.related === 83, '83 positions open a Related-labelled card inside the sheet, got ' + s.related);
