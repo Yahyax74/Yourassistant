@@ -1,0 +1,216 @@
+[
+  {
+    "name": "Hepatic schistosomiasis (periportal fibrosis)",
+    "title": "Hepatic schistosomiasis — praziquantel for active infection; portal hypertension needs separate care",
+    "lines": [
+      "Scope: periportal (Symmers) fibrosis from Schistosoma mansoni or S. japonicum/mekongi, usually with preserved synthetic function but portal hypertension, splenomegaly and varices. Confirm active infection/species and stage fibrosis/varices with tropical/hepatology input; praziquantel kills adult worms and prevents progression but does not reliably reverse established fibrosis or varices.",
+      "Praziquantel 40 mg/kg orally as a single dose (or divided over one day) for S. mansoni; for S. japonicum or S. mekongi use 60 mg/kg orally in divided doses over one day. Take with food and water; a repeat dose after 4-6 weeks is often advised by specialists because immature worms are less susceptible.",
+      "Alternatives: oxamniquine 15 mg/kg orally as a single dose is an alternative only for S. mansoni where available and advised. Manage portal hypertension on hepatology advice (variceal screening/banding and non-selective beta-blocker where indicated), treat anaemia and co-infections, and assess for hepatitis B/C and other liver disease.",
+      "Escalation: haematemesis/melaena, tense ascites, encephalopathy or rapidly falling haemoglobin is an emergency for resuscitation, vasoactive/antibiotic therapy per variceal-bleed protocol and urgent endoscopy; shunting/TIPS or transplant assessment is specialist-only for selected refractory cases."
+    ],
+    "safety": "Praziquantel commonly causes dizziness, headache, nausea and abdominal pain; avoid driving on the treatment day. Use caution and specialist advice in ocular/neurological schistosomiasis, where killing parasites can worsen inflammation and corticosteroid cover may be needed, and in pregnancy/breastfeeding. Do not use NSAIDs casually with varices, thrombocytopenia or renal impairment.",
+    "source": "WHO schistosomiasis guidance and PAHO/WHO praziquantel 40-60 mg/kg dosing; hepatic schistosomiasis reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatitis A, TB or sepsis",
+    "title": "Hepatitis A, TB or sepsis — no shared drug; support hepatitis A and treat TB/sepsis by their own pathways",
+    "lines": [
+      "Scope: this label groups three different causes of systemic illness/dyspepsia-type symptoms. Do not give a blanket antimicrobial or antiviral: confirm which condition is present, assess severity, liver function/INR, hydration and infection source, and involve hepatology/infection specialists early if jaundiced, encephalopathic or shocked.",
+      "Hepatitis A: no specific antiviral treatment; supportive care, hydration, rest as needed, no alcohol and withhold potentially hepatotoxic drugs. Avoid paracetamol if possible in acute hepatitis; if analgesia/antiemetic is essential in mild impairment, use the lowest effective dose on specialist advice, e.g. metoclopramide 10 mg orally three times daily for a maximum of 5 days in adults over 20 years, and stop if extrapyramidal symptoms occur.",
+      "TB or sepsis: start the relevant confirmed/suspected-disease pathway immediately rather than treating this label — sepsis needs cultures, lactate, source control and prompt broad-spectrum antibiotics per local protocol; TB needs isolation/samples and standard multidrug anti-TB therapy under a TB team, with liver-function monitoring because several anti-TB drugs are hepatotoxic.",
+      "Alternatives/escalation: admit for vomiting/dehydration, coagulopathy, encephalopathy, hypoglycaemia, respiratory compromise or shock. Notify public health for hepatitis A/TB as required and arrange contact vaccination/prophylaxis advice for hepatitis A through public-health teams."
+    ],
+    "safety": "Paracetamol, NSAIDs, sedatives and alcohol can worsen acute liver injury; NSAIDs also risk renal failure and GI bleeding. Metoclopramide can cause dystonia, akathisia and QT prolongation. Delaying sepsis antibiotics or TB isolation while awaiting a unifying diagnosis is dangerous.",
+    "source": "NICE CKS hepatitis A management (supportive care, analgesic cautions) and standard sepsis/TB pathway principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatitis B risk needing vaccine / HBIG decision",
+    "title": "Hepatitis B exposure — vaccine urgently, HBIG 500 IU if non-immune and source risk warrants",
+    "lines": [
+      "Scope: significant needlestick/body-fluid, mucosal, non-intact-skin or sexual exposure where hepatitis B immunity is absent, incomplete or unknown. Assess source HBsAg status, exposed person's vaccine history and anti-HBs response, and take baseline bloods without delaying prophylaxis; occupational health/health protection should direct follow-up.",
+      "Hepatitis B vaccine (adult formulation, e.g. Engerix-B 20 micrograms in 1 mL) intramuscularly into deltoid as soon as possible, then complete an accelerated course at 0, 1, 2 and 12 months; a 0, 7 and 21 day super-accelerated course plus 12-month dose is an alternative when very rapid protection is needed. Known responders may need only a booster; known non-responders need specialist advice.",
+      "Hepatitis B immunoglobulin (HBIG) 500 IU intramuscularly once for adults/children aged 10 years and over when indicated (non-immune person and HBsAg-positive or high-risk source), at a different site from vaccine, as soon as possible preferably within 24 hours, ideally within 48 hours and no later than 7 days after exposure. Never delay vaccine while waiting for HBIG; a second HBIG dose at 1 month may be advised for confirmed non-responders.",
+      "Alternatives/escalation: if source is HBsAg-negative or the exposed person has documented adequate anti-HBs response, HBIG is usually not needed. Arrange follow-up serology, anti-HBs checking after the course where indicated, and parallel HIV/HCV post-exposure assessment."
+    ],
+    "safety": "HBIG is a human blood product: check allergy to immunoglobulin, give intramuscularly only (never IV), use caution with thrombocytopenia/coagulopathy and record batch number. Vaccine commonly causes sore arm and mild fever; avoid gluteal injection as response may be suboptimal. Immunosuppression/renal failure may need higher-dose or additional vaccine doses on specialist advice.",
+    "source": "UKHSA hepatitis B immunoglobulin guidance and NICE CKS hepatitis B prevention/schedules; Engerix-B adult 20 microgram dose, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatomegaly or cirrhosis",
+    "title": "Hepatomegaly/cirrhosis — treat the cause and decompensation; no drug shrinks a cirrhotic liver",
+    "lines": [
+      "Scope: enlarged liver and/or cirrhosis with abdominal distension. First identify cause and decompensation (ascites, encephalopathy, variceal bleeding, jaundice, infection, AKI): alcohol abstinence, antiviral/metabolic/autoimmune treatment and medication review are cause-specific and hepatology-led; ultrasound, bloods, ascitic tap if ascites is new/worsening, and variceal/HCC surveillance are required.",
+      "For moderate ascites: sodium restriction and spironolactone 100 mg orally once daily, increased stepwise every few days to a maximum of 400 mg daily as tolerated; add furosemide 40 mg orally once daily (maintaining roughly a 100:40 ratio, maximum furosemide 160 mg daily) if response is inadequate or hyperkalaemia develops. Aim for weight loss no more than 0.5 kg/day without peripheral oedema or 1 kg/day with oedema.",
+      "For hepatic encephalopathy: find and treat precipitants (infection, bleeding, constipation, dehydration, sedatives, electrolyte disturbance) and give lactulose 20 mL orally up to four times daily, titrated to 2-3 soft stools daily; add rifaximin 550 mg orally twice daily for recurrent overt encephalopathy on specialist advice.",
+      "Alternatives/escalation: large-volume paracentesis with albumin cover (about 6-8 g albumin per litre of total ascites removed when more than 5 L is removed) for tense/refractory ascites, TIPS/transplant assessment in selected patients, and emergency variceal-bleed/SBP/hepatorenal pathways when present. Vaccinate against hepatitis A/B, influenza and pneumococcus where eligible."
+    ],
+    "safety": "Diuretics can precipitate AKI, hyponatraemia, hyperkalaemia (spironolactone) or hypokalaemia (furosemide) and encephalopathy — monitor weight, blood pressure, urea/creatinine and electrolytes and stop/reduce if AKI or severe electrolyte disturbance. Avoid NSAIDs, aminoglycosides and sedatives where possible; lactulose excess causes diarrhoea, dehydration and hypernatraemia.",
+    "source": "EASL/AASLD-aligned decompensated cirrhosis guidance and NHS cirrhosis shared-care dosing for spironolactone/furosemide/lactulose/rifaximin, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatorenal or cardiorenal",
+    "title": "Hepatorenal vs cardiorenal — opposite fluid strategies; phenotype before prescribing",
+    "lines": [
+      "Scope: reduced urine output/AKI where the driver may be cirrhosis with splanchnic vasodilation (hepatorenal) or heart failure with congestion/low output (cardiorenal), sometimes both. Assess volume/congestion, blood pressure/perfusion, ascites, JVP/lung ultrasound, ECG, infection/SBP, nephrotoxins and obstruction urgently with hepatology, cardiology and nephrology/critical care as needed.",
+      "If cardiorenal with congestion and adequate perfusion: decongest with IV furosemide 20-40 mg IV as a starting bolus in diuretic-naive patients, or at least the usual oral daily dose given IV (often 1-2.5 times the home oral dose in total daily IV dose) in those already on loop diuretics, titrated to urine output, weight and symptoms. A modest creatinine rise during effective decongestion does not by itself mean stop diuretics.",
+      "If hepatorenal physiology predominates: stop diuretics, beta-blockers if hypotensive/AKI, ACE inhibitors/ARBs and nephrotoxins; treat precipitants such as SBP/bleeding and give albumin 1 g/kg IV on day 1 (maximum 100 g) as part of assessment/treatment, then vasoconstrictor therapy such as terlipressin plus albumin under specialist care if HRS-AKI criteria are met (see hepatorenal syndrome card).",
+      "Alternatives/escalation: hypoperfusion/shock needs critical-care vasopressor/inotrope assessment rather than diuresis alone; refractory congestion, acidosis, hyperkalaemia or uraemic complications may need renal replacement therapy/ultrafiltration. Reassess phenotype daily — giving albumin/vasoconstrictors to a congested cardiorenal patient, or aggressive diuresis to hepatorenal physiology, can worsen outcome."
+    ],
+    "safety": "Furosemide: hypokalaemia, hypomagnesaemia, ototoxicity at high IV doses and worsening AKI if intravascularly depleted. Albumin/terlipressin: pulmonary oedema/respiratory failure and ischaemia. Avoid NSAIDs in both; monitor electrolytes, creatinine, oxygen saturation and strict fluid balance.",
+    "source": "AASLD hepatorenal guidance and acute heart failure/cardiorenal decongestion guidance (IV furosemide starting doses), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatorenal physiology",
+    "title": "Hepatorenal physiology with rising creatinine — stop precipitants, albumin challenge, treat SBP",
+    "lines": [
+      "Scope: rising creatinine in cirrhosis/portal hypertension before full hepatorenal syndrome criteria are proven. This is time-critical: exclude/treat infection including SBP (diagnostic ascitic tap), GI bleeding, dehydration/diuretic excess, obstruction and nephrotoxins, and involve hepatology early; early treatment improves reversibility.",
+      "Stop diuretics, lactulose excess if dehydrated, ACE inhibitors/ARBs, NSAIDs and aminoglycosides; hold beta-blockers if hypotensive or AKI is progressing. Give albumin 1 g/kg IV per day (maximum 100 g/day) for 2 days with diuretic withdrawal as the volume-expansion challenge, reassessing creatinine, urine output, oxygenation and fluid status daily.",
+      "If SBP is diagnosed (ascitic neutrophils at least 250 cells/mm3 or strong clinical suspicion): start a third-generation cephalosporin per local protocol, e.g. ceftriaxone 2 g IV once daily, plus albumin 1.5 g/kg IV on day 1 and 1 g/kg IV on day 3 to reduce hepatorenal syndrome and death, adjusting for fluid overload risk.",
+      "Alternatives/escalation: if creatinine does not improve after 2 days and shock, nephrotoxins and structural kidney disease are excluded, treat as HRS-AKI with terlipressin plus albumin and assess transplant candidacy. Renal replacement therapy is a bridge in selected patients with refractory acidosis, hyperkalaemia, fluid overload or uraemic complications."
+    ],
+    "safety": "Albumin can cause pulmonary oedema, especially with cardiac dysfunction — monitor respiratory rate, oxygen saturation and lung findings and slow/stop if overloaded. Ceftriaxone: allergy, biliary sludging and C. difficile risk. Do not restart diuretics/nephrotoxins until AKI has resolved and hepatology advises.",
+    "source": "AASLD 2021 ascites/SBP/hepatorenal guidance (albumin challenge and SBP albumin dosing), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatorenal physiology / AKI with ascites",
+    "title": "AKI with ascites — tap first, albumin challenge, then HRS-AKI treatment if no response",
+    "lines": [
+      "Scope: acute kidney injury in a patient with cirrhotic ascites and abdominal swelling. Perform a diagnostic ascitic tap urgently (cell count, culture, protein/albumin), blood cultures, urinalysis/renal ultrasound as indicated, and review diuretics, lactulose, blood pressure, bleeding, infection and nephrotoxic drugs; involve hepatology/nephrology.",
+      "Withhold diuretics and nephrotoxins and give albumin 1 g/kg IV daily (maximum 100 g/day) for 2 days. If tense ascites impairs breathing or intra-abdominal pressure, therapeutic paracentesis may help, with albumin cover of about 6-8 g per litre of total ascites removed when more than 5 L is removed and close haemodynamic monitoring.",
+      "If SBP is present: ceftriaxone 2 g IV once daily (or local third-generation cephalosporin regimen) plus albumin 1.5 g/kg IV on day 1 and 1 g/kg IV on day 3. Treat other precipitants (bleeding, sepsis, dehydration) in parallel and avoid aminoglycosides.",
+      "Alternatives/escalation: no creatinine improvement after 2 days of diuretic withdrawal plus albumin, without shock/nephrotoxins/structural disease, meets HRS-AKI criteria — start terlipressin plus albumin under specialist monitoring and assess for liver transplant/TIPS suitability. Dialysis is for standard refractory indications or as a bridge to transplant/recovery."
+    ],
+    "safety": "Paracentesis and albumin shifts can cause post-paracentesis circulatory dysfunction, hypotension and pulmonary oedema; monitor blood pressure, oxygenation, creatinine and electrolytes. Terlipressin can cause respiratory failure and peripheral/mesenteric ischaemia — screen for hypoxia and ischaemic disease before use.",
+    "source": "AASLD 2021 ascites, SBP and hepatorenal syndrome guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hepatorenal syndrome AKI",
+    "title": "Hepatorenal syndrome-AKI — terlipressin plus albumin, transplant assessment in parallel",
+    "lines": [
+      "Scope: HRS-AKI in cirrhosis with ascites after failure to improve with 2 days of diuretic withdrawal and albumin, and exclusion of shock, nephrotoxins and structural kidney disease. Treat in a monitored setting with hepatology/nephrology/critical care, treat precipitants such as SBP, and assess liver-transplant candidacy from the outset — drugs are a bridge, not definitive cure.",
+      "Terlipressin plus albumin is first-line: e.g. terlipressin 0.5-1 mg IV every 4-6 hours, titrated by creatinine/MAP response to a maximum of 12 mg/day, or continuous IV infusion starting at 2 mg/day and increased every 24-48 hours to a maximum of 12 mg/day, per local protocol. Continue until creatinine returns to within 0.3 mg/dL (about 26 micromol/L) of baseline or for up to 14 days; stop/reassess if no improvement after about 4 days at maximum tolerated dose.",
+      "Albumin 1 g/kg IV on day 1 of vasoconstrictor therapy (maximum 100 g), then 40-50 g IV daily for the duration of therapy, adjusted down/stopped for fluid overload or pulmonary oedema. Monitor continuous pulse oximetry, blood pressure/MAP, urine output, creatinine and electrolytes.",
+      "Alternatives: noradrenaline infusion in intensive care where terlipressin is unavailable or unsuitable; midodrine plus octreotide plus albumin is less effective and only if neither terlipressin nor noradrenaline can be given. Renal replacement therapy for refractory hyperkalaemia, acidosis, fluid overload or uraemic complications, ideally as bridge to transplant."
+    ],
+    "safety": "Terlipressin boxed-warning risks include serious/fatal respiratory failure — do not start or continue with hypoxia (for example SpO2 below 90%), acute-on-chronic liver failure grade 3 or MELD at least 39 without specialist risk-benefit review; also watch for myocardial, mesenteric and peripheral ischaemia, hyponatraemia and arrhythmia. Albumin excess worsens pulmonary oedema.",
+    "source": "AASLD 2021 hepatorenal syndrome guidance and terlipressin dosing summaries (bolus and infusion regimens, albumin co-therapy), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hereditary angio-oedema",
+    "title": "Hereditary angio-oedema attack — icatibant or C1 inhibitor early; antihistamines/steroids do not work",
+    "lines": [
+      "Scope: acute bradykinin-mediated swelling in known/suspected hereditary angio-oedema (HAE), including face, lips, tongue, larynx, abdomen or limbs, typically without urticaria/itch and unresponsive to antihistamines, corticosteroids and adrenaline. Airway swelling/stridor is an emergency: call anaesthetics/ENT/critical care early and do not delay specific therapy or airway planning.",
+      "Icatibant 30 mg subcutaneously into the abdomen as early as possible in an attack; if response is inadequate or symptoms recur, a second 30 mg dose may be given after 6 hours and a third after a further 6 hours, maximum 3 doses in 24 hours.",
+      "Alternative/preferred in pregnancy and many laryngeal attacks: plasma-derived C1-esterase inhibitor 20 units/kg IV as early as possible (product-specific dosing; some products use fixed 1000 units with a further 1000 units if needed). Recombinant C1 inhibitor 50 units/kg IV (maximum 4200 units) is an alternative where available, avoiding it in rabbit allergy.",
+      "Alternatives/escalation: adrenaline, antihistamines and steroids may be given only if anaphylaxis cannot be excluded, but must not substitute for HAE therapy. Stop ACE inhibitors and review oestrogen triggers; arrange immunology follow-up, home on-demand therapy training, emergency plan and long-term prophylaxis assessment after any airway, severe abdominal or frequent attacks."
+    ],
+    "safety": "Icatibant commonly causes injection-site pain/swelling and can cause dizziness/fatigue; use caution in acute ischaemic heart disease/unstable angina and recent stroke. C1 inhibitor is a blood-derived product for plasma-derived forms (allergy, thrombosis and theoretical infection risk) and needs product-specific administration. Abdominal attacks can mimic a surgical abdomen — image/operate only for genuine surgical signs.",
+    "source": "International/Canadian HAE guideline and BNF/product dosing for icatibant and C1-esterase inhibitor, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hereditary angioedema",
+    "title": "Hereditary angioedema — on-demand icatibant/C1 inhibitor plus prophylaxis if attacks are frequent",
+    "lines": [
+      "Scope: hives-like swelling presentations where hereditary angioedema is the diagnosis — note true urticaria/itch points away from HAE, whose swelling is bradykinin-mediated, often with family history, abdominal attacks or laryngeal oedema and poor response to antihistamines/steroids. Confirm C4, C1-inhibitor level/function and type with immunology, and give every patient an emergency plan and access to on-demand therapy.",
+      "Acute attack: icatibant 30 mg subcutaneously as early as possible, repeatable after 6 hours and again after a further 6 hours if needed (maximum 3 doses/24 hours), OR plasma-derived C1-esterase inhibitor 20 units/kg IV (product-specific alternatives include fixed-dose 1000 units). Treat laryngeal symptoms as an airway emergency in hospital even after home treatment.",
+      "Long-term prophylaxis for frequent/severe attacks, specialist-initiated: lanadelumab 300 mg subcutaneously every 2 weeks (interval may extend to every 4 weeks if attack-free for over 6 months) OR berotralstat 150 mg orally once daily with food. Short-term pre-procedure prophylaxis is usually C1-esterase inhibitor, e.g. 1000 units IV within 6 hours before dental/surgical procedures, per immunology plan.",
+      "Alternatives/escalation: older prophylaxis (attenuated androgens, tranexamic acid) has more adverse effects/lower efficacy and is specialist-only. Avoid ACE inhibitors; oestrogen-containing contraception/HRT can worsen attacks and needs specialist review. Vaccinate and plan for pregnancy/delivery with immunology and obstetrics — C1 inhibitor is preferred in pregnancy."
+    ],
+    "safety": "Lanadelumab: injection-site reactions and hypersensitivity. Berotralstat: abdominal pain, diarrhoea, QT prolongation at higher exposure and interactions via P-glycoprotein/CYP enzymes — check ECG risk and interacting drugs. Icatibant/C1 inhibitor cautions as for acute attacks; prophylaxis does not remove the need for on-demand rescue therapy.",
+    "source": "International/Canadian HAE guideline; lanadelumab 300 mg every 2 weeks and berotralstat 150 mg daily product dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hidden deep tissue damage",
+    "title": "Hidden deep tissue damage after electric shock — fluids to urine target, hunt compartment syndrome",
+    "lines": [
+      "Scope: electrical injury where skin burns underestimate deep muscle/nerve/vessel damage along the current path. Ensure the source is isolated, follow trauma/ALS assessment, continuous cardiac monitoring/ECG, and check CK, potassium, creatinine, calcium/phosphate, acid-base/lactate, urinalysis and compartments; refer early to burns/plastics and critical care for high-voltage, arrhythmia, loss of consciousness or significant burns.",
+      "IV isotonic crystalloid (e.g. Hartmann's solution/lactated Ringer's) titrated to urine output rather than burn surface area: aim for about 75-100 mL/hour in adults (roughly 1-1.5 mL/kg/hour) while urine is pigmented/myoglobinuric or CK is markedly raised, then de-escalate as urine clears and CK falls, with catheter and strict fluid balance in significant injury.",
+      "Analgesia: paracetamol 500 mg to 1 g orally/IV every 4-6 hours, maximum 4 g in 24 hours from all sources, plus titrated IV opioid in monitored care for severe pain. Update tetanus prophylaxis and give antibiotics only for contaminated/infected wounds or per burns protocol, not routinely for sterile electrical burns.",
+      "Alternatives/escalation: urgent fasciotomy/escharotomy for compartment syndrome, serial debridement of necrotic muscle, treatment of hyperkalaemia/AKI by standard pathways and dialysis if refractory. Urinary alkalinisation/mannitol are not routine and are specialist-only. Re-examine compartments and neurovascular status repeatedly over 48-72 hours as necrosis evolves."
+    ],
+    "safety": "Under-resuscitation risks myoglobinuric AKI; over-resuscitation risks compartment syndrome and pulmonary oedema — titrate to urine output, electrolytes and examination. Avoid NSAIDs with AKI, rhabdomyolysis or bleeding risk. Delayed arrhythmia, cataracts and neurological sequelae need follow-up advice.",
+    "source": "Electrical injury/burns reviews (fluids titrated to 75-100 mL/hour adult urine output in pigmenturia) and BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "High magnesium",
+    "title": "High magnesium — stop magnesium, calcium for toxicity, enhance excretion or dialyse",
+    "lines": [
+      "Scope: hypermagnesaemia, usually from magnesium-containing antacids/laxatives, IV magnesium or supplements with renal impairment. Assess airway/breathing, blood pressure, ECG, reflexes, respiratory rate and renal function; mild asymptomatic elevation with normal kidneys often needs only stopping the source and rechecking.",
+      "Stop all magnesium sources. For symptomatic toxicity (hypotension, bradycardia/conduction block, respiratory depression, reduced reflexes/paralysis): calcium gluconate 10% 10-20 mL (1-2 g) IV over 5-10 minutes with cardiac monitoring, repeatable if severe manifestations persist — calcium antagonises magnesium temporarily but does not remove it. Support airway/ventilation and treat bradycardia/hypotension by ALS principles.",
+      "If kidneys can excrete and the patient is not fluid-overloaded: isotonic crystalloid to restore volume/GFR plus furosemide 20-40 mg IV, repeated/titrated to urine output with potassium and fluid-balance monitoring, to enhance urinary magnesium excretion.",
+      "Alternatives/escalation: urgent nephrology/haemodialysis for severe/symptomatic hypermagnesaemia with AKI/CKD, anuria, refractory cardiorespiratory toxicity or very high levels — dialysis removes magnesium within hours. Review culprit medicines and renal function before any magnesium is restarted."
+    ],
+    "safety": "IV calcium can cause bradycardia, hypotension, extravasation necrosis and hypercalcaemia, and is hazardous with digoxin toxicity — give slowly with monitoring. Saline/furosemide can cause fluid overload, hypokalaemia and metabolic alkalosis; do not force diuresis in anuric renal failure instead of arranging dialysis.",
+    "source": "Hypermagnesaemia/magnesium toxicity reviews (calcium gluconate 1-2 g IV, saline plus furosemide, dialysis), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "High sodium",
+    "title": "High sodium — replace free water slowly, no faster than about 10 mmol/L per day",
+    "lines": [
+      "Scope: hypernatraemia from free-water deficit relative to sodium (poor intake/access, fever, osmotic diuresis, diabetes insipidus) or rarely sodium gain. Assess consciousness, volume status, urine output/osmolality, glucose, medicines (lithium, diuretics, desmopressin omission) and cause; severe symptoms or sodium well above 150 mmol/L needs monitored inpatient care.",
+      "If hypovolaemic/shocked, restore circulation first with isotonic crystalloid (e.g. 0.9% sodium chloride) in reassessed boluses, then replace the free-water deficit. Prefer enteral water by mouth/NG tube if safe; otherwise IV 5% dextrose (or 0.45% sodium chloride if some sodium is also needed), with rate calculated from estimated water deficit and ongoing losses.",
+      "Limit correction to no more than about 10 mmol/L fall in serum sodium per 24 hours (about 0.5 mmol/L/hour) when duration is chronic or unknown, rechecking sodium every 2-4 hours initially and adjusting fluids; acute hypernatraemia under 48 hours may be corrected faster only on specialist advice. Include maintenance needs and ongoing urinary/insensible losses in the prescription.",
+      "Alternatives/escalation: for central diabetes insipidus, desmopressin 1-2 micrograms IV/IM (or the patient's usual oral/intranasal regimen) may be given with endocrine advice once fluid replacement is underway, watching closely for over-rapid correction. Hypervolaemic sodium gain needs sodium removal (loop diuretic plus free-water replacement, or dialysis) on specialist advice; treat hyperglycaemia and stop culprit drugs where safe."
+    ],
+    "safety": "Over-rapid correction of chronic hypernatraemia causes cerebral oedema, seizures and death; under-correction prolongs brain injury — frequent sodium checks are mandatory. 5% dextrose can cause hyperglycaemia and, if given too fast after desmopressin, hyponatraemia. Correct potassium/calcium abnormalities and review fluid balance, weights and neurology closely.",
+    "source": "Hypernatraemia reviews/BMJ Best Practice correction limits and Society for Endocrinology diabetes insipidus desmopressin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "High suicide risk (assessment, not a diagnosis)",
+    "exclude": "This is a risk assessment, not a diagnosis, and no drug treats 'high suicide risk' itself; management is immediate safety, psychosocial assessment/formulation, means restriction, collaborative safety planning and treatment of any underlying disorder, without using risk scores to predict suicide or gate care (NICE NG225)."
+  },
+  {
+    "name": "High-pressure gun injury",
+    "title": "High-pressure gun injury — surgical emergency; analgesia, antibiotics and tetanus must not delay debridement",
+    "lines": [
+      "Scope: high-pressure injection of paint, grease, oil, diesel, solvent, water or air through a tiny entry wound, usually to the hand/finger. Treat as limb-threatening even if pain/swelling look minor: identify injected material, time, neurovascular status and spread, X-ray as advised, splint and elevate, keep nil by mouth and refer immediately to hand/plastics/orthopaedic surgery — most liquid injections need emergency operative decompression and wide debridement, ideally within 6 hours.",
+      "Analgesia: paracetamol 500 mg to 1 g orally/IV every 4-6 hours, maximum 4 g in 24 hours from all sources, plus titrated IV opioid in monitored care for severe pain. Avoid digital blocks, ice and compressive dressings, which can worsen perfusion/compartment pressure.",
+      "Give broad-spectrum IV antibiotics promptly per local hand-injury protocol (covering Gram-positive and Gram-negative organisms, e.g. a third-generation cephalosporin-based regimen chosen with microbiology/hand surgery, adjusted for allergy and contamination) and update tetanus prophylaxis according to immunisation history. Leave the wound open; do not attempt bedside incision, squeezing or primary closure.",
+      "Alternatives/escalation: only selected air, water or small-volume veterinary-vaccine injections without compartment syndrome may be observed with serial examinations, and only by the hand-surgery team. Organic solvents/caustic materials, ischaemia, compartment syndrome, systemic toxicity or delay over 6-10 hours markedly increase amputation risk — escalate/transfer immediately if specialist surgery is unavailable."
+    ],
+    "safety": "Antibiotics and analgesia do not remove injected material or decompress compartments; delay for imaging, antibiotics or observation can cost the digit/hand. Opioids need sedation/respiratory monitoring. Check allergy, renal function and interacting drugs for the chosen antibiotic, and document material safety data where available for the surgical/toxicology teams.",
+    "source": "High-pressure injection injury reviews (emergency debridement, tetanus, broad-spectrum antibiotics, avoid digital blocks) and BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

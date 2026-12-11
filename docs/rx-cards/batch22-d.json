@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Chest mass pressing",
+    "title": "Chest mass causing hiccups — treat the mass; suppress persistent hiccups only as a bridge",
+    "lines": [
+      "Scope: persistent hiccups (>48 hours) attributed to a mediastinal/chest mass irritating the phrenic/vagus pathway or diaphragm. Urgent imaging and referral (respiratory/oncology/cardiothoracic as appropriate) to identify and treat the mass; hiccup drugs do not treat the cause and must not delay work-up for malignancy, infection or aortic disease.",
+      "Simple measures first (breath-holding, Valsalva, sipping cold water, treating reflux/gastric distension). If hiccups persist and impair sleep, eating or breathing, baclofen 5-10 mg orally three times daily (unlicensed for hiccups) is an option, using the lowest effective dose and reviewing within days.",
+      "Alternatives, chosen by comorbidity and specialist advice: metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups; reduce dose if <60 kg, older or renal impairment), or chlorpromazine 25 mg orally three times daily (licensed only for intractable hiccups). Gabapentin is a specialist alternative where evidence is limited.",
+      "Definitive treatment is of the underlying mass (e.g. chemotherapy, radiotherapy, drainage or surgery as advised); reassess hiccup therapy once the mass is treated and stop suppressants when hiccups resolve."
+    ],
+    "safety": "Baclofen/chlorpromazine/metoclopramide: sedation, hypotension, falls, extrapyramidal effects and QT prolongation (chlorpromazine/metoclopramide); taper baclofen rather than stopping suddenly after regular use. New chest pain, breathlessness, haemoptysis, stridor or superior vena cava obstruction signs need emergency assessment.",
+    "source": "Persistent hiccup treatment reviews and BNF baclofen/metoclopramide/chlorpromazine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Childhood hearing loss",
+    "exclude": "No drug treatment restores childhood hearing loss in general; management is urgent audiology/ENT assessment, hearing aids or cochlear implantation and speech/language support, treating only specific reversible causes such as wax or otitis media with effusion/infection by their own guidance."
+  },
+  {
+    "name": "Cholesteatoma or middle ear disease",
+    "exclude": "No drug eradicates cholesteatoma; management is ENT assessment and usually mastoid/middle-ear surgery, with antibiotics only for superimposed infection and urgent care for mastoiditis, facial weakness, vertigo or intracranial complications."
+  },
+  {
+    "name": "Chorea, incl. Huntington disease",
+    "title": "Chorea including Huntington disease — VMAT2 inhibitor under neurology; no disease-modifying drug",
+    "lines": [
+      "Scope: troublesome chorea, most often Huntington disease, after neurology assessment, review of culprit drugs (e.g. levodopa, antipsychotics, stimulants), thyroid/metabolic/autoimmune causes and pregnancy where relevant. Treat only if chorea impairs function, safety or quality of life; no drug slows Huntington disease progression.",
+      "Preferred where available: deutetrabenazine 6 mg orally twice daily with food (immediate-release), increased by 6 mg/day at weekly intervals according to chorea and tolerability, maximum 48 mg/day in two divided doses (maximum 36 mg/day with strong CYP2D6 inhibitors or poor CYP2D6 metabolism).",
+      "Alternative: tetrabenazine 12.5 mg orally once daily for 1 week, then 12.5 mg twice daily, increased by 12.5 mg/day at weekly intervals to the lowest effective tolerated dose, usually in three divided doses; do not exceed 50 mg/day without CYP2D6 genotyping/specialist direction.",
+      "Alternatives/escalation: specialist antipsychotic therapy (e.g. olanzapine or risperidone) may be chosen when psychosis, agitation or VMAT2 intolerance coexists, balancing metabolic and parkinsonian effects. Physiotherapy, occupational therapy, speech/swallow and dietetic support, genetics counselling and advance planning are core care."
+    ],
+    "safety": "VMAT2 inhibitors can worsen depression and suicidality in Huntington disease and cause sedation, akathisia, parkinsonism, insomnia and QT prolongation; avoid in untreated/inadequately treated depression or active suicidality and monitor mood closely. Avoid combining with MAO inhibitors or reserpine; review CYP2D6 inhibitors.",
+    "source": "Huntington chorea VMAT2-inhibitor product/guideline dosing summaries (deutetrabenazine/tetrabenazine), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Chronic infection (TB, HIV, brucellosis)",
+    "title": "Chronic infection causing fatigue — confirm which infection; TB, HIV and brucellosis each need full combination therapy",
+    "lines": [
+      "Scope: fatigue attributed to tuberculosis, HIV or brucellosis. Confirm the diagnosis microbiologically/serologically, assess severity and focal disease, test for co-infection (HIV with TB and vice versa) and manage with infection specialists; do not give empiric prolonged antimicrobials for undifferentiated fatigue.",
+      "Drug-susceptible TB, daily orally: 2 months isoniazid 5 mg/kg (max 300 mg), rifampicin 10 mg/kg (max 600 mg), pyrazinamide about 25 mg/kg and ethambutol about 15 mg/kg, then 4 months isoniazid plus rifampicin at the same doses; add pyridoxine 10-25 mg daily if neuropathy risk. Longer/specialist regimens for CNS, bone, resistant or complicated disease.",
+      "HIV: start antiretroviral therapy promptly under HIV care, e.g. WHO-preferred tenofovir disoproxil 300 mg/lamivudine 300 mg/dolutegravir 50 mg orally once daily for most adults, adjusted for renal function, hepatitis B, resistance, pregnancy and interactions (dolutegravir dose changes with rifampicin). Screen/treat opportunistic infections and offer TB preventive therapy where indicated once active TB is excluded.",
+      "Uncomplicated brucellosis in adults: doxycycline 100 mg orally twice daily for 6 weeks plus either rifampicin 600-900 mg orally once daily for 6 weeks, or an aminoglycoside initially (e.g. gentamicin 5 mg/kg IV once daily for about 7 days, or streptomycin 1 g IM daily for 14-21 days) per specialist/local policy. Focal disease (spondylitis, neurobrucellosis, endocarditis) needs prolonged combination therapy, usually at least 12 weeks."
+    ],
+    "safety": "Anti-TB drugs: hepatitis, visual disturbance (ethambutol), neuropathy and major rifampicin interactions. ART: renal/bone effects (tenofovir), interactions and immune reconstitution. Doxycycline: photosensitivity, oesophagitis and avoidance in pregnancy; aminoglycosides: renal/ototoxicity with level and renal monitoring.",
+    "source": "WHO TB and HIV guideline dosing and WHO brucellosis regimen summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Chronic infection (TB, HIV, endocarditis)",
+    "title": "Chronic infection with reduced intake — confirm TB, HIV or endocarditis and give full specialist therapy",
+    "lines": [
+      "Scope: decreased oral intake/weight loss attributed to tuberculosis, HIV or infective endocarditis. Confirm the diagnosis, assess nutrition/hydration and severity, take blood cultures before antibiotics if endocarditis is possible, test for HIV/TB co-infection and involve infection, cardiology/cardiac surgery and dietetics as appropriate.",
+      "Drug-susceptible TB, daily orally: 2 months isoniazid 5 mg/kg (max 300 mg), rifampicin 10 mg/kg (max 600 mg), pyrazinamide about 25 mg/kg and ethambutol about 15 mg/kg, then 4 months isoniazid plus rifampicin at the same doses; add pyridoxine 10-25 mg daily if neuropathy risk.",
+      "HIV: start antiretroviral therapy promptly under HIV care, e.g. tenofovir disoproxil 300 mg/lamivudine 300 mg/dolutegravir 50 mg orally once daily for most adults, adjusted for renal function, hepatitis B, resistance, pregnancy and rifampicin interaction; diagnose and treat opportunistic infections and malignancy causing poor intake.",
+      "Infective endocarditis: after cultures, empiric IV therapy per local/ESC protocol and endocarditis team, then organism-directed bactericidal therapy usually for 4-6 weeks (e.g. penicillin-susceptible streptococcal native-valve disease: benzylpenicillin 12-18 million units IV daily in 4-6 divided doses or ceftriaxone 2 g IV once daily for 4 weeks). Early surgical assessment for heart failure, uncontrolled infection or embolic risk; do not delay antibiotics in sepsis."
+    ],
+    "safety": "Anti-TB hepatitis/neuropathy/visual effects and rifampicin interactions; ART renal effects and immune reconstitution. Endocarditis antibiotics need renal, level (vancomycin/gentamicin) and allergy monitoring; gentamicin/vancomycin nephro- and ototoxicity. Nutritional support must watch refeeding risk if intake has been very poor.",
+    "source": "WHO TB/HIV dosing and ESC 2023 endocarditis guideline regimen summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Chronic subdural haematoma",
+    "exclude": "No drug reliably resolves a chronic subdural haematoma; management is neurosurgical assessment for drainage when symptomatic or large, observation for small asymptomatic collections, and reversal/holding of anticoagulation on specialist advice. Corticosteroids are not recommended as routine treatment."
+  },
+  {
+    "name": "Chronic ulceration in immunocompromise (incl. chronic HSV)",
+    "title": "Chronic genital ulceration in immunocompromise — high-dose aciclovir for HSV until healed, exclude other causes",
+    "lines": [
+      "Scope: chronic/persistent genital ulceration in an immunocompromised adult, including chronic HSV. Take HSV PCR/culture and test for syphilis, chancroid/LGV where relevant, CMV, malignancy and other causes; assess HIV control/immunosuppression and involve sexual health/infection specialists. Biopsy non-healing ulcers.",
+      "For HSV in immunocompromised/HIV-positive adults: aciclovir 400 mg orally three times daily for 5-10 days, continued longer until lesions have healed if healing is incomplete (400 mg five times daily for 7-10 days is the BNF first-episode dose in immunocompromised/HIV-positive patients). Severe, extensive or poorly absorbing disease: aciclovir 5 mg/kg IV every 8 hours (renally adjusted, with hydration), switching to oral therapy once improving and continuing until healed.",
+      "Suppression after healing if recurrences are frequent/severe while immunocompromised: aciclovir 400 mg orally twice daily, increased to three times daily if recurrences occur, reviewed with immune recovery/ART optimisation.",
+      "Alternatives/escalation: valaciclovir or famciclovir may be substituted by specialists for adherence/absorption reasons. Failure to improve on adequate aciclovir suggests resistance, another diagnosis or uncontrolled immunosuppression — seek urgent specialist advice; foscarnet is specialist-only for aciclovir-resistant HSV. Treat co-infections and optimise ART/immunosuppressant review."
+    ],
+    "safety": "Aciclovir needs renal dose adjustment and hydration; IV therapy can cause crystalluria, acute kidney injury and neurotoxicity, especially in renal impairment or older age. Do not attribute every chronic ulcer to HSV — missing syphilis, CMV or cancer delays curative treatment.",
+    "source": "BNF aciclovir immunocompromised/HIV genital herpes dosing and HIV opportunistic-infection guidance summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Circumferential burn, limb or chest",
+    "exclude": "No drug relieves a circumferential burn constriction; this is a burns/surgical emergency needing immediate specialist assessment for escharotomy (limb perfusion or chest ventilation), alongside standard burn resuscitation, analgesia and wound care."
+  },
+  {
+    "name": "Cirrhosis",
+    "title": "Cirrhosis — treat the cause and portal hypertension; no drug reverses established cirrhosis",
+    "lines": [
+      "Scope: cirrhosis presenting with jaundice. Identify and treat the cause (alcohol abstinence support, antiviral therapy for viral hepatitis, metabolic/autoimmune treatment by hepatology), assess decompensation (ascites, encephalopathy, variceal bleeding, infection, renal failure) and refer hepatology/transplant services as appropriate. Jaundice itself has no specific drug treatment.",
+      "Compensated cirrhosis with clinically significant portal hypertension: carvedilol 6.25 mg orally once daily, increased after a few days to 12.5 mg/day (6.25 mg twice daily) if systolic BP remains at least 90 mmHg, to reduce decompensation/variceal bleeding risk, under hepatology direction.",
+      "Supportive measures: adequate nutrition/protein (do not protein-restrict), sodium moderation if ascites, vaccination against hepatitis A/B, influenza and pneumococcus as advised, and treatment of complications by their own guidance (e.g. lactulose titrated to 2-3 soft stools daily only if hepatic encephalopathy is present).",
+      "Alternatives/escalation: endoscopic variceal ligation where beta-blocker is unsuitable or for secondary prophylaxis with banding; TIPS and transplant assessment for refractory complications. Review/stop hepatotoxic and sedating drugs and avoid NSAIDs and aminoglycosides where possible."
+    ],
+    "safety": "Carvedilol: hypotension, bradycardia, bronchospasm and masking hypoglycaemia; reduce/stop and seek hepatology advice if systolic BP <90 mmHg, acute kidney injury, refractory ascites or sepsis develops. Sedatives, opioids and constipation can precipitate encephalopathy; new confusion, bleeding, fever or reduced urine output needs urgent assessment.",
+    "source": "Baveno VII portal-hypertension consensus carvedilol dosing and cirrhosis care summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cirrhosis with ascites",
+    "title": "Cirrhosis with ascites — spironolactone-based diuretics, albumin with large-volume paracentesis",
+    "lines": [
+      "Scope: ascites from cirrhosis/portal hypertension. Confirm with imaging and diagnostic paracentesis (cell count, albumin, culture) to exclude spontaneous bacterial peritonitis, assess renal function/electrolytes, stop NSAIDs and review nephrotoxics, and involve hepatology. Moderate sodium restriction (about 80-120 mmol sodium/day) without compromising nutrition.",
+      "First episode grade 2 (moderate) ascites: spironolactone 100 mg orally once daily in the morning, increased in 100 mg steps no more often than every 3 days to a maximum of 400 mg/day according to weight, renal function and potassium.",
+      "Add furosemide 40 mg orally once daily, increased in 40 mg steps to a maximum of 160 mg/day, if weight loss is inadequate (aim about 0.5 kg/day without peripheral oedema, up to 1 kg/day with oedema), hyperkalaemia develops, or ascites is recurrent/severe (combination from the start).",
+      "Large/tense or refractory ascites: therapeutic paracentesis; if >5 L is removed give albumin 8 g IV per litre of ascites removed. Alternatives/escalation for refractory ascites: repeated paracentesis, TIPS assessment and transplant referral; treat SBP immediately by its own protocol if present."
+    ],
+    "safety": "Monitor weight, BP, creatinine and electrolytes closely. Stop/reduce diuretics and seek specialist advice for acute kidney injury, sodium <125 mmol/L, potassium derangement, worsening encephalopathy or incapacitating cramps. Avoid NSAIDs, ACE inhibitors/ARBs and aminoglycosides where possible in decompensated ascites.",
+    "source": "EASL/AASLD ascites guidance dosing summaries (spironolactone/furosemide/albumin), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Clozapine-induced agranulocytosis",
+    "title": "Clozapine-induced agranulocytosis — stop clozapine immediately, haematology care, G-CSF and sepsis treatment",
+    "lines": [
+      "Scope: sore throat/fever or infection with severe neutropenia/agranulocytosis (neutrophils <0.5 x 10^9/L) in a person taking clozapine. This is an emergency: stop clozapine immediately, inform psychiatry, haematology and the clozapine monitoring service, admit for isolation/close observation and daily full blood counts.",
+      "Take cultures and, if febrile or septic, start immediate empirical IV antibiotics for neutropenic sepsis per local policy without delay (e.g. piperacillin-tazobactam-based regimen, adjusted for allergy, renal function and local resistance), plus source-directed therapy and antifungal cover if fever persists on specialist advice.",
+      "Haematology-directed granulocyte colony-stimulating factor may shorten neutropenia: e.g. filgrastim 300 micrograms subcutaneously once daily (weight-based alternatives such as 5 micrograms/kg/day are used) until neutrophil recovery, per haematology direction.",
+      "Do not rechallenge with clozapine after true agranulocytosis except in exceptional specialist circumstances with registry/haematology/psychiatry agreement; plan alternative antipsychotic treatment with psychiatry once recovered and document the reaction prominently."
+    ],
+    "safety": "Infection can progress rapidly with minimal signs; fever, sore throat, mouth ulcers or feeling unwell needs same-day assessment. G-CSF commonly causes bone pain and can cause splenic enlargement/rare rupture and leucocytosis. Avoid other myelosuppressive drugs where possible and do not delay antibiotics for investigations in sepsis.",
+    "source": "Clozapine-induced agranulocytosis management reviews and BNF neutropenic sepsis principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "CMV brain infection",
+    "title": "CMV brain infection in HIV — IV ganciclovir plus foscarnet, optimise ART, specialist care",
+    "lines": [
+      "Scope: CMV encephalitis/ventriculoencephalitis, usually in advanced HIV (CD4 often <50 cells/microlitre). Urgent HIV/infection and neurology care, MRI and CSF CMV PCR where safe, eye examination for retinitis, and exclusion of toxoplasmosis, cryptococcus, HSV and lymphoma. Start/optimise antiretroviral therapy with HIV specialists, watching for immune reconstitution.",
+      "Combination induction is commonly recommended for CMV encephalitis: ganciclovir 5 mg/kg IV every 12 hours plus foscarnet 60 mg/kg IV every 8 hours (or 90 mg/kg IV every 12 hours), renally dose-adjusted with hydration and electrolyte monitoring, for about 3 weeks and then reassessed by specialists.",
+      "After induction, maintenance/secondary prophylaxis (e.g. valganciclovir 900 mg orally once daily if absorption and renal function allow) is usually continued until sustained immune recovery on ART, by specialist decision; duration in CNS disease is individualised.",
+      "Alternatives for resistance or intolerance (cidofovir, maribavir or other agents) are specialist-only and evidence in encephalitis is limited. Treat seizures, raised intracranial pressure and co-infections by their own guidance."
+    ],
+    "safety": "Ganciclovir: myelosuppression, renal impairment and teratogenicity — monitor FBC and renal function. Foscarnet: nephrotoxicity and major electrolyte disturbance (calcium, magnesium, potassium, phosphate) requiring prehydration and frequent monitoring. Prognosis remains poor without immune recovery.",
+    "source": "NIH HIV opportunistic infections CMV guidance and CMV encephalitis combination-therapy summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "CMV colitis",
+    "title": "CMV colitis in HIV — IV ganciclovir, switch to valganciclovir when absorbing, 21-42 days",
+    "lines": [
+      "Scope: CMV colitis, usually in advanced HIV, confirmed by endoscopy/biopsy where possible; assess severity, perforation/toxic megacolon risk, other enteric infections and CMV retinitis, and involve HIV/infection and gastroenterology/colorectal teams.",
+      "Preferred: ganciclovir 5 mg/kg IV every 12 hours, renally dose-adjusted. Once the person can absorb and tolerate oral therapy, switch to valganciclovir 900 mg orally every 12 hours; valganciclovir 900 mg twice daily from the start is an option only in mild disease.",
+      "Total anti-CMV duration usually 21-42 days or until signs and symptoms have resolved, guided by clinical/endoscopic response and specialists. Start/optimise antiretroviral therapy concurrently under HIV care.",
+      "Alternatives for ganciclovir intolerance/resistance: foscarnet 60 mg/kg IV every 8 hours or 90 mg/kg IV every 12 hours, or cidofovir 5 mg/kg IV weekly for 2 weeks then every other week, specialist-only with renal protection. Maintenance after resolution is not routine unless retinitis, recurrence or severe initial disease."
+    ],
+    "safety": "Ganciclovir/valganciclovir: neutropenia, thrombocytopenia, renal impairment and teratogenicity — monitor FBC/renal function and adjust dose. Foscarnet/cidofovir are nephrotoxic and disturb electrolytes. Worsening pain, bleeding, fever or distension needs urgent surgical assessment for perforation.",
+    "source": "NIH HIV opportunistic infections CMV colitis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Coagulopathy (Thrombin)",
+    "title": "Postpartum coagulopathy (Thrombin) — tranexamic acid within 3 hours plus fibrinogen/blood-component replacement",
+    "lines": [
+      "Scope: postpartum haemorrhage with coagulopathy/DIC (e.g. abruption, amniotic fluid embolism, sepsis, retained dead fetus, severe pre-eclampsia or dilution). Activate the major haemorrhage protocol with obstetrics, anaesthetics, haematology and transfusion; simultaneously treat tone/trauma/tissue causes, keep warm, correct calcium/acidosis and send FBC, coagulation, fibrinogen and viscoelastic testing where available.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of birth; a second 1 g IV dose may be given if bleeding continues after 30 minutes or restarts within 24 hours, per protocol. Do not start tranexamic acid more than 3 hours after birth for PPH.",
+      "Replace fibrinogen early to keep fibrinogen above 2 g/L during ongoing bleeding: cryoprecipitate (typically 2 pools, about 10 units) or fibrinogen concentrate per haematology/local protocol, repeated by levels/viscoelastic results. Give red cells as needed, fresh frozen plasma about 15 mL/kg if PT/aPTT is prolonged (>1.5x normal) with ongoing bleeding, and platelets to keep platelets above 75 x 10^9/L during active bleeding, per major-haemorrhage protocol.",
+      "Alternatives/escalation: treat the underlying cause (e.g. sepsis antibiotics, delivery/uterine evacuation where indicated), uterotonics for atony, surgical/interventional haemostasis and critical care. Recombinant factor VIIa is not routine and is haematology-only after components, fibrinogen, platelets, calcium, temperature and pH are corrected."
+    ],
+    "safety": "Blood components: transfusion reactions, circulatory overload and lung injury — use protocol monitoring. Tranexamic acid given late (>3 hours) may be harmful in PPH and rapid IV injection can cause hypotension. Fibrinogen in pregnancy is normally high, so a 'normal non-pregnant' value during bleeding is already concerning.",
+    "source": "RCOG Green-top Guideline 52 postpartum haemorrhage and WHO tranexamic acid recommendations, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  }
+]

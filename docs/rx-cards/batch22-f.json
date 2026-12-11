@@ -1,0 +1,216 @@
+[
+  {
+    "name": "Critical ischaemia",
+    "title": "Critical limb ischaemia in diabetic foot — urgent revascularisation assessment, antiplatelet/statin, analgesia",
+    "lines": [
+      "Scope: chronic limb-threatening ischaemia (ischaemic rest pain, ulceration or gangrene, usually >2 weeks) in diabetes; same-day vascular and diabetic-foot assessment, offloading, wound care and imaging for revascularisation. Drugs do not reopen the artery. Sudden painful pale pulseless limb is acute limb ischaemia, a separate emergency.",
+      "Clopidogrel 75 mg orally once daily long term for peripheral arterial disease (aspirin 75 mg once daily if clopidogrel not tolerated), unless already anticoagulated or bleeding risk dictates otherwise, on vascular advice.",
+      "Atorvastatin 80 mg orally once daily for secondary prevention if tolerated and not contraindicated, with smoking cessation, blood-pressure and diabetes optimisation.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/day; severe rest pain may need a titrated opioid in hospital. Treat foot infection promptly with antibiotics per diabetic-foot/local guidance after cultures/debridement assessment. Alternatives/escalation: endovascular or surgical revascularisation, debridement/minor amputation for wet gangrene or deep infection; iloprost is specialist-only where revascularisation is impossible. Routine anticoagulation is not treatment for chronic ischaemia."
+    ],
+    "safety": "Avoid NSAIDs where possible (renal, cardiovascular and bleeding risk, and they may mask pain). Antiplatelet/statin: bleeding, muscle pain, liver-enzyme rise and interactions. Worsening pain, spreading infection, black tissue or systemic sepsis needs emergency reassessment; do not delay referral to trial vasodilators.",
+    "source": "NICE NG147 peripheral arterial disease and NG19 diabetic foot guidance; Global Vascular Guidelines on chronic limb-threatening ischaemia, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Crohn perianal sepsis",
+    "title": "Crohn perianal sepsis — urgent drainage first, antibiotics as adjunct, then fistula therapy",
+    "lines": [
+      "Scope: perianal abscess/sepsis in Crohn disease. Urgent colorectal assessment, examination under anaesthesia and drainage (with loose seton for complex fistula) is definitive; antibiotics alone do not drain an abscess. Assess sepsis, MRI pelvis once acute sepsis is controlled, and involve IBD team before starting or continuing immunosuppression.",
+      "Adjunct antibiotics, e.g. metronidazole 400 mg orally three times daily plus ciprofloxacin 500 mg orally twice daily, typically reviewed at 7-14 days after source control and continued longer only on IBD/colorectal advice; use IV broad-spectrum therapy per local sepsis policy if systemically unwell, immunocompromised or unable to absorb.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/day; add a stool softener such as lactulose 15 mL orally twice daily if constipation worsens pain, titrated to soft stool.",
+      "Alternatives/escalation: after sepsis is drained, complex perianal fistula usually needs anti-TNF therapy (e.g. infliximab or adalimumab, specialist dosing/screening) with or without a thiopurine and continued seton drainage; antibiotics may be added to biologic therapy for a defined course. Undrained sepsis, necrotising infection or sphincter threat needs emergency surgery."
+    ],
+    "safety": "Ciprofloxacin: tendon rupture, QT prolongation, CNS effects, dysglycaemia and resistance — avoid if safer alternative and counsel to stop/seek advice for tendon pain. Metronidazole: nausea, metallic taste, alcohol intolerance and peripheral neuropathy with prolonged use. Do not start anti-TNF/biologic into undrained sepsis; screen for TB/hepatitis first.",
+    "source": "ECCO Crohn disease surgical/medical guidance and perianal Crohn antibiotic dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Croup",
+    "title": "Croup — single-dose dexamethasone; nebulised adrenaline for severe obstruction",
+    "lines": [
+      "Scope: viral laryngotracheitis in a child (usually 6 months to 6 years) with barking cough, hoarse voice and stridor. Keep the child calm with parent, avoid throat examination/agitation, give oxygen if hypoxic and admit moderate-severe, very young, immunocompromised or deteriorating cases; consider epiglottitis/bacterial tracheitis if toxic, drooling or poor response.",
+      "Dexamethasone 150 micrograms/kg orally as a single dose (maximum 12 mg) for mild to moderate croup; a further dose after about 12 hours may be given in hospital if stridor persists. Severe croup may receive up to 600 micrograms/kg (maximum 12 mg) orally/IV/IM per local protocol.",
+      "If oral treatment is impossible: dexamethasone by IM injection at the same weight-based dose, or budesonide 2 mg nebulised as a single dose, while arranging admission.",
+      "Alternatives/escalation: severe obstruction not settling with steroid — adrenaline (epinephrine) 1 mg/mL (1 in 1000) 5 mL nebulised undiluted with oxygen and close monitoring; effect lasts about 1-2 hours, so observe for recurrence and involve anaesthetics/ENT/critical care. Prednisolone 1-2 mg/kg orally single dose is an alternative steroid if dexamethasone unavailable. Antibiotics and humidified air are not routine."
+    ],
+    "safety": "Steroid single dose is usually well tolerated; vomiting may need repeat/alternative route. Nebulised adrenaline can cause tachycardia, tremor and hypertension and must not delay airway help; rebound stridor as it wears off is expected, so discharge only after an appropriate observation period and safety-netting.",
+    "source": "BNF for Children croup treatment summary and NICE-aligned croup guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Crush injury",
+    "title": "Crush injury — early fluids, analgesia, tetanus and rhabdomyolysis monitoring",
+    "lines": [
+      "Scope: soft-tissue crush with risk of rhabdomyolysis, hyperkalaemia, AKI and compartment syndrome. Release compression safely with emergency/trauma team, control bleeding, splint, assess neurovascular status and compartments, and check potassium, creatinine, CK, calcium/phosphate, acid-base and urine output.",
+      "Start isotonic crystalloid early, ideally before/at release in prolonged entrapment, e.g. sodium chloride 0.9% or balanced crystalloid 1 litre IV rapidly in an adult without heart failure, then titrate to urine output about 200-300 mL/hour in established rhabdomyolysis under senior/critical-care guidance; adjust in older age, cardiac/renal disease and children by weight.",
+      "Paracetamol 500 mg to 1 g orally/IV every 4-6 hours as needed, maximum 4 g/day, plus titrated IV morphine for severe pain in a monitored setting (e.g. 2.5-5 mg IV increments in adults, reduced in frailty/renal impairment) with antiemetic and naloxone available. Avoid NSAIDs if AKI, bleeding or hypovolaemia.",
+      "Alternatives/escalation: treat hyperkalaemia/acidosis by emergency protocols, update tetanus immunisation, and give antibiotics only for open/contaminated wounds or infection per local policy. Routine bicarbonate/mannitol is not recommended. Rising compartment pain/tension, paraesthesia or pain on passive stretch needs immediate surgical assessment for fasciotomy; dialysis may be needed for refractory hyperkalaemia, acidosis or uraemic complications."
+    ],
+    "safety": "Over-aggressive fluids can cause pulmonary oedema/compartment worsening, especially after release; monitor potassium and ECG closely as reperfusion can precipitate arrhythmia. Opioids cause sedation/respiratory depression. Do not apply a tourniquet routinely to a crushed limb or delay release/transfer for drug therapy.",
+    "source": "Trauma/rhabdomyolysis and crush-syndrome guidance summaries and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Crush injury, compartment syndrome",
+    "exclude": "No drug relieves acute compartment syndrome; treatment is immediate removal of constricting dressings/casts, limb at heart level, analgesia/fluids as support, and emergency fasciotomy assessment."
+  },
+  {
+    "name": "Cryoglobulinaemic vasculitis",
+    "title": "Cryoglobulinaemic vasculitis — treat cause; rituximab/steroids for severe disease",
+    "lines": [
+      "Scope: mixed cryoglobulinaemic vasculitis (purpura, arthralgia, neuropathy, glomerulonephritis, skin ulcers), most often hepatitis C-related but also HBV/HIV, autoimmune or lymphoproliferative disease. Urgent rheumatology/nephrology/hepatology care; test HCV/HBV/HIV, cryoglobulins handled warm, complement, renal function/urinalysis and assess organ threat.",
+      "Mild HCV-related disease: direct-acting antiviral therapy for hepatitis C is first-line, e.g. a pan-genotypic regimen such as glecaprevir/pibrentasvir or sofosbuvir/velpatasvir for usually 8-12 weeks, chosen by hepatology after genotype, fibrosis, interactions and prior treatment assessment. Treat HBV/HIV before or alongside immunosuppression.",
+      "Moderate-severe or organ-threatening disease: rituximab 375 mg/m2 IV once weekly for 4 doses (specialist regimen; 1 g on days 1 and 15 is an alternative in selected patients) plus glucocorticoid, e.g. prednisolone 0.5-1 mg/kg orally daily (maximum usually 60-80 mg) tapered over weeks-months; life-threatening disease may start with methylprednisolone 500 mg to 1 g IV daily for 3 days.",
+      "Alternatives/escalation: plasma exchange for hyperviscosity, alveolar haemorrhage, rapidly progressive glomerulonephritis, intestinal vasculitis or very high cryocrit before rituximab, in a specialist centre. Cyclophosphamide is an alternative if rituximab unsuitable. Add Pneumocystis prophylaxis, bone/gastric protection and vaccination review during high-dose immunosuppression per local policy."
+    ],
+    "safety": "Rituximab: infusion reactions, infection, hepatitis B reactivation, late neutropenia and, with high cryoglobulin levels, flare/serum sickness — screen and premedicate per protocol. Steroids: hyperglycaemia, hypertension, infection and bone loss. Direct-acting antivirals have important interactions (e.g. amiodarone, statins, acid suppression, enzyme inducers).",
+    "source": "Cryoglobulinaemic vasculitis consensus/review guidance (GISC-aligned) and hepatitis C direct-acting antiviral summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cryptococcal meningitis",
+    "title": "Cryptococcal meningitis in HIV — amphotericin/flucytosine induction, fluconazole consolidation, delayed ART",
+    "lines": [
+      "Scope: HIV-associated cryptococcal meningitis, confirmed/suspected; urgent infectious-diseases care, lumbar puncture with opening pressure and CSF cryptococcal antigen/culture, blood cultures, CD4/viral load and raised-intracranial-pressure management with repeat therapeutic LPs. Non-HIV/transplant disease needs specialist-modified duration.",
+      "WHO-preferred induction: liposomal amphotericin B 10 mg/kg IV as a single dose on day 1, plus flucytosine 100 mg/kg/day orally in 4 divided doses and fluconazole 1200 mg orally once daily, both for 14 days, with pre/post hydration and electrolyte replacement. In high-resource settings some guidelines use daily liposomal amphotericin B 3-4 mg/kg IV plus flucytosine for at least 2 weeks instead — follow ID/local protocol.",
+      "Consolidation: fluconazole 800 mg orally once daily for 8 weeks after induction. Maintenance: fluconazole 200 mg orally once daily for at least 12 months and until immune recovery criteria are met on ART.",
+      "Alternatives/escalation: if liposomal amphotericin or flucytosine unavailable, WHO alternative induction combinations use amphotericin B deoxycholate and/or fluconazole 1200 mg daily with flucytosine where possible, specialist-directed. Start ART usually 4-6 weeks after antifungal therapy begins if not already on it; earlier ART increases mortality/IRIS risk. Persistent headache/vomiting/visual change needs urgent pressure reassessment."
+    ],
+    "safety": "Amphotericin: renal injury, hypokalaemia/hypomagnesaemia, anaemia and infusion reactions — monitor creatinine/electrolytes/FBC. Flucytosine: marrow suppression and hepatitis, worse in renal impairment. Fluconazole: QT prolongation, hepatitis and many interactions (including some antiretrovirals, warfarin, sulfonylureas); avoid in pregnancy unless specialist advises.",
+    "source": "WHO cryptococcal disease guideline 2022 and NIH/IDSA opportunistic-infection guidance summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cryptosporidium diarrhoea",
+    "title": "Cryptosporidium diarrhoea in HIV — ART and rehydration are mainstay; nitazoxanide adjunct",
+    "lines": [
+      "Scope: chronic watery diarrhoea from Cryptosporidium, mainly with advanced HIV/immunosuppression. Assess dehydration, electrolytes, renal function, CD4/viral load, other enteric pathogens and biliary involvement; infection-control advice as oocysts are chlorine-resistant.",
+      "Start or optimise antiretroviral therapy promptly with HIV team to restore CD4 above 100 cells/mm3; immune recovery is the treatment most likely to clear infection. Aggressive oral rehydration solution, or IV isotonic fluids if severe dehydration/vomiting, with potassium/magnesium replacement as measured.",
+      "Adjunct option with effective ART: nitazoxanide 500 mg orally twice daily with food for at least 14 days in HIV (some guidance uses 500-1000 mg twice daily; immunocompetent adults usually 500 mg twice daily for 3 days). Benefit is limited at very low CD4 counts and it is not a substitute for ART.",
+      "Alternatives/escalation: paromomycin 500 mg orally four times daily for 14-21 days is a weak-evidence alternative with ART/supportive care. Loperamide 4 mg orally initially then 2 mg after each loose stool, maximum 16 mg/day, may reduce stool frequency if no ileus/bloody diarrhoea; codeine/tincture of opium only specialist-supervised. Admit for IV fluids/nutrition if wasting, AKI or electrolyte disturbance."
+    ],
+    "safety": "Nitazoxanide: nausea, abdominal pain, headache and yellow urine discolouration; data in pregnancy limited. Antimotility drugs can cause ileus/constipation and mask deterioration. ART interactions and IRIS need HIV-team monitoring; persistent diarrhoea despite viral suppression needs re-investigation.",
+    "source": "NIH opportunistic-infection cryptosporidiosis guidance and BHIVA GI opportunistic-infection guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cyanide from fumes",
+    "title": "Cyanide from smoke/fumes — remove, high-flow oxygen, hydroxocobalamin early",
+    "lines": [
+      "Scope: suspected cyanide poisoning from fire smoke/fumes with reduced consciousness, seizures, cardiovascular instability, severe lactic acidosis or soot/airway burns. Remove from exposure without endangering rescuers, call emergency/poisons advice, secure airway/breathing, give high-flow oxygen and treat carbon-monoxide poisoning/burns in parallel; do not wait for cyanide levels.",
+      "Hydroxocobalamin 5 g IV infusion over 15 minutes in adults as early as possible; a second 5 g IV dose may be given over 15 minutes to 2 hours depending on severity/response (maximum usually 10 g), on poisons-centre advice. Children: 70 mg/kg IV over 15 minutes, maximum 5 g per dose, specialist-guided.",
+      "Supportive care: 100% oxygen initially, IV fluids/vasopressors for shock, benzodiazepine for seizures per status protocol, correction of severe acidosis and continuous ECG/BP monitoring in critical care.",
+      "Alternatives/escalation: sodium thiosulfate 12.5 g IV over about 10 minutes may be used as adjunct/alternative on poisons advice. Dicobalt edetate 300 mg IV over 1 minute followed by glucose 50% 50 mL IV is reserved for confirmed/severe cyanide poisoning where hydroxocobalamin unavailable, because cobalt toxicity is dangerous if diagnosis is wrong. Nitrite-based antidotes can worsen methaemoglobinaemia/hypoxia in smoke inhalation and are generally avoided there."
+    ],
+    "safety": "Hydroxocobalamin causes red urine/skin, transient hypertension and interference with some laboratory/colorimetric assays and dialysis blood-leak detectors — warn laboratory. Take bloods before antidote if this does not delay it. Dicobalt edetate can cause anaphylaxis, hypotension and arrhythmia, especially without cyanide present.",
+    "source": "BNF/TOXBASE-aligned cyanide antidote summaries and smoke-inhalation cyanide reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cyanotic congenital heart disease / Eisenmenger",
+    "title": "Cyanotic congenital heart disease/Eisenmenger — specialist PAH therapy, avoid systemic vasodilation",
+    "lines": [
+      "Scope: adults with cyanotic congenital heart disease and Eisenmenger physiology under adult congenital heart disease/pulmonary-hypertension centre care. Assess oxygen saturation at baseline, haemoglobin/iron status, rhythm, heart failure, haemoptysis and endocarditis risk; correct iron deficiency and avoid dehydration, systemic hypotension and air in IV lines.",
+      "Bosentan 62.5 mg orally twice daily for 4 weeks, then 125 mg twice daily if tolerated, for symptomatic Eisenmenger/PAH associated with congenital shunts, initiated and monitored by the specialist centre.",
+      "Alternative/additional PAH therapy, specialist-chosen, e.g. sildenafil 20 mg orally three times daily; combination therapy and prostacyclin pathways are centre decisions. Diuretics only cautiously for clear right-heart congestion, e.g. furosemide 20-40 mg orally once daily titrated to weight/symptoms, avoiding preload depletion.",
+      "Alternatives/escalation: treat arrhythmia, infection and haemoptysis urgently with ACHD advice; routine anticoagulation and routine venesection are not recommended. Anticoagulate only for a separate indication such as documented thrombus/atrial fibrillation after bleeding-risk review. Oxygen only if it relieves symptoms or treats another indication. Pregnancy is very high risk and needs pre-conception specialist counselling."
+    ],
+    "safety": "Bosentan is teratogenic, reduces hormonal-contraceptive reliability and needs monthly liver transaminases, haemoglobin monitoring and pregnancy testing where applicable. Sildenafil must never combine with nitrates/riociguat and can drop systemic pressure, worsening right-to-left shunt. Avoid empirical calcium-channel blockers/ACE inhibitors for Eisenmenger physiology unless ACHD advises.",
+    "source": "ESC/ERS pulmonary hypertension and ESC adult congenital heart disease guidance summaries; BNF bosentan/sildenafil dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Dangerous heart rhythm",
+    "title": "Dangerous rhythm from electrolyte disturbance — monitor, correct potassium/magnesium/calcium, treat cause",
+    "lines": [
+      "Scope: arrhythmia attributed to an electrolyte problem (most urgently hyperkalaemia, hypokalaemia/hypomagnesaemia with torsades, or hypocalcaemia). Continuous ECG/BP monitoring, 12-lead ECG, IV access, urgent U&E/magnesium/calcium/phosphate, blood gas, drug review (digoxin, QT-prolonging drugs, diuretics, RAAS blockers) and resuscitation/cardiology help; unstable arrhythmia follows ALS, not electrolyte correction alone.",
+      "If hyperkalaemia with ECG changes: calcium gluconate 10% 30 mL IV over 10 minutes via large vein with monitoring, repeat after 5-10 minutes if ECG changes persist. Then shift potassium: soluble insulin 10 units IV in 25 g glucose over 15-30 minutes, plus salbutamol 10-20 mg nebulised as adjunct (10 mg if ischaemic heart disease/tachycardia), and arrange potassium removal (binder and/or dialysis) and cause treatment.",
+      "If torsades de pointes or hypomagnesaemia: magnesium sulfate 2 g IV over 10-15 minutes (slower if hypotensive, per ALS/local protocol), stop QT-prolonging culprits and correct potassium toward 4.5-5.0 mmol/L in torsades under monitoring. Hypokalaemia replacement, e.g. potassium chloride IV infusion at a monitored rate not exceeding local limits (commonly 10 mmol/hour peripherally; faster only centrally/critical care), titrated to repeat levels.",
+      "Alternatives/escalation: symptomatic hypocalcaemia with prolonged QT/tetany: calcium gluconate 10% 30 mL IV over 10 minutes with ECG monitoring, then specialist infusion/cause treatment. Digoxin toxicity, severe acidosis, renal failure or refractory arrhythmia needs toxicology/nephrology/cardiology and possibly dialysis, pacing or cardioversion/defibrillation by ALS."
+    ],
+    "safety": "Calcium extravasation causes tissue necrosis; insulin-glucose causes delayed hypoglycaemia, so monitor glucose for at least 6 hours. Salbutamol worsens tachyarrhythmia/tremor and is never sole hyperkalaemia therapy. IV potassium/magnesium errors are high-risk: use premixed infusions, pump control and repeat ECG/levels.",
+    "source": "UK Kidney Association hyperkalaemia guidance, Resuscitation Council ALS electrolyte-arrhythmia principles and BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Decompensated cirrhosis (synthetic failure)",
+    "title": "Decompensated cirrhosis — treat precipitant and complication; no drug restores synthetic function",
+    "lines": [
+      "Scope: decompensated cirrhosis with jaundice/coagulopathy/hypoalbuminaemia plus ascites, encephalopathy, variceal bleeding, infection or AKI. Admit, seek precipitant (infection/SBP, bleeding, constipation, dehydration, alcohol, sedatives, NSAIDs), diagnostic ascitic tap if ascites, cultures, renal/electrolytes and hepatology/transplant-centre discussion. INR alone does not predict bleeding and should not be corrected routinely without bleeding/procedure plan.",
+      "Ascites: spironolactone 100 mg orally once daily, adding furosemide 40 mg orally once daily if response inadequate or faster diuresis needed, titrated in 100:40 ratio to weight loss about 0.5 kg/day (1 kg/day with peripheral oedema) with U&E/creatinine monitoring; salt restriction and stop NSAIDs/ACE inhibitors if AKI/hypotension. Large-volume paracentesis >5 L: albumin 8 g IV per litre removed.",
+      "Hepatic encephalopathy: lactulose 20-30 mL orally up to four times daily titrated to 2-3 soft stools/day, treating precipitant; add rifaximin 550 mg orally twice daily for recurrent overt encephalopathy. Suspected SBP: cefotaxime 2 g IV every 8 hours (or local equivalent) plus albumin 1.5 g/kg IV on day 1 and 1 g/kg on day 3, after ascitic tap if this does not delay antibiotics.",
+      "Alternatives/escalation: variceal bleeding — terlipressin IV per local protocol (e.g. 2 mg initially then 1-2 mg every 4-6 hours), prophylactic ceftriaxone 1 g IV once daily and urgent endoscopy/banding. Hepatorenal AKI: stop diuretics/nephrotoxins, albumin and terlipressin specialist therapy. Vitamin K only if deficiency/cholestasis or specialist advises; definitive treatment of synthetic failure is transplant assessment, with TIPSS for selected refractory ascites/variceal bleeding."
+    ],
+    "safety": "Diuretics precipitate AKI, hyponatraemia, hyper/hypokalaemia and encephalopathy; lactulose excess causes dehydration/electrolyte loss. Terlipressin can cause ischaemia, hyponatraemia and respiratory failure, especially with fluid overload/ACLF. Avoid sedatives, NSAIDs and aminoglycosides where possible; dose-adjust renally/hepatically cleared drugs.",
+    "source": "EASL decompensated cirrhosis guidance and BSG/BASL decompensated liver disease bundle summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Deep collection / anastomotic leak",
+    "title": "Deep collection/anastomotic leak — sepsis resuscitation, broad-spectrum antibiotics and source control",
+    "lines": [
+      "Scope: postoperative deep intra-abdominal collection or anastomotic leak with fever, pain, tachycardia, ileus, drain change or sepsis. Urgent surgical review, sepsis bundle, cultures/lactate, contrast CT if stable, nil by mouth/fluids as advised and source control by percutaneous drainage, endoscopic therapy or reoperation; antibiotics do not seal a leak.",
+      "Empirical IV therapy per local intra-abdominal sepsis policy, e.g. piperacillin-tazobactam 4.5 g IV every 6 hours (renally adjusted) started promptly after cultures in sepsis; add vancomycin/teicoplanin or antifungal cover only for specific risk/local advice, e.g. known MRSA, upper-GI leak, immunosuppression or Candida risk.",
+      "IV balanced crystalloid resuscitation titrated to perfusion/urine output, oxygen if hypoxic, paracetamol 500 mg to 1 g IV/orally every 4-6 hours (maximum 4 g/day, reduced in liver disease/low weight) and titrated opioid analgesia in monitored setting; correct electrolytes and consider HDU/ICU and vasopressors for shock.",
+      "Alternatives/escalation: de-escalate by drain/blood cultures and imaging, usually reassessing duration daily after adequate source control (often about 4-7 days, longer for bacteraemia, undrained focus or immunocompromise). Failure to improve in 24-48 hours, generalised peritonitis, ischaemia or uncontrolled leak needs operative intervention rather than antibiotic escalation alone."
+    ],
+    "safety": "Piperacillin-tazobactam: renal injury, cytopenias, seizures at high dose/renal failure and Clostridioides difficile risk; check penicillin allergy and interactions. Fluids can overload in cardiac/renal disease. Masking fever/pain with analgesia must not delay repeat surgical assessment.",
+    "source": "Surviving Sepsis and intra-abdominal infection source-control guidance summaries; BNF piperacillin-tazobactam dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Deep neck infection (Ludwig)",
+    "title": "Ludwig angina/deep neck infection — airway first, IV antibiotics, urgent ENT/maxillofacial drainage",
+    "lines": [
+      "Scope: rapidly progressive submandibular/mouth-floor cellulitis, usually dental, with tongue elevation, drooling, trismus or stridor. This is an airway emergency: sit up, high-flow oxygen if hypoxic, suction available, immediate anaesthetics/ENT/maxillofacial/critical-care help, avoid sedating or forcing oral examination, and prepare for awake fibreoptic intubation/tracheostomy in theatre if obstructing.",
+      "Start IV antibiotics promptly, e.g. co-amoxiclav 1.2 g IV every 8 hours plus metronidazole 500 mg IV every 8 hours where anaerobic cover needs strengthening, per local deep-neck policy and allergy/renal function; broader cover (e.g. piperacillin-tazobactam) if necrotising, immunocompromised or septic shock, on microbiology advice.",
+      "IV fluids, paracetamol 500 mg to 1 g IV/orally every 4-6 hours (maximum 4 g/day) and cautious opioid analgesia only with airway monitoring. Dexamethasone is sometimes used by specialists for airway oedema but evidence is limited and it must not delay airway control or drainage.",
+      "Alternatives/escalation: contrast CT neck only if airway is safe/escorted; urgent surgical drainage and dental source removal are usually required. Penicillin-allergic regimens, e.g. clindamycin-based or glycopeptide plus metronidazole plus Gram-negative cover, need microbiology selection. Descending mediastinitis, sepsis or airway deterioration needs ICU and thoracic/ENT input."
+    ],
+    "safety": "Co-amoxiclav/metronidazole: allergy, liver injury, seizures/neuropathy with prolonged metronidazole and C. difficile risk. Opioids/sedation can precipitate complete obstruction. Steroids can mask sepsis and raise glucose; antibiotics without drainage/airway plan are unsafe in Ludwig angina.",
+    "source": "Deep neck space infection/Ludwig angina management reviews and BNF antibiotic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Deep neck or mouth-floor infection",
+    "title": "Deep neck/mouth-floor infection — IV antibiotics, airway watch and drainage of collection",
+    "lines": [
+      "Scope: deep neck space or mouth-floor infection presenting with sore throat, neck swelling/pain, trismus, drooling, muffled voice or fever, including peritonsillar/parapharyngeal/retropharyngeal infection. Assess airway first, involve ENT/maxillofacial and anaesthetics early if stridor, drooling, tongue/floor swelling or rapid progression, and image with contrast CT when safe to define collection and mediastinal spread.",
+      "IV antibiotics per local policy, e.g. co-amoxiclav 1.2 g IV every 8 hours, adding metronidazole 500 mg IV every 8 hours for dental/anaerobic or mouth-floor source; use broader therapy such as piperacillin-tazobactam 4.5 g IV every 6 hours if septic, necrotising, immunocompromised or hospital-acquired, with microbiology advice and renal adjustment.",
+      "Paracetamol 500 mg to 1 g orally/IV every 4-6 hours as needed, maximum 4 g/day; ibuprofen 400 mg orally three times daily with food only if swallowing safe, hydrated and NSAIDs are safe. IV fluids if unable to swallow, and keep nil by mouth if airway/theatre risk.",
+      "Alternatives/escalation: needle aspiration/incision and drainage for peritonsillar or defined collections, dental extraction/source control, and ICU/airway intervention for obstruction or descending infection. Steroids are not routine and only specialist-directed for airway oedema. Failure to improve within 24 hours, worsening swelling/pain or new chest pain/breathlessness needs repeat imaging and surgical review."
+    ],
+    "safety": "Antibiotics: allergy, C. difficile, liver/renal effects and resistance; metronidazole interacts with warfarin and alcohol. NSAIDs risk AKI/GI bleeding in dehydration/sepsis. Do not discharge drooling, stridor, trismus with floor-of-mouth swelling or immunocompromise without ENT/airway assessment.",
+    "source": "Deep neck infection guidance reviews and BNF co-amoxiclav/metronidazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

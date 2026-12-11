@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Genital squamous cell carcinoma",
+    "exclude": "Invasive genital squamous cell carcinoma has no primary drug treatment in general practice; management is urgent specialist referral for biopsy, staging, surgical excision and nodal assessment, with radiotherapy or chemoradiation only as oncology-directed treatment for selected advanced disease."
+  },
+  {
+    "name": "Genital tract trauma (Trauma)",
+    "title": "Genital tract trauma after birth — repair and haemostasis first, analgesia and OASI antibiotics",
+    "lines": [
+      "Scope: postpartum vaginal, cervical or perineal trauma, including obstetric anal sphincter injury (OASI), presenting with bleeding or fever. Urgent obstetric examination under adequate anaesthesia, repair of the injury and exclusion of retained tissue, uterine atony, coagulopathy and infection are definitive; drugs do not substitute for repair or resuscitation/transfusion if bleeding.",
+      "Paracetamol 1 g orally four times daily (maximum 4 g in 24 hours from all sources; reduce the dose if under 50 kg or at hepatic risk) for the first days after repair, reducing to as-needed use.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if not contraindicated by bleeding, renal impairment, asthma or ulcer risk. Avoid codeine where possible because constipation worsens perineal pain and sphincter repair strain.",
+      "For third/fourth-degree tears, antibiotic prophylaxis per local protocol, e.g. co-amoxiclav 1.2 g intravenously intra-operatively, then 625 mg orally three times daily for 5 days, plus lactulose 15 mL orally twice daily for at least 10 days titrated to a soft stool. Fever, worsening pain, discharge, wound breakdown or faecal incontinence needs urgent obstetric review for infection or dehiscence; penicillin allergy needs a local-protocol alternative."
+    ],
+    "safety": "NSAIDs: caution with ongoing bleeding, pre-eclampsia/renal impairment, peptic ulcer and NSAID-sensitive asthma. Co-amoxiclav can cause allergy, diarrhoea and cholestatic jaundice; lactulose can cause bloating and diarrhoea. Do not delay repair, blood products or sepsis treatment while giving analgesia.",
+    "source": "RCOG/NICE-aligned perineal trauma guidance and NHS OASI care pathway dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Giant cell arteritis with ischaemic cranial neuropathy",
+    "title": "GCA with ischaemic cranial neuropathy — immediate high-dose glucocorticoid, do not wait for biopsy",
+    "lines": [
+      "Scope: suspected giant cell arteritis with double vision or another ischaemic cranial neuropathy. This is a sight-threatening emergency: same-day rheumatology and ophthalmology assessment, bloods including ESR/CRP, and temporal artery ultrasound/biopsy arranged without delaying steroids.",
+      "If there is acute, intermittent or threatened visual loss, give methylprednisolone 500 mg to 1 g intravenously once daily for up to 3 consecutive days in hospital, then oral prednisolone. If intravenous treatment is not immediately available, do not delay oral therapy.",
+      "Oral prednisolone 40-60 mg once daily is the standard starting dose; use 60 mg once daily where visual loss is established, to protect the other eye, on specialist advice. Continue the starting dose until symptoms and inflammatory markers settle (usually about 4 weeks), then taper slowly over 12-18 months under rheumatology supervision, faster only with a steroid-sparing plan.",
+      "Alternatives/escalation: tocilizumab or methotrexate are specialist steroid-sparing options for relapse or high steroid-toxicity risk, not substitutes for immediate glucocorticoid. Add gastroprotection and bone protection according to individual risk, and monitor glucose, blood pressure, mood/sleep and infection. New visual symptoms during taper are an emergency."
+    ],
+    "safety": "High-dose steroids cause hyperglycaemia, hypertension, fluid retention, insomnia, mood change, infection and bone loss; screen for diabetes, hypertension, peptic ulcer, osteoporosis and latent infection without delaying the first dose. Do not stop prolonged steroids abruptly.",
+    "source": "British Society for Rheumatology giant cell arteritis guideline, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glomerulonephritis",
+    "title": "Glomerulonephritis — urgent nephrology, volume/BP control; immunosuppression only for a defined cause",
+    "lines": [
+      "Scope: glomerulonephritis of unspecified cause with flank pain, haematuria/proteinuria or impaired kidney function. Urgent nephrology assessment, urinalysis and microscopy, creatinine/eGFR, potassium, complement, ANCA, anti-GBM, ANA, immunoglobulins, hepatitis/HIV serology as advised, kidney imaging and usually biopsy determine treatment; do not start blind immunosuppression for a generic label.",
+      "For oedema, hypertension or congestion with adequate urine output: furosemide 40-80 mg orally or intravenously once or twice daily, titrated to weight, blood pressure, creatinine and potassium, with sodium and fluid restriction while overloaded.",
+      "For persistent hypertension add amlodipine 5-10 mg orally once daily. An ACE inhibitor or ARB is used for proteinuria/BP once volume status, potassium and creatinine are stable and nephrology advises, with creatinine and potassium rechecked 1-2 weeks after starting or changing dose.",
+      "Alternatives/escalation: rapidly rising creatinine, oliguria, pulmonary haemorrhage, severe hyperkalaemia, acidosis or refractory overload is an emergency for possible rapidly progressive GN and dialysis assessment. Cause-specific immunosuppression (vasculitis, lupus, anti-GBM disease, crescentic GN) is specialist-directed; infection-related GN is mainly supportive with treatment of the infection. Avoid NSAIDs and other nephrotoxins."
+    ],
+    "safety": "Furosemide can cause hypokalaemia, hypomagnesaemia, dehydration and worsening AKI. ACE inhibitors/ARBs can raise creatinine and potassium and are teratogenic; use great caution in oliguric AKI or hyperkalaemia. Amlodipine causes ankle oedema and headache.",
+    "source": "KDIGO glomerular diseases guidance and post-infectious GN supportive-care summaries for furosemide/amlodipine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glomerulonephritis (IgA / post-infectious / crescentic)",
+    "title": "IgA, post-infectious or crescentic GN — three different treatments, biopsy and tempo decide",
+    "lines": [
+      "Scope: frothy urine/proteinuria attributed to IgA nephropathy, post-infectious GN or crescentic GN. These must not be treated identically: confirm with nephrology, quantify proteinuria, assess eGFR/BP and biopsy where indicated. Rapidly falling kidney function moves the patient to the crescentic/rapidly progressive pathway.",
+      "IgA nephropathy: maximise supportive therapy first — BP control and a maximally tolerated ACE inhibitor or ARB, e.g. losartan 50 mg orally once daily titrated to BP/proteinuria if potassium and creatinine allow. Glucocorticoids are specialist-only for high-risk persistent proteinuria despite supportive care; a reduced-dose regimen studied is methylprednisolone 0.4 mg/kg/day orally (maximum 32 mg/day) for 2 months then tapering over a further 4-7 months, with infection prophylaxis and monitoring.",
+      "Post-infectious GN: mainly supportive — sodium/fluid restriction, furosemide 40-80 mg orally or intravenously once or twice daily for oedema/hypertension, and amlodipine 5-10 mg orally once daily if BP remains high. Treat residual streptococcal infection, e.g. phenoxymethylpenicillin 500 mg orally four times daily for 10 days, recognising antibiotics do not reverse established nephritis; use a macrolide alternative in penicillin allergy per local policy.",
+      "Crescentic/rapidly progressive GN: emergency nephrology; after infection is assessed and usually alongside biopsy/serology, pulse methylprednisolone 500 mg to 1 g intravenously daily for 3 days is commonly used, followed by cause-specific therapy such as rituximab/cyclophosphamide for ANCA disease, mycophenolate-based therapy for lupus, or plasma exchange for anti-GBM disease. Dialysis for standard refractory AKI indications."
+    ],
+    "safety": "Steroids and immunosuppressants increase infection, hyperglycaemia, hypertension and bone loss and need Pneumocystis prophylaxis assessment. ACE inhibitors/ARBs: hyperkalaemia, creatinine rise and teratogenicity. Furosemide: electrolyte loss and dehydration. Do not give immunosuppression for uncomplicated post-infectious GN.",
+    "source": "KDIGO 2021 glomerular diseases and IgA nephropathy guidance, TESTING reduced-dose steroid regimen and post-infectious GN summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glomerulonephritis / vasculitis",
+    "title": "GN/vasculitis with reduced urine output — treat as possible ANCA rapidly progressive GN until proven otherwise",
+    "lines": [
+      "Scope: glomerulonephritis/vasculitis with oliguria or rising creatinine. Emergency nephrology/rheumatology care, ANCA and anti-GBM serology, urinalysis, infection screen and urgent biopsy where feasible; assess for pulmonary haemorrhage and dialysis indications. Do not wait for every result if organ-threatening vasculitis is strongly suspected and specialists advise treatment.",
+      "Glucocorticoid: prednisolone about 1 mg/kg orally once daily (maximum 75 mg daily) for organ- or life-threatening ANCA-associated vasculitis, tapered on a reduced-dose/PEXIVAS-type schedule to about 5 mg daily by 4-5 months. Intravenous methylprednisolone 500 mg to 1 g daily for up to 3 days may precede oral therapy in severe disease, on specialist advice.",
+      "Plus one induction agent: rituximab 1 g intravenously on days 1 and 15 (alternative 375 mg/m2 intravenously once weekly for 4 weeks), or cyclophosphamide 15 mg/kg intravenously every 2 weeks for 3 doses then every 3 weeks for at least 3 further doses, dose-adjusted for age and kidney function. Avacopan is a specialist alternative/adjunct to reduce glucocorticoid exposure where available.",
+      "Supportive care: furosemide 40-80 mg orally/intravenously once or twice daily only if overloaded and still making urine; dialysis for refractory hyperkalaemia, acidosis, overload or uraemic complications. Give Pneumocystis prophylaxis during induction, e.g. co-trimoxazole 960 mg orally once daily reduced to 480 mg once daily if not tolerated (renal dose adjustment and local protocol apply). Plasma exchange is reserved for selected cases such as anti-GBM overlap or severe pulmonary haemorrhage."
+    ],
+    "safety": "Rituximab/cyclophosphamide: serious infection, hepatitis B reactivation, cytopenias; cyclophosphamide also causes infertility, haemorrhagic cystitis and malignancy risk. Screen for infection and vaccinate where possible without delaying urgent treatment. Co-trimoxazole raises potassium/creatinine and interacts with methotrexate and warfarin. Steroid harms need glucose, BP and bone monitoring.",
+    "source": "BSR ANCA-associated vasculitis guideline summary, BMJ Best Practice GPA dosing and BNF co-trimoxazole prophylaxis dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glomerulonephritis / vasculitis / lupus",
+    "title": "GN/vasculitis/lupus with rising creatinine — proliferative lupus and ANCA disease need different induction",
+    "lines": [
+      "Scope: rising creatinine from glomerulonephritis where vasculitis and lupus are both in play. Urgent nephrology/rheumatology assessment with ANA/dsDNA, complement, ANCA, anti-GBM, urinalysis and kidney biopsy to classify disease; treat infection, obstruction, hypovolaemia and nephrotoxic drugs in parallel and assess dialysis indications.",
+      "If proliferative lupus nephritis (class III/IV, with or without class V): pulse methylprednisolone 250 mg to 1 g intravenously daily for 1-3 days, then prednisolone no more than 0.5 mg/kg/day orally (maximum 40 mg/day) tapered to 5 mg/day or less by 6 months, plus mycophenolate mofetil 2-3 g/day orally in divided doses for initial therapy, on specialist direction.",
+      "Lupus alternatives/additions are specialist regimens: low-dose intravenous cyclophosphamide 500 mg every 2 weeks for 6 doses, or mycophenolate-based therapy combined with belimumab or a calcineurin inhibitor. Hydroxychloroquine up to 5 mg/kg/day orally (maximum 400 mg/day) is background lupus therapy unless contraindicated, with eye screening.",
+      "If ANCA vasculitis instead: prednisolone about 1 mg/kg/day orally (maximum 75 mg) with a reduced-dose taper, plus rituximab 1 g intravenously on days 1 and 15 or pulsed intravenous cyclophosphamide 15 mg/kg every 2-3 weeks dose-adjusted for age/kidney function. Add an ACE inhibitor/ARB for proteinuria once creatinine and potassium are stable, Pneumocystis prophylaxis during intense immunosuppression, and dialysis for standard refractory indications."
+    ],
+    "safety": "Mycophenolate is teratogenic and causes cytopenias, infection and GI upset; cyclophosphamide causes infertility and bladder toxicity; rituximab risks infection and hepatitis B reactivation. Hydroxychloroquine can cause retinal toxicity. Steroids need infection, glucose, BP and bone monitoring; do not combine regimens without specialist direction.",
+    "source": "ACR/KDIGO lupus nephritis guidance summaries and BSR ANCA-associated vasculitis guideline summary, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glucose / sodium / calcium emergency",
+    "title": "Glucose/sodium/calcium emergency with confusion — measure first, correct the specific abnormality safely",
+    "lines": [
+      "Scope: confusion attributed to a glucose, sodium or calcium emergency. Check capillary glucose immediately, plus venous blood gas, electrolytes, adjusted calcium, kidney function, ECG and medication review; treat in a monitored setting and find the cause. Do not give a generic correction fluid without knowing which abnormality is present.",
+      "Hypoglycaemia with unsafe swallow or reduced consciousness: glucose 10% 150-200 mL intravenously over 10-15 minutes (alternative glucose 20% 75-100 mL over 10-15 minutes), recheck glucose at 10-15 minutes and repeat or start a glucose 10% infusion if it recurs, then give long-acting carbohydrate once safe to swallow and review sulfonylurea/insulin causes. Marked hyperglycaemia needs ketone/acid-base assessment and DKA/HHS protocol fluids and insulin.",
+      "Severe symptomatic hyponatraemia (seizure, coma, severe confusion): sodium chloride 3% 150 mL intravenously over 20 minutes in a monitored setting, repeated up to twice more if severe symptoms persist, aiming for an early rise of about 5 mmol/L and then stopping hypertonic therapy. Limit total correction to no more than 10 mmol/L in the first 24 hours (less in high osmotic demyelination risk) with frequent sodium checks and specialist advice. Hypernatraemia is corrected slowly with cause-specific fluids; avoid rapid falls in sodium.",
+      "Severe hypercalcaemia: stop thiazides/vitamin D compounds, give sodium chloride 0.9% intravenously, typically 4-6 litres in 24 hours if cardiac and kidney function allow, then zoledronic acid 4 mg intravenously over at least 15 minutes with renal dose adjustment if calcium remains high. Severe symptomatic hypocalcaemia: calcium gluconate 10% 10-20 mL by slow intravenous injection over 10 minutes with ECG monitoring, repeated or followed by infusion as advised."
+    ],
+    "safety": "Over-rapid sodium correction can cause osmotic demyelination; hypertonic saline needs senior/monitored care. Large-volume saline can precipitate pulmonary oedema in heart/kidney failure. Zoledronic acid can worsen kidney function and cause hypocalcaemia; calcium gluconate extravasation injures tissue and rapid injection causes arrhythmia. Recheck electrolytes frequently after every intervention.",
+    "source": "JBDS hospital hypoglycaemia guidance, Society for Endocrinology hyponatraemia/hypercalcaemia emergency summaries and BNF calcium gluconate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Goitre pressing on windpipe",
+    "exclude": "No drug reliably relieves a goitre compressing the windpipe; stridor or noisy breathing needs emergency airway assessment with anaesthetics/ENT and definitive surgical decompression, while radioiodine acts too slowly and can transiently worsen obstruction."
+  },
+  {
+    "name": "Grade II: moderate",
+    "title": "Snake bite grade II (moderate) — antivenom if systemic or severe local envenoming, close observation",
+    "lines": [
+      "Scope: moderate envenoming after snake bite. Immobilise the limb, remove rings/constrictions, keep the patient still and transfer to a facility with antivenom, airway support and laboratory monitoring. Do not apply a tourniquet, cut, suck, apply herbs or give intramuscular injections. Identify the snake only if safe; treatment is guided by syndrome and local species.",
+      "Give species-appropriate antivenom intravenously at the product- and protocol-specific dose if there are systemic signs (bleeding/coagulopathy, neurotoxic signs, hypotension, persistent vomiting/abdominal pain) or severe/progressive local swelling. There is no universal vial dose across products and species, and no test dose; infuse with continuous observation and adrenaline immediately available.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Avoid NSAIDs and intramuscular injections until coagulopathy is excluded. Defer tetanus immunisation (an intramuscular injection) until coagulopathy is excluded, then update it according to history and local policy.",
+      "Alternatives/escalation: repeat antivenom only for persisting/worsening systemic envenoming or recurrent coagulopathy on specialist/local protocol advice, with serial examination, clotting/20-minute whole-blood clotting test where used, FBC, kidney function and urine output. Any airway, breathing, bleeding or neurological deterioration regrades the patient as severe and needs high-dependency/intensive care."
+    ],
+    "safety": "Antivenom can cause early anaphylaxis and later serum sickness. At the first sign of reaction stop/slow the infusion and give adrenaline 0.5 mg intramuscularly into the thigh for an adult, repeated every 5-10 minutes as needed, with airway/oxygen/fluid resuscitation; restart antivenom more slowly once recovered if it remains indicated. Prior equine/ovine serum reaction or severe asthma increases risk but is not an absolute contraindication in systemic envenoming.",
+    "source": "WHO guidelines for the management of snakebites, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Grade III: severe",
+    "title": "Snake bite grade III (severe) — urgent antivenom plus organ support in HDU/ICU",
+    "lines": [
+      "Scope: severe envenoming, e.g. significant bleeding/coagulopathy, neurotoxic weakness, respiratory difficulty, hypotension or rapidly progressive swelling/necrosis. Resuscitate airway, breathing and circulation, immobilise the bitten limb and manage in high-dependency/intensive care with early toxicology and surgical input as needed.",
+      "Give species-appropriate antivenom intravenously as soon as possible at the product- and local-protocol-specific dose; do not delay for snake identification when the syndrome fits local envenoming. Repeat dosing is guided by persisting systemic signs, bleeding and coagulation recovery, not by local swelling alone. No test dose; adrenaline must be drawn up or immediately available.",
+      "Supportive drugs: paracetamol 500 mg to 1 g orally/IV every 4-6 hours as needed, maximum 4 g in 24 hours, with titrated IV opioid in hospital for severe pain if needed. Avoid NSAIDs, intramuscular injections and arterial punctures while coagulopathic. Blood products are for life-threatening bleeding or urgent procedures after antivenom and specialist advice, not to correct laboratory numbers alone.",
+      "Alternatives/escalation: intubation and ventilation for bulbar/respiratory paralysis — antivenom alone may not prevent asphyxiation. Treat shock with IV fluids and vasopressors per critical-care protocol, correct electrolytes, monitor kidney function/urine output and reassess the limb for compartment syndrome or necrosis; surgery/fasciotomy only for confirmed compartment syndrome after coagulopathy is corrected. Antibiotics only for established infection/necrosis, not routine prophylaxis."
+    ],
+    "safety": "Antivenom reactions: stop/slow the infusion and give adrenaline 0.5 mg intramuscularly for an adult at the first sign of anaphylaxis, repeated every 5-10 minutes as needed, then restart more slowly once recovered if still indicated. Watch for serum sickness days later. Opioids can worsen respiratory depression in neurotoxic envenoming; use only with airway monitoring.",
+    "source": "WHO guidelines for the management of snakebites, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Grade IV: very severe",
+    "title": "Snake bite grade IV (very severe) — resuscitation, antivenom and intensive care, expect multi-organ failure",
+    "lines": [
+      "Scope: very severe/life-threatening envenoming with airway compromise, respiratory paralysis, major haemorrhage, shock, coma, acute kidney injury or extensive tissue destruction. Immediate resuscitation and intensive care with toxicology, anaesthetics/critical care, haematology, nephrology and surgery involved early; do not delay antivenom while arranging transfer if it is available and indicated.",
+      "Give species-appropriate antivenom intravenously immediately at the product- and local-protocol-specific dose, with repeat doses for persisting or recurrent systemic envenoming/coagulopathy on specialist advice. There is no universal vial number and no test dose. Secure the airway and ventilate for neurotoxic respiratory failure; antivenom cannot be relied on to reverse established paralysis quickly.",
+      "Circulation/bleeding: large-bore IV access, balanced crystalloid and vasopressors per critical-care protocol for shock, and blood products for life-threatening bleeding or emergency surgery after antivenom and haematology advice. Avoid NSAIDs and intramuscular injections. Analgesia with paracetamol 500 mg to 1 g every 4-6 hours (maximum 4 g/24 hours) plus carefully titrated IV opioid only with airway/ventilation support.",
+      "Alternatives/escalation: dialysis for refractory hyperkalaemia, acidosis, fluid overload or uraemic complications of acute kidney injury; wound care and debridement for necrosis once coagulopathy allows, and fasciotomy only for objectively confirmed compartment syndrome. Reassess repeatedly for recurrent coagulopathy, bleeding, rhabdomyolysis and infection, and update tetanus immunisation."
+    ],
+    "safety": "Antivenom anaphylaxis can be fatal: stop/slow the infusion, give adrenaline 0.5 mg intramuscularly for an adult immediately and repeat every 5-10 minutes as needed with full resuscitation, then restart antivenom more slowly once recovered if envenoming still requires it. Blood products and surgery before venom neutralisation/coagulation recovery can worsen bleeding; decisions need specialist input.",
+    "source": "WHO guidelines for the management of snakebites, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Granulomatosis with polyangiitis",
+    "title": "Granulomatosis with polyangiitis with epistaxis — stage severity before choosing methotrexate or induction therapy",
+    "lines": [
+      "Scope: GPA presenting with epistaxis/nasal crusting. First aid with firm pressure on the soft nose, head forward, and urgent ENT assessment for heavy or posterior bleeding. Confirm GPA and stage severity with ANCA, kidney function/urinalysis, chest imaging, ENT examination and biopsy where feasible, excluding infection and cocaine-related midline disease; epistaxis alone does not prove limited disease.",
+      "If truly non-severe/non-organ-threatening disease: prednisolone about 0.5 mg/kg orally once daily with a specialist taper, plus methotrexate started at 15 mg orally or subcutaneously once weekly and increased over 2-4 weeks to 20-25 mg once weekly if tolerated, with folic acid 1 mg orally once daily. Saline nasal irrigation and crust care help local symptoms; avoid repeated nasal cautery/packing trauma where possible.",
+      "If organ- or life-threatening disease (kidney, lung, eye, nerve, destructive ENT disease): prednisolone about 1 mg/kg orally once daily (maximum 75 mg) with a reduced-dose taper, plus rituximab 1 g intravenously on days 1 and 15 (alternative 375 mg/m2 weekly for 4 weeks) or cyclophosphamide 15 mg/kg intravenously every 2 weeks for 3 doses then every 3 weeks for at least 3 doses, dose-adjusted for age/kidney function.",
+      "Alternatives/escalation: maintenance after induction is usually rituximab 500 mg to 1 g intravenously every 4-6 months for 24-48 months, or azathioprine/methotrexate if rituximab is unsuitable. Give Pneumocystis prophylaxis during rituximab/cyclophosphamide induction, e.g. co-trimoxazole 960 mg orally once daily reduced to 480 mg daily if not tolerated, with renal adjustment. New haematuria, breathlessness, haemoptysis, visual change or foot drop means re-staging as severe disease."
+    ],
+    "safety": "Methotrexate is teratogenic and hepatotoxic/myelotoxic, needs FBC, liver and kidney monitoring, alcohol restriction and avoidance in significant renal impairment; never take it daily and avoid co-trimoxazole with methotrexate. Rituximab/cyclophosphamide risk serious infection and hepatitis B reactivation; cyclophosphamide also infertility and bladder toxicity. Steroids need glucose, BP, bone and infection monitoring.",
+    "source": "BSR ANCA-associated vasculitis guideline summary, BMJ Best Practice GPA dosing and methotrexate-in-GPA reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Granulomatosis with polyangiitis / destructive midline disease",
+    "title": "GPA/destructive midline disease — biopsy to exclude mimics, treat destructive ENT disease as organ-threatening",
+    "lines": [
+      "Scope: destructive sinonasal/midline disease attributed to GPA. Urgent ENT, rheumatology and respiratory/renal assessment with nasal endoscopy and biopsy, ANCA, kidney function/urinalysis and chest imaging. Exclude infection, malignancy and cocaine-induced midline destructive lesion before committing to long immunosuppression, but do not delay treatment of clearly organ-threatening vasculitis.",
+      "For organ-threatening destructive ENT disease: prednisolone about 1 mg/kg orally once daily (maximum 75 mg) tapered on a reduced-dose schedule to about 5 mg daily by 4-5 months, plus rituximab 1 g intravenously on days 1 and 15 (alternative 375 mg/m2 intravenously once weekly for 4 weeks) or pulsed cyclophosphamide 15 mg/kg intravenously every 2 weeks for 3 doses then every 3 weeks for at least 3 doses, adjusted for age and kidney function. Intravenous methylprednisolone 500 mg to 1 g daily for up to 3 days may precede oral therapy in severe presentations.",
+      "Local care: regular saline nasal irrigation, gentle crust removal and ENT follow-up for septal perforation, saddle-nose deformity, subglottic stenosis and secondary bacterial infection. Treat proven bacterial sinusitis/nasal infection with culture-directed antibiotics; co-trimoxazole is not a substitute for induction therapy in destructive disease.",
+      "Alternatives/escalation: methotrexate 20-25 mg once weekly with lower-dose prednisolone is only for genuinely non-severe, non-destructive limited disease. Maintenance after induction is usually rituximab 500 mg to 1 g intravenously every 4-6 months for 24-48 months. Give Pneumocystis prophylaxis during induction, e.g. co-trimoxazole 960 mg orally once daily reduced to 480 mg daily if not tolerated, with renal dose adjustment and local protocol."
+    ],
+    "safety": "Immunosuppression risks serious infection, cytopenias and hepatitis B reactivation; cyclophosphamide adds infertility, haemorrhagic cystitis and malignancy risk, and rituximab can cause infusion reactions and hypogammaglobulinaemia. Co-trimoxazole raises potassium/creatinine and must not be combined casually with methotrexate. Steroid harms require glucose, BP, mood, bone and infection monitoring.",
+    "source": "BSR ANCA-associated vasculitis guideline summary (organ-threatening ENT disease) and BMJ Best Practice GPA dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gullet injury",
+    "title": "Gullet (oesophageal) injury — nil by mouth, early broad-spectrum antibiotics, urgent surgical/endoscopic assessment",
+    "lines": [
+      "Scope: suspected oesophageal injury/perforation after neck trauma, instrumentation or foreign body. Keep nil by mouth immediately, resuscitate, assess the airway and involve ENT/upper-GI/thoracic surgery urgently with contrast CT as advised. Antibiotics support but do not replace drainage, endoscopic closure/stenting or surgical repair where indicated.",
+      "Start broad-spectrum intravenous antibiotics early covering aerobes and anaerobes, e.g. piperacillin-tazobactam 4.5 g intravenously every 6 hours, adjusted for kidney function and local antimicrobial policy. In severe penicillin allergy or resistance risk, microbiology may advise meropenem 1 g intravenously every 8 hours or another regimen; add antifungal cover only on specialist advice for selected cases.",
+      "IV fluids for resuscitation and maintenance while nil by mouth, paracetamol 500 mg to 1 g intravenously/orally every 4-6 hours as needed (maximum 4 g in 24 hours) once a safe route is agreed, with titrated IV opioid in hospital for severe pain. An intravenous proton-pump inhibitor and alternative nutrition (enteral beyond the injury or parenteral) follow the surgical plan.",
+      "Alternatives/escalation: small, contained cervical leaks without sepsis may be managed conservatively with nil by mouth, antibiotics, drainage and close monitoring in a specialist unit. Mediastinal contamination, pleural involvement, sepsis, enlarging collection or clinical deterioration needs urgent endoscopic or surgical intervention and critical-care assessment; do not attempt oral contrast/food challenges outside specialist direction."
+    ],
+    "safety": "Piperacillin-tazobactam/meropenem can cause allergy, seizures (especially with renal impairment), Clostridioides difficile infection and cytopenias; adjust dose in kidney impairment. Delay in recognising mediastinitis is the major danger — worsening neck/chest pain, fever, tachycardia, surgical emphysema or breathlessness needs immediate escalation.",
+    "source": "WSES oesophageal perforation guidance summaries and BNF piperacillin-tazobactam/meropenem dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
