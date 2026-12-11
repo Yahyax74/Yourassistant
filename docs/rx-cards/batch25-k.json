@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Foreign body in the ear",
+    "exclude": "No drug removes a foreign body from the ear; management is careful removal under direct vision or ENT referral, avoiding irrigation for batteries, sharp objects or a perforated drum, with treatment only for any secondary infection or canal injury."
+  },
+  {
+    "name": "Foreign body in wound",
+    "title": "Foreign body in wound — removal and wound care, analgesia and tetanus prophylaxis",
+    "lines": [
+      "Scope: retained foreign body in a soft-tissue wound in an adult; treatment is exploration and removal (with imaging for radiopaque/deep objects and surgical referral for deep, joint, neurovascular or inaccessible material), irrigation and debridement. A wound containing a foreign body is tetanus-prone.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe. Local anaesthetic infiltration for exploration is by trained clinician/local protocol.",
+      "Tetanus: give a reinforcing tetanus-containing vaccine, e.g. Td/IPV 0.5 mL intramuscularly as a single dose, if the primary course is incomplete or unknown or the last dose was more than 10 years ago, and complete the primary course if needed.",
+      "Alternatives/escalation: add human tetanus immunoglobulin 250 IU intramuscularly as a single dose (at a different site from vaccine) if the primary course is incomplete or unknown, or for a high-risk tetanus-prone wound (heavy soil/manure contamination, extensive devitalised tissue, systemic sepsis or surgical delay over 24 hours) regardless of immunisation status; increase to 500 IU if more than 24 hours have elapsed, contamination is heavy or there are burns. Antibiotics are not routine after clean removal; use them for established infection, heavy contamination or immunocompromise per local antimicrobial guidance."
+    ],
+    "safety": "Do not close a contaminated wound or one with retained material prematurely; missed foreign body causes persistent pain, infection, sinus or granuloma. NSAID cautions as usual; vaccine/immunoglobulin can cause local reactions and rarely anaphylaxis, so observe after administration.",
+    "source": "UK Green Book chapter 30 tetanus-prone wound guidance and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Fracture or dislocation",
+    "title": "Fracture or dislocation — stepwise analgesia alongside immobilisation and reduction",
+    "lines": [
+      "Scope: acute fracture or dislocation in an adult (this label appears under electric shock, where associated fall/muscle contraction injury must be sought). Analgesia accompanies neurovascular assessment, splinting/immobilisation, imaging and timely reduction/orthopaedic care; it does not replace them.",
+      "Mild pain: paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g in 24 hours from all sources. Moderate pain: add codeine 30-60 mg orally every 6 hours as needed, maximum 240 mg in 24 hours, for the shortest period needed.",
+      "Consider ibuprofen 400 mg orally three times daily with food for a short course to supplement analgesia if NSAIDs are safe, but do not offer NSAIDs to frail or older adults with fractures.",
+      "Alternatives/escalation: severe pain in a monitored setting — intravenous paracetamol (1 g if over 50 kg) supplemented with intravenous morphine titrated to effect in small boluses, e.g. 1-2 mg every few minutes, with sedation/respiratory monitoring and naloxone available; use lower doses in frail/older adults and renal impairment. Regional/nerve blocks and procedural sedation for reduction are trained-clinician options. Prescribe a laxative and antiemetic with opioids as needed."
+    ],
+    "safety": "Escalating pain, pain out of proportion, tense compartments or neurovascular change suggests compartment syndrome or missed dislocation and needs urgent reassessment, not simply more opioid. Opioids cause sedation, respiratory depression, nausea and constipation; NSAIDs risk GI bleeding, renal injury and cardiovascular events.",
+    "source": "NICE NG38 fractures (non-complex) initial pain management and BNF paracetamol/codeine/ibuprofen/morphine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Frontal or rarer dementia",
+    "exclude": "No disease-modifying or routine cognitive drug treatment: NICE advises not offering acetylcholinesterase inhibitors or memantine in frontotemporal dementia, and other rarer dementias need specialist subtype-specific care; management is psychosocial, carer support, risk/safeguarding planning and treating comorbidity, with psychotropics only specialist-led for severe distress or risk."
+  },
+  {
+    "name": "Frozen shoulder",
+    "title": "Frozen shoulder — analgesia, physiotherapy and early corticosteroid injection",
+    "lines": [
+      "Scope: adhesive capsulitis/frozen shoulder in an adult, after excluding fracture/dislocation, septic arthritis, significant rotator-cuff tear and referred pain. Explain the painful, stiff and recovery phases over months; keep the shoulder gently moving and start supervised or home-based exercise/physiotherapy early.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, especially for night pain in the painful phase.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe; a short course of a weak opioid is an occasional alternative for severe night pain, not long-term therapy.",
+      "Alternatives/escalation: consider early glenohumeral corticosteroid injection by a trained clinician if progress is slow or pain blocks exercise, e.g. methylprednisolone acetate 40 mg intra-articularly as a single dose (BNF intra-articular range 4-80 mg according to joint size), often with local anaesthetic; up to three injections are used in some pathways, spaced and reviewed rather than repeated automatically. Refer shoulder specialist if no sufficient improvement after about 3 months of conservative care, sooner if severe, for hydrodilatation, manipulation under anaesthetic or capsular release assessment."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular, asthma and anticoagulant cautions. Injection risks include infection, post-injection flare, skin depigmentation/fat atrophy and transient hyperglycaemia — warn people with diabetes, who are also more prone to frozen shoulder and slower recovery.",
+    "source": "NICE CKS shoulder pain/frozen shoulder scenario and BNF paracetamol/ibuprofen/methylprednisolone intra-articular dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Functional / mood-related taste-smell complaint",
+    "exclude": "No drug treats a functional or mood-related taste/smell complaint itself; management is exclusion of sinonasal, neurological, drug and nutritional causes, explanation, smell/taste retraining where appropriate and psychological treatment of the underlying mood disorder by its own guideline."
+  },
+  {
+    "name": "Functional / psychogenic pseudosyncope",
+    "exclude": "No drug treatment for functional/psychogenic pseudosyncope itself; management is a clear positive explanation after excluding cardiac and reflex syncope, trigger and prodrome strategies, psychological therapy where indicated and treatment of coexisting anxiety, depression or panic by their own guidelines, without routine sedatives."
+  },
+  {
+    "name": "Functional / psychogenic unresponsiveness",
+    "exclude": "No drug reverses functional/psychogenic unresponsiveness; care is airway/breathing/circulation assessment, exclusion of seizure, syncope, metabolic and toxic causes, a calm non-confrontational approach, avoidance of painful stimuli and unnecessary sedation, then explanation and psychological/neurology follow-up."
+  },
+  {
+    "name": "Functional movement disorder",
+    "exclude": "No medication treats functional movement disorder itself; management is a clear positive diagnosis and explanation, specialist FND physiotherapy with motor retraining and attention redirection, occupational therapy and psychological therapy where indicated, treating coexisting pain, anxiety or depression separately."
+  },
+  {
+    "name": "Functional seizure",
+    "exclude": "No antiseizure medication treats functional (dissociative) seizures and such drugs started for them alone should be tapered under specialist advice after excluding coexisting epilepsy; management is a clear explanation, safety planning, dissociative-seizure-specific psychological therapy such as CBT and treatment of coexisting mental-health conditions."
+  },
+  {
+    "name": "Functional speech disorder",
+    "exclude": "No drug treats functional speech disorder itself; management is exclusion of structural and neurological causes, a clear positive explanation, specialist speech and language therapy using FND principles and psychological therapy where indicated, with medicines only for coexisting conditions."
+  },
+  {
+    "name": "Functional tremor",
+    "exclude": "No drug treatment is recommended for functional tremor itself, and beta-blockers or primidone for essential tremor are not indicated; management is a clear positive explanation, specialist FND physiotherapy/motor retraining, occupational therapy and psychological therapy where indicated."
+  },
+  {
+    "name": "Gall bladder pain",
+    "title": "Gall bladder pain/biliary colic — NSAID first line, cholecystectomy is definitive",
+    "lines": [
+      "Scope: episodic right-upper-quadrant/epigastric pain, often radiating to the right shoulder/scapula, from gallstones (biliary colic) in an adult, without fever, jaundice or peritonism. Pain lasting over about 6 hours, fever, jaundice, vomiting or abnormal liver tests suggests cholecystitis, duct stone, cholangitis or pancreatitis and needs urgent admission, not home analgesia alone.",
+      "Diclofenac 75 mg intramuscularly as a single dose is first-line for an acute attack when NSAIDs are safe (maximum 150 mg in 24 hours; intramuscular use for a maximum of 2 days), as it relieves pain and may reduce progression to acute cholecystitis.",
+      "For milder or home-managed episodes: diclofenac 50 mg orally three times daily with food for a short course, or ibuprofen 400 mg orally three times daily with food, plus paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours. Add a proton-pump inhibitor if GI risk factors are present.",
+      "Alternatives/escalation: if NSAIDs are contraindicated or ineffective, an opioid such as morphine 5-10 mg orally every 4 hours as needed (lower dose if frail/older or renal impairment), with an antiemetic such as ondansetron 4 mg orally/IV as needed, in a monitored setting for severe pain. Antispasmodics are not first line and antibiotics are not for uncomplicated colic. Advise a low-fat diet to reduce attacks and refer for elective laparoscopic cholecystectomy assessment, the definitive treatment for symptomatic gallstones."
+    ],
+    "safety": "Avoid diclofenac/NSAIDs in established cardiovascular disease, heart failure, peptic ulcer/GI bleeding, renal impairment, NSAID-sensitive asthma, anticoagulant use and pregnancy. Opioids cause sedation, nausea and constipation and can mask deterioration; worsening or prolonged pain, fever or jaundice needs urgent reassessment.",
+    "source": "NICE CKS gallstones/biliary colic and NICE CG188 gallstone disease principles with BNF diclofenac/ibuprofen/paracetamol/morphine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gambling disorder (linked addictive behaviour)",
+    "title": "Gambling disorder — CBT first; specialist off-label naltrexone if therapy is insufficient",
+    "lines": [
+      "Scope: gambling disorder/gambling-related harms in an adult. Agree the treatment aim, usually abstinence, assess debt, relationships, mental health and suicide risk, and put practical barriers in place (self-exclusion, blocking software, bank gambling blocks, limiting access to money).",
+      "Offer psychological therapy first: group CBT to reduce gambling severity and frequency, started as soon as possible after diagnosis, or individual CBT if group therapy is unsuitable or not wanted.",
+      "If an appropriate course of psychological therapy has not achieved the desired outcomes, or there are repeated relapses despite it, a specialist may consider naltrexone (off-label for gambling) 25 mg orally once daily for 3 days, then 50 mg orally once daily for 4-6 months, ideally continuing psychological therapy alongside.",
+      "Alternatives/escalation: treat coexisting depression, anxiety, alcohol or drug use and other mental-health conditions by their own guidelines, which may also improve gambling. No other drug is routinely recommended for gambling disorder itself; nalmefene is not a standard substitute outside specialist advice."
+    ],
+    "safety": "Before naltrexone check liver and kidney function are within normal ranges and confirm the person is not taking opioids; advise avoiding opioids while taking it, as it blocks opioid analgesia and can precipitate withdrawal in opioid dependence. Monitor effectiveness, liver function, nausea/headache and chest pain or palpitations; relapse after improvement can be distressing and increase suicide/self-harm risk, so agree follow-up and crisis contacts.",
+    "source": "NICE NG248 gambling-related harms (2025) pharmacological treatment recommendations, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gastroparesis",
+    "title": "Gastroparesis — diet and culprit review, short alternating prokinetic/antiemetic courses",
+    "lines": [
+      "Scope: delayed gastric emptying with early satiety, bloating, nausea/vomiting or erratic glucose control, most often diabetic, after excluding gastric outlet obstruction, ulcer, malignancy and drugs. Foundation: small frequent low-fat, low-fibre meals, liquid calories if needed, dietitian input, optimised glucose control, and stopping or reducing culprits such as opioids, anticholinergics and GLP-1 receptor agonists where safe. No prokinetic is licensed for gastroparesis in the UK and evidence is limited, so use time-limited trials with review.",
+      "Metoclopramide 10 mg orally three times daily before meals for a maximum of 5 days per course in UK practice (lower dose if under 60 kg, older or renal impairment), used intermittently/alternated rather than continuously.",
+      "Alternative/alternating course: erythromycin 125 mg orally three times daily before meals (unlicensed for gastroparesis) for a short course, recognising tachyphylaxis within days to weeks; NICE suggests considering alternating erythromycin and metoclopramide for vomiting from diabetic gastroparesis. Ondansetron 4 mg orally/IV as needed may help nausea without improving emptying.",
+      "Alternatives/escalation: domperidone 10 mg orally three times daily, maximum 30 mg in 24 hours and usually no more than 1 week, only in exceptional circumstances where it is the only effective treatment and after cardiac/interaction assessment, on specialist advice. Refer gastroenterology/diabetes/dietetics for weight loss, dehydration, recurrent admission or refractory symptoms; enteral feeding, gastric electrical stimulation and pyloric interventions are specialist options, not drug substitutes."
+    ],
+    "safety": "Metoclopramide: extrapyramidal effects, dystonia (especially in young women) and tardive dyskinesia with longer use — do not exceed the short course without specialist review. Erythromycin and domperidone prolong QT and interact with many drugs; domperidone carries a small risk of serious ventricular arrhythmia/sudden cardiac death and is contraindicated with cardiac disease, QT-prolonging drugs or potent CYP3A4 inhibitors. Correct potassium/magnesium and review the ECG where risk exists.",
+    "source": "NICE NG28 diabetic gastroparesis recommendations, NICE evidence summary on oral erythromycin for gastroparesis and BNF/MHRA metoclopramide and domperidone restrictions, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

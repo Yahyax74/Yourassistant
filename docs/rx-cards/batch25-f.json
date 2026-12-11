@@ -1,0 +1,219 @@
+[
+  {
+    "name": "Complete miscarriage",
+    "title": "Complete miscarriage — analgesia, safety-netting and anti-D only where indicated",
+    "lines": [
+      "Scope: confirmed complete miscarriage (pregnancy tissue passed, bleeding settling, empty uterus / falling hCG as assessed by early-pregnancy services) after excluding ectopic pregnancy, retained tissue and infection. No uterotonic or antibiotic is routinely needed once complete.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for cramping pain for a few days.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe; codeine only short-term if needed and prescribed locally. Arrange urine pregnancy test at about 3 weeks and review if positive, per early-pregnancy advice.",
+      "Anti-D: follow current local/NICE gestation-specific policy for RhD-negative women — do not offer anti-D up to and including 11+6 weeks in current NICE NG126; at 12+0 to 12+6 weeks offer at least 250 IU intramuscularly only with medical/surgical management (not routinely for a spontaneous complete miscarriage without such management) and consider it for threatened miscarriage with heavy/recurrent bleeding, with later gestations per local policy. Offer bereavement support and contraception discussion."
+    ],
+    "safety": "Seek urgent care for heavy bleeding, severe/worsening pain, fever, offensive discharge, dizziness or shoulder-tip pain — retained tissue, infection or ectopic pregnancy must be reconsidered. NSAID cautions: ulcer/GI bleeding, renal impairment, asthma sensitivity, anticoagulants.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Complex regional / neuropathic limb pain",
+    "title": "CRPS / neuropathic limb pain — early mobilisation plus one neuropathic agent, titrated",
+    "lines": [
+      "Scope: complex regional pain syndrome or other neuropathic limb pain after excluding fracture, infection, ischaemia, compartment syndrome and untreated nerve compression. Early physiotherapy, desensitisation, graded movement and oedema control are core; drugs are adjuncts and rarely abolish pain.",
+      "Offer one first-line agent, e.g. amitriptyline 10 mg orally at night, increased by 10 mg every week as tolerated to 25-75 mg at night (higher only with specialist pain advice), reviewed after several weeks at a tolerated dose.",
+      "Alternatives (switch if ineffective/not tolerated): pregabalin 75 mg orally twice daily, titrated to effect, maximum 600 mg/day in two divided doses, renal dose adjustment; or gabapentin titrated in divided doses to effect, maximum 3,600 mg/day, renal adjustment; or duloxetine 60 mg orally once daily (30 mg daily for a week first if tolerability is a concern).",
+      "Short-term simple analgesia may help a nociceptive component, but avoid long-term opioids for neuropathic pain. Refer pain/rehabilitation services early for CRPS, functional loss, allodynia with vasomotor/trophic change, or failure of first-line drugs; sympathetic blocks/spinal cord stimulation are specialist options only."
+    ],
+    "safety": "Amitriptyline: sedation, dry mouth, constipation, urinary retention, postural hypotension, QT effects — caution in cardiac disease, glaucoma and older people. Gabapentinoids: sedation, dizziness, dependence/misuse risk and withdrawal if stopped abruptly; taper. Duloxetine: nausea, hypertension, hyponatraemia, serotonin syndrome with interacting drugs.",
+    "source": "NICE CG173 neuropathic pain pharmacological management and CRPS rehabilitation principles; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Congenital anosmia (± Kallmann syndrome)",
+    "title": "Congenital anosmia — no smell-restoring drug; replace sex steroids if Kallmann syndrome",
+    "lines": [
+      "Scope: lifelong absent smell, with or without Kallmann syndrome (congenital hypogonadotropic hypogonadism). No drug reliably restores congenital anosmia; provide safety advice on smoke/gas alarms, food expiry and occupational hazards, and assess puberty, fertility, hearing, renal and midline anomalies where Kallmann syndrome is suspected.",
+      "If Kallmann syndrome with hypogonadism and fertility is not currently sought, endocrine-led sex-steroid replacement: in adult men, e.g. testosterone enanthate/cypionate 250 mg intramuscularly every 2-3 weeks, or testosterone undecanoate 1,000 mg intramuscularly then at 6 weeks then every 10-14 weeks, or daily transdermal gel titrated to mid-normal testosterone — formulation and dose individualised by endocrinology.",
+      "In women with hypogonadism, oestrogen replacement with a progestogen if the uterus is present, dosed and sequenced by endocrinology/gynaecology to induce/maintain secondary sexual characteristics, menses and bone health; do not use a contraceptive pill as automatic long-term replacement without specialist review.",
+      "Alternatives/escalation: when fertility is desired, testosterone alone will not induce spermatogenesis — refer for gonadotropin therapy (hCG with FSH) or pulsatile GnRH in men, and gonadotropin/GnRH ovulation induction in women. Monitor bone health and replace vitamin D/calcium only if deficient/insufficient intake."
+    ],
+    "safety": "Testosterone: erythrocytosis, acne, gynaecomastia, prostate monitoring, suppression of spermatogenesis and transfer risk from gels to women/children. Oestrogen/progestogen: VTE, migraine and breast/endometrial considerations by formulation. Untreated hypogonadism risks osteoporosis and metabolic disease.",
+    "source": "Kallmann syndrome / congenital GnRH deficiency reviews and BNF testosterone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Conn, Cushing or ectopic ACTH",
+    "title": "Conn, Cushing or ectopic ACTH hypertension — block aldosterone/cortisol while source is treated",
+    "lines": [
+      "Scope: hypertension from primary aldosteronism (Conn syndrome), endogenous Cushing syndrome or ectopic ACTH secretion, under endocrinology. Definitive treatment is source-directed (adrenalectomy for unilateral aldosteronism, pituitary/adrenal/tumour surgery as appropriate); drugs control BP, potassium and cortisol meanwhile and long-term if surgery is not possible/curative.",
+      "Primary aldosteronism: spironolactone 12.5-25 mg orally once daily initially (50 mg daily may be used in severe disease with profound hypokalaemia), titrated at intervals to BP, potassium and renin, commonly 50-100 mg daily, specialist-supervised.",
+      "Alternative mineralocorticoid antagonist: eplerenone 25 mg orally once or twice daily initially, titrated to effect (often 50 mg twice daily or more in primary aldosteronism, specialist-set maximum), preferred if spironolactone causes gynaecomastia/breast tenderness or menstrual disturbance.",
+      "Cushing/ectopic ACTH with severe hypercortisolism: cortisol-lowering therapy only by endocrinology, e.g. metyrapone 250 mg orally two to three times daily initially, titrated in divided doses (usual total 500 mg to 6 g/day) to cortisol, potassium and BP; alternatives include ketoconazole 200 mg orally twice daily titrated to a maximum of 1,200 mg/day, or osilodrostat 2 mg orally twice daily titrated to a maximum of 30 mg twice daily. Add potassium replacement and spironolactone 50-100 mg daily if hypokalaemia/hypertension from mineralocorticoid effect persists, and treat diabetes, infection and VTE risk actively."
+    ],
+    "safety": "Spironolactone/eplerenone: hyperkalaemia and renal impairment — check potassium/eGFR before and after starting/titrating, caution with ACE inhibitors/ARBs, trimethoprim and CKD. Metyrapone/osilodrostat can cause adrenal insufficiency, hypokalaemia, hypertension and androgenic effects; ketoconazole risks hepatotoxicity, QT prolongation and major interactions. Severe ectopic ACTH can deteriorate rapidly with infection, hypokalaemia and psychosis.",
+    "source": "Endocrine Society primary aldosteronism guideline and Cushing syndrome medical-treatment reviews; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Constitutional delay",
+    "title": "Constitutional delay of growth/puberty — reassurance; short sex-steroid course only if distressing",
+    "lines": [
+      "Scope: constitutional delay of growth and puberty in an adolescent (including delayed/absent periods in a girl) after paediatric/endocrine assessment excludes chronic disease, undernutrition, thyroid disease, Turner syndrome, hypogonadotropic hypogonadism and other causes. No treatment is usually required; explanation, growth/puberty monitoring and psychological support are first-line.",
+      "If delay is causing significant distress, a specialist may offer a short course to prime puberty. Boys: testosterone ester 50 mg intramuscularly every 4 weeks for 4-6 months (some regimens 50-100 mg monthly), then stop and reassess for spontaneous puberty.",
+      "Girls: ethinylestradiol 2 micrograms orally once daily for 6-12 months, increased to 5 micrograms daily if needed, specialist-supervised; add progestogen later in induction if oestrogen continues/escalates or bleeding occurs, per endocrine plan. Transdermal estradiol low-dose regimens are an alternative.",
+      "Alternative in boys where growth is the main concern: oxandrolone 1.25-2.5 mg orally once daily in the evening for a defined specialist course (often 3-12 months), recognising limited evidence and availability. Reassess growth velocity, bone age, Tanner stage and mood; failure to progress after a priming course needs re-evaluation for permanent hypogonadism."
+    ],
+    "safety": "Sex steroids can advance bone age if dose/duration are excessive and may affect predicted adult height; testosterone causes acne/gynaecomastia and mood change, oestrogen nausea/breast tenderness and, at higher doses, VTE risk. Oxandrolone risks virilisation (especially in girls), hepatic effects and lipid changes. Do not start without specialist assessment.",
+    "source": "Constitutional delay of growth and puberty reviews and delayed-puberty induction regimens, summarised — checked 2026-12-11",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Contaminated wound, infection risk",
+    "title": "Contaminated penetrating wound — clean/debride, tetanus cover, selective antibiotic prophylaxis",
+    "lines": [
+      "Scope: contaminated penetrating wound at infection risk, after ABCDE/trauma assessment, haemorrhage control, imaging for retained foreign body/deep injury and surgical review where indicated. Thorough irrigation, removal of foreign material and debridement of devitalised tissue matter more than antibiotics; do not close a heavily contaminated wound primarily without surgical advice.",
+      "For high-risk contaminated wounds (deep/crushed puncture, soil/faeces/dirty water, hand/face/genital involvement, immunocompromise, asplenia or diabetes with poor perfusion), co-amoxiclav 625 mg orally every 8 hours for 5 days is a common prophylactic/early-treatment regimen, adjusted to local antimicrobial policy; use IV co-amoxiclav 1.2 g every 8 hours if severe, unable to swallow or deep-structure infection is suspected.",
+      "Penicillin allergy alternative: clindamycin 450 mg orally every 8 hours (or 600 mg IV every 6 hours if severe) per local policy/microbiology, recognising C. difficile risk. Open fracture, joint penetration, human/animal bite, water exposure or established infection needs its own urgent regimen and specialist input.",
+      "Tetanus: check immunisation history for every tetanus-prone wound; give tetanus-containing vaccine 0.5 mL intramuscularly if incomplete/unknown or booster due, and tetanus immunoglobulin 250 units intramuscularly (500 units if heavily contaminated / presentation delayed, per local guidance) if non-immune and wound is high-risk. Provide analgesia, e.g. paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g/day."
+    ],
+    "safety": "Co-amoxiclav: allergy, diarrhoea, cholestatic jaundice and interactions; clindamycin: C. difficile colitis. Antibiotics do not compensate for retained foreign body or inadequate debridement. Escalate for spreading pain/redness, fever, pus, crepitus, numbness, vascular compromise or pain out of proportion (necrotising infection/compartment syndrome).",
+    "source": "NHS lacerated-wound antimicrobial guidance, UK tetanus-prone wound guidance and BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Copper coil related pain and bleeding",
+    "title": "Copper coil pain/heavy bleeding — NSAID during menses, tranexamic acid alternative, exclude displacement",
+    "lines": [
+      "Scope: heavier, longer or more painful periods attributed to a copper intrauterine device, after excluding pregnancy, pelvic infection, expulsion/malposition/perforation, fibroids/endometrial pathology and anaemia. Symptoms often improve after the first few months; persistent severe pain or bleeding beyond about 6 months needs examination and usually ultrasound/thread check.",
+      "NSAID during bleeding/pain, e.g. ibuprofen 400 mg orally three times daily with food for the days of heavy bleeding/cramps each cycle, or naproxen 500 mg orally twice daily with food for a short menstrual course, if NSAIDs are safe. Paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g/day, can be added for pain.",
+      "If bleeding remains heavy despite NSAID, tranexamic acid 1 g orally three times daily for up to 4 days, started when menstruation has begun, maximum 4 g/day, each cycle while benefit outweighs risk.",
+      "Alternatives/escalation: check ferritin/haemoglobin and treat iron deficiency if present; discuss removal or switch to a levonorgestrel intrauterine system or another contraceptive if symptoms are unacceptable. Do not leave a malpositioned device in place and do not rely on drugs if threads are missing, pain is severe/unilateral, discharge/fever is present or pregnancy test is positive."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, asthma sensitivity and cardiovascular risk. Tranexamic acid: avoid with active thromboembolism or strong thrombosis history/risk, severe renal impairment and history of convulsions; stop and seek care for visual disturbance or leg/chest symptoms.",
+    "source": "Cochrane review of interventions for IUD-related bleeding/pain, NICE heavy menstrual bleeding principles and BNF ibuprofen/tranexamic acid dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Creutzfeldt-Jakob disease",
+    "exclude": "No drug cures, slows or reverses Creutzfeldt-Jakob disease; management is specialist diagnosis, exclusion of treatable mimics, supportive/palliative symptom care and prion infection-control precautions."
+  },
+  {
+    "name": "Crohn disease / other inflammatory ulceration",
+    "title": "Genital Crohn / inflammatory ulceration — topical steroid plus systemic Crohn therapy, exclude infection",
+    "lines": [
+      "Scope: genital ulceration from Crohn disease or other inflammatory ulceration after excluding herpes, syphilis, chancroid/LGV where relevant, Behçet disease, malignancy and bacterial superinfection, with gastroenterology, dermatology and gynaecology/urology input. Treat bowel/perianal Crohn activity in parallel; genital lesions may not parallel bowel symptoms.",
+      "Local care: gentle hygiene, barrier petrolatum/zinc oxide, sitz baths and avoidance of irritants. For inflamed vulvar/genital Crohn lesions, a specialist may use clobetasol propionate 0.05% ointment applied thinly twice daily for a limited course, then taper/stop or step down, avoiding broken/infected skin unless directed.",
+      "Systemic therapy for moderate-severe or refractory genital Crohn is specialist-led and commonly combines corticosteroid for flare, e.g. prednisolone 40 mg orally once daily with taper over weeks according to response, with metronidazole 400 mg orally three times daily as an adjunct in selected anogenital disease, reviewed for duration and neuropathy.",
+      "Alternatives/escalation: thiopurine, methotrexate or biologic therapy (e.g. infliximab/adalimumab/ustekinumab) for refractory, fistulating or bowel-active disease, and intralesional triamcinolone for small persistent ulcers, all specialist-only. Abscess, fistula, urinary retention, rapidly enlarging/necrotic ulcer or suspicion of squamous cell carcinoma needs urgent surgical/biopsy assessment."
+    ],
+    "safety": "Potent topical steroids cause skin thinning, burning and masked infection, especially on genital skin. Prednisolone: hyperglycaemia, hypertension, mood/sleep disturbance, infection and bone loss — taper, do not stop abruptly after prolonged use. Metronidazole: nausea, metallic taste, alcohol intolerance, peripheral neuropathy with prolonged use and warfarin interaction. Immunosuppressants/biologics need infection screening and monitoring.",
+    "source": "Genital/vulvar Crohn disease reviews, Crohn flare corticosteroid dosing and BNF topical steroid/metronidazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Crystal arthritis (gout / CPPD) of knee",
+    "title": "Crystal arthritis of knee (gout/CPPD) — NSAID, colchicine or steroid; exclude septic arthritis",
+    "lines": [
+      "Scope: acute crystal arthritis of the knee from gout or calcium pyrophosphate deposition, after urgent exclusion of septic arthritis — aspirate before intra-articular steroid and whenever infection is possible, as crystal and septic arthritis can coexist. Rest, ice and elevation help; treat as early as possible.",
+      "First-line option: naproxen 750 mg orally initially, then 250 mg every 8 hours with food until 1-2 days after the flare settles, with PPI gastroprotection if GI risk, if NSAIDs are safe. Paracetamol 500 mg to 1 g every 4-6 hours, maximum 4 g/day, may be added.",
+      "Alternative: colchicine 500 micrograms orally two to four times daily until symptoms relieve, maximum 6 mg per course and do not repeat a course within 3 days; reduce/avoid in renal/hepatic impairment and with interacting drugs. Colchicine is less reliably effective for CPPD than gout but is used in acute CPPD by specialists.",
+      "Alternative if NSAID/colchicine unsuitable or flare is severe: prednisolone 30 mg orally once daily for 5 days (20-40 mg daily range by patient factors), or intra-articular methylprednisolone acetate 40-80 mg into the knee once infection is excluded and expertise is available. Continue established urate-lowering therapy during a gout flare; arrange later urate-lowering review for gout and metabolic screening (calcium, magnesium, iron studies) for CPPD."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular, asthma and anticoagulant risks. Colchicine has a narrow therapeutic index — diarrhoea/vomiting are early toxicity; avoid overdose and interactions with clarithromycin, ciclosporin, verapamil/diltiazem and statins. Steroids raise glucose/BP and can mask joint infection if given before aspiration.",
+    "source": "NICE NG219 gout diagnosis and management, BNF colchicine/naproxen dosing and CPPD acute-treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Curved spine (scoliosis)",
+    "title": "Scoliosis back pain — exercise/physio and simple analgesia; no drug straightens the curve",
+    "lines": [
+      "Scope: back pain with scoliosis in an adult, after excluding fracture, infection, malignancy, inflammatory disease, cauda equina syndrome and progressive neurology. No medicine corrects the curvature; treatment targets pain/function with exercise, physiotherapy, weight/posture measures and monitoring of curve progression.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for flare-ups.",
+      "Add or substitute ibuprofen 400 mg orally three times daily with food for a short course if pain has an inflammatory/musculoskeletal component and NSAIDs are safe; topical NSAID gel is a lower-systemic-risk alternative for localised pain.",
+      "Alternatives/escalation: supervised strengthening/stretching programme, brace only in selected adults for pain/support, and spinal specialist referral for progressive curve, disabling pain despite conservative care, leg weakness/numbness, bladder/bowel change or cardiopulmonary compromise. Epidural/facet steroid injections are specialist, short-term options for radicular/facet pain, not curve treatment; avoid long-term opioids for chronic back pain. Treat osteoporosis if present by its own guideline."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, heart failure, hypertension, asthma sensitivity and anticoagulant interaction. Escalate urgently for saddle anaesthesia, bladder/bowel dysfunction, bilateral leg weakness, fever with back pain or unexplained weight loss.",
+    "source": "NHS adult scoliosis treatment guidance and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cushing or adrenal disease",
+    "title": "Cushing / adrenal disease with anxiety — lower cortisol and treat cause; avoid sedative masking",
+    "lines": [
+      "Scope: anxiety, insomnia, low mood or psychosis driven by endogenous Cushing syndrome or other adrenal disease, under endocrinology/psychiatry. Definitive treatment is removal/control of the cortisol source; psychiatric symptoms often improve as cortisol normalises but may lag, and severe agitation, psychosis or suicide risk needs urgent psychiatric care.",
+      "Cortisol-lowering therapy while awaiting/after surgery or if inoperable, specialist-only: e.g. metyrapone 250 mg orally two to three times daily initially, titrated in divided doses (usual total 500 mg to 6 g/day) to cortisol and clinical response.",
+      "Alternatives: ketoconazole 200 mg orally twice daily, titrated to a maximum of 1,200 mg/day in divided doses; or osilodrostat 2 mg orally twice daily, titrated no more often than every 2 weeks to a maximum of 30 mg twice daily. Choice depends on severity, liver function, QT, potassium, sex-steroid effects and interactions.",
+      "For persistent anxiety/depression after cortisol control, use standard psychological therapy and, if drug treatment is indicated, an SSRI chosen with endocrinology/psychiatry, e.g. sertraline 50 mg orally once daily titrated to response (maximum 200 mg daily), recognising hyponatraemia, bleeding and interaction risks. Avoid routine benzodiazepines/antipsychotics for cortisol-driven symptoms unless severe agitation/psychosis requires specialist short-term use. Correct potassium, glucose, BP, infection and VTE risk in parallel."
+    ],
+    "safety": "Metyrapone/osilodrostat: adrenal insufficiency from oversuppression, hypokalaemia, hypertension, hirsutism/acne and QT prolongation (osilodrostat). Ketoconazole: hepatotoxicity, QT prolongation, hypogonadism and potent CYP interactions. Do not delay cortisol control while only sedating symptoms; new confusion, fever, severe weakness or vomiting may signal infection or adrenal crisis after treatment starts.",
+    "source": "Cushing syndrome medical-treatment reviews and BNF sertraline/metyrapone/ketoconazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cushing or steroid effect",
+    "title": "Steroid-effect Cushingoid features / facial swelling — reduce steroid safely, never stop abruptly",
+    "lines": [
+      "Scope: Cushingoid features including facial swelling from exogenous glucocorticoids (oral, injected, high-dose inhaled/topical or interacting drugs raising steroid levels), after excluding endogenous Cushing syndrome, nephrotic syndrome, hypothyroidism, allergy/angioedema and superior vena cava obstruction where the picture fits. There is no antidote drug; treatment is lowest effective steroid dose for the shortest time, with a steroid-sparing plan from the prescribing specialist.",
+      "If glucocorticoids have been used for under 3-4 weeks, they can usually be stopped without taper if the underlying disease allows. If used longer or at supraphysiological dose, taper relatively quickly to a physiological dose (prednisolone about 4-6 mg orally once daily equivalent), then taper slowly with monitoring for disease flare, withdrawal symptoms and adrenal insufficiency.",
+      "During taper/illness, provide steroid emergency card/sick-day rules as locally advised; suspected adrenal crisis (vomiting, abdominal pain, hypotension, collapse) needs hydrocortisone 100 mg IV/IM immediately and emergency care, followed by hospital regimen.",
+      "Alternatives/supportive: treat hypertension, hyperglycaemia, weight gain, mood/sleep disturbance and bone loss by their own guidance; assess fracture risk and give bone protection where indicated. Review interacting drugs (e.g. ritonavir/cobicistat, azole antifungals) that raise inhaled/topical steroid exposure, and switch route/formulation where possible. Facial swelling usually recedes over weeks-months after dose reduction."
+    ],
+    "safety": "Stopping long-term steroids abruptly risks adrenal crisis and disease flare. Taper symptoms (fatigue, myalgia, low mood) overlap with adrenal insufficiency — seek endocrine advice if severe, hypotensive or vomiting. Long-term steroids increase infection, diabetes, hypertension, cataract, glaucoma and osteoporosis risk.",
+    "source": "ESE/Endocrine Society glucocorticoid-induced adrenal insufficiency guideline 2024 and BNF corticosteroid dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Cystocele / anterior vaginal prolapse",
+    "title": "Cystocele / anterior prolapse — pelvic floor training and pessary; vaginal oestrogen only as adjunct",
+    "lines": [
+      "Scope: symptomatic anterior vaginal wall prolapse (cystocele), assessed for urinary retention/incomplete emptying, recurrent UTI, ulceration/bleeding and other compartments. No systemic drug corrects prolapse; supervised pelvic floor muscle training for at least 16 weeks, weight/constipation/lifting advice and a vaginal pessary are the main non-surgical treatments.",
+      "If postmenopausal with vaginal atrophy or pessary discomfort, vaginal oestrogen as an adjunct, e.g. estradiol 10 micrograms vaginal tablet once daily for 2 weeks, then twice weekly, long-term while benefit continues and reviewed periodically; estriol cream regimens are an alternative.",
+      "Treat constipation if straining contributes, e.g. macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water titrated to soft stool. Treat UTI only if symptomatic/confirmed, by local antimicrobial guidance.",
+      "Alternatives/escalation: pessary fitting/change at least every 6 months with vaginal inspection, or urogynaecology surgery (anterior repair and related procedures) if symptoms persist, prolapse is severe, ulceration/retention occurs or the woman prefers definitive treatment. Delay elective surgery if further pregnancy is planned where possible."
+    ],
+    "safety": "Vaginal oestrogen has low systemic absorption but seek advice with unexplained vaginal bleeding, oestrogen-dependent cancer history or prior VTE; report bleeding, pain, discharge or pessary expulsion/retention. Neglected pessaries can cause ulceration, fistula and infection — do not leave without review.",
+    "source": "NICE NG123 urinary incontinence and pelvic organ prolapse in women and BNF vaginal estradiol/macrogol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "de Quervain thyroiditis",
+    "title": "de Quervain thyroiditis — NSAID first, prednisolone if severe, beta-blocker for thyrotoxic symptoms",
+    "lines": [
+      "Scope: subacute (de Quervain) granulomatous thyroiditis with painful tender thyroid, fever and transient thyrotoxicosis from release of stored hormone, after excluding bacterial thyroiditis, Graves disease and other neck pathology. It is usually self-limiting over weeks-months, sometimes followed by transient hypothyroidism; antithyroid drugs such as carbimazole do not work and should not be used.",
+      "Mild-moderate pain: ibuprofen 400 mg orally three times daily with food (higher divided doses up to 600 mg three times daily are used in some regimens if safe) for 1-2 weeks, then taper/stop as pain settles; naproxen 500 mg orally twice daily with food is an alternative. Add PPI gastroprotection if GI risk.",
+      "Severe pain, high fever or inadequate NSAID response after a few days: prednisolone 20-40 mg orally once daily in the morning for about 1-2 weeks, then taper by 5-10 mg every 5-7 days over a total of about 4-8 weeks according to pain/ESR; increase again briefly if relapse occurs during taper, on endocrine advice.",
+      "For palpitations/tremor in the thyrotoxic phase: propranolol 20-40 mg orally every 6-8 hours short-term, tapered/stopped as symptoms settle, or atenolol 25-50 mg orally once daily if preferred. Monitor thyroid function through recovery; levothyroxine only if hypothyroid phase is symptomatic, prolonged or permanent, dosed by thyroid function and usually reviewed for later withdrawal."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions. Prednisolone: hyperglycaemia, hypertension, mood/sleep disturbance, infection masking and bone effects — taper rather than stopping abruptly after prolonged use. Beta-blockers: avoid/caution in asthma, bradycardia, heart block and decompensated heart failure; do not stop abruptly after prolonged use.",
+    "source": "American Thyroid Association hyperthyroidism guidance on subacute thyroiditis, subacute thyroiditis treatment reviews and BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

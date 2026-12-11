@@ -1,0 +1,209 @@
+[
+  {
+    "name": "Drug-induced diarrhoea",
+    "title": "Drug-induced diarrhoea — stop or switch the culprit, rehydrate, treat C. difficile if present",
+    "lines": [
+      "Scope: diarrhoea temporally related to a drug (e.g. metformin, antibiotics, magnesium-containing antacids, SSRIs, PPIs, NSAIDs, chemotherapy or laxative misuse), after assessing dehydration, blood/fever, severe pain and other causes. Stop, reduce, retime or substitute the culprit where safe with the prescriber; metformin diarrhoea may settle with slower titration, taking with food or modified-release formulation.",
+      "Oral rehydration salts 1 sachet dissolved in 200 mL water orally after each loose stool (200-400 mL per loose stool in adults), plus usual fluids/food as tolerated, until diarrhoea settles; IV fluids if severe dehydration, vomiting or shock.",
+      "If stools are watery without blood, fever or colitis and symptom control is needed: loperamide 4 mg orally initially, then 2 mg after each loose stool for up to 5 days, usual 6-8 mg daily, maximum 16 mg daily.",
+      "Alternatives/escalation: if diarrhoea follows antibiotics, test for Clostridioides difficile and do not use loperamide; confirmed first-episode C. difficile is treated per NICE NG199, e.g. vancomycin 125 mg orally four times daily for 10 days, with severity assessment and infection-control advice. Persistent diarrhoea after culprit withdrawal needs investigation for infection, IBD, coeliac disease, bile-acid diarrhoea and malignancy."
+    ],
+    "safety": "Avoid loperamide with bloody stool, high fever, suspected C. difficile/colitis, obstruction or ileus; excess doses can cause serious cardiac arrhythmia. Check electrolytes/renal function and review diuretics, ACE inhibitors/ARBs and metformin during dehydration/AKI risk; do not stop essential chemotherapy or other critical therapy without specialist advice.",
+    "source": "NICE CKS diarrhoea principles, NICE NG199 C. difficile and BNF/NHS formulary loperamide and oral rehydration dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-induced gynaecomastia / discharge",
+    "title": "Drug-induced gynaecomastia or nipple discharge — withdraw the culprit; tamoxifen only specialist, early and painful",
+    "lines": [
+      "Scope: benign male breast enlargement/tenderness or nipple discharge/galactorrhoea related to drugs such as spironolactone, finasteride/dutasteride, anti-androgens, cimetidine, anabolic steroids, antiretrovirals or prolactin-raising antipsychotics. Exclude breast cancer (hard/irregular unilateral lump, bloody discharge, skin/nipple change, nodes), hypogonadism, thyrotoxicosis, liver/renal disease, testicular tumour and hyperprolactinaemia as appropriate.",
+      "Stop, reduce or substitute the culprit where safe in agreement with the prescriber (e.g. alternative antihypertensive/diuretic or antipsychotic switch only with psychiatry); enlargement often regresses over weeks to months, but long-standing fibrotic tissue may persist. Weight loss if overweight and reassurance/supportive clothing help.",
+      "For pain: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a short period.",
+      "Alternatives/escalation: for early (ideally under 6-12 months), painful or distressing gynaecomastia persisting after culprit withdrawal, a specialist may trial off-label tamoxifen 10 mg orally twice daily or 20 mg once daily for 3-6 months. Galactorrhoea with confirmed hyperprolactinaemia needs endocrine-directed treatment of the cause/dopamine agonist, not tamoxifen. Refer breast/endocrine/urology for red flags, persistent discharge, hypogonadism or consideration of surgery."
+    ],
+    "safety": "Tamoxifen is unlicensed for gynaecomastia: venous thromboembolism, ocular effects and warfarin interaction (monitor INR); avoid with prior VTE unless specialist advises. Do not stop antipsychotics, prostate-cancer therapy or cardiovascular drugs abruptly without a prescriber plan.",
+    "source": "NHS gynaecomastia guidance and tamoxifen gynaecomastia trial/review dosing (10 mg twice daily; 10-20 mg daily for 3-6 months), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-induced hair growth",
+    "title": "Drug-induced excess hair growth — remove the culprit, cosmetic measures, eflornithine or combined pill for hirsutism",
+    "lines": [
+      "Scope: excess hair growth from drugs such as minoxidil, ciclosporin, phenytoin, corticosteroids, danazol/anabolic steroids or androgenic progestogens, distinguishing generalised hypertrichosis from androgen-pattern hirsutism in women. Exclude PCOS, thyroid disease, hyperprolactinaemia, Cushing syndrome and androgen-secreting tumour if features suggest them, especially rapid virilisation.",
+      "Stop, reduce or substitute the culprit where safe with the prescriber/specialist (e.g. alternative immunosuppressant or antiepileptic); hair growth usually improves slowly over 6-12 months. Shaving, waxing, depilatories, laser/photoepilation or electrolysis are first-line cosmetic measures and can be combined with drug treatment.",
+      "For facial hirsutism in adult women when cosmetic measures are insufficient: eflornithine 11.5% cream applied thinly to affected face/under-chin areas twice daily; improvement may take 8 weeks, stop if no benefit after 4 months, and continue hair removal as effect reverses after stopping.",
+      "Alternative for premenopausal women with hirsutism and no contraindication: a combined oral contraceptive, e.g. ethinylestradiol 30 micrograms/levonorgestrel 150 micrograms 1 tablet orally once daily for 21 days followed by a 7-day hormone-free interval (or a tailored regimen on prescriber advice), judged over 6-12 months. Specialist anti-androgens are off-label for hirsutism and need contraception and monitoring."
+    ],
+    "safety": "Eflornithine: burning, stinging, acne and folliculitis; avoid broken skin and use in pregnancy unless specialist advises. Combined oral contraceptives: assess VTE, migraine with aura, hypertension, smoking/age and breast-cancer risks and interacting enzyme inducers. Do not stop ciclosporin, steroids or antiepileptics abruptly.",
+    "source": "NICE CKS hirsutism and NHS formulary eflornithine 11.5% twice-daily and combined oral contraceptive dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Drug-induced hyperglycaemia",
+    "title": "Drug-induced hyperglycaemia — review the culprit; gliclazide for steroid effect, metformin for persistent type 2 pattern",
+    "lines": [
+      "Scope: raised glucose/diabetes precipitated by glucocorticoids, atypical antipsychotics (especially olanzapine/clozapine), thiazides, beta-blockers, antiretrovirals, immunosuppressants or other drugs. Confirm with glucose/HbA1c, assess ketosis, dehydration and infection, and reduce, switch or stop the culprit only where safe (never stop steroids abruptly after prolonged use or antipsychotics without psychiatry). Monitor glucose during culprit dose changes.",
+      "For steroid-induced hyperglycaemia with once-daily morning steroid and glucose persistently above target: gliclazide 40 mg orally once daily with breakfast, increased by 40 mg every 48 hours according to capillary glucose to a maximum morning dose of 240 mg daily; if needed add an evening dose up to 80 mg (total maximum 320 mg daily), reducing as steroid dose falls.",
+      "For persistent hyperglycaemia/type 2 diabetes pattern, including antipsychotic-associated metabolic risk where metformin is chosen: metformin 500 mg orally once daily with the evening meal, increased by 500 mg every 10-15 days as tolerated to a usual 1-2 g daily in divided doses (maximum 1 g daily if eGFR 30-44 mL/min; avoid if eGFR under 30).",
+      "Alternatives/escalation: insulin (often morning intermediate-acting insulin for morning steroids, or basal-bolus) if glucose remains high, steroids are high-dose/long-term, there is ketosis, illness or type 1 diabetes — diabetes-team directed. Treat weight, lipids and blood pressure and recheck HbA1c after the culprit is stopped, as diabetes may persist."
+    ],
+    "safety": "Gliclazide can cause hypoglycaemia, especially as steroid dose falls, meals are missed or renal function worsens — counsel driving/sick-day rules. Metformin: GI upset, vitamin B12 deficiency and lactic acidosis risk in AKI, hypoxia, sepsis or contrast procedures; withhold during acute dehydrating illness per sick-day guidance.",
+    "source": "JBDS-IP steroid-induced hyperglycaemia guidance (gliclazide titration) and NHS/BNF metformin dosing and renal limits, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-induced parkinsonism",
+    "title": "Drug-induced parkinsonism — reduce or switch the dopamine blocker; procyclidine if it must continue",
+    "lines": [
+      "Scope: symmetrical bradykinesia, rigidity, tremor and shuffling gait after dopamine-receptor blockers such as antipsychotics, metoclopramide or prochlorperazine, usually over days to weeks. Exclude Parkinson disease, and treat rigidity with fever/confusion/autonomic instability as possible neuroleptic malignant syndrome — an emergency.",
+      "First reduce the dose or switch to a lower extrapyramidal-risk alternative in partnership with psychiatry/prescriber, and stop non-essential metoclopramide/prochlorperazine. Symptoms usually improve over weeks to months after withdrawal; persistence suggests underlying Parkinson disease and needs neurology referral.",
+      "If the culprit must continue and symptoms are troublesome: procyclidine 2.5 mg orally three times daily, increased in steps of 2.5 mg daily as required to a usual maintenance of 10-30 mg daily in 2-3 divided doses, using the lowest effective dose (lower end in older people) and reviewing/trying withdrawal after 3-4 months.",
+      "Alternatives/escalation: amantadine or other agents are specialist options. Do not start long-term levodopa for purely drug-induced parkinsonism, and antimuscarinics do not help tardive dyskinesia and may worsen it."
+    ],
+    "safety": "Procyclidine causes dry mouth, constipation, urinary retention, blurred vision, tachycardia, confusion and misuse potential; avoid abrupt withdrawal after regular use. Do not stop antipsychotics abruptly without psychiatric plan because of relapse/withdrawal risks.",
+    "source": "BNF procyclidine drug-induced extrapyramidal symptoms dosing and drug-induced parkinsonism reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-induced vasoconstriction",
+    "title": "Drug-induced vasoconstriction/Raynaud — remove the trigger, warm the digits, nifedipine if attacks persist",
+    "lines": [
+      "Scope: episodic white/blue painful fingers or toes (Raynaud-type vasospasm) or other peripheral vasoconstriction related to beta-blockers (including timolol eye drops), stimulants, decongestants (pseudoephedrine/phenylephrine), ergots/triptans, clonidine, nicotine/cocaine or chemotherapy. A persistently pale/blue, cold, painful digit, ulcer or gangrene is urgent vascular assessment, not routine Raynaud treatment.",
+      "Stop, reduce or substitute the culprit where safe with the prescriber (do not stop beta-blockers abruptly in ischaemic heart disease), stop smoking/nicotine, keep whole body and extremities warm, avoid cold/sudden temperature change and rewarm attacks in lukewarm — never scalding — water.",
+      "If attacks remain frequent/severe despite trigger removal: nifedipine immediate-release 5 mg orally three times daily initially, adjusted according to response up to 20 mg three times daily, using the lowest effective dose; modified-release preparations are commonly used in practice and must be prescribed by brand/formulation per local formulary.",
+      "Alternatives/escalation: specialist options for refractory attacks or digital ulcers include PDE5 inhibitors, topical nitrate, losartan/fluoxetine in selected patients or IV iloprost for severe digital ischaemia. Screen for connective-tissue disease if late onset, asymmetry, ulcers, abnormal nailfold capillaries or systemic features."
+    ],
+    "safety": "Nifedipine causes headache, flushing, dizziness, ankle oedema and hypotension; caution with other antihypertensives and in severe aortic stenosis/unstable angina, and avoid grapefruit juice. Ergot/stimulant vasoconstriction with chest pain, neurological symptoms or threatened digit needs emergency care.",
+    "source": "BNF nifedipine Raynaud syndrome dosing and drug-induced Raynaud reviews/EULAR-aligned vasodilator sequence, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-related loss",
+    "exclude": "No drug reverses established ototoxic hearing loss from aminoglycosides, platinum chemotherapy or similar agents; management is urgent culprit review with the treating team, audiology monitoring, hearing rehabilitation/aids and prevention of further exposure."
+  },
+  {
+    "name": "Drug, alcohol or sedative effect",
+    "title": "Double vision from drugs/alcohol/sedatives — stop the culprit and exclude Wernicke and neurological causes",
+    "lines": [
+      "Scope: transient diplopia/blurred vision with intoxication or sedative/antiepileptic/antidepressant and other drug effects, after excluding stroke, cranial-nerve palsy, myasthenia, thyroid eye disease, raised intracranial pressure and head injury. Persistent, vertical, painful or pupil-involving diplopia, ptosis, weakness, speech change or severe headache needs urgent neuro-ophthalmology assessment; advise not to drive.",
+      "Stop, reduce or substitute the culprit drug where safe, avoid alcohol and other sedatives, and allow time for clearance; there is no routine antidote or eye drug for sedative/alcohol diplopia. Review dose, interactions, renal/hepatic impairment and misuse/dependence, with supervised withdrawal where needed rather than abrupt cessation.",
+      "If harmful/dependent alcohol use or malnutrition puts the person at risk of Wernicke encephalopathy: thiamine 200-300 mg orally daily in divided doses (e.g. 100 mg three times daily) before/during withdrawal and while nutritional risk persists, per NICE alcohol guidance.",
+      "Escalation: diplopia/ophthalmoplegia with confusion, ataxia, memory disturbance or malnutrition is suspected Wernicke encephalopathy — give thiamine 500 mg IV three times daily for 3 days (or local high-potency parenteral B-vitamin equivalent) without delay and before glucose where possible, then reassess and step down to oral thiamine."
+    ],
+    "safety": "Do not stop benzodiazepines, barbiturates, antiepileptics or heavy alcohol use abruptly because of withdrawal seizures/delirium. Parenteral thiamine/B-vitamin preparations carry a rare anaphylaxis risk and need resuscitation facilities; oral thiamine must not delay IV treatment when Wernicke is suspected.",
+    "source": "NICE CG100 alcohol-use disorders thiamine principles and NHS formulary thiamine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Dry mouth: Sjogren's, drugs, radiotherapy",
+    "title": "Dry mouth from Sjogren, drugs or radiotherapy — saliva substitutes, dental protection and pilocarpine for gland hypofunction",
+    "lines": [
+      "Scope: xerostomia from Sjogren syndrome, antimuscarinic/opioid/antidepressant and other drying drugs, or head-and-neck radiotherapy, after assessing dental decay, candidiasis, salivary swelling, diabetes and dehydration. Reduce/substitute drying drugs where safe, sip water, use sugar-free gum/lozenges if safe to chew/swallow, humidify air and maintain meticulous oral hygiene with regular dentist review and fluoride toothpaste as advised by dentist.",
+      "Saliva substitutes (spray, gel, lozenges or mouthwash) applied to the mouth as needed, especially before meals, speaking and at bedtime, chosen by patient preference and continued long term while dryness persists; treat oral candidiasis by its own guidance if present.",
+      "For Sjogren dry mouth/dry eyes with residual gland function: pilocarpine 5 mg orally four times daily with meals and at bedtime, increased only on specialist advice to a maximum of 30 mg daily in divided doses; stop if no improvement after 2-3 months.",
+      "Alternative indication: for severe xerostomia after head-and-neck irradiation, pilocarpine 5 mg orally three times daily with/after meals initially, up to a maximum of 30 mg daily in divided doses if tolerated and needed; stop if no improvement after 2-3 months. Rheumatology/ENT/dental referral for systemic Sjogren features, recurrent sialadenitis or dental complications."
+    ],
+    "safety": "Pilocarpine causes sweating, flushing, nausea, diarrhoea, urinary frequency, blurred vision/miosis and bronchospasm; avoid/caution in uncontrolled asthma, narrow-angle glaucoma/acute iritis, significant cardiorenal disease and with beta-blockers or other parasympathomimetics. Sugar-containing sweets/drinks worsen caries risk.",
+    "source": "BNF treatment of dry mouth principles and pilocarpine product dosing for Sjogren and post-irradiation xerostomia, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Duct ectasia",
+    "title": "Mammary duct ectasia — reassurance and analgesia; antibiotics only for periductal mastitis, surgery for recurrence",
+    "lines": [
+      "Scope: dilated subareolar ducts in (usually peri/postmenopausal) women causing green/brown/black nipple discharge, nipple retraction or a tender subareolar lump, after breast assessment to exclude cancer, especially bloody/unilateral spontaneous discharge, discrete lump, skin change or nodes. Uncomplicated duct ectasia needs no antibiotic or hormone treatment; advise not to repeatedly squeeze the nipple, supportive bra and warm compresses.",
+      "For pain: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a few days; add ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe.",
+      "If periductal mastitis/infection develops (painful red subareolar swelling, fever or abscess): flucloxacillin 500 mg orally four times daily for 7-10 days, adding metronidazole 400 mg orally three times daily for anaerobic cover especially in smokers or recurrent/non-lactational infection, adjusted by culture/local antimicrobial policy; abscess needs drainage.",
+      "Alternatives/escalation: penicillin allergy or MRSA risk needs microbiology/breast-team advice (e.g. clarithromycin-based regimen per local policy). Recurrent discharge, fistula, abscess or diagnostic uncertainty needs breast referral for imaging/biopsy and possible duct excision; smoking cessation reduces periductal mastitis recurrence."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions. Flucloxacillin can cause cholestatic jaundice and interacts with warfarin; metronidazole causes nausea/neuropathy with prolonged use and alcohol intolerance. Antibiotics must not delay cancer assessment when red flags are present.",
+    "source": "NHS breast/mastitis antimicrobial guidance (flucloxacillin 500 mg four times daily, metronidazole 400 mg three times daily for anaerobic cover) and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Dupuytren contracture",
+    "exclude": "No routinely available oral or topical drug straightens Dupuytren contracture in UK practice (collagenase is not routinely available); management is observation/hand therapy for mild disease and hand-surgery referral for needle fasciotomy or fasciectomy when contracture impairs function."
+  },
+  {
+    "name": "Dystonia (focal / segmental / generalised)",
+    "title": "Dystonia — botulinum toxin for focal disease, oral agents for generalised, procyclidine for acute drug-induced dystonia",
+    "lines": [
+      "Scope: focal, segmental or generalised dystonia after neurology assessment of cause (primary/genetic, Wilson disease, structural, drug-induced/tardive and dopa-responsive dystonia), distribution, triggers and disability. Physiotherapy, occupational/speech therapy, sensory tricks and treating the cause are adjuncts; acute sustained spasm with airway/swallowing compromise is an emergency.",
+      "Focal/segmental dystonia (e.g. cervical dystonia, blepharospasm, writer's cramp): botulinum toxin type A injections into selected muscles by a specialist, repeated about every 3 months according to response; products and units are not interchangeable, so dose is product- and muscle-specific and must not be converted between brands.",
+      "Generalised dystonia: a levodopa trial is used to exclude dopa-responsive dystonia, e.g. co-careldopa 25/100 mg orally three times daily initially under neurology, increased gradually according to response. If inadequate after an adequate trial, trihexyphenidyl 1-2 mg orally daily initially, increased slowly to a maximum of 15 mg daily in 3-4 divided doses as tolerated, is a main oral option.",
+      "Alternatives/escalation: baclofen 5 mg orally three times daily initially, increased by 5 mg per dose every 3 days according to response to a maximum of 80 mg daily in divided doses, or clonazepam 0.5 mg orally daily initially increased cautiously to a maximum of 4 mg daily, specialist-directed. Acute drug-induced dystonia: stop the culprit and give procyclidine 5-10 mg IM or IV once, usually effective within 5-30 minutes, with observation and oral follow-on only if advised. Refractory generalised/cervical dystonia may need intrathecal baclofen or deep brain stimulation assessment."
+    ],
+    "safety": "Botulinum toxin can cause local weakness, dysphagia/aspiration (especially neck injections), dry mouth and spread-of-toxin effects; seek urgent help for breathing/swallowing difficulty. Trihexyphenidyl: confusion, dry mouth, constipation, retention and blurred vision. Baclofen/clonazepam: sedation, falls, dependence and withdrawal seizures/hyperthermia if stopped abruptly — taper.",
+    "source": "BMJ Best Practice dystonias treatment algorithm and BNF procyclidine acute dystonia dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ear haematoma",
+    "title": "Auricular haematoma — prompt drainage and bolster, analgesia and anti-pseudomonal prophylaxis per ENT/local policy",
+    "lines": [
+      "Scope: fluctuant subperichondrial blood collection of the pinna after blunt/shearing trauma, ideally assessed the same day. Definitive treatment is evacuation (needle aspiration for small early collections or incision and drainage for larger/organised/recurrent haematoma) under auricular block, followed by a bolster/pressure dressing to obliterate dead space and recheck in 24-48 hours; delay risks cartilage necrosis, perichondritis and cauliflower ear.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe and bleeding risk allows.",
+      "Antibiotic prophylaxis after drainage is commonly recommended for 7-10 days with Pseudomonas and Staphylococcus aureus cover in adults, e.g. ciprofloxacin 500 mg orally twice daily for 7 days, only where ENT/local antimicrobial policy advises and fluoroquinolone risks are acceptable; check tetanus status.",
+      "Alternatives/escalation: co-amoxiclav-based cover may be used where Pseudomonas risk is low or fluoroquinolones are unsuitable, per microbiology/ENT. Spreading erythema sparing the lobule, increasing pain/fever or pus suggests perichondritis/abscess and needs urgent ENT, drainage and IV anti-pseudomonal therapy. Avoid contact sports for at least 2 weeks and use protective headgear on return."
+    ],
+    "safety": "Ciprofloxacin/fluoroquinolones carry MHRA warnings for tendon rupture, peripheral neuropathy, CNS effects, QT prolongation and aortic aneurysm/dissection; avoid in pregnancy and use caution in older people, renal impairment, epilepsy, myasthenia and with corticosteroids or QT-prolonging drugs. NSAIDs: GI/renal/asthma cautions.",
+    "source": "Auricular haematoma emergency-management reviews (drainage, bolster, 7-10 days anti-pseudomonal cover; ciprofloxacin 500 mg twice daily) and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Early menopause (40-45)",
+    "title": "Early menopause at 40-45 — offer HRT for symptoms and bone/cardiovascular protection at least to about 51",
+    "lines": [
+      "Scope: menopause occurring at age 40-45 (early menopause), after confirming the diagnosis and excluding pregnancy, thyroid disease, hyperprolactinaemia and other causes of amenorrhoea where relevant. Offer HRT after discussing benefits/risks unless contraindicated, for vasomotor/urogenital symptoms, mood/sleep disturbance linked to flushes, and bone and cardiovascular protection; continue at least until the average age of natural menopause (about 51), then review individually with no arbitrary stop date.",
+      "Transdermal estradiol is preferred if VTE, stroke, migraine or cardiovascular risk is a concern: estradiol patch 50 micrograms/24 hours applied twice weekly initially, adjusted between 25-100 micrograms/24 hours according to symptoms; oral estradiol 1-2 mg once daily is an alternative if transdermal treatment is unsuitable/not preferred.",
+      "If uterus present, add endometrial protection: micronised progesterone 200 mg orally at night for 12-14 nights per 28-day cycle if perimenopausal/still bleeding (sequential), or 100 mg orally at night continuously if postmenopausal and a continuous regimen is appropriate; a levonorgestrel 52 mg intrauterine system is an alternative progestogen (and contraception). No progestogen is needed after hysterectomy. HRT itself is not contraceptive.",
+      "For genitourinary symptoms add vaginal estradiol 10 micrograms pessary vaginally once daily for 2 weeks, then twice weekly long term, alongside moisturisers/lubricants. Alternatives/escalation: if HRT is contraindicated or declined, specialist non-hormonal options and bone-health assessment (calcium/vitamin D, weight-bearing exercise, DXA where indicated) are needed; review at 3 months then at least annually and investigate unscheduled bleeding."
+    ],
+    "safety": "Assess personal/family VTE, stroke, breast/endometrial cancer, liver disease, migraine and unexplained bleeding before HRT; transdermal estradiol has lower VTE risk than oral. Micronised progesterone can cause sedation/dizziness — take at night. Seek advice for leg swelling/chest pain, jaundice, severe headache/visual change or persistent unscheduled bleeding.",
+    "source": "NICE NG23 menopause principles and NHS HRT formulary estradiol patch/oral and micronised progesterone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Endometriosis / pelvic disease",
+    "title": "Endometriosis/pelvic disease — NSAID plus hormonal suppression if pregnancy not sought; refer for bowel/red-flag disease",
+    "lines": [
+      "Scope: suspected/confirmed endometriosis or related pelvic disease causing pelvic pain, dysmenorrhoea, dyspareunia or bowel symptoms such as diarrhoea, after excluding pregnancy, infection, IBD, IBS, coeliac disease and malignancy as appropriate. Hormonal treatment suppresses pain but does not improve fertility and should not be used when trying to conceive; deep bowel/bladder disease, infertility, endometrioma or red flags need gynaecology referral.",
+      "For pain: ibuprofen 400 mg orally three times daily with food during painful episodes for the shortest effective course if NSAIDs are safe, with paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g in 24 hours) as an alternative/addition; review if analgesia is inadequate rather than escalating opioids.",
+      "First-line hormonal options if pregnancy is not sought: combined oral contraceptive, e.g. ethinylestradiol 30 micrograms/levonorgestrel 150 micrograms 1 tablet orally once daily, cyclically or continuously/extended-cycle on prescriber advice to reduce bleeds, judged over 3-6 months; or dienogest 2 mg orally once daily continuously at the same time each day for long-term symptom control.",
+      "Alternatives/escalation: levonorgestrel 52 mg intrauterine system, progestogen-only pill/implant/injectable, or norethisterone/medroxyprogesterone regimens per formulary; GnRH analogues/antagonists with add-back therapy are specialist options for persistent moderate-severe symptoms after first-line treatment. Surgery is considered for endometrioma, deep disease, infertility assessment or failure of medical therapy."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions and avoid in pregnancy unless specialist advises. Combined hormonal contraception: assess VTE, migraine with aura, hypertension, smoking/age and breast-cancer risk. Dienogest/progestogens commonly cause irregular bleeding, headache, mood change and breast tenderness; GnRH treatments can reduce bone density without add-back. Rectal bleeding, obstruction symptoms, weight loss or a pelvic mass need urgent investigation, not empirical hormones alone.",
+    "source": "NICE NG73 endometriosis (updated 2024) and NHS formulary dienogest 2 mg daily / combined oral contraceptive dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  }
+]

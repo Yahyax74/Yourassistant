@@ -1,0 +1,214 @@
+[
+  {
+    "name": "HIV (acute or advanced)",
+    "title": "HIV, acute or advanced — start lifelong ART promptly, screen for opportunistic infection",
+    "lines": [
+      "Scope: adult with newly diagnosed acute HIV or advanced HIV disease presenting e.g. with drenching night sweats; confirm diagnosis, CD4, viral load, resistance, hepatitis B/C, TB and opportunistic infections, and refer urgently to HIV services. Do not delay ART while awaiting all results unless a specific opportunistic infection requires deferred timing on specialist advice.",
+      "Bictegravir/emtricitabine/tenofovir alafenamide 50/200/25 mg orally once daily as a single tablet, lifelong, if eligible after resistance, hepatitis B, renal and interaction checks.",
+      "Alternative: dolutegravir 50 mg orally once daily plus emtricitabine/tenofovir disoproxil 200/300 mg orally once daily (renal/bone suitability permitting); dolutegravir/lamivudine 50/300 mg once daily only in selected adults after excluding hepatitis B and resistance. Specialist chooses regimen.",
+      "Co-trimoxazole 960 mg orally once daily for Pneumocystis prophylaxis when CD4 is below 200 cells/microL (WHO also uses below 350 or stage 3/4 in high-burden settings), continued until immune recovery on ART per specialist/local policy. Treat any identified opportunistic infection specifically."
+    ],
+    "safety": "Check interactions (cations/antacids with integrase inhibitors, rifampicin may require dolutegravir twice daily), renal function, pregnancy plans and adherence support. Tenofovir/emtricitabine also treat hepatitis B — stopping can flare hepatitis. Co-trimoxazole: rash, cytopenia, hyperkalaemia, renal injury and sulfonamide allergy.",
+    "source": "WHO consolidated HIV guidelines; BHIVA/EACS ART principles; BNF antiretroviral and co-trimoxazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "HIV (acute seroconversion or chronic)",
+    "title": "HIV seroconversion or chronic HIV — early lifelong ART",
+    "lines": [
+      "Scope: adult with acute seroconversion illness or chronic HIV, e.g. swollen glands; confirm with HIV antigen/antibody and viral load (antibody may be evolving in seroconversion), baseline CD4/resistance/hepatitis screen, partner notification and urgent HIV referral. Offer ART to all regardless of CD4, rapidly once ready.",
+      "Bictegravir/emtricitabine/tenofovir alafenamide 50/200/25 mg orally once daily as a single tablet, lifelong, if eligible after resistance, hepatitis B, renal and interaction checks.",
+      "Alternative: dolutegravir 50 mg orally once daily plus emtricitabine/tenofovir disoproxil 200/300 mg orally once daily (renal/bone suitability permitting); dolutegravir/lamivudine 50/300 mg once daily only in selected adults after excluding hepatitis B and resistance. Specialist chooses regimen.",
+      "Symptomatic seroconversion: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours from all sources, for a few days; no antibiotic or steroid is routinely indicated."
+    ],
+    "safety": "Acute HIV is highly infectious — counsel on transmission until viral suppression is sustained. Check interactions, renal function and hepatitis B before tenofovir-based or two-drug regimens; do not stop hepatitis B-active ART abruptly.",
+    "source": "WHO consolidated HIV guidelines; BHIVA/EACS ART principles; BNF antiretroviral/paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "HIV encephalopathy",
+    "title": "HIV encephalopathy — optimise suppressive ART and exclude other CNS causes",
+    "lines": [
+      "Scope: adult with HIV-associated neurocognitive disorder/encephalopathy after excluding CNS opportunistic infection, neurosyphilis, stroke, depression, substances and metabolic causes with imaging/CSF as indicated; urgent HIV/neurology input. There is no separate curative drug — sustained viral suppression is treatment.",
+      "Bictegravir/emtricitabine/tenofovir alafenamide 50/200/25 mg orally once daily as a single tablet, lifelong, if eligible after resistance, hepatitis B, renal and interaction checks.",
+      "Alternative: dolutegravir 50 mg orally once daily plus emtricitabine/tenofovir disoproxil 200/300 mg orally once daily (renal/bone suitability permitting); dolutegravir/lamivudine 50/300 mg once daily only in selected adults after excluding hepatitis B and resistance. Specialist chooses regimen.",
+      "Review adherence, resistance and CNS penetration with specialists if viraemia persists; treat depression, sleep, vascular risk and rehabilitate cognition. Avoid sedatives/anticholinergics where possible; no routine steroid, stimulant or cognitive enhancer is recommended."
+    ],
+    "safety": "New focal deficit, seizures, fever or rapid decline is not assumed to be HIV encephalopathy — investigate urgently. Check ART interactions and renal function; abrupt stopping risks viral rebound and hepatitis B flare if co-infected.",
+    "source": "WHO consolidated HIV guidelines; BHIVA/EACS ART and neurocognitive principles; BNF antiretroviral dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "HIV or hepatitis",
+    "title": "Itching with HIV or hepatitis — treat cause; colestyramine if cholestatic",
+    "lines": [
+      "Scope: adult with itching where HIV or hepatitis/liver disease is suspected; test HIV, hepatitis B/C, liver enzymes/bilirubin and review drugs, scabies, eczema and cholestasis. Start/optimise HIV ART or hepatitis treatment via specialists — anti-itch drugs do not treat the infection.",
+      "Cholestatic itch: colestyramine 4 g orally once daily, increased to 4 g twice daily (usual formulary range 4-12 g daily) while cholestasis persists, taken with fluid; separate other medicines by at least 1 hour before or 4-6 hours after.",
+      "Alternatives/escalation: emollients and trigger avoidance; sedating antihistamines help sleep at most and do not relieve cholestatic itch itself. Persistent cholestatic itch needs hepatology for second-line options (e.g. bezafibrate/naltrexone/sertraline, off-label, specialist-initiated)."
+    ],
+    "safety": "Colestyramine causes constipation/bloating and binds fat-soluble vitamins and many drugs; avoid in complete biliary obstruction. Jaundice with fever, confusion, bleeding or severe abdominal pain needs urgent assessment.",
+    "source": "BNF/NHS formulary colestyramine for cholestatic pruritus; WHO HIV/hepatitis principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "HIV or syphilis neuropathy",
+    "title": "HIV or syphilis neuropathy — treat infection; penicillin if neurosyphilis",
+    "lines": [
+      "Scope: adult with numbness/neuropathy attributed to HIV and/or syphilis; test both, stage syphilis, examine for myelopathy/ocular/otic disease and refer HIV/genitourinary medicine and neurology. Distinguish distal HIV neuropathy, ART/drug toxicity, B12 deficiency, diabetes and neurosyphilis.",
+      "HIV: start/optimise suppressive ART as in HIV cards (e.g. bictegravir/emtricitabine/tenofovir alafenamide 50/200/25 mg orally once daily if eligible), lifelong, and stop/switch neurotoxic culprits on specialist advice.",
+      "Neurosyphilis (including neurological involvement in early syphilis): procaine penicillin 1.8-2.4 million units intramuscularly once daily plus probenecid 500 mg orally four times daily for 14 days, OR benzylpenicillin 1.8-2.4 g intravenously every 4 hours for 14 days; prednisolone 40-60 mg orally once daily for 3 days starting 24 hours before antibiotics to reduce Jarisch-Herxheimer complications, per BASHH.",
+      "Alternative for neurosyphilis if penicillin cannot be used: ceftriaxone 2 g intramuscularly or intravenously once daily for 10-14 days, specialist only. Early syphilis without neurology uses different (benzathine penicillin) regimens — do not substitute."
+    ],
+    "safety": "Penicillin allergy, pregnancy and ocular/otic symptoms need specialist management; doxycycline is not a routine neurosyphilis substitute. Neuropathic pain drugs, if needed, are chosen separately by comorbidity; foot care and falls prevention matter.",
+    "source": "BASHH UK syphilis guideline 2024; WHO consolidated HIV guidelines; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hydrocele of the cord",
+    "exclude": "No drug therapy treats a hydrocele of the cord; management is exclusion of hernia/testicular pathology, observation if asymptomatic, or surgical excision/high ligation if persistent, large or uncomfortable, so an Rx card would be misleading."
+  },
+  {
+    "name": "Hydronephrosis / urinary obstruction",
+    "title": "Hydronephrosis/urinary obstruction — decompress urgently if infected, AKI or solitary kidney",
+    "lines": [
+      "Scope: adult with hydronephrosis from urinary obstruction (stone, prostate, stricture, malignancy, pregnancy-related or other cause); assess sepsis, AKI, potassium, urine output, solitary kidney and bilateral obstruction, catheterise bladder outlet obstruction, and involve urology urgently. Antibiotics alone do not relieve obstruction.",
+      "Definitive relief: retrograde ureteric stent or percutaneous nephrostomy, urgently (same day) if infected, AKI/anuria, solitary kidney, bilateral obstruction or uncontrolled pain; then treat the cause. Bladder catheter if retention is the level of obstruction.",
+      "Analgesia: paracetamol 500 mg to 1 g orally/IV every 4-6 hours as needed, maximum 4 g/24 hours (reduce in low weight/liver disease); add opioid titrated in hospital if severe. Avoid NSAIDs with AKI, sepsis, hyperkalaemia or solitary kidney.",
+      "If infected/septic: blood/urine cultures then immediate IV broad-spectrum antibiotics per local policy (e.g. piperacillin-tazobactam 4.5 g IV every 6-8 hours, renally adjusted, where that is local first line), fluids and sepsis care, without delaying decompression."
+    ],
+    "safety": "Obstructed infected kidney can progress rapidly to septic shock — fever/rigors with flank pain is an emergency. Post-obstructive diuresis and electrolyte shifts need monitoring after drainage; document stent/nephrostomy removal or exchange date.",
+    "source": "NICE sepsis NG51 principles; EAU/AUA obstructive urosepsis decompression principles; BNF paracetamol/antibiotic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypercholesterolaemia / high LDL (non-FH)",
+    "title": "High LDL, non-familial — atorvastatin by prevention setting, add ezetimibe if needed",
+    "lines": [
+      "Scope: adult with hypercholesterolaemia/high LDL without familial hypercholesterolaemia; exclude secondary causes (hypothyroidism, nephrotic syndrome, cholestasis, drugs), assess QRISK/CVD status, smoking, BP, diabetes and lifestyle. Very high cholesterol/LDL or family history should prompt FH assessment instead.",
+      "Primary prevention (QRISK 10% or more, or CKD/diabetes indications): atorvastatin 20 mg orally once daily, long term; recheck lipids at 2-3 months aiming for >40% non-HDL reduction, then increase atorvastatin up to 80 mg daily if needed/tolerated.",
+      "Secondary prevention (established CVD): atorvastatin 80 mg orally once daily (lower if interactions/intolerance/frailty), long term; aim LDL 2.0 mmol/L or less or non-HDL 2.6 mmol/L or less.",
+      "Alternatives/escalation: add ezetimibe 10 mg orally once daily if target/reduction not achieved on maximum tolerated statin, or as monotherapy if statin not tolerated; lipid referral for further agents if still uncontrolled."
+    ],
+    "safety": "Muscle pain/weakness, dark urine or jaundice needs review (rhabdomyolysis/liver injury, rare); check interactions (clarithromycin, ciclosporin, some antifungals/antivirals) and avoid in pregnancy. Baseline and follow-up LFTs per NICE; do not stop for minor transaminase rises without advice.",
+    "source": "NICE NG238 cardiovascular disease risk assessment and lipid modification; BNF atorvastatin/ezetimibe dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypercoagulable / polycythaemia cause",
+    "title": "Hypercoagulable/polycythaemia cause of stroke/TIA — aspirin, haematocrit control, haematology",
+    "lines": [
+      "Scope: adult after stroke/TIA where polycythaemia vera or another hypercoagulable state is implicated; this label is heterogeneous, so confirm diagnosis (JAK2, counts, thrombophilia/antiphospholipid testing only where it changes care) and manage acute stroke/TIA and secondary prevention with stroke and haematology teams. Do not anticoagulate routinely for arterial events or an isolated thrombophilia result.",
+      "Polycythaemia vera: aspirin 75 mg orally once daily long term unless contraindicated or anticoagulation is separately indicated, plus venesection to keep haematocrit below 0.45.",
+      "Cytoreduction for high-risk PV (e.g. prior thrombosis, older age) or uncontrolled counts/symptoms: hydroxycarbamide or pegylated interferon, dose titrated by haematology to counts — no fixed starting dose is given here because it is specialist-titrated.",
+      "Alternatives/escalation: anticoagulate only for a proven indication such as venous thromboembolism, atrial fibrillation or antiphospholipid syndrome with venous events, at standard indication-specific doses; control BP, lipids, smoking and diabetes."
+    ],
+    "safety": "Aspirin: bleeding, ulcer and asthma sensitivity; very high platelets can paradoxically bleed (acquired von Willebrand syndrome) — haematology advice before antiplatelets if counts extreme. Hydroxycarbamide/interferon need blood monitoring, leg-ulcer and pregnancy precautions.",
+    "source": "British Society for Haematology polycythaemia vera guideline (haematocrit <0.45, aspirin 75-100 mg); NICE NG236 stroke/TIA principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hyperparathyroidism / CKD-mineral bone disease",
+    "title": "Hyperparathyroidism/CKD-mineral bone disease — correct phosphate/vitamin D, specialist PTH control",
+    "lines": [
+      "Scope: adult with bone pain from primary hyperparathyroidism or CKD-mineral and bone disorder (secondary/tertiary hyperparathyroidism); distinguish by calcium, phosphate, PTH, vitamin D and eGFR, and involve endocrine/nephrology. Primary disease is usually surgical when criteria met; CKD-MBD is medical/dialysis-based.",
+      "CKD-MBD: dietary phosphate control and phosphate binders with meals per nephrology; correct vitamin D deficiency with colecalciferol per local protocol. For persistently rising PTH despite phosphate/vitamin D correction, alfacalcidol 250-500 nanograms orally once daily, titrated to PTH/calcium by specialists.",
+      "Dialysis secondary hyperparathyroidism uncontrolled on active vitamin D/binders: cinacalcet 30 mg orally once daily with food, adjusted every 2-4 weeks to a maximum of 180 mg daily, specialist-initiated.",
+      "Primary hyperparathyroidism where parathyroidectomy is inappropriate/declined and hypercalcaemia needs control: cinacalcet 30 mg orally twice daily initially, adjusted every 2-4 weeks (maximum 90 mg four times daily in BNF summary), specialist only; bisphosphonate for bone protection is a separate specialist decision."
+    ],
+    "safety": "Active vitamin D and calcium-based binders can cause hypercalcaemia/hyperphosphataemia; cinacalcet causes hypocalcaemia, nausea and QT prolongation — monitor calcium/PTH closely and do not start cinacalcet if hypocalcaemic. Severe hypercalcaemia needs urgent hospital treatment, not routine titration.",
+    "source": "NICE NG203 CKD and TA117 cinacalcet principles; BNF alfacalcidol/cinacalcet dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hyperprolactinaemia",
+    "title": "Hyperprolactinaemia — stop culprit if drug-induced; cabergoline for prolactinoma",
+    "lines": [
+      "Scope: adult with raised prolactin (e.g. excess hair growth, galactorrhoea, amenorrhoea, infertility, low libido); exclude pregnancy, hypothyroidism, renal failure, macroprolactin and drugs (antipsychotics, metoclopramide, some antidepressants), check pituitary imaging/visual fields where indicated, and refer endocrinology. Do not stop essential psychiatric drugs without specialist plan.",
+      "Prolactinoma/idiopathic hyperprolactinaemia needing treatment: cabergoline 500 micrograms orally once weekly (single dose or 250 micrograms on two separate days), increased by 500 micrograms every month to prolactin response; usual dose 0.25-2 mg weekly, maximum 4.5 mg weekly, long term with periodic attempts to reduce/stop per endocrinology.",
+      "Alternatives: bromocriptine if cabergoline not tolerated/available or in pregnancy planning where specialists prefer it (dose titrated separately); surgery/radiotherapy only for selected macroadenomas, resistance, intolerance or visual compromise."
+    ],
+    "safety": "Cabergoline: nausea, postural hypotension, impulse-control disorders, and with high cumulative doses valvular fibrosis — use lowest effective dose, warn patients, echocardiography per specialist. Restore oestrogen/testosterone and bone health if hypogonadism persists; pregnancy needs endocrine advice.",
+    "source": "BNF cabergoline hyperprolactinaemic disorders dosing; Endocrine Society hyperprolactinaemia principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypertension",
+    "title": "Hypertension — NICE stepwise ACE inhibitor/ARB, calcium-channel blocker, thiazide-like diuretic",
+    "lines": [
+      "Scope: adult with confirmed hypertension (clinic plus ambulatory/home readings), including presentation with epistaxis; assess target-organ damage, diabetes, CKD, CVD risk and secondary causes if young/resistant. Severe hypertension (180/120 mmHg or more) with chest pain, breathlessness, neurology, AKI or retinal haemorrhage needs same-day specialist assessment — do not simply start routine oral therapy and discharge.",
+      "Step 1: age under 55 or type 2 diabetes — ramipril 2.5 mg orally once daily titrated to 10 mg daily (start 1.25 mg if renal impairment/elderly/volume depleted), or an ARB if ACE inhibitor not tolerated. Age 55 or over or Black African/Caribbean family origin without diabetes — amlodipine 5 mg orally once daily, increased to 10 mg daily.",
+      "Step 2: combine ACE inhibitor/ARB with amlodipine (or thiazide-like diuretic). Step 3: ACE inhibitor/ARB + amlodipine + indapamide 2.5 mg orally once daily (or 1.5 mg modified-release). Review BP and electrolytes/renal function after each change, then long term.",
+      "Step 4 resistant hypertension: spironolactone 25 mg orally once daily if potassium 4.5 mmol/L or less, otherwise alpha- or beta-blocker, with specialist advice if uncontrolled on four drugs. Targets: clinic below 140/90 mmHg under 80 years, below 150/90 at 80 or over (individualise in frailty)."
+    ],
+    "safety": "ACE inhibitors/ARBs: cough, angioedema, hyperkalaemia, AKI and teratogenicity — check U&E/creatinine before and 1-2 weeks after starting/increasing, avoid in pregnancy, never combine ACE inhibitor with ARB. Amlodipine ankle oedema/flushing; indapamide hyponatraemia/hypokalaemia/gout; spironolactone hyperkalaemia/gynaecomastia.",
+    "source": "NICE NG136 hypertension in adults; BNF ramipril/amlodipine/indapamide/spironolactone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hyperthyroid-driven",
+    "title": "Hyperthyroid-driven high mood/mania — treat thyrotoxicosis, beta-block, urgent psychiatry/endocrine",
+    "lines": [
+      "Scope: adult with high mood, agitation or mania driven by hyperthyroidism; confirm TFTs/TRAb, ECG, temperature and infection screen, assess risk and capacity, and involve endocrinology and psychiatry urgently. Fever, delirium, tachyarrhythmia, heart failure or jaundice suggests thyroid storm — emergency hospital care, not outpatient titration.",
+      "Carbimazole 20-40 mg orally once daily initially (lower, e.g. 10-20 mg, if only mildly raised free T4, per endocrine advice), then titrated every 4-6 weeks to TFTs; total antithyroid course usually 12-18 months for Graves disease if remission strategy chosen.",
+      "Propranolol 10-40 mg orally three to four times daily for tremor, palpitations and agitation while antithyroid treatment takes effect, tapered and stopped as euthyroid; modified-release 80-160 mg once daily is an alternative formulation.",
+      "Alternatives/escalation: propylthiouracil 200-400 mg orally daily in divided doses if carbimazole not tolerated or first trimester pregnancy (specialist). Antipsychotic/sedative for dangerous agitation only with psychiatry, short term, recognising it does not treat thyroid hormone excess; definitive radioiodine/surgery discussed once controlled."
+    ],
+    "safety": "Carbimazole: sore throat/fever/mouth ulcers — stop and check FBC urgently for agranulocytosis; pancreatitis and first-trimester teratogenicity warnings, contraception advice. Propranolol avoid in asthma, bradycardia, heart block and decompensated heart failure; lithium/antipsychotics interact with thyroid status — specialist review.",
+    "source": "NICE NG145 thyroid disease; BNF carbimazole/propylthiouracil/propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hyperthyroidism",
+    "title": "Hyperthyroidism — carbimazole plus beta-blocker, definitive treatment discussion",
+    "lines": [
+      "Scope: adult with overt hyperthyroidism (e.g. change in bowel habit, weight loss, tremor, palpitations); confirm suppressed TSH with raised free T4/T3, TRAb and cause (Graves, toxic nodule(s), thyroiditis — antithyroid drugs do not help destructive thyroiditis), ECG if palpitations/AF, and refer endocrinology.",
+      "Carbimazole 20-40 mg orally once daily initially for Graves/toxic nodular disease (10-20 mg if mildly raised free T4, per specialist), titrated every 4-6 weeks; titration regimen usually 12-18 months for Graves, or block-and-replace per endocrine protocol.",
+      "Propranolol 10-40 mg orally three to four times daily for thyrotoxic symptoms until euthyroid, then taper/stop; modified-release 80-160 mg once daily alternative.",
+      "Alternatives: propylthiouracil 200-400 mg orally daily in divided doses in first-trimester pregnancy or carbimazole intolerance (switch back after first trimester per specialist). Radioiodine is NICE first-line definitive treatment for Graves unless unsuitable/declined; surgery for large/compressive goitre, suspicious nodule, severe eye disease or patient preference."
+    ],
+    "safety": "Warn every patient: sore throat, fever or mouth ulcers on carbimazole/propylthiouracil — stop drug and get urgent FBC (agranulocytosis). Carbimazole pancreatitis/teratogenicity; propylthiouracil hepatotoxicity; propranolol avoid in asthma/decompensated heart failure. Radioiodine contraindicated in pregnancy/breastfeeding.",
+    "source": "NICE NG145 thyroid disease assessment and management; BNF antithyroid/propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hyperventilation / dysfunctional breathing",
+    "title": "Hyperventilation/dysfunctional breathing — breathing retraining, no routine drug",
+    "lines": [
+      "Scope: adult with anxiety-related hyperventilation/breathing pattern disorder after excluding asthma/COPD, cardiac ischaemia/heart failure, pulmonary embolism, pneumothorax, anaemia, thyrotoxicosis and metabolic acidosis as clinically indicated. There is no routine drug that corrects the breathing pattern.",
+      "Physiotherapy-led breathing pattern retraining: quiet nasal, diaphragmatic, low-volume breathing with relaxed shoulders/jaw and a pause after exhalation, practised little and often (e.g. 2-3 minutes every hour initially) and progressed through lying, sitting, standing and walking, over weeks.",
+      "Treat drivers: anxiety/panic with psychological therapy (CBT) and, only if an anxiety disorder itself meets criteria, standard anxiolytic/antidepressant treatment chosen separately; optimise asthma/reflux/pain control where they trigger over-breathing.",
+      "Acute episode: calm coaching to slow breathing and prolong exhalation, loosen tight clothing, sit down if dizzy. Do not use paper-bag rebreathing."
+    ],
+    "safety": "Do not label breathlessness as dysfunctional breathing without considering cardiorespiratory red flags — chest pain, hypoxia, wheeze, haemoptysis, leg swelling or syncope needs urgent assessment. Avoid benzodiazepines for hyperventilation itself: dependence, falls and respiratory depression, especially with COPD/sleep apnoea.",
+    "source": "NHS breathing pattern disorder physiotherapy guidance; NICE NG222 depression/anxiety principles for comorbid anxiety, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

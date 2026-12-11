@@ -1,0 +1,207 @@
+[
+  {
+    "name": "Hypoalbuminaemia / malnutrition / protein loss",
+    "exclude": "No drug corrects hypoalbuminaemia itself and albumin infusion is not given simply to raise the level or for nutrition; management is treating the cause (inflammation, liver disease, nephrotic or gut protein loss), dietitian-led protein/energy support, salt/fluid management and treating ascites/oedema by its own cause, reserving albumin for specific indications such as large-volume paracentesis or spontaneous bacterial peritonitis."
+  },
+  {
+    "name": "Hypothyroid neuropathy",
+    "title": "Hypothyroid neuropathy — levothyroxine replacement, neuropathic pain treatment if painful",
+    "lines": [
+      "Scope: peripheral neuropathy/numbness attributed to hypothyroidism after excluding diabetes, B12 deficiency, alcohol, drugs and other causes; entrapment (e.g. carpal tunnel) may coexist. Correcting thyroid hormone is the disease treatment; recovery is slow over months.",
+      "Levothyroxine initially about 1.6 micrograms/kg orally once daily (rounded to nearest 25 micrograms), taken 30-60 minutes before breakfast/coffee/other medicines, titrated by TSH/free T4 after about 6 weeks; start 25-50 micrograms once daily and increase by 25 micrograms every 4 weeks in older people, cardiac disease or long-standing severe hypothyroidism.",
+      "If neuropathic pain: amitriptyline 10 mg orally at night, increasing by 10 mg weekly as tolerated to a usual maximum 75 mg at night; alternatives per NICE CG173 include duloxetine 30 mg orally once daily increasing to 60 mg once daily, gabapentin or pregabalin, titrated and renal-dose-adjusted.",
+      "Alternatives/escalation: splinting/physiotherapy for entrapment and foot care if sensory loss; refer neurology/endocrine if weakness, asymmetry, rapid progression or no improvement once euthyroid."
+    ],
+    "safety": "Levothyroxine excess causes palpitations, tremor, angina and bone loss; under-replacement leaves symptoms. Amitriptyline: sedation, dry mouth, constipation, urinary retention, postural hypotension and QT effects — caution in cardiac disease, glaucoma and older people; taper rather than stop suddenly.",
+    "source": "BNF levothyroxine dosing; NICE NG145 thyroid disease and CG173 neuropathic pain, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypothyroidism / acromegaly contributing",
+    "title": "Hypothyroidism/acromegaly contributing to sleep apnoea — treat the endocrine cause plus CPAP assessment",
+    "lines": [
+      "Scope: snoring/witnessed apnoeas where hypothyroidism or acromegaly is a contributor; neither diagnosis excludes ordinary obstructive sleep apnoea, so arrange sleep study/CPAP assessment and driving-safety advice in parallel.",
+      "Hypothyroidism: levothyroxine initially about 1.6 micrograms/kg orally once daily before breakfast, titrated by TSH/free T4; start 25-50 micrograms once daily with 25-microgram increases every 4 weeks if older, cardiac disease or long-standing severe hypothyroidism.",
+      "Acromegaly: endocrine-led treatment — transsphenoidal surgery is usually first line; if medical therapy is needed, a long-acting somatostatin analogue such as octreotide LAR 10-40 mg intramuscularly every 4 weeks or lanreotide 60-120 mg by deep subcutaneous injection every 4 weeks, titrated to IGF-1, with pegvisomant or cabergoline as specialist alternatives/combinations.",
+      "Alternatives/escalation: CPAP remains the main symptomatic treatment for significant obstructive sleep apnoea while endocrine treatment takes effect; weight, alcohol and sedative review, and treat hypertension/diabetes and pituitary hormone deficits."
+    ],
+    "safety": "Levothyroxine excess: arrhythmia, angina, tremor, bone loss. Somatostatin analogues: gallstones/biliary sludge, gastrointestinal upset, glucose disturbance, bradycardia and hypothyroidism; acromegaly drugs are specialist-initiated only. Do not delay CPAP/driving advice while awaiting endocrine control.",
+    "source": "BNF levothyroxine dosing; Endocrine Society acromegaly guidance and somatostatin-analogue dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypothyroidism / myxoedema",
+    "title": "Hypothyroidism/myxoedema — oral levothyroxine; myxoedema coma is an endocrine emergency",
+    "lines": [
+      "Scope: hypothyroidism presenting with fluid/abdominal swelling, distinguishing ordinary myxoedema (non-pitting tissue swelling) from myxoedema coma (hypothermia, bradycardia, hypoventilation, reduced consciousness) and from ascites of liver/cardiac/renal cause.",
+      "Stable hypothyroidism: levothyroxine initially about 1.6 micrograms/kg orally once daily 30-60 minutes before breakfast, titrated by TSH/free T4 after about 6 weeks; start 25-50 micrograms once daily, increasing by 25 micrograms every 4 weeks, in older people, cardiac disease or long-standing severe disease. Swelling resolves slowly over weeks-months; diuretics are not treatment for myxoedema itself.",
+      "Myxoedema coma: resuscitate, warm passively, support airway/ventilation, treat precipitant (often infection, cold, sedatives, non-adherence) and involve critical care/endocrine immediately. Give hydrocortisone 100 mg IV before or with thyroid hormone, then every 8 hours until adrenal insufficiency is excluded, and levothyroxine 200-400 micrograms IV as a loading dose (lower if small, older, coronary disease or arrhythmia), then daily IV/oral replacement as endocrine advises; liothyronine is specialist-only.",
+      "Alternatives/escalation: check cortisol before steroids if it does not delay treatment, glucose, sodium, blood gas and ECG; search for infection and other precipitants."
+    ],
+    "safety": "Too-rapid replacement can precipitate angina/arrhythmia; giving thyroid hormone without glucocorticoid cover can precipitate adrenal crisis. Avoid sedatives/opioids where possible in myxoedema coma and do not use active external rewarming aggressively.",
+    "source": "BNF levothyroxine dosing; American Thyroid Association myxoedema coma recommendations, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "IBD / coeliac-associated ulceration",
+    "title": "IBD/coeliac-associated mouth ulceration — topical steroid, treat gut disease and deficiencies",
+    "lines": [
+      "Scope: recurrent mouth ulcers associated with inflammatory bowel disease or coeliac disease; confirm/control the underlying gut disease (strict gluten-free diet in coeliac disease, IBD team review) and check ferritin/iron, B12, folate and vitamin D, correcting deficiencies. Exclude herpes, Behçet disease, drug causes and malignancy if a single ulcer persists beyond about 3 weeks.",
+      "Hydrocortisone oromucosal tablets 2.5 mg dissolved slowly against the ulcer four times daily until healed, started early in an episode.",
+      "Alternatives: for widespread ulceration, betamethasone soluble tablets 500 micrograms dissolved in 20 mL water as a mouthwash four times daily, rinsed and spat out, not swallowed (unlicensed for oral ulceration), short-term; benzydamine 0.15% mouthwash 15 mL rinsed/gargled every 1.5-3 hours as needed, usually up to 7 days, or saline mouthwash for pain/hygiene. Folic acid 5 mg orally once daily only if folate-deficient, with B12 checked first.",
+      "Escalation: oral medicine/gastroenterology if ulcers are large, frequent, scarring, prevent eating, or persist despite gut-disease control; systemic steroids/immunomodulators are for the underlying IBD on specialist advice, not for simple aphthae."
+    ],
+    "safety": "Topical steroids can cause oral candidiasis and, if swallowed/prolonged, systemic effects; benzydamine may sting and numb the mouth. Correcting folate without checking B12 can mask B12 deficiency. Persistent indurated ulcer needs urgent oral/maxillofacial assessment.",
+    "source": "BNF oral ulceration and inflammation treatment summary and betamethasone dosing; NICE NG20 coeliac disease, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "IBD recurrence / flare affecting stoma",
+    "title": "IBD flare affecting a stoma — exclude infection/obstruction, steroids for flare, output control",
+    "lines": [
+      "Scope: increased stoma output, blood/mucus, pain or systemic upset from recurrent Crohn's disease/ulcerative colitis; first exclude infection including Clostridioides difficile, obstruction/stricture, ischaemia and drug causes, assess hydration, electrolytes, renal function and anaemia, and involve the IBD/stoma team early. Severe colitis features need admission.",
+      "Moderate flare without sepsis/obstruction: prednisolone 40 mg orally once daily for 1 week, then reduce by 5 mg each week to stop over about 8 weeks, with bone/gastroprotection as indicated; ileocaecal Crohn's may instead use budesonide 9 mg orally once daily for 8 weeks on IBD advice. Mesalazine (e.g. maximised to 4-4.8 g orally daily in divided doses) helps ulcerative colitis with colon in continuity but is not Crohn's maintenance and is poorly absorbed with a high ileostomy.",
+      "High output/dehydration: oral rehydration solution sipped through the day, restrict hypotonic drinks, and loperamide 2 mg orally after each loose/high-volume output or up to four times daily (maximum 16 mg daily) timed before meals, only once obstruction/infection are excluded; IV fluids and electrolyte replacement if AKI or inability to keep up.",
+      "Alternatives/escalation: biologics/small molecules, thiopurines, antibiotics for abscess/perianal sepsis and surgery are IBD-team decisions; do not keep repeating steroid courses — more than one course a year or relapse on taper needs steroid-sparing escalation."
+    ],
+    "safety": "Steroids: hyperglycaemia, hypertension, mood/sleep disturbance, infection masking, bone loss; taper as directed and seek advice if vomiting/unwell. Loperamide can worsen obstruction/ileus and mask sepsis. NSAIDs and antimotility drugs can aggravate colitis; check B12, iron, vitamin D and thiopurine/biologic monitoring.",
+    "source": "NICE NG129 Crohn's disease and NG130 ulcerative colitis; BNF prednisolone/budesonide/loperamide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Idiopathic / premenstrual oedema",
+    "exclude": "No safe routine drug treatment is indicated once cardiac, renal, hepatic, thyroid, venous and drug causes are excluded; diuretics are generally not recommended because they can perpetuate rebound fluid retention and disturb electrolytes/renal function. Management is explanation, salt restriction, weight and activity measures, leg elevation/compression for ankle swelling, review of culprit drugs and safety-netting, with specialist review only for severe atypical cases."
+  },
+  {
+    "name": "Incomplete miscarriage",
+    "title": "Incomplete miscarriage — expectant, misoprostol or surgical management by choice and stability",
+    "lines": [
+      "Scope: confirmed incomplete miscarriage in early pregnancy (some tissue passed, some retained) after excluding ectopic pregnancy, assessing bleeding/haemodynamics, blood group and infection; offer expectant, medical or surgical management according to preference and clinical risk, with early-pregnancy unit involvement.",
+      "Medical management if chosen and stable: misoprostol 600 micrograms as a single dose vaginally, orally or sublingually (800 micrograms may be used to align local protocols); do not offer mifepristone for incomplete miscarriage. Provide analgesia, e.g. paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, plus an NSAID if safe, and an antiemetic as needed.",
+      "Alternatives/escalation: expectant management for 7-14 days if acceptable and no infection/high haemorrhage risk, or surgical management (manual vacuum aspiration/evacuation) for heavy bleeding, infection, haemodynamic instability, retained tissue after medical/expectant care, or patient preference. Follow NICE NG126 for anti-D prophylaxis by gestation and management type, and arrange pregnancy-test follow-up and safety-netting.",
+      "Advise urgent review for soaking pads rapidly, severe pain, fever, offensive discharge, dizziness or no bleeding within 48 hours of misoprostol."
+    ],
+    "safety": "Misoprostol causes cramping, heavy bleeding, nausea, vomiting, diarrhoea and fever/shivering; infection and retained tissue can follow any method. NSAIDs: avoid if bleeding risk, renal impairment, ulcer or NSAID-sensitive asthma. Psychological support and contraception/future-pregnancy advice should be offered.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage; WHO early pregnancy loss guidance; BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Inevitable miscarriage",
+    "title": "Inevitable miscarriage — support expulsion or evacuate; resuscitate if bleeding heavily",
+    "lines": [
+      "Scope: inevitable miscarriage (bleeding with open cervical os, pregnancy cannot continue) in early pregnancy; assess haemodynamics, amount of bleeding, pain, infection and blood group, exclude ectopic pregnancy, and involve the early-pregnancy/gynaecology team. Heavy bleeding or shock needs resuscitation, IV access, group-and-save/crossmatch and urgent surgical evacuation.",
+      "If stable and medical management is chosen: misoprostol 600 micrograms as a single dose vaginally, orally or sublingually (800 micrograms may be used to align local protocols), with paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, plus an NSAID if safe and an antiemetic as needed.",
+      "Alternatives/escalation: expectant management only if bleeding is settling, there is no infection and the woman prefers it, with clear safety-netting; surgical management (manual vacuum aspiration/evacuation) for heavy/ongoing bleeding, infection, retained tissue or preference. Follow NICE NG126 for anti-D by gestation/management and arrange pregnancy-test follow-up.",
+      "Advise urgent review for rapidly soaking pads, severe pain, fever, offensive discharge, dizziness or fainting."
+    ],
+    "safety": "Misoprostol: cramping, heavy bleeding, gastrointestinal upset and fever; retained tissue and infection can follow any route. Do not let medical/expectant management delay evacuation in haemodynamic instability or sepsis. Offer psychological support and future-pregnancy/contraception advice.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage; WHO incomplete/inevitable abortion medication guidance; BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Infection or worms",
+    "title": "Infection- or worm-triggered hives — antihistamine for itch, treat the trigger if proven",
+    "lines": [
+      "Scope: urticaria/angioedema attributed to infection or helminths; first exclude anaphylaxis/airway angioedema, drug/food allergy and chronic spontaneous urticaria. Treat a proven infection on its own merits and test/treat worms only with exposure, eosinophilia, gastrointestinal symptoms or stool evidence — empiric deworming does not treat most hives.",
+      "Cetirizine 10 mg orally once daily while hives are active, reviewed as the trigger settles; a non-sedating antihistamine is first line for itch/wheals.",
+      "Proven threadworm: mebendazole 100 mg orally as a single dose, repeated after 2 weeks if reinfection occurs, treating household contacts and hygiene measures. Roundworm/whipworm/hookworm: mebendazole 100 mg orally twice daily for 3 days (roundworm alternative 500 mg single dose, unlicensed), with species-specific advice for other helminths.",
+      "Alternatives/escalation: short oral corticosteroid only for severe angioedema/urticaria not responding to antihistamine, on clinician advice; adrenaline and emergency care for anaphylaxis. Refer allergy/dermatology if recurrent, persistent beyond 6 weeks, or with systemic features."
+    ],
+    "safety": "Cetirizine can cause drowsiness in some people — caution driving/alcohol. Mebendazole: abdominal pain, diarrhoea, rash; avoid in pregnancy unless specialist advice and check interactions. Angioedema of tongue/lips with breathing difficulty is an emergency, not simple hives.",
+    "source": "BNF mebendazole and antihistamine dosing; NICE CKS urticaria, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infection-precipitated",
+    "title": "Infection-precipitated high mood/mania — treat infection, exclude delirium, antimanic treatment",
+    "lines": [
+      "Scope: manic/hypomanic episode precipitated by infection; first exclude delirium, sepsis, thyrotoxicosis, steroids/substances and neurological causes, treat the infection source, and involve psychiatry urgently — infection can both mimic and trigger mania, and physical illness may be masked by overactivity.",
+      "Treat the identified infection with guideline-directed antimicrobials/source control; review and consider stopping an antidepressant, and check lithium/valproate levels and adherence if already prescribed.",
+      "Antimanic treatment on psychiatric advice: one of haloperidol, olanzapine (commonly 10-15 mg orally once daily in mania, maximum 20 mg daily), quetiapine or risperidone (commonly 2-3 mg orally once daily initially), chosen by comorbidity, previous response and side-effect profile; lorazepam 1-2 mg orally as needed short-term for agitation/insomnia may be added.",
+      "Alternatives/escalation: switch antipsychotic if ineffective/intolerable at an adequate dose, then consider adding lithium under specialist care; admission, Mental Health Act assessment and safeguarding may be needed. Do not use lamotrigine to treat mania."
+    ],
+    "safety": "Antipsychotics: sedation, extrapyramidal effects/akathisia, postural hypotension, QT prolongation, metabolic effects and neuroleptic malignant syndrome; baseline ECG, blood pressure, glucose/lipids and prolactin as indicated. Lorazepam: dependence and oversedation, especially with infection/delirium. Valproate initiation is heavily restricted — specialist only.",
+    "source": "NICE CG185 bipolar disorder (mania/hypomania) and BNF mania treatment summary/antipsychotic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infection-related glomerular disease (hepatitis/HIV/endocarditis pattern)",
+    "title": "Infection-related glomerular disease — eradicate infection, antiproteinuric support, biopsy-led immunosuppression",
+    "lines": [
+      "Scope: proteinuria/haematuria with glomerular disease linked to hepatitis B/C, HIV or infective endocarditis (including cryoglobulinaemic/membranoproliferative patterns); urgent nephrology plus infection/hepatology/HIV/cardiology input, renal biopsy planning, blood cultures and echocardiography if endocarditis is possible, and assessment of renal function, blood pressure, oedema and complement/serology.",
+      "Treat the driver first: guideline-directed antiviral therapy for hepatitis B/C or antiretroviral therapy for HIV, and prolonged IV antibiotics plus surgical assessment for endocarditis, all specialist-prescribed — immunosuppression before infection control can worsen sepsis/viral replication.",
+      "Supportive antiproteinuric treatment if blood pressure/potassium/renal function allow: ramipril 1.25-2.5 mg orally once daily initially, titrated every 2-4 weeks toward the maximum tolerated dose up to 10 mg once daily, with creatinine/potassium checks 1-2 weeks after starting and each increase; add diuretic such as furosemide 20-40 mg orally once daily only for oedema/fluid overload, and statin/anticoagulation only by individual risk.",
+      "Alternatives/escalation: corticosteroids, rituximab, plasma exchange or other immunosuppression only for biopsy-proven rapidly progressive, cryoglobulinaemic vasculitic or refractory disease under nephrology, usually alongside/after antimicrobial control."
+    ],
+    "safety": "ACE inhibitors: cough, angioedema, hyperkalaemia and creatinine rise; avoid in pregnancy and bilateral renal artery stenosis, and pause during acute kidney injury/dehydration. Furosemide: electrolyte disturbance and AKI. Missing endocarditis or giving steroids into uncontrolled infection can be fatal.",
+    "source": "KDIGO glomerular disease guidance; BNF ramipril/furosemide dosing; infective endocarditis and viral hepatitis treatment principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infectious mononucleosis, viral hepatitis",
+    "title": "Infectious mononucleosis/viral hepatitis fatigue — supportive care, no routine antiviral or steroid",
+    "lines": [
+      "Scope: fatigue from infectious mononucleosis (EBV) or acute viral hepatitis; assess jaundice, liver function/coagulation, hydration, spleen size, airway and red flags for liver failure or splenic rupture, test for hepatitis A-E/HIV as indicated and notify/arrange follow-up and contacts advice where required.",
+      "Supportive treatment: rest, fluids and paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources — use the lowest effective dose and seek hepatology advice on dose reduction if significant liver dysfunction. Ibuprofen 400 mg orally three times daily with food short-term only if no liver/renal/bleeding contraindication.",
+      "No routine aciclovir/antiviral and no routine corticosteroid for uncomplicated mononucleosis; steroids are reserved for specialist-managed airway obstruction, severe haemolytic anaemia or severe thrombocytopenia. Avoid amoxicillin/ampicillin in suspected mononucleosis because of rash, and avoid alcohol until hepatitis has resolved.",
+      "Alternatives/escalation: avoid strenuous exercise/contact sports for at least 3-4 weeks from mononucleosis onset because of splenic rupture risk; urgent review for left upper abdominal/shoulder-tip pain, dizziness, breathing difficulty, persistent vomiting, confusion, bleeding or worsening jaundice. Specific hepatitis B/C treatment is specialist-led if chronic/active disease is confirmed."
+    ],
+    "safety": "Paracetamol overdose/hepatotoxicity risk is higher with liver disease, low weight, malnutrition and alcohol use. NSAIDs can worsen renal function, gastritis and bleeding risk in hepatitis/thrombocytopenia. Fatigue can persist weeks-months; graded return to activity once acute illness settles.",
+    "source": "BNF paracetamol/ibuprofen dosing; infectious mononucleosis evidence reviews and viral hepatitis supportive-care guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infective colitis",
+    "title": "Infective colitis with rectal bleeding — fluids, stool testing, targeted antibiotics only",
+    "lines": [
+      "Scope: bloody diarrhoea/rectal bleeding from infective colitis; assess hydration, sepsis, abdomen and anaemia, send stool culture/PCR and Clostridioides difficile testing as indicated, isolate and notify as required, and distinguish from IBD flare, ischaemia and malignancy. Admit if dehydrated, septic, severe pain, toxic dilatation or significant bleeding.",
+      "Supportive care: oral/IV rehydration and electrolyte correction, paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours. Avoid antimotility drugs such as loperamide and avoid NSAIDs in bloody colitis; antibiotics are not routine for uncomplicated infective diarrhoea and can harm in Shiga-toxin E. coli infection.",
+      "Targeted treatment: C. difficile infection — vancomycin 125 mg orally four times daily for 10 days first line (fidaxomicin 200 mg orally twice daily for 10 days second line), stopping culprit antibiotics/PPI where possible. Shigella, Campylobacter, Salmonella, amoebic or other proven pathogens: microbiology-directed therapy based on severity, immune status, resistance and travel history.",
+      "Alternatives/escalation: surgical/gastroenterology review for peritonism, toxic megacolon, perforation, uncontrolled bleeding or deterioration; endoscopy only when safe and diagnosis remains uncertain."
+    ],
+    "safety": "Vancomycin orally is minimally absorbed but can still cause nausea and, rarely, systemic effects; fidaxomicin interacts with ciclosporin. Empirical fluoroquinolones/macrolides risk resistance, QT prolongation, tendinopathy and C. difficile; do not give antimotility agents in bloody/severe colitis.",
+    "source": "NICE NG199 Clostridioides difficile antimicrobial prescribing; BNF gastroenteritis/infective colitis principles and analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inflammatory arthritis (gout, PMR)",
+    "title": "Inflammatory arthritis — gout flare treatment versus PMR prednisolone; exclude sepsis/GCA",
+    "lines": [
+      "Scope: neck/shoulder pain labelled inflammatory arthritis from gout or polymyalgia rheumatica (PMR); gout in shoulder/neck is uncommon, so exclude septic arthritis, fracture, malignancy and referred pain, and in PMR actively exclude giant cell arteritis (new headache, scalp tenderness, jaw claudication, visual symptoms — same-day urgent pathway if present).",
+      "Acute gout flare, start early, one first-line option by comorbidity: naproxen 750 mg orally initially then 250 mg every 8 hours until 1-2 days after resolution, with PPI gastroprotection; or colchicine 500 micrograms orally two to four times daily until symptoms relieve, maximum 6 mg per course and do not repeat within 3 days; or prednisolone 30-35 mg orally once daily for 5 days if NSAID/colchicine unsuitable.",
+      "PMR: prednisolone 15 mg orally once daily initially, reviewed for expected rapid improvement, then a slow taper (for example 12.5 mg daily, then 10 mg daily, then reductions of 1 mg every 4-8 weeks) over at least 1-2 years guided by symptoms/inflammatory markers, with bone protection, gastroprotection, glucose/blood-pressure monitoring and vaccination review.",
+      "Alternatives/escalation: intra-articular steroid for a single accessible gouty joint if diagnosis is certain and sepsis excluded; rheumatology referral for atypical PMR, poor steroid response, relapse on taper or diagnostic doubt, and long-term urate-lowering therapy assessment after gout flares settle."
+    ],
+    "safety": "NSAIDs: gastrointestinal bleeding, renal injury, hypertension/heart failure — avoid if unsafe. Colchicine has a narrow therapeutic index: diarrhoea/vomiting, marrow and neuromuscular toxicity, major interactions (clarithromycin, ciclosporin, statins) and renal dose limits. Prednisolone: hyperglycaemia, hypertension, mood/sleep change, infection and bone loss; never stop prolonged PMR steroids abruptly.",
+    "source": "NICE NG219 gout; BSR polymyalgia rheumatica guideline; BNF colchicine/naproxen/prednisolone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

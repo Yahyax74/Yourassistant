@@ -1,0 +1,181 @@
+[
+  {
+    "name": "Face fracture",
+    "title": "Face fracture — analgesia, protect airway/eye, maxillofacial assessment; antibiotics not routine",
+    "lines": [
+      "Scope: facial bone fracture (nasal, zygomatic, orbital, maxillary or mandibular) after trauma; assess airway, bleeding, vision/eye movements, occlusion, CSF leak and associated head/cervical injury, and refer maxillofacial/ENT/ophthalmology as indicated. Definitive treatment is observation or surgical fixation, not a drug.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "If pain remains moderate despite the above, add codeine 30 mg orally every 6 hours as needed for a few days only (maximum 240 mg in 24 hours), with a laxative if constipated; severe pain needs hospital assessment and titrated opioid.",
+      "Alternatives/escalation: ice and head elevation for swelling; do not blow the nose with orbital/sinus fractures. Antibiotics are not routine for closed fractures — give only for open/contaminated wounds, sinus involvement or surgery, per local/maxillofacial protocol (drug and dose chosen there). Check tetanus status for wounds."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy; codeine causes sedation, constipation and dependence — do not drive if drowsy and stop as pain settles. Seek urgent care for vision change, diplopia, eye swelling/proptosis, clear nasal discharge, malocclusion, uncontrolled epistaxis, vomiting or reduced consciousness.",
+    "source": "NICE NG38 fractures (non-complex) analgesia ladder; BNF paracetamol/ibuprofen/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Fat necrosis or haematoma",
+    "title": "Breast fat necrosis/haematoma — analgesia and reassurance after triple assessment",
+    "lines": [
+      "Scope: benign breast fat necrosis or haematoma, usually after trauma, surgery or anticoagulant use, once malignancy has been excluded by clinical/imaging assessment (biopsy if uncertain). Most resolve over weeks to months without drug treatment.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "Alternatives/escalation: supportive well-fitting bra, ice early after injury then warmth for comfort. No antibiotic unless there are signs of infected haematoma/abscess (spreading redness, fever, fluctuance) — then urgent breast/surgical review, drainage as needed and antibiotics per local policy. A large, tense or expanding haematoma, or one on anticoagulants, needs same-day assessment; do not stop anticoagulants without specialist advice."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy. Return urgently for rapid enlargement, skin blistering/necrosis, fever or a lump that persists/grows — persistent lumps need re-assessment to exclude cancer.",
+    "source": "NHS/Breast cancer referral guidance (NICE NG12 breast lump assessment); BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Female arousal disorder",
+    "title": "Female arousal disorder — treat causes, lubricants and vaginal oestrogen if atrophy; no licensed arousal drug",
+    "lines": [
+      "Scope: persistent difficulty with sexual arousal/lubrication causing distress; assess menopause/vaginal atrophy, pain, mood, relationship and psychosexual factors, diabetes/thyroid disease and culprit drugs (e.g. SSRIs, hormonal contraception). Psychosexual therapy and treating the cause are the mainstays; sildenafil/PDE5 inhibitors are not licensed for women in the UK and evidence is inconsistent, so they are not routine.",
+      "Vaginal lubricant (water- or silicone-based) used with sexual activity, plus a vaginal moisturiser regularly if dryness persists — non-drug first line for lubrication problems.",
+      "If postmenopausal vaginal atrophy contributes: estriol 0.5 mg vaginally once daily at bedtime for 2-3 weeks (maximum 4 weeks at daily dose), then 0.5 mg twice weekly maintenance, reviewed periodically; systemic HRT only if otherwise indicated for menopausal symptoms, after risk assessment.",
+      "Alternatives/escalation: review/switch culprit medication with the prescriber (do not stop antidepressants abruptly), treat dyspareunia/pelvic floor problems, and refer psychosexual medicine/gynaecology if persistent. Testosterone is not a treatment for arousal disorder itself and is only specialist-considered for hypoactive desire despite HRT."
+    ],
+    "safety": "Vaginal oestrogen: avoid with undiagnosed vaginal bleeding or oestrogen-dependent cancer without specialist advice; report any postmenopausal bleeding. Lubricants: check condom compatibility (oil-based products damage latex).",
+    "source": "NICE NG23 menopause (vaginal oestrogen for urogenital atrophy); BNF estriol dosing; PDE5 inhibitors unlicensed in women — summarised, checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Femoroacetabular impingement / labral tear",
+    "title": "Femoroacetabular impingement/labral tear — activity modification, physio and short NSAID courses",
+    "lines": [
+      "Scope: hip impingement syndrome with or without labral tear causing groin pain/catching; no drug reshapes bone or repairs the labrum. First-line care is education, activity modification (avoid deep flexion/internal rotation that provokes pain) and a supervised physiotherapy programme for at least 6-12 weeks.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually days to 2 weeks during flares) if NSAIDs are safe.",
+      "Alternatives/escalation: image-guided intra-articular corticosteroid injection is a specialist option for short-term relief/diagnosis, not repeated routinely. Persistent mechanical symptoms or pain despite conservative care needs hip specialist referral for arthroscopic reshaping/labral repair assessment. Avoid long-term opioids for this chronic mechanical pain."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy. For repeated NSAID courses consider gastroprotection and renal/cardiovascular risk, especially in older patients.",
+    "source": "Warwick Agreement on femoroacetabular impingement syndrome; NICE hip impingement overview; BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Fibroid (submucosal)",
+    "exclude": "Submucosal fibroid presenting with postmenopausal bleeding needs urgent suspected-cancer pathway assessment, hysteroscopy and histology to exclude endometrial malignancy; definitive treatment is hysteroscopic resection, and no drug treats the fibroid or should delay investigation of postmenopausal bleeding."
+  },
+  {
+    "name": "Fibroids / ovarian cyst",
+    "title": "Fibroids/ovarian cyst abdominal pain — analgesia; tranexamic acid only for heavy menstrual bleeding",
+    "lines": [
+      "Scope: abdominal/pelvic pain attributed to uterine fibroids or an ovarian cyst in a non-pregnant adult, after excluding torsion, rupture with haemodynamic instability, ectopic pregnancy and other acute abdomen causes; sudden severe pain, vomiting or collapse is an emergency. Drugs treat pain/bleeding, not the fibroid or cyst itself.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "For pain with heavy menstrual bleeding, mefenamic acid 500 mg orally three times daily with food during menstruation (usually up to 5 days per cycle) or ibuprofen 400 mg orally three times daily with food, if NSAIDs are safe — NSAIDs also reduce menstrual loss.",
+      "If heavy menstrual bleeding from fibroids and no thrombotic contraindication: tranexamic acid 1 g orally three times daily from the start of menstruation for up to 4 days per cycle, maximum 4 g daily, while investigations/definitive treatment are arranged.",
+      "Alternatives/escalation: fibroids 3 cm or more, pressure symptoms, anaemia or failed drug treatment need gynaecology referral (options include levonorgestrel intrauterine system if cavity not distorted, GnRH analogues/antagonists, embolisation or surgery). A simple ovarian cyst usually needs ultrasound surveillance, not hormones; combined contraception does not hasten resolution of an existing functional cyst."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy. Tranexamic acid: avoid with active/history of thromboembolism or known thrombophilia, reduce dose in renal impairment, and do not use for postmenopausal or unexplained intermenstrual bleeding without investigation.",
+    "source": "NICE NG88 heavy menstrual bleeding; BNF tranexamic acid/mefenamic acid/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Fibula fracture",
+    "title": "Fibula fracture — analgesia, immobilisation and weight-bearing advice; check ankle stability",
+    "lines": [
+      "Scope: fibular fracture (isolated lateral malleolus or shaft, including Maisonneuve injury with medial ankle/syndesmotic involvement); assess ankle stability, neurovascular status and compartment signs, with imaging and orthopaedic/virtual fracture clinic follow-up. Unstable ankle fractures need surgery, not drugs.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "If pain remains moderate despite the above, add codeine 30 mg orally every 6 hours as needed for a few days only (maximum 240 mg in 24 hours), with a laxative if constipated; severe pain needs hospital assessment and titrated opioid.",
+      "Alternatives/escalation: RICE, elevation, boot/cast and crutches with weight-bearing as advised. Antibiotics only for open fractures, per local open-fracture protocol with urgent orthopaedic/plastic referral and tetanus check."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy; codeine causes sedation, constipation and dependence — do not drive if drowsy and stop as pain settles. Seek urgent care for worsening severe pain, tense calf, pain on passive toe stretch, numbness, pale/cold foot or cast tightness (compartment syndrome).",
+    "source": "NICE NG38 fractures (non-complex) analgesia ladder; BNF paracetamol/ibuprofen/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Financial abuse / exploitation",
+    "exclude": "Financial abuse/exploitation has no drug treatment; management is safeguarding — assess capacity and immediate safety, document, involve safeguarding/social services and police/bank where appropriate, and support the person to protect finances and access advocacy."
+  },
+  {
+    "name": "Finasteride-masked significant rise",
+    "exclude": "A significant PSA rise on finasteride is a diagnostic red flag, not a drug-treatable condition: finasteride roughly halves PSA, so double the measured value and refer on the suspected-cancer pathway for prostate assessment/MRI; do not stop finasteride merely to interpret PSA or give antibiotics for an asymptomatic rise."
+  },
+  {
+    "name": "Fistula-in-ano",
+    "exclude": "Fistula-in-ano is cured only by surgical treatment (seton, fistulotomy or sphincter-sparing procedure after MRI/assessment); antibiotics do not close the tract and are reserved for associated abscess/cellulitis with drainage, while Crohn-related fistulas need specialist gastroenterology/colorectal care."
+  },
+  {
+    "name": "Fixed drug eruption",
+    "title": "Fixed drug eruption (genital) — stop the culprit drug, gentle topical steroid and barrier care",
+    "lines": [
+      "Scope: fixed drug eruption affecting genital skin/mucosa — a round dusky patch/erosion recurring at the same site after a drug (commonly NSAIDs, co-trimoxazole/sulfonamides, tetracyclines, paracetamol). Identify and permanently stop the culprit, record the allergy and warn about related drugs; exclude herpes/syphilis and other genital ulcer causes if uncertain.",
+      "Hydrocortisone 1% cream applied thinly to inflamed (non-eroded) genital skin once to twice daily for up to 7 days; avoid potent steroids on genital skin/mucosa unless dermatology advises.",
+      "Emollient/barrier ointment (e.g. plain petrolatum) to eroded areas several times daily, gentle cleansing and non-stick protection; paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) for pain — but only if paracetamol is not the suspected culprit.",
+      "Alternatives/escalation: cetirizine 10 mg orally once daily for a few days if itch is prominent. Widespread blistering, mucosal involvement at multiple sites, fever or skin pain suggests generalised bullous fixed drug eruption/Stevens-Johnson syndrome — emergency hospital/dermatology care, where systemic corticosteroids may be used. Residual brown pigmentation fades slowly and needs no treatment."
+    ],
+    "safety": "Never rechallenge with the culprit drug to test the diagnosis. Topical steroids on genital skin can cause thinning and mask infection (herpes/fungal); stop and seek review if pain, discharge, urinary retention or spreading ulceration develops.",
+    "source": "British Association of Dermatologists/DermNet fixed drug eruption guidance; BNF hydrocortisone/cetirizine/paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Flash burn",
+    "title": "Flash burn (skin, electrical arc) — analgesia, wound care, tetanus check; assess for deeper injury",
+    "lines": [
+      "Scope: superficial thermal flash burn to skin from an electrical arc/electric shock exposure; first confirm no ongoing electrical contact, assess airway/breathing/circulation, cardiac rhythm, entry/exit wounds, eye injury and burn depth/area — electrical injury can be deeper than it looks and may need ECG monitoring and burns referral.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "If pain remains moderate despite the above, add codeine 30 mg orally every 6 hours as needed for a few days only (maximum 240 mg in 24 hours), with a laxative if constipated; severe pain needs hospital assessment and titrated opioid.",
+      "Alternatives/escalation: cool running water for 20 minutes for thermal burns (if within 3 hours), remove jewellery, cover with cling film or a sterile non-adherent dressing; do not apply creams to a fresh burn before assessment. Check tetanus immunisation and boost per schedule if incomplete. Antibiotics and silver sulfadiazine are not routine for clean superficial burns — infected, deep, facial/hand/genital/joint or circumferential burns need burns service care."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy; codeine causes sedation, constipation and dependence — do not drive if drowsy and stop as pain settles. Seek urgent care for chest pain, palpitations, fainting, muscle pain/dark urine, blistering over a large area, or a burn that is white/charred/painless (deep burn).",
+    "source": "NICE/British Burn Association first aid and referral criteria; BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Flash burn (arc eye)",
+    "title": "Arc eye (photokeratitis) — lubricants and oral analgesia; never take-home anaesthetic drops",
+    "lines": [
+      "Scope: ultraviolet photokeratitis (arc eye/welder's flash) causing delayed bilateral eye pain, photophobia, tearing and grittiness; exclude foreign body, contact lens overwear, chemical injury and penetrating trauma. It is self-limiting, usually resolving in 24-48 hours.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "Preservative-free lubricating eye drops (e.g. hypromellose 0.3%) 1 drop into affected eye(s) as needed during the day, with lubricating ointment at bedtime if advised; cold compresses, sunglasses and eye rest help.",
+      "Alternatives/escalation: for severe ciliary-spasm pain, cyclopentolate 1% eye drops 1 drop up to three times daily for a short course may be used on eye-service/optometrist advice. Chloramphenicol 0.5% eye drops are only for a large epithelial defect or infection risk, per local eye guidance — not routine. Do not patch the eye and do not wear contact lenses until healed."
+    ],
+    "safety": "Never supply topical anaesthetic drops for home use — they prevent corneal healing and can cause ulceration and vision loss. Cyclopentolate blurs vision and dilates the pupil (do not drive; caution in angle-closure risk). Seek urgent eye care if vision is reduced, pain is one-sided/severe, discharge develops or symptoms persist beyond 48 hours.",
+    "source": "College of Optometrists Clinical Management Guideline: photokeratitis (arc eye); BNF analgesic/lubricant dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Foot fracture",
+    "title": "Foot fracture — analgesia, boot/crutches and elevation; urgent care for Lisfranc/compartment signs",
+    "lines": [
+      "Scope: foot fracture (metatarsal, phalangeal, calcaneal, talar or midfoot/Lisfranc injury); assess neurovascular status, swelling/compartments, open wounds and ability to bear weight, with imaging and fracture clinic/orthopaedic follow-up. Displaced, intra-articular, Lisfranc or calcaneal fractures may need surgery.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg or liver risk).",
+      "Add ibuprofen 400 mg orally three times daily with food for the shortest effective course (usually a few days) if NSAIDs are safe.",
+      "If pain remains moderate despite the above, add codeine 30 mg orally every 6 hours as needed for a few days only (maximum 240 mg in 24 hours), with a laxative if constipated; severe pain needs hospital assessment and titrated opioid.",
+      "Alternatives/escalation: elevation, ice, stiff-soled shoe/boot or cast and crutches with protected weight-bearing as advised. Antibiotics only for open fractures, per local protocol with urgent referral and tetanus check; consider VTE risk assessment if immobilised/non-weight-bearing."
+    ],
+    "safety": "Avoid NSAIDs with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulant use, NSAID-sensitive asthma or pregnancy; codeine causes sedation, constipation and dependence — do not drive if drowsy and stop as pain settles. Seek urgent care for severe/worsening pain, tense swollen foot, pain on passive toe stretch, numbness, pale/cold toes, or midfoot bruising with inability to bear weight.",
+    "source": "NICE NG38 fractures (non-complex) analgesia ladder; BNF paracetamol/ibuprofen/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Foreign body",
+    "exclude": "A vaginal foreign body causing abnormal bleeding is treated by prompt speculum examination and removal of the object (with examination under anaesthesia if needed); antibiotics are not routine after removal and are reserved for infection, ulceration/necrosis or toxic shock syndrome, which needs emergency hospital care."
+  }
+]

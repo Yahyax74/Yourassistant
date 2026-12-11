@@ -1,0 +1,207 @@
+[
+  {
+    "name": "Angiodysplasia",
+    "title": "Angiodysplasia bleeding — endoscopic haemostasis first; octreotide for recurrent transfusion-dependent bleeding",
+    "lines": [
+      "Scope: rectal/GI bleeding or iron-deficiency anaemia from gastrointestinal angiodysplasia in adults. Acute significant bleeding needs resuscitation, transfusion as indicated, review of anticoagulant/antiplatelet/NSAID therapy and urgent gastroenterology/endoscopy (e.g. argon plasma coagulation); drugs do not replace haemostasis or investigation for other causes.",
+      "Correct iron deficiency and anaemia (oral or IV iron and transfusion per haemoglobin, symptoms and local protocol) and stop or substitute culprit NSAIDs; decisions to continue antithrombotics need cardiology/gastroenterology balance of thrombosis versus rebleeding.",
+      "For recurrent, transfusion-dependent bleeding despite endoscopic therapy, a gastroenterology specialist may use long-acting octreotide 40 mg intramuscularly every 28 days for up to 12 months (off-label; the OCEAN trial regimen), with review of transfusion need and adverse effects.",
+      "Alternatives/escalation: repeat endoscopic therapy, interventional radiology embolisation or surgery for uncontrolled/localised bleeding. Thalidomide and hormonal therapy are not routine because of toxicity/limited benefit and are specialist-only if considered at all."
+    ],
+    "safety": "Octreotide can cause injection-site pain, diarrhoea/abdominal pain, gallstones, glucose intolerance/hypoglycaemia and bradycardia; monitor glucose and review interacting drugs. Do not delay resuscitation/endoscopy for drug therapy, and do not stop essential antithrombotics without specialist advice.",
+    "source": "OCEAN randomised trial of octreotide LAR in angiodysplasia-related bleeding (Gastroenterology 2024) and GI bleeding guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anterior cruciate tear",
+    "title": "Anterior cruciate ligament tear — analgesia, rehabilitation and selective reconstruction",
+    "lines": [
+      "Scope: acute knee injury with suspected/confirmed anterior cruciate ligament tear after excluding fracture, dislocation, locked knee and neurovascular injury. Protection, ice, compression, elevation, crutches as needed and early physiotherapy for swelling, range of movement and quadriceps activation are the foundation; no drug heals the ligament.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for the first few days to weeks.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain/swelling persists and NSAIDs are safe; topical NSAID gel is a lower-systemic-risk alternative.",
+      "Alternatives/escalation: a short course of a weak opioid only for severe breakthrough pain if other analgesia is insufficient/unsuitable, with laxative/antiemetic advice. Refer orthopaedics/sports medicine for instability, locked knee, associated meniscal/cartilage injury or high-demand pivoting activity; reconstruction is selective, not automatic."
+    ],
+    "safety": "NSAIDs: avoid/caution with peptic ulcer or GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants and pregnancy. Opioids cause sedation, constipation and dependence — lowest dose, shortest course, do not drive if impaired.",
+    "source": "ACL injury rehabilitation/orthopaedic guidance and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anticholinergic drug effect (reduced sweating)",
+    "exclude": "No drug safely restores sweating while an anticholinergic culprit continues; management is reducing/stopping/substituting the culprit where safe, cooling, hydration and heat-illness precautions."
+  },
+  {
+    "name": "Anticoagulant or bleeding disorder",
+    "title": "Haematuria on anticoagulation or with a bleeding disorder — investigate the source; reverse only major bleeding",
+    "lines": [
+      "Scope: visible or non-visible haematuria attributed to an anticoagulant or bleeding disorder. Anticoagulation does not exclude urological malignancy, stones or infection, so investigate by haematuria pathway; assess haemoglobin, clot retention, renal function, INR/DOAC timing and the thrombotic indication before changing therapy.",
+      "Minor/stable bleeding: usually continue anticoagulation while investigating, encourage hydration if not contraindicated, stop NSAIDs/alcohol excess and treat UTI if present. Withhold the anticoagulant and seek haematology/urology advice if bleeding is heavy, haemoglobin is falling, clots obstruct, or a procedure is needed.",
+      "Major/life-threatening warfarin bleeding: stop warfarin, give phytomenadione (vitamin K) 5 mg IV slowly plus 4-factor PCC dosed by INR/weight (25 units/kg if INR 2-3.9, 35 units/kg if 4-6, 50 units/kg if >6, maximum 5000 units) under haematology/local protocol. Dabigatran: idarucizumab 5 g IV. Apixaban/rivaroxaban: andexanet alfa where licensed/available for life-threatening or uncontrolled GI bleeding, otherwise PCC 50 units/kg (maximum 5000 units) on haematology advice; edoxaban has no licensed andexanet indication in the UK summary used.",
+      "Alternatives/escalation: bladder irrigation/catheter for clot retention, transfusion, cystoscopy/imaging and treatment of the source. Known bleeding disorders (e.g. von Willebrand disease, haemophilia) need haematology-directed factor/desmopressin therapy specific to the disorder — do not improvise doses."
+    ],
+    "safety": "Reversal and withholding anticoagulation risk thrombosis/stroke; PCC/andexanet are prothrombotic and vitamin K IV must be slow. Avoid tranexamic acid in upper urinary tract bleeding unless specialist-advised because clot can obstruct the ureter/bladder. Restart timing needs a documented thrombosis-versus-bleeding plan.",
+    "source": "NHS anticoagulant over-anticoagulation/bleeding guidance and BNF reversal dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anticoagulant-unmasked bleeding",
+    "title": "Postmenopausal bleeding on anticoagulation — urgent cancer exclusion; do not attribute to the drug alone",
+    "lines": [
+      "Scope: bleeding after the menopause in a woman taking an anticoagulant. This is postmenopausal bleeding until proved otherwise: urgent gynaecology assessment with pelvic examination, transvaginal ultrasound and endometrial sampling/hysteroscopy as indicated, even if bleeding settles or INR is high.",
+      "Stable/light bleeding: usually continue anticoagulation pending urgent assessment unless gynaecology/haematology advise otherwise; check full blood count, ferritin, renal function and INR/DOAC adherence/interactions, stop NSAIDs and correct supratherapeutic anticoagulation by local protocol.",
+      "Heavy bleeding with haemodynamic compromise or falling haemoglobin: resuscitate, transfuse as indicated, withhold anticoagulant and seek urgent gynaecology/haematology help. Warfarin major bleeding: phytomenadione 5 mg IV slowly plus INR/weight-dosed 4-factor PCC (25-50 units/kg, maximum 5000 units). Dabigatran: idarucizumab 5 g IV; apixaban/rivaroxaban reversal with andexanet alfa only within its licensed/local criteria, otherwise PCC on haematology advice.",
+      "Alternatives/escalation: treat the found cause (atrophy, polyp, hyperplasia, cancer, cervix/vagina lesion); local oestrogen or progestogen therapy only after malignancy is excluded and on gynaecology advice. Document when/if anticoagulation restarts."
+    ],
+    "safety": "Attributing postmenopausal bleeding to anticoagulation alone can miss endometrial cancer. Reversal/withholding risks thrombosis; PCC/andexanet are prothrombotic. Tranexamic acid must not be used to mask bleeding or delay investigation.",
+    "source": "NICE NG12 suspected cancer/postmenopausal bleeding pathway principles and NHS anticoagulant bleeding guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Anxiety / panic",
+    "title": "Anxiety/panic with drenching night sweats — exclude organic causes, then treat the anxiety disorder",
+    "lines": [
+      "Scope: drenching night sweats attributed to anxiety/panic only after excluding infection (including TB), malignancy/lymphoma, thyrotoxicosis, menopause, hypoglycaemia, alcohol/drug withdrawal and culprit drugs (e.g. SSRIs, opioids, endocrine therapy). Reassess urgently if sweats persist, or with fever, weight loss, lymphadenopathy or cough.",
+      "First-line for generalised anxiety/panic disorder is psychological therapy (CBT) and self-help, sleep, caffeine/alcohol and exercise measures. If drug treatment is chosen for generalised anxiety disorder, sertraline 25 mg orally once daily for 1 week, then 50 mg once daily, increased in 50 mg steps at intervals of at least 1 week if needed/tolerated, maximum 200 mg daily (unlicensed for generalised anxiety disorder in the UK; NICE-preferred SSRI).",
+      "Alternatives: another SSRI or an SNRI if sertraline is ineffective/not tolerated; pregabalin is a later option in generalised anxiety disorder on specialist/prescriber advice. For panic disorder, an SSRI licensed for panic (e.g. sertraline with the same cautious titration) plus CBT is preferred.",
+      "Avoid routine benzodiazepines for anxiety/panic and do not use anticholinergics to suppress sweating as a substitute for diagnosis and anxiety treatment. Review response, adverse effects and suicide risk, especially early and in younger adults."
+    ],
+    "safety": "SSRIs can initially worsen anxiety and themselves cause sweating, nausea, sexual dysfunction, hyponatraemia and bleeding with NSAIDs/anticoagulants; do not stop abruptly. Benzodiazepines risk dependence, sedation and falls.",
+    "source": "NICE CG113 generalised anxiety/panic disorder and BNF sertraline dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anxiety or psychogenic",
+    "title": "Psychogenic/anxiety-related hiccups — reassurance and breathing measures; drugs only if persistent",
+    "lines": [
+      "Scope: hiccups attributed to anxiety/psychogenic causes after excluding reflux, gastric distension, CNS, metabolic, thoracic and drug causes, especially if hiccups persist beyond 48 hours. Most acute episodes settle with reassurance, slow breathing/breath-holding, sipping cold water and treating anxiety triggers.",
+      "No drug is needed for brief self-limiting hiccups. If hiccups persist beyond 48 hours despite simple measures and cause review, options with limited evidence include baclofen 5-10 mg orally three times daily (unlicensed for hiccups), titrated cautiously and tapered rather than stopped suddenly after regular use.",
+      "Alternative: metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups; reduce dose if under 60 kg, older or renal impairment), particularly if reflux/gastric stasis coexists, plus a PPI such as omeprazole 20 mg orally once daily for 4-8 weeks if reflux is present.",
+      "Alternatives/escalation: chlorpromazine 25 mg orally three times daily is licensed only for intractable hiccups and needs specialist caution. Treat a diagnosed anxiety disorder with CBT and, if drug treatment is chosen, an SSRI by its own guideline rather than sedatives for hiccups."
+    ],
+    "safety": "Baclofen causes sedation, hypotonia and hypotension and withdrawal if stopped abruptly. Metoclopramide/chlorpromazine can cause extrapyramidal effects, sedation, hypotension and QT prolongation. Persistent hiccups can signal serious pathology — do not label psychogenic without assessment.",
+    "source": "Scottish Palliative Care Guidelines hiccups and persistent-hiccup treatment reviews; BNF dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anxiety, depression or delusion",
+    "title": "Itching with anxiety, depression or delusional infestation — treat the psychiatric disorder, protect the skin",
+    "lines": [
+      "Scope: itching where anxiety/depression amplifies scratching, or a fixed delusional belief of infestation, after excluding scabies/infestation, eczema, cholestasis, renal failure, thyroid disease, iron deficiency, malignancy and culprit drugs. Use emollients, lukewarm washing, nail care and habit-reversal; avoid repeated antiparasitic courses without evidence of infestation.",
+      "For depression/anxiety with prominent itch and poor sleep, mirtazapine 15 mg orally at night, increased after 1-2 weeks to 30 mg at night if needed/tolerated (maximum 45 mg daily), may help mood, sleep and itch perception. Alternative: sertraline 25 mg orally once daily for 1 week, then 50 mg once daily, titrated in 50 mg steps at least weekly to a maximum of 200 mg daily, if an SSRI better fits the disorder.",
+      "For delusional infestation/parasitosis, arrange joint dermatology-psychiatry care; a specialist may use risperidone starting at 0.5-1 mg orally once daily and titrating slowly to the lowest effective dose (often 1-2 mg daily in reported practice), reviewing benefit over weeks to months.",
+      "Alternatives/escalation: CBT/psychological therapy for anxiety, depression and skin-picking; sedating antihistamines are not anti-itch treatment for psychogenic itch and should not be routine. Urgent psychiatric assessment if there is self-harm, severe excoriation/infection or risk to others."
+    ],
+    "safety": "Mirtazapine: sedation, weight gain, dry mouth and rare agranulocytosis (sore throat/fever needs urgent blood count). SSRIs: bleeding, hyponatraemia, sexual dysfunction and discontinuation symptoms. Risperidone: extrapyramidal effects, hyperprolactinaemia, metabolic effects, QT prolongation and increased stroke risk in older people with dementia.",
+    "source": "Psychodermatology/delusional parasitosis reviews and BNF mirtazapine/sertraline/risperidone dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Aortoiliac blockage (Leriche)",
+    "title": "Leriche syndrome — secondary prevention and revascularisation; PDE5 inhibitor only if safe",
+    "lines": [
+      "Scope: aortoiliac occlusive disease with buttock/thigh claudication, reduced femoral pulses and erectile dysfunction. Urgent vascular assessment; acute limb ischaemia (pain, pallor, pulselessness, paraesthesia, paralysis, perishing cold) is an emergency. Smoking cessation, exercise therapy, blood-pressure/diabetes/lipid control are essential.",
+      "Secondary prevention unless contraindicated: clopidogrel 75 mg orally once daily (aspirin 75 mg once daily if clopidogrel is not tolerated) and atorvastatin 80 mg orally once daily, with antihypertensive/diabetes therapy titrated to targets and local guidance.",
+      "For erectile dysfunction after cardiovascular assessment, sildenafil 50 mg orally about 1 hour before sexual activity, maximum 100 mg in 24 hours (25 mg starting dose if older, hepatic/renal impairment or interacting drugs), recognising response may be poor until inflow is restored.",
+      "Alternatives/escalation: endovascular angioplasty/stenting or surgical bypass/endarterectomy by vascular specialists for lifestyle-limiting claudication, rest pain, ulceration or gangrene. Vacuum devices, intracavernosal therapy or prosthesis are urology options if PDE5 inhibitors fail or are unsafe."
+    ],
+    "safety": "Never combine PDE5 inhibitors with nitrates or nicorandil (severe hypotension); caution with alpha-blockers, unstable angina, recent MI/stroke and severe hypotension. Clopidogrel/aspirin increase bleeding, especially with NSAIDs/anticoagulants; statins can cause muscle pain — seek advice for unexplained muscle tenderness with fever/malaise.",
+    "source": "NICE NG147 peripheral arterial disease secondary-prevention principles, Leriche syndrome reviews and BNF sildenafil dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "ARFID — fear of aversive consequences of eating",
+    "title": "ARFID, fear of aversive consequences — CBT-AR and nutrition; SSRI only for anxiety comorbidity",
+    "lines": [
+      "Scope: avoidant/restrictive food intake disorder driven by fear of choking, vomiting, pain or allergic-type consequences, without body-image disturbance. Assess weight/BMI trajectory, nutritional deficiencies, swallowing/GI/allergy causes, anxiety/OCD and safeguarding; involve dietitian and eating-disorder/psychology services. No drug is licensed specifically for ARFID.",
+      "Core treatment is CBT-AR with graded exposure to feared foods/situations, regular structured eating and dietitian-led nutritional rehabilitation. Correct documented deficiencies and consider a daily multivitamin/mineral preparation the person will take; oral nutritional supplements providing about 400-600 kcal/day between meals may bridge intake for a defined period if malnourished/at risk.",
+      "If a coexisting anxiety disorder/OCD is blocking exposure and drug treatment is chosen, sertraline 25 mg orally once daily for 1 week, then 50 mg once daily, increased in 50 mg steps at intervals of at least 1 week if needed/tolerated, maximum 200 mg daily, alongside therapy.",
+      "Alternatives/escalation: treat reflux, constipation, pain or allergy by their own guidance; mirtazapine or cyproheptadine are off-label, specialist-only adjuncts with thin evidence and are not routine. Escalate urgently for rapid weight loss, dehydration, electrolyte disturbance, bradycardia/hypotension or refeeding risk."
+    ],
+    "safety": "SSRIs can cause nausea/appetite change, initial anxiety, bleeding with NSAIDs/anticoagulants, hyponatraemia and discontinuation symptoms; monitor suicide risk early, especially in younger adults. Nutritional supplements can displace meals and need glucose/renal review.",
+    "source": "ARFID CBT-AR literature, NHS ARFID pathway summaries and BNF sertraline dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "ARFID — low interest in food",
+    "title": "ARFID, low interest in food — structured eating and nutrition; appetite drugs are specialist-only",
+    "lines": [
+      "Scope: avoidant/restrictive food intake disorder with low appetite/interest in eating and early fullness, without body-image disturbance. Exclude depression, ADHD stimulant effects, GI disease, endocrine causes, malignancy, dental/swallowing problems and culprit drugs; assess weight, deficiencies and psychosocial impact with dietitian/eating-disorder input. No drug is licensed specifically for ARFID.",
+      "Core treatment is CBT-AR adapted to low interest (regular meal/snack schedule, interoceptive exposure to fullness, energy-dense accepted foods) and dietitian-led nutritional rehabilitation. Correct documented deficiencies; consider a daily multivitamin/mineral preparation and, if malnourished/at risk, oral nutritional supplements providing about 400-600 kcal/day between meals for a defined period with weight review.",
+      "Specialist-only adjunct if appetite/nausea/anxiety block progress: mirtazapine 15 mg orally at night, increased after 1-2 weeks to 30 mg at night if needed/tolerated (maximum 45 mg daily), off-label for ARFID, with a stop/review date if weight/intake do not improve.",
+      "Alternatives/escalation: cyproheptadine and low-dose antipsychotics have only weak/off-label evidence and are not routine. Treat coexisting depression/ADHD/GI symptoms by their own guidance, reviewing appetite-suppressing drugs. Escalate for severe malnutrition or refeeding risk."
+    ],
+    "safety": "Mirtazapine causes sedation, increased appetite/weight, dry mouth and rare agranulocytosis; avoid alcohol excess and review interacting sedatives. Do not use appetite stimulants to replace nutritional/psychological treatment or medical monitoring.",
+    "source": "ARFID treatment reviews (no approved pharmacotherapy; mirtazapine off-label adjunct) and BNF mirtazapine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "ARFID — sensory avoidance",
+    "exclude": "No drug treats sensory avoidance in ARFID; management is CBT-AR/food chaining, occupational therapy where relevant, dietitian nutritional rehabilitation and correction of documented deficiencies."
+  },
+  {
+    "name": "Arthritis or pain disease",
+    "title": "Sexual problems from arthritis/pain — time analgesia, adapt activity and treat erectile/vaginal symptoms",
+    "lines": [
+      "Scope: sexual difficulty driven by arthritis or chronic pain, stiffness, fatigue, low mood or culprit drugs (e.g. opioids, some antidepressants/antihypertensives). Review disease control, mood, sleep, cardiovascular risk and medicines; physiotherapy, pacing, heat/cold, positioning aids and partner communication are part of treatment.",
+      "Time simple analgesia before sexual activity if helpful: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. For an inflammatory/osteoarthritis flare, topical NSAID gel to the painful joint (e.g. ibuprofen 5% gel applied up to three times daily) or ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe.",
+      "If erectile dysfunction coexists and cardiovascular assessment allows, sildenafil 50 mg orally about 1 hour before sexual activity, maximum 100 mg in 24 hours (25 mg start if older or interacting drugs/organ impairment). For vaginal dryness/dyspareunia, regular vaginal moisturisers and lubricants during sex; local oestrogen only if menopausal atrophy is diagnosed and after usual contraindication review.",
+      "Alternatives/escalation: rheumatology/pain review for uncontrolled inflammatory disease or neuropathic pain, psychosexual therapy, and urology/gynaecology referral for persistent erectile dysfunction, dyspareunia, pelvic pain or genital lesions. Avoid escalating opioids for chronic musculoskeletal pain."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions, especially with anticoagulants. PDE5 inhibitors must never be combined with nitrates/nicorandil and need caution with alpha-blockers and unstable cardiac disease. Opioids can worsen libido/erectile function and cause dependence.",
+    "source": "NICE NG226 osteoarthritis analgesia, chronic-pain/sexual-health principles and BNF paracetamol/ibuprofen/sildenafil dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Asherman syndrome",
+    "title": "Asherman syndrome — hysteroscopic adhesiolysis, then oestrogen/progestogen to regrow endometrium",
+    "lines": [
+      "Scope: intrauterine adhesions causing hypomenorrhoea/amenorrhoea, infertility or recurrent pregnancy loss, usually after uterine curettage/surgery or infection. Exclude pregnancy and other causes of amenorrhoea; diagnosis and treatment are by gynaecology, usually hysteroscopy. No drug alone divides established adhesions.",
+      "Definitive treatment is hysteroscopic adhesiolysis under direct vision, often with an anti-adhesion barrier/balloon or gel and planned second-look hysteroscopy, especially in moderate-severe disease.",
+      "After adhesiolysis, a commonly used specialist regimen is estradiol 2 mg orally twice daily for 30 days, with medroxyprogesterone acetate 10 mg orally once daily for the last 5-10 days to induce a withdrawal bleed; lower oestrogen doses (e.g. 2 mg daily) may be as effective as higher doses, so follow the operating specialist's protocol.",
+      "Alternatives/escalation: repeat adhesiolysis for reformed adhesions, fertility referral after cavity restoration, and counselling that pregnancy after moderate-severe Asherman syndrome carries higher miscarriage, preterm birth and abnormal placentation risk and needs early specialist antenatal care."
+    ],
+    "safety": "Oestrogen/progestogen: assess venous thromboembolism, migraine with aura, breast/endometrial cancer history, liver disease and smoking/age risks before use; seek urgent advice for leg swelling, chest pain, breathlessness, severe headache or visual change. Hysteroscopy risks include perforation, bleeding, infection and adhesion recurrence.",
+    "source": "Asherman syndrome hysteroscopic adhesiolysis cohort/trial regimens (estradiol with medroxyprogesterone) and oestrogen-dose RCT summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Aspiration / reflux-related wheeze",
+    "title": "Aspiration/reflux-related wheeze — treat reflux and aspiration risk; bronchodilator for wheeze",
+    "lines": [
+      "Scope: wheeze/cough linked to gastro-oesophageal reflux, laryngopharyngeal reflux or aspiration (dysphagia, neurological disease, reduced consciousness, vomiting). Assess oxygen saturation, aspiration pneumonia, asthma/COPD overlap and swallowing safety; speech-and-language/swallow assessment, oral hygiene, upright positioning and head-of-bed elevation matter as much as drugs.",
+      "For reflux symptoms, omeprazole 20 mg orally once daily 30-60 minutes before breakfast for 4-8 weeks, then review and step down to the lowest effective dose; full-dose therapy may be 20-40 mg once daily depending on oesophagitis/severity and local guidance. Add an alginate (e.g. sodium alginate/potassium bicarbonate) 10-20 mL orally after meals and at bedtime for breakthrough/postprandial or nocturnal symptoms.",
+      "For wheeze/bronchospasm, salbutamol 100 micrograms inhaled via spacer, 1-2 puffs as needed (repeat per acute asthma guidance if severe), and treat underlying asthma/COPD by its own guideline. Antibiotics are not routine for chemical aspiration pneumonitis; treat aspiration pneumonia, if diagnosed, by local antimicrobial guidance.",
+      "Alternatives/escalation: review culprit drugs that worsen reflux/sedation, weight/smoking/alcohol measures, and refer gastroenterology/respiratory/ENT for refractory reflux, recurrent pneumonia, dysphagia, weight loss, anaemia or vomiting. Anti-reflux surgery is selective and does not guarantee respiratory improvement."
+    ],
+    "safety": "PPIs: headache, diarrhoea, magnesium/B12 effects with long-term use, bone fracture and Clostridioides difficile risk; review need regularly and check interactions (e.g. clopidogrel). Salbutamol can cause tremor, tachycardia and hypokalaemia. Sedatives/opioids increase aspiration risk.",
+    "source": "NICE CG184 gastro-oesophageal reflux disease PPI principles and BNF omeprazole/alginate/salbutamol dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

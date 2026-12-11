@@ -1,0 +1,195 @@
+[
+  {
+    "name": "Genital herpes",
+    "title": "Genital herpes — oral aciclovir early, suppressive therapy if frequent",
+    "lines": [
+      "Scope: first or recurrent genital herpes simplex in an adult; take a viral swab/PCR and full sexual-health screen, ask about urinary retention, pregnancy and immune status, and start antivirals as early as possible — within 5 days of onset or while new lesions form for a first episode.",
+      "First episode: aciclovir 400 mg orally three times daily for 5 days (extend if new lesions appear or healing is incomplete); alternative aciclovir 200 mg orally five times daily for 5 days. Immunocompromised/HIV-positive first episode: aciclovir 400 mg orally five times daily for 7-10 days, with sexual-health/HIV specialist advice.",
+      "Recurrent episode (episodic, start at prodrome/within 1 day): aciclovir 800 mg orally three times daily for 2 days, or 400 mg orally three times daily for 3-5 days. Suppression for frequent recurrences (e.g. more than 6 episodes a year): aciclovir 400 mg orally twice daily, reviewed/interrupted every 6-12 months to reassess need.",
+      "Alternatives/supportive: valaciclovir or famciclovir per BNF/local sexual-health protocol if adherence favours fewer doses; paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) and saline bathing for pain. Topical antivirals are not recommended. Advise abstinence while lesions are present and offer partner notification."
+    ],
+    "safety": "Reduce aciclovir dose in renal impairment and ensure hydration (crystalluria/AKI risk, especially IV or high dose); nausea, headache and dizziness occur. Urinary retention, meningism, severe/prolonged disease or pregnancy (especially first episode near term) needs urgent specialist care; lesions not healing on treatment may indicate resistance in immunocompromise.",
+    "source": "BNF aciclovir indications/dose (genital herpes first/recurrent/suppression) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Genital tuberculosis",
+    "title": "Genital tuberculosis — standard 6-month anti-tuberculous therapy, specialist-led",
+    "lines": [
+      "Scope: female genital tract tuberculosis (usually tubal/endometrial, presenting with absent periods, infertility or pelvic mass) confirmed or strongly suspected after gynaecology/TB specialist assessment, HIV test, drug-susceptibility testing and baseline liver, renal and visual checks; treatment is as for pulmonary TB and must be supervised by a TB service.",
+      "Intensive phase (2 months, daily oral, weight-based): rifampicin 10 mg/kg (maximum 600 mg), isoniazid 5 mg/kg (maximum 300 mg), pyrazinamide 15-30 mg/kg (maximum 2 g) and ethambutol 15-25 mg/kg, adjusted to local weight-band tables and susceptibilities; add pyridoxine 25 mg orally daily with isoniazid to prevent neuropathy.",
+      "Continuation phase (4 months, daily oral): rifampicin 10 mg/kg (maximum 600 mg) plus isoniazid 5 mg/kg (maximum 300 mg) with pyridoxine, giving 6 months total for drug-susceptible disease; extend/change only on TB specialist advice (e.g. drug resistance, intolerance, extensive disease).",
+      "Alternatives/escalation: drug-resistant TB needs a specialist-designed longer regimen — never add a single drug to a failing regimen. Surgery is not routine and is reserved for persistent mass, fistula, obstruction or diagnostic uncertainty, usually after at least several weeks of therapy; counsel that tubal infertility may persist despite cure and refer for fertility advice."
+    ],
+    "safety": "Rifampicin, isoniazid and pyrazinamide are hepatotoxic — baseline and symptom-guided LFTs, stop and seek urgent advice for jaundice/vomiting; rifampicin is a potent enzyme inducer (hormonal contraception and many drugs fail — use non-hormonal contraception) and colours urine orange. Ethambutol can cause optic neuritis (report visual change), isoniazid neuropathy/hepatitis, pyrazinamide hyperuricaemia/gout. Support adherence; notify public health/TB service.",
+    "source": "WHO/standard extrapulmonary TB regimen and female genital TB reviews (2 months HRZE then 4 months HR, weight-based doses) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "GI disease (malabsorption, IBD, ulcer)",
+    "exclude": "Umbrella label spanning malabsorption, inflammatory bowel disease and peptic ulcer as causes of weight loss; there is no single drug treatment — each underlying condition (e.g. coeliac disease, Crohn's disease, ulcer) has its own specific therapy, so a generic card would risk wrong treatment. Investigate and treat the identified cause, with dietitian support."
+  },
+  {
+    "name": "Glandular fever",
+    "title": "Glandular fever — supportive analgesia only; avoid aminopenicillins",
+    "lines": [
+      "Scope: infectious mononucleosis (usually EBV) presenting with sore throat, fever and lymphadenopathy in an adult; it is self-limiting over 2-4 weeks and needs no antibiotic or antiviral. Assess airway, hydration, spleen size, jaundice and blood count/LFTs if unwell.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for throat pain and fever while symptoms last.",
+      "Add or alternate ibuprofen 400 mg orally three times daily with food for a short course if pain/fever persist and NSAIDs are safe; encourage fluids and rest, and avoid alcohol while LFTs are abnormal.",
+      "Alternatives/escalation: no routine corticosteroids or aciclovir — steroids are specialist-only for impending airway obstruction, severe thrombocytopenia or haemolytic anaemia. If confirmed streptococcal tonsillitis coexists, use phenoxymethylpenicillin per local guidance, not amoxicillin/ampicillin. Avoid contact sports and heavy lifting for at least 3-4 weeks because of splenic rupture risk."
+    ],
+    "safety": "Avoid amoxicillin and ampicillin — they commonly precipitate a widespread maculopapular rash in glandular fever (not true penicillin allergy). NSAID cautions: renal impairment, ulcer, asthma, anticoagulants, dehydration. Seek urgent care for stridor/drooling, inability to swallow fluids, severe left-upper-quadrant/shoulder-tip pain, jaundice or bleeding.",
+    "source": "NICE CKS/BMJ Best Practice infectious mononucleosis supportive care; BNF paracetamol/ibuprofen dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glandular fever (mononucleosis)",
+    "title": "Glandular fever (mononucleosis) with fever — antipyretic supportive care, no antibiotic",
+    "lines": [
+      "Scope: febrile infectious mononucleosis (usually EBV) in an adult; fever, pharyngitis and posterior cervical lymphadenopathy are typical and settle over 2-4 weeks, although fatigue may linger. Exclude airway compromise, dehydration, splenic complications and alternative causes of prolonged fever.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for fever and myalgia.",
+      "Ibuprofen 400 mg orally three times daily with food may be added/alternated for a short course if fever or throat pain persist and NSAIDs are safe; maintain oral hydration and rest as tolerated.",
+      "Alternatives/escalation: antibiotics, antivirals (aciclovir/valaciclovir) and routine corticosteroids do not shorten uncomplicated illness and are not recommended; corticosteroids are specialist-only for airway obstruction, severe thrombocytopenia or haemolytic anaemia. Avoid contact sports/heavy lifting for at least 3-4 weeks (splenic rupture risk) and avoid alcohol if hepatitis is present."
+    ],
+    "safety": "Do not give amoxicillin/ampicillin — high risk of a glandular-fever rash. Check NSAID safety (kidneys, ulcer, asthma, anticoagulants, dehydration) and total paracetamol from combination products. Urgent review for breathing difficulty, drooling, inability to drink, severe abdominal/shoulder-tip pain, jaundice, bruising/bleeding or fever persisting beyond the expected course.",
+    "source": "NICE CKS/BMJ Best Practice infectious mononucleosis supportive care; BNF paracetamol/ibuprofen dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Glenohumeral osteoarthritis",
+    "title": "Glenohumeral osteoarthritis — exercise first, short NSAID courses, injection or arthroplasty referral",
+    "lines": [
+      "Scope: symptomatic glenohumeral (shoulder) osteoarthritis in an adult after excluding septic/inflammatory arthritis, fracture and referred pain; core treatment is education, activity modification and a tailored physiotherapy programme (range, rotator-cuff and scapular strengthening), with drugs only to support function.",
+      "Topical NSAID (e.g. ibuprofen 5% gel or diclofenac 1% gel) applied to the shoulder up to three to four times daily per product directions for painful flares, as first-line drug treatment with lower systemic exposure.",
+      "If topical treatment is insufficient and NSAIDs are safe: ibuprofen 400 mg orally three times daily with food, or naproxen 250-500 mg orally twice daily, at the lowest effective dose for the shortest time, with omeprazole 20 mg orally once daily for gastroprotection if GI risk. Paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) only infrequently/short-term if NSAIDs are unsuitable or ineffective.",
+      "Alternatives/escalation: intra-articular corticosteroid injection by an experienced practitioner may give short-term relief (often only weeks) to support exercise; strong opioids, glucosamine and hyaluronic-acid injections are not recommended. Refer to shoulder orthopaedics if severe pain/functional loss persists despite conservative care, for arthroplasty assessment."
+    ],
+    "safety": "Oral NSAIDs: GI bleeding, renal impairment, hypertension/heart failure, asthma and interactions (anticoagulants, ACE inhibitors/diuretics) — review need regularly. Injection risks include infection, post-injection flare, hyperglycaemia and bleeding; exclude joint infection first. A hot, swollen, severely painful shoulder with fever is not OA until sepsis is excluded.",
+    "source": "BNF/NICE osteoarthritis treatment summary applied to glenohumeral OA; NHS shoulder OA guidance (analgesia, injection, physiotherapy) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Global cerebral hypoperfusion",
+    "exclude": "Global cerebral hypoperfusion is a mechanism (transient whole-brain under-perfusion causing syncope/presyncope), not a single disease with a specific drug; treatment is entirely of the cause — e.g. stopping culprit antihypertensives, fluids for volume depletion, or pacing/arrhythmia treatment for cardiac syncope — so no safe generic dose card can be written. Risk-stratify with ECG and lying/standing BP and treat the identified cause."
+  },
+  {
+    "name": "Glomus tumour",
+    "exclude": "No drug treatment exists for a glomus tumour; complete surgical excision (usually transungual or lateral approach by a hand surgeon) is the treatment of choice and is usually curative for the pain, cold sensitivity and pinpoint tenderness. Analgesia is only symptomatic while awaiting referral, so no disease-specific Rx card is appropriate."
+  },
+  {
+    "name": "Gonococcal proctitis",
+    "title": "Gonococcal proctitis — single-dose ceftriaxone, cover chlamydia, test of cure",
+    "lines": [
+      "Scope: rectal Neisseria gonorrhoeae infection in an adult, usually sexually acquired; take rectal (and pharyngeal/genital as indicated) NAAT plus gonococcal culture before treatment, screen for chlamydia, syphilis and HIV, and arrange sexual-health follow-up and partner notification. Consider LGV/herpes/syphilis if proctitis is severe.",
+      "Ceftriaxone 1 g intramuscularly as a single dose (UK BASHH regimen for uncomplicated anogenital infection when susceptibility is unknown), given in a sexual-health setting.",
+      "If chlamydial infection has not been excluded: add doxycycline 100 mg orally twice daily for 7 days; if LGV is suspected/confirmed, extend doxycycline on sexual-health advice (typically 21 days).",
+      "Alternatives/escalation: penicillin/cephalosporin allergy or treatment failure needs urgent sexual-health/microbiology advice guided by culture susceptibilities (e.g. ciprofloxacin 500 mg orally single dose only if proven susceptible; cefixime/spectinomycin-based dual therapy per BASHH) — do not improvise. Advise abstinence until treatment complete, symptoms resolved and partners treated; arrange test of cure."
+    ],
+    "safety": "Check cephalosporin/penicillin allergy before ceftriaxone; IM injection pain and hypersensitivity can occur. Doxycycline: photosensitivity, oesophagitis (take upright with water), avoid in pregnancy. Persistent rectal pain, discharge, bleeding or fever may mean LGV, herpes, syphilis, IBD or abscess rather than simple gonorrhoea — re-assess rather than repeating antibiotics blindly.",
+    "source": "BASHH gonorrhoea guideline (ceftriaxone 1 g IM single dose; alternatives) and chlamydia co-treatment guidance — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gout / crystal arthritis",
+    "title": "Gout / crystal arthritis — NSAID, colchicine or steroid for the flare; allopurinol long-term",
+    "lines": [
+      "Scope: acute gout flare in an adult (sudden hot, swollen, exquisitely painful joint); exclude septic arthritis — aspirate if in doubt, especially with fever, prosthetic joint or immunosuppression. Treat as early as possible and rest/ice/elevate the joint.",
+      "First-line options (choose by comorbidity): naproxen 750 mg orally initially, then 250 mg orally every 8 hours until 1-2 days after the attack resolves, with omeprazole 20 mg orally once daily for gastroprotection; or ibuprofen 400-800 mg orally three times daily with food for the same short duration.",
+      "Alternative: colchicine 500 micrograms orally two to four times daily until symptoms relieve, maximum 6 mg per course and do not repeat the course within 3 days; or prednisolone 30 mg orally once daily for 5 days if NSAIDs/colchicine are contraindicated, not tolerated or ineffective (intra-articular steroid is an option for a single accessible joint once infection is excluded). Paracetamol 500 mg to 1 g every 4-6 hours as needed (maximum 4 g/day) as adjunct.",
+      "Long-term/alternatives: do not stop established allopurinol/febuxostat during a flare. Discuss urate-lowering therapy after recurrent flares, tophi or renal disease: allopurinol 100 mg orally once daily initially (lower/slower in renal impairment), increased about every 4 weeks to target serum urate below 360 micromol/L, with flare prophylaxis (e.g. colchicine 500 micrograms once or twice daily) for up to 6 months when starting. Address alcohol, weight, diuretics and cardiovascular risk."
+    ],
+    "safety": "NSAIDs: GI, renal and cardiovascular harm, especially with anticoagulants/ACE inhibitors/diuretics. Colchicine has a narrow therapeutic index — diarrhoea/vomiting herald toxicity, reduce dose in renal/hepatic impairment and check interactions (clarithromycin, ciclosporin, statins). Steroids raise glucose/BP and mask sepsis. Allopurinol: stop and seek urgent care for rash (hypersensitivity syndrome); interacts with azathioprine/warfarin.",
+    "source": "NICE NG219 gout and BNF gout/colchicine/allopurinol dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gout or crystal arthritis",
+    "title": "Gout or crystal arthritis mimicking skin infection — treat the flare, but exclude sepsis first",
+    "lines": [
+      "Scope: an acutely red, hot, swollen joint (often first toe/foot/hand) where gout/crystal arthritis is likely but cellulitis, abscess or septic arthritis are in the differential; crystal disease and infection can coexist. Aspirate the joint for crystals, Gram stain and culture whenever sepsis is possible, and do not let a gout label delay antibiotics/surgical review if infection is suspected.",
+      "If infection is excluded and gout is the working diagnosis: naproxen 750 mg orally initially, then 250 mg orally every 8 hours until 1-2 days after resolution, with omeprazole 20 mg orally once daily if GI risk; or ibuprofen 400-800 mg orally three times daily with food, short course only.",
+      "Alternatives: colchicine 500 micrograms orally two to four times daily until relief, maximum 6 mg per course, no repeat course within 3 days; or prednisolone 30 mg orally once daily for 5 days only when NSAIDs/colchicine are unsuitable AND joint infection has been reasonably excluded. Add paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day).",
+      "Long-term: continue established allopurinol/febuxostat during the flare; after recovery discuss urate-lowering therapy (allopurinol 100 mg orally once daily initially, titrated about every 4 weeks to urate below 360 micromol/L, with colchicine 500 micrograms once/twice daily flare prophylaxis for up to 6 months) if flares recur or tophi/renal disease are present. Review diuretics, alcohol and weight."
+    ],
+    "safety": "Steroids and NSAIDs can mask septic arthritis — worsening pain, fever, spreading redness, pus, lymphangitis or failure to improve in 24-48 hours needs urgent re-assessment for infection/abscess. Colchicine toxicity (diarrhoea, vomiting) and interactions; NSAID GI/renal/cardiovascular risks; allopurinol rash needs immediate review. Calcium pyrophosphate (pseudogout) flares are treated similarly but allopurinol does not help.",
+    "source": "NICE NG219 gout and BNF gout/colchicine/allopurinol dosing; septic-arthritis exclusion principles — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Grade I: minimal envenomation",
+    "title": "Grade I minimal snake envenomation — observation and analgesia, no antivenom unless it progresses",
+    "lines": [
+      "Scope: snake bite with only minimal local signs (mild pain/swelling confined near the bite) and no systemic features, coagulopathy, neurotoxicity or rapidly spreading swelling, assessed in a facility able to give antivenom and monitor serially; grading can change, so observe with repeated examination, vital signs and baseline bloods/clotting as local protocol requires (commonly at least 12-24 hours).",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for local pain; immobilise and elevate the limb, clean the wound, remove constricting items and mark/measure swelling progression.",
+      "Update tetanus immunisation if not up to date, per local schedule; give IV fluids only if volume-depleted or as local protocol directs. Avoid NSAIDs and intramuscular injections until coagulopathy is excluded.",
+      "Alternatives/escalation: antivenom is NOT indicated for truly minimal, non-progressing envenomation — but any spreading swelling, blistering/necrosis, bleeding, abnormal clotting, vomiting, ptosis/weakness, hypotension or falling urine output means immediate escalation for species-appropriate antivenom and critical-care/toxinology advice, with dose by local protocol. No tourniquet, incision, suction, ice or traditional remedies; routine prophylactic antibiotics are not recommended unless wound infection/necrosis develops."
+    ],
+    "safety": "Minimal at presentation does not guarantee a benign course — delayed coagulopathy, neurotoxicity and renal failure occur with some species, so discharge only after the locally recommended observation period with clear return advice. Antivenom itself carries anaphylaxis/serum-sickness risk, which is why it is withheld when envenomation is minimal and stable. Document species/photo if safely available; never delay transfer to identify the snake.",
+    "source": "WHO snakebite envenoming guidance (antivenom for signs of envenoming, paracetamol for pain, first aid) and envenomation grading/monitoring reviews — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Graves (pretibial) / myxoedema",
+    "title": "Graves pretibial myxoedema — potent topical steroid under occlusion plus compression",
+    "lines": [
+      "Scope: thyroid dermopathy/pretibial myxoedema in Graves disease (non-pitting waxy plaques over the shins, sometimes with leg swelling); mild asymptomatic disease may need no drug treatment. Normalise thyroid function with endocrinology, stop smoking, manage weight, and exclude venous/lymphatic oedema, cellulitis and heart failure as contributors to leg swelling.",
+      "Clobetasol propionate 0.05% ointment applied thinly to affected plaques once daily under occlusion (e.g. cling-film wrap) overnight, as a monitored trial of about 4-6 weeks, then taper to intermittent/pulsed use on dermatology advice if responding; potent betamethasone preparations are an alternative.",
+      "Compression stockings/wraps providing about 20-40 mmHg, if arterial circulation permits, to reduce lymphatic oedema, plus leg elevation, emollients and trauma avoidance.",
+      "Alternatives/escalation: intralesional triamcinolone (e.g. about 5 mg/mL) by dermatology for nodular/resistant areas; pentoxifylline 400 mg orally three times daily is reported only as an adjunct in specialist case series, not routine. Systemic steroids/immunosuppressants are not first-line for skin disease alone; severe elephantiasic, ulcerated or function-limiting disease needs combined dermatology/endocrinology care."
+    ],
+    "safety": "Ultrapotent topical steroids under occlusion cause skin atrophy, telangiectasia, bruising and ulceration and can be absorbed systemically — use the smallest area/duration, avoid broken/infected skin, and review response. Check pulses/ABPI before compression in arterial disease or neuropathy. Rapidly spreading redness, pain or fever suggests cellulitis, not myxoedema flare.",
+    "source": "Pretibial myxoedema treatment reviews/DermNet (topical corticosteroid under occlusion, compression 20-40 mmHg, intralesional steroid) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gustatory sweating (Frey)",
+    "title": "Gustatory sweating (Frey) — topical antiperspirant/anticholinergic first, botulinum toxin if troublesome",
+    "lines": [
+      "Scope: Frey syndrome — sweating/flushing over the cheek/preauricular area triggered by eating, usually after parotid surgery, trauma or infection; confirm the distribution, exclude other causes of facial sweating, and start with trigger avoidance (spicy, sour, hot foods, alcohol) and reassurance if mild.",
+      "Aluminium chloride 20% solution applied thinly to completely dry affected skin at night, washed off after 6-8 hours, nightly for about 1 week then reduced to the minimum frequency that controls sweating (a 2-week trial judges response); keep away from eyes and broken skin.",
+      "Alternative topical anticholinergic: glycopyrrolate 0.5-2% cream/solution applied to the affected area once daily (or less often if controlled), where available/prescribed, for a trial of several weeks.",
+      "Alternatives/escalation: intradermal botulinum toxin A injections by a specialist (small units injected in a grid about 1 cm apart over the mapped sweating area) give the longest relief, typically many months, and can be repeated; oral glycopyrrolate 1 mg twice daily is occasionally used for refractory cases under specialist supervision. Surgery is a last resort."
+    ],
+    "safety": "Aluminium chloride commonly irritates facial skin — apply only to dry, intact skin, stop/reduce if dermatitis develops, and avoid occlusion. Topical/oral anticholinergics can cause dry mouth, blurred vision, urinary retention and constipation, especially if applied near the eyes or used systemically. Botulinum toxin can cause temporary facial weakness/asymmetry and needs specialist mapping/dosing; avoid in pregnancy and neuromuscular junction disorders unless specialist advises.",
+    "source": "International Hyperhidrosis Society gustatory hyperhidrosis guidance and Frey syndrome reviews (aluminium chloride, topical glycopyrrolate, botulinum toxin A) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Gynaecomastia",
+    "title": "Gynaecomastia — remove the cause first; tamoxifen only for early tender disease, specialist-led",
+    "lines": [
+      "Scope: benign glandular breast enlargement in a man; distinguish from pseudogynaecomastia (fat) and from male breast cancer (hard, eccentric, fixed lump, nipple change/discharge, nodes — urgent referral). Review drugs (spironolactone, antiandrogens, cimetidine, digoxin, calcium-channel blockers, anabolic steroids, cannabis, opioids), alcohol/liver disease, thyroid, renal and gonadal causes, with hormone tests as indicated.",
+      "Stop, reduce or substitute the culprit drug where safe (do not stop essential therapy such as antiandrogens without the prescribing team) and treat the underlying cause; drug-induced gynaecomastia often regresses over 3-6 months. Paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) or ibuprofen 400 mg orally three times daily with food short-term for tenderness if NSAIDs are safe.",
+      "For early (florid, usually under 12 months), tender/symptomatic gynaecomastia persisting despite cause removal, a specialist may offer off-label tamoxifen 10-20 mg orally once daily for a defined course (commonly 3-6 months) with review of pain and size.",
+      "Alternatives/escalation: raloxifene 60 mg orally once daily is an alternative selective oestrogen-receptor modulator in specialist practice; danazol and aromatase inhibitors are less effective/not routine. Long-standing fibrous gynaecomastia (over about 12 months) responds poorly to drugs — refer to breast/endocrine/plastic surgery for subcutaneous mastectomy +/- liposuction if persistent, painful or psychologically distressing."
+    ],
+    "safety": "Tamoxifen/raloxifene are off-label here: venous thromboembolism, hot flushes and visual symptoms — avoid or seek specialist advice with prior VTE/thrombophilia and stop for leg swelling/chest pain. Testosterone replacement only for proven hypogonadism under endocrinology (it can aromatise and worsen gynaecomastia). Any suspicious lump needs cancer-pathway assessment regardless of drug history.",
+    "source": "Gynaecomastia guidelines/reviews (withdraw culprit, tamoxifen 10-20 mg/day or raloxifene 60 mg/day, surgery for fibrous disease); BNF analgesic dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

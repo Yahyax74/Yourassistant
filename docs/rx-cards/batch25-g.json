@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Delusional disorder",
+    "title": "Delusional disorder — specialist antipsychotic trial plus psychological therapy",
+    "lines": [
+      "Scope: persistent fixed delusions without prominent hallucinations/disorganisation, after excluding schizophrenia, mood psychosis, dementia, delirium, substances and medical causes; assess risk to self/others, safeguarding and capacity, and refer psychiatry. Evidence for drug treatment is limited and largely observational, so agree goals and review points.",
+      "Risperidone 1 mg orally once daily initially (0.5 mg in older/frail adults), increased slowly by 0.5-1 mg at intervals of at least 1-2 weeks according to response/tolerability to the lowest effective dose, commonly 2-4 mg daily; judge response over 6-12 weeks at a tolerated dose before switching.",
+      "Offer CBT adapted for delusions/psychosis and family/carer support alongside medication; treat coexisting depression/anxiety by their own guidance.",
+      "Alternatives/escalation: another second-generation antipsychotic chosen by psychiatry according to metabolic, prolactin, cardiac and movement-effect profile, or a long-acting injection if adherence is the main problem and oral tolerability is established. Do not combine antipsychotics routinely; clozapine is not first-line for delusional disorder."
+    ],
+    "safety": "Baseline and monitoring of weight, blood pressure, glucose/HbA1c, lipids, prolactin symptoms, ECG where indicated and extrapyramidal effects; risperidone can cause sedation, postural hypotension, hyperprolactinaemia and movement disorders. Seek urgent help for fever/rigidity/confusion (possible neuroleptic malignant syndrome) or escalating risk.",
+    "source": "NICE NG178 psychosis principles and delusional-disorder treatment reviews/BNF risperidone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Dementia with Lewy bodies",
+    "title": "Dementia with Lewy bodies — cholinesterase inhibitor; avoid antipsychotics",
+    "lines": [
+      "Scope: fluctuating cognition, recurrent visual hallucinations, REM sleep behaviour disorder and/or parkinsonism with falls; specialist diagnosis, falls/orthostatic BP assessment, medication review (stop anticholinergics and dopamine blockers where possible), physiotherapy/occupational therapy and carer support.",
+      "Offer donepezil 5 mg orally once daily at night for at least 4 weeks, increased to 10 mg once daily if tolerated and beneficial (mild-moderate disease; consider also in severe disease), on specialist advice.",
+      "Alternative: rivastigmine 1.5 mg orally twice daily, increased in steps of 1.5 mg twice daily at intervals of at least 2 weeks to a usual 3-6 mg twice daily as tolerated, or rivastigmine patch 4.6 mg/24 hours daily increased after at least 4 weeks to 9.5 mg/24 hours if tolerated. Galantamine only if donepezil/rivastigmine are not tolerated.",
+      "Alternatives/escalation: memantine 5 mg orally once daily, increased by 5 mg weekly to 20 mg once daily, if cholinesterase inhibitors are not tolerated/contraindicated. Parkinsonism treatment (levodopa) is specialist-only and may worsen hallucinations; REM sleep behaviour disorder needs sleep-safety measures and specialist review before any sedative."
+    ],
+    "safety": "Severe neuroleptic sensitivity: avoid haloperidol and other antipsychotics/dopamine blockers (including metoclopramide/prochlorperazine) unless a specialist judges benefit outweighs risk — reactions can include rigidity, confusion, falls, neuroleptic malignant syndrome and death. Cholinesterase inhibitors can cause nausea, diarrhoea, bradycardia/syncope and worsen tremor; check pulse/ECG where indicated.",
+    "source": "NICE NG97 dementia (Lewy body recommendations) and BNF donepezil/rivastigmine/memantine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Dependency / immobility",
+    "exclude": "Dependent leg swelling from immobility has no effective drug treatment and diuretics are not indicated without heart failure or another fluid-overload cause; management is elevation, mobilisation, compression only after arterial assessment, skin care and VTE risk assessment."
+  },
+  {
+    "name": "Depression from other illness",
+    "title": "Depression with another illness — treat the illness and depression together",
+    "lines": [
+      "Scope: depressive disorder in an adult with a chronic physical illness (or symptoms driven by illness/pain/disability), after checking for hypothyroidism, anaemia, B12 deficiency, substance/medication effects, delirium and suicide risk. Optimise treatment of the underlying illness, pain, sleep and function; offer psychological therapy and behavioural activation alongside any drug.",
+      "For more severe or persistent depression where an antidepressant is chosen, sertraline 50 mg orally once daily (25 mg daily initially if older, frail or interaction-prone), increased in 50 mg steps at intervals of at least 1 week if needed/tolerated, maximum 200 mg daily; review at 2 weeks, then regularly, and continue at least 6 months after remission for a first episode.",
+      "Alternative: mirtazapine 15 mg orally at night, increased after 2-4 weeks to 30 mg at night if needed (maximum 45 mg daily), particularly with poor sleep/appetite or SSRI intolerance, accepting sedation/weight gain.",
+      "Alternatives/escalation: choose by comorbidity and interactions (e.g. avoid citalopram/escitalopram QT issues, tricyclics in cardiac disease, duloxetine in liver disease); refer psychiatry/liaison for psychosis, high risk, bipolar features, non-response or complex polypharmacy. Do not use antidepressants routinely for subthreshold/mild symptoms without a specific indication."
+    ],
+    "safety": "SSRIs: nausea, hyponatraemia, bleeding risk with NSAIDs/anticoagulants/antiplatelets, serotonin syndrome with tramadol/triptans/MAOIs/linezolid, discontinuation symptoms if stopped abruptly, and early increased suicidal thoughts in younger adults. Check sodium and interacting drugs, especially in older people and those on diuretics.",
+    "source": "NICE NG222 depression and CG91 depression with chronic physical health problem; BNF sertraline/mirtazapine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Depression, psychosis or catatonia",
+    "title": "Speech difficulty from depression, psychosis or catatonia — urgent psychiatry; lorazepam for catatonia",
+    "lines": [
+      "Scope: reduced/absent speech (mutism, poverty of speech) from severe depression, psychosis or catatonia, after excluding stroke/aphasia, delirium, seizures, neuroleptic malignant syndrome and medical causes. This needs same-day psychiatric and medical assessment, risk/nutrition/hydration review and observation; do not assume a primary speech disorder.",
+      "Catatonia: lorazepam challenge 1-2 mg IV/IM or 2 mg orally (lower, 0.5-1 mg, if older/frail/respiratory risk), reassessed after minutes (IV) to 30 minutes (oral); if responsive, continue scheduled lorazepam in divided doses titrated by specialists, commonly starting around 1-4 mg/day and sometimes higher, then taper slowly once resolved to avoid relapse.",
+      "Psychotic depression: specialist combination of an antidepressant (e.g. sertraline 50 mg orally once daily, titrated as tolerated to a maximum of 200 mg daily) plus an antipsychotic (e.g. olanzapine 5-10 mg orally once daily), or ECT where severity, refusal to eat/drink, high risk or non-response dictates. Psychosis without catatonia is treated with a specialist-chosen antipsychotic at BNF dose.",
+      "Alternatives/escalation: ECT is second-line for catatonia not responding to benzodiazepines within days, and earlier for malignant/life-threatening catatonia. Avoid antipsychotics in catatonia/NMS until specialists advise, as dopamine blockade can worsen both."
+    ],
+    "safety": "Lorazepam: sedation, falls, respiratory depression (especially with opioids/alcohol) and dependence; monitor airway, temperature, rigidity, CK, renal function and VTE/nutrition in immobile catatonia. Antidepressant/antipsychotic metabolic, cardiac, movement and suicide-risk monitoring applies; fever with rigidity/confusion is an emergency.",
+    "source": "British Association for Psychopharmacology catatonia guideline 2023 and NICE NG222 psychotic depression principles; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Diabetes or sugar-related palsy",
+    "title": "Facial palsy in diabetes — early prednisolone if Bell-type, protect the eye, control glucose",
+    "lines": [
+      "Scope: acute unilateral lower-motor-neuron facial weakness in a person with diabetes, after excluding stroke (forehead sparing/other neurology), Ramsay Hunt syndrome (ear vesicles/severe otalgia), otitis/necrotising otitis externa, parotid mass, Lyme disease and gradual/recurrent palsy. Diabetes increases Bell palsy risk and worsens prognosis but is not a contraindication to steroids.",
+      "If Bell-type palsy presents within 72 hours, prednisolone 50 mg orally once daily for 10 days (alternative regimen 60 mg daily for 5 days then reducing by 10 mg daily to complete 10 days), with a glucose-monitoring and diabetes-medication adjustment plan during and shortly after the course.",
+      "Eye protection for incomplete closure: lubricating eye drops by day, ointment and eyelid taping/patch at night, and urgent ophthalmology/ENT advice for pain, redness, visual change or corneal exposure. Simple analgesia (paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g/day) for ear/facial pain.",
+      "Alternatives/escalation: antiviral alone is not recommended; add aciclovir only on specialist advice, e.g. suspected Ramsay Hunt syndrome (aciclovir 800 mg orally five times daily for 7 days with corticosteroid, renal dose adjustment). Refer ENT/neurology if no recovery by 4-8 weeks, bilateral/recurrent, or any atypical feature."
+    ],
+    "safety": "Prednisolone raises glucose and blood pressure and can cause insomnia, mood change, fluid retention and dyspepsia; monitor capillary glucose closely, adjust hypoglycaemic therapy/insulin proactively and consider gastroprotection if GI risk is high. Do not delay stroke assessment for steroids.",
+    "source": "NICE CKS Bell's palsy management and BNF prednisolone/aciclovir dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Diabetes predisposing to perianal sepsis",
+    "title": "Perianal sepsis in diabetes — urgent drainage; antibiotics are an adjunct, not a substitute",
+    "lines": [
+      "Scope: perianal pain/lump/abscess in a person with diabetes; same-day surgical assessment for incision and drainage, pus culture, glucose/ketone and sepsis assessment. Diabetes/immunocompromise, cellulitis, systemic sepsis or inadequate drainage are indications for adjunctive antibiotics.",
+      "After drainage, if cellulitis/diabetes-related risk is present and oral therapy is appropriate: co-amoxiclav 625 mg orally three times daily for 5 days, reviewed against culture and local antimicrobial policy (stop sooner if drainage is complete, cellulitis absent and the surgical team advises).",
+      "Severe infection, spreading cellulitis, sepsis or necrotising infection: IV broad-spectrum therapy per local intra-abdominal/soft-tissue policy with urgent surgical debridement assessment — do not delay theatre for antibiotics. Penicillin allergy needs microbiology advice for a Gram-negative plus anaerobic alternative.",
+      "Alternatives/escalation: optimise glucose control (variable-rate insulin if systemically unwell/not eating, per inpatient protocol), VTE prophylaxis assessment and wound care. Escalate immediately for pain out of proportion, crepitus, bullae, rapidly spreading erythema, hypotension or Fournier gangrene features."
+    ],
+    "safety": "Co-amoxiclav: allergy, diarrhoea/C. difficile, cholestatic jaundice and interactions; adjust in renal impairment and check prior resistant organisms. Antibiotics alone will not sterilise an undrained abscess, and apparent improvement must not mask deep ischiorectal/supralevator or necrotising infection.",
+    "source": "Perianal abscess antimicrobial guidance (NHS Right Decisions) and BNF co-amoxiclav dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Diabetic / autonomic neuropathy",
+    "title": "Faecal incontinence in diabetic autonomic neuropathy — firm the stool, planned emptying",
+    "lines": [
+      "Scope: faecal incontinence from diabetic/autonomic (including pudendal) neuropathy, after excluding overflow from constipation/impaction, diarrhoea causes (metformin, infection, bile-acid malabsorption, coeliac disease), rectal prolapse/mass and cauda equina features. Optimise glucose control; no drug reverses established neuropathy. Continence assessment, skin care, pads and pelvic-floor/biofeedback referral are core.",
+      "If stools are loose and overflow/infection excluded: loperamide starting very low, 500 micrograms to 1 mg orally once daily (syrup for sub-2 mg doses) or 2 mg capsules, titrated up or down by the patient to a firm formed stool, maximum 16 mg daily in divided doses; it can be used long term at the lowest effective dose.",
+      "If constipation/overflow coexists, treat that first: macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water titrated to soft stool, with planned rectal emptying (suppositories/enemas) on continence-specialist advice; do not add loperamide to hard/infrequent stools.",
+      "Alternatives/escalation: codeine phosphate or co-phenotrope only if loperamide is not tolerated, on specialist advice. Refer colorectal/continence services for sphincter assessment, irrigation, sacral nerve stimulation or surgery if conservative measures fail; review constipating/loosening drugs."
+    ],
+    "safety": "Loperamide: constipation, abdominal distension and, at high/abused doses, serious cardiac arrhythmia — never exceed 16 mg/day for this indication and avoid in acute undiagnosed diarrhoea, ulcerative colitis flare or obstruction. Codeine adds sedation, dependence and constipation.",
+    "source": "NICE CG49 faecal incontinence in adults and BNF loperamide/macrogol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Diffuse oesophageal spasm",
+    "title": "Diffuse/distal oesophageal spasm — treat reflux first, then smooth-muscle relaxants",
+    "lines": [
+      "Scope: intermittent dysphagia/chest pain with manometric distal oesophageal spasm, after excluding cardiac pain, achalasia, stricture, eosinophilic oesophagitis and malignancy. Reassurance, small slow meals, avoiding very hot/cold triggers and gastroenterology follow-up; evidence for all drugs is limited/small trials.",
+      "Treat coexisting reflux even if symptoms are atypical: omeprazole 20 mg orally once daily for 8-12 weeks, then review/step down to the lowest effective dose.",
+      "For frequent spasm symptoms, a smooth-muscle relaxant on specialist advice: diltiazem 60 mg orally three times daily (modified-release equivalent may be used), or isosorbide dinitrate 5-10 mg sublingually 5-10 minutes before meals/on demand for infrequent episodes.",
+      "Alternatives/escalation: low-dose amitriptyline 10 mg orally at night, increased slowly to 25 mg at night if tolerated, for visceral pain hypersensitivity; sildenafil 25-50 mg orally daily is specialist-only/off-label with small-study evidence. Refractory cases may need botulinum toxin injection, peroral endoscopic myotomy or surgery in a specialist centre."
+    ],
+    "safety": "Never combine nitrates with sildenafil/other PDE5 inhibitors (severe hypotension). Diltiazem/nitrates/sildenafil can cause headache, flushing and postural hypotension/falls; diltiazem interacts with many drugs and can constipate. Amitriptyline: sedation, dry mouth, urinary retention, QT prolongation and danger in overdose. New/progressive dysphagia, weight loss or vomiting needs re-investigation.",
+    "source": "Distal oesophageal spasm reviews (Gastroenterology & Hepatology) and BNF omeprazole/diltiazem/isosorbide dinitrate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Displaced tooth",
+    "exclude": "No drug repositions a displaced tooth; management is urgent dental/maxillofacial assessment for repositioning and splinting, imaging and follow-up, with analgesia only as an adjunct and tetanus/antibiotic decisions made by the dental team."
+  },
+  {
+    "name": "Donovanosis (granuloma inguinale)",
+    "title": "Donovanosis — prolonged azithromycin until lesions fully heal",
+    "lines": [
+      "Scope: painless beefy-red genital ulceration from Klebsiella granulomatis, confirmed where possible by tissue smear/biopsy (Donovan bodies) or PCR, with testing for HIV, syphilis and other STIs, partner notification/treatment assessment and genitourinary medicine referral. Exclude malignancy if lesions are atypical or fail to heal.",
+      "Azithromycin 1 g orally once weekly or 500 mg orally once daily, for more than 3 weeks and until all lesions have completely healed.",
+      "Alternatives (same minimum duration/healing endpoint): doxycycline 100 mg orally twice daily, or erythromycin base 500 mg orally four times daily, or co-trimoxazole 960 mg (160/800 mg) orally twice daily. In pregnancy use azithromycin or erythromycin on specialist advice and avoid doxycycline.",
+      "Alternatives/escalation: if no improvement in the first few days, seek specialist advice about adding another agent such as gentamicin; extensive, destructive or non-healing disease may need surgery after infection control. Follow up until healing and watch for relapse."
+    ],
+    "safety": "Azithromycin/erythromycin: QT prolongation and interactions (erythromycin is a strong CYP3A inhibitor), GI upset and liver effects. Doxycycline: photosensitivity, oesophagitis and avoidance in pregnancy. Co-trimoxazole: hyperkalaemia, renal impairment, myelosuppression and sulfonamide allergy. Abstain from sex until lesions healed and partners assessed.",
+    "source": "CDC Sexually Transmitted Infections Treatment Guidelines 2021, granuloma inguinale (donovanosis), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Double vision from one eye",
+    "exclude": "Monocular double vision is an optical/ocular problem (refractive error, cataract, corneal or lens disease, macular disease) with no drug treatment; management is ophthalmology/optometry assessment and correction or surgery for the underlying eye cause."
+  },
+  {
+    "name": "Drug or diet effect",
+    "title": "Change in bowel habit from a drug or diet — remove the culprit, then symptom treatment",
+    "lines": [
+      "Scope: new constipation or diarrhoea temporally linked to a drug (e.g. opioids, antimuscarinics, iron, calcium-channel blockers; metformin, magnesium, antibiotics, SSRIs, orlistat) or diet (lactose/fructose intolerance, caffeine, alcohol, artificial sweeteners, abrupt fibre change), after excluding red flags — bleeding, weight loss, anaemia, nocturnal diarrhoea, fever, obstruction or a mass — which need investigation regardless.",
+      "First step for both patterns: stop, reduce, retime or substitute the culprit with the prescriber, and remove/reduce the dietary trigger with dietitian advice if restriction is broad; do not stop essential therapy abruptly.",
+      "Constipation while the culprit is adjusted: macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water titrated to soft stool, plus senna 15 mg orally at night if emptying remains difficult; avoid bulk-forming laxatives in opioid-induced constipation and exclude obstruction/impaction first.",
+      "Diarrhoea once infection/inflammation is excluded: loperamide 2 mg orally after each loose stool as needed, maximum 16 mg daily, for short-term symptom control only. Alternatives/escalation: treat bile-acid diarrhoea, lactose intolerance or other specific causes by their own guidance; persistent change beyond the culprit's withdrawal needs GI assessment."
+    ],
+    "safety": "Laxatives: cramps, diarrhoea and electrolyte disturbance; avoid stimulants in obstruction. Loperamide must not mask infective/inflammatory diarrhoea and high doses risk cardiac arrhythmia. Metformin-related diarrhoea may need formulation change rather than abandoning diabetes control without a replacement plan.",
+    "source": "NICE CKS constipation/diarrhoea principles and BNF macrogol/senna/loperamide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug or hormone-therapy bone pain",
+    "title": "Bone/joint pain on hormone therapy — analgesia, duloxetine for aromatase-inhibitor arthralgia",
+    "lines": [
+      "Scope: bone, joint or muscle pain attributed to hormone/endocrine therapy (e.g. aromatase inhibitors, GnRH analogues, androgen deprivation) or another drug, after excluding metastasis/progression, fracture, infection, inflammatory arthritis, osteomalacia/vitamin D deficiency and hypercalcaemia. Do not stop cancer endocrine therapy without oncology advice; exercise and physiotherapy help aromatase-inhibitor musculoskeletal symptoms.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain is inflammatory and NSAIDs are safe, or topical NSAID gel for localised joint pain. For persistent aromatase-inhibitor arthralgia, duloxetine 30 mg orally once daily for 1 week then 60 mg once daily (off-label for this indication) may be tried with review of benefit at 6-12 weeks.",
+      "Alternatives/escalation: oncology may switch endocrine agent or schedule a brief treatment break; acupuncture has trial support for aromatase-inhibitor arthralgia. Check bone health (DXA, calcium/vitamin D, fracture risk) and use bisphosphonate/denosumab only for osteoporosis/bone-protection indications, not as a simple analgesic. New focal, nocturnal or progressive pain needs imaging."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, heart failure, hypertension, asthma and anticoagulant interactions. Duloxetine: nausea, sedation, hyponatraemia, bleeding risk, serotonin syndrome with interacting drugs and discontinuation symptoms — taper, do not stop abruptly; avoid in significant liver disease.",
+    "source": "Aromatase-inhibitor musculoskeletal syndrome trials/reviews (duloxetine 30 mg to 60 mg) and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug or muscle disease",
+    "title": "Chronic muscle pain from a drug or muscle disease — stop the culprit, check CK, simple analgesia",
+    "lines": [
+      "Scope: chronic widespread/localised muscle pain attributed to a drug (e.g. statin, fibrate, colchicine, antiretroviral, checkpoint inhibitor) or an underlying muscle disease, after assessing weakness, dark urine, fever/rash, thyroid disease, vitamin D deficiency and inflammatory myopathy. Check creatine kinase, renal function, TSH and medication timeline; objective weakness or very high CK needs urgent specialist assessment.",
+      "Stop or substitute the culprit drug with the prescriber (e.g. statin pause and later rechallenge/switch only by lipid guidance if symptoms and CK settle); treat the underlying muscle/endocrine disease by its own specialist guidance. Graded exercise/physiotherapy and sleep/mood treatment are core for chronic pain.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course, or topical NSAID gel for localised pain, only if NSAIDs are safe.",
+      "Alternatives/escalation: for chronic primary pain with neuropathic features, amitriptyline 10 mg orally at night increased slowly as tolerated (usual pain range 25-75 mg at night) or duloxetine 30 mg daily increasing to 60 mg daily may be considered under NICE chronic-pain guidance. Avoid starting opioids, gabapentinoids or benzodiazepines for chronic primary pain; refer rheumatology/neurology for weakness, raised CK, rash or diagnostic doubt."
+    ],
+    "safety": "Muscle pain with weakness, cola-coloured urine, oliguria or CK markedly raised may be rhabdomyolysis/myositis — stop the culprit and seek urgent care. NSAID GI/renal/cardiovascular cautions apply; amitriptyline/duloxetine cause sedation, anticholinergic effects, hyponatraemia and discontinuation symptoms if stopped abruptly.",
+    "source": "NICE NG193 chronic pain and BNF paracetamol/ibuprofen/amitriptyline/duloxetine dosing; statin muscle-symptom principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
