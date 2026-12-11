@@ -1,0 +1,195 @@
+[
+  {
+    "name": "Normal discharge",
+    "title": "Physiological discharge — no antimicrobial treatment",
+    "lines": [
+      "Scope: discharge assessed as physiological (clear/white, non-offensive, varying with cycle, pregnancy or contraception) with no infective or non-infective cause identified.",
+      "Drug: none — do not prescribe an antibiotic, antifungal or antiseptic/douche for normal discharge; there is no dose or duration because no medicine is indicated.",
+      "Advise gentle external washing with water or mild non-perfumed soap, avoidance of douches, vaginal washes, scented products and tight synthetic clothing, and safe sexual practice.",
+      "Alternative if features change: re-assess and test/treat for bacterial vaginosis, candida, trichomonas or other infection on its own diagnosis-specific card rather than treating empirically as 'normal'."
+    ],
+    "safety": "Seek review for change in colour, odour or consistency, itching, soreness, dysuria, pelvic pain, fever, intermenstrual or postcoital bleeding, a retained tampon, or discharge in pregnancy with pain, bleeding or fluid loss. A normal assessment does not exclude a sexually transmitted infection where risk exists — offer testing.",
+    "source": "NICE Clinical Knowledge Summary: Vaginal discharge (management scenario); NHS vaginal discharge guidance; summarised, not copied.",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Non-venomous or dry bite",
+    "title": "No antivenom — wound care, observation and tetanus review",
+    "lines": [
+      "Scope: bite confirmed non-venomous, or a venomous-species bite with no envenoming after appropriate observation and assessment; this card does not cover evolving local or systemic envenoming.",
+      "Drug: no antivenom and no routine prophylactic antibiotic for a dry/non-venomous bite. Clean and irrigate the wound, dress it, immobilise/elevate as advised locally and observe for delayed envenoming for the period advised by the local snakebite/poisons service.",
+      "Analgesia if needed: paracetamol 500 mg–1 g by mouth every 4–6 hours as needed, maximum 4 g in 24 hours, for the shortest time needed.",
+      "Tetanus: give a single reinforcing dose of tetanus-containing vaccine intramuscularly if the primary course is incomplete/unknown or the last dose was over 10 years ago; add human tetanus immunoglobulin 250 IU intramuscularly at a different site only where UKHSA wound criteria indicate it (500 IU for high-risk wounds, heavy contamination or delay over 24 hours)."
+    ],
+    "safety": "Dry bite is a retrospective judgement: increasing pain or swelling, bleeding, vomiting, ptosis, weakness, breathing difficulty or collapse means treat as envenoming and seek emergency/poisons advice immediately. Do not apply a tourniquet, cut or suck the wound, or apply ice/herbal remedies. Reduce paracetamol dose in low body weight, liver disease, malnutrition or heavy alcohol use and avoid duplicate paracetamol products.",
+    "source": "WHO guideline for management of snakebites; dry-bite review (Toxins 2020); UKHSA tetanus-prone wound guidance and human tetanus immunoglobulin SmPC; NHS paracetamol dosing; summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Non-thyroidal illness (sick euthyroid)",
+    "title": "No thyroid hormone — treat the underlying illness",
+    "lines": [
+      "Scope: abnormal thyroid tests (typically low T3, with normal/low TSH and normal or low free T4 in severe illness) explained by acute or chronic non-thyroidal illness, starvation or drugs, without established primary thyroid disease.",
+      "Drug: none for the thyroid pattern itself — do not start levothyroxine or liothyronine to normalise the numbers; there is no dose or duration because thyroid hormone is not recommended for non-thyroidal illness syndrome.",
+      "Treat the precipitating illness, review drugs that distort thyroid tests, support nutrition, and repeat thyroid function after recovery if the result would change management.",
+      "Alternative/exception: a patient with already-established hypothyroidism should usually continue their usual levothyroxine; suspected myxoedema coma or central hypothyroidism is a separate specialist emergency, not this card."
+    ],
+    "safety": "Thyroid hormone in this setting has no proven outcome benefit and can increase cardiac/metabolic demand, arrhythmia and ischaemia risk. Do not let an abnormal result distract from sepsis or other underlying illness; seek endocrine advice if free T4 is markedly low, TSH is markedly raised, or hypothyroid features persist after recovery.",
+    "source": "American Thyroid Association guideline on treatment of hospitalised patients with hypothyroidism (non-thyroidal illness section); summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Non-specific low sugar features",
+    "title": "Confirm glucose first — fast carbohydrate only if truly low",
+    "lines": [
+      "Scope: non-specific symptoms attributed to 'low sugar' without yet-confirmed hypoglycaemia; this card separates symptom relief from proven hypoglycaemia and its cause.",
+      "Measure capillary glucose during symptoms where possible. If glucose is below 4.0 mmol/L (70 mg/dL) and the person can swallow safely, give 15–20 g fast-acting carbohydrate by mouth (for example glucose tablets/gel to that labelled amount or 150–200 mL fruit juice), recheck after 10–15 minutes and repeat once or twice if still low.",
+      "Once glucose is at or above 4.0 mmol/L, give longer-acting carbohydrate (for example a normal carbohydrate-containing meal, or about 20 g such as two biscuits or a slice of bread) if the next meal is not due.",
+      "Alternative if glucose is normal during typical symptoms: do not keep loading sugar or start glucose-raising drugs; review diabetes medicines, alcohol, meals, adrenal/thyroid and other causes, and arrange investigation for recurrent unexplained episodes."
+    ],
+    "safety": "Confusion, slurred speech, seizure, reduced consciousness or unsafe swallowing is neuroglycopenia/severe hypoglycaemia — use that emergency card, do not give oral carbohydrate. Recurrent hypoglycaemia, especially with insulin or a sulfonylurea, needs same-day medical review and driving-safety advice; sulfonylurea and long-acting insulin episodes can recur for many hours.",
+    "source": "Joint British Diabetes Societies hospital hypoglycaemia guidance; American Diabetes Association Standards of Care, hypoglycaemia section; summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Non-accidental injury in a child",
+    "title": "Safeguarding and injury care — no drug treatment for the abuse",
+    "lines": [
+      "Scope: safety card for suspected inflicted injury in a child; there is no medicine that treats non-accidental injury — protection, paediatric assessment and referral are the treatment.",
+      "If the child is at immediate risk, contact emergency services/police and do not discharge them into an unsafe situation; otherwise refer promptly the same day to children's social care and the local safeguarding/paediatric team under local procedure.",
+      "Examine and treat each injury on its merits (analgesia dosed by weight from the BNF for Children, wound/fracture/head-injury care as indicated), arrange paediatric assessment including consideration of skeletal survey, ophthalmology and investigations for occult injury, and consider siblings/other children in the household.",
+      "Record objectively the history in the carer's and child's own words, developmental ability, timing, examination findings and body map/photographs per local policy; share information with safeguarding partners as required."
+    ],
+    "safety": "Suspicion, not proof, is the referral threshold — do not delay for certainty, do not promise secrecy and do not confront an alleged perpetrator. Any injury in a non-mobile infant, patterned bruising, or an absent/inconsistent/changing explanation is high concern. Sedation must never be used to manage disclosure or behaviour.",
+    "source": "NICE CG89 Child maltreatment: when to suspect maltreatment in under 18s; NICE NG89 Child abuse and neglect; summarised, not copied.",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Non-accidental burn",
+    "title": "Cool and cover the burn, safeguarding referral — no topical drug routine",
+    "lines": [
+      "Scope: safety card for a burn/scald where inflicted injury is suspected (for example absent/unsuitable explanation, non-mobile child, soft-tissue site, implement shape or forced-immersion pattern); burn care and safeguarding proceed in parallel.",
+      "First aid: remove clothing/jewellery near the burn unless stuck, cool under cool running water for 20 minutes as soon as possible (beneficial up to 3 hours after injury), then cover loosely with cling film laid over the burn or a clean non-fluffy dressing; keep the child warm.",
+      "Drug: no routine topical antibiotic, antiseptic cream, butter, toothpaste or home remedy. Give weight-based analgesia from the BNF for Children; tetanus prophylaxis and any antibiotic only if wound assessment indicates them.",
+      "Refer urgently to paediatrics/burns service and children's social care/local safeguarding team; document mechanism as given, burn distribution/depth/size, developmental stage and timing objectively, and consider other injuries and siblings."
+    ],
+    "safety": "Do not use ice or very cold water. Emergency assessment for large/deep burns, face/hands/feet/perineum/genital or circumferential burns, chemical/electrical burns, inhalation injury, shock or a very young infant. Do not discharge into an unsafe situation and do not let uncertainty about intent delay referral.",
+    "source": "NHS burns and scalds first aid; NICE CG89 thermal-injury recommendations; summarised, not copied.",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Noise damage or ageing",
+    "title": "No restorative drug — hearing assessment, aids and protection",
+    "lines": [
+      "Scope: gradual sensorineural hearing loss attributed to noise exposure and/or ageing after assessment; this card does not cover sudden, unilateral/asymmetric or conductive hearing loss.",
+      "Drug: none — no steroid, vitamin, vasodilator or other medicine restores noise-related or age-related sensorineural loss, so no dose or duration applies.",
+      "Offer audiology assessment and hearing aids where the person will benefit, assistive listening devices, communication strategies and tinnitus support where present; remove/treat earwax or middle-ear disease separately if found.",
+      "Prevention: hearing protection and noise-exposure reduction at work and leisure, and review ototoxic medicines only with the prescriber where a separate indication exists."
+    ],
+    "safety": "Sudden hearing loss, rapidly progressive or asymmetric loss, unilateral tinnitus, vertigo, ear pain/discharge, or neurological signs need urgent ENT/audiology pathways and must not be attributed to ageing. Steroids are only for specific indications such as idiopathic sudden sensorineural hearing loss under specialist guidance, not for chronic noise/age loss.",
+    "source": "NICE NG98 Hearing loss in adults: assessment and management; summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "No significant exposure / negligible risk",
+    "title": "No post-exposure prophylaxis after formal risk assessment",
+    "lines": [
+      "Scope: safety card only where a competent, agent-specific risk assessment (for example HIV, hepatitis, rabies or chemical exposure) has concluded there was no significant exposure or the risk is negligible; it does not replace that assessment.",
+      "Drug: none — do not give post-exposure prophylaxis, antidote, immunoglobulin or vaccine for this exposure solely for reassurance; unnecessary prophylaxis has real adverse effects and no benefit at negligible risk.",
+      "Complete any baseline/follow-up testing, wound care, routine immunisation review, contraception/pregnancy testing or sexual-health referral that the agent-specific pathway still recommends, and document the facts and reasoning.",
+      "Alternative if new facts emerge: re-assess immediately through the relevant specialist/poisons/sexual-health service, because several prophylaxis options are time-critical."
+    ],
+    "safety": "This conclusion is only as good as the history: uncertain source status, broken skin/mucosal contact, a bite/scratch from a potentially rabid animal, or a different agent/route can change the decision. Give clear return advice and do not use this card to dismiss a distressed patient without explanation and follow-up.",
+    "source": "Agent-specific post-exposure pathways as summarised in NHS HIV PEP risk-assessment guidance (PEP not recommended where risk is negligible); summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "No foreign body found (globus / mucosal scratch / resolved)",
+    "title": "Reassurance and irritation measures — no antibiotic or steroid",
+    "lines": [
+      "Scope: throat foreign-body sensation where assessment found no foreign body — globus sensation, a minor mucosal scratch, or symptoms already resolved — and no red-flag features.",
+      "Drug: none routinely — do not prescribe an antibiotic, steroid or acid suppression for globus/scratch alone. If scratch pain needs relief, paracetamol 500 mg–1 g by mouth every 4–6 hours as needed, maximum 4 g in 24 hours, for a few days only.",
+      "Explain that globus is a sensation without true obstruction, often worse on dry swallowing and with stress, muscle tension, throat clearing or reflux irritation; advise hydration, avoiding habitual throat clearing/coughing and voice strain, and reflux lifestyle measures where relevant.",
+      "Alternative: treat separately diagnosed reflux, postnasal drip, allergy or anxiety on their own cards; consider ENT/speech-and-language referral if symptoms persist or reassurance fails."
+    ],
+    "safety": "True dysphagia or odynophagia, drooling/airway symptoms, haemoptysis, persistent hoarseness, neck lump, unilateral pain/otalgia, weight loss or progressive symptoms are not simple globus — arrange urgent ENT/upper-GI assessment. Reduce paracetamol dose in low body weight, liver disease, malnutrition or heavy alcohol use.",
+    "source": "British Journal of General Practice globus practical guide; NHS globus referral guidance; NHS paracetamol dosing; summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Newborn jaundice (physiological)",
+    "title": "No drug — feeding support and bilirubin-threshold monitoring",
+    "lines": [
+      "Scope: well newborn with physiological jaundice and bilirubin below the treatment threshold for postnatal age in hours and gestational age; this card does not cover pathological, haemolytic or conjugated jaundice.",
+      "Drug: none — no medicine, sunlight exposure or stopping breastfeeding treats physiological jaundice. Support effective frequent feeding and review weight, hydration, stooling and alertness.",
+      "Measure bilirubin rather than judging by appearance alone and plot it against the NICE threshold graph/table for age and gestation; repeat as the pathway directs while levels are rising or near threshold.",
+      "Alternative if the threshold is crossed: start phototherapy in hospital under neonatal care; exchange transfusion and treatment of underlying illness are specialist decisions for high/rising levels or signs of bilirubin encephalopathy."
+    ],
+    "safety": "Urgent same-day assessment for jaundice in the first 24 hours, poor feeding, lethargy, fever, dehydration, rapidly deepening jaundice, pale/chalky stools or dark urine, or jaundice persisting beyond 14 days in a term baby (longer in preterm — follow local prolonged-jaundice pathway). Preterm and haemolysis/G6PD/sepsis lower the margin for watchful waiting.",
+    "source": "NICE CG98 Jaundice in newborn babies under 28 days and NICE CKS Jaundice in the newborn; summarised, not copied.",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Neurosyphilis, thyroid, diabetes",
+    "exclude": "Compound label naming three unrelated causes (neurosyphilis, thyroid disease and diabetes) rather than one diagnosis, so no single drug, dose, route or duration can be assigned safely. Each requires separate confirmation and its own regimen — for example specialist intravenous penicillin for confirmed neurosyphilis, thyroid hormone or antithyroid treatment only for proven thyroid dysfunction, and glucose-lowering treatment only for proven diabetes — and empirical treatment of all three would be harmful. Code and use the specific confirmed diagnosis instead."
+  },
+  {
+    "name": "Neuromuscular nocturnal hypoventilation",
+    "title": "Nocturnal non-invasive ventilation — no sedative drug treatment",
+    "lines": [
+      "Scope: symptomatic nocturnal hypoventilation from neuromuscular weakness, confirmed by sleep/blood-gas assessment under respiratory/neuromuscular specialist care.",
+      "Treatment: nocturnal non-invasive ventilation (NIV) with mode, pressures and backup rate individualised and titrated by the specialist service to ventilation goals and overnight monitoring; settings are not a fixed prescription dose and are reviewed as weakness progresses.",
+      "Drug: no medicine substitutes for ventilation. Avoid sedatives, opioids and other respiratory depressants unless a specialist directs them; treat chest infection, secretion retention and sialorrhoea separately, with airway-clearance techniques and cough assistance where provided.",
+      "Alternatives/adjuncts: daytime mouthpiece ventilation where bulbar function allows, and advance discussion of tracheostomy ventilation and goals of care where disease is progressive."
+    ],
+    "safety": "Oxygen alone can worsen hypercapnia in hypoventilation — give it only with blood-gas monitoring and specialist direction, targeting the prescribed saturation range. Morning headache, unrefreshing sleep, daytime sleepiness, breathlessness, weak cough or recurrent chest infections need urgent specialist review; acute hypercapnic failure is an emergency.",
+    "source": "CHEST clinical practice guideline: Respiratory management of patients with neuromuscular weakness (2023); summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Neuroglycopenia",
+    "title": "Emergency glucose — IV glucose, or glucagon if no IV access",
+    "lines": [
+      "Scope: neuroglycopenic features (confusion, behaviour change, slurred speech, focal signs, seizure or reduced consciousness) from hypoglycaemia in an adult; check capillary glucose immediately but do not delay treatment in a symptomatic patient.",
+      "If swallowing is safe and symptoms are mild: 15–20 g fast-acting carbohydrate by mouth, recheck glucose after 10–15 minutes and repeat if still below 4.0 mmol/L (70 mg/dL).",
+      "If swallowing is unsafe, consciousness is reduced or oral treatment fails: glucose 10% 150–200 mL intravenously over about 15 minutes (alternative glucose 20% 75–100 mL IV over 10–15 minutes per local protocol), recheck after 10 minutes and repeat if still low; follow with a glucose 10% infusion titrated to glucose if hypoglycaemia recurs.",
+      "Alternative with no IV access: glucagon 1 mg intramuscularly or subcutaneously once, protect the airway/recovery position, obtain IV access and give IV glucose if there is no response within 10 minutes. Once recovered and swallowing safely, give about 20 g longer-acting carbohydrate (more after glucagon, per local protocol) and monitor for recurrence."
+    ],
+    "safety": "Never give oral carbohydrate or fluids if swallowing is unsafe. Glucagon may fail where glycogen is depleted (starvation, heavy alcohol use, liver disease, adrenal insufficiency) and can cause vomiting. Find and treat the cause, review insulin/sulfonylurea therapy, observe for recurrence — especially sulfonylurea or long-acting insulin — and give driving-safety advice; persistent neurology after glucose correction needs urgent assessment for another cause.",
+    "source": "Joint British Diabetes Societies hospital hypoglycaemia guidance; BNF/BNFC glucagon dosing; American Diabetes Association Standards of Care, hypoglycaemia section; summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Neurogenic (spinal injury)",
+    "exclude": "Ambiguous label for haemodynamic instability after spinal cord injury rather than a single prescribable condition. Definitive care is trauma resuscitation, exclusion of haemorrhage, spinal imaging/decompression decisions and critical-care vasopressor infusion (usually noradrenaline) titrated minute-to-minute to an individualised mean arterial pressure target, with bradycardia treatment as needed; no fixed drug dose or duration can be given safely in a general Rx card, and a generic dose could worsen cord perfusion or mask bleeding."
+  },
+  {
+    "name": "Nerve or vessel injury",
+    "exclude": "Compound traumatic label spanning peripheral nerve injury and vascular injury of any site and severity. Definitive treatment is haemorrhage control, resuscitation, imaging and urgent surgical/vascular/hand or plastics repair, revascularisation or nerve reconstruction chosen by anatomy and ischaemia time; analgesia, antibiotics, anticoagulation and tetanus prophylaxis are operative/trauma-protocol decisions, so no single drug, dose or duration is safe for this label."
+  }
+]

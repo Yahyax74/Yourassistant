@@ -17,11 +17,11 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.13.14'), 'header version 3.13.14');
-ok(idx.includes('var APPV="3.13.14"'), 'APPV 3.11.4');
+ok(idx.includes('id="appver" dir="ltr">v3.13.15'), 'header version 3.13.15');
+ok(idx.includes('var APPV="3.13.15"'), 'APPV 3.11.4');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.13.14'), f2 + ' fingerprint 3.13.14');
-ok(sw.includes('yourlog-3.13.14') && sw.includes('qin.js?v=3.13.14'), 'sw 3.13.14');
+  ok(idx.includes(f2 + '.js?v=3.13.15'), f2 + ' fingerprint 3.13.15');
+ok(sw.includes('yourlog-3.13.15') && sw.includes('qin.js?v=3.13.15'), 'sw 3.13.15');
 ok(idx.includes('{v:"3.10.16"'), "what's-new entry 3.10.16");
 
 /* ---- shared vars, and they must WIN the cascade ---- */

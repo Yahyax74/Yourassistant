@@ -111,3 +111,7 @@ uncovered, 143 both.
 - **3.13.14 batch 15**: 45 cards + 15 exclusions. Coverage: 1,049
   unique names, 1,498 of 3,344 positions. Adversarial all 60:
   1 confirmed error fixed (intranasal naloxone dose).
+- **3.13.15 batch 16**: 48 cards + 12 exclusions. Coverage: 1,091
+  unique names, 1,540 of 3,344 positions. Adversarial review by
+  coordinator (subagent spawn unavailable): high-risk cards read,
+  no confirmed errors.
