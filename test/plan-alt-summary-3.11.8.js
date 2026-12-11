@@ -21,7 +21,7 @@ function ok(c, m, d) { checks++; if (!c) { fails++; console.log('FAIL', m, d ? '
 /* ---- version stamps agree ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
 const swv = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/yourlog-([0-9.]+)/) || [])[1];
-ok(appv === '3.13.20' && swv === appv, 'APPV/sw version 3.13.20', appv + '/' + swv);
+ok(appv === '3.13.26' && swv === appv, 'APPV/sw version 3.13.26', appv + '/' + swv);
 
 /* ---- extractors (same pattern as test/case-render-3.11.3.js) ---- */
 function extractFn(name) {
@@ -71,7 +71,7 @@ ctx.cpHidRender = function () {}; ctx.plRollup = function () {}; ctx.plDoneRende
 ctx.cpRefresh = function () {}; ctx.libBtns = function () {}; ctx.toast = function () {};
 ctx.setTimeout = fn => 1; ctx.clearTimeout = function () {};
 ctx.PLAN = [['Labs', ['CBC']]]; ctx.GUIDE = {};
-/* 3.13.20: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.26: CPX moved from index.html to cpx.js (size split). */
 vm.runInContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), ctx, { filename: 'cpx.js' });
 ok(!!ctx.CPX, 'loaded real CPX data from cpx.js');
 vm.runInContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), ctx, { filename: 'cpx2.js' });

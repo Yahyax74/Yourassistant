@@ -22,11 +22,11 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.13.20'), 'header version 3.13.20');
-ok(idx.includes('var APPV="3.13.20"'), 'APPV 3.11.4');
+ok(idx.includes('id="appver" dir="ltr">v3.13.26'), 'header version 3.13.26');
+ok(idx.includes('var APPV="3.13.26"'), 'APPV 3.11.4');
 for (const f2 of ['cpx2', 'r3rx', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.13.20'), f2 + ' fingerprint 3.13.20');
-ok(sw.includes('yourlog-3.13.20') && sw.includes('qin.js?v=3.13.20'), 'sw 3.13.20');
+  ok(idx.includes(f2 + '.js?v=3.13.26'), f2 + ' fingerprint 3.13.26');
+ok(sw.includes('yourlog-3.13.26') && sw.includes('qin.js?v=3.13.26'), 'sw 3.13.26');
 ok(idx.includes('{v:"3.10.16"'), "what's-new entry 3.10.16");
 
 /* ---- header line hides in mini state, returns full ---- */

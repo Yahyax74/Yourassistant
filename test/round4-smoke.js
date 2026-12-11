@@ -9,7 +9,7 @@ const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m =
 const main = scripts.reduce((a, b) => b.length > a.length ? b : a, '');
 function lit(name) { const marker = 'var ' + name + '='; const a = main.indexOf(marker); let i = a + marker.length; while (/\s/.test(main[i])) i++; const st = i; let d = 0, s = null, e = false; for (; i < main.length; i++) { const c = main[i]; if (s) { if (e) e = false; else if (c === '\\') e = true; else if (c === s) s = null; continue } if (c === '"' || c === "'" || c === '`') { s = c; continue } if (c === '{' || c === '[') d++; else if (c === '}' || c === ']') { d--; if (!d) { i++; break } } } return main.slice(st, i) }
 const ctx = {}; vm.createContext(ctx); const D = {};
-for (const k of ['RXCQ', 'RXDN', 'RXD']) D[k] = vm.runInContext('(' + lit(k) + ')', ctx); /* 3.13.20: CPX in cpx.js */ D.CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
+for (const k of ['RXCQ', 'RXDN', 'RXD']) D[k] = vm.runInContext('(' + lit(k) + ')', ctx); /* 3.13.26: CPX in cpx.js */ D.CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
 Object.assign(D.CPX, w.CPX2);
 const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 });
