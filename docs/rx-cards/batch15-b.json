@@ -1,0 +1,227 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: adult asthma caused or worsened by a workplace sensitiser/irritant. The decisive treatment is early, complete avoidance of the causative exposure with occupational-health and respiratory referral; inhalers do not make continued exposure safe.",
+   "Anti-inflammatory reliever (AIR), e.g. budesonide–formoterol 200/6 micrograms, 1 inhalation as needed for symptoms (device-specific maximum applies), or low-dose maintenance-and-reliever therapy (MART) with the same inhaler 1 inhalation twice daily plus as-needed doses, per NICE NG245 pathway and inhaler licence.",
+   "Alternative if AIR/MART unsuitable: regular low-dose inhaled corticosteroid, e.g. beclometasone dipropionate 200–500 micrograms/day in 2 divided doses, plus salbutamol 100 micrograms, 1–2 puffs as needed; step treatment up/down by control, checking inhaler technique and adherence first.",
+   "Acute exacerbation: oxygen to target saturations 94–98%, nebulised salbutamol 5 mg (repeat as needed) and prednisolone 40–50 mg PO once daily for at least 5 days; severe or life-threatening features need emergency hospital care."
+  ],
+  "name": "Occupational asthma",
+  "safety": "Continued exposure risks irreversible airflow obstruction — do not delay exposure removal/referral while escalating inhalers. Formoterol-containing relievers: do not add a separate short-acting reliever routinely on AIR/MART and do not exceed the device maximum. Inhaled steroids: oral candidiasis/hoarseness — rinse mouth after maintenance doses. Salbutamol: tremor, tachycardia, hypokalaemia at high dose.",
+  "source": "NICE NG245 Asthma: diagnosis, monitoring and chronic asthma management, with BTS/NICE/SIGN inhaled corticosteroid dose tables (summarised, checked 2026-12-11)",
+  "title": "Occupational asthma — remove exposure; treat as asthma (AIR/MART)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: urinary tract obstruction causing acute kidney injury/renal failure. No medicine relieves the blockage: bladder-outlet obstruction needs urethral (or suprapubic) catheterisation; upper-tract obstruction needs urgent urology referral for retrograde stent or percutaneous nephrostomy, as soon as possible and within 12 hours of diagnosis when used for AKI.",
+   "Supportive care in parallel: stop or review nephrotoxic drugs (NSAIDs, aminoglycosides) and renally cleared medicines, hold ACE inhibitor/ARB and diuretics during AKI as advised, correct volume status cautiously with IV crystalloid only if hypovolaemic, and monitor urine output, potassium, acid–base status and for post-obstructive diuresis.",
+   "If infected obstruction/pyonephrosis or sepsis is suspected, take cultures and start IV broad-spectrum antibiotics immediately per local policy, e.g. piperacillin–tazobactam 4.5 g IV every 6–8 hours (renally adjusted), without delaying decompression; penicillin-allergy and MRSA regimens are microbiology-directed.",
+   "If bladder-outlet obstruction is due to benign prostatic enlargement and catheterisation is in place, tamsulosin 400 micrograms PO once daily may be started to aid a later trial without catheter, if blood pressure allows."
+  ],
+  "name": "Obstructive uropathy with renal failure",
+  "safety": "Infected obstructed kidney is a urological emergency — antibiotics alone do not achieve source control. Avoid NSAIDs and other nephrotoxins; adjust all drug doses for renal function. Tamsulosin: postural hypotension, especially in older/frail patients. Large post-obstructive diuresis can cause hypovolaemia and electrolyte loss — replace and monitor closely.",
+  "source": "NICE NG148 Acute kidney injury: prevention, detection and management (summarised, checked 2026-12-11); BNF dosing principles",
+  "title": "Obstructive uropathy with renal failure — urgent decompression, no drug substitute"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: pregnant patient with itch and raised bile acids under obstetric care. Timing of birth is decided by peak bile-acid level and obstetric assessment; no drug replaces that surveillance and delivery planning.",
+   "Ursodeoxycholic acid is not routinely recommended to improve perinatal outcomes; after shared decision-making it may be used for maternal itch/biochemistry, off-label in pregnancy, at about 8–12 mg/kg PO per day in 2–3 divided doses until birth.",
+   "Symptomatic measures: emollients, e.g. menthol in aqueous cream applied topically as needed; a sedating antihistamine at night is sometimes used for itch-related sleep disturbance on obstetric advice.",
+   "Severe itch or very high bile acids despite ursodeoxycholic acid: specialist-only adjuncts, e.g. rifampicin 150 mg PO twice daily increasing to 300 mg twice daily, with liver-function monitoring."
+  ],
+  "name": "Obstetric cholestasis",
+  "safety": "Consent for off-label ursodeoxycholic acid use in pregnancy; it must not create false reassurance or delay bile-acid monitoring/planned birth. Rifampicin: hepatotoxicity, orange discolouration of urine/tears, and major enzyme-induction interactions including reduced hormonal-contraceptive efficacy. Escalate urgently for reduced fetal movements or worsening symptoms.",
+  "source": "RCOG Green-top Guideline No. 43 Intrahepatic Cholestasis of Pregnancy (2022), summarised via NHS maternity guidance (checked 2026-12-11)",
+  "title": "Obstetric cholestasis (intrahepatic cholestasis of pregnancy) — bile-acid-guided obstetric care"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: adult with obesity and/or metabolic syndrome. Foundation is a structured reduced-calorie diet, increased physical activity and behavioural programme; treat each component (blood pressure, lipids, glucose, sleep apnoea, fatty liver) to its own guideline and assess cardiovascular risk.",
+   "Drug option alongside lifestyle measures, BMI 30 kg/m² or more, or 28 kg/m² or more with risk factors: orlistat 120 mg PO up to 3 times daily, taken immediately before, during or up to 1 hour after each main meal (omit if the meal is missed or contains no fat); stop after 12 weeks if at least 5% of initial weight has not been lost.",
+   "Alternatives are eligibility- and service-dependent under NICE technology appraisals: incretin-based therapies (tirzepatide, semaglutide or liraglutide) prescribed within specialist/approved weight-management pathways with dose escalation per product licence — not started from this card alone.",
+   "Metabolic-syndrome components, examples: atorvastatin 20 mg PO once daily for primary prevention when indicated by QRISK/NICE lipid guidance, and antihypertensive/antidiabetic therapy per the relevant diagnosis; consider referral for bariatric surgery assessment at higher BMI or with significant comorbidity."
+  ],
+  "name": "Obesity / metabolic syndrome",
+  "safety": "Orlistat: oily stools, urgency and fat-soluble vitamin malabsorption; it can reduce absorption of oral medicines (antiepileptics, antiretrovirals, narrow-therapeutic-index drugs) — separate administration and seek pharmacy advice; avoid in chronic malabsorption/cholestasis and use caution in pregnancy with additional contraception advice. Incretin therapies: nausea/vomiting, gastroparesis and pancreatitis warnings, pregnancy avoidance and peri-procedural advice per licence.",
+  "source": "NICE NG246 Overweight and obesity management and NICE prescribing guide for weight-management medicines (summarised, checked 2026-12-11)",
+  "title": "Obesity / metabolic syndrome — structured weight management plus component treatment"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: suspected adnexal (ovarian and/or tubal) torsion. Definitive treatment is urgent gynaecology referral and laparoscopy with detorsion and ovarian conservation where possible; no drug untwists the adnexa and a normal Doppler does not exclude torsion.",
+   "Keep nil by mouth, IV access and fluids if vomiting/dehydrated, pregnancy test, and prompt analgesia: paracetamol 1 g PO or IV every 4–6 hours (maximum 4 g/day; reduce if under 50 kg or liver risk) plus morphine 5 mg by slow IV injection initially for severe pain, titrated to response (lower dose if frail/elderly).",
+   "Antiemetic: cyclizine 50 mg PO/IM/IV up to 3 times daily, or ondansetron 4 mg IV as a single dose, per local policy.",
+   "Antibiotics are not routine for uncomplicated torsion; give only for suspected infection/necrosis or peri-operatively on surgical advice."
+  ],
+  "name": "Ovarian / fallopian tube torsion",
+  "safety": "Do not delay theatre for repeated imaging when clinical suspicion is high. Morphine: sedation, respiratory depression, nausea and constipation — monitor and have naloxone available. Cyclizine: sedation/anticholinergic effects; ondansetron: QT prolongation — check ECG risk and interacting drugs.",
+  "source": "ACOG adnexal torsion guidance and UK emergency/gynaecology references summarising BNF analgesic/antiemetic dosing (checked 2026-12-11)",
+  "title": "Ovarian / fallopian tube torsion — analgesia and urgent laparoscopy"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: adult osteomyelitis including diabetic-foot and prosthetic-material infection; all need orthopaedic/infection (and diabetic-foot or prosthetic-joint team) involvement, imaging, deep cultures/bone biopsy where feasible and assessment for debridement or device removal. Do not delay antibiotics in sepsis.",
+   "Empirical first line for acute haematogenous/long-bone osteomyelitis after blood cultures: flucloxacillin 2 g IV every 6 hours, then targeted oral switch on microbiology advice; total duration commonly 4–6 weeks for acute infection (6 weeks if infected bone remains).",
+   "Diabetic-foot osteomyelitis: regimen guided by severity, prior antibiotics and cultures, e.g. flucloxacillin 1–2 g IV four times daily with additional Gram-negative/anaerobic cover for moderate–severe infection per NICE NG19 antimicrobial table; minimum 7 days and up to 6 weeks for osteomyelitis, shorter only if infected bone is fully resected.",
+   "Alternatives: penicillin allergy or MRSA risk — vancomycin IV dosed/monitored by local calculator, or clindamycin on specialist advice. Prosthetic infection: rifampicin or fusidic acid may be added by specialists for staphylococcal infection (never rifampicin alone), usually as part of a prolonged combination after source control."
+  ],
+  "name": "Osteomyelitis (including diabetic foot and prosthetic)",
+  "safety": "Superficial swabs mislead — base prolonged therapy on deep specimens and review IV-to-oral switch, renal function and interactions. Flucloxacillin: cholestatic hepatitis risk rises with prolonged courses/older age. Vancomycin: nephrotoxicity, infusion reaction and level monitoring. Rifampicin: hepatotoxicity and extensive interactions including anticoagulants and hormonal contraception. Clindamycin: Clostridioides difficile risk.",
+  "source": "BNF/BNFC musculoskeletal infection treatment summary; NICE NG19 Diabetic foot problems antimicrobial prescribing table (summarised, checked 2026-12-11)",
+  "title": "Osteomyelitis — cultures, prolonged targeted antibiotics, source control"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card's drug regimen is for bacterial orbital (post-septal) cellulitis only — painful proptosis, ophthalmoplegia, reduced vision/colour vision or a relative afferent pupillary defect. Non-infective orbital inflammation and orbital tumour are not treated with these antibiotics: they need urgent ophthalmology/orbital referral, imaging and biopsy-directed care, with no chemotherapy or steroid started from this card.",
+   "Admit urgently with ophthalmology and ENT involvement, CT orbit/sinuses as advised, blood cultures, and start IV antibiotics immediately per local policy, e.g. ceftriaxone 2 g IV once daily plus flucloxacillin 2 g IV every 6 hours; add metronidazole 500 mg IV every 8 hours if anaerobic/sinus source or abscess is suspected.",
+   "Review daily for vision change and abscess; surgical drainage/decompression is needed for subperiosteal/orbital abscess, deteriorating vision or failure to improve. When improving, switch to oral therapy such as co-amoxiclav 625 mg PO three times daily to complete a total course commonly of 7–14 days, guided by specialists and cultures.",
+   "Penicillin allergy, MRSA risk or immunocompromise (including possible fungal infection in diabetic/immunocompromised patients): microbiology-directed alternative regimen and urgent specialist review — do not simply substitute oral therapy."
+  ],
+  "name": "Orbital cellulitis, inflammation or tumour",
+  "safety": "Orbital cellulitis can cause blindness, cavernous sinus thrombosis and intracranial spread — any visual deterioration is an emergency. Check beta-lactam allergy before ceftriaxone/flucloxacillin/co-amoxiclav; monitor renal function and liver enzymes on prolonged courses. Steroids must not be given for presumed inflammation until infection has been excluded by specialists.",
+  "source": "UK orbital cellulitis antimicrobial guidance summarised in Eye journal review of UK guidelines and NHS trust policies; BNF dosing principles (checked 2026-12-11)",
+  "title": "Orbital cellulitis — emergency IV antibiotics; inflammation/tumour need specialist pathway"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: acute optic-nerve visual loss; urgent neuro-ophthalmology assessment and MRI as advised. Typical demyelinating optic neuritis (younger adult, painful eye movements) is managed differently from ischaemic optic neuropathy (older adult, usually painless, altitudinal field loss) — do not give steroids until the distinction and giant-cell arteritis risk are addressed.",
+   "Typical optic neuritis, after specialist assessment: methylprednisolone 1 g IV once daily for 3 days, followed by prednisolone about 1 mg/kg PO once daily for 11 days then a short taper (Optic Neuritis Treatment Trial regimen). This speeds recovery but does not improve final visual outcome, so the decision is shared with the patient. Avoid standard-dose oral prednisolone alone.",
+   "Non-arteritic ischaemic optic neuropathy: no proven drug restores vision; manage vascular risk factors, review hypotensive/nocturnal blood-pressure issues and sleep apnoea, and use antiplatelet/statin therapy only where independently indicated for secondary prevention.",
+   "Arteritic ischaemic optic neuropathy / suspected giant-cell arteritis (age over 50, headache, scalp tenderness, jaw claudication, raised inflammatory markers): same-day emergency — start high-dose glucocorticoid immediately on specialist advice, e.g. prednisolone 60 mg PO once daily, or IV methylprednisolone if vision is threatened, without waiting for biopsy."
+  ],
+  "name": "Optic neuritis or ischaemic optic neuropathy",
+  "safety": "High-dose steroids: hyperglycaemia, hypertension, mood/sleep disturbance, infection, GI bleeding and bone effects — check glucose/blood pressure, give gastroprotection/bone protection as indicated and screen for infection risk. Missing giant-cell arteritis risks irreversible blindness in the fellow eye; missing atypical optic neuritis (bilateral, severe, poor recovery) risks delayed NMOSD/MOGAD treatment.",
+  "source": "Optic Neuritis Treatment Trial regimen as summarised in neuro-ophthalmology reviews; giant-cell arteritis emergency principles (checked 2026-12-11)",
+  "title": "Optic neuritis vs ischaemic optic neuropathy — distinguish before steroids"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: open fracture within a trauma response: control bleeding, assess neurovascular status, photograph/cover the wound with sterile saline-soaked dressing, splint, keep nil by mouth and refer urgently to orthopaedics (joint orthoplastic care for severe limb injury). Do not probe or wash out the wound in the emergency department.",
+   "Antibiotic prophylaxis as soon as possible, ideally within 1 hour of injury: co-amoxiclav 1.2 g IV every 8 hours, continued until wound debridement/soft-tissue closure or a maximum of 72 hours, whichever is sooner; further peri-debridement cover (e.g. single-dose gentamicin) is set by the operating/microbiology team.",
+   "True penicillin allergy alternative: clindamycin 600 mg IV every 6 hours for the same limited duration, per local policy; add cover for heavy contamination (soil, farm, aquatic) on microbiology advice.",
+   "Check tetanus immunisation status in every case: give a booster and/or tetanus immunoglobulin according to wound type and history per the national schedule. Analgesia: paracetamol 1 g PO/IV every 4–6 hours (maximum 4 g/day) plus morphine 5 mg by slow IV injection titrated for severe pain."
+  ],
+  "name": "Open (compound) fracture",
+  "safety": "Antibiotics do not replace timely debridement and soft-tissue coverage. Check penicillin allergy carefully before co-amoxiclav; clindamycin carries Clostridioides difficile risk. Gentamicin, if used, needs weight/renal-function-based dosing and level monitoring. Reassess for compartment syndrome and vascular injury after splinting/reduction.",
+  "source": "BOA/BAPRAS Standards for the Management of Open Fractures and NHS antimicrobial policies (summarised, checked 2026-12-11)",
+  "title": "Open (compound) fracture — early IV antibiotics, tetanus cover, urgent orthoplastics"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: swelling over the olecranon; first decide whether it is septic (warmth, erythema, pain, fever, skin breach, immunocompromise) or non-septic (traumatic, gout, rheumatoid). Management differs completely.",
+   "Non-septic: rest, compression, avoid leaning on the elbow, and analgesia — paracetamol 500 mg–1 g PO every 4–6 hours (maximum 4 g/day) and/or ibuprofen 400 mg PO three times daily with food for a short course if no contraindication. Corticosteroid injection only for selected persistent non-septic cases by a trained clinician after infection is excluded.",
+   "Suspected septic: aspirate bursal fluid for microscopy, culture and crystals before antibiotics where possible, then start flucloxacillin 500 mg–1 g PO four times daily on an empty stomach for 7 days initially, reviewing at 3–5 days and extending to up to 14 days or changing therapy by culture and response.",
+   "Penicillin-allergy alternatives: clarithromycin 500 mg PO twice daily, or doxycycline 200 mg PO on day 1 then 100 mg once daily, for 7 days. Admit for IV therapy and surgical advice if systemically unwell, spreading cellulitis, immunocompromise or inadequate response."
+  ],
+  "name": "Olecranon bursitis",
+  "safety": "Never inject corticosteroid into a possibly infected bursa. Flucloxacillin: take on an empty stomach; warn about delayed cholestatic jaundice/hepatitis, more likely with courses over 2 weeks and in older patients. NSAIDs: GI, renal and cardiovascular risk — use the lowest effective dose briefly. Clarithromycin/doxycycline: check QT, interactions and photosensitivity respectively.",
+  "source": "NICE Clinical Knowledge Summary Olecranon bursitis (summarised, checked 2026-12-11); BNF dosing principles",
+  "title": "Olecranon bursitis — separate septic from non-septic before treatment"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: swallowed non-food object lodged in the oesophagus (coin, bone, sharp object, battery, magnet). Definitive treatment is endoscopic removal; no drug dissolves or reliably moves a non-food object.",
+   "Keep nil by mouth, protect the airway, and arrange endoscopy by urgency: emergent (within about 2–6 hours) for complete obstruction/inability to swallow secretions, sharp objects, button/disc batteries or suspected perforation; urgent (within 24 hours) for other oesophageal foreign bodies without complete obstruction.",
+   "Do not use glucagon, effervescent agents, emetics or enzymatic agents to try to clear a non-food object — glucagon has shown no benefit over placebo for oesophageal impaction and vomiting raises perforation/aspiration risk; medical therapy must never delay endoscopy.",
+   "Supportive only: IV fluids if unable to swallow, and an antiemetic such as ondansetron 4 mg IV for nausea/vomiting; antibiotics and acid suppression only if perforation or significant mucosal injury is found, on specialist advice."
+  ],
+  "name": "Oesophageal foreign body (non-food)",
+  "safety": "Button batteries and magnets cause rapid pressure/chemical necrosis — treat as time-critical even if the patient feels well, and take specialist toxicology/endoscopy advice immediately. Avoid blind pushing, contrast studies that delay endoscopy, and oral intake. Chest pain, fever, surgical emphysema or haematemesis suggests perforation — escalate to emergency imaging and upper-GI/thoracic surgery.",
+  "source": "ESGE/ASGE foreign-body guidance as summarised in specialist reviews; glucagon randomised-trial evidence (checked 2026-12-11)",
+  "title": "Oesophageal foreign body (non-food) — nil by mouth and timed endoscopy"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: acute occipital (posterior cerebral artery territory) ischaemic stroke causing homonymous visual field loss or cortical blindness. Activate the acute stroke pathway immediately: brain imaging to exclude haemorrhage, glucose and blood-pressure checks, and stroke-team assessment — visual loss can be a disabling deficit.",
+   "Reperfusion if eligible and within 4.5 hours of onset: alteplase 0.9 mg/kg IV (maximum 90 mg), 10% as an IV bolus and the remainder infused over 60 minutes; tenecteplase 0.25 mg/kg IV (maximum 25 mg) as a single bolus is an alternative where local protocol adopts it. Thrombectomy assessment applies if a treatable large-vessel occlusion is present.",
+   "Antiplatelet therapy once haemorrhage is excluded: aspirin 300 mg PO (or rectally/enterally if swallowing unsafe) once daily for 2 weeks, starting at least 24 hours after thrombolysis with repeat imaging; then long-term secondary prevention, usually clopidogrel 75 mg PO once daily, plus atorvastatin 80 mg PO once daily if tolerated.",
+   "After the acute phase: formal visual-field assessment, low-vision/neuro-rehabilitation referral, driving notification advice, and investigation of stroke cause (rhythm monitoring, carotid/vertebral imaging, echocardiography as advised) to direct anticoagulation or other prevention."
+  ],
+  "name": "Occipital stroke or cortical visual loss",
+  "safety": "Thrombolysis only after haemorrhage exclusion and eligibility/BP checks by the stroke team — bleeding risk, including intracranial haemorrhage. Do not give aspirin/anticoagulants in the first 24 hours after thrombolysis. Aspirin/clopidogrel: bleeding risk, add gastroprotection if high GI risk. Statin: muscle pain and interactions. Cortical visual loss may be denied by the patient (Anton syndrome) — assess function and safety directly.",
+  "source": "NICE NG128 Stroke and transient ischaemic attack in over 16s (summarised, checked 2026-12-11); BNF alteplase/aspirin dosing principles",
+  "title": "Occipital stroke / cortical visual loss — acute stroke pathway, then secondary prevention"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: hernia through the obturator canal, typically presenting as small-bowel obstruction in a thin older woman with few external signs. Definitive treatment is urgent surgical exploration and repair (laparoscopic or open) after CT confirmation where this does not delay care; no drug reduces the hernia safely.",
+   "Resuscitation in parallel: nil by mouth, nasogastric decompression, IV crystalloid guided by urine output and electrolytes, correction of potassium/sodium, urinary catheter if needed, and analgesia such as morphine 5 mg by slow IV injection titrated to response (lower dose if frail).",
+   "Antibiotics if strangulation, ischaemia, perforation or sepsis is suspected, or peri-operatively per local policy, e.g. piperacillin–tazobactam 4.5 g IV every 6 hours (renally adjusted); penicillin-allergy regimens are microbiology/surgical-team directed.",
+   "Antiemetic such as cyclizine 50 mg IV up to 3 times daily, and post-operative venous thromboembolism prophylaxis, e.g. enoxaparin 40 mg SC once daily adjusted for weight and renal function, once surgical bleeding risk allows."
+  ],
+  "name": "Obturator hernia",
+  "safety": "Delay risks bowel necrosis and high mortality — do not manage as simple adhesional obstruction, especially with no previous surgery. Opioids: sedation/respiratory depression in frail older patients. Piperacillin–tazobactam: check penicillin allergy and renal dose. Enoxaparin: bleeding risk and renal impairment; time doses around surgery/neuraxial anaesthesia per local policy.",
+  "source": "Specialist surgical reviews of obturator hernia management; BNF antibiotic/analgesic dosing principles (checked 2026-12-11)",
+  "title": "Obturator hernia — resuscitate and urgent surgery; antibiotics if strangulation"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: three different problems share this label. Mechanical bowel obstruction needs surgical assessment and must not receive prokinetics; ileus is a functional post-operative/illness-related shutdown; gastroparesis is delayed gastric emptying without obstruction. Establish which is present (examination, imaging, medication review) before prescribing motility drugs.",
+   "Mechanical obstruction: nil by mouth, nasogastric decompression, IV crystalloid and electrolyte correction, urinary output monitoring, analgesia and antiemetic such as cyclizine 50 mg IV up to 3 times daily; antibiotics only for ischaemia, perforation or sepsis on surgical advice, e.g. piperacillin–tazobactam 4.5 g IV every 6 hours (renally adjusted).",
+   "Ileus: stop or minimise opioids and anticholinergics, correct potassium/magnesium, mobilise, consider chewing gum/early oral intake as the surgical team advises; treat the underlying cause (sepsis, electrolytes, recent surgery).",
+   "Gastroparesis (obstruction excluded): small-particle, low-fat diet and glucose optimisation, then metoclopramide 5–10 mg PO three to four times daily, 15–30 minutes before meals and at bedtime, at the lowest effective dose for the shortest duration (maximum 12 weeks). Alternative/second line on specialist advice: short-term erythromycin as a prokinetic (tachyphylaxis limits use to about 4 weeks) or domperidone 10 mg PO three times daily where available and cardiac risk allows."
+  ],
+  "name": "Obstruction, ileus or gastroparesis",
+  "safety": "Metoclopramide is contraindicated in mechanical obstruction/perforation and carries extrapyramidal and tardive-dyskinesia risk rising with duration over 12 weeks and cumulative dose — counsel and review. Domperidone and erythromycin prolong QT — check ECG, electrolytes and interacting drugs. Opioids worsen ileus/gastroparesis; balance analgesia against gut recovery.",
+  "source": "ACG Clinical Guideline on Gastroparesis and NHS Specialist Pharmacy Service prokinetic summary; surgical obstruction principles (summarised, checked 2026-12-11)",
+  "title": "Obstruction / ileus / gastroparesis — prokinetics only when mechanical obstruction is excluded"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: foreign body either obstructing the airway (choking) or lodged in the gullet (oesophagus). The two need different immediate actions and no drug removes the object.",
+   "Airway/choking, conscious adult: encourage coughing if effective; if cough becomes ineffective, give up to 5 back blows, then up to 5 abdominal thrusts, alternating 5 and 5 while calling emergency services; do not perform blind finger sweeps — remove an object only if clearly visible. If the person becomes unresponsive, start CPR. Trained clinicians may use suction/laryngoscopy and forceps where indicated.",
+   "Gullet/oesophagus: keep nil by mouth, do not induce vomiting and do not give food or drink to push the object down; arrange urgent endoscopy — emergent for complete obstruction, sharp objects or batteries, otherwise within 24 hours for oesophageal foreign bodies.",
+   "Supportive care only: oxygen titrated to saturations 94–98% if hypoxic, IV fluids if unable to swallow, and observation after successful choking relief because abdominal thrusts/compressions can cause injury; persistent cough, wheeze or recurrent pneumonia needs assessment for a retained bronchial foreign body and bronchoscopy referral."
+  ],
+  "name": "Object in the airway or gullet",
+  "safety": "Blind finger sweeps can push an object deeper and injure the airway. Abdominal thrusts can cause rib/abdominal injury — anyone treated with thrusts or compressions should be medically evaluated. A partially obstructing airway object can suddenly complete the obstruction; keep the patient monitored and nil by mouth until specialist assessment.",
+  "source": "Resuscitation Council UK / European Resuscitation Council 2025 First Aid guidelines on choking; ESGE foreign-body timing principles (summarised, checked 2026-12-11)",
+  "title": "Object in the airway or gullet — choking first aid; endoscopy for oesophageal objects"
+ }
+]

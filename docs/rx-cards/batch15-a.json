@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Painkiller overuse headache",
+    "title": "Medication-overuse headache — withdraw overused acute drugs",
+    "lines": [
+      "Scope: headache on 15+ days/month worsened by regular overuse for >3 months (triptans/opioids/ergots/combination analgesics 10+ days/month, or simple analgesics 15+ days/month).",
+      "Stop all overused acute headache medicines abruptly for at least 1 month; warn headache and withdrawal symptoms (nausea, poor sleep) often worsen first, then improve over 7 days to 3 weeks.",
+      "Offer close follow-up/support and review 4-8 weeks after starting withdrawal; consider an antiemetic if nausea/vomiting prevents withdrawal, and consider preventive treatment for underlying migraine/tension-type headache in parallel.",
+      "Alternatives/escalation: refer to specialist or inpatient withdrawal if using strong opioids, significant comorbidity, or previous attempts failed; do not simply substitute another frequent acute analgesic."
+    ],
+    "safety": "Exclude red-flag secondary headache first. Abrupt opioid/benzodiazepine/barbiturate withdrawal can be dangerous — use specialist-supervised taper for those, not unsupervised abrupt cessation.",
+    "source": "NICE CG150 Headaches in over 12s (medication-overuse headache section), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Painful third nerve palsy",
+    "title": "Painful third nerve palsy — emergency aneurysm exclusion, no empirical drug cure",
+    "lines": [
+      "Scope: new painful CN III palsy (ptosis, diplopia, down-and-out eye, +/- dilated pupil) — a posterior communicating artery aneurysm must be excluded urgently, especially if pupil-involving; a normal pupil does not exclude it.",
+      "Same-day emergency assessment with urgent CT/MR angiography and neuro-ophthalmology/neurosurgery referral; definitive treatment is treatment of the cause (e.g. aneurysm clipping/coiling), not analgesia or steroids.",
+      "Supportive: eye patching or prism for diplopia once assessed/stable; optimise diabetes/hypertension if microvascular cause is confirmed after imaging.",
+      "Check ESR/CRP and seek urgent specialist advice if age 50+ or features suggest giant cell arteritis; do not delay imaging for blood tests."
+    ],
+    "safety": "Do not reassure or discharge for routine follow-up before aneurysm exclusion. Severe headache, vomiting, reduced consciousness or other neurology = emergency resuscitation pathway.",
+    "source": "Specialist neuro-ophthalmology reviews on acute third nerve palsy (pupil rule, emergent CTA/MRA), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Paget disease of the nipple",
+    "title": "Paget disease of the nipple — urgent breast referral, surgery-led (no chemotherapy card)",
+    "lines": [
+      "Scope: eczematous/ulcerated/crusting nipple-areola change; usually associated with underlying DCIS or invasive breast cancer, so this is a cancer-pathway diagnosis, not eczema.",
+      "Urgent suspected-cancer breast referral: full-thickness nipple biopsy plus diagnostic mammography/ultrasound (MRI if breast conservation considered) to find underlying disease.",
+      "Definitive local treatment is surgical excision of nipple-areola complex with clear margins (central lumpectomy/breast conservation, often followed by radiotherapy) or mastectomy for extensive/multicentric disease — decided by breast MDT.",
+      "Systemic endocrine/chemotherapy, if any, depends on associated cancer stage and receptor status and is oncology-prescribed only; no empirical topical steroid/antifungal trial should delay referral if lesion persists ~2 weeks."
+    ],
+    "safety": "Do not repeatedly treat as eczema. Document lump, discharge, nodes and imaging; safety-net for rapid change. Adjuvant drug choices require histology/receptors — do not start tamoxifen or chemotherapy from this card.",
+    "source": "MD Anderson Paget Disease of Breast algorithm (2025) and Cleveland Clinic breast surgery review, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "PML (brain virus)",
+    "title": "Progressive multifocal leukoencephalopathy (JC virus) — restore immunity, no effective antiviral",
+    "lines": [
+      "Scope: subacute focal neurology with white-matter lesions in cellular immunodeficiency (HIV, natalizumab/other immunosuppressants, haematological disease); urgent neurology + infection/immunology referral, MRI and CSF JC virus PCR.",
+      "Main treatment is immune restoration: in HIV start/restart effective antiretroviral therapy immediately (optimise if viraemic on ART); if drug-induced, stop the offending immunosuppressant/immunomodulator (e.g. natalizumab, with plasma exchange considered by specialists to clear it).",
+      "No direct-acting antiviral is effective; cytarabine, cidofovir, interferon-alpha and similar agents are not recommended. Checkpoint inhibitors (e.g. pembrolizumab) are investigational/specialist-only with limited data.",
+      "PML-IRIS (worsening after immune recovery) may need corticosteroids tailored by specialists; do not stop ART for IRIS without specialist advice. Otherwise supportive/rehabilitation care."
+    ],
+    "safety": "Stopping immunosuppression can trigger IRIS and underlying-disease flare; ART initiation can also precipitate IRIS — monitor neurology and repeat MRI if worsening. Avoid unproven antivirals outside trials/specialist care.",
+    "source": "NIH/HHS Opportunistic Infections Guidelines: PML/JC virus (updated 2022, reviewed 2026), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "PCP pneumonia",
+    "title": "Pneumocystis pneumonia — high-dose co-trimoxazole 21 days + steroids if hypoxic",
+    "lines": [
+      "First line: co-trimoxazole (trimethoprim-sulfamethoxazole) trimethoprim 15-20 mg/kg/day PO/IV in 3-4 divided doses for 21 days in HIV (14 days often used in non-HIV — specialist decision); oral route acceptable if mild-moderate and absorbing, IV if severe.",
+      "Add adjunctive prednisolone/prednisone if PaO2 <70 mmHg (9.3 kPa) on air or A-a gradient >35 mmHg, ideally within 72 hours: 40 mg PO twice daily days 1-5, 40 mg once daily days 6-10, 20 mg once daily days 11-21 (IV methylprednisolone at 75% of dose if unable to take oral).",
+      "Alternatives if intolerant/allergic (specialist-led): clindamycin 600 mg PO/IV every 8 hours (IV up to 900 mg every 8 hours) + primaquine 30 mg base PO once daily; or dapsone 100 mg PO daily + trimethoprim 15 mg/kg/day; atovaquone 750 mg PO twice daily with food for mild disease; pentamidine 4 mg/kg IV once daily for severe disease.",
+      "Start/continue ART in HIV with specialist timing, give oxygen, and arrange secondary prophylaxis after treatment until immune recovery."
+    ],
+    "safety": "Monitor FBC, U&E/creatinine, LFTs and potassium; co-trimoxazole causes rash/Stevens-Johnson, marrow suppression, hyperkalaemia and renal injury — adjust in renal impairment. Check G6PD before primaquine/dapsone (haemolysis) without delaying first-line therapy. Steroids: hyperglycaemia and masking other infection.",
+    "source": "NIH/HHS OI guidelines and NHS PCP antimicrobial guidelines (co-trimoxazole/steroid regimens), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ovarian cyst rupture or torsion",
+    "title": "Ovarian cyst rupture or torsion — resuscitate, analgesia, urgent gynaecology (scope: both)",
+    "lines": [
+      "Scope: this card covers both rupture (pain, free fluid/haemoperitoneum, possible shock) and torsion (sudden unilateral pain + vomiting, time-critical ischaemia); definitive treatment differs — torsion needs prompt laparoscopy/detorsion, stable rupture may be observed.",
+      "ABCDE, two large-bore IV cannulae, pregnancy test, FBC/group-and-save or crossmatch, nil by mouth if theatre likely, urgent gynaecology referral; do not let normal Doppler exclude torsion.",
+      "Analgesia: titrated IV opioid (e.g. morphine) for severe pain per local policy; antiemetic ondansetron 4 mg IV. IV crystalloid for hypovolaemia; blood products/major-haemorrhage pathway if haemodynamically unstable or falling haemoglobin.",
+      "At surgery detort and conserve ovary where possible even if dusky; deal with cyst lesion. Antibiotics only if tubo-ovarian abscess/PID/sepsis suspected, per local intra-abdominal sepsis policy."
+    ],
+    "safety": "Exclude ectopic pregnancy in every positive pregnancy test. Avoid NSAIDs if significant bleeding/shock or imminent surgery until senior review. Escalate for peritonism, syncope, tachycardia/hypotension or uncontrolled pain/vomiting.",
+    "source": "BMJ Best Practice ovarian cysts treatment algorithm and emergency gynaecology references, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Osteomyelitis",
+    "title": "Osteomyelitis (adult) — cultures, prolonged targeted antibiotics, source control",
+    "lines": [
+      "Scope: acute haematogenous/contiguous osteomyelitis in adults; chronic/necrotic bone, prosthetic joint, diabetic foot and vertebral disease need bone-infection MDT (orthopaedics + infection) and often surgery.",
+      "Take blood cultures and, where feasible, deep bone samples before antibiotics unless septic/neurologically compromised; image (MRI) and arrange debridement/drainage of abscess or necrotic bone — antibiotics alone rarely cure sequestrum.",
+      "Empirical (MSSA cover, adjust to local policy/cultures): flucloxacillin 2 g IV every 6 hours. Total duration typically 6 weeks (acute), 6-12 weeks chronic, with early oral switch when stable, organism susceptible and source controlled (OVIVA principle).",
+      "Alternatives: penicillin allergy/MRSA risk — vancomycin IV dosed by weight/levels or teicoplanin/clindamycin 600 mg IV every 6 hours per microbiology; Gram-negative/Pseudomonas cover (e.g. ceftriaxone/ceftazidime/ciprofloxacin) only if risk factors or cultures dictate. Rifampicin combinations for biofilm/staphylococcal disease are specialist-only and never as monotherapy."
+    ],
+    "safety": "Monitor FBC, renal and liver function (flucloxacillin cholestasis, vancomycin nephro/ototoxicity); review IV-to-oral switch and OPAT suitability. Do not delay empirical therapy in sepsis, but do not use superficial swabs to direct prolonged therapy.",
+    "source": "IDSA vertebral osteomyelitis guideline principles and NHS acute osteomyelitis antimicrobial guidelines, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Osmotic demyelination",
+    "title": "Osmotic demyelination syndrome — prevention and re-lowering, no curative drug",
+    "lines": [
+      "Scope: neurological injury days after overly rapid correction of chronic hyponatraemia; established ODS has no proven curative drug — management is prevention, early re-lowering if overcorrected, and supportive/rehabilitation care with neurology/nephrology.",
+      "Prevention in chronic hyponatraemia: target sodium rise 4-6 mmol/L per 24 hours in high-risk patients (Na <=105-120, alcohol use disorder, malnutrition, hypokalaemia, liver disease) and do not exceed 8 mmol/L in any 24 hours (10-12 mmol/L absolute ceiling in usual-risk patients).",
+      "If overcorrection occurs or brisk water diuresis threatens it: stop sodium-containing fluids, give desmopressin 2-4 micrograms IV (repeat every 6-8 hours per specialist protocol) plus electrolyte-free water as 5% dextrose IV titrated to re-lower sodium back within the 24-hour limit, with sodium checks every 1-2 hours initially.",
+      "Supportive: airway/swallow assessment, nutrition, physiotherapy/speech therapy, treat seizures and correct potassium/magnesium/phosphate carefully (potassium repletion also raises serum sodium)."
+    ],
+    "safety": "Do not chase a normal sodium. Desmopressin + dextrose can overshoot into hyponatraemia/cerebral oedema — specialist-supervised with frequent sodium monitoring only. Severe symptomatic acute hyponatraemia still needs hypertonic saline per emergency protocol; this card does not replace it.",
+    "source": "European hyponatraemia guideline / expert-panel correction limits and ODS prevention reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Organising pneumonia (cryptogenic / secondary)",
+    "title": "Organising pneumonia — corticosteroid taper, remove secondary cause (scope: cryptogenic and secondary)",
+    "lines": [
+      "Scope: covers cryptogenic organising pneumonia and secondary OP (drugs, infection, connective tissue disease, radiotherapy); secondary OP also requires stopping/treating the trigger and excluding infection before immunosuppression. Respiratory specialist-led.",
+      "First line for symptomatic/progressive disease: prednisolone 0.75 mg/kg PO once daily (commonly 40-60 mg daily) for about 4 weeks, then taper (e.g. 0.5 mg/kg for 4 weeks, then 20 mg, 10 mg, 5 mg steps) over a total of about 6 months; some need up to 12 months.",
+      "Severe/rapidly progressive or hypoxic disease: hospital admission, oxygen, and IV methylprednisolone pulse therapy per specialist protocol before oral taper.",
+      "Alternatives/relapse: relapse on taper — return to previous effective dose or increase prednisolone by about 20 mg/day then re-taper; steroid-sparing azathioprine, mycophenolate or ciclosporin are specialist options if steroid-dependent/intolerant. Mild asymptomatic focal disease may be observed."
+    ],
+    "safety": "Before steroids exclude infection (including TB/fungal) and malignancy mimics. Monitor glucose, BP, mood/sleep, bone health; give gastro/bone protection and consider Pneumocystis prophylaxis if prednisolone >=20 mg daily for >=4 weeks per local policy. Never stop prolonged steroids abruptly.",
+    "source": "British Thoracic Society / BMJ Best Practice organising pneumonia and Orphanet COP summary, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Orbital cellulitis / subperiosteal abscess",
+    "title": "Orbital cellulitis / subperiosteal abscess — IV antibiotics + urgent ophthalmology/ENT (scope: both)",
+    "lines": [
+      "Scope: post-septal orbital infection with or without subperiosteal abscess — vision-threatening emergency; admit, urgent ophthalmology and ENT, CT orbits/sinuses, monitor vision, pupils, eye movements and proptosis.",
+      "Empirical IV antibiotics immediately (adjust to local policy): ceftriaxone 2 g IV once daily (or cefotaxime 1-2 g IV every 6-8 hours) plus flucloxacillin 2 g IV every 6 hours; add metronidazole 500 mg IV every 8 hours if anaerobic/sinus/dental source suspected.",
+      "Alternatives: MRSA risk or severe beta-lactam allergy — vancomycin IV by weight/levels substituted/added with microbiology advice (severe allergy regimens may combine vancomycin + ciprofloxacin + metronidazole).",
+      "Step down to oral co-amoxiclav 625 mg three times daily (or culture-directed equivalent) when improving; total course usually 10-14 days. Subperiosteal/orbital abscess, vision loss, ophthalmoplegia progression or intracranial signs need urgent surgical drainage assessment."
+    ],
+    "safety": "Do not manage as simple preseptal cellulitis if pain on eye movement, proptosis, diplopia, reduced vision/colour vision or afferent pupillary defect. Watch for cavernous sinus thrombosis and intracranial abscess; escalate immediately for deterioration.",
+    "source": "BMJ Best Practice peri-orbital/orbital cellulitis and NHS orbital cellulitis antimicrobial guidelines, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Oral candidiasis",
+    "title": "Oral candidiasis — topical first if mild, fluconazole if extensive/immunocompromised",
+    "lines": [
+      "Mild/localised (immunocompetent): miconazole 20 mg/g oromucosal gel 2.5 mL applied in mouth four times daily after meals, retained near lesions, continued at least 7 days after symptoms clear (max 14 days); remove/clean dentures and address inhaled-steroid technique, diabetes and dry mouth.",
+      "Alternative topical: nystatin 100,000 units/mL oral suspension 1 mL four times daily after food for 7 days and 48 hours after lesions resolve, held in contact with affected areas.",
+      "Extensive, severe, recurrent or immunocompromised: fluconazole 50 mg PO once daily for 7-14 days (higher doses 100-200 mg daily used in HIV oropharyngeal disease per OI guidelines — specialist advice); review at 14 days and investigate underlying cause if recurrent.",
+      "Oesophageal symptoms (dysphagia/odynophagia) need systemic therapy and specialist assessment, not topical treatment alone."
+    ],
+    "safety": "Miconazole (including topical) and fluconazole markedly increase warfarin effect and interact with statins and many CYP substrates — check BNF interactions, avoid combination where advised. Fluconazole: QT prolongation, hepatotoxicity, renal dose adjustment, avoid in pregnancy unless specialist advises.",
+    "source": "BNF-based NHS oral candidiasis formularies and NIH OI candidiasis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Opioid use disorder",
+    "title": "Opioid use disorder — opioid substitution therapy + naloxone, specialist service",
+    "lines": [
+      "Scope: opioid dependence in adults; prescribe only within/through drug-treatment services with psychosocial support, supervised consumption initially (at least first 3 months per NICE) and harm-reduction advice.",
+      "Option 1 methadone PO once daily: start 10-30 mg on day 1 (do not exceed 40 mg without specialist input), titrate slowly over days-weeks to maintenance commonly 60-120 mg daily; accumulation over ~5 days.",
+      "Option 2 buprenorphine sublingual once daily: start only in mild-moderate withdrawal, 0.8-4 mg on day 1, adjust by 2-4 mg daily to usual 12-24 mg daily (maximum 32 mg daily); products are not all interchangeable — follow product/service protocol.",
+      "Provide take-home naloxone with training for patient/family; overdose: naloxone 400 micrograms IM repeated every 2-3 minutes, or nasal spray 1.8 mg in one nostril repeated after 2-3 minutes alternating nostrils (1.26 mg preparation for opioid-dependent patients), as needed and call emergency services (effect may wear off before opioid)."
+    ],
+    "safety": "Methadone: respiratory depression, QT prolongation, CYP interactions; buprenorphine precipitates withdrawal if started too early. Sedatives/alcohol/gabapentinoids greatly increase fatal overdose risk. Lost tolerance after abstinence/detox/prison markedly raises overdose risk — warn explicitly.",
+    "source": "NICE TA114/CG52 and UK Drug Misuse and Dependence guidelines (Orange Book) principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Open fracture",
+    "title": "Open fracture — IV antibiotics within 1 hour, orthoplastic referral",
+    "lines": [
+      "Scope: open long-bone fracture in adults; resuscitate, control bleeding, photograph wound, remove gross contamination, saline-soaked dressing, splint, check neurovascular status, tetanus status and analgesia; urgent orthopaedic/plastics (orthoplastic) referral.",
+      "Give prophylactic IV antibiotics as soon as possible and preferably within 1 hour of injury: co-amoxiclav 1.2 g IV every 8 hours until wound excision/debridement (then per surgical protocol, commonly up to 24-72 hours around debridement/closure).",
+      "Alternatives: non-severe penicillin allergy — IV cephalosporin e.g. ceftriaxone 2 g once daily or cefuroxime 1.5 g every 8 hours; severe penicillin allergy — clindamycin 900 mg IV every 8 hours (add single-dose gentamicin for presumed Gustilo III per local protocol). Add metronidazole/gentamicin cover for heavily contaminated, agricultural or aquatic wounds per microbiology.",
+      "Debridement timing: immediately if highly contaminated or vascular compromise, within 12-24 hours for high-energy injuries per NICE/BOAST; definitive soft-tissue cover usually within 72 hours."
+    ],
+    "safety": "Do not delay antibiotics or transfer for imaging/wound exploration in ED; do not irrigate or repeatedly probe the wound. Gentamicin/vancomycin-type perioperative doses need renal function and level monitoring. Update tetanus immunisation.",
+    "source": "NICE NG37 Fractures (complex) and BOA/BAPRAS Standards for Management of Open Fractures, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Onychomycosis",
+    "title": "Onychomycosis — confirm mycology, terbinafine first line for dermatophytes",
+    "lines": [
+      "Confirm diagnosis with nail clippings for microscopy/culture before systemic therapy where possible; assess severity, diabetes/peripheral vascular disease and patient preference (treatment is often cosmetic unless pain, diabetes or immunosuppression).",
+      "First line dermatophyte infection: terbinafine 250 mg PO once daily for 6 weeks (fingernails) or 12 weeks (toenails); nail appearance improves only as healthy nail grows out over months.",
+      "Alternative: itraconazole 200 mg PO twice daily for 7 days, repeated after 21 days off — 2 pulses fingernails, 3 pulses toenails (preferred for Candida/non-dermatophyte infection); or itraconazole 200 mg once daily for 3 months.",
+      "Topical amorolfine/ciclopirox lacquer is an option for superficial/limited disease or if systemic therapy unsuitable, with lower cure rates and prolonged application per product instructions."
+    ],
+    "safety": "Check LFTs at baseline and after 4-6 weeks for terbinafine/itraconazole; stop and seek advice for jaundice, dark urine or severe rash. Itraconazole: heart failure, QT and major CYP3A4 interactions (including statins); terbinafine interacts via CYP2D6 (e.g. some antidepressants, tamoxifen, tramadol). Avoid systemic therapy in pregnancy unless specialist advises.",
+    "source": "NICE CKS / British Association of Dermatologists onychomycosis guidance via NHS formularies and BNF monitoring principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Oesophageal cancer",
+    "title": "Oesophageal cancer — urgent MDT referral and supportive care (no chemotherapy card)",
+    "lines": [
+      "Scope: suspected/confirmed oesophageal cancer in adults; any dysphagia warrants urgent suspected-cancer referral/endoscopy — do not delay for empirical reflux treatment.",
+      "Refer to specialist oesophago-gastric MDT for staging (CT, selected PET-CT/EUS) and radical vs palliative planning; involve clinical nurse specialist, dietitian and palliative care early.",
+      "Supportive: assess nutrition, weight loss, aspiration and anaemia; texture-modified diet, oral nutritional supplements and enteral feeding decisions via dietitian/MDT. Treat pain, reflux, nausea and oral candidiasis symptomatically per palliative-care/BNF guidance.",
+      "Malignant dysphagia needing immediate relief: self-expanding oesophageal stent offered via MDT; radiotherapy is an alternative depending on dysphagia degree, nutrition, performance status and prognosis. Systemic anticancer therapy is oncology-prescribed only and not dosed on this card."
+    ],
+    "safety": "Emergency assessment for complete obstruction (unable to swallow saliva), haematemesis, aspiration pneumonia or severe malnutrition/dehydration. Stent risks include perforation, migration, reflux and aspiration — consent via specialist team.",
+    "source": "NICE NG83 Oesophago-gastric cancer (updated 2023) and NG12 suspected-cancer principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

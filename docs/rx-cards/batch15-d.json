@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Ovarian / adnexal mass",
+    "title": "Safety scope: no drug treats the mass — analgesia and urgent pathway only",
+    "lines": [
+      "Scope: composite label (cyst, endometrioma, tubo-ovarian abscess, torsion, neoplasm); definitive treatment is imaging-led gynaecology referral, or emergency surgery if torsion/rupture is suspected — not empiric hormones or antibiotics.",
+      "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g/day (reduce in low body weight/liver disease).",
+      "Alternative/add-on if no contraindication: ibuprofen 400 mg orally every 6-8 hours with food for the shortest duration; avoid in pregnancy, renal impairment, ulcer/GI bleeding or NSAID-sensitive asthma.",
+      "Ascites or a pelvic/abdominal mass not obviously fibroids: suspected-cancer pathway referral; do not delay referral for a trial of analgesia."
+    ],
+    "safety": "Sudden severe pelvic pain, vomiting, syncope or peritonism = possible torsion/rupture: nil by mouth, IV access, urgent gynaecology/surgical review. CA125 does not exclude malignancy.",
+    "source": "NICE CG122 Ovarian cancer; NICE NG12 Suspected cancer; BNF paracetamol/ibuprofen (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ovarian / adnexal malignancy",
+    "title": "Safety scope: specialist oncology treatment only — supportive analgesia",
+    "lines": [
+      "Scope: surgery and systemic anticancer therapy are histology-, stage- and fitness-dependent and prescribed only by gynaecological oncology; no generic chemotherapy dose is safe on this card.",
+      "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g/day.",
+      "For moderate-severe cancer pain in an opioid-naive adult: morphine immediate-release 5-10 mg orally every 4 hours as needed, titrated to response (5 mg if frail/elderly), with laxative and antiemetic per local palliative protocol.",
+      "Alternative NSAID only if renal/GI/cardiac risk allows: ibuprofen 400 mg orally every 6-8 hours with food, shortest duration."
+    ],
+    "safety": "Avoid NSAIDs with renal impairment, ascites with AKI, GI bleeding risk or thrombocytopenia. Opioids: sedation, constipation, nausea; reduce dose in renal/hepatic impairment and seek palliative-care advice.",
+    "source": "NICE CG122 Ovarian cancer: recognition and initial management; BNF morphine/paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Other shock",
+    "title": "Safety scope: treat the cause — cause-specific resuscitation",
+    "lines": [
+      "Scope: 'other shock' is not one disease; identify distributive, cardiogenic, obstructive or hypovolaemic cause while resuscitating ABCDE and calling critical care.",
+      "Anaphylaxis: adrenaline (epinephrine) 500 micrograms IM (1 mg/mL) into anterolateral thigh immediately, repeat every 5 minutes if ABC problems persist; IV adrenaline only by specialists.",
+      "Septic shock: balanced crystalloid aiming for at least 30 mL/kg IV within 3 hours in reassessed boluses (smaller boluses in heart/renal failure), early broad-spectrum antibiotics per local sepsis protocol, and noradrenaline infusion as first-line vasopressor titrated to MAP >=65 mmHg — do not delay for central access.",
+      "Haemorrhagic shock: blood products and haemorrhage control take priority over large-volume crystalloid; cardiogenic/obstructive shock: treat cause (e.g. reperfusion, decompression, pericardiocentesis) and give fluids only cautiously with senior/critical-care input."
+    ],
+    "safety": "Do not give a generic fluid/vasopressor recipe to all shock: fluids can worsen cardiogenic/obstructive shock, and vasopressors do not replace source control, blood, decompression or adrenaline in anaphylaxis.",
+    "source": "BNF adrenaline; Resuscitation Council UK anaphylaxis guideline; Surviving Sepsis Campaign 2021 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Other pregnancy cause (miscarriage, corpus luteum, postpartum infection)",
+    "title": "Safety scope: three different causes — treat only the confirmed one",
+    "lines": [
+      "Scope: confirm which cause is present and exclude ectopic pregnancy before drug treatment; corpus luteum pain/bleeding usually needs analgesia and observation, not hormones.",
+      "Missed miscarriage (medical management, early-pregnancy unit): mifepristone 200 mg orally, then 48 hours later misoprostol 800 micrograms vaginally/orally/sublingually as a single dose, unless the sac has already passed.",
+      "Incomplete miscarriage: misoprostol 600 micrograms vaginally/orally/sublingually as a single dose (800 micrograms is an accepted protocol alternative); do not add mifepristone for incomplete miscarriage.",
+      "Postpartum endometritis/infection: clindamycin 900 mg IV every 8 hours plus gentamicin 5 mg/kg IV every 24 hours (renal/weight-adjusted, levels per protocol), continued until afebrile and improving for 24-48 hours; escalate to sepsis pathway and obstetric review. Alternative regimens only per local antimicrobial policy/allergy.",
+      "Analgesia: paracetamol 500 mg-1 g orally every 4-6 hours, maximum 4 g/day; NSAID only if not contraindicated and obstetric team agrees."
+    ],
+    "safety": "Heavy bleeding, severe pain, fever, foul lochia, tachycardia or hypotension: emergency assessment. Gentamicin: nephro/ototoxicity — check renal function, weight, interacting drugs and levels. Misoprostol: expect cramping/bleeding; seek care if no bleeding, very heavy bleeding, fever or severe pain.",
+    "source": "NICE NG126 Ectopic pregnancy and miscarriage; ACOG postpartum endometritis regimen via specialist summaries; BNF (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Other malignancy / metastasis",
+    "title": "Safety scope: unknown primary/site — supportive care, no empiric anticancer drug",
+    "lines": [
+      "Scope: anticancer therapy depends on primary site, histology, molecular markers, stage and fitness; this card covers only symptom control while urgent oncology referral and tissue diagnosis proceed.",
+      "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g/day (reduce in low weight/liver disease).",
+      "Moderate-severe pain, opioid-naive adult: morphine immediate-release 5-10 mg orally every 4 hours as needed, titrated (5 mg if frail/elderly), plus laxative/antiemetic per local protocol.",
+      "Alternative/add-on NSAID if safe: ibuprofen 400 mg orally every 6-8 hours with food, shortest duration; avoid with renal impairment, GI bleeding risk, thrombocytopenia or anticoagulant concerns."
+    ],
+    "safety": "New cord-compression symptoms, hypercalcaemia, SVC obstruction, uncontrolled pain/vomiting or rapid deterioration need same-day oncology/emergency assessment — analgesia must not delay it.",
+    "source": "NICE NG12 Suspected cancer; BNF morphine/paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Other drug cause",
+    "title": "Safety scope: stop the culprit — reaction-specific treatment only",
+    "lines": [
+      "Scope: identify and stop/withhold the suspected drug where safe, document allergy/intolerance, and check interactions; there is no universal antidote for an unnamed drug cause.",
+      "Anaphylaxis: adrenaline 500 micrograms IM (1 mg/mL) anterolateral thigh immediately, repeat every 5 minutes if ABC problems persist; call emergency/critical care.",
+      "Symptomatic relief only as appropriate: paracetamol 500 mg-1 g orally every 4-6 hours, maximum 4 g/day, if pain/fever and not the culprit.",
+      "Do not rechallenge, and do not substitute a same-class drug, without specialist/pharmacy advice; seek toxicology advice for overdose or organ toxicity."
+    ],
+    "safety": "Airway swelling, wheeze, hypotension, blistering/mucosal involvement, jaundice, AKI or cytopenias may indicate a severe reaction: emergency/specialist review. Stopping essential therapy (e.g. anticoagulant, antiepileptic, transplant drug) needs a replacement plan.",
+    "source": "BNF adrenaline and adverse-reaction principles; Resuscitation Council UK anaphylaxis guideline (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Orbital blow-out fracture",
+    "title": "Analgesia and nasal precautions; antibiotics/steroids not routine",
+    "lines": [
+      "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g/day.",
+      "Add ibuprofen 400 mg orally every 6-8 hours with food if no contraindication and bleeding/retrobulbar risk allows; otherwise use paracetamol alone and specialist advice.",
+      "Ondansetron 4 mg orally/IV as needed for nausea/vomiting, especially if oculocardiac reflex is a concern.",
+      "No routine prophylactic systemic antibiotic for an uncomplicated closed, non-operative fracture; antibiotics only for open/contaminated wound, sinusitis/cellulitis, immunocompromise or peri-operative protocol. No routine systemic steroid; selective use only by ophthalmology/maxillofacial team.",
+      "Advise: do not blow nose, head elevation and cold compresses for 48 hours, urgent ophthalmology/maxillofacial follow-up; surgery timing is specialist-led."
+    ],
+    "safety": "Vision loss, proptosis, painful eye movement, diplopia with entrapment, bradycardia/nausea (oculocardiac reflex) or white-eyed blow-out: emergency ophthalmology — do not wait for routine follow-up.",
+    "source": "American Academy of Ophthalmology orbital floor fractures; AAST antibiotic-prophylaxis consensus; BNF analgesia (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Oral/dental disease, dry mouth, reflux (taste)",
+    "title": "Safety scope: separate dental, dry-mouth and reflux causes",
+    "lines": [
+      "Scope: this composite label must be split clinically — dental disease needs dental treatment, dry mouth needs cause/medication review, and reflux taste needs reflux management; one drug does not treat all three.",
+      "Dental pain: paracetamol 500 mg-1 g orally every 4-6 hours (max 4 g/day) and/or ibuprofen 400 mg orally every 6-8 hours with food if safe, short-term until dental review.",
+      "Dental infection with systemic/spreading features only: amoxicillin 500 mg orally three times daily for 5 days plus urgent dental drainage/source control; penicillin-allergy alternative: metronidazole 400 mg orally three times daily for 5 days, per local policy.",
+      "Dry mouth: frequent sips, sugar-free gum/pastilles and saliva substitute gel/spray as needed; review xerostomic drugs. Specialist-only option for Sjogren/radiation xerostomia: pilocarpine 5 mg orally three to four times daily, stopped if no benefit.",
+      "Reflux taste/heartburn: omeprazole 20 mg orally once daily for 4-8 weeks, then review/step down; alternative PPI per formulary."
+    ],
+    "safety": "Facial swelling, trismus, drooling, fever or eye swelling = spreading dental infection: emergency care. Pilocarpine: avoid in uncontrolled asthma/acute iritis; causes sweating, flushing, urinary frequency, diarrhoea. Alarm reflux symptoms (dysphagia, weight loss, vomiting, anaemia) need investigation, not repeated PPI.",
+    "source": "BNF omeprazole/pilocarpine principles; NICE CG184 GORD; SDCEP/BNF dental prescribing summaries (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Oral squamous cell carcinoma",
+    "title": "Safety scope: specialist surgery/radiotherapy pathway — supportive analgesia",
+    "lines": [
+      "Scope: definitive treatment (surgery +/- neck dissection, radiotherapy, chemoradiotherapy or systemic therapy) is head-and-neck MDT-led by site/stage; no primary-care anticancer dose is appropriate.",
+      "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g/day.",
+      "Moderate-severe pain, opioid-naive adult: morphine immediate-release 5-10 mg orally every 4 hours as needed, titrated (5 mg if frail/elderly), with laxative/antiemetic per local protocol; liquid formulation if swallowing is impaired.",
+      "Support smoking/alcohol cessation, nutrition, dental and speech/swallowing referral alongside urgent suspected-cancer referral."
+    ],
+    "safety": "Unexplained oral ulcer >3 weeks, oral lump or red/red-white patch, bleeding, airway compromise, inability to swallow saliva or rapid neck swelling: urgent head-and-neck/emergency assessment. Do not repeatedly treat as infection/aphthous ulcer without referral.",
+    "source": "NICE NG12 Suspected cancer; NICE NG36 Cancer of the upper aerodigestive tract; BNF morphine (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Open chest wound",
+    "title": "Emergency trauma care: seal, drain, blood and tranexamic acid if bleeding",
+    "lines": [
+      "Apply a vented chest seal, or occlusive dressing taped on three sides, to an open/sucking wound; insert chest drain at a separate site and involve trauma/thoracic surgery immediately.",
+      "High-flow oxygen titrated to saturations, large-bore IV access, blood products/massive-transfusion protocol if haemorrhagic shock; do not delay decompression/drainage for imaging if tension physiology is present.",
+      "Significant traumatic bleeding within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes, then 1 g IV over 8 hours.",
+      "Analgesia/antibiotic prophylaxis only per trauma protocol after ABCDE stabilisation; tetanus status checked for the wound."
+    ],
+    "safety": "A fully sealed dressing without a drain can precipitate tension pneumothorax. Hypotension, distended neck veins, absent breath sounds or tracheal deviation: immediate decompression and senior trauma help.",
+    "source": "ATLS principles for open pneumothorax; tranexamic acid trauma regimen in specialist trauma summaries (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Occult infection (abscess, brucellosis, dental)",
+    "title": "Safety scope: source control first — regimen depends on confirmed source",
+    "lines": [
+      "Scope: do not give one blind antibiotic for all occult infection; examine/image for abscess, dental source and exposure history, take cultures, and drain/control the source where present.",
+      "Dental infection with systemic/spreading features: amoxicillin 500 mg orally three times daily for 5 days plus urgent dental source control; penicillin-allergy alternative metronidazole 400 mg orally three times daily for 5 days, per local policy.",
+      "Confirmed uncomplicated brucellosis in adults (specialist/infectious-diseases led): doxycycline 100 mg orally twice daily plus rifampicin 600-900 mg orally once daily, both for 6 weeks.",
+      "Alternative brucellosis regimen (specialist only): doxycycline 100 mg orally twice daily for 6 weeks plus streptomycin 1 g IM once daily for 2-3 weeks (gentamicin substitution only by specialist protocol).",
+      "Abscess: drainage is definitive; antibiotic choice/dose follows site, cultures and local antimicrobial policy — no generic dose on this card."
+    ],
+    "safety": "Sepsis, deep/neck/visceral abscess, endocarditis, neurobrucellosis or spondylitis need urgent specialist care and longer/different therapy. Rifampicin: major interactions (including anticoagulants/contraceptives), hepatitis; doxycycline: photosensitivity, oesophagitis, avoid in pregnancy unless specialist advises.",
+    "source": "WHO brucellosis regimens as summarised in Ioannina recommendations; BNF/SDCEP dental summaries (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Not a node (cyst, lipoma, salivary gland, thyroid, hernia)",
+    "exclude": "Composite non-diagnosis: cyst, lipoma, salivary gland, thyroid swelling and hernia have unrelated causes and mostly procedural/surgical or reassurance pathways; no single drug, dose or duration is safe or meaningful. Identify the structure, safety-net for rapid growth, pain, fixation, dysphagia, voice change or irreducible/painful hernia, and refer by the specific finding."
+  },
+  {
+    "name": "Normal ovulation bleed",
+    "exclude": "Physiological mid-cycle bleeding once pregnancy, infection, cervical pathology and abnormal uterine bleeding red flags are excluded; no drug treatment is indicated. Hormonal therapy would medicalise a normal event and could mask pathology — reassurance, cycle diary and safety-netting for heavy/prolonged/postcoital bleeding are appropriate."
+  },
+  {
+    "name": "Normal heat or emotional sweating",
+    "exclude": "Physiological thermoregulatory/emotional sweating is not a drug-treated diagnosis. Antiperspirants or anticholinergics are not justified for normal sweating and carry adverse effects; reassess only if sweating is focal, drenching/nocturnal, or accompanied by fever, weight loss, palpitations or other systemic features."
+  },
+  {
+    "name": "Normal for the patient",
+    "exclude": "By definition no pathology to treat: prescribing would expose the patient to harm without benefit. Document baseline, reassure, and safety-net for change from that baseline rather than issuing an Rx card."
+  }
+]
