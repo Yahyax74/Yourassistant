@@ -62,3 +62,6 @@ uncovered, 143 both.
   sleep apnoea, BPPV). Coverage after: 376 unique names, 521 of
   3,344 positions. Adversarial review read all 60 entries and
   found 15 confirmed issues (7 important), all fixed before push.
+- **3.13.2 batch 3**: 60 critical cards, no exclusions. Coverage:
+  436 unique names, 704 of 3,344 positions. Adversarial review
+  read all 60, web-checked high-risk doses: no confirmed errors.

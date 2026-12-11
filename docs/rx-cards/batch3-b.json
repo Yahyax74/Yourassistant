@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Botulism",
+    "title": "Botulism — antitoxin and supportive care (adult)",
+    "lines": [
+      "Urgent public-health / specialist consultation on suspicion; do not wait for laboratory confirmation. Secure airway and ventilation — antitoxin stops further paralysis but does not reverse established paralysis.",
+      "Heptavalent botulinum antitoxin (BAT, equine): 1 vial IV infusion for adults, diluted 1:10 in 0.9% saline, slow IV infusion with rate escalation as tolerated per product / public-health protocol; single dose, repeat only on expert advice if progression continues.",
+      "Wound botulism: after antitoxin, wound debridement plus antibiotics per specialist / local policy (e.g. metronidazole-based cover); foodborne botulism: no routine antibiotic for toxin itself.",
+      "Alternative: no equivalent substitute — if BAT unavailable, urgent transfer / public-health supply route and intensive supportive care; infant intestinal botulism uses a different human immunoglobulin product via specialist programme."
+    ],
+    "safety": "Anaphylaxis / hypersensitivity to equine serum: have adrenaline and resuscitation immediately available, observe throughout infusion; monitor respiratory function (vital capacity) closely.",
+    "source": "CDC Clinical Guidelines for Diagnosis and Treatment of Botulism 2021; BAT prescribing information (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Brain abscess",
+    "title": "Brain abscess — empiric IV antibiotics (adult)",
+    "lines": [
+      "Urgent neurosurgery + infection specialist; blood cultures and imaging, do not delay antibiotics in a deteriorating patient; drainage/aspiration often needed for diagnosis and mass effect.",
+      "Empiric: ceftriaxone 2 g IV every 12 hours PLUS metronidazole 500 mg IV every 8 hours (7.5 mg/kg IV every 6 hours in some regimens, max 4 g/day).",
+      "Add vancomycin IV (weight/level-guided, e.g. 15-20 mg/kg every 8-12 hours) if MRSA risk, penetrating trauma or post-neurosurgical abscess; use ceftazidime 2 g IV every 8 hours instead of ceftriaxone if pseudomonal risk.",
+      "Alternative for severe penicillin allergy: vancomycin IV PLUS ciprofloxacin 400 mg IV every 8 hours PLUS metronidazole as above, specialist-guided; meropenem 2 g IV every 8 hours is another specialist alternative.",
+      "Duration: usually 6-8 weeks parenteral therapy in total, narrowed by culture and imaging response; dexamethasone only for significant oedema/mass effect on specialist advice."
+    ],
+    "safety": "Check allergy, renal function and vancomycin levels; metronidazole neuropathy with prolonged use (review beyond 4 weeks); seizures and raised intracranial pressure need urgent escalation — avoid lumbar puncture.",
+    "source": "NHS Lothian cerebral abscess/subdural empyema guidance; StatPearls Brain Abscess table; Quick Medical Diagnosis & Treatment 2025 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Eclampsia",
+    "title": "Eclampsia — magnesium sulfate and delivery (women)",
+    "lines": [
+      "Obstetric emergency: call obstetric/anaesthetic help, protect airway, left lateral tilt, oxygen, IV access; delivery after maternal stabilisation is definitive treatment.",
+      "Magnesium sulfate 4 g IV over 5-15 minutes, then infusion 1 g/hour IV for 24 hours after the last seizure.",
+      "Recurrent seizure on magnesium: further magnesium sulfate 2-4 g IV over 5-15 minutes; do not use diazepam or phenytoin as alternatives to magnesium for eclampsia.",
+      "Control severe hypertension separately (e.g. labetalol, nifedipine or hydralazine per local obstetric protocol) — magnesium is not an antihypertensive; restrict fluids (about 80 mL/hour total including infusion) unless otherwise directed."
+    ],
+    "safety": "Monitor respiratory rate, urine output and patellar reflexes; toxicity (absent reflexes, respiratory depression) — stop infusion and give calcium gluconate 10 mL of 10% IV; caution in renal impairment.",
+    "source": "NICE NG133 Hypertension in pregnancy (summarised)",
+    "audience": [
+      "women"
+    ]
+  },
+  {
+    "name": "Fournier gangrene",
+    "title": "Fournier gangrene — broad-spectrum IV antibiotics plus surgery (adult)",
+    "lines": [
+      "Surgical emergency: immediate resuscitation, broad-spectrum antibiotics within 1 hour, and urgent surgical debridement — antibiotics never replace debridement; repeat inspection/debridement as needed.",
+      "Empiric: piperacillin-tazobactam 4.5 g IV every 6 hours PLUS vancomycin IV (15-20 mg/kg every 8-12 hours, level-guided) for MRSA cover PLUS clindamycin 600-900 mg IV every 8 hours (or 600 mg every 6 hours) for toxin suppression.",
+      "Unstable / severe: meropenem 1 g IV every 8 hours instead of piperacillin-tazobactam, with vancomycin (or linezolid 600 mg IV every 12 hours) and clindamycin as above.",
+      "Alternative in penicillin allergy: vancomycin IV PLUS ciprofloxacin 400 mg IV every 8 hours PLUS metronidazole 500 mg IV every 8 hours, specialist-guided.",
+      "Duration: continue until no further debridement needed, clinically improved and afebrile 48-72 hours; narrow by tissue/blood cultures."
+    ],
+    "safety": "Adjust for renal function; vancomycin levels and nephrotoxicity, clindamycin C. difficile risk, fluoroquinolone warnings; do not delay theatre for imaging if diagnosis is clinically clear.",
+    "source": "IDSA Skin and Soft Tissue Infections guideline 2014; WSES / European Urology Fournier gangrene antimicrobial tables (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Guillain-Barre syndrome",
+    "title": "Guillain-Barre syndrome — IVIg or plasma exchange (adult)",
+    "lines": [
+      "Treat if unable to walk unaided, rapidly progressive, or bulbar/respiratory involvement; monitor vital capacity, autonomic function and swallow in a monitored setting.",
+      "First choice: intravenous immunoglobulin (IVIg) 0.4 g/kg IV once daily for 5 days, ideally within 2 weeks of weakness onset (consider up to 4 weeks).",
+      "Alternative (equally effective): plasma exchange, 4-5 exchanges totalling 12-15 L over 1-2 weeks, within 4 weeks of onset; do not combine plasma exchange followed immediately by IVIg, and do not give a second IVIg course for poor prognosis.",
+      "Corticosteroids are not recommended. Neuropathic pain: gabapentinoid, tricyclic or carbamazepine per local formulary; VTE prophylaxis and supportive/rehabilitation care."
+    ],
+    "safety": "IVIg: check renal function, IgA deficiency/anaphylaxis risk, thrombosis and hyperviscosity; plasma exchange: hypotension, line infection and citrate effects — specialist/neurology guided.",
+    "source": "EAN/PNS Guideline on diagnosis and treatment of Guillain-Barre syndrome 2023 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Haemophagocytic lymphohistiocytosis (HLH)",
+    "title": "HLH — specialist HLH-94 based therapy (adult)",
+    "lines": [
+      "Haematology / HLH specialist emergency: treat the trigger (infection, malignancy, autoimmune) in parallel; do not delay immunosuppression in severe HLH with organ failure while awaiting all criteria.",
+      "HLH-94 backbone: dexamethasone 10 mg/m2/day PO/IV for weeks 1-2, then 5 mg/m2/day weeks 3-4, 2.5 mg/m2/day weeks 5-6, 1.25 mg/m2/day week 7, taper week 8.",
+      "Plus etoposide 150 mg/m2 IV twice weekly in weeks 1-2, then once weekly weeks 3-8; in adults specialists often reduce etoposide to 50-100 mg/m2 once weekly according to severity, renal/hepatic function and cytopenias.",
+      "Alternatives / adjuncts only on specialist advice: ciclosporin, intrathecal therapy for CNS disease, trigger-directed therapy (e.g. rituximab for EBV-driven disease), and HSCT assessment for familial/persistent/relapsed disease."
+    ],
+    "safety": "Profound myelosuppression and infection risk, etoposide hepatotoxicity/renal clearance, steroid hyperglycaemia and hypertension; antimicrobial prophylaxis and close blood-count/organ monitoring per specialist protocol.",
+    "source": "La Rosée et al. Blood 2019 adult HLH recommendations; HLH-94 protocol reports (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypercalcaemia",
+    "title": "Hypercalcaemia — saline, calcitonin and bisphosphonate (adult)",
+    "lines": [
+      "Stop calcium-raising drugs/supplements where possible, assess cause and ECG; treat promptly if adjusted calcium 3.0 mmol/L or above or symptomatic, urgently if above 3.5 mmol/L.",
+      "Rehydrate: sodium chloride 0.9% IV, typically 4-6 L over 24 hours if tolerated, aiming for urine output 100-150 mL/hour; loop diuretic only for fluid overload, not to lower calcium.",
+      "If calcium remains high after hydration or malignancy-related: zoledronic acid 4 mg IV over at least 15 minutes as a single dose (renal dose adjustment / slower infusion if impaired); effect over 2-4 days.",
+      "Severe/symptomatic bridge: calcitonin (salmon) 4 units/kg SC or IM every 12 hours for 48-72 hours only (tachyphylaxis).",
+      "Alternatives: pamidronate 30-90 mg IV at 20 mg/hour by severity, or denosumab 120 mg SC in malignancy / bisphosphonate-unsuitable cases on specialist advice; dialysis in severe renal failure."
+    ],
+    "safety": "Watch fluid overload in elderly, cardiac or renal impairment; bisphosphonates: renal injury and later hypocalcaemia — check creatinine, calcium, phosphate and magnesium, recheck calcium at 3-5 days.",
+    "source": "Society for Endocrinology acute hypercalcaemia guidance 2016; Endocrine Society hypercalcaemia of malignancy guideline 2023 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypertensive encephalopathy",
+    "title": "Hypertensive encephalopathy — controlled IV BP lowering (adult)",
+    "lines": [
+      "Hypertensive emergency: ICU/HDU, arterial-line monitoring where possible, exclude stroke/haemorrhage and other organ damage; lower mean arterial pressure by no more than 20-25% in the first hour, then towards about 160/100 mmHg over 2-6 hours, normalising over 24-48 hours.",
+      "First choice: labetalol 20 mg IV over 2 minutes, then 20-80 mg IV every 10 minutes as needed (usual maximum 300 mg) or infusion 0.5-2 mg/minute titrated to target.",
+      "Alternative: nicardipine infusion 5 mg/hour IV, increase by 2.5 mg/hour every 5-15 minutes to maximum 15 mg/hour.",
+      "Other specialist alternatives: sodium nitroprusside or urapidil infusion per local protocol; transition to oral antihypertensives once controlled. Avoid sublingual nifedipine and precipitous BP falls."
+    ],
+    "safety": "Labetalol: avoid/caution in asthma, bradycardia, heart block and acute heart failure; nicardipine: reflex tachycardia and heart-failure caution; over-lowering risks cerebral, coronary and renal ischaemia.",
+    "source": "ESC Council on Hypertension position document on hypertensive emergencies 2019; ESC hypertension guideline 2024 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infective endocarditis",
+    "title": "Infective endocarditis — empiric then targeted IV antibiotics (adult)",
+    "lines": [
+      "Take 2-3 sets of blood cultures before antibiotics if this does not delay treatment in sepsis; urgent cardiology, infection and cardiac-surgery (endocarditis team) referral, echocardiography.",
+      "Empiric native valve, indolent: amoxicillin 2 g IV every 4 hours (12 g/day in 4-6 doses) PLUS gentamicin IV synergistic dosing (3 mg/kg/day, level/renal-guided) on microbiology advice; add flucloxacillin 2 g IV every 4-6 hours if Staphylococcus aureus suspected.",
+      "Penicillin allergy, MRSA risk, severe sepsis or prosthetic valve: vancomycin IV (30 mg/kg/day in 2 doses, level-guided) PLUS gentamicin IV as above; prosthetic valve add rifampicin 300-600 mg PO/IV every 12 hours once bacteraemia clears, specialist-guided.",
+      "Targeted examples: penicillin-susceptible oral streptococci — penicillin G 12-18 million units/day IV, amoxicillin 12 g/day IV, or ceftriaxone 2 g IV once daily for 4 weeks (native) or 6 weeks (prosthetic).",
+      "Duration usually 4-6 weeks IV in total by organism and valve type; oral step-down only in selected stable patients on endocarditis-team advice."
+    ],
+    "safety": "Gentamicin and vancomycin nephro-/ototoxicity — levels, renal function and duration review, stop gentamicin early when organism allows; rifampicin interactions; watch heart failure, emboli and need for urgent surgery.",
+    "source": "ESC Guidelines for management of endocarditis 2023; NHS antimicrobial endocarditis guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ischaemic colitis",
+    "title": "Ischaemic colitis — supportive care, antibiotics if moderate-severe (adult)",
+    "lines": [
+      "Mainstay is supportive: IV crystalloid fluids, bowel rest (nil by mouth if moderate-severe), correct precipitant and cardiac output, stop vasoconstrictive / offending drugs where possible; surgical review.",
+      "Mild disease: antibiotics not routinely required if improving with supportive care.",
+      "Moderate-severe disease: broad-spectrum cover for Gram-negatives and anaerobes, e.g. ceftriaxone 1-2 g IV once daily PLUS metronidazole 500 mg IV every 8 hours, reviewed at 72 hours.",
+      "Alternatives: piperacillin-tazobactam 4.5 g IV every 6 hours, or ciprofloxacin 400 mg IV every 12 hours PLUS metronidazole 500 mg IV every 6-8 hours in beta-lactam allergy, per local policy.",
+      "Escalate to surgery for peritonitis, perforation, gangrene, massive bleeding, fulminant course or failure to improve in 2-3 days; antibiotics do not replace surgery."
+    ],
+    "safety": "Avoid vasoconstrictors where feasible, monitor lactate, renal function and abdominal signs; fluoroquinolone and metronidazole adverse effects; reassess need/duration of antibiotics daily.",
+    "source": "ACG Clinical Guideline on colon ischaemia 2015; Merck Manual ischaemic colitis (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Legionnaires disease",
+    "title": "Legionnaires disease — levofloxacin or azithromycin (adult)",
+    "lines": [
+      "Start intracellular-active therapy early; beta-lactams alone are ineffective against Legionella. Notify public health and seek source control per local policy.",
+      "First choice, especially severe disease: levofloxacin 750 mg IV or PO once daily for 7-10 days (14-21 days if severe or immunocompromised); switch IV to oral when improving.",
+      "Alternative: azithromycin 500 mg IV or PO once daily for 7-10 days (shorter 3-5 day courses only in mild immunocompetent disease; up to 10 days or longer if severe/immunocompromised).",
+      "Other alternatives: moxifloxacin 400 mg IV/PO once daily or doxycycline 100 mg PO twice daily on specialist advice; routine combination therapy is not required."
+    ],
+    "safety": "QT prolongation with both levofloxacin and azithromycin — ECG, potassium/magnesium and interacting drugs; levofloxacin renal dose adjustment, tendon/CNS effects; check sodium, renal and liver function.",
+    "source": "ATS/IDSA community-acquired pneumonia guideline 2019, Legionella treatment summaries (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low blood sugar",
+    "title": "Low blood sugar (hypoglycaemia) — glucose / glucagon (adult)",
+    "lines": [
+      "Conscious and able to swallow: fast-acting carbohydrate 15-20 g PO (e.g. glucose tablets to 15-20 g, 150-200 mL fruit juice, or 3-4 heaped teaspoons sugar in water); recheck capillary glucose after 10-15 minutes and repeat up to 3 cycles if still below 4 mmol/L (70 mg/dL).",
+      "Once recovered and glucose at/above 4 mmol/L: long-acting carbohydrate (e.g. slice of bread, 200-300 mL milk, biscuits) or next meal if due; find and treat the cause, review insulin/sulfonylurea.",
+      "Unable to swallow, reduced consciousness or seizure, IV access available: glucose 10% 150-200 mL IV over 10-15 minutes (or glucose 20% 75-100 mL IV); recheck at 10-15 minutes and repeat / start glucose 10% infusion if recurrent.",
+      "No IV access: glucagon 1 mg IM (or SC) once, recovery position, keep seeking IV access; oral carbohydrate once able to swallow.",
+      "Alternative: glucose gel 15 g buccally if confused but able to swallow; sulfonylurea-induced or recurrent hypoglycaemia needs admission, glucose infusion and specialist/toxicology advice (octreotide may be advised)."
+    ],
+    "safety": "Nothing by mouth if unsafe swallow; glucagon may fail if glycogen depleted (fasting, alcohol, liver disease) and can cause vomiting; thiamine before/with glucose if alcohol-related or malnourished; do not drive until recovered and safe.",
+    "source": "ADA Standards of Care hypoglycaemia section; JBDS Hospital Management of Hypoglycaemia in Adults 2023 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Meningitis / encephalitis",
+    "title": "Meningitis / encephalitis — empiric ceftriaxone, dexamethasone, aciclovir (adult)",
+    "lines": [
+      "Do not delay treatment for CT/LP: blood cultures, then empiric therapy within 1 hour if bacterial meningitis or HSV encephalitis is suspected; urgent infection/neurology advice.",
+      "Ceftriaxone 2 g IV every 12 hours. Add amoxicillin 2 g IV every 4 hours if age 60 or over, pregnant or immunocompromised (Listeria cover; some guidelines use age over 50).",
+      "Dexamethasone 10 mg IV every 6 hours for 4 days, first dose with or just before first antibiotic, for suspected bacterial meningitis; stop/review if organism is not pneumococcus or Listeria is confirmed, per specialist advice.",
+      "If encephalitis possible: aciclovir 10 mg/kg IV every 8 hours (ideal body weight if obese, renal-adjusted, with hydration), started empirically; continue 14-21 days if HSV confirmed.",
+      "Alternatives: vancomycin IV added where resistant pneumococcus is a concern; meropenem 2 g IV every 8 hours in severe cephalosporin allergy / healthcare-associated infection, specialist-guided. Duration by organism (e.g. meningococcus 7 days, pneumococcus 10-14 days)."
+    ],
+    "safety": "Aciclovir renal injury/crystalluria — hydration, infusion rate and renal dose adjustment; dexamethasone hyperglycaemia; allergy check; droplet precautions and contact prophylaxis assessment for meningococcal disease via public health.",
+    "source": "ESCMID acute bacterial meningitis guideline 2016; UK joint specialist meningitis guidance; NHS meningitis antimicrobial guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Neuroleptic malignant syndrome",
+    "title": "Neuroleptic malignant syndrome — stop drug, benzodiazepine, specific therapy (adult)",
+    "lines": [
+      "Stop all dopamine-blocking drugs immediately, ICU/HDU, aggressive IV fluids, cooling, correct electrolytes and monitor CK, renal function and temperature; avoid antipsychotic rechallenge for at least 2 weeks after resolution.",
+      "First-line sedation/rigidity control: lorazepam 1-2 mg IV/IM every 4-6 hours, titrated to agitation and rigidity (higher/frequent doses in ICU on specialist advice).",
+      "Moderate-severe rigidity/hyperthermia: dantrolene 1-2.5 mg/kg IV, then about 1 mg/kg IV every 6 hours if improving, maximum 10 mg/kg/day, usually for a few days only.",
+      "Plus or alternative: bromocriptine 2.5 mg PO/NG every 6-8 hours, titrated up to 40 mg/day; continue specific therapy about 10 days beyond symptom resolution then taper, specialist-guided.",
+      "Alternative dopamine agonist: amantadine 100 mg PO, titrated to maximum 200 mg PO every 12 hours; ECT is a specialist option if refractory or catatonic features predominate."
+    ],
+    "safety": "Dantrolene hepatotoxicity — liver monitoring, avoid in liver disease; bromocriptine hypotension and worsening psychosis, and avoid if serotonin syndrome is the real diagnosis; evidence for specific drugs is observational, supportive care is core.",
+    "source": "International NMS consensus / Ware et al. diagnosis and management review; critical-care NMS summaries (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid storm",
+    "title": "Thyroid storm — thionamide, iodine, beta-blocker, steroid (adult)",
+    "lines": [
+      "ICU/HDU, endocrine advice, treat precipitant, fluids/electrolytes, cooling and paracetamol for fever; give drugs in sequence and do not delay thionamide.",
+      "Block synthesis: propylthiouracil 500-1000 mg PO/NG loading dose, then 200-250 mg PO/NG every 4 hours. Alternative: methimazole/carbimazole equivalent — methimazole 20 mg PO every 4-6 hours (60-80 mg/day) if PTU unsuitable.",
+      "Block release at least 1 hour after thionamide: potassium iodide (SSKI) 5 drops PO every 6 hours or Lugol iodine 10 drops PO every 8 hours; never give iodine before thionamide.",
+      "Rate/adrenergic control: propranolol 60-80 mg PO every 4-6 hours, or esmolol IV loading 250-500 micrograms/kg then 50-100 micrograms/kg/minute infusion in ICU if titratable control needed; diltiazem is an alternative if beta-blocker contraindicated.",
+      "Hydrocortisone 100 mg IV every 8 hours (after initial dose per local protocol) to reduce T4-to-T3 conversion and cover relative adrenal insufficiency; taper as storm resolves."
+    ],
+    "safety": "PTU hepatotoxicity and agranulocytosis (methimazole also agranulocytosis) — urgent FBC/LFTs and sore-throat warning; beta-blocker caution in acute heart failure/asthma; iodine can worsen thyrotoxicosis if given first.",
+    "source": "American Thyroid Association hyperthyroidism guideline, thyroid storm section (Ross et al. 2016) and updates (summarised)",
+    "audience": [
+      "adult"
+    ]
+  }
+]

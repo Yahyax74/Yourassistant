@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Merge 3.12: index.html transfer-size gate (TECH-DEBT-index-size.md).
  * The push tool refuses a JSON-encoded index.html over 5 MiB (5,242,880
- * bytes). CPX was split into cpx.js in 3.13.1; this gate fails well
+ * bytes). CPX was split into cpx.js in 3.13.2; this gate fails well
  * before the limit so the next round notices the growth in time.
  * Run: node test/index-size.js */
 'use strict';
