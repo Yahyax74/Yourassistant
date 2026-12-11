@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Sudden sensorineural loss",
+    "title": "Sudden sensorineural hearing loss — urgent ENT and early steroid",
+    "lines": [
+      "Scope: presumed idiopathic sudden sensorineural hearing loss in adults; exclude wax/middle-ear cause and refer urgently to ENT/audiology (within 24 hours if onset within 30 days).",
+      "Prednisolone 1 mg/kg PO once daily, maximum 60 mg daily, for 7 days, then taper over the following week; start as early as possible, ideally within 48 hours and generally within 14 days, after ENT advice where this does not delay treatment.",
+      "Alternative if systemic steroid contraindicated, presentation delayed, or incomplete recovery: ENT-directed intratympanic steroid injection; do not substitute antivirals routinely.",
+      "Add gastroprotection only if indicated by GI risk; check glucose and blood pressure."
+    ],
+    "safety": "Steroids: hyperglycaemia, hypertension, mood/sleep disturbance, infection masking, GI bleeding; caution in diabetes, uncontrolled hypertension, psychosis, active infection and pregnancy. Bilateral loss, vertigo, focal neurology or severe headache needs emergency assessment for posterior-circulation/other causes.",
+    "source": "NICE NG98 Hearing loss in adults; AAO-HNS sudden hearing loss guideline; ENT UK/NHS pathways (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Substance-induced psychosis",
+    "title": "Substance-induced psychosis — stop substance, treat agitation, specialist antipsychotic",
+    "lines": [
+      "Scope: acute psychosis temporally related to intoxication/withdrawal; identify and stop the causative substance, assess delirium, withdrawal, head injury, infection and metabolic causes, and involve psychiatry/addiction services.",
+      "De-escalation and a low-stimulation setting first. For agitation: lorazepam 1-2 mg PO (or IM if oral refused/unsafe), reassess before repeating, within local rapid-tranquillisation limits.",
+      "If psychosis/agitation persists despite benzodiazepine, specialist-directed antipsychotic, e.g. haloperidol 5 mg IM with promethazine 25-50 mg IM in rapid tranquillisation, or an oral second-generation antipsychotic chosen by psychiatry for ongoing symptoms; review need and taper/stop after remission if a pure substance-induced episode is confirmed.",
+      "Treat specific withdrawal/toxidrome separately (e.g. alcohol/benzodiazepine withdrawal needs its own regimen); offer relapse-prevention and follow-up because symptoms may persist or recur."
+    ],
+    "safety": "Check ECG/QTc, electrolytes, temperature, CK and hydration, especially with stimulants. Avoid chlorpromazine/clozapine in stimulant psychosis (seizure threshold) and avoid haloperidol in Parkinson disease, Lewy body dementia or prolonged QTc. Monitor airway, respiration, pulse, BP, temperature and oxygen saturation after parenteral sedation; benzodiazepines can depress respiration with alcohol/opioids.",
+    "source": "NICE NG10 violence/aggression and rapid tranquillisation; NICE CG120 psychosis with substance misuse; ASAM/AAAP stimulant use disorder guideline (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Subphrenic abscess",
+    "title": "Subphrenic abscess — drainage plus broad-spectrum IV antibiotics",
+    "lines": [
+      "Urgent surgical/interventional-radiology referral: image-guided percutaneous drainage (or surgery for complex/multiloculated collections) is definitive source control; send pus and blood cultures.",
+      "Start empirical IV cover for enteric Gram-negative and anaerobic organisms without delaying drainage, e.g. piperacillin-tazobactam 4.5 g IV every 6-8 hours (renally adjusted), per local antimicrobial policy/microbiology.",
+      "Alternative regimens per microbiology/local resistance: co-amoxiclav 1.2 g IV every 8 hours plus gentamicin IV by weight/renal function, or a cephalosporin/carbapenem-based regimen for healthcare-associated or resistant organisms; add antifungal only if microbiology advises (e.g. immunocompromise/yeasts isolated).",
+      "Step down to oral therapy and set total duration by source control, cultures and clinical/CRP response, commonly at least 7-14 days after adequate drainage; longer if undrained."
+    ],
+    "safety": "Antibiotics alone are inadequate without source control. Adjust for renal function and allergy; monitor gentamicin levels/renal function and hearing if used. Watch for sepsis, pleural effusion/empyema and fistula.",
+    "source": "StatPearls subphrenic abscess; intra-abdominal infection principles (IDSA/WSES) and BNF dosing principles (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Submandibular abscess",
+    "title": "Submandibular abscess — airway first, drainage and IV co-amoxiclav",
+    "lines": [
+      "Urgent ENT/maxillofacial assessment; protect the airway (drooling, trismus, floor-of-mouth swelling or stridor = emergency) and arrange incision and drainage; send pus for culture.",
+      "Co-amoxiclav 1.2 g IV every 8 hours empirically; add gentamicin IV by weight/renal function only if sepsis/systemic infection or microbiology advises.",
+      "Mild penicillin allergy alternative per local policy: ceftriaxone 2 g IV once daily plus metronidazole 400 mg PO every 8 hours (500 mg IV every 8 hours if oral route unavailable). Severe beta-lactam allergy: seek microbiology advice rather than improvising.",
+      "Review at 48-72 hours, step down to oral co-amoxiclav 625 mg every 8 hours when improving and drained; total course commonly 7-14 days after source control."
+    ],
+    "safety": "Do not delay drainage/airway management for antibiotics. Check allergy, renal function and interacting drugs; co-amoxiclav can cause GI upset, rash and rarely cholestatic jaundice. Ludwig angina can obstruct the airway rapidly.",
+    "source": "NHS submandibular space infection antimicrobial guidance; BNF dosing principles (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Subclinical hyperthyroidism",
+    "title": "Subclinical hyperthyroidism — usually monitor, do not routinely start antithyroid drug",
+    "lines": [
+      "Scope: suppressed TSH with normal free T4 and free T3. Confirm persistence and cause (Graves disease, nodular goitre, thyroiditis, excess levothyroxine/iodine, drugs) before any treatment.",
+      "No routine carbimazole for most adults. Repeat thyroid function and review symptoms, pulse/ECG, bone and cardiovascular risk; untreated cases are commonly monitored with TSH about every 6 months.",
+      "Seek endocrine advice if TSH is below 0.1 mIU/L on two occasions at least 3 months apart with evidence of thyroid disease or thyrotoxic symptoms, or if atrial fibrillation, osteoporosis, pregnancy planning or overt hyperthyroidism develops; any antithyroid drug, radioiodine or surgery is then specialist-directed.",
+      "If palpitations/tremor are troublesome while awaiting advice, a beta-blocker may be used only if not contraindicated and at a BNF dose for symptom control; it does not treat the thyroid."
+    ],
+    "safety": "Carbimazole risks agranulocytosis, acute pancreatitis and congenital malformations; sore throat/fever on carbimazole needs urgent full blood count. Avoid beta-blockers in asthma/bradycardia/decompensated heart failure. Do not label transient TSH suppression during illness as permanent disease.",
+    "source": "NICE NG145 thyroid disease; BNF hyperthyroidism treatment summary (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stress urinary incontinence (weak pelvic floor)",
+    "title": "Stress urinary incontinence — pelvic floor training first, duloxetine second-line in women",
+    "lines": [
+      "First line: supervised pelvic floor muscle training for at least 3 months (at least 8 contractions three times daily if taught), plus weight, constipation, cough and fluid/caffeine advice; assess prolapse, voiding dysfunction and haematuria.",
+      "Duloxetine is not first-line. In women who prefer drug treatment to surgery or are unsuitable for/awaiting surgery: duloxetine 20 mg PO twice daily for 2 weeks, then 40 mg PO twice daily if tolerated, ideally combined with pelvic floor training.",
+      "Reassess benefit and tolerability at 2-4 weeks and again by about 3 months; continue only if worthwhile. Alternatives are continence devices/pessary and urogynaecology surgical options, not anticholinergics for pure stress incontinence.",
+      "When stopping duloxetine, taper gradually over at least 1-2 weeks."
+    ],
+    "safety": "Duloxetine commonly causes nausea, dry mouth, constipation, dizziness and fatigue; avoid/caution with uncontrolled hypertension, significant hepatic disease, narrow-angle glaucoma, MAOIs and interacting serotonergic/CYP1A2 drugs. Screen mood/suicidal thoughts and counsel on discontinuation symptoms. Evidence/licence for this indication is in women; men need specialist assessment.",
+    "source": "NICE NG123 urinary incontinence and pelvic organ prolapse in women; BNF duloxetine (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stress hyperglycaemia",
+    "title": "Stress hyperglycaemia — treat the cause, insulin to inpatient target",
+    "lines": [
+      "Scope: inpatient hyperglycaemia during acute illness without known diabetes, and hyperglycaemia worsened by illness/steroids in known diabetes. Exclude diabetic ketoacidosis/hyperosmolar state: check ketones, venous gas, electrolytes, renal function and HbA1c.",
+      "Treat the underlying illness and review steroids, dextrose infusions, enteral/parenteral feed and missed diabetes medicines. Aim for capillary glucose 6-10 mmol/L in most inpatients (5-12 mmol/L acceptable); use a higher individualised target if frail or hypoglycaemia risk is high.",
+      "Insulin is the usual treatment when glucose is persistently above target: correctional rapid-acting insulin subcutaneously, a basal-bolus regimen, or variable-rate IV insulin infusion if nil by mouth, vomiting, ketotic or critically ill — dose and scale strictly per local inpatient protocol/diabetes team, not a fixed dose on this card.",
+      "Monitor capillary glucose at least 4-6 hourly when on insulin (hourly on IV infusion), prescribe hypoglycaemia treatment, and arrange post-discharge diabetes follow-up/HbA1c because stress hyperglycaemia predicts future diabetes."
+    ],
+    "safety": "Hypoglycaemia is the main harm, especially with poor intake, renal impairment, low body weight or resolving illness/steroid taper — reduce insulin promptly as stress resolves. Stop/avoid SGLT2 inhibitors during acute illness; metformin and sulfonylureas are usually unsuitable when acutely unwell or not eating.",
+    "source": "JBDS inpatient diabetes principles; ADA Standards of Care inpatient glycaemic targets; NHS inpatient hyperglycaemia guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Streptococcal tonsillitis",
+    "title": "Streptococcal tonsillitis — phenoxymethylpenicillin when antibiotic indicated",
+    "lines": [
+      "Use FeverPAIN/Centor and overall severity to decide if an antibiotic is indicated; most sore throats are viral/self-limiting. Give analgesia, fluids and safety-netting.",
+      "First choice in adults: phenoxymethylpenicillin 500 mg PO four times daily or 1 g PO twice daily for 5-10 days, taken on an empty stomach. Use 10 days when group A streptococcus is confirmed/suspected with scarlet fever, rheumatic-fever risk or need for microbiological cure, per local guidance.",
+      "Penicillin allergy/intolerance: clarithromycin 250-500 mg PO twice daily for 5 days. In pregnancy with penicillin allergy, erythromycin 250-500 mg PO four times daily or 500-1000 mg twice daily for 5 days may be used per BNF/local guidance.",
+      "Avoid amoxicillin if infectious mononucleosis is possible. Refer urgently for quinsy, drooling, stridor, dehydration, sepsis or inability to swallow."
+    ],
+    "safety": "Check penicillin allergy type. Clarithromycin/erythromycin prolong QT and interact (e.g. statins, warfarin, some antiarrhythmics); withhold interacting statin during macrolide course if advised. Counsel to complete the course and seek help for rash, swelling, worsening pain or fever.",
+    "source": "NICE NG84 sore throat (acute) antimicrobial prescribing; BNF (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stimulant use disorder / intoxication (cocaine, amphetamine)",
+    "title": "Stimulant intoxication (cocaine/amphetamine) — benzodiazepine first; use disorder needs psychosocial care",
+    "lines": [
+      "Scope: this card covers acute cocaine/amphetamine intoxication. For stimulant use disorder itself there is no routinely approved substitution medicine; offer addiction referral, psychosocial treatment, harm reduction and treatment of comorbidity.",
+      "ABCDE, continuous monitoring, core temperature, ECG, glucose, electrolytes, CK/renal function. Benzodiazepine first for agitation, hypertension, tachycardia, chest pain and seizures: diazepam 5-10 mg IV or lorazepam 2-4 mg IV, repeated/titrated to effect with airway monitoring.",
+      "Cool hyperthermia aggressively (exposure, evaporative cooling, ice packs/cold IV fluids; critical-care escalation and paralysis if uncontrolled). Give IV isotonic fluids for rhabdomyolysis/AKI risk. Antipyretics do not treat stimulant hyperthermia.",
+      "Cocaine chest pain: benzodiazepine plus aspirin and glyceryl trinitrate per ACS/toxicology advice; refractory hypertension/vasospasm needs toxicology/critical-care input (e.g. phentolamine or vasodilator infusion). Wide-QRS toxicity: sodium bicarbonate 1-2 mmol/kg IV bolus per toxicology advice. Discuss with NPIS/TOXBASE or local poisons service."
+    ],
+    "safety": "Avoid beta-blockers during acute cocaine intoxication (unopposed alpha stimulation), including labetalol as sole therapy, unless a toxicologist/cardiologist directs otherwise after stabilisation. Avoid physical restraint without adequate sedation (hyperthermia/acidosis). Antipsychotics are second-line for psychosis/agitation and can lower seizure threshold and impair heat loss; check QTc.",
+    "source": "TOXBASE/NPIS principles; AHA cocaine-associated chest pain guidance; ASAM/AAAP stimulant guideline (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stevens-Johnson syndrome / TEN",
+    "title": "Stevens-Johnson syndrome / TEN — stop culprit, burns/ICU supportive care, specialist immunomodulation",
+    "lines": [
+      "Scope: SJS, SJS/TEN overlap and TEN. Stop all suspected culprit drugs immediately, document allergy, and transfer urgently to a specialist skin-failure/burns/ICU service with dermatology and ophthalmology.",
+      "Supportive care is the priority: warmed room, careful fluid/electrolyte replacement guided by urine output, non-adherent wound care without aggressive debridement, pain control, nutrition (enteral preferred), VTE prophylaxis, eye care and infection surveillance; antibiotics only for documented/suspected infection, not routine prophylaxis.",
+      "Immunomodulatory treatment is specialist-only and evidence is limited. Options used in specialist centres include ciclosporin 3-5 mg/kg/day PO in two divided doses for about 7-10 days then taper, or etanercept subcutaneously in selected patients; choice depends on timing, infection, renal function and local protocol.",
+      "Systemic corticosteroids and IV immunoglobulin are not routine and should only be used if the specialist team judges benefit outweighs sepsis/other risks; do not delay transfer to start them."
+    ],
+    "safety": "Never rechallenge the culprit drug; counsel and alert GP/pharmacy. Ciclosporin: renal impairment, hypertension, hyperkalaemia, infection and many interactions. Watch for sepsis, ocular damage, mucosal strictures and fluid/electrolyte loss; SCORTEN/ABCD-10 and BSA detachment guide prognosis but do not replace specialist review.",
+    "source": "British Association of Dermatologists SJS/TEN guideline; Society of Dermatology Hospitalists supportive-care guideline (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spontaneous coronary artery dissection (SCAD)",
+    "title": "SCAD — conservative medical therapy in stable patients, cardiology-led",
+    "lines": [
+      "Scope: angiographically confirmed spontaneous coronary artery dissection presenting as ACS. Stable patients with resolved ischaemia are usually managed medically; PCI/CABG only for left-main dissection, ongoing ischaemia, severely impaired flow, haemodynamic instability or refractory arrhythmia.",
+      "Aspirin: 300 mg PO loading if not already given and no contraindication, then 75 mg PO once daily long term, unless cardiology advises otherwise. Add gastroprotection if GI-bleed risk.",
+      "Second antiplatelet: clopidogrel 75 mg PO once daily is commonly used with aspirin for up to 12 months, and is required after stenting per ACS practice; in non-stented SCAD the duration/need for dual therapy is cardiology-led because evidence is observational. Avoid potent P2Y12 inhibitors (ticagrelor/prasugrel) and glycoprotein IIb/IIIa inhibitors unless cardiology directs.",
+      "Beta-blocker long term if tolerated (agent/dose titrated by cardiology to pulse/BP) to reduce arterial wall stress/recurrence risk. ACE inhibitor/ARB, mineralocorticoid antagonist and statin only for LV impairment, hypertension, dyslipidaemia or concomitant atherosclerosis, not automatically for SCAD alone."
+    ],
+    "safety": "Avoid thrombolysis once SCAD is known and stop anticoagulation after diagnosis unless another indication exists, because both may extend intramural haematoma. Avoid intense isometric exercise and screen for fibromuscular dysplasia/other arteriopathies and pregnancy-related factors with cardiology. Counsel that chest pain can recur during healing and needs urgent assessment.",
+    "source": "AHA scientific statement on SCAD; ESC ACS guidance principles; Cleveland Clinic Journal of Medicine SCAD review (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spinal infection (discitis / epidural abscess)",
+    "title": "Spinal infection (discitis/epidural abscess) — cultures, prolonged IV antibiotics, urgent surgery if neurology",
+    "lines": [
+      "Scope: native discitis/vertebral osteomyelitis and spinal epidural abscess. Urgent MRI whole spine, blood cultures (two sets), inflammatory markers and immediate spinal surgery/neurosurgery plus infection (microbiology/ID) referral.",
+      "If septic, neurologically compromised or epidural abscess is suspected, start empirical IV antibiotics immediately after cultures and do not delay imaging/surgery. If stable without neurology/sepsis, infection specialists may withhold antibiotics briefly until disc/abscess sampling to secure a microbiological diagnosis.",
+      "Empirical community-acquired cover commonly: flucloxacillin 2 g IV every 6 hours for MSSA. Add ceftriaxone 2 g IV once daily if Gram-negative risk, and use vancomycin IV dosed by weight/levels/AUC instead of flucloxacillin if MRSA risk or severe beta-lactam allergy — all per local policy/microbiology.",
+      "Narrow to culture results. Total antimicrobial duration is usually at least 6 weeks (often 6-12 weeks for epidural abscess/complicated disease), with IV-to-oral switch only on specialist advice. Epidural abscess with weakness, sphincter change or cord compression needs emergency decompression."
+    ],
+    "safety": "New weakness, saddle anaesthesia, bladder/bowel dysfunction or rapidly progressive pain is a surgical emergency. Monitor renal function, full blood count and liver tests on prolonged beta-lactams; vancomycin needs level/AUC and renal monitoring. Check for endocarditis and other metastatic infection, especially with Staphylococcus aureus bacteraemia.",
+    "source": "IDSA native vertebral osteomyelitis guideline; NHS spondylodiscitis antimicrobial guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Somatic symptom disorder",
+    "title": "Somatic symptom disorder — CBT and coordinated care; no routine drug for the disorder itself",
+    "lines": [
+      "Scope: distressing somatic symptoms with excessive symptom-related thoughts, feelings or behaviours, whether or not physical disease coexists. Validate symptoms, use one coordinating clinician, agree scheduled follow-up and investigate new/red-flag features appropriately without repetitive low-value testing.",
+      "First-line treatment is psychological: CBT adapted to somatic symptoms/health anxiety and functional rehabilitation/physiotherapy where relevant, with graded return to valued activities.",
+      "No antidepressant, benzodiazepine, opioid or antipsychotic is routinely indicated for somatic symptom disorder alone. Prescribe an SSRI/SNRI or other medicine only for a coexisting indication (e.g. depression, anxiety disorder, neuropathic pain) at its licensed BNF dose and duration, with psychiatry/liaison advice if complex.",
+      "Review and deprescribe medicines that reinforce symptom focus or cause dependence/harm where safe; document a shared care plan across primary and secondary care."
+    ],
+    "safety": "Do not dismiss new physical symptoms as functional; reassess acute change. Antidepressants: hyponatraemia, bleeding with NSAIDs/anticoagulants, serotonin syndrome with interacting drugs, discontinuation symptoms and increased suicidal thoughts in younger adults. Avoid long-term benzodiazepines/opioids for unexplained symptoms.",
+    "source": "Cochrane non-pharmacological treatments for somatoform disorders; NICE NG222 depression principles for comorbidity (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Skin abscess",
+    "title": "Skin abscess — incision and drainage first, antibiotic only if indicated",
+    "lines": [
+      "Incision and drainage is the main treatment; send pus for culture if recurrent, large, MRSA risk, immunocompromise or treatment failure. Small abscess without cellulitis/systemic features often needs no antibiotic after adequate drainage.",
+      "Add antibiotic if surrounding cellulitis, fever/systemic upset, large/multiple lesions, face/hand/genital site, diabetes/immunocompromise or incomplete drainage: flucloxacillin 500 mg-1 g PO four times daily for 5-7 days, then review.",
+      "Penicillin allergy or MRSA risk: doxycycline 100 mg PO twice daily for 5-7 days, or clindamycin per local policy/culture. Severe/systemic infection: IV flucloxacillin 1-2 g four times daily and surgical assessment.",
+      "Analgesia, wound care/dressing, tetanus check and clear return advice; reassess if pain, redness or fever worsens after 48 hours."
+    ],
+    "safety": "Do not squeeze or delay drainage for antibiotics. Flucloxacillin: allergy, GI upset and rare cholestatic jaundice (risk higher with longer courses/older age). Doxycycline: photosensitivity, oesophagitis and avoid in pregnancy; clindamycin: Clostridioides difficile diarrhoea. Consider PVL/MRSA and decolonisation advice for recurrent boils.",
+    "source": "IDSA skin and soft tissue infection guideline; NHS cellulitis/abscess antimicrobial guidance; BNF (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sleep apnoea",
+    "title": "Sleep apnoea — obstructive sleep apnoea: CPAP, no sedative drug treatment",
+    "lines": [
+      "Scope: obstructive sleep apnoea/hypopnoea syndrome in adults confirmed by sleep study. Central sleep apnoea, obesity hypoventilation and COPD overlap need separate sleep-service pathways.",
+      "Moderate/severe OSA, and mild OSA with symptoms affecting daytime activities/quality of life: fixed-level CPAP nightly via sleep service, titrated and followed up for adherence, mask fit and residual sleepiness.",
+      "For all severities: weight management, smoking cessation, reduce evening alcohol, sleep hygiene, treat nasal obstruction/rhinitis and review sedating medicines. Mandibular advancement device is an alternative for mild/moderate OSA or CPAP intolerance, fitted by a dental/sleep service.",
+      "No routine drug treatment. Do not use benzodiazepines/Z-drugs, opioids or sedating antihistamines to treat apnoea; wake-promoting drugs such as modafinil/solriamfetol are specialist-only for residual sleepiness despite optimised CPAP and after other causes are excluded."
+    ],
+    "safety": "Advise not to drive when sleepy and to follow local licensing/notification rules for OSA with excessive sleepiness. CPAP: nasal dryness/congestion, mask leak, skin pressure damage and aerophagia. Untreated OSA worsens hypertension, arrhythmia, stroke and perioperative risk; alert anaesthetists.",
+    "source": "NICE NG202 obstructive sleep apnoea/hypopnoea syndrome and obesity hypoventilation in over 16s (summarised)",
+    "audience": [
+      "adult"
+    ]
+  }
+]

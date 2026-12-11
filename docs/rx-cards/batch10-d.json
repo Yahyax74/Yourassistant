@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Strangulated / obstructed parastomal hernia",
+    "title": "Parastomal hernia obstruction/strangulation — pre-operative support (adult)",
+    "lines": [
+      "Scope: supportive prescribing only while arranging urgent surgical/stoma-team assessment; no medicine relieves a strangulated parastomal hernia or replaces resuscitation, nil by mouth, imaging and operation when indicated. Do not attempt forceful reduction if strangulation, peritonitis or skin compromise is suspected.",
+      "Analgesia: paracetamol 1 g IV/PO every 6 hours (maximum 4 g/day if >50 kg; reduce dose if <50 kg or hepatic risk), plus titrated morphine 2.5–5 mg IV every 4 hours as required for severe pain, reassessing sedation and respiration.",
+      "Antiemetic if vomiting: cyclizine 50 mg IV/IM every 8 hours (maximum 150 mg/day); alternative ondansetron 4 mg IV every 8 hours as required.",
+      "Antibiotics only if strangulation/ischaemia, perforation, peritonitis or sepsis is suspected, after cultures and without delaying theatre: co-amoxiclav 1.2 g IV every 8 hours, adding gentamicin 5–7 mg/kg IV once daily in critical illness per local protocol; alternative for severe penicillin allergy, on microbiology advice: ciprofloxacin 400 mg IV every 12 hours plus metronidazole 500 mg IV every 8 hours. Review/stop within 24 hours of source control unless established infection requires longer.",
+      "Give IV crystalloid resuscitation and correct electrolytes; a nasogastric tube may be needed for vomiting/proximal obstruction. Record stoma output, colour and appliance fit, and keep nil by mouth."
+    ],
+    "safety": "Escalate immediately for a tense irreducible hernia, severe/localised pain, dusky stoma or overlying skin, absent output with distension, fever, tachycardia, lactate rise or peritonism. Check allergy, renal function and weight before gentamicin; monitor levels and avoid repeated doses without review. Opioids can mask deterioration—re-examine frequently.",
+    "source": "WSES intra-abdominal infection pathways (antibiotic doses, summarised); NICE sepsis principles; BNF principles for paracetamol, morphine, cyclizine and ondansetron",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Strangulated / obstructed hernia",
+    "title": "Obstructed/strangulated hernia — pre-operative support (adult)",
+    "lines": [
+      "Scope: supportive prescribing only pending urgent surgical assessment; definitive treatment is resuscitation and timely hernia surgery when strangulation or obstruction is present. Keep nil by mouth and give IV crystalloid with electrolyte correction; use nasogastric decompression for persistent vomiting or marked distension.",
+      "Analgesia: paracetamol 1 g IV/PO every 6 hours (maximum 4 g/day if >50 kg; reduce if <50 kg or hepatic risk), plus morphine 2.5–5 mg IV every 4 hours as required, titrated to pain, sedation and respiratory rate.",
+      "Antiemetic: cyclizine 50 mg IV/IM every 8 hours (maximum 150 mg/day); alternative ondansetron 4 mg IV every 8 hours as required. Avoid metoclopramide in mechanical obstruction.",
+      "Antibiotics are not routine for uncomplicated obstruction. If strangulation, bowel ischaemia/necrosis, perforation, peritonitis or sepsis is suspected: co-amoxiclav 1.2 g IV every 8 hours, adding gentamicin 5–7 mg/kg IV once daily in critical illness per local protocol; severe penicillin-allergy alternative on microbiology advice: ciprofloxacin 400 mg IV every 12 hours plus metronidazole 500 mg IV every 8 hours. Narrow/stop after source control and culture results.",
+      "Do not delay theatre for repeated imaging or antibiotic courses when clinical strangulation is clear."
+    ],
+    "safety": "Red flags: irreducible tender hernia, pain out of proportion, erythema/duskiness over the hernia, fever, tachycardia, raised lactate, peritonism or bloody output. Gentamicin needs weight, renal function and level monitoring; check allergies and QT-prolonging drugs before ondansetron/ciprofloxacin.",
+    "source": "WSES intra-abdominal infection pathways (antibiotic doses, summarised); NICE sepsis principles; BNF principles for analgesia/antiemetics",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stomach outlet blockage",
+    "title": "Gastric outlet obstruction — decompression, fluids and acid suppression (adult)",
+    "lines": [
+      "Scope: initial medical support for mechanical gastric outlet obstruction of any cause; definitive treatment (endoscopic dilatation/stent, surgery or oncological care) depends on cause and specialist assessment.",
+      "Keep nil by mouth, insert a nasogastric tube for decompression if vomiting persists, and resuscitate with IV 0.9% sodium chloride, replacing potassium, magnesium and chloride losses guided by frequent electrolytes and blood gas; the typical pattern is hypochloraemic, hypokalaemic metabolic alkalosis.",
+      "Acid suppression to reduce gastric secretion and treat peptic disease: omeprazole 40 mg IV once daily while nil by mouth, then omeprazole 20–40 mg PO once daily when oral intake resumes; duration and step-down follow endoscopy/cause. Stop NSAIDs if peptic ulcer disease is implicated.",
+      "Antiemetic: cyclizine 50 mg IV/IM every 8 hours (maximum 150 mg/day); alternative ondansetron 4 mg IV every 8 hours as required. Avoid prokinetics such as metoclopramide while mechanical obstruction is present.",
+      "Analgesia: paracetamol 1 g IV/PO every 6 hours (maximum 4 g/day if >50 kg; reduce if <50 kg or hepatic risk); add morphine 2.5–5 mg IV every 4 hours as required for severe pain.",
+      "Address nutrition early with dietetics/upper-GI team; test and treat Helicobacter pylori later by the appropriate eradication regimen once the acute obstruction and biopsy results allow."
+    ],
+    "safety": "Correct potassium before anaesthesia/endoscopy where possible and monitor for aspiration, acute kidney injury and refeeding risk after prolonged vomiting/weight loss. Do not let a PPI response delay exclusion of malignancy. Check interactions (e.g. clopidogrel, methotrexate) and magnesium with prolonged PPI use.",
+    "source": "Cleveland Clinic Journal of Medicine gastric outlet obstruction review and emergency general surgery algorithm, summarised; BNF omeprazole dosing",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stomach or food-pipe cancer",
+    "exclude": "Excluded: gastric and oesophageal cancers require histology, staging, performance-status and molecular assessment before any systemic anticancer regimen; a generic prescription card would be unsafe and misleading. Care is via upper-GI/oncology multidisciplinary team, with symptom control individualised to obstruction, bleeding, pain and nutrition."
+  },
+  {
+    "name": "Stoma ischaemia / necrosis",
+    "title": "Stoma ischaemia/necrosis — urgent surgical support (adult)",
+    "lines": [
+      "Scope: supportive prescribing only. Dusky, purple, black or retracted stoma tissue needs same-day urgent surgical/stoma-team review to judge depth of necrosis; no drug restores necrotic bowel, and full-thickness necrosis usually requires operative revision.",
+      "Keep nil by mouth if obstruction, peritonitis or imminent theatre is likely; give IV crystalloid resuscitation and correct electrolytes. Photograph/mark and document the extent and colour change for serial comparison, and ensure the appliance is not compressing the stoma.",
+      "Analgesia: paracetamol 1 g IV/PO every 6 hours (maximum 4 g/day if >50 kg; reduce if <50 kg or hepatic risk), plus morphine 2.5–5 mg IV every 4 hours as required.",
+      "Antiemetic if vomiting: cyclizine 50 mg IV/IM every 8 hours (maximum 150 mg/day); alternative ondansetron 4 mg IV every 8 hours as required.",
+      "Antibiotics only for sepsis, perforation, peritonitis or spreading infection, after cultures: co-amoxiclav 1.2 g IV every 8 hours, adding gentamicin 5–7 mg/kg IV once daily in critical illness per local protocol; severe penicillin-allergy alternative on microbiology advice: ciprofloxacin 400 mg IV every 12 hours plus metronidazole 500 mg IV every 8 hours. Review after source control."
+    ],
+    "safety": "Superficial mucosal duskiness can sometimes be observed by specialists, but deep necrosis can perforate below the fascia—do not discharge or simply prescribe topical treatment. Escalate for fever, tachycardia, rising lactate, absent output, retraction, bleeding or peritonism. Gentamicin requires renal/weight checks and monitoring.",
+    "source": "WSES intra-abdominal infection pathways (antibiotic doses, summarised); NICE sepsis principles; BNF principles for analgesia/antiemetics",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stimulant toxicity / other substance effect",
+    "title": "Stimulant toxicity — benzodiazepine-first sedation (adult)",
+    "lines": [
+      "Scope: this card covers sympathomimetic stimulant toxicity (cocaine, amphetamines, MDMA and related agents) only. 'Other substance effect' is not covered—identify the agent/co-ingestants and take poisons-centre (e.g. TOXBASE/NPIS) advice, as antidotes and risks differ.",
+      "First line for agitation, hypertension, tachycardia, hyperthermia and seizures: diazepam 5–10 mg IV, repeated every 10–15 minutes and titrated to a calm, rousable patient; alternative lorazepam 2–4 mg IV repeated to effect, or midazolam 5 mg IM if IV access is unavailable. Large cumulative doses may be needed—monitor airway, oxygen saturation and respiration, ideally in a monitored area.",
+      "Cool hyperthermia actively (exposure, evaporative cooling, ice packs to axillae/groins; escalate per local protocol) and give IV crystalloid guided by perfusion, temperature, creatine kinase and renal function; benzodiazepine sedation reduces heat generation.",
+      "Cocaine-associated chest pain: benzodiazepine first, plus aspirin and glyceryl trinitrate per local acute coronary syndrome protocol if not contraindicated, with ECG and troponin; involve cardiology/toxicology early.",
+      "Wide-QRS arrhythmia after cocaine (sodium-channel blockade): sodium bicarbonate 1–2 mmol/kg IV on toxicology/critical-care advice, with correction of potassium and acidosis.",
+      "Seizures: benzodiazepine as above; if seizures persist despite adequate benzodiazepine, seek critical-care/toxicology help for second-line therapy rather than phenytoin."
+    ],
+    "safety": "Avoid beta-blockers (including labetalol) during acute cocaine toxicity because of unopposed alpha stimulation; avoid physical restraint without sedation. Watch for hyperthermia, rhabdomyolysis, acute kidney injury, hyponatraemia (especially MDMA), intracranial haemorrhage and aortic dissection. Benzodiazepines can depress respiration, particularly with alcohol/opioid co-ingestion—have airway support available.",
+    "source": "ASAM/AAAP stimulant use disorder guideline principles and toxicology references, summarised; TOXBASE/NPIS for agent-specific advice",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stevens-Johnson, toxic epidermal necrolysis",
+    "title": "Stevens-Johnson syndrome / toxic epidermal necrolysis — stop culprit, specialist care (adult)",
+    "lines": [
+      "Scope: SJS (<10% detachment), overlap and TEN (>30%) are dermatological emergencies. Admit, involve dermatology plus ophthalmology, critical care/burns and other specialties early, and transfer to a specialist centre where advised.",
+      "Immediately stop the culprit and all non-essential suspect drugs (review medicines started in the preceding weeks, including over-the-counter and intermittent drugs); document allergy prominently and do not rechallenge. Substitute essential medicines only with structurally unrelated alternatives on specialist advice.",
+      "Supportive care is the foundation: meticulous skin/wound care without debriding viable epidermis, fluid and electrolyte replacement guided by losses, temperature control, nutrition, analgesia (paracetamol 1 g PO/IV every 6 hours, maximum 4 g/day if >50 kg; morphine 2.5–5 mg IV every 4 hours as required for severe pain), eye care and infection surveillance. Give antibiotics only for documented/suspected infection, guided by cultures and microbiology—not prophylactically.",
+      "Immunomodulatory therapy is specialist-only and evidence is contested; options used early (ideally within 72 hours) include ciclosporin 3–5 mg/kg/day PO in divided doses for about 10–14 days, or prednisolone 1–2 mg/kg/day PO/IV tapered rapidly over 7–10 days. The dermatology team chooses one strategy (occasionally combined) based on SCORTEN, renal function, infection and comorbidity; IV immunoglobulin or TNF inhibition only on specialist advice.",
+      "Review daily for sepsis, ocular involvement, mucosal bleeding, respiratory and renal failure; calculate SCORTEN and discuss prognosis/escalation early."
+    ],
+    "safety": "Do not start steroids/ciclosporin outside specialist direction—both increase infection risk and ciclosporin is nephrotoxic and interacts widely (check blood pressure, renal function, magnesium, lipids and interacting drugs). Avoid silver sulfadiazine if a sulfonamide triggered the reaction. Never re-expose to the culprit drug; counsel and provide written allergy information.",
+    "source": "Indian Association of Dermatologists SJS/TEN guideline and ciclosporin epidermal-necrolysis literature, summarised; BNF principles for analgesia and ciclosporin monitoring",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stevens-Johnson / erythema multiforme major",
+    "title": "SJS versus erythema multiforme major — trigger control and mucosal support (adult)",
+    "lines": [
+      "Scope: covers the diagnostic overlap. Erythema multiforme (EM) major has target lesions with mucosal involvement, often infection-triggered; SJS has widespread dusky macules, blistering/detachment and severe mucositis, usually drug-triggered. If detachment, Nikolsky sign or extensive mucosal erosions are present, manage as SJS/TEN with urgent dermatology (see SJS/TEN card) rather than as simple EM.",
+      "Stop any suspect culprit drug immediately and review all medicines started in the preceding 2 months; treat identified infection (e.g. Mycoplasma) with an appropriate antibiotic on microbiology advice.",
+      "Supportive care for EM major: hydration and nutrition (admit if unable to eat/drink), analgesia with paracetamol 1 g PO/IV every 6 hours (maximum 4 g/day if >50 kg), antiseptic/anaesthetic mouth care, genital care, and urgent ophthalmology if eyes are involved. Moderate-potency topical corticosteroid, e.g. clobetasone butyrate 0.05% applied once daily to inflamed skin for up to 14 days, may ease cutaneous lesions; avoid potent steroids on eroded mucosa unless specialists advise.",
+      "Severe mucosal EM major, specialist-only: prednisolone 40–60 mg PO once daily tapered over 2–4 weeks may be considered by dermatology; evidence is limited and infection must be excluded first.",
+      "Recurrent herpes-associated EM (frequent episodes): suppressive aciclovir 400 mg PO twice daily for 6–12 months; alternative valaciclovir 500 mg PO twice daily. Antiviral started after the EM eruption does not shorten that episode, though active herpes lesions themselves should be treated normally."
+    ],
+    "safety": "Misclassifying SJS as EM delays culprit-drug withdrawal and specialist transfer—reassess skin detachment and mucosa daily. Steroids can worsen infection; check glucose, blood pressure and mood/sleep. Aciclovir/valaciclovir need renal dose adjustment and hydration. Document drug culprits and arrange dermatology follow-up.",
+    "source": "Erythema multiforme reviews and SJS/TEN guideline principles, summarised; BNF principles for aciclovir and topical corticosteroids",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stasis or contact dermatitis, eczema flare",
+    "title": "Stasis/contact dermatitis and eczema flare — topical therapy (adult)",
+    "lines": [
+      "Scope: covers venous (stasis) dermatitis, irritant/allergic contact dermatitis and atopic eczema flare in adults. Identify and remove triggers: venous hypertension, new fragrances, topical antibiotics, rubber, nickel, hair dye or occupational irritants; arrange patch testing via dermatology if allergic contact dermatitis is suspected or dermatitis persists.",
+      "Emollient for all: fragrance-free cream/ointment applied liberally at least twice daily and as a soap substitute; widespread eczema in an adult may need about 500 g/week. Apply in the direction of hair growth and continue during and after flares.",
+      "Topical corticosteroid once daily to inflamed (not infected) skin until settled, then step down/stop or use twice-weekly maintenance on relapse-prone sites: face/flexures—hydrocortisone 1% (mild) or clobetasone butyrate 0.05% (moderate) for up to 14 days; body/limbs and stasis dermatitis—betamethasone valerate 0.1% (potent) for up to 14 days, then reduce potency/frequency. Use fingertip units to dose adequately.",
+      "Steroid-sparing alternative for face/flexures or steroid-sensitive sites, usually specialist-initiated: tacrolimus 0.1% ointment applied twice daily until clear, then reduce frequency; warn about transient burning.",
+      "Stasis dermatitis: leg elevation, walking/calf-pump exercise and graduated compression only after arterial assessment excludes significant peripheral arterial disease; refer to vascular/dermatology if ulceration, recurrent cellulitis or diagnostic doubt. Avoid sensitising topical antibiotics, fragrances and lanolin on leg skin.",
+      "Infected eczema/dermatitis that is widespread or the patient is systemically unwell: flucloxacillin 500 mg PO four times daily for 5–7 days; penicillin-allergy alternative clarithromycin 250 mg PO twice daily for 5–7 days (500 mg twice daily if severe), per local guidance. Continue emollient and topical steroid alongside. Localised non-severe infection may need only topical measures—avoid repeated fusidic acid courses.",
+      "Severe widespread contact dermatitis or eczema flare not controlled topically: dermatology advice; a short tapering oral corticosteroid course is occasionally used, but rebound is common in eczema, so it is not a routine substitute for optimised topical therapy."
+    ],
+    "safety": "Potent topical steroids cause atrophy, striae and telangiectasia—avoid prolonged use on face, flexures and genitals, and taper after long continuous use because of topical steroid withdrawal risk. Bilateral itchy stasis dermatitis mimics cellulitis; unilateral pain, fever and spreading erythema need same-day review. Check compression safety (arterial status, heart failure, neuropathy) and macrolide interactions/QT before clarithromycin.",
+    "source": "NICE eczema guidance and British Association of Dermatologists/contact dermatitis principles, summarised; BNF topical corticosteroid potencies",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stalking / threats after separation",
+    "exclude": "Excluded: stalking and threats after separation are safeguarding and criminal-justice issues, not a drug-treatable diagnosis. Management is risk assessment, safety planning, documentation, police/specialist domestic-abuse referral and follow-up; prescribing sedatives or antidepressants generically could mask risk and is only appropriate for a separately assessed mental-health condition."
+  },
+  {
+    "name": "Spine fracture or cord injury",
+    "title": "Spine fracture / spinal cord injury — analgesia and what to avoid (adult)",
+    "lines": [
+      "Scope: supportive prescribing during immobilisation, imaging and urgent spinal/neurosurgical referral. Definitive care is spinal precautions, MRI/CT as indicated, haemodynamic support and early decompression/stabilisation decisions by the specialist centre.",
+      "Analgesia: paracetamol 1 g PO/IV every 6 hours (maximum 4 g/day if >50 kg; reduce if <50 kg or hepatic risk), plus morphine 2.5–5 mg IV every 4 hours as required titrated to pain and sedation, or morphine 10 mg PO every 4 hours as required if swallowing safely. Add an antiemetic and laxative while opioids continue, e.g. cyclizine 50 mg IV/IM/PO every 8 hours (maximum 150 mg/day) as required.",
+      "An NSAID may be added only if the trauma/spinal team agrees and there is no bleeding, renal injury, peptic ulcer risk or planned imminent surgery; otherwise avoid.",
+      "Do NOT give high-dose methylprednisolone for acute spinal cord injury—NICE advises against it; harms (infection, gastrointestinal bleeding, hyperglycaemia) outweigh uncertain benefit.",
+      "Manage neurogenic shock, bradycardia, bladder/bowel dysfunction, pressure-area care and venous thromboembolism prophylaxis per major-trauma/spinal-centre protocol; pharmacological thromboprophylaxis timing must be agreed with the surgical team.",
+      "Neuropathic pain after cord injury needs specialist assessment before starting agents such as pregabalin or amitriptyline; do not start them as routine acute fracture analgesia."
+    ],
+    "safety": "Opioids and immobility worsen ileus, urinary retention and respiratory depression, especially with high cord lesions—monitor respiration, sedation, abdomen and bladder. Reassess neurology frequently and escalate any deterioration, priapism, or autonomic dysreflexia (sudden hypertension/headache/flushing above the lesion, usually triggered by bladder/bowel distension) as an emergency.",
+    "source": "NICE NG41 spinal injury assessment and initial management, summarised; BNF principles for paracetamol, morphine and cyclizine",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spinal infection (discitis, abscess, TB)",
+    "title": "Spinal infection — pyogenic discitis/abscess and spinal TB (adult)",
+    "lines": [
+      "Scope: covers native vertebral osteomyelitis/discitis, spinal epidural abscess and spinal tuberculosis in adults, all specialist-led (infection, spinal surgery/neurosurgery, radiology). Urgent whole-spine MRI and blood cultures; epidural abscess with neurology, sepsis or instability needs immediate surgical referral—antibiotics alone are not enough.",
+      "If the patient is septic or has neurological compromise, start empiric therapy immediately after cultures: vancomycin 15–20 mg/kg IV every 12 hours (AUC/level-guided per local protocol) plus cefepime 2 g IV every 12 hours; alternative Gram-negative cover ceftriaxone 2 g IV once daily. If stable and neurologically intact, withholding empiric antibiotics until blood cultures/biopsy identify the organism is preferred to preserve diagnostic yield—decide with infection specialists.",
+      "Targeted pyogenic therapy, usually about 6 weeks total (IV then highly bioavailable oral step-down per susceptibilities): MSSA—cefazolin 1–2 g IV every 8 hours or ceftriaxone 2 g IV once daily; MRSA—vancomycin as above, alternative daptomycin 6–8 mg/kg IV once daily or linezolid 600 mg PO/IV every 12 hours; susceptible Gram-negative infection—ciprofloxacin 500–750 mg PO every 12 hours is an oral option. Adjust for renal function and source control.",
+      "Spinal TB (drug-susceptible), TB-service led with weight-based dosing and directly supported therapy: 2 months isoniazid, rifampicin, pyrazinamide and ethambutol, then isoniazid plus rifampicin to complete 9–12 months total for bone/joint disease (2HRZE/7–10HR). Obtain tissue for culture and drug-susceptibility testing; surgery for neurology, instability, deformity or failure to respond.",
+      "Analgesia: paracetamol 1 g PO/IV every 6 hours (maximum 4 g/day if >50 kg; reduce if <50 kg or hepatic risk), plus morphine 10 mg PO every 4 hours as required or 2.5–5 mg IV every 4 hours as required for severe pain, with antiemetic/laxative cover."
+    ],
+    "safety": "Vancomycin, aminoglycoside-free regimens still need renal and level monitoring; linezolid risks cytopenia, neuropathy and serotonergic interactions, daptomycin needs creatine kinase monitoring, and fluoroquinolones carry tendon, QT and CNS warnings. TB drugs risk hepatotoxicity (isoniazid/rifampicin/pyrazinamide), optic neuritis (ethambutol), peripheral neuropathy (isoniazid—pyridoxine per TB protocol) and major interactions via rifampicin enzyme induction. New weakness, sphincter change or saddle anaesthesia is a surgical emergency.",
+    "source": "IDSA native vertebral osteomyelitis guideline and WHO bone/joint TB duration principles, summarised; BNF principles for monitoring",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Social, access or frailty cause",
+    "exclude": "Excluded: a social, access or frailty cause has no diagnosis-specific drug treatment; a generic prescription would be inappropriate. Management is assessment of function, cognition, nutrition, medicines review, therapy/social-care referral, access barriers and follow-up, with any prescribing directed at separately identified conditions."
+  },
+  {
+    "name": "Social or dental cause",
+    "exclude": "Excluded: social causes need social/safeguarding pathways and dental causes need dental assessment and source control (drainage, extraction, restoration); there is no single safe generic drug regimen. Analgesia or antibiotics should only follow an individual dental/medical assessment, as routine antibiotics do not treat most dental pain without spreading infection."
+  },
+  {
+    "name": "Slipped capital femoral epiphysis (adolescent)",
+    "exclude": "Excluded: slipped capital femoral epiphysis is an adolescent orthopaedic emergency outside this adult Rx-card set. Management is immediate non-weight-bearing, urgent paediatric orthopaedic referral and usually in-situ screw fixation; analgesia must be weight-based paediatric prescribing, so no adult dose card is provided."
+  }
+]

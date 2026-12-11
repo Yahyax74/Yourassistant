@@ -26,7 +26,7 @@ const ctx={console,window:Object.assign({},w,w2),IDTEXT:{},LIB:[],toast:()=>{},d
  SAFE:{hist:()=>[],meaningful:()=>false,saveDraft:()=>true,clearDraft(){}},draftEmpty:d=>!d||!d.cc,fmtWhen:()=>'',draftT:()=>0,
  RXJUST:w2.RXJUST,RXWARN:w2.RXWARN,RXWIRE:w2.RXWIRE,setTimeout:(f)=>0};
 ctx.window.window=ctx.window;vm.createContext(ctx);
-let code=fs.readFileSync(path.join(root,'cpx.js'),'utf8')+'\n'; /* 3.13.8: CPX split out of index.html into cpx.js */
+let code=fs.readFileSync(path.join(root,'cpx.js'),'utf8')+'\n'; /* 3.13.9: CPX split out of index.html into cpx.js */
 for(const v of ['GROUPS','GUIDE','PLALIAS','CCPH','FOLLOW','PLAN','RXCQ','RXDN','RXD','CCREN']) code+='var '+v+'='+lit(v)+';\n';
 // GUIDE extra assignments
 for(const m of main.matchAll(/GUIDE\["([^"]+)"\]=/g)){const i=m.index+m[0].length;code+=main.slice(m.index,braceEnd(main,i))+';\n';}

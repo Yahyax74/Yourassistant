@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Subacromial impingement / cuff tendinopathy",
+    "title": "Subacromial impingement / cuff tendinopathy — analgesia, exercise, selective injection",
+    "lines": [
+      "Scope: adults with subacromial pain/rotator-cuff tendinopathy without major weakness, trauma, infection or referred/neurological cause; core treatment is activity modification and a progressive physiotherapy exercise programme, typically reviewed over 6-12 weeks.",
+      "Paracetamol 500 mg-1 g PO every 6 hours as required, maximum 4 g/day (reduce dose in low body weight, liver disease or frailty).",
+      "Short-course NSAID if no contraindication, with food: ibuprofen 400 mg PO three times daily OR naproxen 250-500 mg PO twice daily, for the shortest effective period (often 7-14 days, then as required); add a PPI such as omeprazole 20 mg PO once daily if gastrointestinal risk.",
+      "Alternative/add-on: topical NSAID gel applied to the shoulder as directed on the product label, particularly when oral NSAIDs are unsuitable.",
+      "Persistent pain-predominant symptoms despite exercise/analgesia: consider a single subacromial corticosteroid injection by a trained clinician, combined with continued physiotherapy; avoid repeated frequent injections (generally no more than two) and refer if weakness, no improvement after about 3 months, or diagnostic doubt."
+    ],
+    "safety": "NSAIDs: avoid/caution in peptic ulcer or GI bleeding, CKD, heart failure, uncontrolled hypertension, asthma sensitive to NSAIDs, anticoagulant/antiplatelet therapy and pregnancy; stop and seek care for black stools, vomiting blood, swelling or reduced urine. Injection risks include transient flare, infection, hyperglycaemia and tendon injury; do not inject through infected skin.",
+    "source": "NICE CKS Shoulder pain / rotator cuff disorders; BESS/BOA subacromial pain pathway; BNF paracetamol, ibuprofen, naproxen and omeprazole (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stroke mimic",
+    "exclude": "No single prescription is safe or meaningful: mimics include hypoglycaemia, seizure/post-ictal state, migraine, functional disorder, sepsis, tumour and metabolic causes, each treated differently. The priority is the emergency stroke pathway with glucose check, imaging and specialist assessment; a generic Rx card could delay thrombolysis/thrombectomy decisions or misdirect treatment. Prescribe only for the confirmed cause."
+  },
+  {
+    "name": "Stress fracture / overuse bone injury",
+    "title": "Stress fracture / overuse bone injury — offload and simple analgesia",
+    "lines": [
+      "Scope: adults with a diagnosed low-risk stress fracture/bone stress injury; definitive treatment is offloading the bone (activity modification, boot/crutches/cast as advised) and graded return only when pain-free, often around 6 weeks but site-dependent. High-risk sites (e.g. femoral neck, anterior tibia, navicular, fifth metatarsal base) need specialist care.",
+      "Paracetamol 500 mg-1 g PO every 6 hours as required, maximum 4 g/day (reduce in low body weight/liver disease).",
+      "Alternative/add-on for short-term pain if no contraindication: ibuprofen 400 mg PO three times daily with food for the shortest effective period; add omeprazole 20 mg PO once daily if gastrointestinal risk. Do not use analgesia to mask pain and continue impact loading.",
+      "Correct documented vitamin D deficiency and ensure adequate dietary calcium/protein and energy availability; supplementation dose should follow the measured level and local deficiency guidance rather than a fixed fracture dose.",
+      "Review training load, footwear/biomechanics, menstrual/endocrine health, eating/energy deficiency and bone health; arrange DEXA/metabolic work-up and referral for recurrent, multiple, high-risk or non-healing fractures."
+    ],
+    "safety": "NSAID cautions as for GI bleeding, renal impairment, asthma, cardiovascular disease, anticoagulants and pregnancy. Escalate urgently for inability to bear weight, groin/hip pain, worsening/rest or night pain, swelling, numbness, or pain that does not settle with offloading.",
+    "source": "NHS bone stress injury/stress fracture guidance (Oxford University Hospitals; Gloucestershire Hospitals); BNF paracetamol, ibuprofen and omeprazole (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Strangulated or obstructed hernia",
+    "title": "Strangulated or obstructed hernia — emergency supportive care only, urgent surgery",
+    "lines": [
+      "Scope: SAFETY CARD ONLY for adults with suspected strangulated or obstructed hernia. This is a surgical emergency; medicines do not treat ischaemic bowel and must never delay immediate surgical referral, resuscitation and theatre.",
+      "Keep nil by mouth; establish IV access, give IV crystalloid resuscitation titrated to pulse, blood pressure, urine output and lactate, correct electrolytes, and place a nasogastric tube if vomiting/obstruction as directed by the surgical team.",
+      "Analgesia: IV opioid titrated in small increments to effect under monitoring per local protocol; paracetamol 1 g IV every 6 hours (maximum 4 g/day, reduce if <50 kg or liver disease) may be added if appropriate. Avoid NSAIDs if hypovolaemia, renal compromise, bleeding risk or suspected bowel ischaemia.",
+      "Antiemetic if needed: ondansetron 4 mg slow IV as a single dose, respecting QT and interacting-drug cautions, or an alternative per local policy.",
+      "Antibiotics: only if strangulation, perforation, peritonitis or sepsis is suspected — start broad-spectrum cover for Gram-negative and anaerobic organisms immediately according to the local intra-abdominal sepsis policy and allergy history; do not attempt forceful reduction of a suspected strangulated hernia."
+    ],
+    "safety": "Do not discharge, feed, give laxatives or repeatedly attempt taxis. Escalate immediately for peritonitis, fever, tachycardia, lactate rise, skin erythema/discoloration over the hernia, severe tenderness or irreducible painful swelling. Opioids can cause sedation/respiratory depression; ondansetron can prolong QT.",
+    "source": "Royal College of Surgeons / British Hernia Society groin hernia commissioning guidance (emergency referral for strangulated/obstructed hernia); BNF paracetamol and ondansetron (summarised); local intra-abdominal sepsis policy for antibiotic choice",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stoma blockage / food bolus",
+    "title": "Stoma blockage / food bolus — supportive measures, no laxatives, early escalation",
+    "lines": [
+      "Scope: SAFETY CARD ONLY for adults, mainly ileostomy food blockage, while some output continues and there is no vomiting, severe pain, distension or dehydration. Colostomy obstruction, hernia, stenosis and adhesions need surgical/stoma-team assessment; this card does not replace that assessment.",
+      "Stop solid food; sip clear fluids only if tolerated and output continues. Warm bath/shower, gentle peristomal massage, knee-to-chest or side-lying position changes and a short walk may help.",
+      "Enlarge the pouch/barrier opening if the stoma is swollen so the appliance does not constrict it; monitor output, urine volume, pain and abdominal distension closely over a few hours.",
+      "Do NOT give laxatives, stool softeners or self-irrigation for a suspected ileostomy blockage, and do not insert objects into the stoma.",
+      "If blockage resolves: restart with fluids then low-residue/soft food, chew thoroughly, reintroduce high-residue foods singly in small amounts and maintain hydration; seek stoma-nurse diet advice.",
+      "Analgesia/antiemetic and IV fluids are hospital treatments if pain, vomiting or dehydration develop — e.g. ondansetron 4 mg slow IV single dose in hospital if appropriate; no home antibiotic or prokinetic is indicated."
+    ],
+    "safety": "Seek emergency care now for no output with cramping/distension, vomiting, increasing or severe pain, tender distended abdomen, dark/discoloured or markedly swollen stoma, fever, dizziness or reduced urine. Do not persist with home measures beyond a few hours without stoma/surgical advice.",
+    "source": "United Ostomy Associations of America / NHS-aligned stoma food-blockage patient guidance and UMass Memorial ileostomy food-blockage guidance (summarised); BNF ondansetron (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Statin intolerance / non-adherence",
+    "title": "Statin intolerance / non-adherence — rechallenge at tolerated dose, then non-statin options",
+    "lines": [
+      "Scope: adults reporting statin adverse effects or not taking a statin. First assess adherence barriers, interacting drugs, hypothyroidism, vitamin D deficiency, alcohol, exercise-related muscle pain and nocebo effect; check CK only if severe muscle symptoms, weakness or dark urine, and lipids/LFTs per monitoring guidance.",
+      "If muscle symptoms are intolerable: stop the statin until symptoms resolve, then rechallenge with a lower dose or different statin, e.g. atorvastatin 10-20 mg PO once daily OR rosuvastatin 5-10 mg PO once daily, titrating slowly (about every 8 weeks) to the maximum tolerated dose. Any tolerated statin dose is preferable to none.",
+      "Alternative approach if daily dosing is not tolerated: intermittent dosing of a long-half-life statin (atorvastatin or rosuvastatin) under clinician supervision, with lipid response checked.",
+      "If maximum tolerated statin does not achieve the required LDL/non-HDL reduction, or true intolerance is confirmed: add or switch to ezetimibe 10 mg PO once daily; assess lipid response after about 3 months.",
+      "Further option where eligible and LDL remains uncontrolled on ezetimibe: ezetimibe 10 mg plus bempedoic acid 180 mg PO once daily, or specialist referral for inclisiran/PCSK9 inhibitor assessment in established cardiovascular disease or familial hypercholesterolaemia."
+    ],
+    "safety": "Seek urgent care for severe muscle pain with weakness, dark/cola-coloured urine or reduced urine (possible rhabdomyolysis). Check interactions (e.g. clarithromycin, ciclosporin, gemfibrozil) before rechallenge; avoid statins in pregnancy. Bempedoic acid: monitor uric acid/gout and renal function. Do not label lifelong intolerance after a single untested symptom episode.",
+    "source": "NICE NG238 cardiovascular disease risk assessment and lipid modification; NHS Accelerated Access Collaborative statin intolerance pathway; NICE TA385 ezetimibe and TA694 bempedoic acid/ezetimibe (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Stasis eczema / venous dermatitis",
+    "title": "Stasis eczema / venous dermatitis — emollient, topical steroid for flares, compression",
+    "lines": [
+      "Scope: adults with venous (stasis/varicose) eczema of the lower legs; treat venous insufficiency alongside skin inflammation and exclude cellulitis, contact dermatitis and arterial disease.",
+      "Emollient (e.g. white soft paraffin/liquid paraffin ointment or a urea-containing emollient if tolerated) applied liberally to the legs at least twice daily long-term, and as a soap substitute; continue even when skin looks settled.",
+      "Flare treatment: betamethasone valerate 0.1% ointment applied thinly once daily to inflamed areas only for 1-2 weeks, then stop or step down to a weaker preparation/intermittent use as advised; apply emollient first and allow about 30 minutes before the steroid where practical.",
+      "Alternative for a severe, short flare under clinician direction: a very potent topical steroid such as clobetasol propionate 0.05% ointment once daily for a strictly limited course (often up to 2 weeks on the leg in local pathways), then step down — not for open ulcers or infected skin.",
+      "Compression stockings/hosiery or wraps daily after arterial assessment (foot pulses/ABPI) and leg elevation, walking and calf-muscle activity; refer to vascular services for varicose-vein assessment and to dermatology if contact allergy or diagnostic doubt.",
+      "No routine oral antibiotic or oral steroid; treat only if bacterial infection/cellulitis is diagnosed."
+    ],
+    "safety": "Topical steroids can thin skin, mask infection and worsen ulceration if overused — use the lowest potency for the shortest time and avoid potent preparations on broken skin. Do not start compression if significant peripheral arterial disease is suspected. Emollients are flammable: keep away from flames and do not smoke near treated clothing/bedding. Rapidly spreading painful redness, fever or ulceration needs urgent review for cellulitis.",
+    "source": "NICE CKS Venous eczema and lipodermatosclerosis; NHS varicose eczema guidance; BNF topical corticosteroids and emollients (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spread gonorrhoea (joints)",
+    "title": "Disseminated gonorrhoea with joint involvement — ceftriaxone, partner treatment",
+    "lines": [
+      "Scope: adults with disseminated gonococcal infection (arthritis/tenosynovitis/dermatitis syndrome or septic arthritis). Admit, take cultures/NAAT from joint, blood, genital, rectal and pharyngeal sites as indicated, test for chlamydia, syphilis and HIV, and involve sexual health, microbiology and rheumatology/orthopaedics; drain a septic joint if present.",
+      "Ceftriaxone 1 g IV (or IM) once daily initially, continued for at least 24-48 hours after clinical improvement begins.",
+      "Step-down once improving and susceptibility/clinical course allow: cefixime 400 mg PO twice daily to complete at least 7 days total therapy; longer IV therapy and specialist direction if bacteraemia persists, or if meningitis/endocarditis is present (those need higher-dose prolonged regimens, not this card).",
+      "If chlamydia has not been excluded: doxycycline 100 mg PO twice daily for 7 days (avoid in pregnancy — seek specialist alternative).",
+      "Analgesia: paracetamol 500 mg-1 g PO every 6 hours as required, maximum 4 g/day; add an NSAID only if renal/GI status allows. Arrange partner notification, treatment of recent partners, abstinence until treatment complete and test-of-cure/follow-up through sexual health."
+    ],
+    "safety": "Check cephalosporin/penicillin allergy history before ceftriaxone; do not use fluoroquinolones empirically because of resistance. Doxycycline: photosensitivity, oesophagitis (take upright with water/food), avoid in pregnancy and with interacting cations. Persistent fever, hot swollen joint or inability to move the joint needs urgent reassessment for septic arthritis.",
+    "source": "CDC Sexually Transmitted Infections Treatment Guidelines (disseminated gonococcal infection); BASHH gonorrhoea guidance principles; BNF ceftriaxone, cefixime and doxycycline (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Splenomegaly (unexplained)",
+    "exclude": "Unexplained splenomegaly is a sign, not a drug-treatable diagnosis: causes range from infection and portal hypertension to haematological malignancy and storage disease, and treatment is entirely cause-specific. A generic prescription would be unsafe and could mask lymphoma/leukaemia or infection. Investigation, haematology referral where indicated, vaccination/antibiotic decisions after any splenectomy, and contact-sport/rupture precautions belong in the assessment plan, not an Rx card."
+  },
+  {
+    "name": "Spinal tumour or metastases",
+    "title": "Spinal tumour or metastases — dexamethasone only for cord compression/neurology, urgent referral",
+    "lines": [
+      "Scope: SAFETY CARD for adults with spinal metastases/tumour. Definitive treatment (radiotherapy, surgery, systemic therapy) is oncology/neurosurgical; this card covers only emergency corticosteroid use and symptom control and must not delay urgent MRI and MSCC-coordinator referral when cord compression is suspected.",
+      "If neurological symptoms/signs of metastatic spinal cord compression: dexamethasone 16 mg PO as soon as possible (or equivalent parenteral dose if oral route unavailable), then 16 mg PO once daily while awaiting surgery or radiotherapy; taper gradually after surgery/start of radiotherapy and stop if imaging excludes spinal metastases/MSCC.",
+      "Consider corticosteroids without neurology only on specialist advice, e.g. severe pain or haematological malignancy; do not give high-dose dexamethasone routinely for uncomplicated spinal metastases, and discuss first if lymphoma is suspected and biopsy is pending.",
+      "Gastroprotection while on high-dose dexamethasone, e.g. lansoprazole 30 mg PO once daily, and monitor capillary glucose, mood/sleep, infection and fluid retention.",
+      "Analgesia: paracetamol 500 mg-1 g PO every 6 hours, maximum 4 g/day, plus opioid titration and laxative/antiemetic co-prescription per local palliative-care guidance if pain is moderate-severe; NSAIDs only if renal, GI, platelet and interaction risks allow. Keep the patient flat/immobilised as advised if instability or neurology is present."
+    ],
+    "safety": "New leg weakness, saddle anaesthesia, bladder/bowel change or severe/progressive back pain in known/suspected cancer is an emergency. Dexamethasone can cause hyperglycaemia, hypertension, insomnia, psychosis, infection and GI bleeding, and can obscure lymphoma histology — involve oncology/haematology early. Do not stop prolonged steroids abruptly.",
+    "source": "NICE NG234 Spinal metastases and metastatic spinal cord compression (corticosteroid recommendations); BNF dexamethasone, lansoprazole and paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spastic bladder, nerve cause",
+    "title": "Spastic (neurogenic overactive) bladder — antimuscarinic with retention monitoring",
+    "lines": [
+      "Scope: adults with neurogenic detrusor overactivity/spastic bladder (e.g. spinal cord injury, multiple sclerosis, stroke) after assessment of post-void residual, urinalysis/culture, renal function, bowel habit and catheter/intermittent self-catheterisation plan. Treat UTI and constipation, which commonly worsen spasticity and leakage.",
+      "First-line oral option: oxybutynin immediate-release 2.5-5 mg PO twice to three times daily, using the lowest effective dose; maximum 5 mg four times daily. Start 2.5 mg twice daily in frail older adults and titrate cautiously.",
+      "Alternative antimuscarinic if oxybutynin is not tolerated: solifenacin 5 mg PO once daily (increase only on specialist/clinician review), or another bladder antimuscarinic chosen for cognitive/renal profile.",
+      "Non-antimuscarinic alternative where suitable: mirabegron 50 mg PO once daily, with blood-pressure monitoring; combination therapy and intravesical botulinum toxin are specialist decisions.",
+      "Review benefit, dry mouth, constipation, cognition, retention and residual volume soon after starting and regularly thereafter; continue bladder diary, timed voiding/catheter regimen and upper-tract surveillance as advised by urology/neurology."
+    ],
+    "safety": "Avoid antimuscarinics in urinary retention/significant outflow obstruction, uncontrolled angle-closure glaucoma, gastric retention/ileus, severe ulcerative colitis and myasthenia gravis; they can worsen cognition, constipation and dry mouth, especially in older adults. New retention, fever, flank pain, haematuria or autonomic dysreflexia symptoms need urgent assessment. Mirabegron can raise blood pressure and interacts via CYP2D6.",
+    "source": "NICE CG148 Urinary incontinence in neurological disease; NICE NG123 Urinary incontinence and pelvic organ prolapse in women (overactive bladder drug principles); BNF oxybutynin, solifenacin and mirabegron (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Solid renal mass / renal cell cancer",
+    "exclude": "No primary-care prescription treats a solid renal mass or renal cell cancer. Management depends on imaging characterisation, staging, histology, renal function and performance status, and ranges from surveillance/ablation to partial or radical nephrectomy and specialist systemic therapy with significant toxicity. A generic drug card would be misleading; the correct action is urgent urology/oncology referral, staging and symptom control only as individually prescribed."
+  },
+  {
+    "name": "Skull fracture",
+    "exclude": "Skull fracture management is determined by CT findings, Glasgow Coma Scale, associated brain injury, open/depressed fracture and neurosurgical advice; there is no disease-modifying prescription and analgesia/antibiotic/seizure-prophylaxis decisions are highly case-specific. A generic Rx card risks under-treating intracranial injury or giving unnecessary antibiotics/antiepileptics. Emergency assessment, imaging, observation and neurosurgical referral are the treatment pathway."
+  },
+  {
+    "name": "Skin lymphoma",
+    "exclude": "Cutaneous lymphoma requires dermatology/haematology diagnosis with skin biopsy, immunophenotyping and staging; treatment differs radically between indolent mycosis fungoides, other T-cell lymphomas and B-cell lymphomas and includes skin-directed therapy, phototherapy, radiotherapy and systemic agents. Topical steroids may mask histology if used before biopsy. No safe generic prescription exists, so this is excluded in favour of urgent specialist referral."
+  },
+  {
+    "name": "Sixth or fourth nerve palsy",
+    "exclude": "Fourth and sixth cranial nerve palsies have no generic drug treatment: causes include microvascular ischaemia, raised intracranial pressure, tumour, aneurysm, trauma, inflammation and giant cell arteritis, and management is cause-specific after neuro-ophthalmic assessment and imaging where indicated. Prism/occlusion, driving advice and strabismus surgery are specialist measures; a prescription card could delay diagnosis of a dangerous cause."
+  }
+]
