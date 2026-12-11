@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Ruptured or haemorrhagic ovarian cyst",
+    "title": "Ruptured/haemorrhagic ovarian cyst — observation and analgesia if stable, surgery if unstable",
+    "lines": [
+      "Scope: acute pelvic pain from a ruptured or haemorrhagic (usually functional/corpus luteum) ovarian cyst in a non-pregnant adult; first exclude ectopic pregnancy and torsion, assess haemodynamics and haemoglobin, and involve gynaecology. Most stable cases settle with observation alone.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a few days until pain settles.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course only if haemodynamically stable, bleeding is not ongoing and NSAIDs are safe; severe pain may need titrated IV opioid and an antiemetic such as ondansetron 4 mg orally/IV as needed in hospital.",
+      "Alternatives/escalation: IV fluids, group-and-save/crossmatch, serial observations and haemoglobin, and admission if pain or haemoperitoneum is significant. Haemodynamic instability, falling haemoglobin or diagnostic uncertainty needs emergency laparoscopy/laparotomy for haemostasis, usually ovarian conservation. Combined hormonal contraception does not hasten resolution of an existing functional cyst; if contraception is wanted and the woman is eligible, it may reduce formation of new functional cysts, on gynaecology advice."
+    ],
+    "safety": "Avoid NSAIDs with active/ongoing bleeding, anticoagulant use, renal impairment, peptic ulcer or NSAID-sensitive asthma. Do not let analgesia mask deterioration: worsening pain, shoulder-tip pain, dizziness, tachycardia or hypotension needs urgent reassessment; tranexamic acid has no established role as a substitute for haemostasis.",
+    "source": "ACOG adnexal mass guidance and ovarian cyst rupture reviews; BNF paracetamol/ibuprofen/ondansetron dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Drug-induced",
+    "title": "Drug-induced constipation, retention or hiccups — stop the culprit, treat the symptom",
+    "lines": [
+      "Scope: this broad label covers three presentations — constipation, urinary retention and hiccups caused by a drug (e.g. opioids/antimuscarinics for constipation and retention; steroids, benzodiazepines or dopamine agonists among hiccup culprits). Identify the culprit from the timeline, stop, reduce or substitute it where safe, and do not stop essential therapy abruptly without a plan.",
+      "Constipation: macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water, titrated to soft stool, plus senna 15 mg orally at night if stools are soft but hard to pass or response is inadequate; avoid bulk-forming laxatives in opioid-induced constipation and exclude obstruction/impaction first.",
+      "Urinary retention: catheterise painful retention and stop antimuscarinic/opioid culprits; there is no routine antidote drug. Tamsulosin 400 micrograms orally once daily may be considered only if prostatic obstruction coexists or for a trial without catheter, on urology/local protocol advice.",
+      "Hiccups: simple measures first; if persistent beyond 48 hours despite stopping the culprit, options with limited evidence include baclofen 5-10 mg orally three times daily (unlicensed for hiccups), metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups; lower dose if under 60 kg, older or renal impairment), or chlorpromazine 25 mg orally three times daily (licensed only for intractable hiccups), chosen by comorbidity and specialist advice."
+    ],
+    "safety": "Laxatives: cramps, diarrhoea and electrolyte disturbance; avoid stimulants in obstruction. Tamsulosin: postural hypotension and falls. Baclofen/chlorpromazine/metoclopramide: sedation, hypotension, extrapyramidal effects and QT prolongation (chlorpromazine/metoclopramide); taper baclofen rather than stopping suddenly after regular use.",
+    "source": "NICE CKS constipation and BNF laxative/tamsulosin dosing; persistent hiccup treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Incisional hernia",
+    "exclude": "No drug treatment repairs an incisional hernia; management is watchful waiting with safety-netting or surgical repair, with emergency surgery for incarceration/strangulation or obstruction."
+  },
+  {
+    "name": "Diabetic autonomic neuropathy",
+    "title": "Diabetic autonomic neuropathy — bowel and bladder symptom control, no reversal drug",
+    "lines": [
+      "Scope: constipation and/or urinary retention from diabetic autonomic neuropathy after excluding obstruction, prostatic obstruction, UTI, drugs and other causes; optimise glucose control to slow progression, but no drug reverses established autonomic neuropathy.",
+      "Constipation: macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water, titrated to a soft regular stool, with adequate fluid/fibre as tolerated; add senna 15 mg orally at night if emptying remains difficult. Review constipating drugs and treat impaction before maintenance therapy.",
+      "Urinary retention/incomplete emptying: timed and double voiding, treat constipation and UTI if present, and use clean intermittent self-catheterisation for significant post-void residual or recurrent retention, taught by urology/continence services.",
+      "Alternatives: tamsulosin 400 micrograms orally once daily only if bladder-outlet/prostatic obstruction coexists. Bethanechol has limited efficacy and adverse effects and is not routine; antimuscarinics for overactive symptoms can worsen retention and need specialist selection. Refer urology/gastroenterology for refractory symptoms, hydronephrosis, recurrent infection or weight loss/vomiting suggesting gastroparesis."
+    ],
+    "safety": "Avoid antimuscarinics and opioids where possible as they worsen both constipation and retention. Tamsulosin can cause postural hypotension, especially with autonomic dysfunction. Catheterisation risks UTI and urethral trauma; laxative overuse risks diarrhoea, dehydration and electrolyte disturbance.",
+    "source": "ADA diabetic neuropathy/autonomic dysfunction guidance and BNF laxative/tamsulosin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-induced sweating",
+    "title": "Drug-induced sweating — reduce or switch the culprit; anticholinergic only if it must continue",
+    "lines": [
+      "Scope: generalised sweating/night sweats or flushing temporally related to a drug such as an SSRI/SNRI, opioid, cholinesterase inhibitor, tamoxifen or GnRH analogue, after excluding infection, malignancy, thyrotoxicosis, hypoglycaemia and menopause as appropriate. First reduce the dose, change timing/formulation or switch/stop the culprit if the underlying condition allows.",
+      "If the culprit must continue and sweating is generalised and troublesome, a specialist may trial glycopyrronium (glycopyrrolate) 1 mg orally twice daily (unlicensed for sweating/hyperhidrosis), titrated to effect within a usual range of 1-2 mg two to three times daily (maximum 8 mg/day), using the lowest effective dose and reviewing benefit regularly.",
+      "Alternative: oxybutynin modified-release 5-10 mg orally once daily (unlicensed for sweating/hyperhidrosis), titrated cautiously, recognising more central anticholinergic effects; do not offer immediate-release oxybutynin to frail older people at risk of sudden physical or mental deterioration. Localised sweating may instead use topical aluminium chloride antiperspirant at night to dry skin.",
+      "Alternatives/escalation: treat the mechanism where relevant (e.g. review opioid or antidepressant choice with the prescriber); clonidine or other suppressants are specialist-only because evidence is limited. Reassess if sweats persist after the culprit is stopped, as another cause may be present."
+    ],
+    "safety": "Anticholinergics cause dry mouth, constipation, urinary retention, blurred vision, tachycardia and confusion, and impair heat tolerance — avoid or use great caution in older people, glaucoma, prostatic obstruction and with other anticholinergic drugs. Do not stop antidepressants, opioids or endocrine therapy abruptly without a prescriber plan.",
+    "source": "Drug-induced hyperhidrosis reviews and hyperhidrosis treatment references for glycopyrronium/oxybutynin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Drug-related",
+    "title": "Drug-related weight loss or reduced intake — remove the culprit, support nutrition",
+    "lines": [
+      "Scope: weight loss and/or decreased oral intake attributed to a drug (e.g. GLP-1 receptor agonist, metformin, SSRI/SNRI, stimulant, opioid, digoxin, chemotherapy or polypharmacy causing nausea, taste change, dry mouth, constipation or appetite suppression), after excluding malignancy, thyrotoxicosis, diabetes, malabsorption, depression and dysphagia as appropriate.",
+      "Stop, reduce, retime or substitute the culprit drug where safe, in agreement with the prescriber; treat contributory nausea, constipation, pain, oral problems and low mood by their own guidance rather than adding a routine appetite stimulant.",
+      "Nutritional support: food-first fortification, small frequent energy/protein-rich meals and dietitian referral. If malnourished or at high risk and food-first measures fail, oral nutritional supplements providing about 400-600 kcal/day between meals may be used for a defined period with weight review, per local malnutrition pathway.",
+      "Alternatives/escalation: mirtazapine, megestrol and cannabinoids are not routine appetite treatments for drug-related weight loss because benefit is uncertain and harms are significant; any use is specialist, indication-specific (e.g. coexisting depression) and time-limited. Escalate urgently for dehydration, vomiting, inability to swallow, rapid loss or BMI in the severe malnutrition range, with refeeding precautions where relevant."
+    ],
+    "safety": "Do not stop essential medicines (e.g. chemotherapy, antidepressants, diabetes therapy) abruptly without specialist/prescriber advice; digoxin-related anorexia may signal toxicity and needs urgent levels, renal function and ECG. Nutritional supplements can displace meals and need glucose/renal review in diabetes and kidney disease.",
+    "source": "NICE nutrition support principles (NG32), ESPEN oral nutritional supplement energy range and drug-induced appetite-loss reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Endometrial or cervical polyp",
+    "exclude": "No drug removes an endometrial or cervical polyp; management is gynaecology assessment with polypectomy/hysteroscopy and histology, especially for postmenopausal bleeding."
+  },
+  {
+    "name": "Hallux valgus",
+    "title": "Hallux valgus — footwear and simple analgesia; surgery only corrects deformity",
+    "lines": [
+      "Scope: painful hallux valgus (bunion) in adults; conservative care relieves pain and may slow progression but does not reverse the deformity. Wide toe-box, low-heeled shoes, padding/spacers, orthoses and ice after activity are the foundation.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for flare-ups.",
+      "Alternative/addition: ibuprofen 400 mg orally three times daily with food for a short course if inflammation/bursitis predominates and NSAIDs are safe; topical NSAID gel to the first toe joint is a lower-systemic-risk alternative.",
+      "Alternatives/escalation: podiatry/orthotics and physiotherapy; a corticosteroid injection may occasionally help an inflamed bursa/joint under specialist care but is not deformity treatment. Refer foot/ankle surgery if pain or function remains unacceptable despite conservative care, or for ulceration, infection or neurovascular compromise."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with peptic ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants and in pregnancy. Check skin integrity and circulation, especially in diabetes, before pads, splints or injections.",
+    "source": "AAOS/ACFAS-aligned hallux valgus conservative-care reviews and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Abdominal TB / chronic causes",
+    "title": "Abdominal TB — standard 6-month anti-TB therapy; other chronic causes need their own treatment",
+    "lines": [
+      "Scope: this card treats confirmed or strongly suspected drug-susceptible abdominal tuberculosis under TB-specialist care, after samples for culture/molecular testing and HIV/diabetes assessment where possible. Other chronic causes of abdominal pain in this label are not treated by anti-TB drugs and need cause-specific management; obstruction, perforation or peritonitis needs emergency surgery assessment.",
+      "Intensive phase, daily orally for 2 months: isoniazid 5 mg/kg (maximum 300 mg), rifampicin 10 mg/kg (maximum 600 mg), pyrazinamide about 25 mg/kg and ethambutol about 15 mg/kg, usually as weight-banded fixed-dose combination tablets per national TB programme.",
+      "Continuation phase, daily orally for 4 months: isoniazid 5 mg/kg (maximum 300 mg) plus rifampicin 10 mg/kg (maximum 600 mg). Total duration is usually 6 months for abdominal TB; extend or change only on specialist advice, e.g. drug resistance, intolerance or slow response.",
+      "Add pyridoxine 10-25 mg orally once daily with isoniazid for people at neuropathy risk (diabetes, HIV, pregnancy/breastfeeding, malnutrition, alcohol dependence or renal failure), or routinely where local policy advises. Alternatives for resistance/intolerance are specialist regimens; do not add a single drug to a failing regimen."
+    ],
+    "safety": "Baseline and monitored liver function, FBC, renal function and visual acuity/colour vision (ethambutol optic neuritis). Isoniazid/rifampicin/pyrazinamide can cause hepatitis; rifampicin is a potent enzyme inducer (contraceptives, anticoagulants, antiretrovirals and many others) and colours urine orange. Seek urgent advice for jaundice, vomiting, visual change, rash or worsening abdominal pain.",
+    "source": "WHO consolidated TB guideline Module 4 and WHO essential first-line anti-TB drug dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "ACE inhibitor / drug-induced",
+    "title": "ACE-inhibitor cough — stop the ACE inhibitor and switch class; antitussives do not work",
+    "lines": [
+      "Scope: persistent dry cough attributed to an ACE inhibitor (a class effect, not dose-dependent), after excluding heart failure, asthma, reflux, post-nasal drip, infection and other drug causes. Cough usually improves within 1-4 weeks of stopping, occasionally taking up to 3 months.",
+      "Stop the ACE inhibitor and, where renin-angiotensin blockade is still indicated, switch to an ARB, e.g. losartan 50 mg orally once daily (25 mg once daily initially in older/frail patients or renal impairment), titrated to blood pressure and indication.",
+      "Check blood pressure, creatinine/eGFR and potassium 1-2 weeks after switching and after dose changes. Alternatives if ARB is unsuitable depend on indication (e.g. calcium-channel blocker, thiazide-like diuretic, beta-blocker or specialist heart-failure therapy).",
+      "Do not rely on antitussives, antihistamines or inhalers for ACE-inhibitor cough, and do not switch to another ACE inhibitor. If cough persists beyond about 4-12 weeks after withdrawal, investigate other causes."
+    ],
+    "safety": "ARB risks include hyperkalaemia, renal impairment and hypotension; avoid in pregnancy and use caution after ACE-inhibitor angioedema, with specialist advice. Lip/tongue swelling or stridor is an emergency. Do not combine ACE inhibitor with ARB routinely.",
+    "source": "CHEST chronic cough guidance and BNF losartan dosing/monitoring, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acromioclavicular joint pain / injury",
+    "title": "AC joint pain/injury — analgesia, load modification and selective steroid injection",
+    "lines": [
+      "Scope: acromioclavicular joint pain from osteoarthritis, overuse or a low-grade sprain/separation, after excluding fracture, high-grade separation with deformity, infection and referred pain. Rest from aggravating overhead/bench-press load, ice initially, then physiotherapy and gradual reloading.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a few days to weeks as needed.",
+      "Add or substitute ibuprofen 400 mg orally three times daily with food for a short course if pain/inflammation persists and NSAIDs are safe; topical NSAID gel over the joint is an alternative.",
+      "Alternatives/escalation: a trained clinician may inject the AC joint for persistent localised pain, e.g. methylprednisolone acetate 20 mg intra-articularly with 0.5-1 mL lidocaine 1%, keeping total injectate within the small joint capacity (about 2 mL maximum); benefit is temporary. Refer orthopaedics/sports medicine for high-grade separation, instability, persistent pain or diagnostic doubt."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions as usual. Injection risks include infection, skin depigmentation/fat atrophy, post-injection flare and transient hyperglycaemia; avoid injecting through infected skin or into a septic joint, and do not repeat frequently without specialist review.",
+    "source": "StatPearls acromioclavicular joint injection review and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acute anxiety reaction to exposure",
+    "title": "Anxiety after needlestick/body-fluid exposure — urgent PEP assessment, no routine sedative",
+    "lines": [
+      "Scope: acute anxiety after a needlestick or body-fluid exposure. The priority is same-day occupational-health/emergency risk assessment, first aid (wash skin, irrigate mucosa; do not squeeze/suck), source testing with consent and baseline bloods — anxiety treatment must never delay post-exposure prophylaxis decisions.",
+      "If HIV post-exposure prophylaxis is indicated, start as soon as possible and within 72 hours, ideally within hours: e.g. tenofovir disoproxil/emtricitabine 245/200 mg orally once daily plus raltegravir 1200 mg orally once daily (UK first-line; raltegravir 400 mg twice daily is an alternative, preferred in pregnancy, and dolutegravir 50 mg orally once daily is another alternative third agent) for a minimum of 28 days, per local protocol and specialist advice. Separate integrase inhibitors from antacids/metal-cation supplements.",
+      "Hepatitis B: vaccine and/or hepatitis B immunoglobulin according to immunity and source status, ideally within 24-48 hours; hepatitis C has no prophylaxis and needs follow-up testing. Arrange follow-up serology, safer-sex advice until cleared and written results plan.",
+      "For anxiety itself: clear risk explanation, named follow-up contact, sleep/activity advice and counselling/occupational-health support. No routine benzodiazepine or sedative is recommended; if distress is severe, persistent or there is self-harm risk, arrange urgent mental-health assessment and treat any diagnosed anxiety disorder by its own guideline."
+    ],
+    "safety": "PEP adverse effects include nausea, diarrhoea, fatigue, renal and liver effects and major drug interactions — check renal/liver function, pregnancy status and interacting medicines, and support adherence for the full 28 days. Do not start HIV PEP after 72 hours without specialist advice.",
+    "source": "BASHH/BHIVA UK guideline for HIV post-exposure prophylaxis 2021 (2023 amendment) and occupational exposure guidance summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acute bronchiolitis",
+    "exclude": "No effective drug treatment for acute bronchiolitis; care is supportive observation, feeding/hydration and oxygen if needed, without routine bronchodilators, steroids or antibiotics."
+  },
+  {
+    "name": "Acute stress / PTSD symptoms",
+    "title": "Acute stress and PTSD after assault/abuse — trauma therapy first; SSRI/venlafaxine for diagnosed PTSD",
+    "lines": [
+      "Scope: symptoms after assault or abuse, separating acute stress in the first month from diagnosed PTSD. Ensure safety, safeguarding, medical/forensic care and support first. In the first month use active monitoring for subthreshold symptoms and offer individual trauma-focused CBT for acute stress disorder or clinically important symptoms; do not offer drugs, including benzodiazepines, to prevent PTSD.",
+      "For diagnosed PTSD in adults, trauma-focused psychological therapy (trauma-focused CBT or EMDR, by timing and preference) is first-line. If the person prefers drug treatment or therapy is unavailable/declined, consider sertraline 25 mg orally once daily for 1 week, then 50 mg once daily, increased in 50 mg steps at intervals of at least 1 week if needed and tolerated, maximum 200 mg daily.",
+      "Alternative: venlafaxine modified-release 75 mg orally once daily, increased at intervals of at least 2 weeks if needed, usually to a maximum of 225 mg daily for PTSD in UK practice (off-label), with blood-pressure monitoring. Review benefit and adverse effects regularly and continue an effective antidepressant for at least 12 months after remission before slow taper, by specialist/prescriber plan.",
+      "Alternatives/escalation: treat coexisting depression, anxiety, pain and substance use; antipsychotics are specialist-only adjuncts for disabling hyperarousal/psychotic symptoms unresponsive to other treatment. Avoid benzodiazepines for core PTSD symptoms."
+    ],
+    "safety": "SSRIs/venlafaxine: nausea, sexual dysfunction, hyponatraemia, bleeding risk with NSAIDs/anticoagulants, serotonin syndrome with interacting drugs and discontinuation symptoms if stopped abruptly; monitor suicide risk early, especially in younger adults. Venlafaxine can raise blood pressure. Safeguarding and ongoing danger override routine prescribing pathways.",
+    "source": "NICE NG116 PTSD and NICE CKS PTSD SSRI/venlafaxine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acute stress reaction",
+    "exclude": "No drug treatment is recommended for an acute stress reaction or to prevent PTSD; management is safety, practical/psychological support, active monitoring and trauma-focused CBT if acute stress disorder develops."
+  }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Benign lung nodule (granuloma, scar)",
+  "exclude": "Benign granuloma/scar nodule needs surveillance imaging and reassurance only; no drug treatment is indicated."
+ },
+ {
+  "name": "Benign mole or lesion",
+  "exclude": "Benign mole/lesion needs reassurance, monitoring or excision if uncertain; no drug treatment is indicated."
+ },
+ {
+  "name": "Benign vitreous floaters (syneresis), longstanding",
+  "exclude": "Longstanding benign floaters need reassurance and retinal safety-netting only; no drug treatment is indicated."
+ },
+ {
+  "name": "Bladder spasm with bypassing",
+  "title": "Catheter bladder spasm/bypassing — exclude blockage/infection, then antimuscarinic",
+  "lines": [
+   "Scope: detrusor spasm causing urine to bypass an indwelling catheter, after first excluding and correcting catheter blockage/kinking, constipation, an over-large balloon and urinary infection; treat infection and review catheter size/type before adding drugs, and do not simply upsize the catheter.",
+   "Where an antimuscarinic is judged appropriate (use for catheter bypassing is off-label and evidence is limited): oxybutynin immediate-release 5 mg orally two to three times daily (maximum 5 mg four times daily) in non-frail adults, reviewing benefit within a few weeks and stopping if bypassing does not improve. Do not offer immediate-release oxybutynin to frail older people, especially women at higher risk of sudden physical or mental deterioration, or to people with dementia/high anticholinergic burden — seek continence/urology advice on alternatives instead of simply reducing the dose.",
+   "Alternatives if oxybutynin is not tolerated or is unsuitable (all off-label for catheter bypassing): another antimuscarinic such as tolterodine 2 mg orally twice daily (1 mg twice daily in older people or hepatic/renal impairment) or solifenacin 5 mg orally once daily (increased to 10 mg once daily if needed), or mirabegron 25 mg orally once daily increased to 50 mg once daily (25 mg maximum in severe renal impairment or moderate hepatic impairment), chosen by comorbidity, anticholinergic burden and specialist/continence advice.",
+   "Persistent bypassing despite drugs needs continence/urology review for catheter type, suprapubic route, stone, erosion or neurogenic bladder management rather than escalating anticholinergics indefinitely."
+  ],
+  "safety": "Antimuscarinics: dry mouth, constipation, blurred vision, confusion/delirium (especially in older people and dementia) and urinary retention if the catheter blocks; avoid in uncontrolled narrow-angle glaucoma, gastric retention and severe ulcerative colitis. Mirabegron can raise blood pressure — check BP before and during treatment and avoid in severe uncontrolled hypertension.",
+  "source": "BNF/NHS oxybutynin, tolterodine, solifenacin and mirabegron dosing; NICE NG123 urinary incontinence/catheter principles, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Bleeding from pill, coil or HRT",
+  "title": "Bleeding on pill, coil or HRT — exclude pathology, short-course NSAID/tranexamic acid or hormone adjustment",
+  "lines": [
+   "Scope: unscheduled bleeding attributed to hormonal contraception (pill/implant/injection), a levonorgestrel or copper coil, or HRT, after excluding pregnancy, infection, missed pills/interacting drugs, coil displacement and cervical/endometrial pathology; heavy, prolonged or persistent bleeding, bleeding after 6 months on HRT, or postmenopausal bleeding needs investigation/referral rather than repeated symptomatic courses.",
+   "For a troublesome bleeding episode on a progestogen-only injectable (the FSRH evidence base; do not extrapolate automatically to a levonorgestrel coil, where trials of mefenamic/tranexamic acid were ineffective) where oestrogen is unsuitable: mefenamic acid 500 mg orally two to three times daily with food for 5 days, or tranexamic acid 1 g orally four times daily for up to 5 days if bleeding is heavier (FSRH alternative dose; the DMPA trial itself used 250 mg four times daily, so use the lowest effective dose and document off-label use); these shorten the current episode only and have no long-term benefit, though a 5-day course may be repeated for a later episode.",
+   "Alternative for progestogen-only methods: a 3-month trial of a combined oral contraceptive (unlicensed for this use) if UKMEC-eligible, or changing method/coil. For copper-coil heavy menstrual bleeding, use heavy-menstrual-bleeding dosing instead — e.g. mefenamic acid 500 mg orally three times daily with food during bleeding, or tranexamic acid 1 g orally three times daily from the start of bleeding for up to 4 days (maximum 4 g/day) — or switch to a levonorgestrel intrauterine system.",
+   "HRT bleeding: check adherence and that progestogen dose/duration is proportionate to oestrogen; options include reducing oestrogen, increasing micronised progesterone (unlicensed regimens: 300 mg orally at night for 12-14 days per cycle if sequential, or 200 mg orally nightly if continuous combined), changing progestogen type, or a 52 mg levonorgestrel intrauterine system, with endometrial assessment per BMS risk pathway if bleeding is heavy, prolonged or persistent."
+  ],
+  "safety": "Tranexamic acid is contraindicated with active thromboembolic disease or a history of venous/arterial thromboembolism and needs renal dose adjustment. NSAIDs: avoid/caution with GI ulceration or bleeding, renal impairment, heart failure and NSAID-sensitive asthma. Combined pill/HRT changes carry VTE and arterial risks — check eligibility, migraine with aura, smoking, blood pressure and breast cancer history, and document unlicensed use.",
+  "source": "FSRH Problematic Bleeding with Hormonal Contraception; BMS joint guideline on unscheduled bleeding on HRT, summarised — checked 2026-12-11",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Blunt object passed / passing safely",
+  "exclude": "A blunt object that has passed or is passing safely needs observation and safety-netting only; no drug treatment is indicated."
+ },
+ {
+  "name": "Bowel cause (IBS, IBD, constipation)",
+  "title": "Bowel cause of pelvic pain — antispasmodic and constipation treatment; IBD is specialist-led",
+  "lines": [
+   "Scope: pelvic pain attributed to a bowel cause — irritable bowel syndrome, inflammatory bowel disease or constipation — after excluding gynaecological, urinary and surgical causes; this card covers symptom treatment for IBS/constipation, while IBD disease-modifying therapy (aminosalicylates, steroids, immunomodulators, biologics) must be gastroenterology-directed after endoscopic/histological confirmation and is not started from this card.",
+   "Pain/spasm (IBS): mebeverine 135 mg orally three times daily, preferably 20 minutes before meals, reviewed after a few weeks and reduced/stopped if no benefit. Alternatives: hyoscine butylbromide 10 mg orally three times daily, increased if required to 20 mg four times daily, or enteric-coated peppermint oil capsules per product dosing.",
+   "Constipation-predominant pain: ispaghula husk 1 sachet orally twice daily in at least 300 mL water, or macrogol 1 sachet orally once to twice daily in 125 mL water, titrated to a soft well-formed stool; add a stimulant such as senna 2-4 tablets (7.5 mg each) orally at night short-term only if needed. Avoid lactulose in IBS as it worsens bloating.",
+   "Diarrhoea-predominant IBS: loperamide 2 mg orally as needed, titrated to stool consistency (usual maximum 16 mg daily). Blood in stool, weight loss, nocturnal symptoms, fever, anaemia or a palpable mass suggest IBD/other pathology — investigate and refer rather than continuing antispasmodics."
+  ],
+  "safety": "Hyoscine and other antimuscarinics: caution in closed-angle glaucoma, prostatic enlargement/urinary retention and ileus; peppermint oil can cause heartburn. Bulk laxatives need adequate fluid and must not be used with obstruction or faecal impaction without assessment. Avoid NSAIDs where IBD is suspected as they may exacerbate it; loperamide must not be used in acute bloody diarrhoea or suspected obstruction.",
+  "source": "NICE CG61/CKS irritable bowel syndrome and BNF mebeverine, hyoscine, macrogol and loperamide dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Bowel cause (IBS, IBD)",
+  "title": "Bowel cause of period-time pain — antispasmodic; IBD is specialist-led",
+  "lines": [
+   "Scope: pain around periods attributed to a bowel cause (IBS flaring perimenstrually, or IBD) rather than primary dysmenorrhoea or gynaecological disease; cyclical bowel symptoms, altered stool habit and pain relieved by defaecation support a bowel source. IBD disease-modifying therapy is gastroenterology-directed after confirmation and is not started from this card.",
+   "Pain/spasm: mebeverine 135 mg orally three times daily, preferably 20 minutes before meals, used regularly through the symptomatic perimenstrual days or continuously if symptoms persist, and reviewed after a few cycles. Alternatives: hyoscine butylbromide 10 mg orally three times daily, increased if required to 20 mg four times daily, or enteric-coated peppermint oil capsules per product dosing.",
+   "Treat the predominant bowel habit: constipation with ispaghula husk 1 sachet orally twice daily in at least 300 mL water or macrogol 1 sachet orally once to twice daily in 125 mL water, titrated to response (avoid lactulose in IBS); diarrhoea with loperamide 2 mg orally as needed, titrated to stool consistency (usual maximum 16 mg daily).",
+   "If pain is actually uterine cramping, treat as dysmenorrhoea instead; blood in stool, weight loss, nocturnal diarrhoea, fever, anaemia, dyspareunia, infertility or abnormal bleeding need investigation for IBD, endometriosis or other pathology rather than repeated antispasmodics."
+  ],
+  "safety": "Hyoscine/antimuscarinics: caution in closed-angle glaucoma, urinary retention and ileus; peppermint oil can cause heartburn. Bulk laxatives need adequate fluid and must not be used with obstruction. Avoid NSAIDs where IBD is suspected as they may exacerbate it, and do not use loperamide in acute bloody diarrhoea or suspected obstruction.",
+  "source": "NICE CG61/CKS irritable bowel syndrome and BNF mebeverine, hyoscine, macrogol and loperamide dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Bowel gas or stomach distension",
+  "title": "Hiccups from gas/gastric distension — antiflatulent and prokinetic, treat reflux",
+  "lines": [
+   "Scope: hiccups attributed to bowel gas or gastric distension (large/carbonated meals, aerophagia, reflux, gastric stasis); brief hiccups need only simple manoeuvres and smaller, slower meals. Persistent hiccups over 48 hours need a search for other causes (drugs, metabolic, CNS, chest/abdominal pathology) rather than indefinite symptomatic treatment.",
+   "Antiflatulent: an antacid containing simeticone, e.g. simeticone-containing suspension 10 mL orally between meals and at bedtime when required (product-dependent), or peppermint water 10 mL orally twice daily if there is no significant reflux.",
+   "Prokinetic for gastric distension/stasis (both unlicensed for hiccups/bloating; domperidone is licensed only for nausea/vomiting): metoclopramide 10 mg orally three times daily (maximum 30 mg daily and 500 micrograms/kg/day, shortest duration, maximum 5 days) or domperidone 10 mg orally three times daily for up to 7 days, chosen by cardiac/neurological risk. Do not combine peppermint water with a prokinetic as their actions on the lower oesophageal sphincter oppose each other.",
+   "Treat gastro-oesophageal reflux if present, e.g. omeprazole 20 mg orally once daily for 4 weeks then review. If hiccups persist despite treating distension/reflux, specialist options include baclofen 5 mg orally three times daily titrated to 10-20 mg three times daily (unlicensed for hiccups), or chlorpromazine 25 mg orally three times daily (licensed only for intractable hiccups), recognising the weak evidence base."
+  ],
+  "safety": "Metoclopramide: extrapyramidal effects/tardive dyskinesia — use the lowest dose for the shortest time, extra caution in young adults and Parkinson's disease. Domperidone: QT prolongation and sudden cardiac death risk — avoid with QT-prolonging drugs, cardiac disease or significant electrolyte disturbance, and use the lowest dose briefly. Baclofen causes sedation and must not be stopped abruptly; chlorpromazine causes hypotension, sedation and anticholinergic effects. PPIs need review of long-term need and interactions.",
+  "source": "Scottish Palliative Care Guidelines hiccups and BNF metoclopramide/domperidone/omeprazole dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Bowel polyp / incidental bowel lesion",
+  "exclude": "Incidental bowel polyp/lesion needs endoscopic removal, histology and surveillance; no drug treatment is indicated."
+ },
+ {
+  "name": "Breastfeeding",
+  "exclude": "Lactational amenorrhoea is physiological and needs reassurance and contraception advice only; no drug treatment is indicated."
+ },
+ {
+  "name": "Bursitis / tendinopathy (IT band, pes anserine, prepatellar)",
+  "title": "Knee bursitis/tendinopathy — topical/oral NSAID, load management; exclude septic bursitis",
+  "lines": [
+   "Scope: non-septic periarticular knee pain — iliotibial band, pes anserine or prepatellar bursitis/tendinopathy — after excluding septic bursitis (hot, red, markedly swollen bursa, fever, broken skin: aspirate and treat as infection), crystal disease, fracture and intra-articular pathology. Load modification, ice for acute bursitis, padding/kneeling avoidance and physiotherapy are core treatment.",
+   "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for the shortest time needed.",
+   "Add a topical NSAID for localised pain, e.g. ibuprofen 5% gel applied to the affected area three to four times daily, or diclofenac 1% gel applied three to four times daily, for up to 2 weeks then review; topical treatment is preferred where oral NSAID risk is high.",
+   "If pain/inflammation persists and oral NSAIDs are safe: ibuprofen 400 mg orally three times daily with food, or naproxen 250-500 mg orally twice daily with food, at the lowest effective dose for a short course (usually a few days to 2 weeks) with gastroprotection if GI risk is increased. Persistent prepatellar bursitis after infection is excluded may need aspiration with or without intrabursal corticosteroid injection by a trained clinician; avoid steroid injection into a tendon."
+  ],
+  "safety": "Oral NSAIDs: avoid/caution with peptic ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants/antiplatelets and in pregnancy. Paracetamol dose must be reduced in low body weight, liver disease or chronic alcohol use. Never inject corticosteroid if septic bursitis is possible, and avoid intratendinous injection (rupture risk).",
+  "source": "NICE CKS pre-patellar bursitis, NHS knee bursitis guidance and BNF paracetamol/ibuprofen/naproxen dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Cannot reach toilet (functional)",
+  "exclude": "Functional incontinence from inability to reach the toilet needs mobility, aids and toileting support; no drug treatment is indicated."
+ },
+ {
+  "name": "Carotid artery narrowing",
+  "title": "Carotid stenosis after stroke/TIA — antiplatelet, high-intensity statin, urgent vascular referral",
+  "lines": [
+   "Scope: carotid artery narrowing (stenosis) found in the stroke/TIA context; this card is secondary prevention and referral, not acute stroke thrombolysis/thrombectomy care. Symptomatic ipsilateral internal carotid stenosis of 50% or more (NASCET) needs urgent stroke/vascular referral for carotid endarterectomy assessment, ideally within 7 days of the index event; asymptomatic or lesser stenosis is usually managed medically with surveillance.",
+   "Long-term antiplatelet (non-cardioembolic): clopidogrel 75 mg orally once daily, continued long term. Alternative if clopidogrel is not tolerated/contraindicated: aspirin 75 mg orally once daily plus modified-release dipyridamole 200 mg orally twice daily, or aspirin 75 mg once daily alone if dipyridamole is unsuitable. Short dual antiplatelet courses after high-risk TIA/minor stroke are stroke-team directed and time-limited; if atrial fibrillation is found, anticoagulation replaces antiplatelet therapy.",
+   "High-intensity statin: atorvastatin 80 mg orally once daily, continued long term unless contraindicated or not tolerated, in which case use the maximum tolerated dose or an alternative statin; add ezetimibe 10 mg orally once daily if lipid targets are not met on maximum tolerated statin, per lipid guidance.",
+   "Blood pressure, diabetes, smoking and lifestyle risk factors must be treated in parallel (long-term BP target usually below 130/80 mmHg after stroke/TIA, individualised and introduced cautiously after acute stroke and in severe bilateral stenosis). Do not stop antiplatelet or statin therapy around endarterectomy/stenting except on vascular team advice."
+  ],
+  "safety": "Antiplatelets increase bleeding risk — check haemorrhage has been excluded on imaging, review interacting drugs (anticoagulants, NSAIDs, SSRIs) and add gastroprotection if GI risk is high; avoid omeprazole/esomeprazole with clopidogrel where possible. Atorvastatin: muscle pain/weakness (seek help if severe or with dark urine), liver enzyme rises and interactions via CYP3A4 inhibitors; counsel on adherence because benefit is long-term.",
+  "source": "NICE NG128 stroke and TIA, NICE lipid modification guidance and BNF clopidogrel/atorvastatin dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Carpal tunnel (median nerve)",
+  "title": "Carpal tunnel syndrome — night splint and single corticosteroid injection; surgery if severe/persistent",
+  "lines": [
+   "Scope: mild-to-moderate carpal tunnel syndrome (median nerve compression at the wrist) without constant numbness, thenar wasting or weakness; optimise underlying causes (diabetes, hypothyroidism, pregnancy, inflammatory arthritis) and modify aggravating wrist activity. Severe, progressive or constant sensory loss, thenar wasting/weakness, or sudden traumatic onset needs hand-surgery referral rather than repeated conservative trials.",
+   "First line: neutral-position night wrist splint for a 6-week trial, with hand exercises/mobilisation; review symptoms and function at 6 weeks and continue splinting if it helps.",
+   "Corticosteroid injection (trained clinician, aseptic technique): methylprednisolone acetate 20-40 mg injected once into the carpal tunnel (20 mg was the INSTINCTS trial dose and 40 mg is also commonly used, often with a small volume of local anaesthetic such as lidocaine), with review over the following 6-12 weeks; benefit is often temporary and recurrence is common, so repeated injections need specialist advice.",
+   "Simple analgesia such as paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g daily) may help pain but does not treat nerve compression; oral NSAIDs and oral corticosteroids are not recommended as disease treatment. Persistent or recurrent symptoms after splinting/injection should be referred for surgical decompression (carpal tunnel release), which is definitive."
+  ],
+  "safety": "Injection risks: transient pain flare, skin depigmentation/fat atrophy, infection, and rare median nerve or tendon injury — avoid intratendinous/intraneural injection and do not inject through infected skin; warn people with diabetes about transient hyperglycaemia. Splints that force wrist flexion/extension can worsen symptoms — neutral position matters. Paracetamol: reduce dose in low body weight or liver disease.",
+  "source": "NICE CKS carpal tunnel syndrome and corticosteroid injection evidence summaries (INSTINCTS/Cochrane), summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ }
+]

@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.13.15"', 'APPV 3.11.4');
+has(html, 'var APPV="3.13.16"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.13.15"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.13.16"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -55,7 +55,7 @@ const dctx = {}; vm.createContext(dctx);
 const get = k => vm.runInContext('(' + literal(main, k) + ')', dctx);
 const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'),
       PLAN = get('PLAN'), CCSPLIT = get('CCSPLIT'), CCRET = get('CCRET');
-/* 3.13.15: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.16: CPX moved from index.html to cpx.js (size split). */
 const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w2 });
 Object.assign(CPX, w2.CPX2 || {});

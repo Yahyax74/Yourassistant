@@ -115,3 +115,6 @@ uncovered, 143 both.
   unique names, 1,540 of 3,344 positions. Adversarial review by
   coordinator (subagent spawn unavailable): high-risk cards read,
   no confirmed errors.
+- **3.13.16 batch 17**: 39 cards + 21 exclusions. Coverage: 1,130
+  unique names, 1,585 of 3,344 positions. Adversarial review all
+  60 entries; confirmed errors fixed before push (see worklog).

@@ -1,0 +1,159 @@
+[
+ {
+  "name": "Adenomyosis",
+  "title": "Adenomyosis period pain — NSAID, levonorgestrel intrauterine system or hormonal suppression",
+  "lines": [
+   "Scope: adenomyosis causing period pain, often with heavy menstrual bleeding, in a woman not currently trying to conceive; hormonal suppression is not used when pregnancy is sought. Exclude pregnancy and other pelvic pathology, check haemoglobin/ferritin if bleeding is heavy, and refer gynaecology if pain is severe, atypical or unresponsive.",
+   "Pain: mefenamic acid 500 mg orally three times daily with food, starting at the onset of pain/bleeding (or just before if predictable) for the painful days of each period; ibuprofen 400 mg orally three times daily with food is an alternative. Review after about 3 cycles.",
+   "First-line longer-term treatment, especially with heavy bleeding: levonorgestrel 52 mg intrauterine system inserted into the uterine cavity; counsel that irregular bleeding is common initially and full benefit may take at least 6 months, with replacement interval depending on product and indication (5 years for heavy menstrual bleeding).",
+   "Alternatives if the intrauterine system is declined/unsuitable: combined oral contraceptive, e.g. ethinylestradiol 30 micrograms/levonorgestrel 150 micrograms orally once daily (continuous or extended-cycle use only on clinician advice), desogestrel 75 micrograms orally once daily continuously (unlicensed for adenomyosis), or specialist-initiated dienogest 2 mg orally once daily continuously (off-label for adenomyosis). If heavy bleeding predominates and hormones are not wanted, tranexamic acid 1 g orally three times daily from the start of bleeding for up to 4 days (maximum 4 g/day) may be added/used instead; it does not treat pain."
+  ],
+  "safety": "NSAIDs: avoid/caution with peptic ulcer or GI bleeding, renal impairment, heart failure, NSAID-sensitive asthma, anticoagulants and pregnancy. Combined hormonal contraception: check blood pressure, migraine with aura, smoking/age, VTE and breast-cancer risk. Intrauterine system: insertion pain, perforation, expulsion (higher with an enlarged uterus), irregular bleeding and ovarian cysts. Tranexamic acid: avoid with active/previous thromboembolism and use caution with combined hormonal contraception.",
+  "source": "NICE NG88 Heavy menstrual bleeding and BNF heavy-menstrual-bleeding summary (levonorgestrel intrauterine system first line in adenomyosis); NICE NG73 endometriosis hormonal options and dienogest 2 mg formulary dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Adenomyosis or endometriosis",
+  "title": "Adenomyosis/endometriosis bleeding — levonorgestrel intrauterine system, tranexamic acid or hormonal treatment",
+  "lines": [
+   "Scope: abnormal/heavy menstrual bleeding attributed to adenomyosis or endometriosis after pregnancy, infection, cervical/endometrial pathology and other structural causes have been considered; urgent assessment is needed for haemodynamic instability, severe anaemia or bleeding in pregnancy/postmenopause. Hormonal options below assume pregnancy is not currently sought.",
+   "First line for adenomyosis with heavy bleeding: levonorgestrel 52 mg intrauterine system inserted into the uterine cavity; irregular bleeding is common in the first months and full benefit may take at least 6 months, with replacement interval depending on product and indication (5 years for heavy menstrual bleeding). It also helps endometriosis-associated pain/bleeding in selected patients.",
+   "Non-hormonal alternative/adjunct, including while awaiting referral or if trying to conceive: tranexamic acid 1 g orally three times daily from the start of heavy bleeding for up to 4 days (maximum 4 g/day), and/or mefenamic acid 500 mg orally three times daily with food during bleeding if pain coexists. Stop/review if no benefit after about 3 cycles.",
+   "Hormonal alternatives: combined oral contraceptive, e.g. ethinylestradiol 30 micrograms/levonorgestrel 150 micrograms orally once daily (continuous or extended-cycle use only on clinician advice), desogestrel 75 micrograms orally once daily continuously (unlicensed for adenomyosis/endometriosis), or dienogest 2 mg orally once daily continuously for endometriosis (specialist advice; off-label for adenomyosis). Treat iron deficiency/anaemia and refer gynaecology for persistent bleeding, infertility, deep endometriosis symptoms or failure of medical therapy; GnRH analogues/antagonists are specialist-only."
+  ],
+  "safety": "Do not let drug treatment delay investigation of postcoital, intermenstrual or postmenopausal bleeding. Tranexamic acid: avoid with active/previous thromboembolism, caution with combined hormonal contraception and renal impairment. NSAIDs: GI, renal, cardiac and asthma risks. Combined hormonal contraception: assess VTE, migraine with aura, hypertension and smoking/age. Intrauterine system: perforation, expulsion, irregular bleeding and infection risks.",
+  "source": "NICE NG88 Heavy menstrual bleeding, BNF heavy-menstrual-bleeding summary and NICE NG73 Endometriosis (hormonal treatment), with BNF/formulary dosing for tranexamic acid, mefenamic acid, desogestrel and dienogest, summarised — checked 2026-12-11",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Adjustment reaction",
+  "exclude": "No specific drug treatment is recommended for adjustment reaction; management is risk assessment, support, problem-solving and psychological therapy, avoiding routine antidepressants or dependence-forming anxiolytics."
+ },
+ {
+  "name": "Adrenal incidentaloma, likely benign adenoma",
+  "exclude": "A likely benign non-functioning adrenal adenoma needs endocrine/imaging assessment and surveillance or discharge per guideline, not drug treatment; drugs are only for proven hormone excess or another diagnosis."
+ },
+ {
+  "name": "Age-related decline in fertility",
+  "exclude": "No drug reverses age-related oocyte decline; management is prompt fertility assessment, counselling and referral for assisted-conception options, with ovarian stimulation only as part of specialist treatment."
+ },
+ {
+  "name": "Age-related loss",
+  "exclude": "Age-related smell/taste loss has no proven drug treatment; management is exclusion of sinonasal, neurological and drug causes, safety counselling, flavour/smell strategies and specialist referral if atypical."
+ },
+ {
+  "name": "Ageing / pelvic floor weakness, idiopathic",
+  "title": "Faecal incontinence with loose stool — titrated loperamide, pelvic-floor rehabilitation",
+  "lines": [
+   "Scope: faecal incontinence from ageing/pelvic-floor weakness, after excluding overflow from constipation/faecal impaction, diarrhoea causes, rectal prolapse, sphincter injury and neurological disease. Core treatment is bowel habit/diet review, toilet access, skin care, pelvic-floor muscle training/biofeedback via continence services, and review of drugs that loosen stool or impair mobility.",
+   "If leakage is associated with loose stools, first-choice drug is loperamide hydrochloride orally, started very low and titrated as required to the desired stool consistency, within 0.5-16 mg/day long term; use syrup for doses under 2 mg. A practical approach in older/frail adults is to start at 0.5-2 mg once daily or as required and adjust dose/frequency up or down with stool consistency and lifestyle, rather than automatically using a fixed high dose.",
+   "Alternative if loperamide is not tolerated or insufficient, on clinician advice: codeine phosphate starting at 15 mg orally once or twice daily and titrated cautiously to the lowest effective dose and frequency for incontinence (BNF acute-diarrhoea dosing of 15-60 mg three to four times daily is not a chronic starting regimen in older/frail adults), or co-phenotrope where available/appropriate. Specialist options for refractory cases include rectal irrigation, sacral neuromodulation, sphincter repair or other surgery; no drug restores pelvic-floor strength."
+  ],
+  "safety": "Do not give antimotility drugs for hard/infrequent stools, impaction with overflow, acute undiagnosed diarrhoea or an acute ulcerative-colitis flare. Loperamide/codeine can cause constipation, abdominal distension and ileus; codeine also causes sedation, falls, dependence and respiratory depression, especially in older adults and with alcohol/sedatives. Seek review for blood in stool, weight loss, nocturnal diarrhoea or worsening incontinence.",
+  "source": "NICE CG49 Faecal incontinence in adults (loperamide first choice, 0.5-16 mg/day, start low and titrate; codeine/co-phenotrope alternatives) and BNF codeine phosphate diarrhoea dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol / sedative-aggravated sleep-disordered breathing",
+  "exclude": "No drug treats alcohol/sedative-aggravated sleep-disordered breathing; management is avoiding evening alcohol and sedatives, weight/positional measures, sleep-study assessment and CPAP or other specialist therapy where indicated."
+ },
+ {
+  "name": "Alcohol intoxication",
+  "title": "Violent alcohol-intoxicated patient — de-escalation first, cautious lorazepam only for severe risk",
+  "lines": [
+   "Scope: acute alcohol intoxication with violence/aggression. First priorities are staff/patient safety, verbal de-escalation, a calm low-stimulus area, exclusion of head injury, hypoglycaemia, infection, withdrawal and other drugs, and observation until sober; sedation is not treatment for intoxication itself and must not be used for convenience.",
+   "If there is severe, immediate risk and de-escalation/oral options have failed or are impossible, use local rapid-tranquillisation protocol with resuscitation facilities and continuous airway, breathing, circulation and consciousness monitoring, with senior input. Benzodiazepines add to alcohol-induced respiratory depression and are not the automatic default in a heavily intoxicated patient; where a benzodiazepine is chosen (e.g. withdrawal cannot be excluded or antipsychotic risks predominate), lorazepam 1-2 mg orally or intramuscularly once (0.5-1 mg in older/frail adults), allowing time for response before any repeat and usually keeping the total to a maximum of 4 mg in 24 hours (2 mg in older/frail adults), with lower doses because alcohol is already on board.",
+   "Alternative only on senior/specialist advice where benzodiazepine is unsuitable or insufficient: haloperidol 2.5-5 mg intramuscularly once (lower in older adults), often with promethazine 25-50 mg intramuscularly once, after ECG/QT and extrapyramidal-risk assessment where feasible. Give thiamine and treat hypoglycaemia/withdrawal/injury on their own indications; reassess capacity, safeguarding and alcohol-dependence referral once sober."
+  ],
+  "safety": "Alcohol plus lorazepam, promethazine or haloperidol can cause respiratory depression, aspiration, hypotension and prolonged unconsciousness; avoid repeated stacking of sedatives and never leave a restrained/sedated patient unobserved or prone with airway compromise. Haloperidol/promethazine: QT prolongation, dystonia/akathisia and neuroleptic malignant syndrome; caution in Parkinson disease, epilepsy and alcohol withdrawal. Flumazenil is not routine reversal in mixed intoxication/dependence.",
+  "source": "NICE NG10 Violence and aggression (de-escalation and rapid tranquillisation principles) and NHS rapid-tranquillisation dosing summaries for lorazepam, haloperidol and promethazine, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol intoxication or withdrawal",
+  "title": "Hiccups with alcohol intoxication/withdrawal — treat the cause; benzodiazepine detox and thiamine if withdrawing",
+  "lines": [
+   "Scope: hiccups attributed to alcohol intoxication or withdrawal. Brief hiccups need only physical manoeuvres (breath-holding/Valsalva, sipping ice water) and observation; assess for gastric distension/reflux, electrolyte disturbance, infection, stroke/brainstem signs, chest/abdominal disease and offending drugs if hiccups persist beyond 48 hours, recur, or prevent eating/sleeping.",
+   "Intoxication without withdrawal: supportive care and observation; do not give a benzodiazepine or antipsychotic merely for hiccups in an intoxicated patient. Withdrawal/dependence: use a monitored, symptom-guided or fixed-dose benzodiazepine detox, e.g. chlordiazepoxide 20-30 mg orally four times daily on days 1-2, 15 mg four times daily on days 3-4, 10 mg four times daily on day 5, 10 mg twice daily on day 6 and 10 mg at night on day 7, adjusted to withdrawal severity, age, liver function and local protocol; lorazepam-based regimens are preferred in significant liver disease/older adults per local protocol.",
+   "Give thiamine to harmful/dependent drinkers at risk of Wernicke encephalopathy: thiamine 100 mg orally three times daily (200-300 mg/day in divided doses) if low risk and absorbing, or parenteral vitamins B and C (Pabrinex) 1 pair of ampoules intravenously twice daily for at least 3-5 days for prophylaxis in moderate/high risk, escalating to a Wernicke treatment regimen immediately if confusion, ataxia or eye signs are present.",
+   "Only for persistent hiccups despite treating the cause, on clinician advice and not while heavily intoxicated: baclofen 5 mg orally three times daily (unlicensed for hiccups), titrated within 5-20 mg three times daily, or metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups), especially with gastric distension/reflux. Chlorpromazine 25 mg orally three times daily (licensed only for intractable hiccups; up to 50 mg three to four times daily only on specialist advice) is a reserve option because of sedation/hypotension; avoid combining several sedating anti-hiccup drugs."
+  ],
+  "safety": "Benzodiazepines, baclofen, metoclopramide and chlorpromazine add to alcohol sedation and falls/aspiration risk; do not start detox sedation while still heavily intoxicated without senior assessment. Baclofen needs renal dose reduction and gradual tapering. Metoclopramide/chlorpromazine can cause dystonia, akathisia, QT prolongation and hypotension. Alcohol withdrawal can progress to seizures/delirium tremens — escalate urgently for hallucinations, severe tremor, fever, confusion or seizures.",
+  "source": "NICE CG115 alcohol-use disorders and NHS alcohol-withdrawal/thiamine regimens; persistent-hiccup reviews for baclofen, metoclopramide and chlorpromazine dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol or drug dependence",
+  "title": "Dependence after deliberate self-harm — safety plan plus relapse-prevention or substitution treatment",
+  "lines": [
+   "Scope: alcohol or drug dependence in a person who has deliberately self-harmed. Immediate treatment is medical stabilisation, suicide/self-harm risk assessment, a collaborative safety plan, removal/restriction of means where possible, psychosocial assessment and follow-up; no antidepressant or sedative is prescribed specifically to prevent repetition of self-harm. Treat coexisting depression, anxiety, psychosis, pain or withdrawal on their own indications.",
+   "Alcohol dependence, after assisted withdrawal and with psychosocial support: acamprosate 666 mg orally three times daily for adults weighing 60 kg or more (lower weight-based dosing below 60 kg per product labelling), usually for up to 6 months, or naltrexone 25 mg orally once daily initially, increasing to 50 mg once daily if tolerated, usually for up to 6 months; review and consider stopping if drinking persists after 4-6 weeks. Disulfiram is specialist-initiated and supervised only. Give thiamine 100 mg orally three times daily if harmful/dependent drinking with malnutrition risk, with parenteral thiamine where Wernicke risk is moderate/high.",
+   "Opioid dependence: same-day referral to drug services for specialist-initiated opioid substitution, usually methadone or buprenorphine, with supervised consumption and psychosocial support; do not start or adjust substitution doses without specialist/local protocol, drug-interaction and QT assessment. For other drug dependence there is usually no specific maintenance drug — use withdrawal monitoring, harm reduction, naloxone provision/training where opioid overdose is a risk, and treatment of complications.",
+   "Prescribe quantities and formulations with overdose risk in mind, involve family/carers with consent, arrange close follow-up after discharge, and give clear crisis contacts. Avoid benzodiazepines/Z-drugs for distress/insomnia in dependence except as part of a planned alcohol/benzodiazepine withdrawal regimen."
+  ],
+  "safety": "Naltrexone must not be started with current opioid use/dependence or acute opioid withdrawal and can precipitate withdrawal; check liver function and warn that opioid analgesia will be blocked and overdose risk rises after stopping. Acamprosate: reduce/avoid in significant renal impairment; diarrhoea is common. Methadone/buprenorphine: respiratory depression, QT prolongation (methadone), interactions and diversion risk. Any sedative/alcohol relapse greatly increases self-harm and overdose risk.",
+  "source": "NICE CG115 Alcohol-use disorders, NICE NG225 Self-harm and BNF/NICE relapse-prevention dosing for acamprosate/naltrexone, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol or drugs masking injury",
+  "exclude": "No drug unmasks or treats a head injury hidden by alcohol/drugs; management is structured neurological observation, glucose check, imaging/escalation per head-injury criteria and avoiding sedation that obscures assessment."
+ },
+ {
+  "name": "Alcohol use",
+  "title": "Alcohol-related poor concentration — reduce/stop alcohol, thiamine and relapse prevention only if dependent",
+  "lines": [
+   "Scope: difficulty concentrating attributed to alcohol use. There is no stimulant or cognitive-enhancer drug for this; assess amount/dependence, sleep, mood/anxiety, other drugs, head injury, thyroid/B12/folate problems, liver disease and Wernicke features, and agree a reduction or abstinence plan with brief intervention and follow-up. Do not advise abrupt cessation without assessment if dependence is possible.",
+   "If harmful/dependent drinking with malnutrition or Wernicke risk: thiamine 100 mg orally three times daily (200-300 mg/day in divided doses) while at risk, with parenteral vitamins B and C (Pabrinex) 1 pair of ampoules intravenously twice daily for at least 3-5 days where risk is moderate/high or absorption is unreliable; suspected Wernicke encephalopathy is an emergency needing high-dose parenteral thiamine.",
+   "Only if alcohol dependence is present and after assisted withdrawal, with psychosocial support: acamprosate 666 mg orally three times daily for adults weighing 60 kg or more (lower weight-based dosing below 60 kg), usually up to 6 months, or naltrexone 25 mg orally once daily increasing to 50 mg once daily if tolerated, usually up to 6 months. These support abstinence/reduced heavy drinking; they do not directly restore concentration.",
+   "Review cognition after a period of reduced drinking/abstinence and treatment of sleep/mood problems; refer for formal cognitive assessment, neurology, psychiatry or addiction services if impairment persists, progresses, or affects safety/work."
+  ],
+  "safety": "Alcohol withdrawal can cause seizures and delirium tremens; dependent drinkers need a planned detox rather than sudden unsupervised stopping. Naltrexone is contraindicated with opioid use/dependence and needs liver-function caution; acamprosate needs renal caution. Sedatives, hypnotics and stimulants can worsen cognition, dependence and self-harm risk and should not be used to counteract alcohol effects.",
+  "source": "NICE CG100/CG115 alcohol-use disorders and NHS thiamine guidance; BNF/NICE acamprosate and naltrexone dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol, caffeine, nicotine, drugs",
+  "title": "Substance-related insomnia — remove the cause and CBT-I; nicotine replacement if quitting, avoid hypnotics with alcohol",
+  "lines": [
+   "Scope: inability to sleep driven by alcohol, caffeine, nicotine or other drugs. Main treatment is identifying timing/amount, reducing caffeine (especially after midday), avoiding alcohol as a nightcap, not smoking/vaping close to bedtime or during night waking, reviewing stimulant/sedative drug use, sleep hygiene and cognitive behavioural therapy for insomnia (CBT-I). Dependent alcohol/sedative users must not stop abruptly without a withdrawal plan.",
+   "If the person is quitting smoking, nicotine replacement can reduce withdrawal-related sleep disturbance: nicotine patch 21 mg/24 hours transdermally once daily for 4 weeks if smoking at least 10 cigarettes/day, then 14 mg/24 hours for 2 weeks, then 7 mg/24 hours for 2 weeks (start at 14 mg if smoking fewer than 10/day), removing the patch at night if it causes insomnia/vivid dreams; add nicotine gum 2 mg or 4 mg orally every 1-2 hours as required for cravings, maximum 24 pieces/day, using 4 mg for heavier dependence.",
+   "Do not prescribe a hypnotic to counteract alcohol, caffeine, nicotine or stimulant effects. Only if severe insomnia persists after the substance cause has been addressed and alcohol/sedative misuse is not active, a clinician may consider a very short hypnotic course, e.g. zopiclone 3.75-7.5 mg orally at night for preferably 3-7 days and not more than 2 weeks, alongside CBT-I and a stopping plan."
+  ],
+  "safety": "Alcohol/sedative withdrawal can be dangerous and needs medical assessment. Zopiclone with alcohol, opioids or other sedatives causes respiratory depression, falls, dependence and next-day impairment; avoid in older adults where possible and do not drive if impaired. Nicotine replacement: skin irritation, nausea, hiccups/dyspepsia and vivid dreams; seek advice after recent myocardial infarction, serious arrhythmia/unstable angina or in pregnancy.",
+  "source": "NICE CKS Insomnia and NICE TA77 hypnotics (short-term use only after non-drug measures); tobacco-cessation nicotine-replacement dosing summaries, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol, tobacco, caffeine",
+  "title": "Lifestyle-aggravated dyspepsia — reduce triggers, full-dose PPI and H. pylori test-and-treat",
+  "lines": [
+   "Scope: dyspepsia aggravated by alcohol, tobacco and caffeine, without alarm features. Advise reducing/stopping alcohol and tobacco, reducing caffeine, smaller evening meals, weight management if relevant and review of NSAIDs/other dyspepsia-causing drugs. Investigate/refer urgently for dysphagia, persistent vomiting, iron-deficiency anaemia, weight loss, epigastric mass or other alarm features.",
+   "Offer either empirical full-dose PPI for 4 weeks, e.g. omeprazole 20 mg orally once daily before food (alternatives: lansoprazole 30 mg once daily, esomeprazole 20 mg once daily or pantoprazole 40 mg once daily), or Helicobacter pylori test-and-treat, using the other strategy if symptoms persist/recur; then step down to the lowest effective dose or on-demand use.",
+   "If H. pylori positive, give 7-day triple therapy taking previous antibiotic exposure and allergy into account, e.g. omeprazole 20 mg orally twice daily plus amoxicillin 1 g orally twice daily plus clarithromycin 500 mg orally twice daily, or replace clarithromycin with metronidazole 400 mg orally twice daily; penicillin-allergic regimens follow NICE/local antimicrobial guidance. Test with urea breath or stool antigen test after at least 2 weeks off PPI and 4 weeks after antibiotics where timing matters."
+  ],
+  "safety": "PPIs: headache, GI upset, interactions (including clopidogrel with omeprazole/esomeprazole), and with long-term use magnesium/B12 deficiency, bone fracture and enteric infection risk — review need regularly. Clarithromycin prolongs QT and interacts widely; metronidazole must not be combined with alcohol. Antibiotics: allergy, C. difficile and resistance — check previous courses before choosing eradication therapy.",
+  "source": "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults and NICE CKS Dyspepsia — unidentified cause, including PPI and H. pylori eradication dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ }
+]

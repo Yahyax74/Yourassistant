@@ -1,0 +1,184 @@
+[
+ {
+  "name": "Allergic rhinitis / congestion",
+  "title": "Allergic rhinitis with congestion and reduced smell — intranasal steroid first line",
+  "lines": [
+   "Scope: allergic rhinitis causing nasal congestion and reduced smell/taste in adults; confirm the allergic pattern, advise allergen avoidance and saline irrigation, and refer ENT if symptoms are unilateral, there is epistaxis, nasal polyps, or smell loss persists despite treatment.",
+   "Mometasone furoate 100 micrograms intranasally into each nostril once daily (2 sprays of 50 micrograms per nostril), using correct technique aimed away from the septum; benefit builds over days to 2 weeks, so use regularly through the exposure season or long term for perennial disease.",
+   "Once controlled, reduce to 50 micrograms into each nostril once daily, the lowest effective dose, and review response and adherence after a few weeks.",
+   "Alternatives/additions: cetirizine 10 mg orally once daily for sneezing, itching and watery discharge (less effective for congestion), or a combined intranasal steroid/antihistamine spray or allergen immunotherapy via specialist if control remains poor. Topical decongestants only very short term (maximum 7 days) for severe blockage, never as maintenance."
+  ],
+  "safety": "Intranasal steroids: epistaxis and local irritation; avoid with untreated nasal infection or after nasal surgery until healed. Cetirizine can cause drowsiness in some people — caution with driving and alcohol. Prolonged topical decongestant use causes rebound congestion.",
+  "source": "NICE CKS Allergic rhinitis and BNF mometasone/cetirizine dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anaemia / hypovolaemia",
+  "title": "Anaemia / hypovolaemia with palpitations — resuscitate, transfuse restrictively, treat the cause",
+  "lines": [
+   "Scope: palpitations from anaemia and/or hypovolaemia in adults; first separate acute blood/fluid loss with haemodynamic compromise (emergency) from chronic anaemia. Assess ABCDE, ECG, blood pressure including postural change, haemoglobin, lactate and the source of loss; do not simply rate-control compensatory tachycardia.",
+   "Hypovolaemia needing IV resuscitation: balanced crystalloid containing sodium 130-154 mmol/litre, 500 ml intravenously over less than 15 minutes, then reassess and repeat 250-500 ml boluses as needed while controlling bleeding or other losses; major haemorrhage needs the local major-haemorrhage protocol and blood products, not crystalloid alone.",
+   "Red-cell transfusion in stable patients without major haemorrhage: consider a haemoglobin threshold of 70 g/litre with a post-transfusion target of 70-90 g/litre, giving one unit then reassessing; in acute coronary syndrome consider a threshold of 80 g/litre and target of 80-100 g/litre. Symptoms, ongoing bleeding and comorbidity may justify earlier transfusion.",
+   "Definitive treatment is of the cause: stop bleeding, replace iron/folate/B12 if deficient, and investigate gastrointestinal, gynaecological, renal or marrow causes as appropriate rather than repeated transfusion alone."
+  ],
+  "safety": "Fluid overload is a risk in heart failure, renal impairment and older patients — reassess lungs, oxygen saturation and perfusion after each bolus. Transfusion risks include allergic/febrile reactions, circulatory overload, lung injury and alloimmunisation; verify identity and monitor during transfusion.",
+  "source": "NICE NG24 Blood transfusion and NICE CG174 Intravenous fluid therapy in adults, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anaemia of chronic disease",
+  "title": "Anaemia of chronic disease — treat the underlying disease, correct true deficiency",
+  "lines": [
+   "Scope: anaemia of chronic disease/inflammation (infection, inflammatory disease, malignancy or chronic kidney disease) in adults; the main treatment is control of the underlying condition. Before labelling it, exclude and correct blood loss, iron, B12 and folate deficiency, haemolysis and marrow disease, interpreting ferritin cautiously during inflammation.",
+   "If absolute iron deficiency coexists: ferrous sulfate 200 mg orally once daily (or on alternate days if gastrointestinal effects limit adherence), rechecking haemoglobin in about 4 weeks and continuing for about 3 months after haemoglobin normalises to replenish stores.",
+   "Alternatives: intravenous iron, specialist-directed, where oral iron is not tolerated, not absorbed, or functional iron deficiency limits response — particularly in chronic kidney disease, heart failure or inflammatory bowel disease. There is no routine role for B12, folate or vitamin C unless deficient.",
+   "Erythropoiesis-stimulating agents are not general treatment for anaemia of chronic disease; they are specialist options mainly in chronic kidney disease (aspirational haemoglobin 100-120 g/litre, not normalisation) and selected chemotherapy-related anaemia, after iron status is optimised. Transfusion is for severe/symptomatic anaemia using restrictive thresholds, not chronic correction."
+  ],
+  "safety": "Oral iron: nausea, constipation/diarrhoea and black stools; keep away from children. Intravenous iron can cause serious hypersensitivity and needs resuscitation facilities. ESAs increase hypertension, thrombosis and stroke risk, especially if haemoglobin is raised towards normal.",
+  "source": "NICE NG8 Anaemia in chronic kidney disease, NICE NG24 transfusion thresholds and BNF iron dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anaemia or iron/folate deficiency in pregnancy",
+  "title": "Iron or folate deficiency anaemia in pregnancy — oral iron, folic acid if folate-deficient",
+  "lines": [
+   "Scope: confirmed iron and/or folate deficiency anaemia in pregnancy, coordinated with maternity care; check haemoglobin, ferritin, folate and B12, exclude haemoglobinopathy and other causes, and plan delivery care if anaemia is severe or late in pregnancy.",
+   "Iron deficiency: ferrous fumarate 210 mg orally once daily (ferrous sulfate 200 mg orally once daily is an alternative), ideally on an empty stomach with vitamin C and away from tea, coffee, dairy and antacids; alternate-day dosing is an option if side effects threaten adherence. Recheck haemoglobin in 2-4 weeks, expecting a rise of at least 10 g/litre, and continue for about 3 months after correction and at least until 6 weeks postpartum.",
+   "Folate deficiency: folic acid 5 mg orally once daily, continued through pregnancy, after checking B12 so B12 deficiency is not masked; combined iron and folate deficiency needs both treatments.",
+   "Alternatives/escalation: intravenous iron via maternity/haematology if oral iron is not tolerated, not absorbed, haemoglobin does not rise, or anaemia is severe or close to delivery (avoiding the first trimester where possible); transfusion only for severe, symptomatic or haemodynamically significant anaemia on specialist advice."
+  ],
+  "safety": "Oral iron commonly causes nausea, constipation and black stools; store safely away from children. Folic acid can mask B12 deficiency haematologically while neurology progresses — check B12 first where there is any doubt. Intravenous iron carries a small risk of serious hypersensitivity.",
+  "source": "UK guidelines on management of iron deficiency in pregnancy (British Society for Haematology) and NICE NG201 Antenatal care, summarised — checked 2026-12-11",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Anal sphincter injury (obstetric / surgical)",
+  "exclude": "No drug repairs anal sphincter injury: management is specialist assessment, pelvic-floor physiotherapy/biofeedback, bowel-habit measures and surgical repair where indicated. If faecal incontinence is associated with loose stools, titrated loperamide may be used as a symptomatic adjunct once impaction/overflow and other causes are excluded (see faecal-incontinence guidance), but it does not treat the sphincter defect."
+ },
+ {
+  "name": "Ankle fracture",
+  "title": "Ankle fracture — analgesia and VTE prophylaxis alongside orthopaedic care",
+  "lines": [
+   "Scope: ankle fracture in adults; definitive treatment is orthopaedic — reduction, cast/boot immobilisation or surgery as the fracture pattern requires, with elevation and neurovascular checks. Drugs are for pain and thromboprophylaxis, not fracture healing.",
+   "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for the shortest time needed.",
+   "Add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe for the patient; if severe pain remains uncontrolled, seek clinician review for a short course of a weak opioid rather than escalating NSAID dose.",
+   "Assess venous thromboembolism and bleeding risk in every patient with lower-limb immobilisation preventing normal weight-bearing: if VTE risk outweighs bleeding risk, consider enoxaparin 40 mg subcutaneously once daily during immobilisation, with dose adjusted for body weight and renal function per local protocol; review continuing need and consider stopping if immobilisation continues beyond 42 days. Fondaparinux is an alternative on specialist/local advice."
+  ],
+  "safety": "Paracetamol: reduce dose in low body weight, liver disease or chronic alcohol use. NSAIDs: caution/avoid with peptic ulcer, renal impairment, heart failure, anticoagulants and in pregnancy. Enoxaparin: bleeding risk, avoid with active bleeding or heparin-induced thrombocytopenia, and time doses around surgery/neuraxial anaesthesia per local protocol.",
+  "source": "NICE NG89 Venous thromboembolism in over 16s (lower-limb immobilisation) and BNF paracetamol/ibuprofen/enoxaparin dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anxiety after a bite",
+  "exclude": "No anxiolytic drug treatment for anxiety after a bite: calm reassurance, immobilisation and observation for envenomation are the treatment, and sedatives can mask evolving signs. This does not exclude bite-specific care — wound care, tetanus status, rabies risk assessment/prophylaxis and antibiotics or antivenom where indicated must be assessed separately."
+ },
+ {
+  "name": "Anxiety or panic",
+  "title": "Anxiety or panic with sweating — no routine benzodiazepine; SSRI plus CBT for recurrent disorder",
+  "lines": [
+   "Scope: anxiety or panic attacks with sweating in adults, after excluding medical mimics such as hypoglycaemia, thyrotoxicosis, arrhythmia, phaeochromocytoma and substance withdrawal. A single panic attack needs explanation, slow-breathing techniques and safety-netting, not routine sedatives.",
+   "For recurrent panic disorder or generalised anxiety disorder where drug treatment is chosen, alongside psychological therapy such as CBT: sertraline 25 mg orally once daily for the first week in panic disorder (50 mg once daily is the usual starting dose in generalised anxiety), then increase by 25-50 mg at intervals of at least a week according to response and tolerability, maximum 200 mg once daily.",
+   "Review effectiveness and side effects every 2-4 weeks in the first 3 months; benefit usually takes several weeks. If effective, continue for at least 6-12 months after good response, then taper slowly rather than stopping abruptly.",
+   "Alternatives: another SSRI or an SNRI such as venlafaxine if sertraline is ineffective or not tolerated, and pregabalin only where SSRIs/SNRIs cannot be used, per guideline pathway. Benzodiazepines are not for routine or long-term treatment, at most a very short crisis measure on specialist advice."
+  ],
+  "safety": "SSRIs can initially worsen anxiety, and cause nausea, sweating, sexual dysfunction, hyponatraemia and increased bleeding risk with NSAIDs/anticoagulants; avoid combinations that risk serotonin syndrome and watch for suicidal thoughts early in treatment, especially in young adults. Abrupt withdrawal causes discontinuation symptoms.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder in adults and BNF/product sertraline dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Assay / biological variation",
+  "exclude": "No drug treatment: a borderline or fluctuating PSA from assay/biological variation needs repeat testing under standard conditions and urology pathways if persistently raised, not medication."
+ },
+ {
+  "name": "Asthma / cough-variant",
+  "title": "Cough-variant asthma — inhaled corticosteroid-containing reliever therapy",
+  "lines": [
+   "Scope: cough-variant asthma in adults, where chronic cough is the dominant symptom and objective asthma testing supports the diagnosis; exclude reflux, upper-airway cough syndrome, ACE-inhibitor cough, smoking-related disease and infection, and address triggers and inhaler technique.",
+   "Mild, infrequent symptoms: budesonide/formoterol 200/6 micrograms dry-powder inhaler, 1 inhalation as needed for symptoms (anti-inflammatory reliever therapy), maximum 6 inhalations on a single occasion and usually no more than 8 inhalations in a day; needing more, or regular daily use, should prompt medical review. Do not use a short-acting beta-agonist alone without inhaled corticosteroid.",
+   "If cough is frequent, nocturnal or exacerbations occur: maintenance-and-reliever therapy with budesonide/formoterol 200/6 micrograms, 1 inhalation twice daily plus 1 inhalation as needed for symptoms, within the same daily maximum, reviewing response after 8-12 weeks.",
+   "Alternatives: a daily inhaled corticosteroid with a separate reliever where ICS/formoterol is unsuitable, step-up or add-on therapy and specialist referral if control remains poor despite adherence and correct technique. Oral corticosteroids are for exacerbations, not chronic cough suppression."
+  ],
+  "safety": "Inhaled corticosteroids: oral candidiasis and hoarseness — rinse mouth after maintenance doses. Formoterol can cause tremor, palpitations and hypokalaemia at high doses. Increasing reliever need, night waking or poor response signals worsening asthma needing urgent assessment.",
+  "source": "NICE/BTS/SIGN NG245 Asthma: diagnosis, monitoring and chronic asthma management and budesonide/formoterol product dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Asthma or COPD",
+  "title": "Asthma or COPD disturbing sleep — optimise inhaled therapy, avoid sedative hypnotics",
+  "lines": [
+   "Scope: nocturnal symptoms from asthma or COPD in adults; first distinguish the two (and overlap), because night waking in asthma means poor control needing step-up, while COPD needs long-acting bronchodilation. Check adherence, inhaler technique, triggers, smoking, reflux and sleep apnoea, and do not mask breathlessness with sedative hypnotics.",
+   "Asthma with regular nocturnal waking: maintenance-and-reliever therapy with budesonide/formoterol 200/6 micrograms dry-powder inhaler, 1 inhalation twice daily plus 1 inhalation as needed, usually maximum 8 inhalations in a day, with review after 8-12 weeks and step-up/specialist referral if control remains poor.",
+   "COPD with day-to-day breathlessness despite as-needed short-acting bronchodilator and no asthmatic/steroid-responsive features: a long-acting beta-agonist plus long-acting muscarinic antagonist, e.g. umeclidinium/vilanterol 55/22 micrograms, 1 inhalation once daily, continued long term with periodic review.",
+   "Alternatives: in COPD with asthmatic features or repeated exacerbations, inhaled-corticosteroid-containing triple therapy per guideline; in asthma, alternative ICS/LABA regimens or add-on therapy via specialist. Treat exacerbations promptly and offer pulmonary rehabilitation, vaccinations and smoking cessation where relevant."
+  ],
+  "safety": "LABA/LAMA: tremor, palpitations, dry mouth, urinary retention and glaucoma precipitation; inhaled corticosteroids add pneumonia risk in COPD and oral candidiasis/hoarseness. Sedative hypnotics and opioids can depress ventilation and should be avoided unless specialist-directed. Increasing reliever use or night waking needs prompt review.",
+  "source": "NICE/BTS/SIGN NG245 Asthma and NICE NG115 COPD in over 16s, with BNF inhaler dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Asthma or wheeze (not upper airway)",
+  "title": "Acute asthma / lower-airway wheeze — bronchodilator, steroid, escalate early",
+  "lines": [
+   "Scope: acute wheeze from asthma/lower-airway obstruction in adults, excluding upper-airway causes such as anaphylaxis, angioedema and foreign body. Assess severity, give oxygen to maintain SpO2 94-98%, and arrange emergency care for severe or life-threatening features.",
+   "Salbutamol 5 mg by oxygen-driven nebuliser, repeated as needed according to response (or 4-10 puffs of 100 micrograms via spacer, one puff at a time, if a nebuliser is unavailable).",
+   "Prednisolone 40-50 mg orally once daily for at least 5 days in acute severe asthma or where peak flow is under 50% of best/predicted; hydrocortisone 100 mg intravenously every 6 hours is the alternative if oral therapy is not possible, switching to oral prednisolone as soon as it can be swallowed and retained.",
+   "Add ipratropium bromide 500 micrograms by nebuliser with salbutamol, repeated 4-6 hourly until improving, in acute severe or life-threatening asthma or poor initial response, and consider magnesium sulfate 1.2-2 g intravenously over 20 minutes in hospital for severe/life-threatening asthma not responding to initial therapy. Ensure ongoing inhaled corticosteroid-containing therapy and an action plan after the attack."
+  ],
+  "safety": "Salbutamol: tremor, tachycardia, hypokalaemia and lactic acidosis at high doses. Corticosteroids: hyperglycaemia, hypertension, mood/sleep disturbance and infection risk, usually limited with short courses. A silent chest, exhaustion, confusion or falling oxygen saturation means life-threatening asthma — escalate immediately.",
+  "source": "BTS/SIGN asthma guideline acute asthma management (within NICE NG245 pathway) and BNF dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Autonomic warning symptoms of hypoglycaemia",
+  "title": "Autonomic warning symptoms of hypoglycaemia — fast-acting carbohydrate, then review prevention",
+  "lines": [
+   "Scope: autonomic warning symptoms of hypoglycaemia (sweating, tremor, palpitations, hunger, anxiety) in an adult who is conscious and able to swallow; confirm with capillary glucose where possible and treat without delay if below 4 mmol/litre or symptoms are convincing.",
+   "Give 15-20 g fast-acting carbohydrate orally, e.g. glucose tablets/gel to that amount or 150-200 ml fruit juice; recheck glucose after 10-15 minutes and repeat up to three times if still below 4 mmol/litre.",
+   "Once glucose is at least 4 mmol/litre and symptoms settle, give longer-acting carbohydrate (e.g. a slice of bread, two biscuits or 200-300 ml milk) unless a meal is due, then review the cause: insulin/sulfonylurea dose, missed meals, exercise, alcohol, renal function and driving safety.",
+   "Alternatives/escalation: if unable to swallow, confused or unconscious, give glucose 10% 200 ml intravenously over about 15 minutes if IV access is available, or glucagon 1 mg intramuscularly if it is not, and seek emergency help. Prescribe glucagon and glucose treatment for people at risk of severe hypoglycaemia and consider diabetes specialist review, structured education or glucose monitoring technology for recurrent episodes or impaired awareness."
+  ],
+  "safety": "Do not give oral carbohydrate if swallowing is unsafe. Glucagon may fail where glycogen stores are depleted (prolonged fasting, heavy alcohol use, severe liver disease) and is less reliable in sulfonylurea-induced hypoglycaemia, which can recur for many hours and needs observation and often IV glucose infusion. Advise on driving rules after hypoglycaemia.",
+  "source": "Joint British Diabetes Societies hospital hypoglycaemia guidance and BNF hypoglycaemia treatment, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Basal cell carcinoma",
+  "title": "Basal cell carcinoma — surgery is definitive; topical therapy only for selected superficial lesions",
+  "lines": [
+   "Scope: basal cell carcinoma in adults, confirmed and risk-stratified by dermatology/skin-cancer services; surgical excision (or Mohs surgery for high-risk sites) is the definitive treatment for most lesions, with radiotherapy or other procedures as alternatives where surgery is unsuitable.",
+   "Topical therapy is only for selected low-risk superficial basal cell carcinoma where surgery is less appropriate and follow-up is assured, specialist-initiated: imiquimod 5% cream applied thinly to the lesion and about 1 cm of surrounding skin once daily at bedtime, 5 days per week for 6 weeks, washing off after about 8 hours.",
+   "Alternative topical option in the same selected group: fluorouracil 5% cream applied thinly twice daily for 4 weeks, with specialist review of response and possible extension or change of treatment if the lesion persists.",
+   "Alternatives/escalation: curettage, cryotherapy or photodynamic therapy for selected low-risk lesions; locally advanced or metastatic disease needs specialist systemic therapy such as a hedgehog-pathway inhibitor or immunotherapy. Any non-healing, enlarging or recurrent lesion after topical therapy needs re-biopsy and surgical referral."
+  ],
+  "safety": "Imiquimod and fluorouracil cause marked local inflammation, erosion, crusting and pain, and can scar or change pigmentation; avoid in pregnancy and keep away from eyes and mucous membranes. Fluorouracil needs caution in dihydropyrimidine dehydrogenase deficiency. Topical treatment has lower cure rates than surgery and must not be used for nodular, infiltrative or high-risk basal cell carcinoma.",
+  "source": "British Association of Dermatologists basal cell carcinoma guideline principles and imiquimod/fluorouracil product dosing, summarised — checked 2026-12-11",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Benign liver lesion (cyst, haemangioma, FNH)",
+  "exclude": "No drug treatment: typical simple cyst, haemangioma and focal nodular hyperplasia need reassurance and usually no follow-up, with specialist referral only if atypical, growing or symptomatic."
+ }
+]
