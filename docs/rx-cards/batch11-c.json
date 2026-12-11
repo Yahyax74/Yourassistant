@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Skull base or temporal bone cancer",
+    "exclude": "Compound specialist oncology label spanning different histologies and sites; systemic therapy, radiotherapy and surgery are histology/stage-specific and cannot be safely reduced to a generic Rx card. Urgent skull-base/head-and-neck MDT referral; analgesia only per general pain ladder."
+  },
+  {
+    "name": "Sinonasal tumour, angiofibroma",
+    "exclude": "Compound label: sinonasal tumours include malignant histologies, while juvenile angiofibroma is a benign vascular tumour whose mainstay is specialist resection usually after preoperative embolisation, with radiotherapy only in selected advanced/incompletely resectable cases and no effective chemotherapy/hormone therapy. No generic drug regimen is safe; urgent ENT/skull-base referral and avoid biopsy of suspected angiofibroma outside specialist care because of bleeding risk."
+  },
+  {
+    "name": "Simple trip",
+    "exclude": "Mechanism of fall, not a diagnosis or drug indication. Prescribing depends entirely on resulting injury (fracture, head injury, soft-tissue injury) and on why the patient tripped; a generic Rx card would be misleading."
+  },
+  {
+    "name": "Significant blood loss / anaemia",
+    "title": "Significant blood loss / anaemia — safety-scoped resuscitation (adult)",
+    "lines": [
+      "Scope: this card covers acute significant blood loss only; chronic anaemia requires cause-specific treatment (iron, B12/folate, transfusion thresholds) and is not covered here.",
+      "Activate major-haemorrhage protocol, control bleeding, large-bore IV access, group-and-save/crossmatch; give red cells and other blood components per local major-haemorrhage protocol and clinical response — do not delay for a haemoglobin result in unstable bleeding.",
+      "If traumatic bleeding or at risk of significant traumatic haemorrhage and within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes, then 1 g IV infusion over 8 hours.",
+      "Alternative/adjunct: balanced blood-component resuscitation and surgical/interventional source control; crystalloid only as a bridge in small reassessed boluses per local protocol, avoiding dilution and hypothermia.",
+      "Paracetamol 1 g PO/IV four times daily (max 4 g/day; reduce if <50 kg or hepatic risk) for pain once resuscitation is underway."
+    ],
+    "safety": "Do NOT give tranexamic acid >3 hours after traumatic injury (possible harm) and do not extrapolate the trauma dose to chronic anaemia or all non-traumatic bleeding without senior/haematology advice. Check allergy, thrombotic history and renal function; monitor calcium, temperature, coagulation and perfusion during transfusion.",
+    "source": "European guideline on major bleeding/coagulopathy following trauma (TXA 1 g over 10 min + 1 g over 8 h within 3 h); BNF tranexamic acid/paracetamol principles; local major-haemorrhage protocol for components.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sickle cell or malaria",
+    "title": "Sickle cell or malaria — do not treat as one diagnosis (adult)",
+    "lines": [
+      "Scope: two unrelated conditions. Confirm which is present (malaria test urgently if febrile/travel risk; sickle status/history) — antimalarials do not treat sickle crisis and sickle analgesia does not treat malaria.",
+      "Uncomplicated falciparum malaria, adult >35 kg (only if this is the confirmed diagnosis and local policy agrees): artemether-lumefantrine 20 mg/120 mg tablets, 4 tablets PO at 0, 8, 24, 36, 48 and 60 hours (6 doses over 3 days), with fatty food/milk.",
+      "Alternatives for malaria are species-, severity-, pregnancy- and resistance-dependent (other artemisinin combinations; IV artesunate for severe malaria under specialist/infectious-diseases protocol) — seek specialist advice rather than substituting from this card.",
+      "Sickle vaso-occlusive pain (only if this is the confirmed diagnosis): paracetamol 1 g PO four times daily (max 4 g/day, reduce if <50 kg/hepatic risk); add immediate-release morphine 5-10 mg PO every 4 hours as required for severe pain, titrated and reviewed, if not contraindicated.",
+      "Supportive: fluids if unable to drink/dehydrated, oxygen only if hypoxaemic, and urgent haematology/infectious-diseases input for chest pain, dyspnoea, neurology, fever or severe anaemia."
+    ],
+    "safety": "Severe malaria, acute chest syndrome, stroke, sepsis or severe anaemia are emergencies. Check QT-prolonging drugs, pregnancy, G6PD status before primaquine-type drugs (not dosed here), opioid sedation/respiratory depression, and allergy. Do not delay malaria testing/treatment while assuming sickle crisis.",
+    "source": "WHO malaria guidelines (artemisinin-based combination for 3 days; artemether-lumefantrine weight-band dosing); BNF/NHS acute-pain dosing for paracetamol and oral morphine.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Shoulder dislocation, back",
+    "title": "Shoulder dislocation, back — analgesia for reduction (adult)",
+    "lines": [
+      "Scope: analgesia/sedation support for a dislocated shoulder requiring reduction; 'back' is not interpreted here as a separate back-pain diagnosis. Document neurovascular status before and after reduction and obtain imaging per local pathway.",
+      "Paracetamol 1 g PO/IV four times daily (max 4 g/day; reduce if <50 kg or hepatic risk).",
+      "Severe pain: morphine 1-2 mg IV boluses titrated every few minutes to effect with monitoring, lower/slower in older, frail or renally impaired patients; or immediate-release morphine 5-10 mg PO every 4 hours as required after reduction.",
+      "Alternative: Entonox (50% nitrous oxide/oxygen) inhaled during brief manipulation where available and not contraindicated, and/or regional block by a trained clinician.",
+      "Procedural sedation only with trained staff, monitoring, fasting assessment and airway rescue capability per RCEM/local protocol — agent and dose are not specified on this card."
+    ],
+    "safety": "Posterior dislocation, fracture-dislocation, neurovascular deficit or failed closed reduction needs urgent orthopaedic input. Opioids/sedation: monitor sedation, respiratory rate and SpO2; avoid NSAIDs in frail/older patients or renal/GI/cardiac risk unless senior decision.",
+    "source": "NICE NG38 fractures (analgesia principles); RCEM procedural sedation guidance; NHS/BNF acute-pain dosing for paracetamol and morphine titration.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Shotgun wound",
+    "title": "Shotgun wound — trauma resuscitation adjuncts (adult)",
+    "lines": [
+      "Scope: drug adjuncts only; definitive care is trauma-team assessment, haemorrhage control, imaging and surgical exploration/debridement as indicated.",
+      "If bleeding or at risk of significant traumatic haemorrhage and within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes, then 1 g IV infusion over 8 hours.",
+      "Activate major-haemorrhage protocol for significant blood loss; blood components per local protocol.",
+      "Tetanus: assess immunisation and wound risk. If tetanus immunoglobulin is indicated for a tetanus-prone wound: 250 IU IM once, or 500 IU IM once if >24 hours since injury, heavy contamination or burns; give tetanus-containing vaccine at a different site if course incomplete/unknown, and arrange completion.",
+      "Paracetamol 1 g PO/IV four times daily (max 4 g/day; reduce if <50 kg/hepatic risk); morphine 1-2 mg IV titrated to effect for severe pain with monitoring.",
+      "Antibiotics: only per local penetrating-trauma/surgical protocol and contamination/organ injury — no single generic regimen/dose is stated here."
+    ],
+    "safety": "Do not give tranexamic acid >3 hours after injury. Retained pellets/wadding, vascular, thoracic, abdominal or ocular injury change management; do not probe or attempt pellet removal outside surgical care. Check allergy before immunoglobulin/vaccine/antibiotics; opioid caution in shock/head injury.",
+    "source": "European major-bleeding trauma guideline (TXA timing/dose); UK Green Book/NHS tetanus-prone wound guidance (immunoglobulin 250-500 IU IM); BNF/NHS acute-pain dosing.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Short-term cause (illness, drugs)",
+    "exclude": "Non-specific descriptor (apparently a short-term cause of a symptom such as insomnia), not a diagnosis. Treatment is to identify and treat the underlying illness or review/stop the culprit drug; no generic sedative or other Rx is safe without knowing the cause, symptom and patient factors."
+  },
+  {
+    "name": "Short-lived (new place or schedule)",
+    "exclude": "Non-specific descriptor of transient sleep disturbance from environment/schedule change, not a standalone drug indication. First-line care is sleep hygiene, light exposure and schedule adaptation; hypnotics are not routinely indicated and a generic Rx card would encourage inappropriate prescribing."
+  },
+  {
+    "name": "Shock or other injuries",
+    "title": "Shock or other injuries — haemorrhagic-shock safety card (adult)",
+    "lines": [
+      "Scope: shock in injured patients, presumed haemorrhagic until proven otherwise; this card does not cover septic, cardiogenic, anaphylactic or neurogenic shock drug regimens.",
+      "Control external bleeding (pressure, packing, tourniquet where indicated), activate trauma/major-haemorrhage protocol, large-bore IV/IO access, blood components per local protocol, keep warm.",
+      "If within 3 hours of injury and bleeding/at risk of significant haemorrhage: tranexamic acid 1 g IV over 10 minutes, then 1 g IV infusion over 8 hours.",
+      "Oxygen titrated to SpO2 94-98% (88-92% if at risk of hypercapnic respiratory failure); reassess airway, breathing, circulation, disability and exposure repeatedly.",
+      "Analgesia cautiously: paracetamol 1 g IV/PO four times daily max 4 g/day (reduce if <50 kg/hepatic risk) once feasible; small titrated IV morphine 1-2 mg boluses only with monitoring and senior awareness in shock."
+    ],
+    "safety": "Vasopressors are not a substitute for blood and source control in haemorrhagic shock. Do not give tranexamic acid >3 hours after injury. Avoid large-volume crystalloid dilution, hypothermia and delayed surgical/interventional haemorrhage control; head injury changes blood-pressure targets — seek trauma/critical-care advice.",
+    "source": "European major-bleeding trauma guideline; BTS/NICE oxygen-target principles; BNF/NHS acute-pain dosing.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Shock or heart attack",
+    "title": "Shock or heart attack — cardiogenic-shock safety card (adult)",
+    "lines": [
+      "Scope: shock with suspected myocardial infarction/cardiogenic shock only; uncomplicated MI antiplatelet/anticoagulant/reperfusion prescribing follows the local ACS pathway and cardiology advice and is not replaced by this card.",
+      "Urgent cardiology/critical-care and immediate reperfusion pathway; continuous ECG, blood-pressure and SpO2 monitoring, IV access, 12-lead ECG.",
+      "Oxygen only if SpO2 <90% or respiratory distress/shock, titrated to avoid hyperoxia (local ACS target commonly 94-98%, 88-92% if hypercapnia risk).",
+      "Noradrenaline (norepinephrine) IV infusion as first-line vasopressor in cardiogenic shock, titrated by critical care to mean arterial pressure around >=65 mmHg and organ perfusion — concentration/rate per local critical-care protocol, preferably arterial line and central access.",
+      "Alternative/additional inotrope such as dobutamine only by cardiology/critical care for persistent low-output hypoperfusion despite adequate pressure; dose per local protocol.",
+      "Fluid only in small reassessed boluses if fluid-responsive and no pulmonary oedema."
+    ],
+    "safety": "Avoid routine oxygen if normoxic, and avoid beta-blockers, nitrates and other vasodilators in shock/hypotension unless cardiology directs. Vasopressors/inotropes increase arrhythmia and myocardial oxygen demand; treat the cause (reperfusion, arrhythmia, mechanical complication) urgently.",
+    "source": "ESC acute coronary syndromes / heart-failure guidance principles (noradrenaline preferred vasopressor, oxygen only if hypoxaemic, urgent reperfusion in cardiogenic shock); local critical-care infusion protocols for rates.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Shock / respiratory failure",
+    "title": "Shock / respiratory failure — oxygen and vasopressor safety card (adult)",
+    "lines": [
+      "Scope: undifferentiated shock with respiratory failure; cause-specific therapy (sepsis antibiotics, haemorrhage control/blood, reperfusion, bronchodilators, antidotes) must be added once the cause is identified.",
+      "Oxygen titrated to SpO2 94-98% for most adults; 88-92% if at risk of hypercapnic respiratory failure, with arterial/venous blood gas and senior/critical-care review.",
+      "Escalate early: high-flow nasal oxygen, CPAP/NIV or intubation/ventilation by trained teams if hypoxaemia, work of breathing, acidosis or consciousness does not improve — do not delay for drug therapy.",
+      "Noradrenaline (norepinephrine) IV infusion first-line if shock persists after cause-appropriate fluid/blood resuscitation, titrated by critical care to mean arterial pressure around >=65 mmHg and perfusion; concentration/rate per local protocol with arterial monitoring.",
+      "If septic shock is suspected: blood cultures/lactate and broad-spectrum IV antibiotics within 1 hour per local antimicrobial policy (regimen/dose by source, allergy and resistance — not stated generically here), plus 500 mL crystalloid boluses with reassessment if fluid-responsive."
+    ],
+    "safety": "Positive-pressure ventilation and sedation can precipitate cardiovascular collapse in shock — critical-care/anaesthetic presence required. Avoid hyperoxia and unmonitored fluid loading in cardiogenic shock/pulmonary oedema; reassess lactate, urine output, mentation and perfusion, not blood pressure alone.",
+    "source": "NICE NG51 sepsis (early antibiotics, 500 mL crystalloid bolus with reassessment); BTS oxygen targets; Surviving Sepsis/ESC principles (noradrenaline first-line, MAP ~65 mmHg).",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Shift work or jet lag",
+    "title": "Shift work or jet lag — circadian sleep disturbance (adult)",
+    "lines": [
+      "Scope: short-term circadian misalignment; first-line measures are timed light exposure/avoidance, dark quiet daytime sleep for shift workers, regular anchor sleep, caffeine timing and avoiding alcohol as a sleep aid.",
+      "Jet lag, if drug treatment is chosen: melatonin 1-3 mg PO at destination bedtime for 3-5 nights, starting on arrival day (immediate-release where available).",
+      "Shift work, if drug treatment is chosen after occupational/sleep review: melatonin 1-3 mg PO about 30 minutes before planned daytime sleep on work-rotation days only; evidence is mixed and benefit is modest.",
+      "Alternative: no routine hypnotic/benzodiazepine for jet lag or shift-work sleep disturbance; refer to sleep/occupational health if persistent, unsafe sleepiness, mood disorder or sleep apnoea is suspected."
+    ],
+    "safety": "Melatonin licensing/availability and product quality vary by country; check local formulary. May cause sleepiness, headache, vivid dreams and next-day grogginess — do not drive or do safety-critical work if impaired. Caution in pregnancy/breastfeeding, hepatic impairment and with interacting sedatives/anticoagulants; seek advice for adolescents (not covered here).",
+    "source": "Cochrane melatonin for jet lag (0.5-5 mg range, bedtime use over several nights) summarised in specialty sleep references; AASM circadian guidance principles. Dose narrowed to 1-3 mg on this card.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sharp object ingestion",
+    "title": "Sharp object ingestion — no drug to move the object (adult)",
+    "lines": [
+      "Scope: swallowed sharp/pointed foreign body; management is risk assessment, imaging and endoscopy/surgery timing, not medication to push or dissolve the object.",
+      "Keep nil by mouth until assessed if oesophageal location, obstruction, drooling, chest/neck pain, vomiting blood or perforation is possible; urgent ENT/gastroenterology/surgical referral.",
+      "Emergent therapeutic upper endoscopy preferably within 2 hours and at latest within 6 hours for sharp-pointed objects in the oesophagus or complete oesophageal obstruction; other locations/timing per specialist assessment and imaging.",
+      "Paracetamol 1 g PO/IV four times daily (max 4 g/day; reduce if <50 kg/hepatic risk) for pain if route is safe; IV route if nil by mouth.",
+      "Alternative: no barium swallow, no induced vomiting, no laxative/prokinetic or food bolus to force passage. Antibiotics only if perforation/infection is suspected, per local surgical protocol."
+    ],
+    "safety": "Chest pain, dyspnoea, fever, surgical emphysema, haematemesis, severe abdominal pain or peritonism suggests perforation — urgent CT and surgical review. Batteries/magnets, drug packets and intentional ingestion follow different urgent pathways; assess self-harm risk where relevant.",
+    "source": "ESGE guideline on removal of foreign bodies in the upper GI tract in adults (emergent endoscopy timing for sharp oesophageal objects; avoid barium); BNF paracetamol dosing.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sexual assault or PTSD",
+    "title": "Sexual assault or PTSD — split-scope card (adult)",
+    "lines": [
+      "Scope: two different situations. Part A is immediate post-assault medical prophylaxis; Part B is established PTSD drug treatment. Do not use PTSD antidepressants as post-assault prophylaxis, and do not use prophylaxis drugs to treat PTSD.",
+      "PART A — urgent sexual-assault referral centre/sexual-health and safeguarding/forensic pathway; treat injuries, offer STI testing and prophylaxis per local sexual-health protocol (regimen not stated generically here), hepatitis B vaccination assessment, and follow-up testing.",
+      "PART A — HIV PEP only if risk assessment indicates it: start as soon as possible, preferably within 24 hours and not beyond 72 hours. UK first-line regimen: tenofovir disoproxil 245 mg/emtricitabine 200 mg PO once daily plus raltegravir 1200 mg PO once daily, for 28 days.",
+      "PART A — emergency contraception if indicated: ulipristal acetate 30 mg PO single dose within 120 hours, OR levonorgestrel 1.5 mg PO single dose (best within 72 hours); copper intrauterine device within 5 days is the most effective option where acceptable/available.",
+      "PART B — established PTSD: trauma-focused psychological therapy is first-line. If the adult prefers drug treatment, consider sertraline initially 25 mg PO daily for 1 week, then 50 mg PO daily, increasing by 50 mg at intervals of at least 1 week if partial response/tolerated, max 200 mg/day; review regularly and continue at least 6 months if effective.",
+      "PART B — alternative: venlafaxine modified-release initially 75 mg PO once daily, increased if needed at intervals of at least 2 weeks to max 225 mg/day (off-label for PTSD in the UK); specialist initiation/review for antipsychotic augmentation only."
+    ],
+    "safety": "Do not offer benzodiazepines or other drugs to prevent PTSD. PEP: baseline HIV/hepatitis/STI tests, renal/liver monitoring, pregnancy and drug-interaction checks (including contraception and enzyme inducers); emergency contraception efficacy falls with time, higher BMI/weight and enzyme inducers — sexual-health advice. Antidepressants: suicide-risk, hyponatraemia, bleeding, serotonin-syndrome, discontinuation and blood-pressure (venlafaxine) cautions; do not stop abruptly.",
+    "source": "BASHH UK HIV PEP guideline 2021 (regimen, 28 days, within 72 h); FSRH emergency contraception guidance (ulipristal 30 mg, levonorgestrel 1.5 mg, copper IUD); NICE NG116 PTSD and NI Formulary dosing for sertraline/venlafaxine.",
+    "audience": [
+      "adult"
+    ]
+  }
+]

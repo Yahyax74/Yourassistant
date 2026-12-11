@@ -1,0 +1,225 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Treat as an acute medical emergency: follow the patient's individual care plan if available, assess pain, give analgesia within 30 minutes, and screen for acute chest syndrome, stroke, sepsis, splenic sequestration and other complications.",
+   "Paracetamol 1 g PO every 6 hours regularly (maximum 4 g/day; reduce if <50 kg, frail or hepatic risk), plus ibuprofen 400 mg PO three times daily with food for the shortest effective period unless contraindicated (renal impairment, GI bleeding risk, NSAID-sensitive asthma, pregnancy — avoid in the third trimester).",
+   "Severe pain, or moderate pain despite analgesia already taken: morphine immediate-release 10 mg PO every 4 hours as required, titrated to effect and prior opioid exposure; if pain is severe or oral route unsuitable, morphine 2.5–5 mg IV titrated with reassessment at 30 minutes, then patient-controlled analgesia if repeated boluses are needed within 2 hours. Alternative strong opioid per individual plan/local protocol (e.g. oxycodone) — never pethidine.",
+   "With any opioid: senna 15 mg PO at night regularly (adjust to bowel habit) and cyclizine 50 mg PO/IV every 8 hours as required for nausea (maximum 150 mg/day).",
+   "Encourage oral fluids if not contraindicated; give oxygen only if hypoxaemic, and incentive spirometry if there is chest, rib or back pain. Step analgesia down to oral weak opioid/paracetamol/NSAID as the episode resolves."
+  ],
+  "name": "Sickle cell pain crisis",
+  "safety": "Do not undertreat or stigmatise: dose to reported pain and prior effective regimen. Monitor sedation, respiratory rate, oxygen saturation and pain score after strong opioids; have naloxone available. NSAIDs can precipitate renal injury in sickle cell disease — check creatinine, hydration and interacting drugs. Fever, chest pain, breathlessness, hypoxia, neurology, priapism >4 hours or a falling haemoglobin needs urgent haematology assessment, not analgesia alone.",
+  "source": "NICE CG143 Sickle cell disease: managing acute painful episodes in hospital; BNF paracetamol, ibuprofen, morphine, senna and cyclizine monographs (summarised, not copied)",
+  "title": "Sickle cell pain crisis — rapid individualised analgesia (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: acute chest syndrome (fever and/or respiratory symptoms with a new pulmonary infiltrate) in an adult with sickle cell disease — a haematology and critical-care emergency; do not wait for deterioration before discussing transfusion.",
+   "Oxygen to keep SpO2 above 95% (or at the patient's known baseline if higher), incentive spirometry (10 deep breaths every 1–2 hours while awake), chest physiotherapy, careful IV fluids with strict fluid-balance monitoring, and analgesia as for a pain crisis without over-sedation.",
+   "Empirical antibiotics with atypical cover even if cultures are negative, after blood/sputum cultures: co-amoxiclav 1.2 g IV every 8 hours plus clarithromycin 500 mg PO/IV every 12 hours for 5–7 days, reviewed against cultures and local policy. Alternative: ceftriaxone 2 g IV once daily plus clarithromycin 500 mg every 12 hours; in penicillin allergy use the local/microbiology-advised regimen. Add an antiviral if influenza is suspected.",
+   "Salbutamol 5 mg nebulised as required only if wheeze/bronchospasm or known asthma. Consider enoxaparin 40 mg SC once daily for VTE prophylaxis if immobile and bleeding risk allows (adjust for weight/renal function).",
+   "Transfusion is haematology-led and often lifesaving: early simple (top-up) transfusion in the hypoxic patient, aiming for a maximum haemoglobin of about 100–110 g/L and not higher; exchange transfusion if severe features, a high starting haemoglobin, or progression despite simple transfusion. Use sickle-negative, Rh- and Kell-matched blood."
+  ],
+  "name": "Sickle cell chest crisis",
+  "safety": "Check allergy, renal/hepatic function and QT-prolonging interactions before clarithromycin. Over-transfusion raises viscosity and stroke risk — never exceed the haematology-set haemoglobin target. Fluid overload can worsen hypoxia; reassess frequently and involve HDU/ICU early for rising oxygen requirement, respiratory rate or falling platelets/haemoglobin. After recovery, haematology should address hydroxycarbamide, penicillin prophylaxis and pneumococcal vaccination to prevent recurrence.",
+  "source": "British Society for Haematology guideline on management of acute chest syndrome in sickle cell disease (Howard et al., Br J Haematol 2015); Scottish Paediatric & Adult Haemoglobinopathy Network acute chest syndrome guideline; NICE CG143 (summarised, not copied)",
+  "title": "Sickle cell acute chest syndrome — oxygen, antibiotics, early transfusion decision (adult)"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Admit immediately under obstetrics/anaesthetics: severe hypertension (≥160/110 mmHg) needs treatment within 30–60 minutes, BP rechecked every 15–30 minutes until <160/110 mmHg, continuous fetal monitoring where appropriate, and a delivery plan — delivery is the definitive treatment.",
+   "First choice if no asthma/bradycardia/heart block: labetalol 200 mg PO stat, repeated after 30–60 minutes if BP remains ≥160/110 mmHg; or labetalol 50 mg IV slowly over about 2 minutes, repeated per local protocol (usual cumulative IV maximum 200–300 mg) with senior supervision.",
+   "Alternatives: nifedipine immediate-release 10 mg PO (swallowed, never sublingual), repeated once after 30 minutes if needed; or hydralazine 5 mg IV slowly, repeated after 20 minutes if needed, considering up to 500 mL crystalloid before/with the first antenatal dose. Continue maintenance antihypertensive therapy after initial control, titrated to about 135/85 mmHg without a precipitous fall.",
+   "Seizure prophylaxis when indicated (severe hypertension/severe pre-eclampsia with severe features, or birth planned within 24 hours): magnesium sulfate 4 g IV loading dose over 5–15 minutes, then 1 g/hour IV infusion, usually continued for 24 hours after birth or after the last seizure. Recurrent seizure on the infusion: further 2 g IV bolus with immediate senior/anaesthetic help.",
+   "Restrict maintenance fluids to about 80 mL/hour unless there are other ongoing losses (e.g. haemorrhage); do not preload before epidural and do not use volume expansion unless hydralazine is the antenatal agent."
+  ],
+  "name": "Severe pre-eclampsia",
+  "safety": "Avoid labetalol in asthma, bradycardia, heart block and decompensated heart failure. Magnesium toxicity: monitor reflexes, respiratory rate and urine output hourly, reduce/stop the infusion in renal impairment or absent reflexes, and keep calcium gluconate 10 mL of 10% IV available as antidote. Watch for pulmonary oedema, HELLP, abruption and fetal compromise; avoid ACE inhibitors/ARBs antenatally. Postpartum severe hypertension needs the same urgent treatment.",
+  "source": "NICE NG133 Hypertension in pregnancy: diagnosis and management; WHO pregnancy/childbirth essential practice guidance on severe pre-eclampsia dosing (summarised, not copied)",
+  "title": "Severe pre-eclampsia — urgent BP control, magnesium, delivery planning"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: fasting triglycerides roughly >10 mmol/L (>~900 mg/dL), where the immediate aim is preventing pancreatitis. Same-day assessment for abdominal pain/pancreatitis, and treat secondary causes: uncontrolled diabetes, hypothyroidism, nephrotic syndrome, alcohol, and culprit drugs (e.g. oestrogens, retinoids, some antiretrovirals/antipsychotics). Very-low-fat diet, no alcohol and no added sugars until triglycerides fall.",
+   "First line: fenofibrate 200 mg PO once daily with food (micronised capsule; a 160 mg tablet is the equivalent formulation in some products — prescribe by the specific product), increased to 267 mg once daily only if required and not combined at that maximum dose with a statin. Recheck fasting lipids in 4–8 weeks and continue long term while triglycerides remain severely raised.",
+   "Alternatives/adjuncts, lipid-specialist guided: prescription omega-3 fatty acids 2–4 g PO daily; add a statin for cardiovascular risk once triglycerides are below about 5.6 mmol/L (500 mg/dL) rather than relying on a statin alone at very high triglycerides.",
+   "If pancreatitis, diabetic ketoacidosis or triglycerides remain extremely high with symptoms: admit for IV insulin infusion 0.1–0.3 units/kg/hour with hourly glucose, potassium/phosphate monitoring and dextrose added as glucose falls, continued under specialist supervision until triglycerides are below about 5.6 mmol/L and pancreatitis is settling; plasmapheresis only in selected severe/refractory cases in a specialist centre."
+  ],
+  "name": "Severe hypertriglyceridaemia",
+  "safety": "Fenofibrate: reduce dose in renal impairment (avoid if eGFR <30 mL/min/1.73 m²), check creatinine and LFTs, and stop/seek advice for muscle pain with weakness or dark urine (myopathy risk rises with statins, renal disease and hypothyroidism), gallstone symptoms, or pancreatitis not due to hypertriglyceridaemia. It potentiates warfarin. Avoid in pregnancy and breastfeeding unless a specialist advises otherwise. Insulin infusion risks hypoglycaemia and hypokalaemia — it is an inpatient, monitored treatment only.",
+  "source": "Endocrine Society hypertriglyceridaemia guideline (Berglund et al., JCEM 2012); fenofibrate UK Summary of Product Characteristics via MHRA/eMC; AHA/ACC severe hypertriglyceridaemia statements (summarised, not copied)",
+  "title": "Severe hypertriglyceridaemia — fibrate first, insulin if pancreatitis (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card covers two different severe cutaneous adverse reactions that must not be treated as one condition — DRESS (delayed, usually 2–8 weeks after starting a drug, with fever, facial oedema, rash, lymphadenopathy, eosinophilia and organ involvement) and Stevens-Johnson syndrome/toxic epidermal necrolysis (mucosal erosions, blistering and skin detachment). Both are emergencies needing same-day dermatology, plus burns/ICU and ophthalmology for SJS/TEN.",
+   "For both: stop the suspected culprit drug (and cross-reactive agents) immediately and permanently, review every drug started in the preceding 8 weeks, document the allergy prominently, never rechallenge, and give meticulous supportive care — fluids/electrolytes, wound and mucosal care, eye lubrication and urgent ophthalmology review, nutrition, VTE prophylaxis assessment, and paracetamol 500 mg–1 g PO every 6 hours as required (maximum 4 g/day; cap at 3 g/day if hepatitis). Treat infection only when present/suspected, guided by cultures.",
+   "DRESS with moderate–severe disease or organ involvement, specialist-led: prednisolone 0.5–1 mg/kg PO once daily, tapered slowly over at least 8–12 weeks (longer in severe disease) because rapid tapering provokes relapse; fulminant myocarditis or hepatic failure may need IV methylprednisolone pulse therapy and second-line agents (ciclosporin, IVIG or anti–IL-5 therapy) in a specialist centre. Mild DRESS without organ involvement may be managed with potent topical corticosteroid and close monitoring alone.",
+   "SJS/TEN: no immunomodulator is routine or primary-care initiated. In a specialist centre, ciclosporin 3–5 mg/kg/day PO in divided doses for about 7–10 days is the best-supported option in observational data; systemic corticosteroids and IVIG remain controversial and should only be used on specialist advice, early and short-course if at all. Transfer to a burns/specialist unit improves outcomes and must not be delayed for drug therapy."
+  ],
+  "name": "Severe drug reaction (DRESS / Stevens-Johnson syndrome)",
+  "safety": "Missing the culprit drug, or restarting it, can be fatal; aromatic anticonvulsants cross-react with each other. Screen every organ in DRESS (liver, kidney, heart, lung, thyroid — including delayed autoimmune thyroid disease) and monitor for relapse during steroid taper and for viral reactivation. Corticosteroids/ciclosporin: hyperglycaemia, hypertension, infection, renal injury and drug interactions — specialist monitoring of glucose, BP, creatinine and electrolytes is mandatory. Mucosal pain, eye involvement, blistering or skin pain in any new drug rash means emergency assessment the same day.",
+  "source": "British Association of Dermatologists UK guidelines for SJS/TEN in adults; DRESS consensus and dermatology reviews (Cardones 2020; Delphi consensus on DRESS treatment); SJS/TEN immunomodulatory therapy reviews (summarised, not copied)",
+  "title": "Severe drug reaction — safety card: stop the culprit, separate DRESS from SJS/TEN"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Stop all serotonergic agents immediately (including tramadol, triptans, linezolid, methylene blue, St John's wort and recreational drugs), assess ABCDE and temperature, and contact the poisons service/clinical toxicology for anything beyond mild toxicity.",
+   "Benzodiazepine first line for agitation, clonus and hyperthermia: diazepam 10 mg PO in mild toxicity, or 10 mg IV in moderate/severe toxicity, repeated and titrated to effect (large cumulative doses may be required, with airway monitoring). Alternative: lorazepam 2–4 mg IV, repeated as needed.",
+   "Moderate/severe toxicity: active cooling, 1–2 litres IV 0.9% sodium chloride (cooled if available), continuous temperature and cardiac monitoring, and check CK, renal function, electrolytes, glucose, coagulation and ECG. Antipyretics do not work — hyperthermia is muscle-generated.",
+   "If not settling with benzodiazepines and supportive care: cyproheptadine 12 mg PO/NG stat, then 8 mg PO/NG every 6 hours (maximum 32 mg/day) — unlicensed for this indication, oral route only. Specialist alternative after fluid loading: chlorpromazine 25 mg IM once, accepting hypotension risk.",
+   "Severe toxicity (temperature ≥40 °C, hypertonicity, obtundation): ICU, rapid-sequence induction with ongoing non-depolarising paralysis and aggressive cooling; do not delay these for cyproheptadine."
+  ],
+  "name": "Serotonin toxicity",
+  "safety": "Avoid bromocriptine, dantrolene (no established benefit), physostigmine, propranolol and further serotonergic drugs such as fentanyl where alternatives exist. Benzodiazepines and chlorpromazine can cause respiratory depression and hypotension — monitor and be ready to support the airway. Distinguish from neuroleptic malignant syndrome, anticholinergic toxicity, sepsis, thyrotoxicosis and malignant hyperthermia; if the diagnosis is uncertain, get toxicology advice before giving chlorpromazine. Observe at least 6 hours, longer for long-acting agents or modified-release preparations.",
+  "source": "NHS serotonin toxicity guidelines (Greater Glasgow & Clyde / North Cumbria, based on Isbister et al., Med J Aust 2007) and TOXBASE/NPIS principles as summarised in UK emergency-medicine references (summarised, not copied)",
+  "title": "Serotonin toxicity — stop serotonergic drugs, benzodiazepine and cooling (adult)"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Emergency gynaecology referral with sepsis resuscitation: blood and endocervical/high-vaginal cultures, lactate, IV fluids and broad-spectrum IV antibiotics within 1 hour, without delaying source control.",
+   "Antibiotic options (choose by local policy, allergy and severity): piperacillin-tazobactam 4.5 g IV every 6–8 hours; OR gentamicin 5 mg/kg IV once daily plus clindamycin 900 mg IV every 8 hours (add ampicillin 2 g IV every 4–6 hours for enterococcal/Listeria cover where local policy advises); OR ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 8 hours, adding gentamicin in severe sepsis. Add high-dose benzylpenicillin and seek microbiology advice if clostridial infection or toxic shock is suspected.",
+   "Definitive treatment is urgent uterine evacuation of infected retained products (manual vacuum aspiration/suction curettage) under antibiotic cover as soon as resuscitation has started — antibiotics alone will not clear an infected uterus. Laparotomy/hysterectomy is for perforation, gas gangrene, abscess or failure to improve.",
+   "Continue IV antibiotics until clinically improving and afebrile for about 48 hours after source control, then step down to an oral regimen on microbiology advice; total duration is individualised to response and complications. Give anti-D immunoglobulin if Rh-negative per local protocol, check tetanus status, and offer contraception and safeguarding/non-judgemental support before discharge."
+  ],
+  "name": "Septic abortion",
+  "safety": "Check penicillin allergy carefully before beta-lactams and monitor renal function, weight and levels with gentamicin; clindamycin carries C. difficile risk. Deterioration despite evacuation suggests perforation, pelvic abscess, clostridial myonecrosis or toxic shock — escalate to critical care and senior gynaecology immediately. Do not let history-taking about how the abortion occurred delay resuscitation, antibiotics or evacuation, and maintain confidentiality within safeguarding law.",
+  "source": "WHO Abortion care guideline 2022 and Managing complications in pregnancy and childbirth; MSF Essential obstetric and newborn care — abortion chapter; Surviving Sepsis principles (summarised, not copied)",
+  "title": "Septic abortion — broad-spectrum antibiotics plus urgent evacuation"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: ACTH-deficient (pituitary/hypothalamic or exogenous-steroid-suppressed) adrenal insufficiency in adults. Glucocorticoid replacement only — fludrocortisone is not required because aldosterone production is intact.",
+   "Hydrocortisone 15–25 mg PO daily in divided doses mimicking the diurnal rhythm, e.g. 10 mg on waking, 5 mg at midday and 2.5–5 mg in the late afternoon (last dose at least 6 hours before bed), titrated by endocrinology to symptoms, weight and BP. Alternative for selected patients, specialist-guided: prednisolone 3–5 mg PO once daily in the morning.",
+   "Sick-day rules: double the usual oral dose during fever or illness requiring bed rest/antibiotics until recovered (usually 2–3 days), triple it if temperature >39 °C, then return to the maintenance dose. Never omit replacement because of illness or fasting.",
+   "Vomiting, severe illness, trauma or suspected adrenal crisis: hydrocortisone 100 mg IM/IV immediately (patient/family emergency injection kit), then 200 mg over 24 hours by IV infusion or 50 mg IV/IM every 6 hours, with IV 0.9% saline resuscitation in hospital — never delay the injection for blood tests.",
+   "Provide a steroid emergency card, medical-alert identification, an in-date 100 mg hydrocortisone emergency injection kit with training, and a written sick-day plan. If central hypothyroidism coexists, start hydrocortisone before levothyroxine."
+  ],
+  "name": "Secondary adrenal insufficiency",
+  "safety": "Under-replacement causes fatigue, nausea, weight loss, postural hypotension and crisis; over-replacement causes weight gain, hypertension, hyperglycaemia, insomnia and bone loss — review dose at least annually with endocrinology. Enzyme inducers (e.g. carbamazepine, rifampicin) and starting levothyroxine or growth hormone can precipitate crisis by increasing cortisol clearance. Any collapse, persistent vomiting, severe abdominal pain or drowsiness is an emergency: inject first, then seek emergency care.",
+  "source": "Endocrine Society / European Society of Endocrinology adrenal insufficiency guidance and Society for Endocrinology sick-day and adrenal-crisis guidance (summarised, not copied)",
+  "title": "Secondary adrenal insufficiency — hydrocortisone replacement and sick-day rules (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Explain it is chronic and relapsing: treatment controls rather than cures. Use a gentle soap-free wash and a light moisturiser; maintenance antifungal therapy prevents recurrence.",
+   "Scalp: ketoconazole 2% shampoo twice weekly for 2–4 weeks, left on for 3–5 minutes before rinsing, then once every 1–2 weeks for maintenance. Alternatives: zinc pyrithione, selenium sulfide or coal-tar shampoo for milder disease, rotated as needed.",
+   "Face/body: ketoconazole 2% cream once or twice daily for up to 4 weeks, then reduced to twice weekly, once weekly or alternate weeks to prevent recurrence. Alternative imidazole: clotrimazole 1% cream two to three times daily, or miconazole 2% cream twice daily, for up to 4 weeks. Ketoconazole 2% shampoo can be used as a body wash, left on 3–5 minutes.",
+   "Inflamed flare: add hydrocortisone 1% cream thinly once or twice daily for up to 2 weeks only, then stop and continue antifungal maintenance. Steroid-sparing alternative for recurrent facial disease, dermatology-guided/off-label: tacrolimus 0.1% ointment twice daily for short courses."
+  ],
+  "name": "Seborrhoeic dermatitis",
+  "safety": "Avoid prolonged or potent topical steroids on the face and flexures (skin thinning, telangiectasia, periorificial dermatitis, worsening infection) and keep preparations out of the eyes. Ketoconazole shampoo/cream can irritate; stop and review if burning, worsening redness or suspected contact allergy. Widespread, severe or treatment-resistant disease, or disease in immunosuppression, warrants dermatology review and consideration of HIV testing and of mimics such as psoriasis, rosacea and tinea.",
+  "source": "NICE CKS Seborrhoeic dermatitis (scalp/beard and face/body scenarios); BNF ketoconazole, clotrimazole, miconazole and hydrocortisone preparations (summarised, not copied)",
+  "title": "Seborrhoeic dermatitis — antifungal maintenance, short steroid for flares (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: non-infectious scleritis in adults. Same-day ophthalmology assessment is required for every suspected case; exclude infectious, necrotising and posterior disease and screen for associated systemic autoimmune disease (e.g. rheumatoid arthritis, granulomatosis with polyangiitis) before immunosuppression.",
+   "Mild–moderate non-necrotising anterior scleritis, ophthalmology-agreed: naproxen 500 mg PO twice daily with food, plus omeprazole 20 mg PO once daily for gastroprotection, reviewed within days and continued only while inflammation settles. Alternative NSAID: ibuprofen 600 mg PO three times daily with food (maximum 2.4 g/day) if naproxen is not tolerated.",
+   "Inadequate NSAID response, or moderate–severe disease: prednisolone about 1 mg/kg PO once daily (typically 40–60 mg daily), continued until inflammation is controlled and then tapered slowly under ophthalmology supervision — do not stop abruptly. Severe/necrotising or vision-threatening disease: IV methylprednisolone 1 g once daily for 1–3 days in hospital, followed by oral prednisolone taper, with early rheumatology/ophthalmology discussion of steroid-sparing immunosuppression.",
+   "Topical corticosteroid drops (e.g. prednisolone acetate 1% four times daily) are only an adjunct on ophthalmology advice; they do not treat the underlying scleral inflammation alone. Simple analgesia (paracetamol 500 mg–1 g PO every 6 hours as required, maximum 4 g/day) can be added for pain."
+  ],
+  "name": "Scleritis",
+  "safety": "Steroids or immunosuppression will worsen infectious scleritis (herpetic, bacterial, fungal) — never start them without ophthalmology excluding infection. NSAIDs: avoid/caution with peptic ulcer, CKD, heart failure, uncontrolled hypertension, NSAID-sensitive asthma and anticoagulants. Systemic steroids: monitor glucose, BP, mood/sleep, infection and bone health; give gastroprotection and consider bone protection and PJP prophylaxis on specialist advice for prolonged high doses. Worsening pain, redness or any visual change needs emergency eye review.",
+  "source": "Ophthalmology scleritis reviews and stepwise-treatment guidance (MSD Manual Professional Edition; narrative review of scleritis diagnosis and management); BNF naproxen, ibuprofen, prednisolone and omeprazole (summarised, not copied)",
+  "title": "Scleritis — same-day ophthalmology, NSAID then systemic steroid (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Urgent psychiatric assessment, exclusion of organic/substance-induced psychosis, risk assessment and a crisis plan come first; antipsychotic choice is shared with the patient, weighing metabolic, extrapyramidal and prolactin effects and prior response. Use one antipsychotic, at the lowest effective dose, and allow 4–6 weeks at a therapeutic dose before judging response.",
+   "Options (start one): risperidone 2 mg PO once daily, titrated to 4–6 mg once daily; OR olanzapine 10 mg PO once daily (maximum 20 mg/day); OR aripiprazole 10 mg PO once daily, titrated to 15–30 mg once daily. First-episode and older patients usually need the lower end of these ranges.",
+   "Acute agitation: de-escalation and oral medication first — lorazepam 1–2 mg PO, repeated after at least 1 hour if needed (usual maximum 4 mg/day), alone or with the oral antipsychotic. If rapid tranquillisation is unavoidable, follow local/NICE NG10 protocol, e.g. lorazepam 1–2 mg IM or haloperidol 5 mg IM with promethazine 25–50 mg IM, with post-dose monitoring of airway, pulse, BP, temperature and consciousness; avoid IM olanzapine close in time to IM benzodiazepine.",
+   "Baseline and follow-up monitoring: weight/BMI, BP, pulse, ECG if indicated, glucose/HbA1c, lipids, prolactin where relevant, full blood count, renal/liver function, and movement-disorder review. Clozapine is only for treatment-resistant schizophrenia after two adequate antipsychotic trials, under specialist monitoring."
+  ],
+  "name": "Schizophrenia, acute",
+  "safety": "Watch for extrapyramidal effects/akathisia (risperidone, haloperidol), prolactin rise (risperidone), weight gain/diabetes/dyslipidaemia (olanzapine), QT prolongation, postural hypotension and sedation. Fever with rigidity, confusion and autonomic instability is possible neuroleptic malignant syndrome — stop the antipsychotic and seek emergency care. Benzodiazepines add respiratory-depression risk, especially with alcohol/opioids; have flumazenil and resuscitation available for parenteral use. Do not stop antipsychotics abruptly, and arrange early-intervention/psychiatry follow-up, physical-health checks and relapse planning.",
+  "source": "NICE CG178 Psychosis and schizophrenia in adults; NICE NG10 Violence and aggression (rapid tranquillisation); BNF risperidone, olanzapine, aripiprazole, lorazepam, haloperidol and promethazine (summarised, not copied)",
+  "title": "Acute schizophrenia — antipsychotic choice, agitation plan, monitoring (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Analgesia: paracetamol 1 g PO every 6 hours regularly (maximum 4 g/day; reduce if <50 kg or hepatic risk), plus ibuprofen 400 mg PO three times daily with food for a few days if no contraindication. If pain persists, codeine 30–60 mg PO every 6 hours as required (maximum 240 mg/day) for a short supply only, with a laxative if continued.",
+   "Immobilise every confirmed or clinically suspected scaphoid fracture in a thumb-spica splint/cast, elevate, apply ice, check neurovascular status, and refer to hand/orthopaedic fracture clinic within a week — a normal initial X-ray does not exclude fracture, and MRI is the preferred test for suspected occult fracture.",
+   "Definitive treatment is specialist-led: undisplaced fractures are usually cast for about 6–8 weeks (longer for waist/proximal fractures, with imaging confirmation of union), while displaced (>1 mm), proximal-pole, unstable, open or delayed-presentation fractures usually need screw fixation. Follow the hand team's cast duration and mobilisation plan rather than a fixed timetable.",
+   "Safety-net explicitly: return sooner for increasing pain, swelling, numbness, colour change, a tight/wet/damaged cast, or pain persisting at cast removal."
+  ],
+  "name": "Scaphoid fracture",
+  "safety": "Missed scaphoid fractures risk non-union, avascular necrosis of the proximal pole and early wrist arthritis — never discharge a tender anatomical snuffbox without immobilisation and follow-up. NSAIDs: avoid/caution with GI bleeding risk, CKD, heart failure, NSAID-sensitive asthma, anticoagulants and pregnancy. Codeine causes constipation, nausea and sedation; avoid driving if affected and do not combine with alcohol or other sedatives.",
+  "source": "NICE NG38 Fractures (non-complex): assessment and management; BOAST/BSSH hand-trauma principles; BNF paracetamol, ibuprofen and codeine (summarised, not copied)",
+  "title": "Scaphoid fracture — analgesia, thumb-spica immobilisation, hand referral (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: sinus tachycardia attributed to anxiety, drugs/stimulants or fever only, after a 12-lead ECG confirms sinus rhythm and dangerous causes have been actively excluded — sepsis, haemorrhage/hypovolaemia, pulmonary embolism, hypoxia, anaemia, pain, thyrotoxicosis, heart failure and drug withdrawal can all present this way and are treated under their own diagnoses.",
+   "Fever/pain: paracetamol 500 mg–1 g PO every 6 hours as required (maximum 4 g/day; reduce if <50 kg, frail or hepatic risk), oral fluids if dehydrated and not contraindicated, and treatment of the infection/source. The rate should fall as fever and illness settle.",
+   "Drugs/stimulants: identify and stop or reduce the culprit where safe (caffeine, nicotine, cocaine/amphetamines, excess salbutamol, decongestants, recent beta-blocker withdrawal) — do not stop prescribed inhalers, thyroid treatment or other essential therapy without medical advice; stimulant toxicity with chest pain, severe hypertension or agitation is an emergency.",
+   "Anxiety: reassurance, slow breathing and treatment of the underlying anxiety disorder; no routine sedative or rate-slowing drug. A single lorazepam 0.5–1 mg PO dose is occasionally used for severe acute anxiety in a monitored setting, but it is not a treatment for the tachycardia itself.",
+   "Do not give beta-blockers, verapamil/diltiazem, digoxin or ivabradine for compensatory sinus tachycardia. Rate control (e.g. bisoprolol 1.25–2.5 mg PO once daily or ivabradine 5 mg PO twice daily) is only for confirmed inappropriate sinus tachycardia/POTS after secondary causes are excluded, under cardiology advice."
+  ],
+  "name": "Sinus tachycardia (anxiety, drugs, fever)",
+  "safety": "Blunting a compensatory tachycardia can mask and worsen occult bleeding or sepsis. Chest pain, breathlessness, syncope, hypotension, SpO2 <94%, temperature with rigors/confusion, or a rate persistently >120–130/min at rest needs urgent same-day assessment and ECG. Beta-blockers/ivabradine can cause bradycardia, hypotension, bronchospasm (beta-blockers) and visual symptoms (ivabradine), and must never be started to normalise a number without a diagnosis.",
+  "source": "ESC/HRS inappropriate sinus tachycardia consensus and reviews (EP Europace); emergency-medicine sinus tachycardia guidance on treating the underlying cause; BNF paracetamol, lorazepam, bisoprolol and ivabradine (summarised, not copied)",
+  "title": "Sinus tachycardia — safety card: treat the cause, do not slow a compensatory rate"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: chronic rhinosinusitis (≥12 weeks of sinonasal symptoms) both without polyps and with nasal polyps — the foundation treatment is the same for both; systemic steroids and surgery decisions differ and are ENT-led. Check asthma control and aspirin/NSAID sensitivity, which commonly coexist with polyps.",
+   "Daily high-volume isotonic saline irrigation (e.g. 240 mL squeeze-bottle rinse once or twice daily, using sterile/previously boiled water as directed) to clear mucus and improve steroid delivery.",
+   "Intranasal corticosteroid daily for at least 12 weeks before judging response, then long-term maintenance at the lowest effective dose: mometasone furoate 50 micrograms/spray, 2 sprays in each nostril once daily (200 micrograms/day); alternative fluticasone propionate 50 micrograms/spray, 2 sprays in each nostril once daily. Aim the spray laterally, away from the septum, without sniffing hard.",
+   "Polyps with severe blockage/loss of smell despite topical therapy, ENT-advised only: prednisolone about 0.5 mg/kg PO once daily (typically 25–40 mg) for 5–7 days, with no routine taper for such a short course and strict limits on repeated courses (usually no more than 2–3 per year). Persistent uncontrolled disease despite 12 weeks of correct topical therapy needs ENT referral for endoscopy/CT and discussion of surgery, long-term macrolide/doxycycline in selected phenotypes, or biologic therapy for severe polyp disease.",
+   "No routine antibiotics, oral decongestants or prolonged topical decongestants for chronic disease; treat allergic rhinitis and stop smoking/vaping exposures where present."
+  ],
+  "name": "Sinonasal disease (chronic rhinosinusitis ± polyps)",
+  "safety": "Intranasal steroids: nosebleeds, nasal irritation and, rarely, septal perforation — correct aim and saline use reduce risk; systemic absorption at these doses is low but use the lowest effective dose in pregnancy and with other steroids. Systemic prednisolone: hyperglycaemia, hypertension, mood/sleep disturbance, infection masking and bone loss with repeated courses — check glucose/BP and avoid repeated self-prescribed courses. Unilateral polyp/mass, blood-stained discharge, orbital swelling, visual change, severe headache or fever needs urgent ENT assessment to exclude tumour or orbital/intracranial complications. Saline rinses must use sterile or boiled-then-cooled water, never straight tap water.",
+  "source": "EPOS 2020 European Position Paper on Rhinosinusitis and Nasal Polyps; BNF mometasone furoate and fluticasone propionate nasal preparations and prednisolone (summarised, not copied)",
+  "title": "Chronic rhinosinusitis with or without polyps — intranasal steroid and saline (adult)"
+ },
+ {
+  "exclude": "No prescription treats a simple (Bosniak I) renal cyst, and none is needed: a confirmed simple cyst is benign, needs no drug therapy, no routine follow-up imaging and no activity restriction. Prescribing analgesia, antibiotics or diuretics for the cyst itself would be inappropriate and could mask the real cause of any pain or haematuria, which should be investigated on its own merits. Intervention is only for the uncommon symptomatic large cyst (mass effect, obstruction, infection or haemorrhage), where management is urology-led aspiration/sclerotherapy or laparoscopic decortication, and for complex cysts (Bosniak IIF–IV), which follow imaging-surveillance or surgical pathways — neither is a drug card.",
+  "name": "Simple renal cyst"
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "name": "Sickle vaso-occlusive pain / avascular necrosis",
+  "title": "Sickle vaso-occlusive pain — rapid analgesia; avascular necrosis is chronic joint disease (adult)",
+  "lines": [
+   "Scope: acute vaso-occlusive pain in an adult with sickle cell disease; avascular necrosis (AVN) causes chronic joint pain and needs haematology/orthopaedic assessment, physiotherapy and analgesia review — it is not treated by escalating acute opioid doses alone.",
+   "Give analgesia within 30 minutes of arrival and reassess pain every 30 minutes until controlled; follow the patient's individual care plan if available.",
+   "Paracetamol 1 g PO four times daily (maximum 4 g/day; reduce if low weight/liver risk) plus, if renal function and GI risk allow, ibuprofen 400 mg PO three times daily with food for a short course.",
+   "Severe pain: morphine 10 mg SC (5 mg if opioid-naive or low body weight); reassess at 30 minutes and give a further 5-10 mg SC if pain persists and sedation/respiration allow. Alternative strong opioid (e.g. oxycodone SC) per individual plan, especially in renal impairment.",
+   "Add antiemetic and laxative while on strong opioids; oxygen only if hypoxic, encourage oral fluids (IV fluids if unable to drink), and seek haematology advice early."
+  ],
+  "safety": "Avoid pethidine. Opioids can cause sedation and hypoventilation, which may precipitate acute chest syndrome — monitor respiratory rate, sedation and oxygen saturation, and prescribe naloxone availability per local policy. NSAIDs: caution in renal impairment, dehydration, GI bleeding risk and pregnancy. Chest pain, hypoxia, fever, severe anaemia, neurological signs or priapism need emergency escalation, not analgesia alone.",
+  "source": "NICE CG143 Sickle cell disease: acute painful episodes; NHS sickle-cell crisis pathways summarising NICE CG143 (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Shoulder dislocation",
+  "title": "Shoulder dislocation — analgesia for prompt reduction (adult)",
+  "lines": [
+   "Scope: acute traumatic shoulder dislocation in adults; analgesia supports, and must not delay, imaging, neurovascular assessment and prompt closed reduction by a trained clinician.",
+   "Paracetamol 1 g PO (maximum 4 g/day) and, if no contraindication, ibuprofen 400 mg PO with food; reassess pain after reduction and continue simple analgesia for a few days as needed.",
+   "For reduction: gentle biomechanical technique may succeed without sedation. If needed, procedural sedation/analgesia in a monitored setting by trained staff, e.g. morphine 1-6 mg IV titrated in small increments, with or without a benzodiazepine, per local sedation protocol.",
+   "Alternative where expertise exists and sedation is unsuitable: intra-articular lidocaine 1% up to 20 mL injected into the glenohumeral joint by a trained clinician (check maximum dose by weight), or a regional nerve block.",
+   "After reduction: sling, repeat neurovascular examination and imaging, safety-netting and orthopaedic/physiotherapy follow-up."
+  ],
+  "safety": "Sedation and opioids can cause respiratory depression and hypotension — continuous monitoring, airway-trained staff and reversal agents available. Check axillary nerve function before and after reduction; fracture-dislocation, irreducible dislocation, neurovascular compromise or chronic dislocation (>3-4 weeks) needs orthopaedic management, not repeated forceful attempts. NSAID cautions as usual.",
+  "source": "RCEM/BOA-aligned shoulder dislocation pathways; multidisciplinary guideline on primary traumatic anterior shoulder dislocation (Acta Orthopaedica); BNF analgesic dosing (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sexual assault — STI / HIV risk (time-sensitive)",
+  "title": "Sexual assault — time-sensitive HIV PEP, STI prophylaxis and emergency contraception (adult)",
+  "lines": [
+   "Scope: adults after sexual assault; urgent sexual-health/SARC referral, forensic considerations, safeguarding and trauma-informed care. Do not delay time-critical prophylaxis while arranging follow-up.",
+   "HIV PEP, if risk assessment indicates it and within 72 hours of exposure (as soon as possible): tenofovir disoproxil 245 mg/emtricitabine 200 mg PO once daily plus raltegravir 1200 mg PO once daily, for 28 days; give the full course at first attendance where possible, with baseline HIV/hepatitis/syphilis testing and renal function.",
+   "STI prophylaxis: ceftriaxone 500 mg IM single dose (1 g if weight 150 kg or more) plus doxycycline 100 mg PO twice daily for 7 days; for women add metronidazole 500 mg PO twice daily for 7 days.",
+   "Alternative if doxycycline unsuitable (e.g. pregnancy): azithromycin 1 g PO single dose instead of doxycycline, with specialist advice. Severe beta-lactam allergy: sexual-health advice for an alternative gonococcal regimen.",
+   "Emergency contraception if pregnancy is possible and within 120 hours: ulipristal acetate 30 mg PO single dose, or levonorgestrel 1.5 mg PO single dose (best within 72 hours), or copper intrauterine device within 120 hours (most effective). Offer hepatitis B vaccination and follow-up STI/HIV testing per sexual-health protocol."
+  ],
+  "safety": "PEP is not for every exposure — assess type of exposure and source risk urgently with sexual health/HIV team; check pregnancy, renal function, hepatitis B status and drug interactions before tenofovir-based PEP, and counsel on adherence and side effects. Doxycycline: avoid in pregnancy, take upright with water, photosensitivity. Metronidazole: avoid alcohol. A negative baseline test does not exclude window-period infection; arrange follow-up testing (final HIV test at least 45 days after PEP).",
+  "source": "BASHH UK guideline for HIV post-exposure prophylaxis 2021 (2023 amendment); CDC STI Treatment Guidelines: sexual assault and STIs (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Severe alcohol withdrawal / delirium risk",
+  "title": "Severe alcohol withdrawal — benzodiazepine detoxification and Wernicke prophylaxis (adult, inpatient)",
+  "lines": [
+   "Scope: adults at high risk of, or with, severe alcohol withdrawal/delirium tremens; inpatient monitored setting, symptom-triggered scoring (e.g. CIWA-Ar), correction of electrolytes/glucose and treatment of intercurrent illness.",
+   "Chlordiazepoxide PO in divided doses, symptom-triggered or fixed reducing regimen per local protocol; example severe-withdrawal starting point in NHS protocols: total 160 mg/day in divided doses, reducing to zero over about 10 days, with additional as-required doses only within protocol limits and sedation monitoring.",
+   "Alternative in significant liver impairment or where oral route is impossible: a shorter-acting benzodiazepine (e.g. lorazepam) dosed per local protocol/specialist advice, because chlordiazepoxide metabolites accumulate.",
+   "Wernicke prophylaxis: Pabrinex 1 pair of ampoules IV once daily for 3-5 days in high-risk patients; if Wernicke encephalopathy is suspected, Pabrinex 2 pairs IV three times daily for 2 days, then reassess and continue 1 pair IV once daily if responding, per local protocol.",
+   "Follow with oral thiamine and multivitamins after parenteral course where indicated, plus relapse-prevention referral."
+  ],
+  "safety": "Benzodiazepines cause oversedation and respiratory depression, especially with opioids, other sedatives, liver failure, COPD or frailty — monitor sedation, respiration and falls risk, and use lower doses in these groups. Under-treatment risks seizures and delirium tremens; escalating agitation, hallucinations, seizures or autonomic instability needs senior/critical-care and addiction-team input. Pabrinex can rarely cause anaphylaxis — give where resuscitation is available. Do not give IV glucose before thiamine in a malnourished patient at risk of Wernicke encephalopathy.",
+  "source": "NICE CG100 Alcohol-use disorders: physical complications; NICE CG115 Alcohol dependence; NHS alcohol-withdrawal protocols aligned to NICE (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Seroconversion illness (fever, rash, glands)",
+  "title": "Seroconversion illness — presumed primary HIV infection: urgent testing and specialist ART (adult)",
+  "lines": [
+   "Scope: glandular-fever-like illness (fever, rash, pharyngitis, lymphadenopathy) 2-6 weeks after a possible HIV exposure; this card covers presumed primary HIV infection only and does not replace urgent HIV/sexual-health assessment.",
+   "Test urgently with a fourth-generation HIV antigen/antibody test plus HIV RNA where acute infection is suspected (antibody may still be negative), and test for other STIs, syphilis and viral hepatitis; advise on transmission risk while viral load may be very high.",
+   "Start antiretroviral therapy promptly under HIV-team direction, ideally the same day once primary HIV is confirmed/strongly suspected and baseline bloods (including resistance genotype, renal/liver function, hepatitis B status) are taken — do not wait for all results if the specialist advises starting.",
+   "Typical first-line structure: two nucleoside reverse-transcriptase inhibitors plus an integrase inhibitor, e.g. tenofovir disoproxil 245 mg/emtricitabine 200 mg PO once daily plus dolutegravir 50 mg PO once daily, continued long term with viral-load monitoring; exact regimen is specialist-chosen.",
+   "Symptomatic treatment: paracetamol 500 mg-1 g PO every 6 hours as required (maximum 4 g/day) for fever/myalgia; avoid routine antibiotics or steroids unless another diagnosis requires them."
+  ],
+  "safety": "Do not label seroconversion without testing — EBV, CMV, acute hepatitis, syphilis and other viral illnesses mimic it, and meningism, focal neurology or severe illness needs emergency assessment. ART choice depends on resistance, hepatitis B co-infection, renal function, pregnancy and interactions (dolutegravir interacts with polyvalent cations and some anticonvulsants); adherence counselling and partner notification support are essential.",
+  "source": "BHIVA guidelines on antiretroviral treatment for adults living with HIV-1 2022 (2025 interim update), primary HIV infection section (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Septic arthritis of knee",
+  "title": "Septic arthritis of knee — urgent drainage plus IV flucloxacillin (adult)",
+  "lines": [
+   "Scope: native-knee septic arthritis in adults; urgent orthopaedic and microbiology/infection referral — joint aspiration for Gram stain/culture and blood cultures before antibiotics if this does not delay treatment in a septic patient, plus urgent washout/source control.",
+   "First line: flucloxacillin 2 g IV every 6 hours, started promptly after samples; total duration typically 4-6 weeks, with IV-to-oral switch and exact duration directed by microbiology and clinical response.",
+   "Penicillin allergy: clindamycin 600 mg IV every 6 hours, or 300-450 mg PO every 6 hours (maximum 450 mg per oral dose) as an alternative, per microbiology advice and local resistance.",
+   "MRSA suspected/known: vancomycin IV dosed by local calculator with level monitoring (or teicoplanin per local protocol) instead of flucloxacillin.",
+   "If gonococcal or Gram-negative infection is suspected (e.g. sexually active young adult, elderly/frail, recent urological/abdominal surgery): add or substitute cefotaxime or ceftriaxone IV per microbiology advice; gonococcal arthritis is usually treated for about 2 weeks."
+  ],
+  "safety": "Antibiotics alone are inadequate without drainage — delay risks cartilage destruction and sepsis. Check allergy history carefully before beta-lactams; flucloxacillin can cause hepatitis and interstitial nephritis on prolonged courses, clindamycin carries Clostridioides difficile risk, and vancomycin needs renal and level monitoring. Do not inject intra-articular steroid into a possibly infected joint.",
+  "source": "BNF treatment summary: musculoskeletal system infections, antibacterial therapy; NHS septic arthritis antimicrobial guidelines (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Septic arthritis / prosthetic joint infection",
+  "title": "Septic arthritis / prosthetic joint infection — specialist-led sampling, surgery and prolonged antibiotics (adult)",
+  "lines": [
+   "Scope: this combined label covers two different situations — native-joint septic arthritis and prosthetic joint infection (PJI). Both need urgent orthopaedic plus microbiology/infection input; PJI additionally needs a bone-and-joint infection team decision on debridement, exchange or removal of the prosthesis.",
+   "If the patient is septic or unstable: blood cultures and joint aspiration, then immediate empiric IV antibiotics, e.g. flucloxacillin 2 g IV every 6 hours for likely staphylococcal native-joint infection. If stable with suspected PJI and surgery/sampling is imminent, withhold antibiotics until deep samples are taken, as directed by the specialist team, to avoid sterilising cultures.",
+   "Penicillin allergy or MRSA risk: vancomycin IV by local calculator with monitoring (or teicoplanin per local protocol); Gram-negative cover added only on microbiology advice.",
+   "Rifampicin 300-600 mg PO/IV twice daily is used only as a specialist-directed adjunct for staphylococcal prosthetic infection, never as monotherapy and usually only once bacteraemia has cleared and the wound is dry.",
+   "Duration: native septic arthritis typically 4-6 weeks total; prosthetic joint infection typically 6-12 weeks total, IV-to-oral switch and regimen by culture results and surgical strategy."
+  ],
+  "safety": "Starting antibiotics before deep samples in a stable PJI patient can make the organism unidentifiable and compromise cure; conversely, never delay antibiotics or drainage in sepsis. Rifampicin is a potent enzyme inducer (anticoagulants, contraceptives, many others) and can cause hepatitis — specialist supervision only. Prolonged beta-lactam, clindamycin and glycopeptide courses need blood, renal and liver monitoring.",
+  "source": "BNF treatment summary: musculoskeletal system infections (seek specialist advice if prostheses present); NHS bone-and-joint infection guidelines (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sepsis or meningitis (any source)",
+  "title": "Sepsis or meningitis — first-hour antibiotics; meningitis regimen specified (adult)",
+  "lines": [
+   "Scope: this combined label must be split at the bedside — suspected meningitis follows the meningitis regimen below; sepsis from another source follows source-directed empiric antibiotics per local antimicrobial protocol. In both, blood cultures and lactate first only if they do not delay antibiotics, which should be given within 1 hour of recognition.",
+   "Suspected bacterial meningitis: ceftriaxone 2 g IV twice daily, started immediately and before imaging/lumbar puncture if either would delay treatment. Pre-hospital, if meningococcal disease is suspected and transfer will delay hospital antibiotics: benzylpenicillin 1.2 g IV/IM single dose (unless severe penicillin allergy).",
+   "Add dexamethasone 10 mg IV four times daily for 4 days, started with or just before the first antibiotic dose, for suspected bacterial meningitis; stop or continue according to the organism identified and specialist advice. Do not delay antibiotics to give dexamethasone.",
+   "Add amoxicillin 2 g IV every 4 hours if age 60 years or over or immunocompromised (Listeria cover). Add aciclovir 10 mg/kg IV three times daily if encephalitis is suspected.",
+   "Sepsis from a non-CNS source: empiric IV broad-spectrum antibiotic chosen by source and local protocol (for example piperacillin-tazobactam 4.5 g IV every 6-8 hours where local protocol supports it, renal-adjusted), balanced crystalloid resuscitation with reassessment, oxygen to target saturation, source control, and review/de-escalation at 48-72 hours with cultures."
+  ],
+  "safety": "Never delay antibiotics for lumbar puncture or CT in suspected meningitis. Check allergy, renal function and weight for dosing; ceftriaxone must not be mixed with calcium-containing infusions in the same line. Dexamethasone is not routine for meningococcal sepsis without meningitis and can mask infection or raise glucose. Escalate early to critical care and infection specialists; empiric choices must match local resistance patterns.",
+  "source": "NICE NG240 Meningitis (bacterial) and meningococcal disease; NICE NG51 Sepsis; NHS antimicrobial guidelines (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sedative-hypnotic overdose",
+  "title": "Sedative-hypnotic overdose — supportive care; flumazenil only in selected cases (adult)",
+  "lines": [
+   "Scope: benzodiazepine/Z-drug and other sedative-hypnotic overdose in adults; isolated oral benzodiazepine overdose is usually managed supportively, while co-ingested opioids, alcohol, barbiturates or tricyclics change management — contact the poisons centre/TOXBASE early.",
+   "Airway, breathing and circulation first: position to protect the airway, oxygen to target saturation, continuous observation of consciousness and respiration, IV access, glucose check, ECG and treatment of hypotension with IV fluids; intubation/ventilation if the airway is unprotected or hypoventilation persists.",
+   "No routine activated charcoal, gastric lavage or flumazenil. Flumazenil is reserved for selected patients (e.g. isolated benzodiazepine toxicity or reversal of procedural sedation, no dependence, no proconvulsant co-ingestant) on poisons-centre advice: 0.1 mg IV over 1 minute, repeated at 1-minute intervals to effect, usually maximum 1 mg in this cautious regimen.",
+   "If opioid co-ingestion is suspected (pinpoint pupils, respiratory depression): naloxone IV titrated in small increments per local protocol/poisons advice, with observation for re-sedation.",
+   "Observe until consciousness and respiration have normalised for a sustained period; after any flumazenil, observe for re-sedation for at least 2-4 hours. Arrange psychiatric assessment after intentional overdose once medically fit."
+  ],
+  "safety": "Flumazenil can precipitate seizures and acute withdrawal in benzodiazepine-dependent patients and in mixed overdose (especially tricyclics, wide QRS, seizure history) — in those situations it is contraindicated; its half-life is shorter than most benzodiazepines, so sedation commonly recurs. Flumazenil does not reverse barbiturates, alcohol or opioids. Barbiturate or baclofen poisoning may need critical care and specific poisons-centre-directed therapy.",
+  "source": "CMAJ: flumazenil in benzodiazepine overdose; toxicology guidance on sedative-hypnotic poisoning (eTG/poisons-centre principles, summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Secondary dyslipidaemia (hypothyroid / nephrotic / drugs)",
+  "title": "Secondary dyslipidaemia — treat the cause first, then risk-based statin (adult)",
+  "lines": [
+   "Scope: raised lipids secondary to hypothyroidism, nephrotic syndrome, diabetes, alcohol, liver/renal disease, pregnancy or culprit drugs (e.g. some immunosuppressants, antiretrovirals, antipsychotics, steroids); identify and treat the cause and recheck lipids before committing to lifelong therapy, unless cardiovascular risk requires immediate treatment.",
+   "Hypothyroidism: treat with levothyroxine replacement titrated to TSH under usual thyroid guidance, then recheck lipids once euthyroid. Nephrotic syndrome: nephrology-directed treatment of the underlying glomerular disease; lipid therapy is adjunctive. Drug-induced: review the culprit drug with the prescribing specialist — do not stop essential therapy without a substitute plan.",
+   "If a statin is indicated by cardiovascular risk after secondary causes are addressed: atorvastatin 20 mg PO once daily for primary prevention (QRISK3 10% or more, CKD, or type 1 diabetes criteria), aiming for more than 40% reduction in non-HDL cholesterol at 2-3 months, increasing the dose if needed and tolerated.",
+   "Established cardiovascular disease (secondary prevention): atorvastatin 80 mg PO once daily (lower dose if interactions, high adverse-effect risk or patient preference), aiming for LDL cholesterol 2.0 mmol/L or less or non-HDL 2.6 mmol/L or less.",
+   "Alternative/add-on: ezetimibe 10 mg PO once daily added to maximum tolerated statin if targets are not met, or used where statin intolerance limits dosing, per lipid guidance. Severe hypertriglyceridaemia (above 20 mmol/L, or 10-20 mmol/L persisting) needs urgent lipid-specialist referral because of pancreatitis risk."
+  ],
+  "safety": "Before a statin: baseline lipids, renal/thyroid/liver profile and HbA1c; do not start if transaminases are 3 times the upper limit of normal or more. Statins cause muscle pain and rarely rhabdomyolysis — risk rises with hypothyroidism, CKD, high dose and interacting drugs (e.g. clarithromycin, ciclosporin, gemfibrozil); counsel to report unexplained muscle pain with fever or dark urine. Avoid statins in pregnancy. In nephrotic syndrome, albumin loss alters drug binding and thrombosis risk dominates early management.",
+  "source": "NICE NG238 Cardiovascular disease: risk assessment and reduction, including lipid modification (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Secondary Raynaud (scleroderma / vasculitis)",
+  "title": "Secondary Raynaud phenomenon — calcium-channel blocker first line, specialist escalation (adult)",
+  "lines": [
+   "Scope: Raynaud phenomenon secondary to systemic sclerosis, vasculitis or another connective-tissue disease; rheumatology referral, especially with digital ulcers, tissue loss or abnormal nailfold capillaries. Core measures: keep the whole body and hands warm, stop smoking, and review vasoconstricting drugs (e.g. beta-blockers, ergots) with the prescriber.",
+   "First line: nifedipine modified-release 10 mg PO at night for 2 weeks, then 10 mg PO in the morning for 2 weeks, then 10 mg PO twice daily, increasing as tolerated to a maximum of 30 mg PO twice daily.",
+   "Alternative calcium-channel blockers: amlodipine 5 mg PO once daily (titrated to 10 mg once daily), or felodipine MR 2.5-5 mg PO once daily, or diltiazem 60 mg PO twice daily, chosen by blood pressure and tolerability. Losartan 25-50 mg PO once daily is a further alternative in some pathways.",
+   "Second line for secondary Raynaud with or without digital ulceration, specialist-initiated: sildenafil 25 mg PO twice daily, titrated to a maximum of 50 mg PO three times daily.",
+   "Severe ischaemia, infected ulcers or gangrene: urgent rheumatology/vascular assessment; IV iloprost, bosentan (62.5 mg PO twice daily for 4 weeks, then 125 mg PO twice daily, specialist only, for preventing new ulcers in systemic sclerosis) or other vasodilator/immunosuppressive therapy is specialist-directed and depends on the underlying disease."
+  ],
+  "safety": "Calcium-channel blockers cause headache, flushing, ankle swelling and hypotension — titrate slowly and check blood pressure. Sildenafil must never be combined with nitrates and can cause significant hypotension with other vasodilators. Bosentan is hepatotoxic and teratogenic, requiring specialist monitoring and contraception. New digital ulceration, black digits, or features of vasculitis/scleroderma renal crisis (severe hypertension, rising creatinine) need urgent specialist care, not routine vasodilator titration.",
+  "source": "BSR/NHS rheumatology Raynaud pathways; BMJ Best Practice systemic sclerosis treatment algorithm (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sebaceous cysts of skin",
+  "title": "Sebaceous (epidermoid) cyst — drainage/excision; antibiotics only if infected with spread (adult)",
+  "lines": [
+   "Scope: epidermoid ('sebaceous') cysts in adults; an uninflamed cyst needs no drug treatment — reassurance, or complete surgical excision including the cyst wall under local anaesthetic if troublesome, enlarging or diagnostically uncertain.",
+   "Inflamed/infected cyst: incision and drainage is the primary treatment, with wound left open to drain and a dressing; definitive excision is usually delayed until inflammation settles, to reduce recurrence.",
+   "Antibiotics are not routine after drainage. Add one only for spreading cellulitis, systemic features, immunocompromise/diabetes with significant infection, or failure to settle: flucloxacillin 500 mg PO four times daily for 5-7 days.",
+   "Penicillin allergy or MRSA risk: alternative anti-staphylococcal agent per local antimicrobial guidance and culture where taken.",
+   "Analgesia: paracetamol 500 mg-1 g PO every 6 hours as required (maximum 4 g/day); warm compresses may help a small inflamed cyst drain."
+  ],
+  "safety": "Do not squeeze or attempt home excision — rupture worsens inflammation and scarring. Rapid growth, ulceration, bleeding, a hard fixed lump, or recurrence at the same site needs histology to exclude other skin tumours. Flucloxacillin: take on an empty stomach, caution with liver disease on prolonged use; seek care for spreading redness, fever or worsening pain despite drainage.",
+  "source": "IDSA skin and soft-tissue infection guidance on inflamed epidermoid cysts; GPnotebook epidermal cyst management; BNF flucloxacillin dosing (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Schizophrenia or psychosis",
+  "title": "Schizophrenia or psychosis — specialist-initiated oral antipsychotic, start low (adult)",
+  "lines": [
+   "Scope: adults with schizophrenia or a first episode of psychosis; antipsychotic choice is shared with the patient and normally initiated by psychiatry/early-intervention services after physical-health baseline (weight, BP, glucose/HbA1c, lipids, ECG where indicated, prolactin where relevant) and exclusion of organic/substance-induced causes.",
+   "Start at the low end of the licensed range and titrate slowly. Example first-episode options: risperidone 1 mg PO once daily, titrated to 2-4 mg PO once daily; or aripiprazole 5 mg PO once daily, titrated to 10-15 mg PO once daily.",
+   "Alternative: olanzapine 5 mg PO once daily, titrated towards 10 mg PO once daily — effective but with greater weight gain and metabolic effects, so generally not preferred first line in a first episode. Quetiapine or amisulpride are other specialist options by side-effect profile.",
+   "Assess response and tolerability within the first week and regularly thereafter; an adequate trial is several weeks at a therapeutic dose with confirmed adherence before switching. After two adequate failed trials, clozapine is the specialist-only option for treatment-resistant schizophrenia.",
+   "Continue maintenance treatment after remission — typically at least 1-2 years after a first episode, longer after relapse — with relapse-prevention planning; do not stop abruptly."
+  ],
+  "safety": "Antipsychotics can cause extrapyramidal effects, akathisia, hyperprolactinaemia (risperidone/amisulpride), QT prolongation, postural hypotension, sedation and metabolic syndrome — monitor weight, glucose, lipids and movement effects, and counsel on smoking-related dose changes (notably clozapine/olanzapine). Fever with rigidity and autonomic instability suggests neuroleptic malignant syndrome — stop the drug and seek emergency care. Clozapine requires registered monitoring for agranulocytosis and must never be started outside that system. Assess risk to self/others and involve crisis/early-intervention teams urgently in acute psychosis.",
+  "source": "NICE CG178 Psychosis and schizophrenia in adults; INTEGRATE international schizophrenia guideline 2025 dosing principles (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Scaphoid fracture (may be occult)",
+  "title": "Scaphoid fracture, including occult — analgesia plus immobilisation and follow-up imaging (adult)",
+  "lines": [
+   "Scope: confirmed or clinically suspected scaphoid fracture in adults, including normal initial X-ray with anatomical-snuffbox tenderness; immobilise in a splint/cast and arrange fracture-clinic follow-up with definitive imaging (MRI preferred) or repeat imaging — do not discharge as a simple sprain.",
+   "Paracetamol 1 g PO every 6 hours regularly while pain persists (maximum 4 g/day; reduce dose if under 50 kg, frail or liver risk).",
+   "Add ibuprofen 400 mg PO three times daily with food for a short course (about 3-5 days, then as required) if renal function, GI risk, asthma and anticoagulant use allow.",
+   "Breakthrough pain: codeine 30-60 mg PO every 6 hours as required for a short supply, with a laxative if continued; avoid combining with paracetamol-containing compound preparations without adjusting the paracetamol dose.",
+   "Elevate the hand, remove rings, advise cast/splint care, and give return advice for increasing pain, numbness, or cold/blue fingers."
+  ],
+  "safety": "Missed scaphoid fracture risks non-union, avascular necrosis and wrist arthritis — the safety net and follow-up imaging are as important as analgesia. NSAIDs: avoid in GI bleeding risk, CKD, NSAID-sensitive asthma, heart failure, pregnancy and with interacting anticoagulants; keep the course short. Codeine causes constipation, sedation and dependence — smallest effective supply.",
+  "source": "NICE NG38 Fractures (non-complex): assessment and management; NHS suspected scaphoid fracture pathways; BNF analgesic dosing (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sixth nerve palsy",
+  "title": "Sixth nerve palsy — no drug reverses the palsy; treat the cause, relieve diplopia (adult)",
+  "lines": [
+   "Scope: this is a safety card — no medicine directly restores sixth (abducens) nerve function. Management is urgent identification and treatment of the cause (microvascular ischaemia, raised intracranial pressure, tumour, trauma, infection, inflammation, cavernous-sinus pathology) with neuro-ophthalmology/neurology referral and imaging as indicated.",
+   "Diplopia relief while recovery is awaited (microvascular palsies often recover over 3-6 months): temporary Fresnel prism on spectacles for smaller deviations, or occlusion/patching of one eye if prism correction is inadequate; advise not to drive with diplopia and to inform licensing/insurance bodies as required.",
+   "Botulinum toxin injection into the ipsilateral medial rectus is a specialist intermediate option to reduce deviation and prevent contracture; strabismus surgery is considered only after alignment has been stable for about 6-12 months.",
+   "Cause-directed drug treatment only where a cause is proven: for example immediate high-dose glucocorticoid under specialist direction if giant cell arteritis is suspected (do not delay for biopsy), antibiotics for bacterial infection, or corticosteroids for defined inflammatory causes — doses are specialist-set for the underlying disease, not for the palsy itself.",
+   "Optimise vascular risk factors (blood pressure, diabetes, lipids, smoking) where microvascular disease is the presumed cause, using the relevant condition's own treatment guidance."
+  ],
+  "safety": "Bilateral palsy, papilloedema, severe headache/vomiting, other cranial-nerve signs, proptosis, pain with visual loss, or a history of cancer/trauma needs emergency assessment and imaging — do not attribute to microvascular disease without evaluation, especially in younger patients. Patching removes depth perception and peripheral vision on that side; falls and driving risk must be addressed.",
+  "source": "Neuro-ophthalmology references on abducens nerve palsy management (Medscape/Vanderbilt Health summaries of specialist practice, summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ }
+]
