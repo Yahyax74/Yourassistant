@@ -1,0 +1,247 @@
+[
+ {
+  "name": "Head injury / bleed",
+  "title": "Head injury / bleed — early safety card, not a substitute for neurosurgical care (adult)",
+  "lines": [
+   "Scope: traumatic head injury with possible intracranial bleed. This card does not cover spontaneous intracerebral haemorrhage, anticoagulant reversal dosing, or operative decisions — those need urgent senior, neurosurgical and haematology input.",
+   "Moderate or severe traumatic brain injury, age 16 or over, within 2 hours of injury and before imaging: consider tranexamic acid 2 g IV as a single bolus, per local major-trauma protocol; do not repeat if tranexamic acid has already been given pre-hospital or in hospital.",
+   "Alternative hospital regimen used in CRASH-3-type protocols (only if this is the local protocol and no tranexamic acid yet given): tranexamic acid 1 g IV over 10 minutes within 3 hours of injury, then 1 g IV infusion over 8 hours. Use one regimen only, not both.",
+   "Analgesia if needed and no contraindication: paracetamol 0.5-1 g PO/IV every 6 hours, maximum 4 g/day, with dose reduction for low body weight or hepatotoxicity risk; titrate opioid only with close respiratory and neurological monitoring.",
+   "Do not give routine prophylactic antibiotics, steroids or hyperosmolar therapy from this card; seizures, raised intracranial pressure, open/depressed fracture and anticoagulant or antiplatelet use need immediate specialist-directed treatment and imaging."
+  ],
+  "safety": "Tranexamic acid benefit is time-critical and falls after 3 hours; check timing, prior dose, thrombotic history and local protocol. Avoid sedation that masks neurology unless airway/ventilation requires it, and do not delay CT or transfer for drug administration.",
+  "source": "NICE NG232 Head injury: assessment and early management; CRASH-3 tranexamic acid regimen; BNF paracetamol (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Drug, alcohol or toxin",
+  "title": "Drug, alcohol or toxin — poisoning safety card by cause (adult)",
+  "lines": [
+   "Scope: undifferentiated poisoning. Identify the agent, dose, timing and co-ingestants and get agent-specific advice (TOXBASE/NPIS or local poisons service) before antidotes other than immediate resuscitation; supportive ABCDE care is the main treatment for most toxins.",
+   "Activated charcoal 50 g PO once may be considered only within 1 hour of ingestion of a potentially toxic amount of a charcoal-adsorbable substance, in a patient who can protect their airway; it is not for alcohols, metals such as iron or lithium, corrosives or hydrocarbons.",
+   "Opioid toxicity with respiratory depression: naloxone 400 micrograms IV/IM, repeated and titrated to ventilation (not necessarily full alertness); long-acting opioids may need repeated doses or an infusion with senior/toxicology advice.",
+   "Paracetamol poisoning: acetylcysteine dosing is weight- and protocol-based — start only after timed paracetamol level and risk assessment per local protocol (standard IV regimen totals 300 mg/kg over 21 hours in three infusions); do not delay if presentation is late or staggered and toxicology advises treatment.",
+   "Alcohol intoxication alone: no antidote; protect airway, check glucose, give thiamine if malnourished or dependent (see alcohol withdrawal card) and observe for withdrawal, head injury and co-ingestion.",
+   "Benzodiazepine toxicity: supportive care; flumazenil is not routine and should only be considered by toxicology/senior clinicians in pure benzodiazepine toxicity because it can precipitate seizures in mixed overdose or chronic use."
+  ],
+  "safety": "Charcoal aspiration, naloxone-precipitated withdrawal and re-sedation as naloxone wears off, and flumazenil-precipitated seizures are the key drug risks. Check ECG, glucose, temperature and acid-base status, and reassess for delayed toxicity.",
+  "source": "BNF Emergency treatment of poisoning; TOXBASE/NPIS principles via UK toxicology summaries (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Appendicitis / cholecystitis / pancreatitis",
+  "title": "Appendicitis / cholecystitis / pancreatitis — separate the three causes (adult)",
+  "lines": [
+   "Scope: three different surgical/medical conditions grouped in the DDx. Antibiotics do not replace surgical assessment, source control, fluids, analgesia and nil-by-mouth decisions.",
+   "Appendicitis or acute cholecystitis with infection, first choice in many UK local policies: co-amoxiclav 1.2 g IV every 8 hours, reviewed at 48-72 hours for oral switch (e.g. co-amoxiclav 625 mg PO three times daily) and total duration by severity and source control, commonly 5-7 days for cholecystitis.",
+   "Severe penicillin allergy alternative (local antimicrobial policy and microbiology advice): ciprofloxacin 400 mg IV every 12 hours plus metronidazole 500 mg IV every 8 hours; fluoroquinolones carry tendon, QT, CNS and resistance warnings and should not be used casually.",
+   "Severe sepsis, cholangitis, perforation or hospital-acquired infection: broaden only per local policy/microbiology, e.g. piperacillin-tazobactam 4.5 g IV every 8 hours, and arrange urgent source control or biliary drainage where indicated.",
+   "Acute pancreatitis: no prophylactic antibiotics for sterile pancreatitis. Give goal-directed IV balanced crystalloid, analgesia (paracetamol 0.5-1 g PO/IV every 6 hours, maximum 4 g/day, plus titrated opioid if needed) and early enteral nutrition as tolerated; antibiotics only for cholangitis, infected necrosis or other proven infection, specialist-guided."
+  ],
+  "safety": "Check allergy, renal function, pregnancy, QT-prolonging drugs and prior antibiotics or resistant organisms. Worsening pain, peritonism, jaundice with fever, organ failure or rising inflammatory markers need urgent surgical/gastroenterology escalation, not simply broader antibiotics.",
+  "source": "BNF intra-abdominal infection principles; NHS antimicrobial guidance for cholecystitis/appendicitis; acute pancreatitis guidance against prophylactic antibiotics (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Migrainous vertigo",
+  "title": "Migrainous vertigo (vestibular migraine) — acute and preventive options (adult)",
+  "lines": [
+   "Acute vertigo/nausea, short-term only: prochlorperazine 5-10 mg PO once, repeated only as needed for the attack; alternative vestibular suppressant cinnarizine 15-30 mg PO for the attack. Avoid prolonged daily vestibular suppressants.",
+   "If the attack includes migraine headache: sumatriptan 50 mg PO once at headache onset may help headache, with variable effect on vertigo; do not use triptans in ischaemic heart disease, prior stroke/TIA, uncontrolled hypertension or hemiplegic migraine without specialist advice.",
+   "Frequent or disabling attacks — preventive option 1: propranolol 40 mg PO twice daily, titrated by response and pulse/blood pressure within the usual migraine range; avoid in asthma and use caution in bradycardia, heart block and depression.",
+   "Preventive alternative: amitriptyline 10 mg PO at night, increased slowly to 10-50 mg at night as tolerated, particularly if insomnia or tension-type headache coexists.",
+   "Preventive alternative, specialist-guided: topiramate 25 mg PO at night, titrated slowly towards 50 mg PO twice daily; counsel on cognition, paraesthesia, kidney stones and major teratogenicity/contraception requirements.",
+   "Review after 6-8 weeks at a tolerated dose and continue an effective preventive for at least 6 months before gradual withdrawal; add trigger management and vestibular rehabilitation."
+  ],
+  "safety": "Exclude posterior-circulation stroke and other central causes in new, prolonged or atypical vertigo. Prochlorperazine can cause dystonia and sedation; topiramate and valproate-type preventives need pregnancy-prevention counselling.",
+  "source": "Vestibular migraine treatment reviews and migraine preventive dosing summaries; BNF principles for propranolol, amitriptyline and topiramate (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Faeces (constipation)",
+  "title": "Faeces (constipation) — stepped laxatives in adults",
+  "lines": [
+   "First check for obstruction, impaction with overflow, rectal bleeding, weight loss, vomiting or severe pain; treat the cause and review constipating drugs, fluids, fibre and mobility alongside laxatives.",
+   "Bulk-forming option if fluid intake is adequate: ispaghula husk 1 sachet PO twice daily with water; avoid if swallowing is unsafe, fluid intake is poor or obstruction/impaction is suspected.",
+   "Osmotic option for hard stools: macrogol compound 1 sachet PO once or twice daily in 125 mL water, titrated to soft stool (usual range 1-3 sachets daily). Alternative: lactulose 15 mL PO twice daily, adjusted to response.",
+   "Add a stimulant if stools are soft but difficult to pass or emptying is inadequate: senna 7.5-15 mg PO at night, maximum 30 mg daily; alternative bisacodyl 5-10 mg PO at night, maximum 20 mg daily.",
+   "Faecal impaction with hard stools, if no obstruction: high-dose macrogol disimpaction per product/local guidance (e.g. 4 sachets on day 1, increasing by 2 sachets daily to a maximum of 8 sachets in 24 hours, drunk within 6 hours), then step down to maintenance.",
+   "Opioid-induced constipation: start a stimulant laxative when the opioid is started and continue while the opioid continues; specialist options such as naloxegol are only for inadequate response under NICE criteria."
+  ],
+  "safety": "Titrate to about three soft stools per week and stop or reduce if diarrhoea, cramps or dehydration occur. Bulk-forming laxatives can worsen impaction without enough fluid; persistent change in bowel habit needs investigation, not indefinite laxatives.",
+  "source": "NICE CKS Constipation in adults; NHS constipation formularies aligned to NICE CKS (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anxiety or depression",
+  "title": "Anxiety or depression — first-line SSRI card with scope limits (adult)",
+  "lines": [
+   "Scope: generalised anxiety and/or unipolar depression after risk assessment, physical-cause review and discussion of psychological therapy. This card is not for bipolar disorder, psychosis, severe self-harm risk or perinatal prescribing without specialist advice.",
+   "First choice: sertraline 50 mg PO once daily. Review tolerability and risk within 2 weeks (sooner if suicide risk or young adult), then increase by 50 mg increments at intervals of at least 1 week only if response is partial and the drug is tolerated, maximum 200 mg daily.",
+   "Alternative SSRI: escitalopram 10 mg PO once daily, maximum 20 mg daily in most adults (lower maximum in older adults and with QT risk). Alternative SNRI, specialist/primary-care guided: venlafaxine MR 75 mg PO once daily, with blood-pressure monitoring.",
+   "Judge response after an adequate trial (about 6-12 weeks at a therapeutic dose for anxiety; earlier review for depression severity and risk). If effective for depression, usually continue for at least 6 months after remission, longer if relapse risk is high, then taper slowly.",
+   "Do not use benzodiazepines as long-term treatment for anxiety or depression; reserve them, if at all, for short-term crisis use with a stop plan."
+  ],
+  "safety": "Warn about initial nausea, headache, sleep change and transiently increased anxiety, sexual dysfunction, hyponatraemia in older adults, bleeding risk with NSAIDs/anticoagulants, serotonin syndrome with interacting drugs, and discontinuation symptoms if stopped abruptly. Ask directly about suicidal thoughts at initiation and dose changes.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder; NICE NG222 Depression in adults; BNF sertraline/escitalopram dosing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anxiety / hyperventilation",
+  "title": "Anxiety / hyperventilation — safety card, no paper bag (adult)",
+  "lines": [
+   "Scope: acute anxiety/panic with hyperventilation only after excluding hypoxia, asthma/COPD, pneumothorax, pulmonary embolism, acute coronary syndrome, sepsis, thyrotoxicosis, hypoglycaemia and drug/alcohol withdrawal. If in doubt, treat as physical until proven otherwise.",
+   "No routine drug treatment for the hyperventilation itself: calm explanation, sit the patient down, coach slow breathing with longer exhalation (about 6 breaths per minute) and grounding; do not use paper-bag rebreathing.",
+   "Do not offer oxygen unless hypoxic, and do not use benzodiazepines to treat panic disorder long-term. Arrange follow-up for CBT and, if panic disorder or generalised anxiety is confirmed, SSRI treatment as on the anxiety/depression card.",
+   "Only if distress remains severe after physical causes are excluded and senior review agrees: diazepam 2 mg PO as a single crisis dose may be used, with no routine repeat supply; document the crisis indication and stop plan.",
+   "Alternative crisis approach is non-drug de-escalation and observation until symptoms settle, with written safety-netting and primary-care or mental-health follow-up."
+  ],
+  "safety": "Paper-bag rebreathing can worsen hypoxia and has been associated with deaths in misdiagnosed physical illness. Benzodiazepines cause sedation, dependence and worse long-term panic outcomes, and are dangerous with alcohol, opioids or respiratory disease.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder; emergency-medicine summaries on panic/hyperventilation and paper-bag risk (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol or substance misuse",
+  "title": "Alcohol or substance misuse — alcohol withdrawal card; other substances specialist-led (adult)",
+  "lines": [
+   "Scope: this card covers alcohol dependence and withdrawal. Opioid, benzodiazepine, stimulant and other substance misuse need substance-specific specialist pathways; do not extrapolate the chlordiazepoxide regimen to them.",
+   "Planned assisted alcohol withdrawal in a suitable setting with daily review and dispensing: chlordiazepoxide reducing regimen, for example day 1: 20 mg PO four times daily, day 2: 15 mg four times daily, day 3: 10 mg four times daily, day 4: 10 mg morning and night plus 5 mg at midday and evening, day 5: 5 mg four times daily, day 6: 5 mg twice daily, day 7: 5 mg at night, then stop. Adjust starting dose to dependence severity and local protocol; severe dependence, prior seizures/delirium tremens, comorbidity or unsafe home setting needs inpatient withdrawal.",
+   "Thiamine for all dependent drinkers: thiamine 100 mg PO three times daily during withdrawal and while drinking heavily or malnourished, with vitamin B complex and dietitian advice as locally advised.",
+   "High Wernicke risk or unable to absorb oral thiamine: Pabrinex 1 pair IV once daily for 3-5 days per local protocol. Suspected Wernicke encephalopathy (confusion, ataxia, eye signs — full triad often absent): Pabrinex 2 pairs IV three times daily for at least 5 days unless excluded, urgent senior review, and give thiamine before IV glucose.",
+   "Relapse-prevention drugs after withdrawal (acamprosate or oral naltrexone first line in NICE guidance) are specialist-initiated with psychosocial support; check liver function, opioid use and pregnancy status before naltrexone."
+  ],
+  "safety": "Under-treated withdrawal can cause seizures and delirium tremens; over-sedation is a risk with liver disease, older age, COPD and co-used sedatives. Pabrinex can rarely cause anaphylaxis, so give IV doses where resuscitation is available. Do not start community detox without support, follow-up and a plan for breakthrough symptoms.",
+  "source": "NICE CG100 Alcohol-use disorders: physical complications; NICE CG115 Alcohol-use disorders: harmful drinking and alcohol dependence; BNF chlordiazepoxide/thiamine principles (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vertebral fracture",
+  "title": "Vertebral fracture — analgesia and osteoporotic-fracture scope (adult)",
+  "lines": [
+   "Scope: distinguish osteoporotic fragility fracture from high-energy, unstable, malignant or cord-compressing fracture. New weakness, saddle anaesthesia, bladder/bowel change, severe trauma or suspected malignancy/infection needs emergency imaging and spinal referral, not this card alone.",
+   "Analgesia: paracetamol 0.5-1 g PO every 6 hours, maximum 4 g/day with reduction for low weight/hepatotoxicity risk; add a short course of titrated opioid only if needed, with laxative and antiemetic cover and a taper plan.",
+   "NSAID alternative only in selected younger patients with normal renal function, no ulcer/bleeding risk and no interacting anticoagulant or ACE-inhibitor/diuretic risk: use the lowest effective dose for the shortest time, with gastroprotection per local guidance. Avoid routine NSAIDs in frail older adults.",
+   "If osteoporotic fragility fracture is confirmed or strongly suspected: calcium about 1-1.2 g daily from diet plus supplements only if dietary intake is inadequate, and colecalciferol 800 units (20 micrograms) PO daily if vitamin D intake/status is inadequate, after checking calcium, vitamin D and renal function.",
+   "Bone protection, first line for many patients after assessment: alendronate 70 mg PO once weekly, taken upright with a full glass of water on an empty stomach, remaining upright for at least 30 minutes; alternatives (risedronate, denosumab, IV bisphosphonate or anabolic therapy) are specialist/formulary-guided.",
+   "Mobilise early with physiotherapy as pain allows; prolonged bed rest worsens bone loss, constipation, thrombosis and deconditioning."
+  ],
+  "safety": "Bisphosphonates are unsuitable with significant renal impairment, hypocalcaemia, oesophageal stricture or inability to sit upright; counsel on oesophagitis, jaw osteonecrosis and atypical femoral fracture symptoms. Opioids increase falls, delirium and constipation in older adults.",
+  "source": "NICE CG146 Osteoporosis: assessing the risk of fragility fracture; NOGG osteoporosis guideline principles; BNF alendronate/paracetamol (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Neck of femur fracture",
+  "title": "Neck of femur fracture — immediate analgesia before early surgery (adult)",
+  "lines": [
+   "Give analgesia immediately on presentation, including in cognitive impairment, and reassess pain within 30 minutes and then hourly until settled; analgesia must allow examination, imaging and nursing care but must not delay surgery on the day of or day after admission.",
+   "Paracetamol 1 g PO/IV every 6 hours unless contraindicated, maximum 4 g/day; reduce dose/frequency for body weight under 50 kg, frailty, malnutrition or hepatotoxicity risk.",
+   "If paracetamol is insufficient: titrated immediate-release opioid, e.g. morphine 1-2 mg IV in small increments in frail older adults, titrated to pain, respiratory rate and sedation, with antiemetic and laxative prescribed.",
+   "Consider a fascia iliaca or femoral nerve block by trained personnel if paracetamol and opioids are insufficient or to limit opioid dose; local anaesthetic dose must be weight-based per local protocol with lipid emulsion available.",
+   "Do not use NSAIDs for hip fracture analgesia. Perioperative antibiotics, tranexamic acid, thromboprophylaxis and anticoagulant reversal follow the local hip-fracture/anaesthetic protocol, not this card."
+  ],
+  "safety": "Opioids can cause delirium, respiratory depression, constipation and falls; use the lowest effective dose and review regularly. Correct anaemia, dehydration, electrolyte disturbance and anticoagulation promptly with orthogeriatric, orthopaedic and anaesthetic teams.",
+  "source": "NICE CG124 Hip fracture: management; BNF paracetamol/morphine principles (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pelvic inflammatory disease / tubo-ovarian abscess",
+  "title": "Pelvic inflammatory disease / tubo-ovarian abscess — antibiotics and escalation (adult)",
+  "lines": [
+   "Take pregnancy test, endocervical/vulvovaginal nucleic-acid tests for chlamydia and gonorrhoea, HIV/syphilis testing as indicated, and start antibiotics promptly without waiting for results if PID is clinically suspected; arrange partner notification and abstinence until treatment is complete.",
+   "Mild to moderate PID, outpatient: ceftriaxone 1 g IM as a single dose, plus doxycycline 100 mg PO twice daily and metronidazole 400 mg PO twice daily, both for 14 days.",
+   "Severe PID, tubo-ovarian abscess, pregnancy, vomiting, sepsis or diagnostic uncertainty: admit for gynaecology care. A common inpatient regimen is ceftriaxone 2 g IV once daily plus doxycycline 100 mg PO twice daily plus metronidazole 400 mg PO twice daily (IV metronidazole 500 mg every 8 hours if septic or unable to take oral), stepping down to complete 14 days total; tubo-ovarian abscess may need image-guided drainage or surgery.",
+   "Severe penicillin allergy alternative, only with specialist/microbiology advice and fluoroquinolone counselling: ofloxacin 400 mg PO twice daily plus metronidazole 400 mg PO twice daily for 14 days.",
+   "Review within 72 hours or sooner if pain, fever or discharge worsens; if Mycoplasma genitalium is confirmed, treatment changes (often moxifloxacin-based) under sexual-health guidance.",
+   "Pregnancy: admit and use a doxycycline-free regimen under gynaecology/microbiology, e.g. ceftriaxone 2 g IV once daily + erythromycin 500 mg IV every 6 hours (or clarithromycin 500 mg IV every 12 hours) + metronidazole 400 mg every 12 hours, completing 14 days in total."
+  ],
+  "safety": "Doxycycline is avoided in pregnancy and can cause photosensitivity and oesophagitis; metronidazole interacts with alcohol and warfarin. Fluoroquinolones can cause tendon rupture, QT prolongation, CNS effects and aortic complications. A positive pregnancy test with pain/bleeding is ectopic pregnancy until proven otherwise.",
+  "source": "BNF Genital system infections, antibacterial therapy: pelvic inflammatory disease; NICE CKS Pelvic inflammatory disease; NHS PID guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Oesophageal food impaction",
+  "title": "Oesophageal food impaction — endoscopy first, drugs only as adjuncts (adult)",
+  "lines": [
+   "Keep nil by mouth, assess airway and ability to handle secretions, and arrange urgent gastroenterology/endoscopy: emergency if complete obstruction, drooling, respiratory compromise or suspected perforation; otherwise within 24 hours of impaction.",
+   "No drug reliably clears a food bolus and no drug should delay endoscopy. If endoscopy is not immediately available and there is no perforation risk, glucagon 1 mg IV as a single dose is sometimes tried to relax the lower oesophageal sphincter, but evidence shows no clear benefit over placebo.",
+   "Do not use meat tenderiser/papain, and do not repeatedly dose glucagon, nitrates, calcium-channel blockers or benzodiazepines from this card; effervescent drinks are only for selected partial obstruction with safe swallowing and specialist agreement.",
+   "After clearance, look for the cause (eosinophilic oesophagitis, stricture, ring, malignancy) with biopsies and follow-up arranged by gastroenterology; acid suppression or topical steroids are cause-specific, not acute bolus treatment."
+  ],
+  "safety": "Glucagon commonly causes nausea and vomiting, which can increase aspiration and perforation risk, especially with complete obstruction or a fixed stricture. Chest pain, fever, surgical emphysema or haematemesis suggests perforation and needs emergency imaging and surgical/gastroenterology input.",
+  "source": "European Society of Gastrointestinal Endoscopy foreign-body/food-impaction guidance; systematic-review evidence on glucagon for oesophageal food impaction (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Local envenoming (swelling, tissue injury)",
+  "title": "Local envenoming (swelling, tissue injury) — safety card, antivenom is species-specific (adult)",
+  "lines": [
+   "Scope: local swelling/tissue injury after a venomous bite or sting, most importantly snakebite. Antivenom product, indication and dose depend on species, region and syndrome; there is no safe universal antivenom dose on this card — get immediate expert/toxicology advice and transfer to a facility able to give antivenom and resuscitation.",
+   "First aid: immobilise the limb and the patient, remove rings/tight items, mark and time the leading edge of swelling, and transport urgently. Do not apply a tight tourniquet, cut or suck the wound, or apply herbal/traditional treatments; pressure immobilisation is only for selected neurotoxic snakes without local swelling, per regional guidance.",
+   "Analgesia: paracetamol 0.5-1 g PO every 6 hours, maximum 4 g/day with dose reduction for low weight/hepatotoxicity risk. Avoid aspirin and NSAIDs because bleeding risk may be increased; avoid IM injections and unnecessary venepuncture until coagulopathy is excluded.",
+   "Antivenom is indicated by syndrome, not by swelling alone in every case: rapidly progressive local swelling, swelling involving more than half the limb, digital bites with severe pain/swelling, necrosis, spontaneous bleeding or uncoagulable blood, neurotoxicity, shock, black urine or acute kidney injury all need expert assessment for antivenom.",
+   "Supportive care: IV access, fluids if shocked or volume-depleted, tetanus prophylaxis if due, wound care, elevation after assessment, and surgical review for compartment syndrome, necrosis or secondary infection. Antibiotics are not routine for sterile local swelling; use them only for proven/suspected secondary infection or necrosis under specialist advice."
+  ],
+  "safety": "Antivenom can cause anaphylaxis and serum sickness and must be given where adrenaline and resuscitation are available, with observation afterwards. Local tissue injury can progress after systemic features settle; worsening pain, tense compartments, blistering, necrosis or neurovascular compromise needs urgent surgical review.",
+  "source": "WHO Snakebite envenoming guidance; WHO guideline for management of snakebites principles (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "High-output stoma with dehydration / AKI",
+  "title": "High-output stoma with dehydration / AKI — fluids, salt and transit slowing (adult)",
+  "lines": [
+   "Scope: high-output stoma, usually more than 1.5-2 L/day, with dehydration or AKI. Exclude sepsis, obstruction, recurrent disease and drug causes, measure stoma and urine output strictly, and involve stoma, dietitian, gastroenterology/colorectal and renal teams as needed.",
+   "Resuscitate AKI/dehydration with IV sodium chloride-based fluids titrated to perfusion, urine output, electrolytes and fluid overload risk; stop or review nephrotoxic drugs and correct potassium and magnesium. Aim for urine output at least 800 mL/day once resuscitated.",
+   "Restrict hypotonic oral fluids (water, tea, coffee, juice) to about 500-1000 mL/day and replace oral fluid with a glucose-saline oral rehydration solution containing at least 90 mmol/L sodium, e.g. St Mark's solution: glucose 20 g, sodium chloride 3.5 g and sodium bicarbonate 2.5 g made to 1 L with water, sipped through the day as advised by the nutrition team.",
+   "Slow transit: loperamide 2-4 mg PO four times daily, taken 30 minutes before meals and at night, maximum 16 mg/day on this card; higher doses only under specialist intestinal-failure supervision.",
+   "If output remains high despite fluids and loperamide: add codeine phosphate 30-60 mg PO four times daily under specialist advice, and/or omeprazole 40 mg PO once daily to reduce gastric secretion, especially if output exceeds 2 L/day."
+  ],
+  "safety": "Loperamide and codeine can mask obstruction and cause ileus, sedation and dependence; codeine is hazardous in renal impairment and with other sedatives. Excess hypotonic drinking worsens sodium loss, while over-rapid IV saline can cause overload in cardiac/renal disease — monitor weight, electrolytes including magnesium, and acid-base status daily.",
+  "source": "High-output stoma protocols and intestinal-failure guidance on fluid restriction, St Mark's solution, loperamide, codeine and omeprazole (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Hypophosphataemia / refeeding syndrome",
+  "title": "Hypophosphataemia / refeeding syndrome — prevent, replace, monitor (adult)",
+  "lines": [
+   "Scope: low phosphate and/or refeeding risk in malnourished adults. Treat the cause, check phosphate, potassium, magnesium, calcium, renal function and glucose before feeding, and monitor electrolytes daily for at least the first 4-7 days of feeding or until stable.",
+   "Before and during the first 10 days of feeding in high-risk patients: thiamine 200-300 mg PO daily, or Pabrinex 1 pair IV once daily if oral absorption is unreliable, plus a multivitamin/trace-element supplement per dietitian advice. Give thiamine before IV glucose.",
+   "Start nutrition cautiously in high-risk refeeding: maximum about 10 kcal/kg/day initially (5 kcal/kg/day if extremely high risk), increasing slowly to meet full needs by day 4-7 if electrolytes remain stable, under dietitian supervision.",
+   "Oral phosphate replacement if gut works and deficiency is mild/moderate: phosphate effervescent tablets (16.1 mmol phosphate per tablet) 1 tablet PO three times daily dissolved in water, adjusted to levels, maximum 6 tablets daily in divided doses if tolerated and renal function allows.",
+   "IV phosphate for severe hypophosphataemia (commonly below 0.5 mmol/L), symptoms, or non-functioning gut: phosphates infusion 0.2-0.5 mmol/kg IV over 6-12 hours, maximum 50 mmol per infusion and no faster than 15 mmol/hour, using the local preparation and protocol; moderate deficiency (0.5-0.7 mmol/L) uses 0.1-0.2 mmol/kg over 6-12 hours if IV route is chosen.",
+   "Replace potassium and magnesium concurrently to local protocol targets; hypomagnesaemia makes potassium and phosphate harder to correct and increases arrhythmia risk."
+  ],
+  "safety": "IV phosphate can cause hypocalcaemia, hyperphosphataemia, hyperkalaemia (preparation-dependent), hypotension and metastatic calcification, especially in renal impairment; monitor calcium, potassium, magnesium, phosphate, renal function and ECG. Refeeding can precipitate cardiac failure, arrhythmia, respiratory weakness and Wernicke encephalopathy if feeding is advanced too fast without thiamine and electrolytes.",
+  "source": "NICE CG32 Nutrition support for adults: refeeding syndrome; phosphates infusion product information and NHS hypophosphataemia guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

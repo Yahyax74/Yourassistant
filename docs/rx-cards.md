@@ -65,3 +65,10 @@ uncovered, 143 both.
 - **3.13.2 batch 3**: 60 critical cards, no exclusions. Coverage:
   436 unique names, 704 of 3,344 positions. Adversarial review
   read all 60, web-checked high-risk doses: no confirmed errors.
+- **3.13.3 batch 4**: 56 cards (cancer supportive/referral and
+  composite/broad-name safety cards; 4 duplicates of batch 1
+  dropped). Coverage: 492 unique names, 808 of 3,344 positions.
+  Adversarial review all 56: 3 confirmed errors fixed (PID in
+  pregnancy doxycycline-free regimen; meningitis adult
+  dexamethasone 10 mg q6h and continuation rule; Listeria cover
+  in severe beta-lactam allergy).

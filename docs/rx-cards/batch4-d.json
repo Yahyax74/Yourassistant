@@ -1,0 +1,244 @@
+[
+  {
+    "name": "Polysubstance use with combined risks",
+    "title": "Polysubstance toxicity — safety card (scope: combined depressant/stimulant risk, not a single-drug antidote protocol)",
+    "lines": [
+      "Scope: identify every substance, dose, timing and co-ingestant (alcohol, benzodiazepines, gabapentinoids, opioids, stimulants, paracetamol); ABCDE, glucose, ECG, temperature and continuous observation take priority over any antidote.",
+      "Opioid respiratory depression: naloxone 400 micrograms IV initially (IM if IV access is not feasible), then 800 micrograms for up to 2 doses at 1-minute intervals if no response, then 2 mg once if still no response; titrate to breathing, not full alertness, and observe for re-sedation as naloxone wears off.",
+      "Stimulant agitation/hypertension/seizure: lorazepam 1-2 mg IV or IM, titrated to effect with airway and respiratory monitoring; cool actively if hyperthermic.",
+      "Alternative/adjunct: diazepam 10 mg slow IV once for severe acute agitation, repeated only with senior/toxicology advice; treat hypoglycaemia, seizures and hyperthermia by cause.",
+      "Do not use flumazenil routinely in mixed overdose or benzodiazepine dependence because of seizure risk; seek toxicology advice, offer take-home naloxone where opioid risk persists, and arrange substance-use follow-up."
+    ],
+    "safety": "Combined depressants multiply respiratory-depression risk even after naloxone; long-acting opioids and sedatives need prolonged observation or a naloxone infusion in a monitored setting. Avoid discharging while sedated, and check paracetamol/salicylate levels where co-ingestion is possible.",
+    "source": "BNF naloxone hydrochloride and lorazepam monographs (accessed 2026-12); summarised, not copied.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pneumonia / pleurisy",
+    "title": "Community-acquired pneumonia (pleuritic pain) — severity-based antibiotics",
+    "lines": [
+      "Scope: community-acquired pneumonia in adults; pleurisy alone without pneumonia needs cause-finding (PE, viral, musculoskeletal) rather than antibiotics. Assess severity (e.g. CURB-65), oxygen saturation, CXR and cultures where indicated.",
+      "Low severity: amoxicillin 500 mg PO three times daily for 5 days; review and extend only if not stable or microbiology dictates.",
+      "Moderate severity: amoxicillin 500 mg PO three times daily for 5 days, adding clarithromycin 500 mg PO twice daily for 5 days if atypical pathogens are suspected.",
+      "High severity: co-amoxiclav 500/125 mg PO three times daily or 1.2 g IV three times daily for 5 days, plus clarithromycin 500 mg PO/IV twice daily for 5 days; give oxygen to target saturation and IV fluids if needed.",
+      "Alternatives for penicillin allergy: doxycycline 200 mg PO on day 1 then 100 mg PO once daily for 4 more days (low/moderate severity), or clarithromycin 500 mg PO twice daily for 5 days; high-severity allergy needs microbiology advice (levofloxacin 500 mg PO/IV twice daily for 5 days is a NICE-listed option with fluoroquinolone precautions).",
+      "Analgesia for pleuritic pain: paracetamol 1 g PO four times daily (max 4 g/day, reduce if <50 kg or hepatic risk); add an NSAID only if renal, GI, cardiac and asthma risks allow."
+    ],
+    "safety": "Check allergy, renal/hepatic function, QT and interacting drugs (macrolides), pregnancy (erythromycin is the listed macrolide alternative), and local resistance. Escalate for hypoxaemia, sepsis, effusion/empyema or failure to improve; do not delay antibiotics in severe disease.",
+    "source": "NICE NG250 Pneumonia: diagnosis and management (2025), antibiotic table; BNF paracetamol. Summarised in own words.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Obstruction (postrenal)",
+    "title": "Postrenal obstruction — decompression card (scope: relief of urinary tract obstruction causing AKI/retention)",
+    "lines": [
+      "Scope: definitive treatment is drainage, not a drug. Bladder-scan and catheterise promptly for retention, record residual volume, and monitor urine output, creatinine and electrolytes after decompression.",
+      "Upper-tract obstruction (hydronephrosis, bilateral obstruction, single/transplant kidney, or infected obstructed system): urgent urology/interventional radiology for stent or nephrostomy; infected obstruction is an emergency and needs sepsis management plus decompression without delay.",
+      "Stop or review nephrotoxics and drugs that worsen retention/AKI (NSAIDs, ACE inhibitors/ARBs and diuretics during acute illness, anticholinergics) with senior advice; correct volume status carefully and watch for post-obstructive diuresis.",
+      "Analgesia: paracetamol 1 g PO/IV four times daily (max 4 g/day, reduce if <50 kg or hepatic risk); avoid NSAIDs in AKI/obstruction unless a specialist directs otherwise.",
+      "Alternative if urethral catheterisation fails or is contraindicated (e.g. suspected urethral injury, blood at meatus): do not force it — urgent urology for suprapubic drainage."
+    ],
+    "safety": "Do not give diuretics or large fluid challenges to 'push through' an obstructed system, and do not delay drainage for imaging when retention with AKI is clear. Fever/rigors with obstruction means infected obstructed kidney until proven otherwise.",
+    "source": "NICE NG148 Acute kidney injury: prevention, detection and management; NICE CG97 lower urinary tract symptoms in men (catheterisation in retention with renal impairment/hydronephrosis). Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Neck bone or ligament injury",
+    "title": "Cervical bone/ligament injury — protection and analgesia card (scope: initial management pending imaging/specialist decision)",
+    "lines": [
+      "Scope: suspected cervical fracture, dislocation or ligament injury after trauma. Protect the spine, assess ABCDE and neurology, and image per NICE criteria (CT cervical spine in adults when indicated; MRI if neurology or ligamentous injury is a concern).",
+      "Analgesia first-line: paracetamol 1 g PO/IV four times daily (max 4 g/day, reduce if <50 kg or hepatic risk).",
+      "Add ibuprofen 400 mg PO three times daily with food for the shortest duration only if no AKI, GI bleeding risk, heart failure, asthma sensitivity or fracture-healing concern from the treating team.",
+      "Alternative for severe pain: morphine immediate-release 5-10 mg PO every 4 hours as required (lower dose in older/frail or renal impairment), with antiemetic and laxative co-prescription and sedation monitoring.",
+      "Definitive care is specialist-led: collar/immobilisation type and duration, reduction, surgery or rehabilitation depend on imaging and stability — do not remove immobilisation or mobilise the neck until cleared."
+    ],
+    "safety": "Do not give high-dose corticosteroids for spinal cord injury. Escalate immediately for weakness, sensory level, priapism, neurogenic shock, severe midline tenderness or deteriorating neurology; reassess after analgesia and avoid oversedation masking examination.",
+    "source": "NICE NG41 Spinal injury: assessment and initial management; BNF-style paracetamol/ibuprofen/morphine dosing summarised from NHS acute-pain guidance.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malignancy or cancer cachexia",
+    "title": "Cancer cachexia — appetite/weight card (scope: cachexia symptoms in advanced cancer, not anticancer therapy)",
+    "lines": [
+      "Scope: this card covers appetite and weight loss in advanced cancer only; cancer treatment itself is oncology-directed. Screen weight/intake, refer to dietitian, and treat reversible contributors (pain, nausea, constipation, mouth problems, depression).",
+      "Option 1, short trial: dexamethasone 3-4 mg PO once daily (dexamethasone-equivalent) for appetite/energy, reviewed within 1-2 weeks and stopped or tapered if no benefit; corticosteroids are generally not continued beyond about 2-3 weeks for cachexia alone.",
+      "Option 2, alternative: megestrol acetate 200-600 mg PO daily in divided doses as a time-limited trial where appetite/weight gain is the goal and thrombotic risk is acceptable; stop if no benefit.",
+      "Do not routinely offer enteral tube feeding or parenteral nutrition solely to treat cachexia in advanced cancer outside a trial or a specific reversible indication; align feeding decisions with goals of care.",
+      "Review benefit and harm at each visit: appetite, weight, function, glucose, mood/sleep, oedema and clot symptoms; deprescribe when burden exceeds benefit."
+    ],
+    "safety": "Megestrol increases oedema, thromboembolism and adrenal-suppression risk; corticosteroids cause hyperglycaemia, insomnia, mood change, infection and muscle wasting with longer use. No drug is standard of care for cachexia — a decision not to prescribe is guideline-consistent.",
+    "source": "ASCO guideline: Management of Cancer Cachexia (J Clin Oncol 2020); ESMO cachexia guidance on corticosteroid duration. Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Male spermatogenic failure (incl. varicocele, undescended, genetic)",
+    "title": "Male spermatogenic failure — cause/safety card (scope: primary testicular failure; no empiric drug restores spermatogenesis)",
+    "lines": [
+      "Scope: primary spermatogenic failure from varicocele, undescended testis, genetic causes (e.g. Klinefelter syndrome, Y-microdeletions) or other testicular damage. Confirm with repeat semen analysis, examination, FSH/LH/testosterone and directed genetic testing with counselling.",
+      "No empiric hormone, antioxidant or supplement regimen is recommended to restore sperm production in primary failure; in particular do not give exogenous testosterone when fertility is desired, as it suppresses spermatogenesis.",
+      "Varicocele: offer repair (surgical ligation or embolisation, specialist choice) only for a palpable varicocele with abnormal semen parameters in a couple seeking fertility; do not treat subclinical varicocele or normal semen parameters.",
+      "Undescended testis in an adult, testicular mass, or non-obstructive azoospermia: urgent urology/andrology referral for malignancy risk assessment, possible orchidopexy/orchidectomy decision, and sperm-retrieval options such as micro-TESE with ICSI where appropriate.",
+      "Counsel on time course (spermatogenesis takes months), partner assessment in parallel, lifestyle factors (heat, smoking, alcohol, anabolic steroids), and long-term endocrine follow-up where hypogonadism coexists; testosterone replacement for hypogonadism is a separate decision once fertility plans are settled."
+    ],
+    "safety": "Genetic findings affect offspring and relatives — provide genetic counselling before assisted reproduction even if initial testing is negative. Do not delay referral where female partner age or ovarian reserve makes time critical.",
+    "source": "EAU Male Infertility guideline; AUA/ASRM Diagnosis and Treatment of Infertility in Men guideline. Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Kidney failure acidosis",
+    "title": "Metabolic acidosis of kidney failure — alkali and escalation card",
+    "lines": [
+      "Scope: chronic metabolic acidosis in CKD/kidney failure (persistently low bicarbonate), distinguished from acute severe acidaemia which needs urgent senior/nephrology and critical-care assessment.",
+      "If bicarbonate is persistently <22 mmol/L, start oral sodium bicarbonate 650 mg PO twice daily and titrate to keep bicarbonate in the normal range (usual total requirement about 0.5-1.0 mEq/kg/day in divided doses), rechecking bicarbonate, potassium, calcium and volume status.",
+      "Alternative alkali: sodium citrate solution where tablets are not tolerated, with the same bicarbonate target and monitoring; account for the sodium load in hypertension, heart failure and oedema.",
+      "Treat contributors: review diet acid load with renal dietitian, correct hyperkalaemia, stop precipitants, and optimise CKD care; alkali is adjunctive, not a substitute for dialysis planning.",
+      "Escalate urgently for severe acidaemia with dyspnoea, hyperkalaemia, fluid overload, uraemic symptoms or AKI — IV bicarbonate and/or renal replacement therapy are specialist decisions, not routine ward titration."
+    ],
+    "safety": "Over-correction causes metabolic alkalosis, sodium/volume overload, hypertension and hypokalaemia/hypocalcaemia shifts; confirm a low bicarbonate on repeat testing before starting and monitor after every dose change. Citrate increases aluminium absorption — avoid aluminium-containing antacids.",
+    "source": "KDIGO CKD guideline (bicarbonate <22 mmol/L: oral bicarbonate to normal range) and National Kidney Foundation metabolic acidosis update (starting dose/titration). Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ischaemic stroke (dominant hemisphere)",
+    "title": "Acute ischaemic stroke — reperfusion and antiplatelet card (dominant-hemisphere deficits do not change drug choice)",
+    "lines": [
+      "Scope: acute ischaemic stroke in adults, including dominant-hemisphere presentations (aphasia, dominant-hand weakness). Immediate brain imaging to exclude haemorrhage, glucose check, swallow screen before oral intake, and stroke-unit admission.",
+      "Thrombolysis if eligible within 4.5 hours of onset and haemorrhage excluded: alteplase 0.9 mg/kg IV (max 90 mg), 10% as bolus over 1 minute and the remainder infused over 60 minutes, in an organised stroke service.",
+      "Alternative thrombolytic where local protocol uses it: tenecteplase 0.25 mg/kg IV as a single bolus (max 25 mg) — never confuse with the higher STEMI dose. Consider thrombectomy referral for confirmed large-vessel occlusion within the guideline window.",
+      "Antiplatelet: aspirin 300 mg PO once daily as soon as possible within 24 hours once haemorrhage is excluded (rectal/enteral route if swallow unsafe), continued for 2 weeks before switching to long-term secondary prevention per stroke team; timing after thrombolysis follows specialist protocol.",
+      "Do not lower blood pressure routinely in ischaemic stroke; for thrombolysis candidates, pressure above 185/110 mmHg needs specialist-directed control before treatment. Arrange aphasia-aware communication, speech/swallow and rehabilitation assessment."
+    ],
+    "safety": "Thrombolysis risks symptomatic intracranial haemorrhage and angioedema; apply eligibility/contraindication checks exactly and do not give aspirin/anticoagulants around thrombolysis except as the stroke protocol directs. Dominant-hemisphere aphasia must not delay imaging or consent processes — use supported communication/next of kin.",
+    "source": "NICE NG128 Stroke and TIA in over 16s; NICE technology appraisals for alteplase/tenecteplase; standard stroke thrombolysis dosing summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Instability / dislocation (incl. recurrent)",
+    "title": "Joint instability/dislocation — reduction and analgesia card (scope: acute dislocation and recurrent instability, joint-specific technique excluded)",
+    "lines": [
+      "Scope: acute joint dislocation or recurrent instability. Assess neurovascular status before and after any reduction, image to exclude fracture, and use a joint-specific reduction technique by a trained clinician — this card covers analgesia/sedation safety, not technique.",
+      "Analgesia: paracetamol 1 g PO/IV four times daily (max 4 g/day, reduce if <50 kg or hepatic risk), plus ibuprofen 400 mg PO three times daily with food for a short course if renal/GI/cardiac/asthma risks allow.",
+      "For severe pain or reduction: morphine immediate-release 5-10 mg PO every 4 hours as required, or titrated IV morphine in a monitored setting (lower doses in older/frail patients), with antiemetic, laxative and sedation/respiratory monitoring; procedural sedation only with trained staff, fasting assessment and resuscitation equipment.",
+      "After reduction: confirm position clinically and radiologically, immobilise/sling as directed for that joint, give written return advice, and arrange physiotherapy/orthopaedic follow-up; recurrent dislocation needs specialist assessment for stabilisation rather than repeated emergency reductions alone.",
+      "Alternative where NSAIDs are unsafe: paracetamol plus opioid as above, ice/elevation and splinting; intra-articular local anaesthetic is an option only within local protocol and trained practice."
+    ],
+    "safety": "Do not attempt reduction with an associated fracture, open injury, neurovascular compromise or an irreducible joint without orthopaedic involvement. Document pre/post-reduction neurovascular status and escalate for compartment-syndrome pain, numbness or a pale/cool limb.",
+    "source": "BNF-style analgesic dosing summarised from NHS acute-pain guidance; general orthopaedic emergency principles. Summarised in own words.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infection or sepsis (chest, urine, abdomen, skin)",
+    "title": "Sepsis from chest/urine/abdomen/skin — early bundle card (scope: recognition and first-hour actions; antibiotic choice by source and local policy)",
+    "lines": [
+      "Scope: suspected sepsis in adults from pulmonary, urinary, abdominal or skin/soft-tissue sources. Stratify risk (e.g. NEWS2), involve a senior decision-maker, take cultures/lactate/bloods without delaying antibiotics, and identify the source for control (drainage, catheter relief, debridement referral).",
+      "High risk of severe illness/death: give IV broad-spectrum antibiotics within 1 hour of recognition, choosing the regimen by likely source, allergy, prior microbiology and local antimicrobial policy; review and narrow at 24-48 hours with cultures.",
+      "Example severe intra-abdominal/undifferentiated regimen where local policy supports it: piperacillin-tazobactam 4.5 g IV every 6 hours (renal adjustment required), with gentamicin 5-7 mg/kg IV once daily added only for shock/resistance risk with levels and renal monitoring.",
+      "Fluids/oxygen: balanced crystalloid boluses (e.g. 250-500 mL IV with reassessment, larger volumes in shock per senior/critical-care guidance) and oxygen to target saturation; catheterise and monitor urine output and lactate clearance.",
+      "Alternative for penicillin allergy or resistant organisms: microbiology-directed therapy (e.g. meropenem 1 g IV every 8 hours in septic shock where indicated) — do not improvise combinations; escalate to critical care for hypotension despite fluids, rising lactate or organ failure."
+    ],
+    "safety": "Antibiotic doses above are examples for normal renal function and must be checked against local policy, weight, renal/hepatic function and allergy; gentamicin is nephro/ototoxic. Source control delayed is treatment failed — obstructed infected kidney, abscess, necrotising skin infection and perforated abdomen need procedural referral in parallel.",
+    "source": "NICE suspected sepsis guideline (NG253, replacing NG51) for timing/escalation; WSES intra-abdominal infection pathways for example dosing. Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ileus or bowel obstruction",
+    "title": "Ileus / bowel obstruction — drip-and-suck card (scope: initial conservative management pending surgical decision)",
+    "lines": [
+      "Scope: mechanical bowel obstruction or paralytic ileus in adults. Keep nil by mouth, insert a nasogastric tube on free drainage/intermittent suction if vomiting or distended, give IV crystalloid fluids with electrolyte correction, catheterise for strict fluid balance, and obtain urgent surgical review and imaging.",
+      "Correct potassium and other electrolytes (hypokalaemia perpetuates ileus), stop or reduce precipitants where possible (opioids, anticholinergics), mobilise as able, and reassess abdomen, pain pattern, lactate and observations frequently.",
+      "Antiemetic: ondansetron 4 mg IV as required (check QT and interacting drugs); nasogastric decompression is the main anti-vomiting measure.",
+      "Analgesia: paracetamol 1 g IV four times daily while nil by mouth (max 4 g/day, reduce if <50 kg or hepatic risk); use opioids sparingly at the lowest effective dose because they worsen ileus, and avoid NSAIDs if AKI, bleeding risk or anastomotic concerns.",
+      "Alternative/definitive: many adhesive small-bowel obstructions resolve with 2-3 days of conservative care, but strangulation, peritonism, closed-loop obstruction, hernia incarceration or deterioration means emergency surgery; large-bowel obstruction may need endoscopic stent or surgery by specialist decision. Never give laxatives or oral contrast/feed against surgical advice."
+    ],
+    "safety": "Constant severe pain replacing colicky pain, fever, tachycardia, rising lactate/WCC, guarding or free air suggests ischaemia/perforation — escalate immediately. Confirm NG tube position before use and record aspirate losses for replacement.",
+    "source": "Association of Surgeons/RCS emergency general surgery commissioning guidance and WSES adhesive small-bowel obstruction (Bologna) guidelines, summarised; BNF-style paracetamol/ondansetron dosing.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hypoxaemia from lung disease (pneumonia, COPD, oedema)",
+    "title": "Hypoxaemia from lung disease — oxygen-target card (scope: oxygen titration; cause-specific therapy in parallel)",
+    "lines": [
+      "Scope: hypoxaemia due to pneumonia, COPD exacerbation or pulmonary oedema. Oxygen treats hypoxaemia, not breathlessness alone; prescribe a target saturation range and treat the underlying cause at the same time (antibiotics, bronchodilators/steroids, diuresis/vasodilation per the relevant diagnosis and senior plan).",
+      "Most acutely ill adults: titrate oxygen (nasal cannulae, mask or reservoir mask as needed) to SpO2 94-98%; in critical illness start high-flow reservoir oxygen at 15 L/min pending reliable oximetry, then titrate down to target.",
+      "At risk of hypercapnic respiratory failure (COPD and similar): target SpO2 88-92% pending blood gases, typically starting with a 28% Venturi mask at 4 L/min, then adjust to gas results and any oxygen alert card.",
+      "Obtain arterial/venous blood gas, reassess work of breathing and consciousness, and escalate to critical care for rising CO2 with acidosis, exhaustion, refractory hypoxaemia or reduced consciousness; non-invasive ventilation is a specialist decision in hypercapnic acidosis.",
+      "Alternative delivery: high-flow nasal oxygen or CPAP only in monitored settings with critical-care/respiratory input, particularly for pulmonary oedema or pneumonia with high oxygen requirements."
+    ],
+    "safety": "Over-oxygenation in hypercapnia risk worsens CO2 retention and mortality; under-oxygenation injures organs — the target range is the prescription. Do not remove oxygen abruptly in a dependent patient for transfer or imaging without a portable supply and monitoring.",
+    "source": "British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings (2017). Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Hip / pelvic fracture (incl. occult and insufficiency)",
+    "title": "Hip/pelvic fracture — analgesia and early-surgery card (scope: suspected/confirmed fracture including occult and insufficiency patterns)",
+    "lines": [
+      "Scope: hip fracture and pelvic fracture in adults, including occult fracture with negative X-ray and insufficiency fracture. Assess pain immediately, give analgesia before imaging/movement, check neurovascular status, bloods, ECG and anticoagulant use, and refer orthopaedics (plus major-trauma pathway for unstable pelvic injury).",
+      "Paracetamol 1 g PO/IV every 6 hours pre- and post-operatively unless contraindicated (max 4 g/day, reduce if <50 kg or hepatic risk).",
+      "Add immediate-release opioid if paracetamol is insufficient: morphine 5-10 mg PO every 4 hours as required (start lower, e.g. 2.5-5 mg, in older/frail or renal impairment), with antiemetic and laxative; titrate IV morphine in monitored settings for severe pain.",
+      "Consider a fascia iliaca/femoral nerve block by trained personnel if pain persists or to limit opioid dose; a block never substitutes for early surgery. Hip-fracture surgery should be on the day of, or day after, admission once correctable problems are addressed.",
+      "Occult fracture: if hip fracture is suspected despite adequate negative X-rays, offer MRI, or CT if MRI is unavailable within 24 hours or contraindicated; protect weight-bearing until excluded. Insufficiency fracture: analgesia as above, protected mobilisation, bone-health assessment and specialist follow-up.",
+      "Alternative: NSAIDs are not recommended in hip fracture (GI, renal and cardiac harms in this population); use paracetamol, opioid titration and nerve block instead."
+    ],
+    "safety": "Reassess pain within 30 minutes of analgesia and hourly until settled; watch for opioid sedation/delirium, pressure damage, VTE and decompensation of comorbidity. Pelvic fracture with hypotension is a haemorrhage emergency — activate major-haemorrhage/trauma protocols rather than analgesia alone.",
+    "source": "NICE CG124 Hip fracture: management (analgesia, imaging, timing of surgery); BNF-style opioid dosing summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "High solute intake / MDMA effect",
+    "title": "High solute intake / MDMA effect — sodium-direction safety card (scope: distinguish hypernatraemia from MDMA hyponatraemia before giving fluids)",
+    "lines": [
+      "Scope: these are opposite sodium problems. High solute intake with inadequate water causes hypernatraemia and thirst/dehydration; MDMA more typically causes hyponatraemia (antidiuresis plus excess water drinking), hyperthermia, agitation and serotonin toxicity. Check sodium, glucose, temperature, CK, renal function and ECG before fluid decisions.",
+      "MDMA agitation, hypertension, seizures or hyperthermia: lorazepam 1-2 mg IV/IM titrated to effect with airway monitoring, plus aggressive external cooling for hyperthermia (undress, evaporative cooling, ice packs; ice-bath immersion in extreme cases with critical-care help). Antipyretics do not treat this hyperthermia.",
+      "MDMA hyponatraemia: restrict free water in mild/asymptomatic cases with serial sodium monitoring; do not push oral/IV hypotonic fluids. Severe symptomatic hyponatraemia (seizures, coma, cerebral oedema) needs hypertonic 3% saline only under specialist/critical-care direction (e.g. 100 mL IV over 10 minutes per toxicology protocol) with controlled correction limits.",
+      "Hypernatraemia from solute load: stop the solute source, replace water deficit orally if safe or with IV hypotonic fluid under senior guidance, correcting sodium slowly with frequent rechecks; treat the cause (access to water, diabetes insipidus, osmotic diuresis) in parallel.",
+      "Alternative/adjunct: diazepam 10 mg slow IV once for severe agitation where lorazepam is unavailable, with toxicology advice; cyproheptadine for serotonin syndrome is a specialist adjunct only and never delays benzodiazepines and cooling."
+    ],
+    "safety": "Correcting chronic hypernatraemia or hyponatraemia too fast risks cerebral oedema or osmotic demyelination respectively — set an explicit 24-hour correction limit with specialist input. Dantrolene is not a substitute for cooling and sedation in MDMA hyperthermia.",
+    "source": "MDMA toxicity reviews and hospital toxicology handbooks (benzodiazepines, cooling, hyponatraemia management); BNF lorazepam/diazepam dosing. Summarised.",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urinary frequency, not polyuria",
+    "title": "Urinary frequency without polyuria — overactive-bladder card (scope: frequency/urgency after excluding infection, retention and systemic causes)",
+    "lines": [
+      "Scope: daytime frequency/urgency with normal total urine volume. First exclude urinary infection, retention with overflow, pregnancy, hyperglycaemia, diuretics/caffeine/alcohol effect and red flags (haematuria, pain, fever, neurological symptoms); use a bladder diary and post-void residual where indicated.",
+      "Non-drug first line for overactive bladder: bladder training, timed voiding, caffeine/alcohol reduction, weight and constipation management, and review of culprit medicines; do not restrict total fluid intake excessively.",
+      "Drug option: oxybutynin immediate-release 2.5-5 mg PO two to three times daily, reviewed at about 4 weeks for benefit and anticholinergic effects; alternatives in class include tolterodine 2 mg PO twice daily or solifenacin 5 mg PO once daily per local formulary.",
+      "Alternative where antimuscarinics are contraindicated, ineffective or not tolerated: mirabegron 50 mg PO once daily (25 mg in significant renal/hepatic impairment), with blood-pressure monitoring.",
+      "Stop or switch if no meaningful benefit after an adequate trial, and refer urology/continence services for persistent, mixed or complicated symptoms, recurrent infection, retention or haematuria."
+    ],
+    "safety": "Antimuscarinics cause dry mouth, constipation, blurred vision, retention and confusion; avoid immediate-release oxybutynin in frail older people at risk of sudden physical/mental deterioration and review total anticholinergic load. Mirabegron is contraindicated in severe uncontrolled hypertension (systolic >180 or diastolic >110 mmHg).",
+    "source": "NICE NG123 urinary incontinence in women, NICE CG97 LUTS in men, NICE TA290 mirabegron; NHS overactive-bladder pathways for dosing. Summarised.",
+    "audience": [
+      "adult"
+    ]
+  }
+]

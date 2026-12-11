@@ -1,0 +1,242 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: biopsy-defined complement/immune-complex disease; this card does not authorise starting immunosuppression without nephrology.",
+   "Exclude and treat drivers first: infection, autoimmune disease, and (age ≥50) monoclonal gammopathy; immune-complex GN treatment is directed at its cause.",
+   "Supportive for all, nephrology-titrated: ACE inhibitor or ARB orally once daily for BP/proteinuria (dose by BP, potassium, creatinine), statin if indicated, salt restriction, oedema/diuretic only if volume-overloaded.",
+   "If proteinuria >1 g/day and/or kidney function declining over ≥6 months: nephrology may use mycophenolate mofetil plus glucocorticoid orally; if inadequate response, complement inhibition (e.g. eculizumab IV) or trial referral is specialist-only — dose/duration set by specialist protocol.",
+   "Alternatives/escalation: clone-directed therapy if monoclonal gammopathy-driven; rapidly progressive course needs urgent nephrology, not routine outpatient titration."
+  ],
+  "name": "C3 glomerulopathy / membranoproliferative GN",
+  "safety": "Before immunosuppression: infection screen (TB, hepatitis B/C, HIV), vaccination review, pregnancy/contraception counselling for mycophenolate, bone/gastric/PJP prophylaxis per specialist. Monitor creatinine, potassium, BP, proteinuria, FBC/LFTs. Complement blockade raises meningococcal risk — vaccination/prophylaxis per protocol.",
+  "source": "KDIGO 2021 Glomerular Diseases guideline (immunoglobulin- and complement-mediated GN / MPGN pattern), summarised in own words.",
+  "title": "C3 glomerulopathy / MPGN — specialist, cause-directed (scope: no empiric immunosuppression dose)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Remove from source; ABCDE. Give 100% oxygen immediately by tight-fitting non-rebreather mask at 15 L/min (or via endotracheal tube if ventilated) — do not wait for carboxyhaemoglobin result.",
+   "Continue 100% oxygen until asymptomatic and carboxyhaemoglobin <3–5%; typically at least 4–6 hours, longer in pregnancy. Standard pulse oximetry is unreliable — use co-oximetry blood gas.",
+   "Discuss hyperbaric oxygen urgently with toxicology/hyperbaric service if: loss of consciousness/coma, seizures, focal neurology/cerebellar signs, myocardial ischaemia/arrhythmia, severe metabolic acidosis, carboxyhaemoglobin >25%, or pregnancy with symptoms/raised level. Evidence is mixed; decision is specialist-led.",
+   "Alternative/supportive: treat hypotension, arrhythmia and ischaemia by standard protocols; ECG and troponin in moderate–severe exposure; check co-exposed people and ensure source made safe before discharge."
+  ],
+  "name": "Carbon monoxide",
+  "safety": "Do not discharge to the same environment until source checked. Untreated pneumothorax is a contraindication to hyperbaric therapy. Arrange follow-up for delayed neuropsychiatric symptoms. In smoke inhalation with coma/shock/severe lactic acidosis, also consider cyanide and seek toxicology advice.",
+  "source": "ACEP/AHA carbon monoxide guidance and toxicology references, summarised in own words.",
+  "title": "Carbon monoxide poisoning — high-flow oxygen first"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Confirm adjusted calcium, ECG, U&E/creatinine, phosphate, PTH, vitamin D, myeloma screen as indicated; stop thiazides, lithium, calcium/vitamin D supplements and review cause.",
+   "If dehydrated or adjusted calcium ≥3.0 mmol/L: sodium chloride 0.9% IV, typically 4–6 L over 24 hours if cardiac/renal function allows (reduce and monitor closely if elderly, heart failure or renal impairment); reassess calcium after rehydration.",
+   "If calcium remains >3.0 mmol/L after fluids or severe/symptomatic: zoledronic acid 4 mg IV infusion over at least 15 minutes, single dose (specialist; dose-reduce/avoid in renal impairment). Alternative: pamidronate 30–90 mg IV at 20 mg/hour by severity, or ibandronic acid per specialist.",
+   "Severe symptomatic hypercalcaemia needing faster fall: calcitonin may be added by specialist while bisphosphonate takes effect (effect over 2–4 days). Granulomatous/vitamin-D-mediated or lymphoma causes may need glucocorticoid — specialist decision.",
+   "Loop diuretic is not a calcium-lowering treatment; use only for fluid overload. Dialysis referral if severe renal failure/refractory."
+  ],
+  "name": "High calcium",
+  "safety": "Monitor fluid balance, U&E, calcium (nadir 2–4 days; overshoot hypocalcaemia possible), renal function. Avoid zoledronic acid in tumour hypercalcaemia if creatinine >400 micromol/L per BNF — seek endocrine/renal advice. Dental/ONJ and pregnancy cautions for bisphosphonates.",
+  "source": "BNF (zoledronic acid) and Society for Endocrinology acute hypercalcaemia guidance, summarised in own words.",
+  "title": "Hypercalcaemia — saline rehydration, then antiresorptive if needed"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: hypoxic/ischaemic liver injury after circulatory failure. There is no proven liver-specific drug; do not give N-acetylcysteine for this indication alone.",
+   "Restore hepatic perfusion/oxygen delivery by treating the cause: fluids/vasopressors for hypovolaemic or septic shock, cardiac output optimisation/reperfusion for cardiogenic shock, oxygen/ventilation for respiratory failure — drug doses follow the shock/cause protocol, titrated to MAP, lactate and urine output.",
+   "Stop or avoid hepatotoxic drugs; reduce doses of hepatically/renally cleared medicines during AKI/liver injury; avoid NSAIDs.",
+   "Monitor aminotransferases, INR, bilirubin, glucose, lactate, creatinine daily initially; enzymes usually fall within days and normalise over about 1–2 weeks once perfusion restored.",
+   "Alternative/escalation: hepatology/critical care if encephalopathy, INR rising, hypoglycaemia, or no improvement — reconsider paracetamol, viral, biliary and vascular causes. Transplant is rarely indicated."
+  ],
+  "name": "Ischaemic hepatitis (shock liver)",
+  "safety": "A very high transaminase alone does not prove paracetamol poisoning — but always check paracetamol level/history in undifferentiated cases. Correct hypoglycaemia promptly. Prognosis is driven by the underlying circulatory illness.",
+  "source": "MSD Manual Professional Edition (ischaemic hepatitis) and hypoxic hepatitis reviews, summarised in own words.",
+  "title": "Ischaemic hepatitis (shock liver) — treat perfusion, no liver-specific drug"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: closed basilar skull fracture ± CSF leak. ABCDE, neuro observations, CT head/cervical spine as indicated, urgent neurosurgery/ENT/maxillofacial referral by fracture pattern.",
+   "Do NOT give routine prophylactic antibiotics for closed basilar fracture or CSF leak alone — trials show no meningitis prevention benefit. Treat meningitis immediately if it develops (see meningitis card).",
+   "Avoid nasogastric tubes, nasopharyngeal airways and nasal instrumentation if anterior skull base fracture possible — use oral route. Advise no nose-blowing/straining; head-up positioning for CSF leak per specialist.",
+   "Analgesia/antiemetic by severity per local protocol (e.g. paracetamol orally/IV; opioid IV only if needed with neuro monitoring). Open/depressed fracture is different: early IV antibiotics and tetanus update per local trauma protocol, specialist-led.",
+   "Persistent CSF leak beyond about 7–10 days, pneumocephalus, cranial nerve deficit or vascular injury: specialist repair/endovascular decisions; consider pneumococcal vaccination advice from specialist."
+  ],
+  "name": "Skull base fracture",
+  "safety": "Watch for meningitis (fever, headache, neck stiffness), delayed intracranial bleed, carotid/vertebral injury and facial nerve palsy. Sedating analgesia can mask GCS — reassess frequently. Do not pack nose/ear to stop CSF leak.",
+  "source": "Cochrane review of antibiotic prophylaxis in basilar skull fracture; trauma/neurosurgical guidance, summarised in own words.",
+  "title": "Skull base fracture — protect airway/brain, no routine antibiotic prophylaxis"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: suspected urethral trauma (blood at meatus, perineal/scrotal haematoma, high-riding prostate, pelvic fracture, inability to void). No drug treats the injury itself.",
+   "Do NOT pass a urethral catheter before urology assessment/retrograde urethrogram. If bladder drainage is urgently needed, suprapubic catheter by urology/suitably trained clinician is the usual diversion.",
+   "Partial blunt anterior injury: urinary diversion by suprapubic or (only if urology advises) urethral catheter. Complete blunt anterior injury: urology may choose immediate urethroplasty. Posterior injury: early endoscopic realignment if feasible, otherwise suprapubic diversion and delayed urethroplasty (>3 months).",
+   "Analgesia per local protocol; antibiotics only for infection, open injury or peri-operative prophylaxis per urology/local policy — not as a substitute for diversion/repair. Tetanus update if open wound."
+  ],
+  "name": "Urethral injury",
+  "safety": "Forcing a catheter can convert a partial tear to complete disruption and cause false passage/stricture. Treat associated pelvic fracture haemorrhage first (ABCDE). Document meatal blood, voiding, prostate exam findings and urine output.",
+  "source": "EAU Guidelines on Urological Trauma, summarised in own words.",
+  "title": "Urethral injury — do not catheterise blindly; urology first"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: undifferentiated suspected lymphoma/malignancy. This card intentionally gives no chemotherapy regimen — treatment is subtype-, stage- and fitness-specific and specialist-prescribed only.",
+   "Urgent suspected-cancer/haematology referral; adequate tissue diagnosis (excision lymph-node biopsy preferred for suspected lymphoma over fine-needle aspiration), staging and baseline bloods per specialist pathway.",
+   "Avoid corticosteroids before biopsy in a stable patient — they can shrink lymphoid tissue and obscure histology. Exception: life/organ-threatening compression or other emergency, after immediate specialist discussion.",
+   "Treat emergencies on their own protocols and escalate same day: airway/SVC obstruction, spinal cord compression, tumour lysis (hyperkalaemia, hyperphosphataemia, AKI), hypercalcaemia, neutropenic sepsis, uncontrolled bleeding.",
+   "Supportive alternatives while awaiting diagnosis: analgesia, antiemetics, VTE assessment, transfusion only by thresholds/symptoms and local policy; involve palliative care early if advanced disease/symptom burden."
+  ],
+  "name": "Lymphoma or cancer",
+  "safety": "Do not start steroids, chemotherapy or immunotherapy from this card. Fever during/after chemotherapy or immunosuppression is neutropenic sepsis until proven otherwise — antibiotics within 1 hour per local policy. Check pregnancy, infection screen and organ function before any systemic therapy (specialist).",
+  "source": "NICE NG52 Non-Hodgkin lymphoma: diagnosis and management; NICE suspected-cancer referral principles, summarised in own words.",
+  "title": "Lymphoma or cancer — tissue diagnosis first; no empiric chemotherapy/steroids (safety scope card)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Blood cultures and lactate first only if no delay. Suspected bacterial meningitis: ceftriaxone 2 g IV every 12 hours. Add amoxicillin 2 g IV every 4 hours if age ≥60, pregnant, immunocompromised, diabetes or alcohol misuse (Listeria cover).",
+   "Dexamethasone 10 mg IV every 6 hours (adult dose) with or just before the first antibiotic dose in suspected bacterial meningitis; continue only if S. pneumoniae or H. influenzae type b is confirmed, and stop for other causes (microbiology-led).",
+   "Encephalitis possible (confusion/behaviour change, seizures, focal signs): add aciclovir 10 mg/kg IV every 8 hours immediately (ideal/adjusted body weight if obese; renal dose adjustment). If HSV confirmed, usually 14 days, 21 days if immunocompromised — specialist-led.",
+   "Durations by organism (microbiology-led): meningococcal about 5 days if good recovery; pneumococcal 10–14 days; Haemophilus 7–10 days; Listeria 21 days. De-escalate/stop by cultures, PCR and CSF results.",
+   "Alternatives: true penicillin/cephalosporin anaphylaxis — chloramphenicol 25 mg/kg IV every 6 hours per microbiology; add vancomycin only for resistance risk/neurosurgical infection per microbiology.",
+   "Severe beta-lactam allergy with Listeria risk factors (age 60 or over, pregnancy, immunocompromise, diabetes, alcohol dependence): add co-trimoxazole (unlicensed for this use) to chloramphenicol on infection/microbiology advice, so Listeria cover is not lost."
+  ],
+  "name": "Meningitis or encephalitis",
+  "safety": "Antibiotics/aciclovir must not wait for CT or lumbar puncture. Aciclovir: hydrate, infuse slowly, monitor creatinine — crystal nephropathy risk. Dexamethasone: glucose/BP monitoring; avoid delaying antibiotics to give it. Notify public health for meningococcal disease; contact prophylaxis per public-health advice.",
+  "source": "NICE NG240 Meningitis (bacterial) and meningococcal disease; UK joint specialist/encephalitis guidance; BNF dosing principles, summarised in own words.",
+  "title": "Meningitis or encephalitis — empiric IV therapy within 1 hour, do not wait for LP/CT"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Immediate CT head and stroke/neurosurgical referral. Do not give aspirin, thrombolysis or anticoagulation before haemorrhage is excluded.",
+   "Acute ischaemic stroke, eligible and within 4.5 hours of onset: IV thrombolysis by stroke team — tenecteplase 0.25 mg/kg IV single bolus (max 25 mg) OR alteplase 0.9 mg/kg IV (max 90 mg; 10% bolus, remainder infused over 60 minutes). Assess thrombectomy in parallel for large-vessel occlusion.",
+   "Ischaemic stroke after haemorrhage excluded (and timing after thrombolysis per stroke team): aspirin 300 mg orally once daily initially (rectal/enteral if dysphagic), started as soon as possible within 24 hours; longer-term antiplatelet/statin per stroke team.",
+   "Aneurysmal subarachnoid haemorrhage: nimodipine 60 mg orally/enterally every 4 hours for 21 days, started within 96 hours (30 mg every 4 hours in cirrhosis; specialist may split dose if hypotensive). Urgent neurosurgical/interventional securing of aneurysm; no aspirin/thrombolysis.",
+   "Intracerebral haemorrhage: no aspirin/thrombolysis; BP lowering and anticoagulant reversal only per stroke/neurosurgical protocol."
+  ],
+  "name": "Stroke / SAH",
+  "safety": "Thrombolysis: BP must be ≤185/110 mmHg before and controlled after; check glucose, platelets/INR, recent surgery/bleeding/anticoagulants. Nimodipine is enteral only — never IV from oral preparation; watch hypotension. SAH: avoid hypotension/hypoxia, treat seizures/hydrocephalus via specialists.",
+  "source": "NICE NG128 Stroke and TIA in over 16s; BNF/product dosing for thrombolytics and nimodipine, summarised in own words.",
+  "title": "Stroke / SAH — image first, then pathway-specific drug (scope: ischaemic vs haemorrhagic separated)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "ABCDE, large-bore IV/IO access, monitor, lactate, blood gas, group-and-save/crossmatch. Treat the cause in parallel; vasopressors do not replace volume/blood/source control.",
+   "Blood loss (traumatic haemorrhage): control bleeding, activate major-haemorrhage protocol, balanced blood products over large crystalloid volumes. Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g IV infusion over 8 hours per protocol. Permissive hypotension until surgical control unless traumatic brain injury (higher BP target per trauma team).",
+   "Burns: balanced crystalloid IV resuscitation titrated to urine output/perfusion using a burns formula/protocol set by burns centre (formula volume is an estimate, not a fixed prescription); early burns-centre referral, analgesia, warming, tetanus update. Watch airway/inhalation injury.",
+   "Pancreatitis with hypovolaemia: balanced crystalloid IV (e.g. Hartmann's/lactated Ringer's) with frequent reassessment — moderate, goal-directed fluids rather than indiscriminate large-volume infusion; analgesia, antiemetic, oxygen to target, early enteral nutrition when tolerated. Antibiotics only for proven/suspected infected necrosis or other infection, specialist-led.",
+   "Alternative/escalation: if MAP remains low despite volume/blood, critical-care vasopressor (usually noradrenaline IV infusion titrated to MAP ≥65 mmHg) while cause is corrected."
+  ],
+  "name": "Shock (blood loss, burns, pancreatitis)",
+  "safety": "TXA after 3 hours from injury may harm — do not start late for trauma. Over-resuscitation worsens burns/pancreatitis (compartment syndrome, pulmonary oedema); under-resuscitation worsens AKI. Reassess lungs, urine output, lactate and abdomen frequently. Calcium monitoring during massive transfusion.",
+  "source": "NICE NG39 Major trauma; CRASH-2/TXA trauma guidance; burns and acute pancreatitis specialist guidance, summarised in own words.",
+  "title": "Shock — cause-split resuscitation (scope: blood loss, burns, pancreatitis only)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Treat as high-risk sepsis: ABCDE, oxygen to target, blood cultures, lactate, bloods/urine/sputum as indicated — investigations must not delay antibiotics.",
+   "Broad-spectrum IV antibiotics within 1 hour, chosen by likely source, allergy, resistance risk and local antimicrobial policy (no single regimen fits all sources); review/de-escalate at 48–72 hours by cultures. Source control (drainage, debridement, catheter removal, surgery) as soon as feasible.",
+   "Fluids if hypoperfusion/hypotension/lactate raised: balanced crystalloid IV bolus 250–500 mL over <15 minutes, reassess after each bolus (lungs, BP, capillary refill, urine output, lactate); seek senior/critical-care help if not improving after about 1 L or sooner if overload risk.",
+   "If MAP <65 mmHg despite fluids: critical-care noradrenaline IV infusion titrated to MAP ≥65 mmHg (peripheral start only per local critical-care protocol). Hydrocortisone IV only for refractory septic shock per critical care.",
+   "Alternatives by source: meningitis, pneumonia, urinary, abdominal and neutropenic sepsis each have source-specific regimens — follow those cards/local policy rather than a generic antibiotic dose here."
+  ],
+  "name": "Sepsis (infection with confusion)",
+  "safety": "Confusion may also be hypoxia, hypoglycaemia, stroke, meningitis or drugs — check glucose and reassess. Fluid overload risk in heart failure/CKD/elderly: smaller boluses, frequent lung exam. Document allergy and prior resistant organisms/MRSA/ESBL risk.",
+  "source": "NICE sepsis guidance (NG51 lineage/current sepsis guideline) and Surviving Sepsis Campaign principles, summarised in own words.",
+  "title": "Sepsis with confusion — antibiotics within 1 hour, measured fluids, source control"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Assess severity, oxygen saturation, CURB65 if pneumonia suspected; test for influenza/COVID when result changes treatment/isolation. Oxygen to target saturation; antibiotics are not for uncomplicated viral infection.",
+   "Influenza, hospitalised/severe or high-risk: oseltamivir 75 mg orally twice daily for 5 days, started as soon as possible (renal dose adjustment; longer course only specialist advice). Low-risk non-severe influenza: usually supportive care/antipyretic, no routine antiviral.",
+   "COVID-19, mild–moderate but high risk of progression and within 5 days of symptoms: nirmatrelvir 300 mg with ritonavir 100 mg orally twice daily for 5 days if eligible (150 mg/100 mg twice daily if eGFR 30–<60; avoid/seek specialist if eGFR <30 or severe liver disease). Alternative if interactions/contraindication: remdesivir IV per specialist/local pathway.",
+   "Community-acquired pneumonia, low severity: amoxicillin 500 mg orally three times daily for 5 days. Moderate: amoxicillin 500 mg orally three times daily for 5 days, add clarithromycin 500 mg orally twice daily for 5 days if atypical suspected. High severity: co-amoxiclav 1.2 g IV three times daily plus clarithromycin 500 mg IV/orally twice daily, 5 days then review (oral co-amoxiclav 500/125 mg three times daily when suitable).",
+   "Penicillin allergy alternatives (by severity/allergy type, local policy): doxycycline 200 mg orally day 1 then 100 mg once daily to complete 5 days, or clarithromycin 500 mg twice daily for 5 days; high-severity allergy — microbiology advice (levofloxacin only if benefits outweigh fluoroquinolone risks)."
+  ],
+  "name": "Respiratory infection (influenza, COVID, pneumonia)",
+  "safety": "Nirmatrelvir/ritonavir has major CYP3A interactions — full medicines reconciliation/pharmacy check mandatory. Clarithromycin prolongs QT and interacts (statins, anticoagulants). Review IV antibiotics at 48 hours, step down to oral, stop at 5 days if stable/afebrile per guidance. Escalate if hypoxic, CURB65 high, or septic.",
+  "source": "NICE NG250 Pneumonia; WHO influenza guidance; BNF/product dosing for oseltamivir and nirmatrelvir/ritonavir, summarised in own words.",
+  "title": "Respiratory infection — test, then influenza / COVID / pneumonia pathway (scope separated)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: drug lines below are for benign prostatic enlargement/LUTS only. They do not treat prostate cancer.",
+   "Voiding LUTS: tamsulosin 400 micrograms orally once daily (modified-release, same time each day). Review symptoms/adverse effects at 4–6 weeks, then 6–12 monthly. Alternatives if intolerant: alfuzosin or doxazosin orally per BNF/local formulary.",
+   "Enlarged prostate (>30 g or PSA >1.4 ng/mL) with high progression risk: add finasteride 5 mg orally once daily long-term (benefit over 3–6 months). Alternative 5-alpha-reductase inhibitor: dutasteride 500 micrograms orally once daily per formulary.",
+   "Suspected cancer (hard/nodular prostate, raised PSA after counselling, haematuria, bone pain, weight loss): urgent suspected-cancer urology referral, MRI/biopsy pathway — no empiric hormone therapy from this card. Acute retention: catheterise (unless urethral injury suspected) and urology advice; alpha-blocker may aid trial without catheter per urology.",
+   "Storage symptoms after voiding symptoms addressed and retention excluded: bladder training ± antimuscarinic/beta-3 agonist per NICE/formulary, with residual-volume caution."
+  ],
+  "name": "Prostate enlargement or cancer",
+  "safety": "Tamsulosin: postural hypotension/falls, retrograde ejaculation, floppy-iris risk — tell cataract surgeon. Finasteride/dutasteride: sexual dysfunction, breast tenderness, lowers PSA by about half (double measured PSA for interpretation after ≥6 months), teratogenic — pregnant people should not handle crushed tablets/semen exposure advice per BNF. PSA testing needs informed counselling.",
+  "source": "NICE CG97 Lower urinary tract symptoms in men; BNF dosing principles, summarised in own words.",
+  "title": "Prostate enlargement or cancer — benign LUTS drugs only; cancer is referral pathway (scope separated)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Confirm volume depletion vs overload (postural BP, JVP, mucous membranes, oedema, lungs, weight, urine output) and exclude obstruction (bladder scan/ultrasound if indicated).",
+   "If hypovolaemic: balanced crystalloid IV (e.g. Hartmann's/lactated Ringer's) 250–500 mL bolus over <15–30 minutes, reassess after each bolus; then replacement/maintenance titrated to perfusion, urine output, electrolytes and ongoing losses. Smaller boluses (250 mL) if elderly/heart failure/CKD.",
+   "Hold/avoid nephrotoxics during AKI/hypovolaemia: NSAIDs, ACE inhibitors/ARBs, diuretics (unless overload), aminoglycosides and contrast where possible; dose-adjust renally cleared drugs. Restart ACEi/ARB/diuretic only after recovery and review.",
+   "Treat the loss: antiemetic/antidiarrhoeal only as adjuncts, stop culprit drugs, treat sepsis/bleeding/hyperglycaemia by their pathways. Oral rehydration if mild and absorbing.",
+   "Alternatives/escalation: no improvement in creatinine/urine output within 24–48 hours of euvolaemia suggests intrinsic/postrenal injury — nephrology/renal ultrasound. No low-dose dopamine; furosemide only for fluid overload, not to 'treat' prerenal AKI."
+  ],
+  "name": "Prerenal / hypovolaemia",
+  "safety": "Fluids harm if overloaded — stop and reassess if breathlessness, crackles, rising JVP/oxygen need. Monitor potassium, bicarbonate, creatinine, calcium/phosphate and acid–base. Hyperkalaemia/acidosis/overload refractory to medical therapy needs urgent renal/critical-care referral.",
+  "source": "NICE NG148 Acute kidney injury; NICE NG174 IV fluid therapy; KDIGO AKI principles, summarised in own words.",
+  "title": "Prerenal AKI / hypovolaemia — restore volume, remove nephrotoxics"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: unknown or mixed ingestion. No universal antidote; identification must never delay ABCDE resuscitation.",
+   "ABCDE: protect airway, oxygen/ventilation, IV access, cardiac monitoring, 12-lead ECG, glucose, temperature, venous gas/lactate, U&E, LFTs, CK, INR, paracetamol and salicylate levels in deliberate/unknown overdose, pregnancy test where relevant. Treat hypoglycaemia, seizures (benzodiazepine IV per local protocol) and arrhythmia by standard protocols with toxicology advice.",
+   "Contact poisons service/TOXBASE early with circumstances, medicines available, timing, toxidrome signs (pupils, skin, bowel sounds, reflexes, ECG intervals, acid–base). Specific antidotes only when agent/toxidrome is identified or strongly suspected and advised.",
+   "Activated charcoal 50 g orally single dose only if: within 1 hour of a potentially toxic amount of a charcoal-binding agent (later only on poisons advice), airway intact/protected, patient cooperative, no corrosive/hydrocarbon/metal/alcohol-only ingestion, and no imminent seizure/reduced consciousness. Otherwise do not give.",
+   "Do not induce vomiting; gastric lavage is not routine. Whole-bowel irrigation, multidose charcoal, urinary alkalinisation and dialysis are agent-specific, toxicology-led options.",
+   "Observe for delayed toxicity (e.g. modified-release, paracetamol, salicylate, iron, lithium, anticoagulants); psychiatric assessment after deliberate self-poisoning once medically fit."
+  ],
+  "name": "Unknown agent, mixed ingestion",
+  "safety": "Charcoal aspiration can be fatal — never force in reduced consciousness, vomiting or uncooperative patients. Naloxone/flumazenil are not blind 'wake-up' tests; flumazenil can precipitate seizures in mixed/benzodiazepine-dependent ingestion — toxicology advice first. Keep patient monitored; mixed ingestion can evolve.",
+  "source": "RCEM guidance on suspected unidentified poisoning; TOXBASE/NPIS principles; BNF activated charcoal principles, summarised in own words.",
+  "title": "Unknown / mixed ingestion — ABCDE, toxidrome, poisons advice; no blind antidote (safety scope card)"
+ }
+]

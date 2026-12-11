@@ -1,0 +1,176 @@
+[
+ {
+  "name": "Lipoma",
+  "title": "Lipoma — observation, excision and sarcoma safety-net (adult)",
+  "lines": [
+   "No medicine dissolves a lipoma; do not use antibiotics or steroids for an uncomplicated lesion. A classic soft, mobile, painless subcutaneous lump can be observed with reassurance and review if it changes.",
+   "Pain, if present: paracetamol 0.5–1 g PO every 4–6 hours as required, maximum 4 g in 24 hours (use a reduced maximum if body weight <50 kg or liver risk).",
+   "Refer for surgical excision assessment if painful, enlarging, restricting function, repeatedly traumatised, or diagnosis is uncertain; cosmetic removal alone is not usually NHS-funded.",
+   "Urgent soft-tissue/sarcoma pathway instead of simple excision if >5 cm, deep to fascia, rapidly enlarging, painful, or recurrent after excision — image and refer before biopsy or excision so the specialist team can plan the tract."
+  ],
+  "safety": "Do not label an atypical, fixed, deep or growing lump as a lipoma without assessment; missing a sarcoma is the main risk. Safety-net for rapid growth, new pain, hardness, fixation or skin change.",
+  "source": "NICE NG12 Suspected cancer: recognition and referral; NHS benign skin lesions guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Epidermoid cyst",
+  "title": "Epidermoid cyst — observation, excision and infected cyst (adult)",
+  "lines": [
+   "Uncomplicated cyst: no routine antibiotic or steroid; leave alone or refer for complete excision including the cyst sac if symptomatic, recurrent, repeatedly infected or diagnostically uncertain — ideally when not acutely inflamed.",
+   "Infected/inflamed cyst: warm compresses and paracetamol 0.5–1 g PO every 4–6 hours as required, maximum 4 g in 24 hours (reduced maximum if <50 kg or liver risk); incision and drainage if a fluctuant abscess forms.",
+   "If surrounding cellulitis or systemic features: flucloxacillin 500 mg PO four times daily for 5–7 days and review (1 g PO four times daily may be used for moderate infection per local antimicrobial policy).",
+   "Penicillin allergy alternative, per local policy and allergy history: doxycycline 100 mg PO twice daily for 5–7 days. Arrange later complete excision after inflammation settles if it recurs."
+  ],
+  "safety": "Seek urgent care for spreading redness, fever, severe pain, facial/eye or genital involvement, or immunocompromise. Do not squeeze the cyst; incomplete removal of the sac commonly leads to recurrence. Check tetanus status if drained through broken skin.",
+  "source": "NHS Right Decisions benign lesions and skin/soft-tissue antimicrobial guidance; BNF flucloxacillin and paracetamol monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Colorectal cancer",
+  "title": "Colorectal cancer — specialist referral and supportive care only (adult)",
+  "lines": [
+   "Urgent colorectal/oncology MDT referral for staging and all anticancer treatment decisions; do not start chemotherapy, targeted therapy or immunotherapy from this card.",
+   "Emergency surgical assessment for obstruction (vomiting, absolute constipation, distension), perforation, uncontrolled bleeding or sepsis; keep nil by mouth and resuscitate while awaiting surgery if obstructed.",
+   "Cancer pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate; alternative once stable is modified-release morphine 10–15 mg PO every 12 hours plus immediate-release breakthrough.",
+   "With any regular opioid: senna 7.5–15 mg PO once daily at bedtime, titrated to response, maximum 30 mg daily under supervision — omit laxatives and seek surgical advice if obstruction is suspected. Nausea from gastric stasis without obstruction: metoclopramide 10 mg PO three times daily, maximum 5 days.",
+   "Fever or feeling unwell during/soon after chemotherapy — treat as possible neutropenic sepsis: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour, without waiting for the neutrophil count; use the local allergy alternative if penicillin-allergic."
+  ],
+  "safety": "Morphine needs lower/slower dosing in renal or hepatic impairment, frailty and respiratory disease, and causes constipation, nausea and sedation. Metoclopramide must not be used in bowel obstruction and can cause extrapyramidal effects. Confirm antibiotic choice against local neutropenic-sepsis policy and allergy history.",
+  "source": "NICE NG151 Colorectal cancer; NICE NG12; NICE CKS Palliative cancer care — pain; NICE CG151 Neutropenic sepsis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lung cancer",
+  "title": "Lung cancer — specialist referral and supportive care only (adult)",
+  "lines": [
+   "Urgent respiratory/oncology MDT referral for diagnosis, staging and all anticancer treatment decisions; do not start chemotherapy, targeted therapy or immunotherapy from this card. Offer smoking-cessation support and referral.",
+   "Emergency assessment for major haemoptysis, severe breathlessness/hypoxia, stridor, or superior vena cava obstruction (facial/arm swelling, distended neck veins, breathlessness) — urgent oncology/respiratory advice the same day.",
+   "Cancer pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate; breathlessness may also respond to low-dose opioid only under specialist/palliative advice.",
+   "With any regular opioid: senna 7.5–15 mg PO once daily at bedtime, titrated, maximum 30 mg daily under supervision. Nausea: metoclopramide 10 mg PO three times daily for a maximum of 5 days if no obstruction or Parkinson disease.",
+   "Fever or feeling unwell during/soon after chemotherapy — possible neutropenic sepsis: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour, without waiting for the neutrophil count; local allergy alternative if penicillin-allergic."
+  ],
+  "safety": "Opioids can worsen hypercapnia and sedation in respiratory failure — use the lowest effective dose and seek specialist advice. Do not delay emergency referral for SVC obstruction, cord compression or uncontrolled haemoptysis while arranging routine staging.",
+  "source": "NICE NG122 Lung cancer: diagnosis and management; NICE CKS Palliative cancer care — pain; NICE CG151 Neutropenic sepsis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Malignancy",
+  "title": "Malignancy (site unspecified) — safety and cause-finding card (adult)",
+  "lines": [
+   "This is not a treatment diagnosis: identify the primary site and histology through the urgent suspected-cancer pathway and site-specific MDT. Do not start chemotherapy, endocrine therapy or immunotherapy from this card.",
+   "Metastatic spinal cord compression with neurological symptoms/signs: dexamethasone 16 mg PO (or equivalent parenteral dose) as soon as possible, then 16 mg daily while awaiting surgery/radiotherapy, with immediate MSCC-coordinator contact and whole-spine MRI; taper after definitive treatment and stop if MSCC is excluded.",
+   "Cancer pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate to the 24-hour requirement.",
+   "With any regular opioid: senna 7.5–15 mg PO once daily at bedtime, titrated, maximum 30 mg daily under supervision, unless obstruction is suspected.",
+   "Fever or feeling unwell during/soon after anticancer treatment — possible neutropenic sepsis: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour, without waiting for the neutrophil count; local allergy alternative if penicillin-allergic. Hypercalcaemia, SVC obstruction, seizures or uncontrolled bleeding need same-day acute oncology advice."
+  ],
+  "safety": "Steroids raise glucose and infection risk and can obscure lymphoma histology — if lymphoma is suspected without cord compression, get urgent haematology advice before steroids. Morphine needs caution in renal/hepatic impairment and frailty.",
+  "source": "NICE NG12 Suspected cancer; NICE NG234 Spinal metastases and MSCC; NICE CKS Palliative cancer care — pain; NICE CG151 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Prostate cancer",
+  "title": "Prostate cancer — specialist referral and supportive care only (adult)",
+  "lines": [
+   "Urgent urology/oncology MDT referral for staging and all anticancer decisions, including androgen deprivation, chemotherapy and radiotherapy; do not start these from this card.",
+   "Acute urinary retention, obstructive kidney injury, visible haematuria with clots, or sepsis: urgent urology assessment and bladder drainage as directed; do not simply increase analgesia and discharge.",
+   "Back pain with leg weakness, saddle anaesthesia or bladder/bowel change — possible cord compression: dexamethasone 16 mg PO (or equivalent parenteral dose) as soon as possible, then 16 mg daily while awaiting surgery/radiotherapy, with immediate MSCC-coordinator contact and whole-spine MRI.",
+   "Cancer/bone pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate.",
+   "With any regular opioid: senna 7.5–15 mg PO once daily at bedtime, titrated, maximum 30 mg daily under supervision. Fever/unwell during chemotherapy: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour for possible neutropenic sepsis."
+  ],
+  "safety": "New neurology in prostate cancer is cord compression until proved otherwise. Morphine accumulates in renal impairment — common with obstruction — so use lower doses and specialist advice. Steroids need glucose monitoring and a taper plan.",
+  "source": "NICE NG131 Prostate cancer; NICE NG234 MSCC; NICE CKS Palliative cancer care — pain; NICE CG151 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "GI cancer",
+  "title": "GI cancer (site unspecified) — safety, referral and supportive care (adult)",
+  "lines": [
+   "Site is unspecified, so this is a safety card only: urgent upper-GI or lower-GI/oncology MDT referral to establish site, histology and stage. Do not start chemotherapy or immunotherapy from this card.",
+   "Emergency surgical/gastroenterology assessment for obstruction, perforation, uncontrolled vomiting, GI bleeding, cholangitis (fever with jaundice) or sepsis; nil by mouth and resuscitation if obstructed or bleeding significantly.",
+   "Cancer pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate.",
+   "Nausea from gastric stasis without obstruction: metoclopramide 10 mg PO three times daily, maximum 5 days. With regular opioids and no obstruction: senna 7.5–15 mg PO once daily at bedtime, titrated, maximum 30 mg daily under supervision. Refer early to dietetics for weight loss/malnutrition.",
+   "Fever or feeling unwell during/soon after chemotherapy — possible neutropenic sepsis: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour, without waiting for the neutrophil count; local allergy alternative if penicillin-allergic."
+  ],
+  "safety": "Never give metoclopramide or stimulant laxatives in suspected bowel obstruction. Opioids worsen ileus and constipation and need caution in hepatic impairment and cachexia; review antiemetic and analgesic need daily.",
+  "source": "NICE NG12 Suspected cancer; NICE NG83 Oesophago-gastric cancer; NICE NG151 Colorectal cancer; NICE CKS Palliative cancer care — pain (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Breast cancer",
+  "title": "Breast cancer — specialist referral and supportive care only (adult)",
+  "lines": [
+   "Urgent breast/oncology MDT referral for histology, receptor status, staging and all anticancer decisions, including endocrine therapy, chemotherapy and HER2-directed treatment; do not start these from this card.",
+   "Same-day specialist advice for a fungating/bleeding breast lesion, rapidly progressive skin involvement, arm lymphoedema with cellulitis, or uncontrolled pain; dress bleeding lesions and do not attempt wide excision outside the breast team.",
+   "Back pain with leg weakness, saddle anaesthesia or bladder/bowel change — possible cord compression: dexamethasone 16 mg PO (or equivalent parenteral dose) as soon as possible, then 16 mg daily while awaiting surgery/radiotherapy, with immediate MSCC-coordinator contact and whole-spine MRI.",
+   "Cancer pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate.",
+   "With any regular opioid: senna 7.5–15 mg PO once daily at bedtime, titrated, maximum 30 mg daily under supervision. Fever/unwell during chemotherapy: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour for possible neutropenic sepsis."
+  ],
+  "safety": "Do not reassure a new breast lump, skin change or nipple discharge without the suspected-cancer pathway. Morphine needs caution in frailty and renal/hepatic impairment; steroids need glucose monitoring and tapering.",
+  "source": "NICE NG101 Early and locally advanced breast cancer; NICE CG81 Advanced breast cancer; NICE NG234 MSCC; NICE CKS Palliative cancer care — pain (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lymphoma",
+  "title": "Lymphoma — urgent haematology referral and supportive care only (adult)",
+  "lines": [
+   "Urgent haematology referral for biopsy, subtype and staging and all anticancer treatment decisions; do not start chemotherapy or immunotherapy from this card.",
+   "Avoid corticosteroids before biopsy unless haematology advises or there is an emergency such as airway compromise or cord compression, because steroids can obscure the histological diagnosis.",
+   "Cord compression with neurological symptoms/signs: dexamethasone 16 mg PO (or equivalent parenteral dose) as soon as possible, then 16 mg daily while awaiting definitive treatment, with immediate MSCC/haematology contact and whole-spine MRI. SVC obstruction, stridor or rapidly enlarging neck/mediastinal mass needs same-day emergency haematology/oncology assessment.",
+   "Pain: paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk). If moderate–severe and opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate; add senna 7.5–15 mg PO at bedtime with regular opioids, maximum 30 mg daily under supervision.",
+   "Fever or feeling unwell during/soon after chemotherapy — possible neutropenic sepsis: cultures then piperacillin–tazobactam 4.5 g IV every 6 hours within 1 hour, without waiting for the neutrophil count; local allergy alternative if penicillin-allergic."
+  ],
+  "safety": "B symptoms, cytopenias, high LDH or bulky disease can signal aggressive lymphoma or tumour-lysis risk — do not watch and wait. Check renal function and electrolytes urgently if unwell, and seek haematology advice before steroids, transfusion thresholds or growth factors.",
+  "source": "NICE NG52 Non-Hodgkin lymphoma; NICE NG47 Haematological cancers; NICE NG234 MSCC; NICE CG151 Neutropenic sepsis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Malignant melanoma",
+  "title": "Malignant melanoma — urgent specialist referral and supportive care only (adult)",
+  "lines": [
+   "Urgent dermatology/plastics/oncology suspected-cancer referral for excision biopsy, staging and all further treatment, including immunotherapy and targeted therapy decisions; do not start systemic anticancer treatment or wide excision from this card.",
+   "Do not shave, laser, cauterise or partially sample a suspicious pigmented lesion in a way that prevents histological assessment; photograph/measure only as an adjunct to referral, never as a substitute.",
+   "Bleeding or ulcerated lesion: direct pressure and a non-adherent dressing, urgent specialist review; paracetamol 0.5–1 g PO every 4–6 hours, maximum 4 g/24 hours (reduced if <50 kg or liver risk), for pain.",
+   "If metastatic pain is moderate–severe and the patient is opioid-naive: morphine immediate-release 5 mg PO every 4 hours plus as required up to 2-hourly for breakthrough (2 mg every 4 hours if elderly/frail), then titrate; add senna 7.5–15 mg PO once daily at bedtime with regular opioids, maximum 30 mg daily under supervision.",
+   "New headache, seizure, focal neurology, severe back pain with neurology, or fever/diarrhoea/breathlessness during immunotherapy: same-day acute oncology assessment — immunotherapy toxicity and cord/brain metastases need specialist-directed steroids, not self-started treatment."
+  ],
+  "safety": "A changing, bleeding, itching or non-healing pigmented lesion needs urgent referral even if painless. Opioids need caution in frailty and renal/hepatic impairment; do not delay referral while trying topical steroids or antibiotics on a suspicious lesion.",
+  "source": "NICE NG14 Melanoma: assessment and management; NICE NG12 Suspected cancer; NICE CKS Palliative cancer care — pain (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Methotrexate toxicity",
+  "title": "Methotrexate toxicity — stop drug, folinic acid rescue, urgent toxicology (adult)",
+  "lines": [
+   "Stop methotrexate immediately and stop/avoid interacting drugs where possible (e.g. trimethoprim/co-trimoxazole, NSAIDs, proton-pump inhibitors, penicillins, probenecid). Urgent toxicology/poisons advice plus the prescribing specialty (oncology, rheumatology or dermatology); check full blood count, renal and liver function, electrolytes and methotrexate level, but do not delay folinic acid in significant toxicity while awaiting the level.",
+   "Antidote is folinic acid (calcium folinate/leucovorin), NOT folic acid. Repeated low-dose oral methotrexate toxicity: calcium folinate 15 mg PO or IV every 6 hours until clinical recovery and specialist advice to stop; use IV if vomiting, mucositis or poor absorption.",
+   "High-dose methotrexate with delayed clearance: escalate calcium folinate IV every 6 hours by measured level and local nomogram — e.g. at 48 hours, 15 mg/m² if level ≥0.5 micromol/L, 100 mg/m² if ≥1.0 micromol/L, 200 mg/m² if ≥2.0 micromol/L — continuing until the level falls below 0.05 micromol/L, with aggressive IV hydration and urinary alkalinisation per specialist protocol.",
+   "Glucarpidase, specialist decision only, for delayed methotrexate elimination with renal impairment or other protocol indications: 50 units/kg IV as a single dose over 5 minutes, ideally early; separate calcium folinate doses from glucarpidase by at least 2 hours and continue folinate afterwards because intracellular methotrexate remains.",
+   "Supportive care: mouth care and analgesia for mucositis, antiemetics, transfusion and neutropenic-sepsis antibiotics only on specialist advice, and daily blood counts, renal function and methotrexate levels until clearly recovering."
+  ],
+  "safety": "Time to folinic acid determines marrow and mucosal injury — start on suspicion in significant exposure. Folic acid does not rescue acute toxicity. After glucarpidase, standard methotrexate immunoassays are unreliable because of metabolite interference; use the assay and timing the specialist laboratory advises. Methotrexate is teratogenic — check pregnancy status.",
+  "source": "BNF calcium folinate and glucarpidase monographs; British Journal of Clinical Pharmacology methotrexate toxicity review 2025; local toxicology protocol (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

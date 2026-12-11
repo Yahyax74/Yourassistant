@@ -16,7 +16,7 @@ const main=scripts.reduce((a,b)=>b.length>a.length?b:a,'');
 function literal(src,name){const marker='var '+name+'=';const a=src.indexOf(marker);if(a<0)return null;let i=a+marker.length;while(/\s/.test(src[i]))i++;const start=i;let depth=0,inStr=null,esc=false,inLine=false,inBlock=false;for(;i<src.length;i++){const c=src[i],n=src[i+1];if(inLine){if(c==='\n')inLine=false;continue;}if(inBlock){if(c==='*'&&n==='/'){inBlock=false;i++;}continue;}if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c===inStr)inStr=null;continue;}if(c==='"'||c==="'"||c==='`'){inStr=c;continue;}if(c==='/'&&n==='/'){inLine=true;i++;continue;}if(c==='/'&&n==='*'){inBlock=true;i++;continue;}if(c==='{'||c==='[')depth++;else if(c==='}'||c===']'){depth--;if(depth===0){i++;break;}}}return src.slice(start,i);}
 const ctx={window:{}};vm.createContext(ctx);
 const get=k=>{const s=literal(main,k);return s?vm.runInContext('('+s+')',ctx):null};
-/* 3.13.2: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.3: CPX moved from index.html to cpx.js (size split). */
 const CPX=(()=>{const s={};vm.runInNewContext(fs.readFileSync(path.join(root,'cpx.js'),'utf8'),s);return s.CPX;})(),GROUPS=get('GROUPS'),GUIDE=get('GUIDE'),CCSPLIT=get('CCSPLIT'),CCRET=get('CCRET');
 const w2={};vm.runInNewContext(fs.readFileSync(path.join(root,'cpx2.js'),'utf8'),{window:w2});
 Object.assign(CPX,w2.CPX2||{});
