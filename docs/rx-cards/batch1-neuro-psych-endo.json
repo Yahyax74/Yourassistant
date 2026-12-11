@@ -1,0 +1,225 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "More severe depression, or less severe depression where the person prefers medication after an informed discussion; offer psychological therapy as first-line treatment in less severe depression — do not routinely offer an antidepressant first-line there",
+   "Sertraline 50 mg PO once daily; increase by 50 mg at intervals of at least 1 week if needed, maximum 200 mg daily; review at 2-4 weeks",
+   "Alternative: fluoxetine 20 mg PO once daily",
+   "Alternative if sedation/appetite benefit desired: mirtazapine 15-30 mg PO at bedtime for 2-4 weeks, then adjust to maximum 45 mg once daily",
+   "Continue at the effective dose for at least 6 months after recovery from a first episode; longer after recurrent episodes; taper gradually, do not stop abruptly"
+  ],
+  "name": "Depression",
+  "safety": "Assess suicide risk and review early after starting, especially in younger adults; avoid combining serotonergic drugs (e.g. tramadol, triptans, St John's wort, MAOIs) because of serotonin syndrome.",
+  "source": "NICE NG222 Depression in adults; NICE CKS Depression; BNF antidepressant dosing (summarised)",
+  "title": "Depression — first-line antidepressant (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Aspirin 300 mg PO immediately for suspected TIA unless contraindicated; arrange specialist assessment within 24 hours",
+   "Once TIA confirmed: clopidogrel 75 mg PO once daily long term for secondary prevention",
+   "Alternative if clopidogrel not tolerated: aspirin 75 mg PO once daily plus modified-release dipyridamole 200 mg PO twice daily",
+   "Specialist-directed option in high-risk non-cardioembolic TIA/minor stroke seen early: dual antiplatelet therapy for 21 days (aspirin plus clopidogrel, with loading doses per local protocol), then single antiplatelet"
+  ],
+  "name": "TIA",
+  "safety": "Do not use antiplatelet therapy as a substitute for anticoagulation if atrial fibrillation/cardioembolic source is found; check bleeding risk and add gastroprotection where indicated.",
+  "source": "NICE NG128 Stroke and transient ischaemic attack in over 16s (2019, updated 2022); BNF antiplatelet dosing (summarised)",
+  "title": "Transient ischaemic attack — antiplatelet and secondary prevention (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Aspirin 300 mg PO immediately for suspected TIA unless contraindicated; arrange specialist assessment within 24 hours",
+   "Once TIA confirmed: clopidogrel 75 mg PO once daily long term for secondary prevention",
+   "Alternative if clopidogrel not tolerated: aspirin 75 mg PO once daily plus modified-release dipyridamole 200 mg PO twice daily",
+   "Specialist-directed option in high-risk non-cardioembolic TIA/minor stroke seen early: dual antiplatelet therapy for 21 days (aspirin plus clopidogrel, with loading doses per local protocol), then single antiplatelet"
+  ],
+  "name": "Transient ischaemic attack",
+  "safety": "Do not use antiplatelet therapy as a substitute for anticoagulation if atrial fibrillation/cardioembolic source is found; check bleeding risk and add gastroprotection where indicated.",
+  "source": "NICE NG128 Stroke and transient ischaemic attack in over 16s (2019, updated 2022); BNF antiplatelet dosing (summarised)",
+  "title": "Transient ischaemic attack — antiplatelet and secondary prevention (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Lamotrigine 25 mg PO once daily for 14 days, then 50 mg once daily for 14 days, then increase gradually to usual maintenance 100-200 mg daily in 1-2 divided doses (titrate to response/tolerability)",
+   "Alternative first-line: levetiracetam 250-500 mg PO twice daily initially, titrated to response (usual total 1000-3000 mg daily in 2 divided doses)",
+   "If the first choice is unsuccessful, consider the other first-line option before second-line drugs; long-term therapy, do not stop abruptly"
+  ],
+  "name": "Focal seizure",
+  "safety": "Lamotrigine requires slow titration — stop and seek urgent advice for rash (serious skin reactions); levetiracetam can cause irritability/mood change; check interactions and pregnancy plans with specialist/BNF.",
+  "source": "NICE NG217 Epilepsies in children, young people and adults; BNF lamotrigine/levetiracetam dosing (summarised)",
+  "title": "Focal seizures — first-line monotherapy (adult, specialist-initiated)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Type 2, first-line: modified-release metformin 500 mg PO once daily with evening meal, increased gradually every 10-15 days to maximum tolerated dose, up to 2 g once daily (or 1 g twice daily with meals if once-daily insufficient)",
+   "Type 2 alternative formulation: standard-release metformin 500 mg PO with breakfast for at least 1 week, then 500 mg with breakfast and evening meal, then 500 mg three times daily with meals; maximum 2 g daily in divided doses",
+   "Type 2: offer modified-release metformin with an SGLT2 inhibitor as initial therapy per current NICE NG28 (SGLT2 inhibitor alone if metformin not tolerated/contraindicated); add further glucose-lowering therapy per the NG28 comorbidity pathway if targets are not met",
+   "Type 1: basal-bolus insulin from diagnosis — typical starting total about 0.5 units/kg/day subcutaneously, roughly half as long-acting basal once daily and half as rapid-acting insulin divided before meals, titrated to glucose monitoring"
+  ],
+  "name": "Diabetes mellitus",
+  "safety": "This card is not for diabetic ketoacidosis, hyperosmolar hyperglycaemic state, other acute hyperglycaemia, or pregnancy — use the emergency/local protocol. Metformin: do not start if eGFR <30 mL/min/1.73m2; maximum 1000 mg daily if eGFR 30-44. Never omit basal insulin in type 1 diabetes (ketoacidosis risk) and counsel on hypoglycaemia.",
+  "source": "NICE NG28 Type 2 diabetes in adults; NICE CKS Diabetes type 2 metformin prescribing information (BNF 2025); NICE NG17 Type 1 diabetes basal-bolus recommendation (summarised)",
+  "title": "Diabetes mellitus — confirm type first (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Type 2, first-line: modified-release metformin 500 mg PO once daily with evening meal, increased gradually every 10-15 days to maximum tolerated dose, up to 2 g once daily (or 1 g twice daily with meals if once-daily insufficient)",
+   "Type 2 alternative formulation: standard-release metformin 500 mg PO with breakfast for at least 1 week, then 500 mg with breakfast and evening meal, then 500 mg three times daily with meals; maximum 2 g daily in divided doses",
+   "Type 2: offer modified-release metformin with an SGLT2 inhibitor as initial therapy per current NICE NG28 (SGLT2 inhibitor alone if metformin not tolerated/contraindicated); add further glucose-lowering therapy per the NG28 comorbidity pathway if targets are not met",
+   "Type 1: basal-bolus insulin from diagnosis — typical starting total about 0.5 units/kg/day subcutaneously, roughly half as long-acting basal once daily and half as rapid-acting insulin divided before meals, titrated to glucose monitoring"
+  ],
+  "name": "Diabetes",
+  "safety": "This card is not for diabetic ketoacidosis, hyperosmolar hyperglycaemic state, other acute hyperglycaemia, or pregnancy — use the emergency/local protocol. Metformin: do not start if eGFR <30 mL/min/1.73m2; maximum 1000 mg daily if eGFR 30-44. Never omit basal insulin in type 1 diabetes (ketoacidosis risk) and counsel on hypoglycaemia.",
+  "source": "NICE NG28 Type 2 diabetes in adults; NICE CKS Diabetes type 2 metformin prescribing information (BNF 2025); NICE NG17 Type 1 diabetes basal-bolus recommendation (summarised)",
+  "title": "Diabetes mellitus — confirm type first (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Prednisolone 12.5-15 mg PO once daily initially; assess response at 1-2 weeks (increase up to 25 mg daily only if partial response and diagnosis reviewed)",
+   "Taper once controlled: reduce by 2.5 mg every 2-4 weeks until 10 mg daily, then by 1 mg every 4-8 weeks; typical total course 12 months to 2 years",
+   "Start bone protection unless contraindicated (calcium/vitamin D, bisphosphonate per fracture risk) and gastroprotection where indicated",
+   "Alternative/adjunct for relapse or high glucocorticoid-toxicity risk: methotrexate or IL-6 receptor antagonist — rheumatology-initiated only"
+  ],
+  "name": "Polymyalgia rheumatica",
+  "safety": "Ask at every review about giant cell arteritis symptoms (new headache, scalp tenderness, jaw claudication, visual change) — these need same-day high-dose treatment and urgent specialist referral, not the PMR dose; monitor glucose, blood pressure, mood and infection on steroids.",
+  "source": "British Society for Rheumatology guideline for treatment of polymyalgia rheumatica; NICE CKS Polymyalgia rheumatica (summarised)",
+  "title": "Polymyalgia rheumatica — glucocorticoid taper (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "PMR without GCA features: prednisolone 12.5-15 mg PO once daily, then taper by 2.5 mg every 2-4 weeks to 10 mg, then 1 mg every 4-8 weeks",
+   "Suspected GCA without visual symptoms: prednisolone 40-60 mg PO once daily immediately — do not delay for biopsy/imaging; urgent same-day specialist referral",
+   "GCA with evolving/established visual loss or amaurosis fugax: methylprednisolone 500-1000 mg IV once daily for 3 days (specialist-directed), then prednisolone 60 mg PO daily",
+   "GCA taper once symptoms and inflammatory markers settle (usually after 2-4 weeks): reduce by 10 mg every 2 weeks to 20 mg, then 2.5 mg every 2-4 weeks to 10 mg, then 1 mg every 1-2 months; add bone and gastroprotection"
+  ],
+  "name": "Polymyalgia rheumatica or giant cell arteritis",
+  "safety": "Under-treating GCA with a PMR dose risks permanent blindness — any visual symptom, jaw claudication or new headache/scalp tenderness means treat as GCA and refer urgently the same day.",
+  "source": "British Society for Rheumatology guidelines for polymyalgia rheumatica and for giant cell arteritis (summarised)",
+  "title": "PMR vs giant cell arteritis — dose depends on which (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Acamprosate 666 mg PO three times daily if weight 60 kg or more (total 1332 mg daily in divided doses if under 60 kg), started after withdrawal has resolved, usually for up to 6 months with psychological support",
+   "Alternative: naltrexone 25 mg PO once daily initially, increased to 50 mg once daily, usually for up to 6 months with psychological support",
+   "Thiamine prophylaxis during assisted withdrawal (inpatient/at risk): Pabrinex 1 pair of ampoules IM once daily for 3-5 days, then thiamine 100 mg PO three times daily, reviewed for reduction to 50-100 mg daily",
+   "Assisted withdrawal itself: reducing benzodiazepine regimen (e.g. chlordiazepoxide or diazepam) per local protocol/symptom-triggered scoring — dose individualised to dependence severity, typically tapered over 7-10 days"
+  ],
+  "name": "Alcohol dependence",
+  "safety": "Do not start naltrexone in people using opioids (precipitated withdrawal) or with acute hepatitis/liver failure, and check renal function before acamprosate; suspected Wernicke encephalopathy needs high-dose parenteral thiamine immediately, before glucose.",
+  "source": "NICE CG115 Alcohol-use disorders; NICE CG100 Alcohol-use disorders: physical complications; BNF acamprosate/naltrexone dosing (summarised)",
+  "title": "Alcohol dependence — relapse prevention and thiamine (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Naloxone 400 micrograms IV stat if life-threatening respiratory depression; if no response after 1 minute give 800 micrograms IV, repeat 800 micrograms after a further 1 minute, then 2 mg IV if still no response (4 mg may be needed in severe poisoning); IM route only if IV not feasible",
+   "If opioid dependence/chronic opioid use and not in arrest: naloxone 100-200 micrograms IV initially, then 100 micrograms every 1 minute titrated to respiratory rate, to avoid precipitated withdrawal",
+   "If repeated boluses needed: naloxone IV infusion starting at about 60% of the effective resuscitation bolus dose per hour, titrated to respiratory effort",
+   "Observe for recurrence — naloxone is shorter-acting than most opioids; monitor at least 4 hours after the last naloxone dose and at least 6 hours after the suspected time of opioid use; longer for long-acting opioids"
+  ],
+  "name": "Opioid toxicity",
+  "safety": "Support airway and ventilation first — naloxone does not replace bag-mask ventilation/oxygen; large doses in opioid-dependent patients can precipitate severe withdrawal, so titrate to breathing, not full alertness.",
+  "source": "BNF naloxone hydrochloride monograph, acute opioid overdose regimens (summarised); TOXBASE opioid guidance",
+  "title": "Opioid toxicity — naloxone reversal (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Assess dose/time and plasma paracetamol level from 4 hours post-ingestion against the 100 mg/L at 4 hours treatment line; start acetylcysteine without delay if above the line, staggered overdose, or timing uncertain — check TOXBASE/NPIS",
+   "SNAP 12-hour regimen: acetylcysteine 100 mg/kg IV over 2 hours, then 200 mg/kg IV over 10 hours (weight capped at 110 kg); recheck paracetamol, ALT, INR and creatinine before stopping",
+   "Alternative licensed 21-hour regimen: acetylcysteine 150 mg/kg IV over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours (weight capped at 110 kg for dose calculation)",
+   "Activated charcoal only if within 1 hour of a potentially toxic ingestion and airway protected, per TOXBASE"
+  ],
+  "name": "Paracetamol overdose",
+  "safety": "Do not delay acetylcysteine while awaiting levels if presentation is already 8+ hours post-ingestion or dose is clearly toxic; watch for anaphylactoid reactions (flushing, bronchospasm) especially early in the infusion.",
+  "source": "TOXBASE/NPIS paracetamol guidance and SNAP regimen; BNF acetylcysteine monograph (summarised)",
+  "title": "Paracetamol overdose — acetylcysteine (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Sertraline 25 mg PO once daily for 5-7 days, then 50 mg once daily; increase by 50 mg at intervals of at least 1 week if needed, maximum 200 mg daily",
+   "Combine with psychological therapy; continue at the effective dose for at least 6 months after recovery, then taper gradually",
+   "Sertraline (and paroxetine) are the preferred SSRIs during breastfeeding because of very low transfer into breast milk; do not switch a previously effective antidepressant solely for breastfeeding if infant is full-term and healthy"
+  ],
+  "name": "Postpartum depression",
+  "safety": "Screen for postpartum psychosis/bipolar disorder and suicide/infant-harm thoughts — psychotic features or severe risk need urgent perinatal psychiatry referral, not routine antidepressant initiation; advise against bed-sharing if sedated.",
+  "source": "NICE NG192 Antenatal and postnatal mental health; NHS Specialist Pharmacy Service: Using SSRI antidepressants during breastfeeding; BNF sertraline dosing (summarised)",
+  "title": "Postpartum depression — SSRI compatible with breastfeeding (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "No pharmacological treatment is recommended for mild cognitive impairment itself — cholinesterase inhibitors (donepezil, rivastigmine, galantamine) and memantine are not indicated at this stage and should not be started for MCI",
+   "Treat reversible contributors: correct vitamin B12/folate deficiency if present, review anticholinergic/sedating medicines, treat depression, sleep apnoea, thyroid disease and hearing/vision loss",
+   "Optimise vascular risk factors (blood pressure, diabetes, lipids, smoking, exercise) and arrange cognitive monitoring/referral to memory services if progression is suspected"
+  ],
+  "name": "Mild cognitive impairment",
+  "safety": "Do not label MCI as dementia or start dementia drugs without specialist assessment; new focal neurology, rapid decline or delirium features need urgent investigation rather than routine follow-up.",
+  "source": "NICE NG97 Dementia: assessment, management and support; NICE appraisal discussion noting no pharmacological treatments for MCI due to Alzheimer's disease (summarised)",
+  "title": "Mild cognitive impairment — no routine drug treatment (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First-line is non-drug: find and treat the cause (infection, dehydration, electrolytes, hypoxia, pain, retention/constipation, offending medicines), reorient, mobilise, ensure glasses/hearing aids, sleep hygiene and hydration",
+   "Only if distressed/agitated and a risk to self/others despite the above: haloperidol 0.5 mg PO (or IM if oral not possible) as a single starting dose, reassess before repeating; keep total low in older adults (conservative maximum 2 mg in 24 hours initially; BNF elderly maximum 5 mg daily) and stop as soon as delirium resolves",
+   "Alternative where antipsychotics are unsuitable (e.g. Parkinson disease/Lewy body dementia) or alcohol/benzodiazepine withdrawal: lorazepam 0.25-0.5 mg PO in older/debilitated adults, maximum 2 mg in 24 hours, specialist advice advised"
+  ],
+  "name": "Delirium (organic)",
+  "safety": "Avoid haloperidol in Parkinson disease, dementia with Lewy bodies and prolonged QTc — check ECG/electrolytes and interacting QT-prolonging drugs; antipsychotics increase stroke/mortality risk in older people with dementia, so use the lowest dose for the shortest time.",
+  "source": "NICE CG103 Delirium in adults; SIGN delirium guidance; BNF haloperidol dosing in elderly delirium (summarised)",
+  "title": "Delirium — treat cause first, low-dose haloperidol only if needed (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Iron deficiency: ferrous sulfate 200 mg PO once daily (65 mg elemental iron; alternate-day dosing is an option if GI upset), continued until haemoglobin normalises and iron stores are repleted, with recheck of haemoglobin/ferritin; investigate the cause of iron loss",
+   "Iron alternative if intolerant: ferrous fumarate 210 mg PO once daily (68 mg elemental iron) or ferrous gluconate 300 mg PO once daily (35 mg elemental iron); IV iron (e.g. ferric carboxymaltose, dose by weight/haemoglobin per product chart) if oral iron not tolerated/absorbed or ongoing loss",
+   "Vitamin B12 deficiency without neurology: hydroxocobalamin 1 mg IM on alternate days for 2 weeks (6 doses), then 1 mg IM every 3 months if cause is irreversible (e.g. pernicious anaemia)",
+   "Vitamin B12 deficiency with neurological involvement: hydroxocobalamin 1 mg IM on alternate days until no further improvement, then 1 mg IM every 2 months, with urgent specialist advice",
+   "Folate deficiency: folic acid 5 mg PO once daily for 4 months"
+  ],
+  "name": "Anaemia",
+  "safety": "Never give folic acid alone before excluding/treating B12 deficiency — it can correct the anaemia while B12-related spinal cord damage progresses; transfuse on symptoms/comorbidity, not haemoglobin number alone, and always seek the underlying cause (e.g. GI blood loss, malignancy).",
+  "source": "NICE CKS Anaemia - iron deficiency; NICE NG239 Vitamin B12 deficiency in over 16s; BNF iron, hydroxocobalamin and folic acid dosing (summarised)",
+  "title": "Anaemia — treat by cause: iron, B12 or folate (adult)"
+ }
+]

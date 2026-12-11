@@ -1,0 +1,229 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Blood cultures and lactate first if this does not delay antibiotics; give IV broad-spectrum antibiotics within 1 hour of recognition, chosen by suspected source and local antimicrobial protocol",
+   "Example empiric regimen where local protocol supports it: piperacillin-tazobactam 4.5 g IV every 6-8 hours (adjust for renal function); add MRSA cover only if risk factors, per local protocol",
+   "Balanced crystalloid IV: at least 30 mL/kg within the first 3 hours if sepsis-induced hypoperfusion or septic shock, reassessing after each bolus",
+   "Oxygen to target saturation, hourly urine output, source control, and review/de-escalate antibiotics at 48-72 hours with cultures"
+  ],
+  "name": "Sepsis",
+  "safety": "Do not delay antibiotics for cultures or imaging; check allergy and renal function, and follow the local sepsis protocol — empiric choice must match source and local resistance.",
+  "source": "NICE NG51 Sepsis; Surviving Sepsis Campaign 2021; BNF piperacillin-tazobactam dosing (summarised)",
+  "title": "Sepsis — first-hour bundle (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "IV broad-spectrum antibiotics within 1 hour (source-directed, local protocol; e.g. piperacillin-tazobactam 4.5 g IV every 6-8 hours if appropriate, renal-adjusted) plus urgent source control",
+   "Balanced crystalloid at least 30 mL/kg IV within 3 hours for hypoperfusion/shock, with dynamic reassessment",
+   "Norepinephrine infusion first-line vasopressor, titrated to MAP >=65 mmHg; do not delay for central access if peripheral route is used per local protocol",
+   "Add vasopressin 0.03 units/minute IV infusion when norepinephrine is around 0.25-0.5 micrograms/kg/minute and MAP remains inadequate",
+   "Hydrocortisone 50 mg IV every 6 hours (200 mg/day) if ongoing vasopressor requirement persists (e.g. norepinephrine >=0.25 micrograms/kg/minute for >=4 hours)"
+  ],
+  "name": "Sepsis or septic shock",
+  "safety": "Escalate to critical care early; steroids are an adjunct for persistent shock, not a substitute for antibiotics, fluids, vasopressors and source control.",
+  "source": "Surviving Sepsis Campaign 2021; NICE NG51 (summarised)",
+  "title": "Septic shock — vasopressor and steroid adjuncts (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "If systemically well with uncomplicated diverticulitis, consider watchful waiting without antibiotics; use oral antibiotics if systemically unwell but not needing same-day hospital assessment for suspected complicated disease",
+   "Uncomplicated, oral route suitable: co-amoxiclav 500/125 mg orally three times daily for 5 days, then review",
+   "Penicillin allergy / co-amoxiclav unsuitable (oral): cefalexin 500 mg orally two to three times daily plus metronidazole 400 mg orally three times daily, for 5 days (caution in penicillin allergy)",
+   "Complicated or IV needed: co-amoxiclav 1.2 g IV three times daily; alternatives per local protocol include cefuroxime plus metronidazole 500 mg IV three times daily",
+   "Analgesia e.g. paracetamol 1 g orally/IV four times daily (max 4 g/day, reduce if <50 kg or hepatic risk); IV fluids if unable to drink"
+  ],
+  "name": "Acute diverticulitis",
+  "safety": "Seek surgical review for peritonism, abscess, obstruction or failure to improve; check allergy, renal function and C. difficile risk before co-amoxiclav/cephalosporins.",
+  "source": "NICE NG147 Diverticular disease antimicrobial prescribing summary; BNF co-amoxiclav (summarised)",
+  "title": "Acute diverticulitis — antibiotics (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Goal-directed moderate IV crystalloid (Hartmann's/lactated Ringer's preferred): e.g. 500 mL bolus over <15 minutes if hypovolaemic, then reassess; avoid aggressive fixed high-volume loading",
+   "Paracetamol 1 g orally/IV four times daily (max 4 g/day; reduce if <50 kg or hepatic risk)",
+   "For severe pain: morphine titrated IV in small boluses (e.g. 1-2 mg) with monitoring, or immediate-release morphine 5-10 mg orally every 4 hours as required if oral route suitable; add antiemetic per local formulary",
+   "Early oral/enteral feeding as tolerated (within 24-72 hours); do NOT give prophylactic antibiotics — treat only proven/strongly suspected infection such as cholangitis or infected necrosis"
+  ],
+  "name": "Acute pancreatitis",
+  "safety": "Monitor for organ failure and fluid overload; opioids need sedation/respiratory monitoring and dose reduction in elderly or renal impairment.",
+  "source": "NICE NG104 Pancreatitis; NICE CG174 IV fluids principles; ACG acute pancreatitis guidance (summarised)",
+  "title": "Acute pancreatitis — supportive care, no prophylactic antibiotics (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Blood cultures, IV fluids and IV antibiotics within 1 hour if septic; arrange urgent biliary drainage (usually ERCP) — antibiotics alone do not relieve obstruction",
+   "Grade I-II example: ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 8 hours, per local protocol",
+   "Grade III / severe or healthcare-associated example: piperacillin-tazobactam 4.5 g IV every 6 hours, or meropenem 1 g IV every 8 hours if ESBL risk, per local antibiogram",
+   "Continue antibiotics typically 4-7 days after adequate source control/drainage, then review with cultures"
+  ],
+  "name": "Ascending cholangitis / obstructing stone",
+  "safety": "Grade severity and escalate: organ dysfunction needs critical care and drainage as soon as resuscitated; adjust doses for renal/hepatic function and allergy.",
+  "source": "Tokyo Guidelines 2018 (TG18) antimicrobial therapy for acute cholangitis (summarised)",
+  "title": "Acute cholangitis — antibiotics plus urgent biliary drainage (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Nil by mouth initially if vomiting/severe, IV fluids, analgesia (paracetamol 1 g four times daily max 4 g/day if suitable; opioid titrated if severe pain)",
+   "Grade I-II example: ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 8 hours, per local protocol",
+   "Grade III / severe example: piperacillin-tazobactam 4.5 g IV every 6 hours, or meropenem 1 g IV every 8 hours if ESBL/healthcare-associated risk",
+   "Early laparoscopic cholecystectomy assessment; if unfit, consider percutaneous cholecystostomy with surgical/interventional advice; antibiotics typically 4-7 days after source control"
+  ],
+  "name": "Acute cholecystitis",
+  "safety": "Exclude cholangitis and gallstone pancreatitis; avoid NSAIDs in sepsis, AKI or bleeding risk, and adjust antibiotics for allergy and renal function.",
+  "source": "Tokyo Guidelines 2018 (TG18) acute cholecystitis; WSES gallbladder guidance principles (summarised)",
+  "title": "Acute cholecystitis — antibiotics and early surgery pathway (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First-line: vancomycin 125 mg orally four times daily for 10 days",
+   "If vancomycin ineffective (second-line): fidaxomicin 200 mg orally twice daily for 10 days",
+   "Relapse within 12 weeks: fidaxomicin 200 mg orally twice daily for 10 days; recurrence after 12 weeks: vancomycin 125 mg orally four times daily for 10 days or fidaxomicin 200 mg twice daily for 10 days",
+   "Stop/review the precipitating antibiotic and acid suppression where possible; replace fluids/electrolytes and isolate per infection-control policy"
+  ],
+  "name": "C. difficile",
+  "safety": "Life-threatening disease, ileus or failure of first/second-line therapy needs specialist advice urgently; oral vancomycin is for gut infection and is not absorbed for systemic infection.",
+  "source": "NICE NG199 Clostridioides difficile infection: antimicrobial prescribing (summarised)",
+  "title": "Clostridioides difficile infection — first episode (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First choice (oral unless unable to take oral or severely unwell): flucloxacillin 500 mg to 1 g orally four times daily for 5-7 days",
+   "If IV needed: flucloxacillin 1-2 g IV four times daily, review for oral switch by 48 hours",
+   "Penicillin allergy alternative: clarithromycin 500 mg orally twice daily for 5-7 days, or doxycycline 200 mg orally on day 1 then 100 mg once daily to complete 5-7 days",
+   "Mark the edge, elevate limb, analgesia; reassess at 48 hours — longer course (up to 14 days) only on clinical assessment"
+  ],
+  "name": "Cellulitis / erysipelas",
+  "safety": "Urgent review for necrotising infection signs (severe pain, bullae, crepitus, shock), eye/nose involvement, or MRSA risk; check interactions with clarithromycin/doxycycline.",
+  "source": "NICE NG141 Cellulitis and erysipelas: antimicrobial prescribing (summarised)",
+  "title": "Cellulitis / erysipelas — first-choice antibiotic (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "High-risk, mild disease within 5 days of onset: nirmatrelvir 300 mg plus ritonavir 100 mg orally twice daily for 5 days if eligible (reduce nirmatrelvir to 150 mg twice daily in moderate renal impairment per label/local guidance)",
+   "Hospitalised and requiring supplemental oxygen: dexamethasone 6 mg orally/IV once daily for up to 10 days (stop at discharge if earlier)",
+   "Alternative steroid if dexamethasone unavailable: prednisolone 40 mg orally once daily for up to 10 days, or hydrocortisone 50 mg IV every 8 hours for up to 10 days",
+   "Consider remdesivir / immunomodulator only per current local/NICE eligibility in hospitalised patients with escalating oxygen needs; give VTE prophylaxis and supportive oxygen"
+  ],
+  "name": "COVID-19",
+  "safety": "Do not give dexamethasone for COVID-19 without an oxygen requirement; nirmatrelvir-ritonavir has major drug interactions — check every medicine and renal/hepatic function before prescribing.",
+  "source": "NICE NG191 COVID-19 rapid guideline (steroid dosing summarised); NHS hospital COVID-19 treatment guidance for nirmatrelvir-ritonavir dosing",
+  "title": "COVID-19 — severity-based therapy (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Stop alcohol, treat withdrawal with symptom-triggered benzodiazepine per local protocol (prefer short-acting agent such as lorazepam in significant liver dysfunction), and give thiamine before glucose",
+   "Thiamine: high-dose IV B vitamins (Pabrinex) per local protocol in at-risk inpatients, then oral thiamine (e.g. 100 mg orally three times daily in UK practice) — confirm preparation/dose locally",
+   "Nutrition: aim about 35-40 kcal/kg/day and 1.2-1.5 g/kg/day protein with dietitian input; do not restrict protein for encephalopathy",
+   "Severe hepatitis only (Maddrey DF >=32 or MELD >20) after excluding/controlling infection and GI bleeding: prednisolone 40 mg orally once daily for 28 days; calculate Lille score at day 7 and stop if >=0.45 (non-response)"
+  ],
+  "name": "Alcohol-associated liver disease / hepatitis",
+  "safety": "Steroids increase infection risk — screen for sepsis/SBP and bleeding first, monitor glucose, and do not use pentoxifylline as a steroid substitute.",
+  "source": "EASL alcohol-related liver disease guideline; AASLD alcohol-associated liver disease guidance; STOPAH trial regimen (summarised)",
+  "title": "Alcohol-associated hepatitis — abstinence, thiamine, selective steroids (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Clinically significant portal hypertension / variceal prophylaxis: carvedilol 6.25 mg orally once daily, increasing to 12.5 mg once daily if tolerated (blood pressure permitting), per specialist/Baveno pathway",
+   "Ascites: sodium restriction about 2 g/day plus spironolactone 100 mg orally once daily with or without furosemide 40 mg orally once daily; titrate no faster than every 72 hours to max spironolactone 400 mg/day and furosemide 160 mg/day",
+   "Large-volume paracentesis >5 L: albumin 6-8 g IV per litre removed",
+   "Hepatic encephalopathy: lactulose 30-45 mL orally three to four times daily titrated to 2-3 soft stools/day; add rifaximin 550 mg orally twice daily for secondary prophylaxis after overt episode(s)"
+  ],
+  "name": "Cirrhosis with portal hypertension",
+  "safety": "Avoid NSAIDs and nephrotoxics; monitor sodium, potassium, creatinine and blood pressure — reduce/stop beta-blocker or diuretics in hypotension, AKI or severe hyponatraemia and seek hepatology advice.",
+  "source": "Baveno VII portal hypertension consensus; AASLD ascites/SBP guidance; EASL/AASLD hepatic encephalopathy guidance (summarised)",
+  "title": "Cirrhosis with portal hypertension — core drug therapy (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Mild infection, oral: flucloxacillin 500 mg to 1 g orally four times daily for 7 days",
+   "Mild, penicillin allergy: clarithromycin 500 mg orally twice daily for 7 days, or doxycycline 200 mg orally on day 1 then 100 mg once daily (can increase to 200 mg daily) for 7 days",
+   "Moderate/severe: flucloxacillin 1 g orally four times daily or 1-2 g IV four times daily, with or without gentamicin (initially 5-7 mg/kg IV once daily, level-adjusted) and/or metronidazole 400 mg orally three times daily (500 mg IV three times daily if IV route needed)",
+   "Alternative moderate/severe: co-amoxiclav 500/125 mg orally three times daily or 1.2 g IV three times daily, with or without gentamicin; minimum 7 days, up to 6 weeks for osteomyelitis, guided by deep cultures"
+  ],
+  "name": "Diabetic foot infection / ulcer",
+  "safety": "Same-day diabetic foot / surgical assessment for deep infection, ischaemia, necrosis or systemic sepsis; gentamicin needs renal function and level monitoring, and an uninfected ulcer needs no antibiotic.",
+  "source": "NICE NG19 Diabetic foot problems — antimicrobial prescribing visual summary, updated 2024 (summarised)",
+  "title": "Diabetic foot infection — severity-based antibiotics (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Nil by mouth, nasogastric tube on free drainage/aspiration for vomiting/distension, urinary catheter and strict fluid balance",
+   "IV balanced crystalloid to correct hypovolaemia, then maintenance plus mL-for-mL replacement of nasogastric losses; correct potassium and other electrolytes once urine output established",
+   "Analgesia: paracetamol 1 g IV four times daily if suitable (max 4 g/day, weight/hepatic adjustment); opioid titrated in small IV boluses for severe pain with monitoring; antiemetic per local formulary",
+   "No routine antibiotics for uncomplicated obstruction; if strangulation, ischaemia or perforation is suspected, give broad-spectrum IV antibiotics per local intra-abdominal protocol (e.g. piperacillin-tazobactam 4.5 g IV every 6 hours if appropriate) and proceed to urgent surgery"
+  ],
+  "name": "Bowel obstruction",
+  "safety": "Supportive care must not delay surgical review/CT: constant pain, peritonism, fever, tachycardia, rising lactate/WBC or closed-loop signs mean possible strangulation — emergency operation, not a prolonged conservative trial.",
+  "source": "WSES Bologna guidelines for adhesive small bowel obstruction, 2017 update (summarised)",
+  "title": "Bowel obstruction — supportive 'drip and suck' (adult, surgical)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Nil by mouth, IV balanced crystalloid resuscitation, catheter, analgesia (paracetamol 1 g IV four times daily if suitable; opioid titrated IV), and urgent surgical review — source control is the definitive treatment",
+   "Blood cultures then IV broad-spectrum antibiotics within 1 hour if septic/shocked, per local intra-abdominal protocol",
+   "Example severe/healthcare-associated regimen: piperacillin-tazobactam 4.5 g IV every 6 hours (renal-adjusted), or meropenem 1 g IV every 8 hours if ESBL risk; alternative cefepime 2 g IV every 8 hours plus metronidazole 500 mg IV every 8 hours",
+   "After adequate source control, about 4 days of antibiotics is usually enough; extend only for inadequate control, bacteraemia or persistent signs, with microbiology advice"
+  ],
+  "name": "Perforation / peritonitis",
+  "safety": "Antibiotics never substitute for drainage/repair of a perforation; do not delay theatre for prolonged imaging in diffuse peritonitis with shock.",
+  "source": "WSES intra-abdominal infection guidance; STOP-IT trial duration principle; Surviving Sepsis Campaign 2021 timing (summarised)",
+  "title": "Perforation / secondary peritonitis — resuscitation, antibiotics, source control (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "IV access, balanced crystalloid resuscitation if hypovolaemic, group-and-save/crossmatch, correct coagulopathy, and hold/review NSAIDs and antithrombotics with specialist advice",
+   "Restrictive red-cell transfusion: transfuse at haemoglobin threshold 7 g/dL in haemodynamically stable patients; consider 8 g/dL with significant cardiovascular disease; transfuse earlier if hypotensive/ongoing major bleeding",
+   "Do NOT give tranexamic acid for lower GI bleeding, and do not give antibiotics for uncomplicated diverticular bleeding",
+   "CT angiography first if haemodynamically unstable with ongoing bleeding; otherwise inpatient non-urgent colonoscopy after preparation for most admitted patients"
+  ],
+  "name": "Diverticular bleed",
+  "safety": "Resume antiplatelet/anticoagulant therapy after haemostasis only with cardiology/gastroenterology input — stopping secondary-prevention aspirin or anticoagulation carries thrombotic risk.",
+  "source": "ACG guideline on acute lower gastrointestinal bleeding, 2023 update (summarised)",
+  "title": "Diverticular bleed — resuscitation and restrictive transfusion (adult)"
+ }
+]

@@ -39,7 +39,7 @@ function lit(name) {
 }
 
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
-const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 });
+const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 }); vm.runInNewContext(fs.readFileSync(path.join(root, 'rxcards.js'), 'utf8'), { window: w2 }); /* 3.13.0 guideline Rx cards */
 const w3 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'sexfilter.js'), 'utf8'), { window: w3 });
 const w4 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'), 'utf8'), { window: w4 });
 
@@ -82,7 +82,7 @@ ctx.window.window = ctx.window;
 ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.DXM = w.DXM2 || {};
 vm.createContext(ctx);
 
-let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.12.0: CPX split out of index.html into cpx.js */
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.0: CPX split out of index.html into cpx.js */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
 code += main.slice(main.indexOf('var DXK={}'), main.indexOf('var GPT=')) + '\n';
 code += 'var LIB=' + lit('LIB') + ';\n';
@@ -105,7 +105,7 @@ for (const f of ['vitRange', 'vitAbn', 'sexOfName', 'dxSex', 'dxVar', 'dxVariant
   'dxByPick', 'dxPickSex', 'dxSexOut', 'dxSexOutName', 'cpSexApply', 'cpSet', 'cpq', 'cpNum',
   'cpCond', 'cpAuto', 'cpAuto1', 'cpArmAbsent', 'cpAgeGate', 'cpGateX', 'cpGateHid', 'cpAgeHid',
   'cpPres', 'cpAbs', 'cpIs', 'cpEval', 'cpRfIds', 'cpFlags', 'cpTap', 'cpLibByName', 'dxKey',
-  'cpReadBtn', 'calcById', 'cpCalcList', 'cpCalcBtn', 'rxNm', 'rxDxValid', 'rxdOwn', 'rxWarnFor',
+  'cpReadBtn', 'calcById', 'cpCalcList', 'cpCalcBtn', 'rxNm', 'rxDxValid', 'rxEntry', 'rxdOwn', 'rxWarnFor',
   'rxJustFor', 'cpRxKey', 'rxRelFor', 'rxRelatedTitles', 'cpRxBtn', 'RXPDE', 'rxCleanAr', 'rxCardHTML', 'rxlDxKey', 'rxlDxPosts',
   'rxlAgeOK', 'rxlHasContent', 'rxlWrapRxBtn', 'cpCeil', 'cpPrep', 'cpEffW', 'cpScoreAll',
   'cpRank', 'cpNextQ', 'cpDissUnlikely', 'cpStern', 'cpDxAgeEx', 'cpDxRow', 'cpDdxRender',

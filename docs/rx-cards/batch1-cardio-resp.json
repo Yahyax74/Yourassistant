@@ -1,0 +1,179 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Haemodynamically stable, first choice: apixaban 10 mg PO twice daily for 7 days, then 5 mg PO twice daily; treat for at least 3 months, then review duration by provoking factors and bleeding risk.",
+   "Alternative: rivaroxaban 15 mg PO twice daily with food for 21 days, then 20 mg PO once daily with food; treat for at least 3 months, then review.",
+   "Haemodynamic instability / high-risk PE: urgent senior and critical-care help; alteplase 10 mg IV over 1–2 minutes, then 90 mg IV infusion over 2 hours (maximum total 1.5 mg/kg if body weight <65 kg), unless contraindicated.",
+   "If thrombolysis is contraindicated or fails, or DOAC is unsuitable (e.g. severe renal impairment, pregnancy, antiphospholipid syndrome): heparin-based treatment and specialist advice — do not delay anticoagulation while arranging imaging if PE is strongly suspected and bleeding risk allows."
+  ],
+  "name": "Pulmonary embolism",
+  "safety": "Check bleeding risk, renal function, weight, pregnancy status and interacting drugs before a DOAC; thrombolysis can cause major bleeding and needs senior decision-making.",
+  "source": "NICE NG158 Venous thromboembolic diseases; BNF alteplase monograph (summarised)",
+  "title": "Pulmonary embolism — anticoagulation (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Acute congestion / pulmonary oedema: furosemide 20–40 mg IV if loop-diuretic naive, titrated to response; if already on a loop diuretic, give an initial IV dose higher than the usual oral dose and titrate.",
+   "Chronic congestion: furosemide 20–40 mg PO once daily, adjusted to the lowest dose that controls fluid overload.",
+   "HFrEF pillar 1: ramipril 1.25 mg PO once daily, titrated every 1–2 weeks as tolerated towards 10 mg PO once daily (ARB alternative if ACE inhibitor not tolerated, specialist-guided).",
+   "HFrEF pillar 2: bisoprolol 1.25 mg PO once daily, titrated in steps as tolerated towards 10 mg PO once daily; start when stable, not in acute decompensation with shock.",
+   "HFrEF pillar 3: spironolactone 25 mg PO once daily, adjusted according to response and potassium/renal function towards 50 mg PO once daily (eplerenone alternative if spironolactone not tolerated).",
+   "HFrEF pillar 4: dapagliflozin 10 mg PO once daily OR empagliflozin 10 mg PO once daily, with or without diabetes.",
+   "Ejection-fraction spectrum (NICE NG106): offer all four pillars in HFrEF; consider all four in HFmrEF (EF 41-49%); consider an MRA plus an SGLT2 inhibitor in HFpEF (EF 50% or more), with diuretics for congestion."
+  ],
+  "name": "Heart failure",
+  "safety": "Check blood pressure, potassium and renal function before and 1–2 weeks after starting or increasing ACE inhibitor/ARB/MRA; hyperkalaemia and renal deterioration are the key risks, especially in combination.",
+  "source": "NICE NG106 Chronic heart failure in adults; NICE CG187 Acute heart failure; NICE CKS Heart failure — chronic, SGLT2 inhibitors (summarised)",
+  "title": "Heart failure — acute congestion and HFrEF pillars (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First choice: apixaban 10 mg PO twice daily for 7 days, then 5 mg PO twice daily.",
+   "Alternative: rivaroxaban 15 mg PO twice daily with food for 21 days, then 20 mg PO once daily with food.",
+   "Duration: at least 3 months; provoked DVT with a transient reversible risk factor is usually treated for 3 months, while unprovoked, recurrent or cancer-associated DVT needs specialist review for extended treatment.",
+   "Extended prevention after at least 6 months of treatment, if chosen: apixaban 2.5 mg PO twice daily OR rivaroxaban 10 mg PO once daily.",
+   "If DOAC is unsuitable (e.g. severe renal impairment, pregnancy, antiphospholipid syndrome): heparin-based treatment and specialist advice."
+  ],
+  "name": "Deep vein thrombosis",
+  "safety": "Check bleeding risk, renal function, weight, pregnancy status and interacting drugs before a DOAC, and safety-net for bleeding and for symptoms of pulmonary embolism.",
+  "source": "NICE NG158 Venous thromboembolic diseases (summarised)",
+  "title": "Deep vein thrombosis — anticoagulation (adult)"
+ },
+ {
+  "exclude": "No disease-modifying drug treatment: management is conservative observation, ambulatory care, needle aspiration or chest drainage, and surgery for recurrence prevention, chosen by symptoms, physiology and patient preference (BTS Pleural Disease Guideline, Thorax 2023). Oxygen and analgesia are supportive only, so no Rx dose card is safe or useful; tension pneumothorax needs immediate decompression, not a drug.",
+  "name": "Pneumothorax"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Haemodynamically unstable (hypotension, pulmonary oedema, ischaemic pain, reduced consciousness): emergency synchronised DC cardioversion with senior/critical-care help — do not delay for rate-control drugs.",
+   "Stable, first-line rate control: bisoprolol 2.5–10 mg PO once daily, titrated to resting heart rate and blood pressure (initial lenient target <110 bpm).",
+   "Alternative if beta-blocker unsuitable and no HFrEF: diltiazem 60 mg PO three times daily initially, titrated to response (modified-release preparations are commonly used for maintenance).",
+   "If rate control is inadequate, or beta-blocker/calcium-channel blocker are unsuitable (e.g. decompensated heart failure or hypotension): digoxin 500 micrograms PO loading dose, then 125–250 micrograms PO once daily, adjusted for renal function and level — specialist advice.",
+   "Stroke prevention by CHA2DS2-VASc: offer anticoagulation if score is 2 or more; consider it for men with score 1; do not offer it under age 65 when sex is the only risk factor (0 in men, 1 in women), taking bleeding risk into account. Apixaban 5 mg PO twice daily (2.5 mg twice daily if at least two of: age 80 or over, weight 60 kg or less, creatinine 133 micromol/L or more) OR rivaroxaban 20 mg PO once daily with food (15 mg once daily if CrCl 15-49 mL/min).",
+   "Warfarin (target INR 2.0–3.0) instead of a DOAC if there is a mechanical heart valve or moderate-to-severe mitral stenosis; do not use aspirin alone for stroke prevention in AF."
+  ],
+  "name": "Atrial fibrillation (rapid response)",
+  "safety": "Do not combine a beta-blocker with verapamil/diltiazem, and avoid AV-nodal blockers in pre-excited AF; check renal function, bleeding risk and interacting drugs before anticoagulation.",
+  "source": "NICE NG196 Atrial fibrillation: diagnosis and management (summarised)",
+  "title": "Atrial fibrillation with rapid response — rate control and anticoagulation (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Controlled oxygen: target SpO2 88–92% pending blood gas results.",
+   "Salbutamol 2.5–5 mg by nebuliser, repeated as needed (typically four times daily), with ipratropium bromide 500 micrograms by nebuliser four times daily if needed.",
+   "Prednisolone 30 mg PO once daily for 5 days, then stop (no taper for a 5-day course).",
+   "Antibiotic only if bacterial infection is suspected (e.g. purulent sputum with increased breathlessness and/or sputum volume): amoxicillin 500 mg PO three times daily for 5 days OR doxycycline 200 mg PO on day 1, then 100 mg PO once daily (5-day course in total) OR clarithromycin 500 mg PO twice daily for 5 days.",
+   "Higher risk of treatment failure: co-amoxiclav 500/125 mg PO three times daily for 5 days, guided by sputum culture and local resistance data."
+  ],
+  "name": "COPD exacerbation",
+  "safety": "Uncontrolled oxygen can worsen hypercapnia — use controlled oxygen, check a blood gas, and escalate for NIV assessment if there is hypercapnic acidosis despite treatment.",
+  "source": "NICE NG115 COPD in over 16s; NICE NG114 COPD (acute exacerbation): antimicrobial prescribing (summarised)",
+  "title": "COPD exacerbation — bronchodilators, steroid, antibiotic if indicated (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Oxygen to target SpO2 94–98%.",
+   "Salbutamol 5 mg by oxygen-driven nebuliser as soon as possible, repeated every 15–30 minutes according to response (continuous nebulised salbutamol 5–10 mg/hour is an option if response is poor).",
+   "Acute severe or life-threatening asthma, or poor initial response: add ipratropium bromide 0.5 mg by nebuliser every 4–6 hours.",
+   "Steroid for every acute attack, as early as possible: prednisolone 40–50 mg PO once daily for at least 5 days or until recovery; if oral treatment is not possible, hydrocortisone 100 mg IV every 6 hours.",
+   "Acute severe asthma with poor response to initial treatment: consider a single dose of magnesium sulfate 1.2–2 g IV over 20 minutes, after discussion with senior medical staff."
+  ],
+  "name": "Acute asthma exacerbation",
+  "safety": "A normal or raised PaCO2, silent chest, exhaustion or falling consciousness means life-threatening asthma — escalate immediately to senior and critical care; check potassium with repeated beta-agonist and steroid treatment.",
+  "source": "BTS/SIGN British guideline on the management of asthma (SIGN 158), acute asthma in adults (summarised)",
+  "title": "Acute asthma exacerbation — adult"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Non-severe, not at higher risk of resistance, first choice: co-amoxiclav 500/125 mg PO three times daily for 5 days, then review.",
+   "Non-severe alternatives for penicillin allergy or if co-amoxiclav is unsuitable (microbiology advice and local resistance data): doxycycline 200 mg PO on day 1, then 100 mg PO once daily for 4 days, OR cefalexin 500 mg PO two or three times daily for 5 days (caution in penicillin allergy), OR co-trimoxazole 960 mg PO twice daily for 5 days.",
+   "Severe symptoms/signs (e.g. sepsis) or higher risk of resistance, IV options by microbiology advice and local resistance data: piperacillin with tazobactam 4.5 g IV three times daily (four times daily if severe infection) OR ceftazidime 2 g IV three times daily OR meropenem 0.5–1 g IV three times daily.",
+   "Review after a total of 5 days of antibiotics and consider stopping if clinically stable; send sputum or other respiratory samples for microbiology before antibiotics where possible, without delaying treatment in sepsis."
+  ],
+  "name": "Hospital-acquired pneumonia",
+  "safety": "Choice must follow local resistance data and prior cultures — do not use a broad-spectrum IV agent by default in non-severe disease; adjust doses in renal impairment and check penicillin allergy status.",
+  "source": "NICE NG250 Pneumonia: diagnosis and management (2025, replacing NG139), hospital-acquired pneumonia table for adults (summarised)",
+  "title": "Hospital-acquired pneumonia — antibiotics by severity (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Low severity (clinical judgement guided by CRB65 0 or CURB65 0–1), first choice: amoxicillin 500 mg PO three times daily for 5 days, then review.",
+   "Low severity alternatives for penicillin allergy or suspected atypical pathogens: doxycycline 200 mg PO on day 1, then 100 mg PO once daily for 4 days (5-day course in total) OR clarithromycin 500 mg PO twice daily for 5 days.",
+   "Moderate severity (CRB65 1–2 or CURB65 2): amoxicillin 500 mg PO three times daily for 5 days, adding clarithromycin 500 mg PO twice daily for 5 days if atypical pathogens are suspected; penicillin-allergy alternatives are doxycycline or clarithromycin alone at the doses above.",
+   "High severity (CRB65 3–4 or CURB65 3–5): co-amoxiclav 500/125 mg PO three times daily OR 1.2 g IV three times daily, plus clarithromycin 500 mg PO or IV twice daily, for 5 days, then review and extend only if not clinically stable or microbiology requires it.",
+   "Start antibiotics within 4 hours of diagnosis (within 1 hour if sepsis is suspected) and review the course at 5 days."
+  ],
+  "name": "Pneumonia / chest infection",
+  "safety": "Check penicillin allergy before any penicillin, and QT-prolonging drugs and interactions before clarithromycin; severity scores support, but do not replace, clinical judgement about admission.",
+  "source": "NICE NG250 Pneumonia: diagnosis and management (2025, replacing NG138), community-acquired pneumonia table for adults (summarised)",
+  "title": "Community-acquired pneumonia — antibiotics by severity (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Specialist-led and notifiable: use fixed-dose combination tablets where available, dosed by weight, given daily.",
+   "Intensive phase, 2 months daily PO: isoniazid 5 mg/kg (maximum 300 mg) + rifampicin 10 mg/kg (maximum 600 mg) + pyrazinamide 25 mg/kg (maximum 2 g daily; 1.5 g if 50 kg or less) + ethambutol 15 mg/kg.",
+   "Continuation phase, 4 months daily PO: isoniazid 5 mg/kg (maximum 300 mg) + rifampicin 10 mg/kg (maximum 600 mg).",
+   "Pyridoxine 10–25 mg PO once daily with isoniazid to reduce peripheral neuropathy risk.",
+   "Longer or modified regimens are needed for CNS disease, drug resistance, intolerance or drug interactions — specialist decision only; never add a single drug to a failing regimen."
+  ],
+  "name": "Tuberculosis",
+  "safety": "Check baseline liver function and visual acuity/colour vision, warn about orange discolouration of urine and tears and major rifampicin drug interactions (including hormonal contraception), and seek urgent advice for jaundice or visual change.",
+  "source": "WHO consolidated guidelines on tuberculosis, Module 4: drug-susceptible tuberculosis treatment; BNF treatment summary: Tuberculosis (summarised)",
+  "title": "Drug-susceptible pulmonary tuberculosis — standard regimen (adult, specialist-led)"
+ },
+ {
+  "exclude": "Umbrella term covering opposite treatments (bradycardia, SVT, AF, VT, VF, heart block): no single safe generic drug card exists, and a wrong AV-nodal blocker or antiarrhythmic can be lethal (e.g. in pre-excited AF or decompensated heart failure). Needs rhythm-specific cards (AF card already provided) and resuscitation algorithms for unstable rhythms, not a generic dose.",
+  "name": "Arrhythmia"
+ },
+ {
+  "exclude": "No drug slows or reverses aortic stenosis: definitive treatment of symptomatic severe disease is aortic valve replacement (surgical or transcatheter), decided by a Heart Team after specialist referral (ESC/EACTS valvular heart disease guidance). A generic drug card would be misleading; congestion, if present, is treated cautiously as heart failure under specialist advice because vasodilators and over-diuresis can precipitate collapse in severe stenosis.",
+  "name": "Valve disease (aortic stenosis)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Related card: use the Heart failure card for chronic HFrEF pillars; wheeze here is pulmonary oedema, not bronchospasm.",
+   "Acute congestion: furosemide 20–40 mg IV if loop-diuretic naive, titrated to response; if already on a loop diuretic, give an initial IV dose higher than the usual oral dose and titrate.",
+   "Oxygen only if hypoxaemic, titrated to target saturations, sitting the patient upright.",
+   "Do not rely on salbutamol or steroids for cardiac wheeze unless there is coexisting asthma/COPD — they do not treat pulmonary oedema and can delay diuresis and mask deterioration.",
+   "Look for and treat the precipitant (ischaemia, rapid AF, hypertension, anaemia, infection, non-adherence) with ECG, blood pressure, renal function, potassium and natriuretic peptide as indicated."
+  ],
+  "name": "Heart failure (cardiac wheeze)",
+  "safety": "Monitor blood pressure, urine output, potassium and renal function during diuresis, and escalate urgently for hypoxia, acidosis, hypotension or poor diuretic response.",
+  "source": "NICE CG187 Acute heart failure; NICE NG106 Chronic heart failure in adults (summarised)",
+  "title": "Cardiac wheeze — treat as acute heart failure (adult, related to Heart failure card)"
+ },
+ {
+  "exclude": "Syndrome, not a single drug indication: safe dosing of diuretics, ACE inhibitor/ARB, MRA and SGLT2 inhibitor depends on the direction of the syndrome, eGFR, potassium, blood pressure and congestion, and the same drug may need continuing, reducing or stopping in different patients. A generic dose card would be unsafe; manage congestion and HFrEF pillars from the Heart failure card with close potassium/renal monitoring and joint cardiology–nephrology advice.",
+  "name": "Cardiorenal syndrome"
+ }
+]

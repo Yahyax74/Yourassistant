@@ -39,7 +39,7 @@ function lit(name) {
 }
 
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
-const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 });
+const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 }); vm.runInNewContext(fs.readFileSync(path.join(root, 'rxcards.js'), 'utf8'), { window: w2 }); /* 3.13.0 guideline Rx cards */
 const w3 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'sexfilter.js'), 'utf8'), { window: w3 });
 const w4 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'), 'utf8'), { window: w4 });
 
@@ -82,7 +82,7 @@ ctx.window.window = ctx.window;
 ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.DXM = w.DXM2 || {};
 vm.createContext(ctx);
 
-let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.12.0: CPX split out of index.html into cpx.js */
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.0: CPX split out of index.html into cpx.js */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
 code += main.slice(main.indexOf('var DXK={}'), main.indexOf('var GPT=')) + '\n';
 code += 'var LIB=' + lit('LIB') + ';\n';
@@ -105,7 +105,7 @@ for (const f of ['vitRange', 'vitAbn', 'sexOfName', 'dxSex', 'dxVar', 'dxVariant
   'dxByPick', 'dxPickSex', 'dxSexOut', 'dxSexOutName', 'cpSexApply', 'cpSet', 'cpq', 'cpNum',
   'cpCond', 'cpAuto', 'cpAuto1', 'cpArmAbsent', 'cpAgeGate', 'cpGateX', 'cpGateHid', 'cpAgeHid',
   'cpPres', 'cpAbs', 'cpIs', 'cpEval', 'cpRfIds', 'cpFlags', 'cpTap', 'cpLibByName', 'dxKey',
-  'cpReadBtn', 'calcById', 'cpCalcList', 'cpCalcBtn', 'rxNm', 'rxDxValid', 'rxdOwn', 'rxWarnFor',
+  'cpReadBtn', 'calcById', 'cpCalcList', 'cpCalcBtn', 'rxNm', 'rxDxValid', 'rxEntry', 'rxdOwn', 'rxWarnFor',
   'rxJustFor', 'cpRxKey', 'rxRelFor', 'rxRelatedTitles', 'cpRxBtn', 'RXPDE', 'rxCleanAr', 'rxCardHTML', 'rxlDxKey', 'rxlDxPosts',
   'rxlAgeOK', 'rxlHasContent', 'rxlWrapRxBtn', 'cpCeil', 'cpPrep', 'cpEffW', 'cpScoreAll',
   'cpRank', 'cpNextQ', 'cpDissUnlikely', 'cpStern', 'cpDxAgeEx', 'cpDxRow', 'cpDdxRender',
@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.12.0') && html.includes('APPV="3.12.0"') && html.includes('{v:"3.12.0"'), 'version 3.12.0');
+ok(html.includes('v3.13.0') && html.includes('APPV="3.13.0"') && html.includes('{v:"3.13.0"'), 'version 3.13.0');
 ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
@@ -145,7 +145,7 @@ function sweep(age, sex) {
       /* independent expectation: curated card that renders, or Rxology content */
       const curated = R('(function(){var dl=rxdOwn(' + JSON.stringify(d.id) + ',' + JSON.stringify(d.name) + ');'
         + 'var age=parseFloat(draft.age),sx=draft.sex;'
-        + 'dl=dl.filter(function(id){var a=(RXD.e[id]||{}).a||[];if((RXD.e[id]||{}).dep)return false;'
+        + 'dl=dl.filter(function(id){var a=(rxEntry(id)||{}).a||[];if((rxEntry(id)||{}).dep)return false;'
         + 'if(a.indexOf("child")>-1&&!(age>=0&&age<12))return false;'
         + 'if(a.indexOf("adult")>-1&&a.indexOf("child")<0&&age>=0&&age<12)return false;'
         + 'if(a.indexOf("women")>-1&&sx&&sx!=="F")return false;return true});'
@@ -197,11 +197,11 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
-ok(s.rxBtn === 300, '300 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 37, '37 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 3007, '3,007 positions show no Rx button at all, got ' + s.nothing);
+ok(s.rxBtn === 416, '416 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 32, '32 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 2896, '2,896 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
-ok(s.related === 75, '75 positions open a Related-labelled card inside the sheet, got ' + s.related);
+ok(s.related === 76, '76 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
 ok(s.readBtn === 3180 && s.readEmpty === 0, 'Read button only with content: ' + s.readBtn);
 ok(s.calcEmpty === 0, 'every Calculator button resolves to a real calculator: ' + s.calcBtn);
@@ -209,8 +209,8 @@ const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 264 && nameCat.warn === 34 && nameCat.none === 2371,
-  'unique-name counts 2669 = 264 real + 34 warning-only + 2371 none');
+ok(names.length === 2669 && nameCat.real === 318 && nameCat.warn === 31 && nameCat.none === 2320,
+  'unique-name counts 2669 = 318 real + 31 warning-only + 2320 none (3.13.0 guideline cards)');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };

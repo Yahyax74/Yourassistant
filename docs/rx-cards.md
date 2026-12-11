@@ -1,0 +1,59 @@
+# Guideline Rx cards
+
+Approved by Nasser 2026-12-11: build Rx cards for every uncovered
+diagnosis, in batches, common-and-critical first, then common, then
+critical, then the rest. Quality and accuracy before speed.
+
+## Card pattern (approved sample)
+
+The sheet already opens with one educational sentence ("For learning
+only — check the dose and current guidance before prescribing.").
+Each card then gives drug, dose, route, duration and alternatives,
+one safety line, and a named source. Medical content stays in
+English. Summarise; never copy BNF or other protected text verbatim.
+
+Sources in order: BNF treatment summaries, NICE CKS, NICE
+guidelines, WHO AWaRe Antibiotic Book for antibiotics, then trusted
+specialty guidelines. Every card names its source. Never invent a
+dose: if no trusted source gives one, the card is documented as
+incomplete instead. Diagnoses with no drug treatment at all
+(surgical / procedural / observation) get a documented exclusion
+with a reason, never a forced empty card. The Rx button appears
+only when real content opens.
+
+## How it is wired
+
+- Authored batches live in `docs/rx-cards/batch*.json`:
+  `{name, title, lines[], safety, source, audience[]}` or
+  `{name, exclude}`. `name` is the exact diagnosis name.
+- `node tools/rxcards-build.js` packs them into `rxcards.js`
+  (`window.RXCARDS = {e, byName, exclude}`), loaded after
+  `r3rx.js`. Do not edit `rxcards.js` by hand.
+- `rxdOwn` returns the legacy curated/Rxology card when one exists;
+  otherwise it returns the guideline card for the exact diagnosis
+  name. No IDs change, saved cases are untouched.
+- `test/rxcards-3.13.0.js` gates: every card name is a real
+  diagnosis, every card renders with safety + source, excluded
+  names get no guideline card.
+- Each batch gets an independent adversarial review of a wide
+  sample (all high-risk cards) before pushing, all gates green,
+  a 3.13.x version bump, and a worklog entry with counts.
+
+## Progress
+
+Baseline (3.11.8 count, 3.12.0 positions): 2,669 unique diagnosis
+names, 264 with a real Rx button in the rx-mixed harness
+(300 of 3,344 positions); 622 common and 1,285 critical names
+uncovered, 143 both.
+
+- **3.13.0 batch 1**: 54 cards + 5 documented exclusions
+  (Pneumothorax, Arrhythmia, Valve disease (aortic stenosis),
+  Cardiorenal syndrome, Ruptured / haemorrhagic ovarian cyst).
+  Coverage after: 318 unique names, 416 of 3,344 positions.
+  Adversarial review checked 40 cards on the web and found 9
+  confirmed issues, all fixed before push (AF anticoagulation
+  threshold, opioid observation window, paracetamol weight cap,
+  ectopic methotrexate contraindications, diabetes renal cap /
+  NG28 pathway / emergency warning, diverticulitis watchful
+  waiting, depression severity condition, heart-failure EF
+  spectrum, TB pyrazinamide cap).

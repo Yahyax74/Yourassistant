@@ -1,0 +1,220 @@
+[
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Methotrexate 50 mg/m2 IM, single dose — only if all NICE criteria are met (no significant pain, unruptured tubal ectopic, adnexal mass <35 mm, no visible heartbeat, no intrauterine pregnancy on scan, able to return for follow-up) and no methotrexate contraindication: breastfeeding, immunodeficiency, significant blood dyscrasia, clinically important hepatic or renal dysfunction, active pulmonary disease, active peptic ulcer disease, or methotrexate hypersensitivity; first-line if serum hCG <1,500 IU/L, an option by choice if hCG 1,500 to <5,000 IU/L",
+   "Check serum hCG on days 4 and 7 after the dose; a fall of at least 15% between day 4 and day 7 indicates response, then follow hCG weekly until negative — inadequate fall needs specialist review for a further dose or surgery",
+   "Alternative: surgery (first-line if significant pain, mass ≥35 mm, visible heartbeat, hCG ≥5,000 IU/L, rupture, or follow-up not possible)",
+   "After methotrexate: avoid pregnancy until hCG is negative and for at least 3 months after treatment, and avoid folic acid supplements, alcohol and NSAIDs until follow-up is complete, per specialist advice"
+  ],
+  "name": "Ectopic pregnancy",
+  "safety": "Emergency: rupture can occur despite treatment — urgent gynaecology referral for every case; methotrexate must never delay surgery in a painful, unstable or ruptured presentation, and is given only under specialist supervision after excluding a viable intrauterine pregnancy.",
+  "source": "NICE NG126 Ectopic pregnancy and miscarriage (criteria); RCOG/AEPU Green-top Guideline 21 / ACOG single-dose protocol summarised in guideline reviews (50 mg/m² IM, day 4/7 hCG)",
+  "title": "Ectopic pregnancy — methotrexate (selected stable tubal cases only)"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Outpatient first line: ceftriaxone 1 g IM single dose, plus doxycycline 100 mg PO twice daily for 14 days, plus metronidazole 400 mg PO twice daily for 14 days",
+   "Alternative outpatient: ofloxacin 400 mg PO twice daily plus metronidazole 400 mg PO twice daily for 14 days, or moxifloxacin 400 mg PO once daily for 14 days (fluoroquinolones second line — see safety)",
+   "Inpatient/severe: ceftriaxone 2 g IV once daily plus doxycycline 100 mg twice daily (IV or PO if tolerated); switch to oral doxycycline 100 mg twice daily plus metronidazole 400 mg twice daily to complete 14 days, after 24 hours of clinical improvement",
+   "Treat male partners empirically, e.g. doxycycline 100 mg PO twice daily for 7 days, with STI screening and partner notification"
+  ],
+  "name": "Pelvic inflammatory disease",
+  "safety": "Exclude pregnancy/ectopic pregnancy first; admit if pregnant, septic, tubo-ovarian abscess, surgical abdomen or no improvement in 72 hours. Avoid alcohol with metronidazole; fluoroquinolones carry MHRA warnings of disabling, potentially irreversible effects — use only when first line is unsuitable.",
+  "source": "BASHH UK National Guideline for the Management of Pelvic Inflammatory Disease (2018, interim update 2019)",
+  "title": "Pelvic inflammatory disease — antibiotics"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Continue breastfeeding/expressing from the affected breast (effective milk removal); add an antibiotic if symptoms do not improve within 12–24 hours, or sooner if systemically unwell",
+   "First line: flucloxacillin 500 mg PO four times daily for 10–14 days (covers Staphylococcus aureus; compatible with breastfeeding)",
+   "Penicillin allergy alternative: clarithromycin 500 mg PO twice daily for 10–14 days, or erythromycin 250–500 mg PO four times daily for 10–14 days"
+  ],
+  "name": "Lactational mastitis",
+  "safety": "Refer/admit urgently if septic, immunocompromised, or a breast abscess is suspected (fluctuant painful swelling, no improvement on antibiotics) — abscess needs drainage, not antibiotics alone.",
+  "source": "NICE CKS Mastitis and breast abscess, as summarised in NHS antimicrobial guidance (flucloxacillin 500 mg QDS 10–14 days; clarithromycin/erythromycin alternatives)",
+  "title": "Lactational mastitis — antibiotics while continuing to breastfeed"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First-choice oral: ciprofloxacin 500 mg PO twice daily for 14 days then review, or ofloxacin 200 mg PO twice daily for 14 days then review (guided by culture susceptibilities when available)",
+   "If a fluoroquinolone is not appropriate (specialist advice): trimethoprim 200 mg PO twice daily for 14 days then review",
+   "Second-choice oral (specialist discussion): levofloxacin 500 mg PO once daily, or co-trimoxazole 960 mg PO twice daily, each for 14 days then review",
+   "Severely unwell/unable to take oral: ceftriaxone 2 g IV once daily, or cefuroxime 1.5 g IV three to four times daily, or ciprofloxacin 400 mg IV two to three times daily; review IV therapy by 48 hours and step down to oral",
+   "At 14 days: stop, or continue for a further 14 days if history, examination and tests suggest ongoing infection"
+  ],
+  "name": "Acute prostatitis",
+  "safety": "Fluoroquinolones: MHRA January 2024 restrictions — risk of disabling, potentially long-lasting or irreversible effects (tendon, nerve, CNS); use only when other antibiotics are inappropriate and warn the patient. Refer urgently if septic, in urinary retention, or not improving within 48 hours; do not use nitrofurantoin (no prostatic penetration).",
+  "source": "NICE NG110 Prostatitis (acute): antimicrobial prescribing",
+  "title": "Acute prostatitis — antibiotics (adults)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Suspected chronic bacterial prostatitis (UTI or acute prostatitis in the last 12 months): refer to urology and, while awaiting referral, give a single course of trimethoprim 200 mg PO twice daily for 4–6 weeks, or doxycycline 100 mg PO twice daily for 4–6 weeks (review culture sensitivities)",
+   "Chronic prostatitis/chronic pelvic pain syndrome with lower urinary tract symptoms: trial of tamsulosin 400 micrograms PO once daily, plus simple analgesia (paracetamol/NSAID if suitable)",
+   "Do not repeat antibiotic courses for non-bacterial chronic prostatitis without evidence of infection"
+  ],
+  "name": "Prostatitis",
+  "safety": "Most chronic prostatitis is non-bacterial pelvic pain syndrome — repeated antibiotics do not help and fluoroquinolones must not be used for non-bacterial prostatitis (MHRA). Refer for diagnostic uncertainty, severe symptoms, retention or treatment failure.",
+  "source": "NICE CKS Prostatitis — chronic (reviewed June 2024), summarised in NHS primary-care antimicrobial guidance; alpha-blocker trial per NICE CKS/NHS Lothian prostatitis pathway",
+  "title": "Prostatitis (chronic) — single antibiotic course if bacterial, symptom-directed otherwise"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Sexually transmitted cause likely (gonorrhoea possible): ceftriaxone 1 g IM single dose plus doxycycline 100 mg PO twice daily for 10–14 days",
+   "Chlamydia/non-gonococcal cause most likely: doxycycline 100 mg PO twice daily for 10–14 days (alternative: ofloxacin 200 mg PO twice daily for 14 days)",
+   "Enteric organism likely (older, recent instrumentation/catheter, urinary symptoms): ofloxacin 200 mg PO twice daily for 14 days, or levofloxacin 500 mg PO once daily for 10 days",
+   "Send STI screen and urine culture before antibiotics; arrange partner notification and sexual-health follow-up where an STI is possible"
+  ],
+  "name": "Epididymo-orchitis",
+  "safety": "Exclude testicular torsion first — acute severe scrotal pain needs urgent surgical assessment, not antibiotics alone. Fluoroquinolones carry MHRA warnings of disabling, potentially irreversible effects; use only when indicated.",
+  "source": "BASHH UK National Guideline for the Management of Epididymo-orchitis (2020)",
+  "title": "Epididymo-orchitis — empirical antibiotics by likely cause"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Lower UTI, non-pregnant women: nitrofurantoin 100 mg modified-release PO twice daily for 3 days (only if eGFR ≥45 mL/min), or trimethoprim 200 mg PO twice daily for 3 days if low resistance risk",
+   "Lower UTI, men: nitrofurantoin 100 mg modified-release PO twice daily or trimethoprim 200 mg PO twice daily, for 7 days",
+   "Acute pyelonephritis, oral (non-pregnant adults): cefalexin 500 mg PO two to three times daily (up to 1–1.5 g three to four times daily if severe) for 7–10 days; alternatives if susceptible: co-amoxiclav 500/125 mg PO three times daily for 7–10 days, or trimethoprim 200 mg PO twice daily for 14 days; ciprofloxacin 500 mg PO twice daily for 7 days only when other options are unsuitable",
+   "Pyelonephritis, IV (vomiting, unable to take oral, or severely unwell): ceftriaxone 1–2 g IV once daily, or cefuroxime 750 mg–1.5 g IV three to four times daily; review by 48 hours and step down to oral by culture results",
+   "Send urine culture before antibiotics in pyelonephritis, men, pregnancy, recurrence or treatment failure; nitrofurantoin and pivmecillinam are for lower UTI only — never for pyelonephritis"
+  ],
+  "name": "UTI / pyelonephritis",
+  "safety": "Admit/refer urgently if septic, obstructed, pregnant with pyelonephritis, or not improving within 48 hours. Nitrofurantoin fails when eGFR <45 mL/min and is avoided at term in pregnancy; fluoroquinolones carry MHRA warnings of disabling, potentially irreversible effects.",
+  "source": "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing; NICE NG111 Pyelonephritis (acute): antimicrobial prescribing",
+  "title": "UTI / pyelonephritis — antibiotics by site and severity"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Do not treat asymptomatic bacteriuria in a catheterised patient; if symptomatic and the catheter has been in >7 days, remove or change it as soon as possible without delaying antibiotics, and culture urine from the new catheter",
+   "No upper-tract symptoms, oral first choice: nitrofurantoin 100 mg modified-release PO twice daily for 7 days (only if eGFR ≥45 mL/min), or trimethoprim 200 mg PO twice daily for 7 days if low resistance risk, or amoxicillin 500 mg PO three times daily for 7 days if culture-susceptible",
+   "Second choice (no upper-tract symptoms): pivmecillinam 400 mg PO initial dose, then 200 mg PO three times daily, total 7 days",
+   "Upper-tract symptoms: cefalexin 500 mg PO two to three times daily (up to 1–1.5 g three to four times daily if severe) for 7–10 days, or co-amoxiclav 500/125 mg PO three times daily for 7–10 days if susceptible; ciprofloxacin 500 mg PO twice daily for 7 days only when other options are unsuitable",
+   "Severely unwell/unable to take oral: ceftriaxone 1–2 g IV once daily or cefuroxime 750 mg–1.5 g IV three to four times daily; review IV therapy by 48 hours and narrow by culture results"
+  ],
+  "name": "Catheter-associated urinary tract infection",
+  "safety": "Nitrofurantoin and pivmecillinam are unsuitable with upper-tract symptoms or a blocked catheter — check the catheter is draining. Escalate urgently for sepsis, obstruction or no improvement within 48 hours.",
+  "source": "NICE NG113 Urinary tract infection (catheter-associated): antimicrobial prescribing",
+  "title": "Catheter-associated UTI — treat only if symptomatic"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "ECG changes present: calcium gluconate 10% 30 mL IV over 10 minutes (alternative in arrest/peri-arrest: calcium chloride 10% 10 mL IV over 5 minutes) with cardiac monitoring; repeat ECG and dose if changes persist",
+   "Severe (K+ ≥6.5 mmol/L), and consider in moderate (6.0–6.4 mmol/L): soluble insulin 10 units in 25 g glucose IV infusion; if pre-treatment glucose <7.0 mmol/L, follow with glucose 10% infusion 50 mL/hour for 5 hours, and monitor glucose for at least 6 hours",
+   "Adjunct (never monotherapy): salbutamol 10–20 mg nebulised",
+   "Remove potassium and treat the cause: stop potassium-raising drugs, and consider sodium zirconium cyclosilicate 10 g PO three times daily for up to 72 hours where local policy supports it; refractory hyperkalaemia, AKI or oliguria needs urgent renal referral/dialysis assessment",
+   "Recheck potassium and ECG after treatment and monitor for rebound"
+  ],
+  "name": "High potassium",
+  "safety": "Calcium and insulin–glucose only buy time — they do not remove potassium. Insulin–glucose commonly causes hypoglycaemia: monitor glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes. Confirm true hyperkalaemia (exclude haemolysed sample) without delaying treatment if ECG changes are present.",
+  "source": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults (2023); sodium zirconium dose per NHS acute hyperkalaemia guidance",
+  "title": "High potassium (hyperkalaemia) — protect, shift, remove"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Severe symptoms (seizures, coma/somnolence, vomiting, cardiorespiratory distress): sodium chloride 3% 150 mL IV over 20 minutes; recheck sodium and symptoms, repeat up to twice more aiming for a rise of about 5 mmol/L and symptom relief, then stop hypertonic saline",
+   "Moderately severe symptoms (e.g. nausea, confusion, headache): sodium chloride 3% 150 mL IV over 20 minutes once, aiming for a rise of about 5 mmol/L in 24 hours; check sodium at 1, 6 and 12 hours",
+   "No/mild symptoms: no hypertonic saline — stop the cause (drugs, fluids), treat the underlying disorder (volume status, SIADH, endocrine) and monitor sodium",
+   "Correction ceiling for everyone: rise no more than 10 mmol/L in the first 24 hours and no more than 8 mmol/L in each 24 hours after that (lower target, 4–6 mmol/L/day, if high risk of osmotic demyelination)"
+  ],
+  "name": "Low sodium",
+  "safety": "Over-rapid correction risks osmotic demyelination — write the 24-hour ceiling in the plan before starting, recheck sodium frequently, and get senior/renal help immediately for severe symptoms or if sodium rises past the ceiling (stop active correction; expert-guided re-lowering may be needed).",
+  "source": "European Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (ESE/ESICM/ERBP, Spasovski et al. 2014)",
+  "title": "Low sodium (hyponatraemia) — hypertonic saline only for severe symptoms"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Mild (about 0.5–0.69 mmol/L) or asymptomatic, gut working: magnesium aspartate 10 mmol PO once or twice daily (sachet dissolved in water), reviewing levels and cause",
+   "Severe (<0.5 mmol/L), symptomatic, or enteral route not possible: magnesium sulfate 20 mmol (5 g) IV diluted in a compatible fluid over at least 3 hours (maximum rate about 8 mmol/hour outside emergencies), with cardiac monitoring if symptomatic",
+   "Recheck magnesium (and potassium/calcium, which often fall together) after replacement; several days of replacement may be needed to refill total-body stores, and the cause (drugs such as PPIs/diuretics, GI losses, alcohol) must be addressed",
+   "Alternative slower regimen used in some centres: magnesium sulfate 20 mmol IV over 12–24 hours for severe/symptomatic deficiency — follow local protocol"
+  ],
+  "name": "Low magnesium",
+  "safety": "Reduce the dose and monitor levels closely in renal impairment (magnesium accumulates and can cause hypotension, bradycardia and respiratory depression); avoid parenteral magnesium in heart block. There is no single national regimen — local protocols vary, so confirm against local guidance. Oral salts commonly cause diarrhoea.",
+  "source": "NHS hospital hypomagnesaemia guidelines (Royal Cornwall Hospitals Trust 2024; Worcestershire Acute Hospitals 2025), consistent with the licensed magnesium sulfate dose of 5 g (20 mmol) IV over 3 hours for severe/symptomatic hypomagnesaemia",
+  "title": "Low magnesium (hypomagnesaemia) — replacement by severity"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "No drug relieves obstruction: urgent bladder catheterisation for retention (or urgent urology/nephrostomy/stent assessment for upper-tract obstruction), with monitoring of urine output, creatinine and potassium after decompression",
+   "Acute retention due to benign prostatic obstruction, after catheterisation: alfuzosin 10 mg PO once daily, or tamsulosin 400 micrograms PO once daily, for at least 2–3 days before a trial without catheter; continue if voiding succeeds",
+   "Treat precipitants (infection, constipation, retention-causing drugs) alongside decompression; antibiotics only if infection is present, per UTI guidance and culture"
+  ],
+  "name": "Urinary tract obstruction / retention",
+  "safety": "Emergency referral: an obstructed, infected urinary tract is a urological emergency (sepsis risk) and needs same-day urology input — never let an alpha-blocker delay decompression. Watch for post-obstructive diuresis and electrolyte shifts after relief of chronic retention.",
+  "source": "NICE CG97 Lower urinary tract symptoms in men (alpha-blocker before catheter removal in acute retention); alfuzosin 10 mg once daily trial-without-catheter evidence (ALFAUR trial, McNeill et al.)",
+  "title": "Urinary tract obstruction / retention — decompress first; alpha-blocker only as an adjunct in prostatic retention"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Moderate–severe voiding symptoms: tamsulosin 400 micrograms PO once daily (alternative: alfuzosin 10 mg PO once daily) — benefit within days to weeks; continue long term if effective",
+   "Large prostate (over about 30 g, or PSA over 1.4 ng/mL with high progression risk): add finasteride 5 mg PO once daily (alternative: dutasteride 500 micrograms PO once daily) — takes 3–6 months to shrink the prostate and reduce retention/surgery risk",
+   "Acute retention: catheterise, start an alpha-blocker (alfuzosin 10 mg PO once daily or tamsulosin 400 micrograms PO once daily) for at least 2–3 days before a trial without catheter, and continue it if voiding succeeds"
+  ],
+  "name": "Benign prostatic obstruction / urinary retention",
+  "safety": "Alpha-blockers cause postural hypotension/dizziness and intraoperative floppy iris syndrome — warn before cataract surgery. Finasteride roughly halves measured PSA (double the value when interpreting) and must not be handled by pregnant women. Refer urgently for retention with renal impairment, hydronephrosis, visible haematuria or a hard/irregular prostate.",
+  "source": "NICE CG97 Lower urinary tract symptoms in men; NICE CKS LUTS in men — managing voiding symptoms",
+  "title": "Benign prostatic obstruction / urinary retention — alpha-blocker ± 5-alpha-reductase inhibitor"
+ },
+ {
+  "exclude": "No specific drug treatment: management is resuscitation, observation with serial haemoglobin/examination in the stable patient, and urgent laparoscopy/laparotomy for haemodynamic instability or ongoing bleeding. Analgesia is generic supportive care, not a cyst-specific prescription, and a drug card could falsely imply medical treatment or delay surgery. Exclude ectopic pregnancy and ovarian torsion; urgent gynaecology referral.",
+  "name": "Ruptured / haemorrhagic ovarian cyst"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Call for obstetric help, massage the uterus until firm, empty the bladder, and start IV fluids/blood products per the local haemorrhage protocol alongside drugs",
+   "First line: oxytocin 10 IU IM, or 10 IU IV diluted and given slowly over 1–2 minutes (never a rapid IV bolus); then, once bleeding is controlled, oxytocin infusion 20 IU in 1 L IV over 4 hours, continued for at least 1 hour after bleeding stops",
+   "Add tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of birth; repeat 1 g IV if bleeding continues after 30 minutes",
+   "If oxytocin is unavailable or bleeding continues: misoprostol 800 micrograms sublingual single dose, and escalate to further uterotonics/surgical measures under specialist direction (check contraindications, e.g. ergometrine in hypertension, carboprost in asthma)"
+  ],
+  "name": "Uterine atony (Tone)",
+  "safety": "Obstetric emergency — drugs never replace escalation: senior obstetric/anaesthetic help, blood transfusion and surgical/interventional control if bleeding continues. Rapid IV oxytocin causes hypotension; tranexamic acid started more than 3 hours after birth is not recommended.",
+  "source": "WHO recommendations on prevention and treatment of postpartum haemorrhage, including tranexamic acid recommendation (2017, WOMAN trial) and WHO/FIGO/ICM consolidated PPH guidance summarised in WHO provider guidance",
+  "title": "Uterine atony (Tone) — uterotonics for postpartum haemorrhage"
+ }
+]
