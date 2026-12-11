@@ -31,10 +31,10 @@ const QIN = (() => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(
 
 /* ---- 0. version, size, split ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
-ok(appv === '3.13.26', 'APPV 3.13.26', appv);
-ok(sw.includes('yourlog-3.13.26'), 'service worker cache 3.13.26');
+ok(appv === '3.13.27', 'APPV 3.13.27', appv);
+ok(sw.includes('yourlog-3.13.27'), 'service worker cache 3.13.27');
 ok(html.indexOf('<script src="cpx.js?v=') > -1 && html.indexOf('<script src="cpx.js?v=') < html.indexOf('<script src="cpx2.js?v='), 'cpx.js loads before cpx2.js');
-ok(sw.includes('"cpx.js?v=3.13.26"'), 'service worker caches cpx.js');
+ok(sw.includes('"cpx.js?v=3.13.27"'), 'service worker caches cpx.js');
 ok(Object.keys(CPX).length === 174, '174 complaints in CPX+CPX2', Object.keys(CPX).length);
 ok(Object.values(CPX).reduce((a, c) => a + (c.PL || []).length, 0) === 5287, '5287 plan rows');
 const transfer = Buffer.byteLength(JSON.stringify(html));

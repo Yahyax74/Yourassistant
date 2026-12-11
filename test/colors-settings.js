@@ -151,8 +151,8 @@ ok(!idxNow.includes('تملي') && !idxNow.includes('typed/dictated'), 'tour no 
 
 /* ---- version stamps ---- */
 const V = (idx.match(/var APPV="([^"]+)"/) || [])[1];
-ok(V === '3.13.26', 'version 3.13.26, got ' + V);
-ok(idx.includes('v' + V) && sw.includes('yourlog-' + V), 'version visible + SW cache');
+ok(V === '3.13.27', 'version 3.13.27, got ' + V);
+ok(!idx.includes('id="appver"') && idx.includes('Version <b>') && sw.includes('yourlog-' + V), 'version in About only + SW cache');
 for (const f of ['cpx2.js', 'r3rx.js', 'i18n.js', 'qin.js'])
   ok(idx.includes(f + '?v=' + V) && sw.includes(f + '?v=' + V), f + ' stamped ' + V);
 

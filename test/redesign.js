@@ -20,6 +20,6 @@ ok(ratio('5C5870','F4F3F8')>=4.5,'muted on bg contrast '+ratio('5C5870','F4F3F8'
 ok(ratio('FFFFFF','5B4BE0')>=4.5,'white on accent contrast '+ratio('FFFFFF','5B4BE0').toFixed(2));
 ok(ratio('B42318','FDECEA')>=4.5,'danger contrast '+ratio('B42318','FDECEA').toFixed(2));
 ok(ratio('43536E','E9EDF5')>=4.5,'negative contrast '+ratio('43536E','E9EDF5').toFixed(2));
-const _V=(idx.match(/var APPV="([^"]+)"/)||[])[1];ok(!!_V&&idx.includes('v'+_V),'version visible '+_V);
+const _V=(idx.match(/var APPV="([^"]+)"/)||[])[1];ok(!!_V&&!idx.includes('id="appver"')&&idx.includes('Version <b>'),'version in About only '+_V);
 console.log(`redesign: ${n-f}/${n} passed`);
 process.exit(f?1:0);

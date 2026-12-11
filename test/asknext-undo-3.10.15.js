@@ -108,9 +108,9 @@ uiLang = () => 'en';
 ok(draftIndText('saved') === 'Draft saved ✓', 'English draft text');
 
 /* ---- version ---- */
-ok(html.includes('v3.13.26') && html.includes('APPV="3.13.26"'), 'version 3.13.26');
-ok((html.match(/\.js\?v=3\.13\.22/g) || []).length === 9, 'script fingerprints (merge 3.12: rxcards.js is the 9th)');
-ok(sw.includes('yourlog-3.13.26'), 'service worker cache');
+ok(html.includes('?v=3.13.27') && html.includes('APPV="3.13.27"'), 'version 3.13.27');
+ok((html.match(/\.js\?v=3\.13\.27/g) || []).length === 9, 'script fingerprints (merge 3.12: rxcards.js is the 9th)');
+ok(sw.includes('yourlog-3.13.27'), 'service worker cache');
 
 console.log(`asknext-undo-3.10.15: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

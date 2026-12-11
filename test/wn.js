@@ -73,9 +73,9 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
       const V = await page.evaluate(() => window.APPV || "");
       // what's new card, first thing on Today
       const card = await txt(page, "#wncard");
-      check("A1 an update puts a small What's new card on Today", new RegExp("what's new in " + V.replace(/\./g, "\\."), "i").test(card), card);
-      check("A2 the card carries this version's lines", card.split("|").length >= 3 && !/\|\s*$/.test(card), card);
-      check("A3 the card is a card, not a dialog over the app", await page.evaluate(() => { const c = document.getElementById("wncard"); return !!c && c.closest(".sheet") === null && c.offsetParent !== null }), "");
+      check("A1 no What's new card on Today (3.13.27: About only)", card === "" && await page.evaluate(() => !document.getElementById("wncard")), card);
+      check("A2 no version beside the logo", await page.evaluate(() => !document.getElementById("appver")), "");
+      check("A3 header carries the brand only", await page.evaluate(() => !!document.getElementById("brandname")), "");
       await page.screenshot({ path: path.join(SHOTS, "w1-today-card.png") });
       // the stale-backup banner leads to the same action
       const banner = await page.evaluate(() => { const b = [...document.querySelectorAll("#v-today .card")].find((c) => /back up your cases/i.test(c.innerText)); return b ? b.innerText.replace(/\n+/g, " | ") : "" });
@@ -114,9 +114,8 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
       check("A17 Close shuts the sheet", await page.evaluate(() => document.getElementById("hosheet").classList.contains("hide")), "");
       // dismiss the card
       await today(page);
-      await btn(page, '#wncard [data-xact="wndismiss"]'); await sleep(400);
-      check("A18 Got it removes the card", await page.evaluate(() => !document.getElementById("wncard")), "");
-      check("A19 the version is remembered", await page.evaluate((v) => localStorage.getItem("wardlog.seenv") === v, V), "");
+      check("A18 no card to dismiss on Today", await page.evaluate(() => !document.getElementById("wncard")), "");
+      check("A19 opening What's new remembered the version", await page.evaluate((v) => localStorage.getItem("wardlog.seenv") === v, V), "");
       await page.reload({ waitUntil: "networkidle2" }); await page.waitForSelector("#v-today .card", { timeout: 8000 }); await sleep(300);
       check("A20 it does not come back on the next visit", await page.evaluate(() => !document.getElementById("wncard")), "");
       check("A21 no page errors", errs.length === 0, errs.join(" | "));
@@ -175,7 +174,7 @@ const btn = (page, sel) => page.evaluate((s) => { const b = document.querySelect
     // ---------- D. desktop width ----------
     {
       const { page, errs } = await boot(browser, { share: true, seen: "2.16.150", desktop: true });
-      check("D1 the card sits at desktop width too", new RegExp("what's new in " + (await page.evaluate(() => window.APPV || "")).replace(/\./g, "\\."), "i").test(await txt(page, "#wncard")), "");
+      check("D1 no What's new card at desktop width either", await page.evaluate(() => !document.getElementById("wncard") && !document.getElementById("appver")), "");
       await page.screenshot({ path: path.join(SHOTS, "w6-desktop-today.png") });
       await settings(page);
       await page.screenshot({ path: path.join(SHOTS, "w7-desktop-settings.png") });
