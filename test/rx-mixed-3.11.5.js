@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.13.24') && html.includes('APPV="3.13.24"') && html.includes('{v:"3.13.23"'), 'version 3.13.24');
+ok(html.includes('v3.13.25') && html.includes('APPV="3.13.25"') && html.includes('{v:"3.13.24"'), 'version 3.13.25');
 ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
@@ -197,9 +197,9 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
-ok(s.rxBtn === 2744, '2,744 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 3, '3 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 597, '597 positions show no Rx button at all, got ' + s.nothing);
+ok(s.rxBtn === 2795, '2,795 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 2, '2 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 547, '547 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
 ok(s.related === 87, '87 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
@@ -209,8 +209,8 @@ const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 2183 && nameCat.warn === 3 && nameCat.none === 483,
-  'unique-name counts 2669 = 2183 real + 3 warning-only + 483 none (3.13.24 guideline cards)');
+ok(names.length === 2669 && nameCat.real === 2234 && nameCat.warn === 2 && nameCat.none === 433,
+  'unique-name counts 2669 = 2234 real + 2 warning-only + 433 none (3.13.25 guideline cards)');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };

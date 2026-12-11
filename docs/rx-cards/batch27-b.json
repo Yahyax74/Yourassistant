@@ -1,0 +1,197 @@
+[
+  {
+    "name": "Thyroid adenoma",
+    "title": "Thyroid adenoma — usually no drug; exclude cancer and toxicity, surveil or remove",
+    "lines": [
+      "Scope: a benign follicular thyroid adenoma / solitary thyroid nodule presenting as a neck lump, assumed euthyroid until proved otherwise. Check TSH (free T4/T3 if suppressed), ultrasound risk stratification and fine-needle aspiration where indicated; cytology often cannot distinguish follicular adenoma from follicular carcinoma, so indeterminate lesions need specialist / diagnostic-surgery discussion.",
+      "No routine drug treatment: do not start levothyroxine to shrink the adenoma or suppress TSH, and do not start antithyroid drugs if thyroid function is normal.",
+      "Benign, asymptomatic and euthyroid: ultrasound surveillance at specialist-set intervals, sooner for growth, hoarseness, fixation, lymphadenopathy or compressive symptoms.",
+      "Alternatives/escalation: hemithyroidectomy for suspicious/indeterminate cytology, compression, substernal extension or patient preference after counselling; specialist thermal ablation or ethanol injection may suit selected benign cystic/solid nodules. If it is functioning/toxic, treat as toxic thyroid adenoma (antithyroid bridge, then radioactive iodine or surgery)."
+    ],
+    "safety": "Levothyroxine suppression risks atrial fibrillation and bone loss without reliably shrinking nodules. Rapid growth, hard/fixed lump, vocal-cord palsy, enlarged nodes or childhood neck irradiation needs urgent endocrine/surgical referral; after hemithyroidectomy monitor for hypothyroidism.",
+    "source": "NICE NG145 thyroid disease and BNF levothyroxine/antithyroid summaries; ATA thyroid nodule guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid dysfunction (hypo/hyperthyroidism)",
+    "title": "Thyroid dysfunction — levothyroxine if hypothyroid, carbimazole if hyperthyroid; confirm direction first",
+    "lines": [
+      "Scope: dyspepsia or non-specific symptoms attributed to thyroid dysfunction. The two directions need opposite treatment, so confirm with TSH plus free T4 (and free T3 if TSH suppressed), review culprit drugs (amiodarone, lithium, immunotherapy) and cause before prescribing; refer endocrinology for hyperthyroidism, pregnancy, central disease or diagnostic doubt.",
+      "Primary hypothyroidism: levothyroxine orally once daily, 30-60 minutes before breakfast — consider 1.6 micrograms/kg/day rounded to nearest 25 micrograms if under 65 with no cardiovascular disease; start 25-50 micrograms/day and titrate in 25-microgram steps if 65 or over or cardiovascular disease. Measure TSH every 3 months until stable, then yearly; treatment is usually lifelong.",
+      "Hyperthyroidism (Graves or toxic nodular disease, not destructive thyroiditis): carbimazole 15-40 mg orally once daily initially until euthyroid (usually 4-8 weeks), then titrated to the lowest maintenance dose, commonly 5-15 mg once daily; Graves titration course usually 12-18 months, toxic nodular disease needs definitive treatment discussion.",
+      "Alternatives: propranolol 10-40 mg orally three to four times daily for thyrotoxic tremor/palpitations until euthyroid, then taper/stop. Propylthiouracil (specialist-dosed, divided daily doses) in first-trimester pregnancy or carbimazole intolerance. Radioactive iodine or surgery are definitive options for hyperthyroidism per NICE NG145."
+    ],
+    "safety": "Carbimazole/propylthiouracil: warn to stop and seek urgent full blood count for sore throat, mouth ulcers or fever (agranulocytosis); carbimazole pancreatitis and teratogenicity, propylthiouracil hepatotoxicity. Levothyroxine over-replacement causes AF/bone loss; iron, calcium and some foods/drugs impair absorption. Propranolol: avoid in asthma/bradycardia/decompensated heart failure.",
+    "source": "NICE NG145 Thyroid disease: assessment and management; BNF levothyroxine, carbimazole and propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid or diabetes",
+    "exclude": "Compound label naming two unrelated possible causes of hives/swelling rather than one confirmed diagnosis, so no single drug, dose, route or duration can be assigned safely. Thyroid disease and diabetes each require biochemical confirmation and entirely different treatment (levothyroxine or antithyroid therapy versus glucose-lowering therapy), and neither treats acute urticaria/angio-oedema itself. Confirm and code the specific diagnosis, and treat hives on its own merits."
+  },
+  {
+    "name": "Thyroid overactivity affecting weight and appetite",
+    "title": "Thyroid overactivity with weight/appetite change — control hormone excess, support nutrition",
+    "lines": [
+      "Scope: hyperthyroidism/thyrotoxicosis causing weight loss despite increased appetite (or appetite/weight change) in an eating-problem presentation. Confirm suppressed TSH with raised free T4/T3, identify cause (Graves, toxic nodule(s), thyroiditis — antithyroid drugs do not help destructive thyroiditis), check pulse/ECG, weight trajectory and nutritional state, and refer endocrinology; exclude a coexisting eating disorder rather than assuming one explanation.",
+      "Carbimazole 15-40 mg orally once daily initially for Graves/toxic nodular disease until euthyroid (usually 4-8 weeks), then titrated to the lowest maintenance dose, commonly 5-15 mg once daily; Graves course usually 12-18 months, toxic nodular disease needs definitive-treatment planning.",
+      "Propranolol 10-40 mg orally three to four times daily for tremor, palpitations and heat intolerance until euthyroid, then taper and stop.",
+      "Alternatives/support: propylthiouracil in first-trimester pregnancy or carbimazole intolerance (specialist-dosed); radioactive iodine or surgery as definitive treatment per NICE NG145. Dietitian input, adequate calories/protein while thyrotoxic, and bone-health assessment if prolonged; appetite/weight usually normalise as euthyroidism is restored — no appetite stimulant or weight drug is indicated for this cause."
+    ],
+    "safety": "Stop carbimazole/propylthiouracil and get urgent full blood count for sore throat, mouth ulcers or fever (agranulocytosis); counsel on pancreatitis, liver injury (propylthiouracil) and pregnancy/contraception. Propranolol: avoid in asthma, bradycardia or decompensated heart failure. Escalate for AF, chest pain, severe weight loss, vomiting or thyroid-storm features.",
+    "source": "NICE NG145 Thyroid disease: assessment and management; BNF carbimazole/propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid, diabetes or calcium",
+    "exclude": "Compound label naming three unrelated possible causes of itching rather than one confirmed diagnosis, so no single drug, dose, route or duration can be assigned safely. Thyroid dysfunction, diabetes and calcium/parathyroid disorders each need separate biochemical confirmation and mutually different treatment, and empirical treatment of any of them for itch alone could cause harm. Confirm and code the specific diagnosis, and treat itching symptomatically on its own merits."
+  },
+  {
+    "name": "Thyroid, sugar or anaemia",
+    "exclude": "Compound label naming three unrelated possible causes of ringing in the ears rather than one confirmed diagnosis, so no single drug, dose, route or duration can be assigned safely. Thyroid dysfunction, abnormal glucose and anaemia each require separate confirmation (thyroid function, glucose/HbA1c, full blood count and iron studies) and entirely different treatment. Confirm and code the specific diagnosis instead of treating this label empirically."
+  },
+  {
+    "name": "Thyrotoxicosis tremor",
+    "title": "Thyrotoxicosis tremor — propranolol for symptoms, antithyroid treatment for the cause",
+    "lines": [
+      "Scope: fine postural/action tremor from thyrotoxicosis. Confirm suppressed TSH with raised free T4/T3 and the cause (Graves, toxic nodule(s) or thyroiditis), check pulse/ECG and refer endocrinology; tremor should settle as euthyroidism is restored, and persistence afterwards needs neurology review for essential tremor or another cause.",
+      "Propranolol 10-40 mg orally three to four times daily, titrated to pulse and tremor, as an adjunct while definitive/antithyroid treatment takes effect; taper and stop once euthyroid. A cardioselective beta-blocker is an alternative on specialist advice if propranolol is unsuitable.",
+      "Carbimazole 15-40 mg orally once daily initially for Graves/toxic nodular disease until euthyroid (usually 4-8 weeks), then titrated to the lowest maintenance dose, commonly 5-15 mg once daily. Antithyroid drugs do not help destructive thyroiditis, where beta-blockade and time are the treatment.",
+      "Alternatives/escalation: propylthiouracil in first-trimester pregnancy or carbimazole intolerance (specialist-dosed); radioactive iodine or surgery as definitive treatment per NICE NG145. Advise reducing caffeine and other stimulants meanwhile."
+    ],
+    "safety": "Propranolol: avoid in asthma/bronchospasm, bradycardia, heart block or decompensated heart failure; it masks hypoglycaemia and thyrotoxicosis warning signs, so it never substitutes for treating the cause. Stop carbimazole and seek urgent full blood count for sore throat, mouth ulcers or fever (agranulocytosis). Escalate for AF, chest pain, fever/agitation or other thyroid-storm features.",
+    "source": "NICE NG145 and NICE CKS hyperthyroidism; BNF propranolol/carbimazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tics / Tourette syndrome",
+    "title": "Tics / Tourette syndrome — behaviour therapy first; specialist drugs only if impairing",
+    "lines": [
+      "Scope: motor/vocal tics or Tourette syndrome causing involuntary movements. Mild tics need explanation, reassurance and school/work adjustments, not drugs. Assess impairment, pain/injury, ADHD, OCD, anxiety, mood and safeguarding; refer neurology/paediatrics and offer habit-reversal / comprehensive behavioural intervention for tics (CBIT) where available. All tic drugs below are specialist-initiated and largely unlicensed for tics; children's doses are set by the specialist, not extrapolated from adult doses.",
+      "If tics remain impairing despite behavioural therapy, an alpha-2 agonist is often tried first, especially with coexisting ADHD: clonidine 25 micrograms orally at night, increased slowly (e.g. by 25 micrograms every 1-2 weeks) to a usual maximum around 75 micrograms twice daily, with blood-pressure/pulse and ECG monitoring; review benefit over 6-12 weeks at a stable dose. Guanfacine is a specialist alternative.",
+      "Alternatives for severe/impairing tics: aripiprazole starting 2.5 mg orally at night in adults, increased slowly by the specialist to the lowest effective dose (published Tourette schedules go up to 15-20 mg at night); risperidone or sulpiride are specialist alternatives. Treat ADHD/OCD/anxiety by their own guidelines, as comorbidity often drives impairment more than tics.",
+      "Duration: continue only while benefit outweighs harm, review at least 6-12-monthly, and plan gradual dose reduction trials as tics naturally wax, wane and often improve after adolescence."
+    ],
+    "safety": "Clonidine/guanfacine: sedation, postural hypotension, bradycardia and rebound hypertension if stopped abruptly — taper slowly. Aripiprazole/risperidone/sulpiride: weight gain, metabolic and prolactin effects, extrapyramidal symptoms, akathisia, QT prolongation and sedation; baseline and periodic weight, glucose/lipids, prolactin and ECG per specialist protocol. Seek urgent help for self-injurious tics, suicidal thoughts or severe dystonia.",
+    "source": "NICE NG127 suspected neurological conditions (tics) and NG87 ADHD; European Society for the Study of Tourette Syndrome guidance and BMJ Practical Neurology Tourette treatment table, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Tinea capitis",
+    "title": "Tinea capitis — oral antifungal by organism and weight; topical alone fails",
+    "lines": [
+      "Scope: scalp ringworm, mainly in children. Take hair plucks/scrapings for microscopy and culture before treatment where possible, but do not delay oral therapy if clinically likely; topical antifungal alone cannot penetrate the hair shaft. Ask about contacts, shared combs/hats and pets, and refer dermatology for kerion, scarring, diagnostic doubt or treatment failure. Doses below are oral; check liver function before terbinafine/itraconazole/griseofulvin and repeat if treatment extends beyond 4 weeks or symptoms suggest hepatitis.",
+      "Trichophyton infection (or organism unknown where Trichophyton predominates): terbinafine once daily for 2-4 weeks — adults and children over 40 kg: 250 mg; children 20-40 kg: 125 mg; children under 20 kg: 62.5 mg (unlicensed in children in the UK; specialist/formulary advice). Adults often receive a full 4 weeks.",
+      "Microsporum infection, or terbinafine failure/intolerance: griseofulvin once daily with fatty food for 6-8 weeks — children 15-20 mg/kg/day (maximum 1 g/day); adults and children over 50 kg: 1 g/day (500 mg twice daily is an alternative adult schedule). Itraconazole 3-5 mg/kg once daily (maximum 200 mg/day in children) for 2-6 weeks is a specialist alternative covering both genera.",
+      "Adjuncts: antifungal shampoo (e.g. ketoconazole 2% or selenium sulfide) two to three times weekly during oral treatment to reduce shedding; screen/treat symptomatic household contacts, wash bedding/hats, and advise that children can usually return to school once oral treatment has started, per local public-health advice. A kerion may need dermatology assessment; avoid incision and do not add routine antibiotics or steroids."
+    ],
+    "safety": "Terbinafine/itraconazole/griseofulvin: hepatotoxicity — stop and check liver function for jaundice, dark urine, pale stools or persistent nausea; terbinafine also taste disturbance and rare severe skin reactions. Itraconazole has major CYP3A4 interactions and QT/heart-failure cautions; griseofulvin induces metabolism of warfarin and hormonal contraception and is teratogenic — avoid in pregnancy and counsel on contraception during and after treatment per BNF. Check interactions before prescribing.",
+    "source": "British Association of Dermatologists tinea capitis guidance; BNF/BNFC terbinafine, griseofulvin and itraconazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Tobacco / nicotine dependence",
+    "title": "Tobacco/nicotine dependence — behavioural support plus varenicline, combination NRT or alternatives",
+    "lines": [
+      "Scope: adult who smokes tobacco and/or is nicotine-dependent and wants to quit or cut down. Offer referral to stop-smoking services/behavioural support alongside pharmacotherapy, agree a quit date, and review early after quitting; ask about pregnancy, mental health, seizures/eating disorder, renal impairment and interacting drugs before choosing.",
+      "Varenicline orally: 0.5 mg once daily on days 1-3, 0.5 mg twice daily on days 4-7, then 1 mg twice daily; start 1-2 weeks before the quit date (or use a flexible quit approach) and treat for 12 weeks, extending on service/specialist advice if helping.",
+      "Combination nicotine replacement for 8-12 weeks then taper: if over 10 cigarettes/day, nicotine patch 21 mg/24 hours daily for 6 weeks, then 14 mg daily for 2 weeks, then 7 mg daily for 2 weeks (start at 14 mg if 10 or fewer/day), plus a short-acting product such as 2 mg or 4 mg gum/lozenge every 1-2 hours as needed within the labelled maximum — use 4 mg if the first cigarette is within 30 minutes of waking.",
+      "Alternatives: bupropion modified-release 150 mg orally once daily for 6 days, then 150 mg twice daily (doses at least 8 hours apart), starting 1-2 weeks before the quit date for 7-9 weeks; cytisinicline is a further NICE-recommended licensed option for adults — use only the locally licensed product schedule and eligibility criteria. Nicotine-containing e-cigarettes may be discussed as a quit aid within local policy, not for never-smokers."
+    ],
+    "safety": "Varenicline: nausea, vivid dreams, mood change; reduce dose in severe renal impairment. Bupropion is contraindicated with seizure disorder, eating disorder or recent MAOI use and lowers seizure threshold. In pregnancy prefer behavioural support plus nicotine replacement over varenicline/bupropion/cytisinicline. Stopping smoking changes levels of some drugs (e.g. clozapine, theophylline) — review doses. Keep nicotine products away from children.",
+    "source": "NICE NG209 Tobacco: preventing uptake, promoting quitting and treating dependence (updated 2025); BNF varenicline, bupropion and nicotine replacement dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Torted testicular appendage",
+    "title": "Torted testicular appendage — analgesia, support and rest once testicular torsion is excluded",
+    "lines": [
+      "Scope: torsion of the appendix testis/epididymis, most often in prepubertal boys, causing acute scrotal pain/swelling. This is conservative only when testicular torsion has been confidently excluded (examination ± Doppler ultrasound, urology advice); any diagnostic uncertainty needs emergency surgical exploration — do not let analgesia delay that decision.",
+      "Ibuprofen orally with food for a few days until pain settles: adults 400 mg three times daily; children 10 mg/kg per dose every 6-8 hours as needed within the labelled daily maximum. Add paracetamol orally: adults 500 mg to 1 g every 4-6 hours, maximum 4 g in 24 hours; children 15 mg/kg every 4-6 hours, maximum 60 mg/kg in 24 hours.",
+      "Supportive measures: scrotal support/elevation, rest and avoidance of contact sports/strenuous activity until tenderness resolves, usually within 5-7 days; cold packs briefly in the first 24 hours may help comfort. No antibiotic is indicated.",
+      "Alternatives/escalation: surgical excision/exploration if pain is severe or persists beyond about a week despite analgesia, swelling worsens, or the diagnosis becomes uncertain. Safety-net explicitly: worsening/severe pain, vomiting, fever, high-riding testis or recurrent episodes need same-day reassessment."
+    ],
+    "safety": "NSAIDs: avoid or seek advice with asthma sensitive to NSAIDs, renal impairment, dehydration, peptic ulcer or anticoagulant use; take with food and stop when pain settles. Paracetamol: do not exceed the maximum from all sources. The key risk is missed testicular torsion — if in doubt, explore.",
+    "source": "EAU paediatric urology guidance and BAUS/StatPearls appendix testis torsion summaries; BNF/BNFC ibuprofen and paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Toxic goitre",
+    "title": "Toxic goitre — carbimazole to control, then radioactive iodine or surgery",
+    "lines": [
+      "Scope: goitre with thyrotoxicosis — diffuse (Graves disease) or nodular (toxic multinodular/single nodule). Confirm suppressed TSH with raised free T4/T3, TRAb, pulse/ECG, eye signs and compressive symptoms; refer endocrinology and discuss definitive treatment early, as nodular toxic goitre does not remit spontaneously.",
+      "Carbimazole 15-40 mg orally once daily initially until euthyroid (usually 4-8 weeks), then titrated to the lowest maintenance dose, commonly 5-15 mg once daily. For Graves disease a titration course is usually 12-18 months; for toxic nodular goitre carbimazole is a bridge to, or long-term substitute for, definitive treatment if that is unsuitable or declined.",
+      "Propranolol 10-40 mg orally three to four times daily for tremor/palpitations until euthyroid, then taper and stop.",
+      "Alternatives/definitive: radioactive iodine is NICE first-line definitive treatment for Graves disease and for hyperthyroidism from multiple nodules unless unsuitable (pregnancy or planning pregnancy/fathering within 4-6 months, active thyroid eye disease, compression or suspected malignancy); surgery for large/compressive goitre, suspicious nodule, severe eye disease or patient preference. Propylthiouracil in first-trimester pregnancy or carbimazole intolerance, specialist-dosed."
+    ],
+    "safety": "Stop carbimazole/propylthiouracil and seek urgent full blood count for sore throat, mouth ulcers or fever (agranulocytosis); counsel on pancreatitis, liver injury (propylthiouracil), teratogenicity and contraception. Radioactive iodine is contraindicated in pregnancy/breastfeeding and needs contact precautions; it may worsen thyroid eye disease and often causes lifelong hypothyroidism needing levothyroxine. Propranolol: avoid in asthma/decompensated heart failure. Escalate stridor/compression urgently.",
+    "source": "NICE NG145 Thyroid disease: assessment and management; BNF carbimazole/propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Toxic thyroid adenoma",
+    "title": "Toxic thyroid adenoma — carbimazole bridge, radioactive iodine or hemithyroidectomy definitive",
+    "lines": [
+      "Scope: single autonomously functioning thyroid adenoma/nodule causing hyperthyroidism (abnormal thyroid blood test ± neck lump). Confirm suppressed TSH with raised free T4/T3, ultrasound and, where needed, radionuclide scan; refer endocrinology. Spontaneous remission is not expected, so plan definitive treatment rather than indefinite antithyroid therapy alone.",
+      "Carbimazole 15-40 mg orally once daily initially until euthyroid (usually 4-8 weeks), then titrated to the lowest maintenance dose, commonly 5-15 mg once daily, while awaiting definitive treatment or long-term if definitive treatment is unsuitable/declined.",
+      "Propranolol 10-40 mg orally three to four times daily for thyrotoxic symptoms until euthyroid, then taper and stop.",
+      "Alternatives/definitive: radioactive iodine or hemithyroidectomy are the definitive options, chosen by nodule size, compression, cytology/suspicion of malignancy, eye disease, pregnancy plans and patient preference; specialist thermal ablation may suit selected cases. Propylthiouracil in first-trimester pregnancy or carbimazole intolerance, specialist-dosed."
+    ],
+    "safety": "Stop carbimazole/propylthiouracil and seek urgent full blood count for sore throat, mouth ulcers or fever (agranulocytosis); counsel on pancreatitis, liver injury (propylthiouracil) and pregnancy/contraception. Radioactive iodine is contraindicated in pregnancy/breastfeeding, needs contact precautions and may cause hypothyroidism; surgery risks bleeding, recurrent laryngeal nerve injury and hypothyroidism. Propranolol: avoid in asthma/decompensated heart failure.",
+    "source": "NICE NG145 Thyroid disease: assessment and management (toxic single nodule); BNF carbimazole/propranolol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Toxic/occupational exposure, smoking",
+    "title": "Smell/taste loss from toxic/occupational exposure or smoking — remove exposure, smell training, no restorative drug",
+    "lines": [
+      "Scope: reduced smell and/or taste attributed to smoking, solvents, insecticides, dusts/fumes or other occupational/toxic exposure. Take an exposure and drug history, examine nose/oral cavity, and refer ENT/occupational health as indicated; urgent assessment for unilateral obstruction/bleeding, neurological signs, head injury or sudden complete loss. No medicine directly restores smell or taste damaged by toxins.",
+      "Core treatment: stop or minimise the exposure — smoking cessation support/pharmacotherapy, workplace substitution, ventilation and correctly fitted respiratory protection via occupational health, and review/stop culprit intranasal products (avoid intranasal zinc). Recovery, if it occurs, is over months after exposure ends and may be incomplete.",
+      "Smell training: sniff four distinct odours (e.g. rose, lemon, eucalyptus, clove) for about 10-20 seconds each, twice daily, for at least 3-6 months.",
+      "Alternatives: only if sinonasal inflammation/rhinitis coexists, an intranasal corticosteroid such as fluticasone propionate 100 micrograms (two 50-microgram sprays) into each nostril once daily, reduced to 50 micrograms each nostril once daily when controlled, reviewed after 6-12 weeks — it treats inflammation, not toxic nerve damage. Correct proven B12/zinc deficiency on its own merits; do not give routine oral steroids, antibiotics or supplements for toxic smell loss. Advise smoke/carbon-monoxide/gas detectors and food-date safety."
+    ],
+    "safety": "Intranasal steroids: nosebleeds, nasal irritation and, rarely, septal perforation; aim outward, do not share sprays. Do not use intranasal zinc (can cause permanent anosmia) or repeated oral steroid courses without ENT indication. Ongoing exposure can cause permanent loss and wider lung/neurological harm — escalate occupational-health involvement rather than relying on symptomatic treatment.",
+    "source": "ENT/olfactory dysfunction consensus and smell-training literature; BNF fluticasone nasal dosing and NICE NG209 for smoking cessation, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Toxoplasmosis",
+    "title": "Toxoplasmosis — usually no treatment if immunocompetent; specialist combination if severe, ocular, pregnant or immunocompromised",
+    "lines": [
+      "Scope: toxoplasmosis presenting with swollen glands. Confirm serology with reference-laboratory advice and assess immune status, pregnancy, eye symptoms, and cardiac/neurological involvement. Most immunocompetent people with lymphadenitis recover without antiparasitic treatment — reassurance, analgesia/antipyretic as needed and safety-netting; involve infectious diseases/microbiology before any specific therapy.",
+      "Treat only if severe/prolonged systemic symptoms, chorioretinitis, myocarditis, immunocompromise or pregnancy-related indications, under specialist direction. Immunocompetent severe/ocular disease (specialist regimen): pyrimethamine orally 100 mg loading dose, then 25-50 mg once daily, plus sulfadiazine 1 g orally four times daily, plus folinic acid (leucovorin) 5-10 mg orally once daily, usually for 4-6 weeks; ophthalmology may add corticosteroid for vision-threatening lesions only with antiparasitic cover.",
+      "Immunocompromised/toxoplasma encephalitis (e.g. HIV): pyrimethamine 200 mg orally once, then 50 mg once daily if 60 kg or under or 75 mg once daily if over 60 kg, plus sulfadiazine 1,000 mg orally every 6 hours (60 kg or under) or 1,500 mg every 6 hours (over 60 kg), plus leucovorin 10-25 mg orally once daily — acute therapy at least 6 weeks, then maintenance and antiretroviral/immune-recovery planning by HIV/infectious-diseases specialists.",
+      "Alternatives: trimethoprim-sulfamethoxazole, or pyrimethamine plus clindamycin/atovaquone, for sulfonamide intolerance — specialist-chosen and dosed. Pregnancy needs urgent fetal-medicine/infectious-diseases care: spiramycin or pyrimethamine-sulfadiazine-folinic acid depending on gestation and fetal infection, never self-started (pyrimethamine avoided in early pregnancy)."
+    ],
+    "safety": "Pyrimethamine: marrow suppression — regular full blood counts, always co-prescribe folinic acid (not folic acid), and counsel on teratogenicity. Sulfadiazine: rash including severe skin reactions, crystalluria/kidney injury (maintain hydration, monitor renal function), marrow and liver effects; check sulfonamide allergy and interactions (e.g. warfarin, phenytoin). Seek urgent care for visual change, confusion, seizures, breathlessness or chest pain.",
+    "source": "CDC toxoplasmosis treatment guidance; NIH opportunistic-infections guideline toxoplasma encephalitis regimens and BNF pyrimethamine/sulfadiazine cautions, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

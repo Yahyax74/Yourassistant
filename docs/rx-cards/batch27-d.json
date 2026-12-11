@@ -1,0 +1,177 @@
+[
+  {
+    "name": "Uraemic neuropathy",
+    "title": "Uraemic neuropathy — treat uraemia/dialysis adequacy; renal-dosed neuropathic pain relief",
+    "lines": [
+      "Scope: distal symmetrical neuropathy/pain in advanced CKD/uraemia after excluding diabetes, B12 deficiency, alcohol and neurotoxic drugs; no analgesic reverses it — optimise uraemia control, dialysis adequacy and transplant assessment with nephrology, and protect insensate feet.",
+      "Gabapentin orally, titrated slowly only within the renal total daily dose for creatinine clearance, in 3 divided doses: 30-49 mL/min 300-900 mg/day, 15-29 mL/min 150-600 mg/day, under 15 mL/min 150-300 mg/day with further reduction in proportion to clearance below 15 mL/min (in either of the two lower bands, a 150 mg/day dose is given as 300 mg in 3 divided doses on alternate days); start at the low end, review pain/sedation, and in haemodialysis follow the product SPC for post-dialysis supplementation.",
+      "Alternative: amitriptyline 10 mg orally at night, increased gradually by 10 mg/week to the lowest effective tolerated dose (usually aiming for at least 25 mg at night, not above 75 mg for neuropathic pain), if cardiac/anticholinergic risks allow. Use one neuropathic agent at a time and taper/stop if no worthwhile benefit after an adequate trial.",
+      "Alternatives/escalation: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours (reduce in low weight/liver risk), may help background pain but not neuropathic pain alone. Avoid NSAIDs in advanced CKD and avoid duloxetine if creatinine clearance is under 30 mL/min. Rapid weakness, foot ulceration, autonomic failure or worsening uraemic symptoms need urgent nephrology/neurology review."
+    ],
+    "safety": "Gabapentin accumulates in renal failure: sedation, ataxia, myoclonus, falls and respiratory depression, especially with opioids; it is a controlled drug and must not be stopped abruptly after regular use. Amitriptyline can cause dry mouth, constipation, urinary retention, postural hypotension, QT prolongation and confusion — particular caution in older/frail patients and cardiac disease.",
+    "source": "NICE CKS neuropathic pain gabapentin prescribing information including renal dose table; BNF amitriptyline/paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urethral caruncle or urethral prolapse",
+    "title": "Urethral caruncle/prolapse — topical oestrogen first if postmenopausal and benign-looking; biopsy/excise if atypical",
+    "lines": [
+      "Scope: small benign-looking posterior meatal caruncle or circumferential urethral mucosal prolapse, usually postmenopausal, causing spotting, dysuria or a lump; confirm on examination, exclude UTI, malignancy, urethral polyp/diverticulum and prolapse, and refer urology/gynaecology if solid, ulcerated, rapidly growing, recurrently bleeding or diagnostically uncertain.",
+      "If postmenopausal and no oestrogen contraindication: estriol vaginal cream 1 applicatorful (500 micrograms estriol) applied vaginally/to the meatal area at bedtime once daily for 3-4 weeks, then 1 applicatorful twice weekly at bedtime for maintenance, reviewed at about 6 weeks; add warm sitz baths and avoid irritants. A pea-sized amount directly to the caruncle may be used on specialist advice where vaginal application is not suitable.",
+      "Alternatives: asymptomatic small caruncles may need no treatment. Persistent, large, thrombosed/necrotic, obstructing or repeatedly bleeding lesions need surgical excision/cautery with histology; prolapse with retention, necrosis or uncontrolled bleeding needs urgent urology. Systemic HRT is not indicated solely for a caruncle.",
+      "Analgesia if sore: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours from all sources, for a few days."
+    ],
+    "safety": "Low-dose vaginal oestrogen has minimal systemic absorption and usually needs no progestogen, but seek specialist advice with oestrogen-sensitive cancer, unexplained vaginal bleeding or prior venous thromboembolism. Local irritation/burning can occur; estriol 0.01% cream may damage condoms/diaphragms. Do not keep treating a non-resolving lesion topically without biopsy/excision.",
+    "source": "BNF estriol dosing; urethral caruncle/prolapse conservative topical-oestrogen management reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Urethral catheter fallen out",
+    "title": "Catheter fallen out — prompt sterile reinsertion with lidocaine gel; no antibiotic for displacement alone",
+    "lines": [
+      "Scope: urethral catheter displaced/fallen out in an adult who still needs catheterisation; assess retention, bladder pain/distension, haematuria/trauma, balloon fragments and why it fell out, and reinsert promptly with aseptic technique and a new sterile catheter — do not reinsert the fallen catheter. Seek urology if recent prostate/urethral surgery, false passage, stricture, gross haematuria or failed gentle passage.",
+      "Before reinsertion: lidocaine 2% with chlorhexidine antiseptic gel (e.g. Instillagel) 6-11 mL instilled slowly into the urethra as a single dose, allowing 5-10 minutes for local anaesthesia where feasible; use the smaller volume for a shorter urethra and adapt to anatomy/local protocol.",
+      "Alternatives: sterile water-soluble lubricant alone if lidocaine/chlorhexidine allergy or damaged/bleeding mucosa. Review catheter size, balloon volume, securement and continued need; consider trial without catheter if the original indication has resolved.",
+      "Antibiotics are not indicated for a fallen-out catheter alone; treat only symptomatic UTI/sepsis on culture and local guidance. Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours, for discomfort."
+    ],
+    "safety": "Never force insertion or inflate the balloon before urine drains and the catheter is fully advanced — urethral trauma/false passage can result. Avoid lidocaine/chlorhexidine gel with hypersensitivity to amide anaesthetics/chlorhexidine or damaged/bleeding mucosa because of systemic lidocaine absorption; allergy, including chlorhexidine anaphylaxis, is rare but serious.",
+    "source": "Instillagel summary of product characteristics (lidocaine 2%/chlorhexidine gel 6-11 mL for catheterisation); BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urethral erosion",
+    "exclude": "No drug heals urethral erosion from a catheter; management is removing/repositioning the catheter, urinary diversion such as suprapubic catheterisation, wound care and urology-led repair of any fistula or tissue loss."
+  },
+  {
+    "name": "Urethral prolapse",
+    "title": "Urethral prolapse — topical oestrogen and sitz baths if viable; urgent urology if necrotic, obstructing or bleeding heavily",
+    "lines": [
+      "Scope: circumferential eversion of urethral mucosa presenting as a red meatal mass with spotting/bleeding, dysuria or retention, most often postmenopausal (also prepubertal, outside this adult card); distinguish from caruncle, polyp, malignancy and vaginal prolapse, check voiding and tissue viability, and involve urology/gynaecology.",
+      "If postmenopausal, tissue is viable and there is no oestrogen contraindication: estriol vaginal cream 1 applicatorful (500 micrograms estriol) applied vaginally/to the prolapsed meatus at bedtime once daily for 3-4 weeks, then 1 applicatorful twice weekly at bedtime, with warm sitz baths, gentle hygiene and avoidance of irritants/straining; review response and bleeding.",
+      "Alternatives/escalation: manual reduction only by an experienced clinician if oedematous but viable; excision of prolapsed mucosa with histology for persistent, recurrent, thrombosed/necrotic, obstructing or repeatedly bleeding prolapse. Catheterise retention cautiously under specialist advice rather than forcing a catheter through prolapsed tissue.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours from all sources, for soreness; treat proven UTI separately."
+    ],
+    "safety": "Seek specialist advice before vaginal oestrogen with oestrogen-sensitive cancer or unexplained bleeding; local burning/irritation can occur and estriol 0.01% cream may damage condoms/diaphragms. Increasing pain, dusky/black tissue, urinary retention or heavy bleeding is an emergency — do not persist with cream alone.",
+    "source": "BNF estriol dosing; urethral prolapse topical-oestrogen/sitz-bath and surgical management reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Urinary or rectal bleeding mistaken for vaginal",
+    "exclude": "This is a diagnostic distinction, not a drug-treatable condition; no medicine is indicated until examination and tests localise the source, after which the urinary, rectal or vaginal cause is treated on its own merits."
+  },
+  {
+    "name": "Urine infection or stone",
+    "title": "UTI or urinary stone mimicking period pain — antibiotic for cystitis, NSAID-first for renal colic",
+    "lines": [
+      "Scope: pelvic/suprapubic or loin-to-groin pain where lower UTI or ureteric stone is the likely source rather than gynaecological pain; pregnancy-test, dipstick/culture urine, and assess fever, vomiting, retention, solitary kidney and AKI. Fever with obstruction, sepsis, uncontrolled pain/vomiting or AKI needs urgent hospital/urology care and imaging — antibiotics alone do not relieve an obstructed infected kidney.",
+      "Lower UTI in a non-pregnant woman: nitrofurantoin 100 mg modified-release orally twice daily for 3 days if eGFR is 45 mL/min or more, or trimethoprim 200 mg orally twice daily for 3 days if local resistance/susceptibility allows; send culture if recurrent, pregnant, atypical or not settling, and change by susceptibility.",
+      "Renal/ureteric colic: diclofenac 75 mg intramuscularly as a single dose or 100 mg rectally as a single dose first-line if NSAIDs are safe, plus paracetamol 1 g orally/IV (500 mg to 1 g every 4-6 hours, maximum 4 g/24 hours). If NSAIDs are contraindicated or pain persists, use IV paracetamol then titrated opioid with an antiemetic in hospital.",
+      "Alternatives/escalation: for a distal ureteric stone under 10 mm where watchful waiting is chosen, urology may offer tamsulosin 400 micrograms orally once daily for up to 4 weeks (off-label medical expulsive therapy). Pyelonephritis, pregnancy, male/complicated UTI and obstructed infection need different, longer/systemic antibiotic regimens per NICE/local guidance — nitrofurantoin does not treat tissue infection/pyelonephritis."
+    ],
+    "safety": "Avoid nitrofurantoin if eGFR under 45 mL/min, in late pregnancy/at term, and watch for nausea, pulmonary/hepatic toxicity and peripheral neuropathy with longer use. Trimethoprim interacts with warfarin/methotrexate, raises creatinine/potassium and is a folate antagonist in early pregnancy. NSAIDs: avoid in pregnancy (especially third trimester), AKI/CKD, ulcer/GI bleeding, anticoagulation and NSAID-sensitive asthma. Tamsulosin can cause postural hypotension/falls.",
+    "source": "NICE NG109 lower UTI antimicrobial prescribing; NICE NG118 renal/ureteric stones pain and expulsive-therapy guidance; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Uterine factor (fibroid/polyp/adhesions)",
+    "exclude": "No drug reliably restores fertility from a fibroid, polyp or intrauterine adhesions; management is fertility-specialist assessment with hysteroscopic polypectomy/adhesiolysis or fibroid surgery/embolisation selected by lesion site and size."
+  },
+  {
+    "name": "Vaginal vault prolapse (post-hysterectomy)",
+    "exclude": "No drug corrects post-hysterectomy vaginal vault prolapse; management is pelvic-floor training, a vaginal pessary, or surgical vault suspension, with topical oestrogen only as an adjunct for atrophic tissue."
+  },
+  {
+    "name": "Vaginal wall cyst (Gartner or inclusion cyst)",
+    "exclude": "No drug resolves a Gartner duct or inclusion cyst of the vaginal wall; asymptomatic cysts are observed and symptomatic, enlarging or diagnostically uncertain cysts need gynaecology assessment and usually surgical excision with histology."
+  },
+  {
+    "name": "Vaginismus",
+    "title": "Vaginismus — pelvic-floor physiotherapy, dilators and psychosexual therapy first; lidocaine only as an adjunct",
+    "lines": [
+      "Scope: involuntary pelvic-floor spasm/guarding preventing vaginal penetration (tampon, examination, dilator or intercourse) with pain/fear, after excluding infection, dermatosis, atrophy, endometriosis, pelvic mass and trauma-related causes; care is trauma-informed, consent-led and never forced penetration. Main treatment is pelvic-floor physiotherapy with relaxation/biofeedback, graded vaginal dilators and psychosexual/CBT therapy.",
+      "Adjunct only, if introital pain/allodynia blocks graded dilator work: lidocaine 5% gel/ointment applied as a thin layer to the vaginal introitus before a dilator/physiotherapy session (unlicensed for vaginismus; evidence is limited to case reports), using the smallest amount for the shortest time and stopping if irritation occurs.",
+      "Alternatives: treat contributors directly — e.g. low-dose vaginal oestrogen for menopausal atrophy, antifungal/antibiotic therapy for proven infection, lubricants/moisturisers for dryness. Botulinum toxin injection, topical nitroglycerin and anxiolytics have weak/non-routine evidence and are specialist-only or not recommended; treat anxiety/depression on its own merits.",
+      "Escalation: refer gynaecology/sexual medicine, pelvic-health physiotherapy and psychosexual therapy, especially with severe fear, prior trauma, relationship distress or inability to have smears/examinations; examination under anaesthesia only if another pathology must be excluded."
+    ],
+    "safety": "Topical lidocaine can irritate/burn, cause contact allergy, numb a partner and mask pain that should stop an attempt; avoid on broken/inflamed skin and do not use it to push through severe pain. Dilator/physiotherapy programmes should stop and be reviewed if pain, bleeding or distress worsens.",
+    "source": "Vaginismus/genito-pelvic pain-penetration disorder treatment reviews (physiotherapy, dilators, CBT first-line; lidocaine evidence limited), summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Vaginitis / cervicitis / endometritis",
+    "title": "Vaginitis, cervicitis or endometritis — treat the syndrome: BV/candida locally, PID/endometritis with 14-day broad cover",
+    "lines": [
+      "Scope: discharge, soreness, postcoital/intermenstrual or postmenopausal bleeding from vaginal/cervical/endometrial infection or inflammation; speculum examination, pregnancy test, vaginal pH/swabs and nucleic-acid tests for chlamydia/gonorrhoea, and exclude retained tampon/foreign body, atrophy, dermatosis, polyp and malignancy — postmenopausal bleeding still needs the urgent cancer pathway even if infection is found.",
+      "Bacterial vaginosis (symptomatic): metronidazole 400 mg orally twice daily for 5-7 days; alternatives metronidazole 0.75% vaginal gel once daily for 5 days or clindamycin 2% vaginal cream once daily for 7 days. Vulvovaginal candidiasis: fluconazole 150 mg orally as a single dose if not pregnant, or clotrimazole 500 mg vaginal pessary as a single dose at night, plus clotrimazole cream externally for vulval itch if needed.",
+      "Cervicitis without upper-genital-tract signs is not PID and does not need the 14-day regimen below: treat the identified/likely STI cause (e.g. chlamydia — doxycycline 100 mg orally twice daily for 7 days if not pregnant; gonorrhoea — ceftriaxone 1 g intramuscularly as a single dose, adding doxycycline if chlamydia is not excluded), with partner notification/treatment and sexual-health follow-up. PID/endometritis (pelvic pain, cervical motion/uterine/adnexal tenderness, fever or deep dyspareunia): start empirically without waiting for swabs — ceftriaxone 1 g intramuscularly as a single dose plus doxycycline 100 mg orally twice daily for 14 days plus metronidazole 400 mg orally twice daily for 14 days; arrange partner notification/treatment, sexual-health referral and abstinence until treatment completes. Severe disease, tubo-ovarian abscess, pregnancy or vomiting needs admission for IV therapy (e.g. ceftriaxone 2 g IV once daily with doxycycline/metronidazole) per BASHH/local guidance.",
+      "Alternatives/escalation: trichomoniasis — metronidazole 400 mg orally twice daily for 5-7 days and treat partners. Postpartum/post-procedure endometritis, retained products, sepsis or failure to improve in 48-72 hours needs urgent gynaecology and broader IV cover/source control. Atrophic vaginitis without infection: low-dose vaginal oestrogen rather than repeated antimicrobials."
+    ],
+    "safety": "Metronidazole: nausea, metallic taste, disulfiram-like reaction — avoid alcohol during and for 48 hours after; caution with warfarin. Doxycycline: photosensitivity, oesophagitis (take upright with water/food), avoid in pregnancy. Fluconazole interacts with warfarin, QT-prolonging and many CYP-metabolised drugs and is avoided in pregnancy; clindamycin cream/gel and azole pessaries can damage latex condoms/diaphragms. Check allergy before ceftriaxone.",
+    "source": "BASHH PID guideline regimens; BNF genital-system infection and vaginal infection dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Vascular lesion (HHT / Dieulafoy / angioectasia)",
+    "title": "Bleeding vascular lesion — resuscitate and scope for haemostasis; iron/HHT therapy is specialist-led",
+    "lines": [
+      "Scope: melaena/upper GI bleeding from hereditary haemorrhagic telangiectasia (HHT) telangiectasia, a Dieulafoy vessel or angioectasia; ABCDE resuscitation, large-bore access, bloods/group-and-save, restrictive transfusion and urgent gastroenterology/endoscopy are definitive — drugs do not close a Dieulafoy vessel or angioectasia, which usually need endoscopic clips/thermal/argon-plasma therapy, interventional-radiology embolisation or surgery if bleeding continues.",
+      "If an upper-GI ulcer-type source is also possible or after endoscopic haemostasis of a high-risk lesion, gastroenterology may use pantoprazole 80 mg IV as a bolus then 8 mg/hour IV infusion for up to 72 hours (or intermittent high-dose IV/oral PPI per local protocol); do not delay endoscopy for PPI and do not expect PPI to treat a pure vascular lesion.",
+      "Alternatives/escalation: correct coagulopathy and review/stop culprit NSAIDs/antithrombotics with specialists, balancing thrombosis risk. For chronic/recurrent HHT GI bleeding, replace iron (oral first; IV iron if ineffective, not absorbed/tolerated or anaemia is severe) and refer to an HHT centre — specialists may consider oral tranexamic acid for mild HHT GI bleeding/epistaxis (e.g. starting 500 mg orally twice daily, titrated by the HHT team) or IV bevacizumab/other antiangiogenic therapy for moderate-severe bleeding.",
+      "Do not give routine tranexamic acid for acute undifferentiated GI bleeding: HALT-IT showed no reduction in death from bleeding and more venous thromboembolism/seizures. Recurrent angioectasia bleeding with iron deficiency needs gastroenterology review for repeat endoscopic therapy and, only in selected refractory cases, specialist somatostatin-analogue/antiangiogenic options."
+    ],
+    "safety": "Transfuse restrictively unless haemodynamically unstable or cardiovascular comorbidity dictates otherwise; over-transfusion and delayed endoscopy worsen outcomes. Tranexamic acid (HHT use) risks thrombosis and seizures and needs renal dose adjustment and specialist supervision. PPI infusion: headache, hypomagnesaemia with longer use and C. difficile risk; iron can cause GI upset (oral) or hypersensitivity (IV).",
+    "source": "Second International HHT Guidelines (iron, antifibrinolytic and bevacizumab recommendations); HALT-IT tranexamic acid in GI bleeding; ACG upper-GI bleeding PPI dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vascular parkinsonism",
+    "title": "Vascular parkinsonism — vascular secondary prevention and physio; time-limited levodopa trial only",
+    "lines": [
+      "Scope: lower-body-predominant parkinsonism/gait disorder from cerebrovascular disease, often with little rest tremor and poor levodopa response; confirm with neurology and MRI, review dopamine-blocking drugs, and assess falls, cognition, mood, bladder and swallowing. No drug reverses established vascular damage — physiotherapy/gait aids, occupational therapy and falls prevention are core treatment.",
+      "Vascular secondary prevention, individualised to the stroke mechanism: antiplatelet therapy where indicated for ischaemic stroke/TIA (e.g. clopidogrel 75 mg orally once daily, or aspirin-based regimens per stroke team), high-intensity statin where indicated (e.g. atorvastatin 80 mg orally once daily after ischaemic stroke if tolerated), blood-pressure, diabetes and smoking-cessation optimisation, and anticoagulation only for a separate indication such as atrial fibrillation.",
+      "Levodopa trial (neurology-led, counsel that only a minority respond): co-careldopa 25/100 mg (carbidopa/levodopa) orally three times daily initially, increased in steps of 12.5/50 mg or 25/100 mg once daily or on alternate days according to objective gait/rigidity response; continue only if there is clear worthwhile benefit, otherwise taper and stop rather than escalating indefinitely.",
+      "Alternatives: dopamine agonists, MAO-B inhibitors, amantadine and anticholinergics have no established advantage in vascular parkinsonism and more adverse effects in older patients — specialist-only. Treat depression, REM-sleep disorder, orthostatic hypotension and constipation on their merits and deprescribe sedatives/anticholinergics that worsen gait and cognition."
+    ],
+    "safety": "Levodopa: nausea, postural hypotension/falls, somnolence, hallucinations/confusion and dyskinesia; never stop abruptly after regular use. Antiplatelets/statins: bleeding and muscle/liver effects respectively — confirm the ischaemic indication first, as haemorrhagic disease and HHT-type bleeding change the balance. Tight BP lowering can worsen orthostasis and falls, so titrate with lying/standing BP.",
+    "source": "Vascular parkinsonism treatment systematic review (modest levodopa response, responder subgroup); BNF co-careldopa/clopidogrel/atorvastatin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vasculitis",
+    "title": "Vasculitis — urgent specialist typing; high-dose glucocorticoid plus immunosuppression only for organ-threatening disease",
+    "lines": [
+      "Scope: vasculitis is heterogeneous (ANCA-associated, giant-cell, IgA, cutaneous/leukocytoclastic, drug-induced and others) and bleeding/bruising/purpura alone does not define treatment; assess airway/breathing, kidneys (urinalysis, creatinine), lungs, nerves, gut, skin necrosis and eyes, stop culprit drugs, screen for infection/malignancy, and refer urgently to rheumatology with the relevant organ specialty — do not start prolonged immunosuppression for mild skin-limited disease without specialist typing/biopsy.",
+      "Organ- or life-threatening ANCA-associated vasculitis (specialist-led induction): prednisolone 1 mg/kg orally once daily, maximum 60 mg daily, with rapid taper (e.g. towards 15 mg daily by 12 weeks) on a written specialist schedule, combined with rituximab or pulsed IV cyclophosphamide chosen and dosed by the vasculitis team; IV methylprednisolone pulses and plasma exchange are selective, not routine.",
+      "Alternatives by type: suspected giant-cell arteritis with visual symptoms is a same-day emergency — start high-dose glucocorticoid immediately on specialist/ophthalmology advice without waiting for biopsy. Skin-limited/drug-induced vasculitis often needs culprit withdrawal, leg elevation, wound care and observation rather than systemic immunosuppression; IgA vasculitis and other types follow their own renal/GI-guided regimens.",
+      "Supportive prescribing with high-dose glucocorticoid/immunosuppression, per specialist protocol: gastroprotection, bone protection, glucose/BP monitoring, vaccination review and infection prophylaxis (e.g. Pneumocystis prophylaxis where indicated), plus fertility counselling before cyclophosphamide."
+    ],
+    "safety": "High-dose prednisolone: hyperglycaemia, hypertension, fluid retention, insomnia/mood change/psychosis, infection, osteoporosis and avascular necrosis; taper, never stop abruptly after prolonged use, and give a steroid card/sick-day rules. Rituximab/cyclophosphamide: serious infection, cytopenias, infertility and malignancy risk (cyclophosphamide also haemorrhagic cystitis) — baseline bloods, hepatitis/TB screening and monitoring are mandatory.",
+    "source": "BSR guideline for ANCA-associated vasculitis (prednisolone 1 mg/kg up to 60 mg, taper, rituximab/cyclophosphamide induction), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

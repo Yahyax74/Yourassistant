@@ -142,3 +142,6 @@ uncovered, 143 both.
 - **3.13.24 batch 26**: 191 cards + 49 exclusions. Coverage: 2,183
   unique names, 2,744 of 3,344 positions. Adversarial review all
   240 entries; confirmed errors fixed before push (four independent reviews, 240 entries).
+- **3.13.25 batch 27**: 55 cards + 19 exclusions. Coverage: 2,234
+  unique names, 2,795 of 3,344 positions. Adversarial review all
+  74 entries; confirmed errors fixed before push (two independent reviews, 74 entries). Final Rx batch.

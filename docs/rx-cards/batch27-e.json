@@ -1,0 +1,181 @@
+[
+  {
+    "name": "Venom ophthalmia",
+    "title": "Venom ophthalmia — irrigate immediately, protect cornea, no antivenom or topical steroid",
+    "lines": [
+      "Scope: snake venom spat into the eye (usually spitting cobra) in an adult; check there is no bite/systemic envenomation, remove contact lenses, and get urgent ophthalmology/toxicology advice. Corneal erosion, ulceration and blindness are the risks.",
+      "Immediate copious irrigation with clean water or 0.9% saline for at least 15 minutes (longer if pain/debris persists), eyelids held open; do not delay irrigation to find a specific fluid. Wash venom from face/hands/clothing to prevent re-exposure.",
+      "If corneal abrasion/erosion or high infection risk on fluorescein/slit-lamp examination: chloramphenicol 0.5% eye drops 1 drop into the affected eye every 2 hours during waking hours for 48 hours, then every 4 hours, for 5 days total unless ophthalmology directs otherwise; alternative topical antibiotic/ointment per ophthalmology and local availability.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours. Topical anaesthetic, cycloplegic/mydriatic drops and adrenaline/phenylephrine drops only as single/specialist-directed doses in hospital to permit examination and relieve ciliary spasm; do not supply topical anaesthetic for home use.",
+      "Alternatives/escalation: pad/protect the eye if advised, review daily until the cornea heals, and treat uveitis, raised intraocular pressure or secondary infection only under ophthalmology. Systemic antivenom is for systemic envenomation from a bite, not for isolated ocular exposure."
+    ],
+    "safety": "Topical corticosteroids and topical/intravenous antivenom are not indicated for isolated venom ophthalmia and steroids may worsen corneal ulceration/infection. Worsening pain, photophobia, discharge, white corneal spot, reduced vision or persistent redness needs same-day ophthalmology review.",
+    "source": "WHO snakebite guidance and Chu et al., Toxicon 2010 venom ophthalmia review; Asclepius Snakebite Foundation management of venom ophthalmia 2024; BNF/SmPC chloramphenicol eye drops and paracetamol, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vertigo, inner ear",
+    "title": "Inner-ear vertigo — short vestibular suppressant only, treat BPPV/Ménière cause",
+    "lines": [
+      "Scope: acute peripheral vertigo in an adult after excluding stroke/posterior-circulation signs, syncope, otitis/mastoiditis and drug causes. Positional brief episodes suggest BPPV (canalith repositioning such as Epley, not long-term suppressants); episodic vertigo with tinnitus/aural fullness/fluctuating hearing suggests Ménière disease.",
+      "Severe acute nausea/vomiting/vertigo: prochlorperazine 5 mg orally three times daily (maximum 30 mg daily) regularly for up to 3 days only, then stop or use as needed; if oral route unsuitable, prochlorperazine 3-6 mg buccally twice daily, or a single 12.5 mg deep intramuscular dose in a monitored setting, followed by oral treatment after 6 hours if needed.",
+      "Alternative antihistamine for less severe symptoms, short course up to 3 days: cyclizine 50 mg orally up to three times daily as needed, or cinnarizine/promethazine per BNF/local formulary. Encourage mobilisation and vestibular rehabilitation once the acute phase settles; prolonged suppressants delay compensation.",
+      "Ménière disease with recurrent attacks: betahistine 16 mg orally three times daily with food initially (total 24-48 mg daily in divided doses for maintenance), reviewed after several weeks/months and stopped if no reduction in attack frequency/severity; ENT/audiology referral if diagnosis uncertain, hearing loss progresses or attacks continue.",
+      "Alternatives/escalation: no routine antibiotic, antiviral, corticosteroid or benzodiazepine for uncomplicated vestibular neuronitis/labyrinthitis. Persistent imbalance, falls, new hearing loss, tinnitus or neurological features need ENT/neurology assessment and driving/falls advice."
+    ],
+    "safety": "Prochlorperazine: sedation, postural hypotension, extrapyramidal effects/dystonia and QT prolongation; caution in Parkinson disease, older/frail adults and with other QT-prolonging drugs. Cyclizine/betahistine: drowsiness/anticholinergic effects (cyclizine) and caution with asthma or peptic ulcer (betahistine). Vertigo with diplopia, dysarthria, limb ataxia/weakness, severe headache or inability to walk is not benign inner-ear vertigo until assessed.",
+    "source": "NICE CKS Vestibular neuronitis and Ménière disease/vertigo prescribing information; BNF prochlorperazine, cyclizine and betahistine, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vestibular schwannoma (acoustic neuroma)",
+    "exclude": "No drug treatment exists for sporadic vestibular schwannoma: management is specialist MRI/audiometry surveillance for small stable tumours, stereotactic radiosurgery for selected growing small/medium tumours, or microsurgery for large, growing or brainstem-compressing tumours, decided by a skull-base/neurotology team. A generic Rx card would be misleading; bevacizumab and other systemic agents are off-label options only for selected NF2-related disease under specialist care."
+  },
+  {
+    "name": "VEXAS syndrome",
+    "title": "VEXAS syndrome — specialist steroids first, steroid-sparing/clone-directed therapy by MDT",
+    "lines": [
+      "Scope: adult with genetically confirmed/suspected VEXAS (UBA1 somatic mutation) — autoinflammation (fever, chondritis, skin, lung, arthritis) with macrocytic anaemia/cytopenias and possible MDS. Care is haematology plus rheumatology/immunology MDT; no drug is licensed specifically for VEXAS and all steroid-sparing/clone-directed use is specialist/off-label.",
+      "Acute inflammatory flare, specialist-directed: prednisolone 0.5-1 mg/kg orally once daily (dose chosen for severity, infection exclusion, diabetes, bone and cardiovascular risk), continued until inflammation settles, then tapered very slowly to the lowest effective dose; relapse is common below about 15-20 mg daily, so do not taper rapidly or stop abruptly.",
+      "Reassess by about 12 weeks: if prednisolone requirement remains 10 mg daily or more, relapses recur, or steroid toxicity develops, MDT steroid-sparing options include a JAK inhibitor (ruxolitinib preferred in current consensus), IL-6 inhibitor or IL-1 inhibitor, each at specialist-titrated dose with infection, cytopenia, lipid, cardiovascular and thrombosis monitoring. Conventional DMARDs and TNF inhibitors generally perform poorly.",
+      "Haematologic disease (moderate-severe cytopenias, transfusion dependence, MDS/myeloma): haematology assessment for clone-directed azacitidine 75 mg/m2 subcutaneously (or IV per protocol) daily for 7 days every 28 days, response judged over several cycles, and/or allogeneic stem-cell transplantation assessment in selected fit patients as the only potentially curative option.",
+      "Supportive prescribing alongside steroids/immunosuppression: bone protection, gastroprotection, diabetes/BP monitoring, vaccination and antimicrobial prophylaxis per local immunocompromised-host policy; assess venous thromboembolism risk at each flare/admission rather than giving routine anticoagulation from this card."
+    ],
+    "safety": "Steroids, JAK/IL inhibitors and azacitidine increase serious infection risk and can worsen cytopenias; fever may be disease flare or sepsis — seek urgent specialist assessment and do not simply increase steroids. JAK inhibitors also carry thrombosis/cardiovascular and viral-reactivation risks. Screen/monitor blood counts, renal/liver function, lipids and infection status per specialist protocol.",
+    "source": "ACR consensus guidance for VEXAS syndrome 2025 and Hadjadj et al., Ann Rheum Dis 2024; current VEXAS treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vitiligo",
+    "title": "Vitiligo — potent topical steroid or tacrolimus, photoprotection, dermatology for phototherapy/ruxolitinib",
+    "lines": [
+      "Scope: adult with vitiligo; confirm pattern/activity, screen for associated autoimmune disease where indicated, discuss limited/slow repigmentation, cosmetic camouflage, psychological impact and rigorous photoprotection of depigmented skin (broad-spectrum SPF 50 sunscreen, clothing/shade).",
+      "Body (not face/flexures/genitalia): a potent topical corticosteroid such as betamethasone valerate 0.1% cream/ointment applied thinly once daily to affected patches for up to 2 months, then review; if continuing, use intermittent courses (for example 1 week on/1 week off) under dermatology/primary-care review rather than indefinite daily use. Avoid periocular skin.",
+      "Face, flexures and other thin skin: tacrolimus 0.1% ointment applied thinly twice daily to affected patches (off-label for vitiligo), reviewed by 2 months and continued only if repigmentation/benefit is seen; 0.03% is ineffective for this use. It may be combined with phototherapy under dermatology.",
+      "Alternatives/escalation: dermatology referral for narrowband UVB phototherapy for extensive, progressive or treatment-resistant disease, and for ruxolitinib 1.5% cream twice daily to affected areas (maximum 10% body surface area) where locally approved/funded for non-segmental vitiligo, with response reviewed at about 24 weeks. Rapidly progressive disease may need specialist oral corticosteroid pulse therapy; do not start systemic steroids from this card.",
+      "No vitamin, supplement or complementary therapy is recommended to repigment vitiligo; check vitamin D only where sun avoidance/deficiency risk makes it clinically indicated."
+    ],
+    "safety": "Potent topical steroids: skin atrophy, striae, telangiectasia and acneiform eruption, especially on face/flexures — use the lowest effective potency/duration and review. Tacrolimus commonly burns/itches initially; avoid excessive sun/UV exposure on treated skin. Ruxolitinib cream: application-site reactions and class warnings for serious infection/malignancy in product information — specialist initiation and counselling required.",
+    "source": "British Association of Dermatologists vitiligo guideline 2021/2022; NICE technology appraisal pathway for ruxolitinib in non-segmental vitiligo; BNF topical corticosteroids/tacrolimus, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vocal cord dysfunction (PVCM)",
+    "exclude": "No prescription treats paradoxical vocal cord movement/inducible laryngeal obstruction itself: first-line treatment is explanation, trigger management and speech-and-language-therapy laryngeal/breathing retraining (rescue sniff/pursed-lip and relaxed-throat techniques), with treatment of coexisting asthma, reflux or rhinitis under those diagnoses. Bronchodilators, steroids and sedatives do not open the larynx and a generic Rx card could reinforce misdiagnosis as asthma; acute severe obstruction needs emergency airway assessment to exclude anaphylaxis, angioedema and other upper-airway causes."
+  },
+  {
+    "name": "Vocal cord palsy",
+    "exclude": "No drug restores a paralysed vocal cord: management is ENT/laryngology and speech-and-language therapy assessment of voice, swallow/aspiration and airway, investigation of the cause along the vagus/recurrent laryngeal nerve, voice/swallowing therapy while recovery is awaited (often 6-12 months), and injection medialisation, thyroplasty, arytenoid adduction or reinnervation for persistent unilateral palsy; bilateral palsy with airway compromise may need tracheostomy or airway-widening surgery. Steroids/antibiotics are only for a separately proven cause, so no generic Rx dose card is safe."
+  },
+  {
+    "name": "Vocal cords closing wrongly (PVCM)",
+    "exclude": "This is the same non-drug condition as vocal cord dysfunction/inducible laryngeal obstruction: the vocal cords adduct on inspiration and treatment is speech-and-language-therapy breathing/laryngeal retraining, trigger control and treatment of coexisting asthma/reflux/rhinitis under their own diagnoses, not a bronchodilator, steroid or sedative prescription. A generic Rx card would be misleading and could delay laryngoscopy-confirmed diagnosis; stridor with hypoxia, drooling or inability to speak needs emergency upper-airway assessment."
+  },
+  {
+    "name": "Voice box swelling after tube",
+    "title": "Laryngeal oedema after extubation — airway emergency: adrenaline nebuliser, steroid, reintubation readiness",
+    "lines": [
+      "Scope: stridor/hoarseness with respiratory distress after endotracheal tube removal in an adult — treat as a threatened airway. Call anaesthetics/critical care and ENT, sit upright if tolerated, give high-flow oxygen, continuous monitoring, and prepare for reintubation with a smaller tube/video laryngoscopy and front-of-neck access. Exclude anaphylaxis, laryngospasm, haematoma, vocal cord palsy and retained secretions.",
+      "Nebulised adrenaline 1 mg (1 mL of 1 mg/mL solution, made up per local protocol) by oxygen-driven nebuliser immediately for established stridor; repeat according to response and local critical-care protocol while definitive airway help is present. Observe for rebound obstruction for at least 4 hours after improvement.",
+      "Dexamethasone 5-8 mg intravenously as a single dose, then every 6 hours for 24-48 hours if oedema persists, on anaesthetic/critical-care advice (steroids act slowly and do not replace adrenaline or reintubation).",
+      "If anaphylaxis is possible (urticaria, angioedema, bronchospasm, hypotension after a drug/latex/chlorhexidine): adrenaline 500 micrograms intramuscularly into the anterolateral thigh immediately, repeated every 5 minutes as needed, following Resuscitation Council anaphylaxis guidance.",
+      "Alternatives/escalation: heliox only as a temporising measure where immediately available and it does not delay reintubation; CPAP/high-flow oxygen may support oxygenation but does not relieve fixed upper-airway obstruction. Failure to improve, exhaustion, falling saturation or reduced consciousness means reintubate/tracheostomy decision by the airway team."
+    ],
+    "safety": "Nebulised adrenaline effect lasts about 1-2 hours — discharge to an unmonitored area too soon risks rebound obstruction. Adrenaline can cause tachycardia, hypertension and arrhythmia; dexamethasone raises glucose and BP. Do not sedate a patient with upper-airway obstruction outside an airway-controlled setting.",
+    "source": "Post-extubation laryngeal oedema/stridor reviews and critical-care guidance; Resuscitation Council UK anaphylaxis guidance; BNF adrenaline/dexamethasone, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Von Willebrand disease",
+    "title": "Von Willebrand disease — tranexamic acid for mucosal bleeding, desmopressin/concentrate by type and response",
+    "lines": [
+      "Scope: adult with known/suspected von Willebrand disease (VWD) who is bleeding or facing a procedure; contact haematology early, check type, previous desmopressin response, blood count, ferritin and current antiplatelet/anticoagulant use. Avoid NSAIDs, intramuscular injections and arterial punctures where possible; give/confirm a bleeding-disorder alert card.",
+      "Minor mucosal bleeding (epistaxis, gum bleeding, heavy menstrual bleeding) or as an adjunct: tranexamic acid 1 g orally three times daily for up to 5 days, duration adjusted by haematology to the bleeding site (dental/mucosal courses are often 5-10 days); IV route if oral not possible, dose per BNF/renal function.",
+      "Type 1 and selected responsive type 2 VWD with a documented satisfactory trial: desmopressin 0.3 micrograms/kg intravenously (diluted, infused over 30 minutes) or subcutaneously, or 300 micrograms intranasally in an adult over 50 kg, single dose for minor bleeding/minor procedure, with fluid restriction for 24 hours; repeat dosing only on haematology advice because of tachyphylaxis and hyponatraemia.",
+      "Major, severe, joint/muscle, gastrointestinal, CNS or surgical bleeding, type 3 VWD, non-responders, or type 2B where desmopressin may worsen thrombocytopenia: VWF-containing concentrate (plasma-derived VWF/FVIII or recombinant VWF) intravenously, typically about 20-40 IU/kg of VWF activity for mild-moderate bleeding and about 50 IU/kg of VWF activity for severe bleeding (product-specific dosing — do not interchange VWF-activity units with FVIII units, as ratios differ between concentrates), then dosed to target VWF activity/FVIII levels and duration by haematology.",
+      "Alternatives/escalation: local pressure/packing, dental/surgical haemostasis, iron replacement for iron deficiency, and hormonal treatment for heavy menstrual bleeding chosen with haematology/gynaecology. Tranexamic acid alone is not sufficient for major bleeding."
+    ],
+    "safety": "Tranexamic acid: avoid in active thromboembolic disease and use caution/avoid in upper urinary tract bleeding (clot obstruction), history of seizures and renal impairment (dose reduce). Desmopressin: hyponatraemia/seizures, flushing, hypotension/tachycardia and fluid retention — restrict fluids, monitor sodium if repeated, avoid in type 2B and use caution in older patients/cardiac disease. Concentrates carry thrombotic risk if FVIII accumulates — haematology monitoring required.",
+    "source": "ASH/ISTH/NHF/WFH von Willebrand disease guidelines 2021; BNF tranexamic acid/desmopressin and VWF concentrate principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vulval / vaginal cause (HSV, Bartholin abscess, lichen)",
+    "title": "Vulval/vaginal HSV, Bartholin abscess or lichen sclerosus — treat the specific cause",
+    "lines": [
+      "Scope: adult woman with vulval/vaginal pain where examination suggests genital herpes, Bartholin abscess or lichen sclerosus; take HSV NAAT swab and sexual-health screen where indicated, assess urinary retention, pregnancy, immune status, cellulitis/sepsis and safeguarding. These three causes need different treatment — do not give all drugs together.",
+      "Genital HSV, first episode (start within 5 days of onset or while new lesions form, without waiting for swab): aciclovir 400 mg orally three times daily for 5 days, extended if new lesions still appear or healing is incomplete; alternative valaciclovir 500 mg orally twice daily for 5 days. Saline bathing, simple analgesia and topical lidocaine for micturition pain may help; recurrent episodes and suppressive therapy follow BASHH/sexual-health advice.",
+      "Bartholin abscess: definitive treatment is drainage (Word/balloon catheter or marsupialisation under local anaesthetic) plus warm soaks and analgesia; antibiotics are not routine after adequate drainage. Add antibiotics only for spreading cellulitis, systemic infection, immune compromise or suspected sexually transmitted infection — for example co-amoxiclav 625 mg orally three times daily for 5 days, adjusted to swab results, allergy status and local antimicrobial policy, with STI treatment/partner notification if gonorrhoea/chlamydia is found.",
+      "Lichen sclerosus: clobetasol propionate 0.05% ointment, about one fingertip unit thinly to affected vulval skin once daily for 1 month, then alternate days for 1 month, then twice weekly for 1 month, with soap substitute/emollient barrier; thereafter maintenance once or twice weekly or as needed to control symptoms, with vulval follow-up and biopsy of any persistent ulcer, lump or non-healing area.",
+      "Analgesia where needed: paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g in 24 hours; add ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe."
+    ],
+    "safety": "Aciclovir/valaciclovir: maintain hydration and dose-adjust in renal impairment; urinary retention, meningism, disseminated lesions or immune compromise need urgent specialist care. Co-amoxiclav: allergy, diarrhoea/C. difficile and cholestasis risks. Clobetasol on vulval skin is intentional for lichen sclerosus despite pack warnings, but use only the prescribed amount/frequency and report thinning, infection or non-healing areas; untreated lichen sclerosus scars and carries squamous cell carcinoma risk.",
+    "source": "BASHH anogenital herpes guideline 2024; British Association of Dermatologists lichen sclerosus guideline 2018; Bartholin abscess drainage guidance and BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Womb prolapse",
+    "title": "Uterine prolapse — pelvic floor training/pessary first, vaginal oestrogen for menopausal symptoms, surgery by choice",
+    "lines": [
+      "Scope: adult woman with symptomatic uterine (womb) prolapse; assess stage, urinary/bowel/sexual symptoms, retention/incomplete emptying, ulceration/bleeding, constipation, weight, future pregnancy plans and preference. Discuss no treatment, non-surgical treatment and surgery; prolapse itself has no curative drug.",
+      "Supervised pelvic floor muscle training for at least 16 weeks as a first option for symptomatic stage 1-2 prolapse, continued if it helps, with weight management, constipation treatment and avoidance of heavy straining where possible.",
+      "Vaginal pessary fitted by a trained clinician as an alternative to, or while awaiting, surgery; teach self-management where appropriate and ensure removal/review at least every 6 months to check for erosion, discharge, bleeding, pain or urinary/bowel symptoms.",
+      "If menopausal genitourinary symptoms/signs coexist: estradiol 10 micrograms vaginal tablet/pessary once nightly for 2 weeks, then one twice weekly maintenance, continued while benefit outweighs risk and reviewed periodically; an oestrogen-releasing vaginal ring is an alternative. Vaginal oestrogen treats atrophic symptoms and pessary tolerance, not the prolapse anatomy itself.",
+      "Alternatives/escalation: gynaecology/urogynaecology referral for stage 3-4 prolapse, retention, ulceration, failed conservative treatment or surgical preference (uterus-preserving suspension or vaginal hysterectomy with apical support, chosen after counselling). Acute irreducible prolapse with retention, ulceration or necrosis needs urgent gynaecology care."
+    ],
+    "safety": "Pessaries can cause vaginal erosion/ulceration, discharge, bleeding, fistula or incarceration if neglected — never leave without a follow-up plan, and seek review for bleeding, pain, offensive discharge or inability to void/defaecate. Vaginal oestrogen has low systemic absorption but report postmenopausal bleeding; women with a history of breast cancer or other oestrogen-sensitive cancer need specialist advice before use.",
+    "source": "NICE NG123 Urinary incontinence and pelvic organ prolapse in women; BNF vaginal estradiol, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Wound infection",
+    "title": "Postpartum wound infection — source control, co-amoxiclav/flucloxacillin by site, sepsis pathway if unwell",
+    "lines": [
+      "Scope: postpartum woman with caesarean or perineal wound pain, erythema, discharge, dehiscence or fever; assess sepsis, inspect/open the wound for pus or haematoma, take wound swab (and blood cultures if febrile/systemically unwell), check uterus/lochia, urine, chest and breasts for another source, and involve obstetrics. Antibiotics do not replace drainage of a collection.",
+      "Systemically well, caesarean wound infection with cellulitis: flucloxacillin 1 g orally four times daily plus metronidazole 400 mg orally three times daily for 5-7 days, then review with swab results; alternative where local policy prefers single-agent polymicrobial cover: co-amoxiclav 625 mg orally three times daily for 7 days. Use one regimen per local antimicrobial policy, not both.",
+      "Systemically well, infected perineal wound: co-amoxiclav 625 mg orally three times daily for 7 days, with wound care, analgesia and review for dehiscence or rectovaginal fistula symptoms.",
+      "Systemically unwell, spreading infection, deep collection or sepsis: admit, IV antibiotics within the sepsis bundle — for example co-amoxiclav 1.2 g intravenously three times daily, with gentamicin and/or clindamycin added only on obstetric/microbiology advice (clindamycin particularly if group A streptococcus is suspected), plus fluids, lactate, source control and critical-care assessment as indicated.",
+      "Penicillin allergy: do not improvise — seek microbiology advice; options used in obstetric guidance include clindamycin 300-450 mg orally four times daily for well patients or IV clindamycin-based regimens if unwell, adjusted for allergy severity, breastfeeding and local resistance."
+    ],
+    "safety": "Check allergy, renal function, breastfeeding/infant factors and interacting drugs before prescribing; metronidazole causes nausea and alcohol intolerance, flucloxacillin/co-amoxiclav carry allergy, diarrhoea/C. difficile and liver risks, and gentamicin needs weight/renal dosing and levels. Rapidly increasing pain, crepitus, dusky skin, foul discharge, high fever, tachycardia or feeling very unwell may indicate necrotising infection/group A streptococcal sepsis — emergency surgical/obstetric review.",
+    "source": "NHS obstetric/postnatal antimicrobial guidance for caesarean and perineal wound infection; NICE sepsis principles; BNF flucloxacillin, metronidazole, co-amoxiclav and clindamycin, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Wry neck (torticollis)",
+    "title": "Acute wry neck — analgesia, heat and gentle movement; exclude trauma/infection/dystonia",
+    "lines": [
+      "Scope: adult with acute painful torticollis from muscle spasm/facet irritation and no red flags; exclude significant trauma, fever/meningism, midline bony tenderness, progressive neurology, unexplained weight loss, and drug-induced dystonia (recent antipsychotic/antiemetic) which needs different urgent treatment. Most cases settle over days to 1-2 weeks.",
+      "Paracetamol 1 g orally every 6 hours regularly while pain is severe (500 mg doses if low body weight/frail/hepatic risk), maximum 4 g in 24 hours from all sources.",
+      "Add an NSAID if safe: ibuprofen 400 mg orally three times daily with food for a few days, or naproxen 250-500 mg orally twice daily with food for 5-7 days, using the lowest effective dose and stopping as movement recovers; add gastroprotection where GI risk requires it.",
+      "Heat to the neck/shoulder muscles, gentle frequent range-of-motion movements within pain, posture/sleep-position advice and physiotherapy if not improving; avoid rigid collar, bed rest and forceful manipulation.",
+      "Alternatives/escalation: for severe spasm preventing sleep despite the above, a clinician may consider diazepam 2-5 mg orally at night for 2-3 nights only, with explicit sedation/driving warnings. Persistent, recurrent or chronic torticollis/cervical dystonia needs neurology/physiotherapy assessment; botulinum toxin injections are specialist treatment for cervical dystonia, not acute wry neck."
+    ],
+    "safety": "NSAIDs: avoid/caution with renal impairment, peptic ulcer/GI bleeding, anticoagulants, NSAID-sensitive asthma, heart failure and pregnancy. Diazepam causes sedation, falls and dependence and must not be combined with alcohol/opioids or used for driving. Fever, rash, severe headache, vomiting, weakness/numbness, bladder/bowel change, recent major trauma or pain after a new dopamine-blocking drug needs urgent assessment.",
+    "source": "NICE CKS neck pain principles; BNF paracetamol, ibuprofen, naproxen and diazepam; acute torticollis management reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
