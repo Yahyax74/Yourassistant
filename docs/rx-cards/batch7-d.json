@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Anxiety, depression, voices",
+    "exclude": "Composite label, not one prescribable diagnosis: anxiety, depression and hearing voices need separate assessment (voices may indicate psychosis, mania, delirium, substance use or severe depression) and different drug classes, doses and urgency. A single Rx card would risk an antidepressant or antipsychotic being started for the wrong syndrome; assess safety and refer urgently if psychotic, manic or high-risk features are present, then use the specific diagnosis card."
+  },
+  {
+    "name": "Anaemia / gastrointestinal blood loss",
+    "title": "Anaemia with GI blood loss — iron only when stable and iron-deficient (adult)",
+    "lines": [
+      "Scope: this card covers a haemodynamically stable adult with confirmed iron-deficiency anaemia attributed to gastrointestinal loss. It does not treat acute major bleeding — resuscitate, group-and-save/crossmatch, stop culprit NSAID/antithrombotic only on senior advice, and refer urgently to gastroenterology/surgery/endoscopy; transfusion is by symptoms, haemodynamics and local threshold, not by this card.",
+      "First choice once iron deficiency is confirmed and acute bleeding is controlled/excluded: ferrous sulfate 200 mg PO once daily (65 mg elemental iron); if not tolerated, reduce to 200 mg PO on alternate days rather than abandoning treatment.",
+      "Alternative oral salt: ferrous fumarate 210 mg PO once daily, or another tolerated oral iron preparation at an equivalent once-daily/alternate-day schedule.",
+      "Duration and monitoring: check haemoglobin within 2–4 weeks (expect a rise, roughly 10 g/L by 2 weeks on daily dosing or by 4 weeks on alternate-day dosing); continue for about 3 months after haemoglobin normalises to replenish stores, then monitor blood count periodically for recurrence.",
+      "If oral iron is not tolerated, not absorbed, ineffective, or losses outpace absorption: stop and seek haematology/gastroenterology advice for IV iron (specialist-dosed by weight/haemoglobin and product) instead of escalating oral dose.",
+      "Always investigate and treat the source (upper/lower GI evaluation as indicated, medication review, coeliac and malignancy exclusion); iron alone must not close the case."
+    ],
+    "safety": "Do not give iron for anaemia without demonstrated iron deficiency, and do not let iron delay investigation of GI blood loss or urgent care for melaena, haematemesis, syncope or instability. Oral iron commonly causes nausea, constipation/diarrhoea, GI discomfort and black stools; take with/after food if needed (absorption falls), separate from interacting drugs such as levothyroxine and some antibiotics, and keep tablets away from children (overdose is dangerous). IV iron needs hypersensitivity precautions and product-specific dosing.",
+    "source": "BNF ferrous sulfate monograph and iron-deficiency anaemia guidance; NICE CKS Anaemia — iron deficiency; BSG iron deficiency anaemia guideline (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Alcohol, opioid or sedative overdose",
+    "title": "Alcohol / opioid / sedative overdose — airway first, naloxone for opioid component (adult)",
+    "lines": [
+      "Scope: undifferentiated depressant overdose. Airway, breathing, oxygen/ventilation, recovery position if breathing, continuous monitoring and emergency/toxicology help come before any antidote; check glucose, temperature, ECG and co-ingestants, and look for head injury.",
+      "Opioid component suspected (slow/shallow breathing, reduced consciousness, miosis may be present): naloxone 0.4–2 mg IV (or IM if no IV access), repeated every 2–3 minutes and titrated to adequate breathing/airway protection, not necessarily full alertness; intranasal naloxone per product dose is an alternative route where IV/IM is not available.",
+      "If breathing does not improve after repeated naloxone (total up to 10 mg in monitored settings), question a purely opioid cause and continue ventilatory support; if it does improve, observe for re-sedation because many opioids outlast naloxone, and seek toxicology advice on infusion/repeat dosing and observation duration.",
+      "Alcohol or sedative component: no routine antidote — supportive airway/ventilation, correct hypoglycaemia, give thiamine if at risk of Wernicke (see Wernicke card), and treat agitation/withdrawal only in a monitored setting.",
+      "Flumazenil is not for undifferentiated or mixed overdose. Only a specialist/toxicology decision in confirmed isolated benzodiazepine poisoning (e.g. iatrogenic) might use flumazenil 0.2 mg slow IV, titrated in small increments to a usual maximum of 1 mg, with seizure precautions."
+    ],
+    "safety": "Naloxone can precipitate acute withdrawal (vomiting, agitation, pain, hypertension) in opioid dependence — use the lowest effective titrated dose and protect the airway. Flumazenil can provoke seizures in benzodiazepine dependence or with pro-convulsant co-ingestants such as tricyclics, and resedation is common. Never discharge soon after naloxone reversal without an observation plan, take-home naloxone discussion and substance-use referral.",
+    "source": "BNF emergency treatment of poisoning / naloxone and flumazenil monographs; AHA poisoning-related cardiac arrest and life-threatening toxicity guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acute tubular injury (sepsis / ischaemia)",
+    "title": "Acute tubular injury — supportive AKI care, no specific drug (adult)",
+    "lines": [
+      "Scope: intrinsic AKI from sepsis/ischaemia. There is no drug that reverses established tubular injury; treatment is treating the cause (sepsis source control and antimicrobials by source/local policy, restoring perfusion), supporting euvolaemia and managing complications with nephrology/critical-care input as needed.",
+      "Stop or withhold nephrotoxins and culprit drugs where possible: NSAIDs, ACE inhibitors/ARBs and diuretics during hypovolaemia/sepsis, aminoglycosides and other nephrotoxic agents; review metformin and renally cleared drugs and dose-adjust for current kidney function.",
+      "If hypovolaemic and not fluid-overloaded: balanced crystalloid or 0.9% sodium chloride 250–500 mL IV bolus, then reassess (lungs, oxygen, JVP/oedema, urine output, lactate/BP) before repeating; avoid both under-resuscitation and indiscriminate large-volume fluids once euvolaemic.",
+      "Alternatives that do not treat tubular injury: loop diuretics only for fluid overload, not to 'restart' kidneys; dopamine and routine bicarbonate are not kidney-protective treatments. Correct hyperkalaemia, acidosis and overload by standard emergency pathways.",
+      "Duration/monitoring: strict fluid balance and urine output, daily weights, repeat U&E/creatinine and acid–base, bladder scan/ultrasound to exclude obstruction, and escalate for refractory hyperkalaemia, acidosis, fluid overload, uraemic complications or poisoning — renal replacement therapy is a specialist decision."
+    ],
+    "safety": "Fluid boluses can precipitate pulmonary oedema in oliguric AKI or cardiac failure — reassess after every bolus and stop if overloaded. Restart withheld ACE inhibitor/ARB/diuretic only when euvolaemic, eating/drinking and creatinine/potassium allow, with repeat bloods. Do not delay sepsis treatment, obstruction relief or nephrology referral while waiting for creatinine to fall; recovery, if it occurs, is usually over days to weeks.",
+    "source": "NICE NG148 Acute kidney injury: prevention, detection and management; KDIGO AKI principles (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Acute suicide risk needing same-day safety assessment",
+    "exclude": "No drug treats acute suicide risk itself, and an Rx card could falsely imply sedation or a new antidepressant is the intervention. Care is same-day urgent mental-health/crisis assessment, collaborative safety planning, means restriction, treatment of any underlying disorder under its specific diagnosis, and close follow-up; do not use risk scores/scales to predict suicide or decide disposal (NICE NG225)."
+  },
+  {
+    "name": "Acute illness or infection",
+    "exclude": "Too non-specific to prescribe from: site, organism, severity, allergy, pregnancy, immune status and local resistance determine whether any antimicrobial is indicated and which drug/dose/route/duration is safe. Use the specific source/diagnosis card (for example pneumonia, pyelonephritis, cellulitis or sepsis with source) and local antimicrobial policy instead of a generic antibiotic card."
+  },
+  {
+    "name": "Abdominal or urinary source",
+    "exclude": "Source label without a defined syndrome: appendicitis, cholecystitis, pyelonephritis, prostatitis, infected obstruction and intra-abdominal sepsis need different antimicrobials, imaging, drainage/surgery and durations. A combined abdominal/urinary Rx card would risk under-treating obstruction or a surgical abdomen; prescribe from the confirmed specific diagnosis and local policy."
+  },
+  {
+    "name": "Wound dehiscence / haematoma / bleeding",
+    "exclude": "Primarily a surgical emergency, not a drug-treatable diagnosis: management is resuscitation, pressure/packing where appropriate, urgent surgical review, imaging and return to theatre/drainage as indicated, plus review of anticoagulants. No single medicine (including tranexamic acid or antibiotics) is generally indicated without a defined cause, site and operative plan."
+  },
+  {
+    "name": "Withdrawal or rebound",
+    "exclude": "Unspecified substance/drug class: alcohol/benzodiazepine withdrawal can kill and needs a benzodiazepine regimen, opioid withdrawal needs substitution/symptomatic care, and rebound after beta-blockers, clonidine, SSRIs, steroids or acid suppression each need different tapering and monitoring. Use the named withdrawal syndrome card or the culprit-drug card; a generic card would be unsafe."
+  },
+  {
+    "name": "Withdrawal (alcohol, sedative, opioid)",
+    "title": "Withdrawal — separate alcohol, sedative and opioid pathways (adult, supervised)",
+    "lines": [
+      "Scope: identify the substance first; do not use one regimen for all three. Assess severity, last use, dependence, seizures/delirium, pregnancy, liver disease, co-dependence and suicide risk, and arrange addiction/psychiatry and medical monitoring. Thiamine prophylaxis/treatment is separate (see Wernicke card).",
+      "Alcohol withdrawal (supervised, e.g. inpatient or structured community detox): a reducing benzodiazepine regimen such as chlordiazepoxide PO — for example 20–30 mg four times daily on days 1–2, 15 mg four times daily on days 3–4, 10 mg four times daily on day 5, 10 mg twice daily on day 6, then 10 mg at night on day 7 — adjusted to severity, response, age and liver function; symptom-triggered dosing is an inpatient alternative where staff can monitor reliably.",
+      "Alcohol withdrawal alternatives/cautions: diazepam is an alternative benzodiazepine and lorazepam/oxazepam may be preferred in significant liver disease or older/frail patients (specialist/local-protocol dosing); carbamazepine is a NICE-listed alternative in selected patients. Treat withdrawal seizures with a fast-acting benzodiazepine and urgent medical review; do not use phenytoin for alcohol-withdrawal seizures.",
+      "Sedative (benzodiazepine/Z-drug) dependence: do not stop abruptly — convert/taper gradually under specialist or structured primary-care supervision, slowing the reduction if withdrawal emerges; there is no safe one-size dose on this card because the starting dose, half-life and duration of use determine the taper.",
+      "Opioid withdrawal/dependence: offer referral for opioid substitution with methadone PO or buprenorphine sublingual, initiated and titrated only by an appropriately qualified prescriber after assessment of tolerance and recent use; stabilisation may be followed by maintenance or a slow reduction (complete withdrawal often up to 4 weeks inpatient/residential or up to 12 weeks in the community). Symptomatic adjuncts and take-home naloxone should follow local addiction protocol."
+    ],
+    "safety": "Benzodiazepines for alcohol withdrawal cause sedation, falls and respiratory depression, especially with alcohol, opioids or liver disease — supervise supply, review daily during detox and reduce dose in older/frail or hepatic impairment. Methadone accumulates and prolongs QT; buprenorphine can precipitate withdrawal if started too soon after a full agonist. Missed substitution doses (especially 3 or more days) reduce tolerance and restarting the previous dose can overdose — seek specialist advice. Warn that tolerance falls after detox, raising overdose risk on relapse.",
+    "source": "NICE NG115 Alcohol-use disorders and CG100/CG115 withdrawal recommendations; BNF Substance dependence treatment summary; NICE CG52 Opioid detoxification (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Wernicke (thiamine lack)",
+    "title": "Wernicke encephalopathy — high-dose IV thiamine immediately (adult)",
+    "lines": [
+      "Treat on suspicion (confusion, ataxia, eye signs/nystagmus, memory disturbance, hypothermia/hypotension in a thiamine-deficient patient); do not wait for the full triad or for thiamine levels, and admit for monitoring and cause correction (alcohol use, vomiting, malnutrition, refeeding risk).",
+      "First choice: thiamine 500 mg IV three times daily for 2–3 days, given as a slow IV infusion with resuscitation facilities available, using a high-potency B-vitamin preparation (e.g. Pabrinex IV pairs where available) or generic thiamine to reach the same thiamine dose per local protocol.",
+      "Then, if responding or still at risk: thiamine 250 mg IV or IM once daily for a further 3–5 days (longer while improvement continues, per specialist advice), followed by oral thiamine 100 mg PO three times daily with B-complex/multivitamin and dietetic support while risk persists.",
+      "Alternative lower-dose regimens (e.g. thiamine 200 mg IV three times daily in some European guidance) are for prophylaxis/earlier disease discussions with specialists; oral thiamine alone is not adequate treatment for established/suspected Wernicke encephalopathy.",
+      "Check and correct magnesium, phosphate, potassium and glucose; give thiamine before or with IV glucose/carbohydrate where possible, but do not delay treatment of significant hypoglycaemia."
+    ],
+    "safety": "Parenteral thiamine/B-vitamin preparations carry a rare risk of anaphylactoid reaction — infuse slowly, observe, and have adrenaline/resuscitation available; this risk does not justify withholding treatment. Under-dosing risks irreversible Korsakoff syndrome. Review alcohol withdrawal, refeeding, electrolytes and other causes of encephalopathy in parallel.",
+    "source": "BNF thiamine/Pabrinex and Wernicke encephalopathy recommendations; NICE NG115 alcohol-use disorders; Royal College of Physicians/EFNS Wernicke guidance (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Wax or object in ear",
+    "title": "Ear wax (object in ear excluded) — softening drops (adult)",
+    "lines": [
+      "Scope: wax only. A foreign object in the ear canal is not treated with drops or home instrumentation — refer to ENT/urgent care for removal under vision, especially for batteries, sharp objects, pain, discharge or hearing loss.",
+      "First choice for wax: olive oil ear drops, 2–3 drops into the affected ear 3–4 times daily for 3–5 days initially, lying with that ear uppermost for 5–10 minutes after each dose; wax may then clear spontaneously over days.",
+      "Alternative: sodium bicarbonate 5% ear drops, applied 3–4 times daily for 3–5 days initially, or almond oil drops on the same schedule as olive oil, following the product leaflet.",
+      "If wax persists and removal is still needed, arrange irrigation or microsuction by a trained clinician after softening, provided there are no contraindications; repeat softening courses may be needed before removal.",
+      "Do not use cotton buds, ear candles or other objects to clear wax."
+    ],
+    "safety": "Do not use drops or irrigation if a perforated eardrum is known/suspected, grommets are present, there is ear pain/discharge/infection, previous ear surgery/mastoid cavity, or hearing in only one ear — seek ENT advice. Stop and seek care for severe pain, vertigo, discharge, bleeding or sudden hearing loss. Warm drops to room temperature before use to reduce dizziness.",
+    "source": "NICE CKS Earwax; NICE NG98 Hearing loss in adults (earwax recommendations); BNF removal of earwax (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vulval / vaginal lesion or cancer",
+    "exclude": "No empiric prescription should be attached to a possible vulval/vaginal cancer or unexplained lesion: steroids, antifungals or antibiotics can mask malignancy, lichen sclerosus or infection and delay biopsy. Management is examination, photography/documentation where appropriate, swabs/biopsy as indicated and urgent suspected-cancer/gynaecology referral for unexplained lump, ulceration, bleeding or persistent lesion (NICE NG12); treat only a confirmed specific diagnosis."
+  },
+  {
+    "name": "Voice box cancer",
+    "exclude": "Laryngeal cancer has no primary-care drug treatment on an Rx card: care is urgent ENT/suspected-cancer referral, airway assessment (emergency help for stridor/breathing difficulty), staging, smoking/alcohol support and specialist surgery/radiotherapy/systemic therapy decisions. Prescribing steroids, antibiotics or reflux treatment as a substitute would delay diagnosis; use specific symptom cards only alongside referral."
+  },
+  {
+    "name": "Viral or infective rash",
+    "title": "Viral/infective rash — antivirals only for herpes zoster/varicella indications (adult)",
+    "lines": [
+      "Scope: most viral exanthems need no antiviral or antibiotic. This card covers only when the rash is herpes zoster (shingles) or varicella (chickenpox) meeting treatment criteria; a non-blanching/purpuric rash, mucosal involvement, blistering with skin pain, facial swelling or systemic sepsis features need emergency assessment, not this card.",
+      "Shingles, treat promptly (ideally within 72 hours of rash onset) if aged 50 or over, non-truncal/moderate–severe rash or pain, ophthalmic/Ramsay Hunt features (urgent specialist advice), eczema or immunocompromise: aciclovir 800 mg PO five times daily for 7 days.",
+      "Chickenpox in adults: consider aciclovir 800 mg PO five times daily for 7 days if presenting within 24 hours of rash onset, particularly with severe disease or increased complication risk (e.g. smoking, steroids, dense/oral rash, secondary household case); immunocompromised, pregnant or severely unwell patients need urgent specialist advice and may need IV therapy.",
+      "Alternative for shingles where adherence to five-times-daily dosing is a problem: valaciclovir 1,000 mg PO every 8 hours for 7 days, renal-dose adjusted.",
+      "Supportive care: simple analgesia/antipyretic and anti-itch measures per BNF/local advice, keep lesions clean and covered, avoid scratching, and give isolation/contagion advice for varicella/zoster; antibiotics only for proven/suspected secondary bacterial infection under its specific card."
+    ],
+    "safety": "Adjust aciclovir/valaciclovir dose in renal impairment and maintain hydration; both can cause nausea, headache and, rarely, neurotoxicity/crystal nephropathy, especially in older or dehydrated patients. Do not use NSAIDs casually in varicella (associated with severe skin/soft-tissue complications) — seek current BNF/NICE CKS advice. Eye involvement, ear lesions with facial weakness, disseminated rash, pregnancy, neonatal exposure or immunocompromise require same-day specialist input.",
+    "source": "NICE CKS Chickenpox and Shingles; BNF aciclovir and valaciclovir monographs (summarised)",
+    "audience": [
+      "adult"
+    ]
+  }
+]

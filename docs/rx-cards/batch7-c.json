@@ -1,0 +1,207 @@
+[
+ {
+  "name": "Fracture or dislocation (elbow / wrist / hand)",
+  "title": "Elbow/wrist/hand fracture or dislocation — analgesia only (adult)",
+  "lines": [
+   "Scope: this card covers pain relief for a closed elbow, wrist or hand fracture/dislocation only; reduction, splinting/casting and orthopaedic referral are the definitive treatment, and open injury, neurovascular compromise or compartment syndrome needs urgent specialist care.",
+   "First line: paracetamol 1 g PO four times daily (maximum 4 g in 24 hours; reduce dose if body weight <50 kg or hepatic risk), regularly while pain persists.",
+   "Add if no contraindication: ibuprofen 400 mg PO three times daily with food, for the shortest duration needed; alternative NSAID per local formulary.",
+   "Severe pain or before reduction: morphine 5–10 mg PO every 4 hours as required (lower dose in older/frail patients or renal impairment), or titrated IV morphine in a monitored setting; add an antiemetic and laxative if opioids continue beyond a few doses."
+  ],
+  "safety": "Check allergy, renal function, GI bleeding risk, anticoagulant use and asthma before an NSAID; opioids cause sedation, nausea and constipation — review need daily and stop as pain settles. Reassess pain out of proportion for compartment syndrome rather than escalating analgesia alone.",
+  "source": "BNF paracetamol, ibuprofen and morphine monographs; NICE NG38 Fractures (non-complex) (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Delirium or metabolic encephalopathy",
+  "title": "Delirium / metabolic encephalopathy — treat the cause (adult)",
+  "lines": [
+   "Scope: delirium and metabolic encephalopathy share one rule — find and treat the underlying cause (infection, electrolytes, glucose, uraemia, liver failure, hypoxia, medicines); sedation does not treat delirium and is not first line.",
+   "Only if the person is distressed or a risk to themselves/others and de-escalation has failed: haloperidol 0.5 mg PO as a single starting dose in older/frail adults, reassess before any repeat, and use for the shortest time possible (usually 1 week or less).",
+   "Hepatic encephalopathy specifically: lactulose PO titrated to 2–3 soft stools daily (acute episode: 25–45 mL every 1–2 hours until at least two soft stools, then maintenance titrated to stool output); correct precipitants such as constipation, GI bleeding, infection and sedatives.",
+   "Recurrent hepatic encephalopathy despite lactulose: add rifaximin 550 mg PO twice daily for secondary prevention, on specialist advice."
+  ],
+  "safety": "Avoid haloperidol in Parkinson disease/dementia with Lewy bodies and prolonged QT; check ECG and electrolytes, and watch for extrapyramidal effects and oversedation. Benzodiazepines usually worsen ordinary delirium — reserve for alcohol/benzodiazepine withdrawal. Excess lactulose causes diarrhoea, dehydration and electrolyte disturbance.",
+  "source": "NICE CG103 Delirium; EASL/AASLD hepatic encephalopathy guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Delirium from medicine or alcohol",
+  "title": "Delirium from medicine or alcohol withdrawal (adult)",
+  "lines": [
+   "Scope: distinguish the two causes — medicine-induced delirium needs the culprit drug stopped/reviewed (anticholinergics, opioids, sedatives), whereas alcohol-withdrawal delirium (delirium tremens) needs benzodiazepine treatment; do not sedate one as if it were the other.",
+   "Alcohol withdrawal, reducing regimen example: chlordiazepoxide 20–30 mg PO four times daily on days 1–2, then reducing over about 5–7 days (e.g. 15 mg four times daily days 3–4, 10 mg four times daily day 5, then taper off), titrated to withdrawal severity and local protocol; symptom-triggered regimens are an alternative in monitored settings.",
+   "Delirium tremens: oral lorazepam first line; if symptoms persist or oral treatment is refused, parenteral lorazepam or haloperidol, with senior/critical-care involvement.",
+   "Wernicke prevention/treatment: give thiamine before IV glucose. At risk or malnourished: parenteral B vitamins (Pabrinex, one pair of ampoules IV once daily for 3–5 days); suspected Wernicke encephalopathy: two pairs IV three times daily for 3 days then one pair daily for 3–5 days by response, per local protocol. Lower-risk patients: thiamine 100 mg PO three times daily."
+  ],
+  "safety": "Benzodiazepines cause oversedation and respiratory depression, especially with liver failure, older age or other sedatives — prefer lorazepam (no active metabolites) in significant hepatic impairment and monitor closely. Haloperidol is an adjunct only, never a substitute for benzodiazepine cover in withdrawal, and carries QT/extrapyramidal risks.",
+  "source": "NICE CG100 Alcohol-use disorders: physical complications; BNF chlordiazepoxide and thiamine/Pabrinex guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Colon or rectal cancer",
+  "title": "Colon or rectal cancer — specialist systemic therapy (adult)",
+  "lines": [
+   "Scope: surgery and oncology-led systemic therapy are definitive; the regimen below is the common adjuvant option for stage III colon cancer, not a general prescription for every colon or rectal cancer. Rectal cancer may instead need preoperative chemoradiotherapy — oncology decision.",
+   "Stage III colon cancer, adjuvant CAPOX: oxaliplatin 130 mg/m2 IV on day 1 plus capecitabine 1,000 mg/m2 PO twice daily on days 1–14 of each 21-day cycle, for 3 months (4 cycles), if suitable.",
+   "Alternatives on oncology advice: FOLFOX (oxaliplatin 85 mg/m2 IV day 1 with fluorouracil/folinic acid) for 3–6 months, or single-agent fluoropyrimidine such as capecitabine for 6 months if oxaliplatin is unsuitable.",
+   "Metastatic disease: fluoropyrimidine-based combinations with targeted/immunotherapy selected by molecular profile and oncology — no single regimen fits all patients."
+  ],
+  "safety": "Cytotoxic therapy is specialist-only: check DPD deficiency risk, renal function, blood counts and neuropathy before fluoropyrimidine/oxaliplatin. Capecitabine interacts with warfarin and phenytoin; oxaliplatin causes cumulative sensory neuropathy — report prolonged tingling early so doses can be adjusted.",
+  "source": "NICE NG151 Colorectal cancer; NICE TA100 capecitabine/oxaliplatin adjuvant colon cancer (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Coercive control",
+  "exclude": "No drug treatment exists for coercive control; management is safeguarding, safety planning, documentation and referral to specialist domestic-abuse services. An Rx card would be misleading and could imply a pharmacological fix for abuse."
+ },
+ {
+  "name": "Coagulopathy / liver failure",
+  "title": "Coagulopathy in liver failure — targeted correction only (adult)",
+  "lines": [
+   "Scope: an abnormal INR in liver failure reflects rebalanced haemostasis and does not by itself predict bleeding; do not transfuse or give vitamin K simply to normalise the number without bleeding or a high-risk procedure.",
+   "If vitamin K deficiency is suspected (cholestasis, malnutrition, malabsorption, prolonged antibiotics): phytomenadione (vitamin K) 5–10 mg slow IV as a single dose, then reassess PT/INR after 24 hours; improvement supports deficiency, no response suggests hepatic synthetic failure.",
+   "Clinically significant bleeding: urgent senior, haematology/hepatology and transfusion involvement; prothrombin complex concentrate or fresh frozen plasma and other blood components guided by viscoelastic testing (TEG/ROTEM) and local major-haemorrhage protocol, alongside treating the bleeding source.",
+   "Review and usually withhold anticoagulants/antiplatelets during significant bleeding, and correct fibrinogen, platelets and calcium as advised by transfusion specialists."
+  ],
+  "safety": "IV phytomenadione must be given slowly — rapid injection can cause hypotension and anaphylactoid reactions. Plasma and PCC carry volume-overload, allergic and thrombotic risks; PCC use in liver failure is specialist/off-label in many settings.",
+  "source": "BNF phytomenadione monograph; hepatology guidance on coagulopathy in liver disease (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Closed long-bone or limb fracture",
+  "title": "Closed long-bone/limb fracture — analgesia and support (adult)",
+  "lines": [
+   "Scope: this card covers analgesia for a closed long-bone or limb fracture; immobilisation, alignment, neurovascular checks and orthopaedic care are definitive, and compartment syndrome, open injury or vascular injury is a surgical emergency.",
+   "First line: paracetamol 1 g PO four times daily (maximum 4 g in 24 hours; reduce if <50 kg or hepatic risk).",
+   "Add if no contraindication: ibuprofen 400 mg PO three times daily with food for the shortest duration needed.",
+   "Severe pain: morphine 5–10 mg PO every 4 hours as required (lower in older/frail or renal impairment), or titrated IV morphine with monitoring in hospital; consider regional nerve block by a trained clinician as an opioid-sparing alternative. Add antiemetic/laxative if opioids continue.",
+   "Assess venous thromboembolism risk and prescribe prophylaxis per local protocol for immobile inpatients; encourage early mobilisation and physiotherapy as the fracture allows."
+  ],
+  "safety": "NSAIDs: check renal function, GI bleeding risk, anticoagulants, heart failure and asthma. Opioids: sedation, respiratory depression, nausea and constipation — review daily. Escalating pain, pain on passive stretch, tense compartments or paraesthesia means urgent surgical review, not more analgesia.",
+  "source": "BNF paracetamol, ibuprofen and morphine monographs; NICE NG38 Fractures (non-complex) and NG89 VTE prophylaxis principles (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Chronic organ failure (heart, kidney, liver, lung)",
+  "exclude": "This is an umbrella label spanning four different organ failures with incompatible drug regimens (e.g. heart-failure pillars, dialysis/CKD prescribing, liver-failure measures, COPD/oxygen therapy). A single card would either be dangerously generic or duplicate the organ-specific cards; prescribing must follow the specific organ diagnosis."
+ },
+ {
+  "name": "Chronic infection (TB, endocarditis, HIV)",
+  "title": "Chronic infection — TB, endocarditis or HIV (adult)",
+  "lines": [
+   "Scope: three different infections share this label; use only the section matching the confirmed diagnosis, all under specialist/microbiology or HIV/TB team care.",
+   "Tuberculosis, drug-susceptible: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid and rifampicin (2HRZE/4HR), all PO daily in weight-based fixed-dose combinations per TB team; add pyridoxine with isoniazid for patients at neuropathy risk.",
+   "Infective endocarditis, native valve, indolent presentation: amoxicillin 2 g IV every 4 hours, with low-dose (synergistic) gentamicin IV only on microbiology advice; total duration typically 4–6 weeks depending on organism and valve type. Penicillin allergy, MRSA risk, severe sepsis or prosthetic valve: vancomycin-based regimen (plus rifampicin for prosthetic valve) — microbiology-led.",
+   "HIV: antiretroviral therapy is lifelong and specialist-initiated, commonly dolutegravir 50 mg PO once daily with a tenofovir/emtricitabine backbone; if rifampicin is co-prescribed for TB, dolutegravir is increased to 50 mg PO twice daily during rifampicin treatment."
+  ],
+  "safety": "Take blood cultures before endocarditis antibiotics whenever this does not dangerously delay treatment in sepsis. Gentamicin/vancomycin need level and renal monitoring; TB drugs cause hepatotoxicity and rifampicin has major interactions (including with antiretrovirals and anticoagulants); check baseline LFTs, vision (ethambutol), HIV resistance and renal/bone health before ART.",
+  "source": "WHO consolidated TB guidelines; BNF cardiovascular infections/endocarditis summary; WHO HIV antiretroviral guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Cholangiocarcinoma (hilar/distal)",
+  "title": "Cholangiocarcinoma — specialist systemic therapy (adult)",
+  "lines": [
+   "Scope: hilar and distal cholangiocarcinoma are managed by a hepatobiliary MDT; resectability, biliary drainage for obstruction/cholangitis and oncology therapy decide treatment — the regimen below is for locally advanced unresectable or metastatic biliary tract cancer.",
+   "First line, oncology-led: gemcitabine 1,000 mg/m2 IV plus cisplatin 25 mg/m2 IV on days 1 and 8 of each 21-day cycle, for up to 8 cycles (24 weeks) if tolerated and without progression.",
+   "Durvalumab may be added to gemcitabine/cisplatin within its licence for locally advanced unresectable or metastatic biliary tract cancer, dosed per its summary of product characteristics by oncology.",
+   "Alternatives and later lines (including targeted therapy for actionable alterations such as IDH1/FGFR2) are molecular-profile and oncology decisions; treat cholangitis promptly with biliary drainage and antibiotics per local policy."
+  ],
+  "safety": "Cisplatin is nephrotoxic, ototoxic and highly emetogenic — needs hydration, antiemetics, and renal/hearing checks before each cycle; gemcitabine causes myelosuppression. Immunotherapy can cause immune-related adverse effects affecting lung, liver, bowel and endocrine glands.",
+  "source": "NICE TA944 durvalumab with gemcitabine/cisplatin for biliary tract cancer; ASCO advanced biliary tract cancer guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Cardiometabolic consequence pattern (resistant HTN, AF, stroke risk)",
+  "title": "Resistant hypertension with AF/stroke risk (adult)",
+  "lines": [
+   "Scope: this pattern card covers the drug steps for resistant hypertension and AF stroke prevention together; confirm true resistance first (adherence, ambulatory/home BP, postural drop, secondary causes) and manage diabetes/lipids on their own cards.",
+   "Resistant hypertension (uncontrolled on ACE inhibitor/ARB + calcium-channel blocker + thiazide-like diuretic): add spironolactone 25 mg PO once daily if potassium is 4.5 mmol/L or lower; if potassium is above 4.5 mmol/L, consider an alpha-blocker or beta-blocker instead, per specialist/NICE step-4 guidance.",
+   "AF stroke prevention, if anticoagulation is indicated by stroke/bleeding risk assessment: apixaban 5 mg PO twice daily; reduce to 2.5 mg PO twice daily only if at least two of: age 80 years or over, weight 60 kg or less, creatinine 133 micromol/L or over. Alternatives: another DOAC or warfarin if a DOAC is unsuitable (e.g. mechanical valve, moderate-severe mitral stenosis, severe renal impairment).",
+   "AF rate control if needed: bisoprolol 2.5 mg PO once daily, titrated as tolerated towards 10 mg PO once daily; alternative rate-limiting calcium-channel blocker if no heart failure with reduced ejection fraction."
+  ],
+  "safety": "Check potassium and renal function before and soon after starting spironolactone, especially with an ACE inhibitor/ARB — hyperkalaemia risk. Anticoagulation needs bleeding-risk review, renal dosing checks and interaction review; do not combine rate-limiting drugs carelessly (bradycardia/hypotension).",
+  "source": "NICE NG136 Hypertension in adults (step 4); NICE NG196 Atrial fibrillation; BNF apixaban monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Brain tumour or abscess",
+  "title": "Brain tumour or abscess — steroids vs antibiotics (adult)",
+  "lines": [
+   "Scope: tumour and abscess need opposite emphases — steroids for symptomatic tumour oedema, urgent antibiotics plus neurosurgery/microbiology for abscess. Do not give prolonged steroids for abscess except on specialist advice for life-threatening mass effect.",
+   "Symptomatic peritumoural oedema: dexamethasone 4–8 mg PO/IV per day in one or two doses for most patients; severe mass effect/midline shift or impaired consciousness may need up to 16 mg per day (e.g. 4 mg four times daily) initially, then taper to the lowest effective dose as fast as clinically feasible.",
+   "Brain abscess, empirical (after blood cultures, without delaying for imaging if critically ill): ceftriaxone 2 g IV every 12 hours plus metronidazole 500 mg IV every 8 hours, typically for 4–6 weeks total, adjusted by microbiology and culture/aspirate results.",
+   "Add anti-staphylococcal cover (e.g. flucloxacillin, or vancomycin if MRSA risk/penicillin allergy) when haematogenous spread, penetrating trauma or post-neurosurgical infection is suspected — microbiology-led; oral step-down only on specialist advice."
+  ],
+  "safety": "Steroids cause hyperglycaemia, hypertension, insomnia/psychosis, infection and myopathy — use the lowest dose for the shortest time, consider gastroprotection and glucose monitoring, and avoid steroids before biopsy if primary CNS lymphoma is suspected unless life-threatening. Ceftriaxone/metronidazole: check allergy, LFTs and interactions (metronidazole with alcohol/warfarin).",
+  "source": "NICE NG99 Brain tumours (primary) and brain metastases; NHS antimicrobial guidance for brain abscess; neuro-oncology dexamethasone guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Bladder carcinoma",
+  "title": "Bladder carcinoma — intravesical and specialist therapy (adult)",
+  "lines": [
+   "Scope: treatment depends entirely on stage — non-muscle-invasive disease is managed with TURBT plus intravesical therapy, muscle-invasive/metastatic disease with cystectomy, radiotherapy and/or systemic therapy by urology/oncology MDT.",
+   "At first TURBT for suspected bladder cancer: single-dose intravesical mitomycin C instillation at the time of resection, dosed and retained per local urology protocol.",
+   "Intermediate-risk non-muscle-invasive disease: a course of intravesical mitomycin C instillations (commonly six weekly doses) per urology protocol.",
+   "High-risk non-muscle-invasive disease: offer intravesical BCG induction and maintenance, or radical cystectomy, as an informed choice; BCG schedule and dose per urology protocol and product licence.",
+   "Muscle-invasive or metastatic disease: platinum-based systemic therapy (e.g. gemcitabine with cisplatin) and/or immunotherapy selected and dosed by oncology according to renal function, fitness and licence."
+  ],
+  "safety": "Intravesical therapy causes chemical/infective cystitis; BCG can rarely cause systemic BCG infection — do not instil after traumatic catheterisation or with active urinary infection/haematuria, and seek urgent advice for persistent fever. Cisplatin needs renal, hearing and neuropathy monitoring.",
+  "source": "NICE NG2 Bladder cancer: diagnosis and management (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Arrhythmia / heart block",
+  "title": "Arrhythmia / heart block — bradycardia first response (adult)",
+  "lines": [
+   "Scope: this card covers unstable bradycardia/heart block, where drugs are a bridge to pacing and expert help; unstable tachyarrhythmia needs urgent cardiology/resuscitation care and usually synchronised cardioversion rather than AV-nodal blockers — and AV-nodal blockers must not be given in heart block.",
+   "Symptomatic bradycardia with adverse features (shock, syncope, myocardial ischaemia, heart failure): atropine 500 micrograms IV, repeated as needed to a maximum total of 3 mg, while arranging expert help and pacing.",
+   "If atropine is ineffective or asystole risk is high (Mobitz II block, complete heart block with broad QRS, ventricular pause over 3 seconds): adrenaline infusion 2–10 micrograms/minute IV titrated to response, or isoprenaline 5 micrograms/minute IV, and/or transcutaneous pacing, as interim measures before transvenous pacing.",
+   "Treat reversible causes in parallel: stop culprit drugs (beta-blockers, rate-limiting calcium-channel blockers, digoxin), correct potassium and other electrolytes, and treat ischaemia/hypoxia."
+  ],
+  "safety": "Atropine is unlikely to work in infranodal (Mobitz II/complete) block and must not delay pacing; doses below 500 micrograms can paradoxically slow the heart. Adrenaline/isoprenaline infusions need continuous ECG/BP monitoring and can provoke ischaemia and ventricular arrhythmias.",
+  "source": "Resuscitation Council UK adult bradycardia algorithm; BNF atropine monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Aortoduodenal fistula",
+  "title": "Aortoduodenal fistula — haemorrhage emergency (adult)",
+  "lines": [
+   "Scope: any GI bleed with a prior aortic graft or known aortic aneurysm is an aortoduodenal (aortoenteric) fistula until proven otherwise; drugs support resuscitation only — immediate vascular surgery, major-haemorrhage protocol and theatre/hybrid-suite control are definitive.",
+   "Activate major-haemorrhage protocol: balanced blood-component transfusion (red cells, plasma, platelets per local policy), keep the patient warm, correct calcium, minimise crystalloid, and accept permissive hypotension until surgical control unless brain injury dictates otherwise.",
+   "Tranexamic acid 1 g IV over 10 minutes while haemorrhage is ongoing, per local major-haemorrhage policy, and reverse anticoagulation on haematology advice.",
+   "After blood cultures, start broad-spectrum IV antibiotics covering Gram-positive, Gram-negative enteric and anaerobic organisms (e.g. piperacillin-tazobactam plus vancomycin, dosed per BNF/local policy and renal function), because graft infection/contamination is usually present; antifungal cover on microbiology advice."
+  ],
+  "safety": "Endovascular stent-grafting can stop exsanguination but often leaves infected material behind — it is usually a bridge, not definitive source control, and needs a clear plan for definitive surgery and prolonged antibiotics. Do not delay vascular control for prolonged imaging in the unstable patient.",
+  "source": "ESVS abdominal aorto-iliac aneurysm / vascular graft infection guidance; BNF major-haemorrhage and antibacterial summaries (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

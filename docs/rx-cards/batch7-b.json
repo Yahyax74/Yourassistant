@@ -1,0 +1,206 @@
+[
+ {
+  "name": "Acute eosinophilic pneumonia",
+  "title": "Acute eosinophilic pneumonia — corticosteroid (adult)",
+  "lines": [
+   "Scope: specialist-confirmed or strongly suspected acute eosinophilic pneumonia; remove the trigger (e.g. recent smoking/vaping change or culprit drug) and exclude infection and parasitic causes in parallel — do not delay steroids in respiratory failure while awaiting bronchoalveolar lavage if respiratory advice supports empiric treatment.",
+   "Severe hypoxaemia / respiratory failure: methylprednisolone 60–125 mg IV every 6 hours for 1–3 days, until clearly improving and stable.",
+   "Then switch to prednisolone 40–60 mg orally once daily and taper over a total course of about 2–4 weeks, guided by symptoms, oxygenation and imaging; longer tapers are occasionally used by specialists.",
+   "Less severe disease without respiratory failure: prednisolone 40–60 mg orally once daily, tapered over 2–4 weeks.",
+   "Alternative: equivalent glucocorticoid dosing if methylprednisolone/prednisolone is unavailable, converted by pharmacy/specialist; antibiotics only if bacterial infection cannot yet be excluded, then stop promptly if cultures and course do not support it."
+  ],
+  "safety": "Steroids can mask/worsen infection: consider Strongyloides and tuberculosis risk before prolonged immunosuppression, monitor glucose, blood pressure, mood/sleep and fluid retention, and give gastroprotection/bone protection only according to individual risk and course length. Failure to improve within 24–48 hours should prompt urgent diagnostic review.",
+  "source": "De Giacomi et al., Acute Eosinophilic Pneumonia: Causes, Diagnosis, and Management, Am J Respir Crit Care Med 2018; specialist respiratory practice (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Acute colonic pseudo-obstruction (Ogilvie syndrome)",
+  "title": "Acute colonic pseudo-obstruction — neostigmine after conservative care (adult)",
+  "lines": [
+   "Scope: imaging-confirmed colonic dilatation without mechanical obstruction, perforation or ischaemia. First: nil by mouth, nasogastric decompression if vomiting/distended, IV fluids, correct potassium/magnesium/calcium, stop or minimise opioids and anticholinergics, mobilise/reposition, and consider a rectal tube for 24–48 hours if stable.",
+   "If conservative care fails or caecal dilatation/perforation risk is high: neostigmine 2 mg IV over 3–5 minutes in a monitored bed with continuous ECG and blood-pressure monitoring; this is off-label for this indication.",
+   "A single repeat 2 mg IV dose may be given if there is no response and no contraindication, under specialist direction (in the landmark trial the repeat was after 3 hours).",
+   "Have atropine immediately available, e.g. atropine 1 mg IV as required for symptomatic bradycardia, and observe closely for at least 30 minutes after dosing.",
+   "Alternatives if neostigmine is contraindicated or ineffective: colonoscopic decompression (with decompression tube) by endoscopy; surgery if ischaemia, perforation, peritonitis or failed decompression."
+  ],
+  "safety": "Do not give neostigmine if mechanical obstruction, perforation, ischaemia/peritonitis, bradycardia, hypotension, active bronchospasm or recent myocardial infarction is present; use great caution with beta-blockers and renal impairment. Expected cholinergic effects include cramping, salivation, vomiting, bronchospasm and bradycardia. Worsening pain, tenderness, fever or lactate needs urgent surgical review and repeat imaging.",
+  "source": "ASGE guideline on acute colonic pseudo-obstruction; Ponec et al., NEJM 1999 neostigmine trial (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Zollinger-Ellison syndrome",
+  "title": "Zollinger-Ellison syndrome — acid suppression (adult)",
+  "lines": [
+   "First choice: omeprazole 60 mg orally once daily initially, then adjust individually to control symptoms and acid output; most patients are maintained on 20–120 mg daily in total.",
+   "If the total daily omeprazole dose exceeds 80 mg, split it into two divided doses. Continue long term at the lowest effective dose; after control is established, many patients can be reduced towards 20 mg once or twice daily under specialist supervision.",
+   "If unable to take oral therapy: omeprazole 60 mg IV once daily initially, adjusted individually; split into two divided doses if more than 60 mg/day is needed.",
+   "Alternative PPI: lansoprazole 60–120 mg orally daily in two divided doses, adjusted to response, if omeprazole is unsuitable.",
+   "Acid suppression does not treat the gastrinoma: refer to gastroenterology/endocrinology and a neuroendocrine tumour service for localisation, MEN1 assessment, surgery/oncology decisions and monitoring."
+  ],
+  "safety": "Long-term high-dose PPI: monitor magnesium and vitamin B12, consider bone health, and check interactions (e.g. reduced clopidogrel activation, altered absorption of pH-dependent drugs). Do not stop abruptly after prolonged high-dose therapy without a plan, as rebound acid hypersecretion can precipitate ulcer complications. Alarm features, bleeding or perforation need emergency care.",
+  "source": "BNF omeprazole monograph and UK product literature for Zollinger-Ellison dosing; NHS PPI guidance for lansoprazole range (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Withdrawal delirium (delirium tremens)",
+  "title": "Withdrawal delirium (delirium tremens) — benzodiazepine titration (adult)",
+  "lines": [
+   "Treat as a medical emergency in a monitored/high-dependency setting: check glucose, temperature, fluids and electrolytes (including magnesium and phosphate), look for infection, head injury, seizures and Wernicke encephalopathy, and review the existing withdrawal regimen.",
+   "First line (NICE): lorazepam orally — e.g. 1–2 mg orally initially, reassess frequently and repeat 1–2 mg at hourly intervals as needed, titrated to a calm but rousable state with settling pulse, blood pressure and tremor; cumulative dosing and escalation follow local protocol and senior review.",
+   "If oral medication is declined/not possible or symptoms persist: lorazepam 1–2 mg IV or IM, repeated and titrated under close monitoring; severe or benzodiazepine-resistant cases need critical-care advice.",
+   "Haloperidol is only an adjunct if severe agitation/hallucinations persist despite adequate benzodiazepine (NICE option if symptoms persist or oral treatment is declined) — e.g. 0.5–1 mg orally or IM, repeated cautiously per local protocol; never use it as sole treatment for withdrawal.",
+   "Give high-dose parenteral thiamine as on the Wernicke encephalopathy card, correct electrolytes and dehydration, and continue a planned reducing withdrawal regimen once delirium settles rather than stopping sedation abruptly."
+  ],
+  "safety": "Benzodiazepines can cause oversedation, respiratory depression and aspiration, especially with liver disease, COPD, sleep apnoea or other sedatives — lorazepam is generally preferred in significant liver impairment. Haloperidol can prolong QT, cause extrapyramidal effects and lower seizure threshold; check ECG/electrolytes where feasible. Phenytoin is not recommended for alcohol-withdrawal seizures.",
+  "source": "NICE CG100 Alcohol-use disorders: physical complications, delirium tremens recommendations; BNF lorazepam/haloperidol dosing principles (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Wilson disease",
+  "title": "Wilson disease — lifelong copper control, specialist-led (adult)",
+  "lines": [
+   "Scope: confirmed Wilson disease under hepatology/neurology care. Treatment is lifelong and must not be stopped abruptly, including in pregnancy, without specialist advice; acute liver failure or decompensated cirrhosis needs urgent transplant-centre referral.",
+   "Chelation for symptomatic disease, option 1: trientine 750–1,500 mg orally daily in 2–3 divided doses on an empty stomach (at least 1 hour before or 2 hours after food), adjusted by the specialist to clinical response and urinary copper.",
+   "Chelation option 2: penicillamine, started low (e.g. 250–500 mg orally daily) and increased gradually as tolerated towards 750–1,500 mg daily in divided doses on an empty stomach, with pyridoxine 25–50 mg orally once daily.",
+   "Maintenance after successful de-coppering, or presymptomatic disease in selected patients: elemental zinc 50 mg orally three times daily (150 mg/day), separated from food and from chelators; zinc alone is not a substitute for chelation in significant hepatic disease.",
+   "Monitor liver function, full blood count, renal function/urine protein and 24-hour urinary copper/zinc at specialist intervals, and screen first-degree relatives."
+  ],
+  "safety": "Trientine formulations/salts are not interchangeable milligram-for-milligram — confirm the exact preparation and dose with pharmacy/specialist. Penicillamine can cause rash, fever, proteinuria/nephrotic syndrome, marrow suppression and autoimmune reactions; trientine can cause sideroblastic anaemia; zinc commonly causes gastrointestinal upset and can cause copper deficiency if overtreated. Neurological symptoms may worsen transiently after starting chelation — report deterioration promptly rather than stopping treatment.",
+  "source": "EASL-ERN Wilson disease guideline 2025 and AASLD Wilson disease practice guidance 2022 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Wernicke encephalopathy",
+  "title": "Wernicke encephalopathy — high-dose parenteral thiamine (adult)",
+  "lines": [
+   "Treat on suspicion — do not wait for the full triad or for thiamine levels, and do not use oral thiamine for acute treatment.",
+   "Thiamine 500 mg IV three times daily for 2–3 days, given by slow IV infusion with resuscitation facilities available.",
+   "Then thiamine 250 mg IV or IM once daily for a further 3–5 days, or until clinical improvement plateaus, followed by oral thiamine maintenance and nutritional support as directed by the specialist/local protocol.",
+   "Alternative where available: an equivalent high-potency parenteral B-complex preparation (e.g. Pabrinex) dosed to provide the same 500 mg thiamine three times daily — check local availability and exact thiamine content per pair of ampoules.",
+   "Correct magnesium (and potassium/phosphate) — hypomagnesaemia can make thiamine ineffective — and treat the underlying cause, alcohol withdrawal and malnutrition."
+  ],
+  "safety": "Give thiamine before or together with IV glucose/carbohydrate where possible, but do not delay treatment of severe hypoglycaemia — give thiamine concurrently. Parenteral thiamine rarely causes anaphylactoid reactions, so infuse slowly and observe. Under-dosing (e.g. 100 mg/day) risks irreversible Korsakoff syndrome.",
+  "source": "NICE CG100 (thiamine towards the upper end of the BNF range); Royal College of Physicians/BNF high-dose thiamine regimen (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Viral upper respiratory infection (common cold)",
+  "title": "Viral upper respiratory infection (common cold) — symptom relief only (adult)",
+  "lines": [
+   "No curative treatment and no antibiotic: reassure that symptoms usually peak at 2–3 days and resolve in about 7 days, although cough may linger; rest and fluids as tolerated.",
+   "Paracetamol 500 mg–1 g orally every 4–6 hours as required for fever, headache or muscle pain, maximum 4 g in 24 hours (reduce dose if low body weight or hepatic risk).",
+   "Alternative/additional analgesic if safe: ibuprofen 200–400 mg orally every 6–8 hours with food for the shortest period needed, e.g. 400 mg three times daily maximum for self-care.",
+   "For troublesome nasal blockage: oxymetazoline 0.05% nasal spray, 1–2 sprays in each nostril two to four times daily as required, for the shortest period and no longer than the product label allows (maximum 7 days); saline spray/irrigation is a non-drug alternative.",
+   "Antihistamines and cough medicines are not routinely recommended; combination cold remedies have limited benefit and duplicate-ingredient risks."
+  ],
+  "safety": "Check combination products for duplicate paracetamol. Avoid NSAIDs or seek advice with ulcer/GI bleeding, kidney impairment, heart failure, anticoagulants, NSAID allergy or pregnancy. Prolonged topical decongestant use causes rebound congestion; oral decongestants can raise blood pressure and cause insomnia/palpitations. Seek review for breathlessness, chest pain, dehydration, fever persisting beyond a few days, or symptoms worsening after initial improvement.",
+  "source": "NICE CKS Common cold; BNF paracetamol/ibuprofen/oxymetazoline dosing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Viral hepatitis (A/B/C/E)",
+  "exclude": "Composite label spanning four different infections with incompatible prescribing: hepatitis A and most acute hepatitis E need supportive care only, chronic hepatitis B may need long-term tenofovir/entecavir, and hepatitis C is cured with specialist-chosen direct-acting antiviral combinations whose regimen and duration depend on genotype, cirrhosis, interactions and pregnancy status (WHO hepatitis guidance). A single dose card under this name risks giving antivirals where none are indicated or the wrong regimen where they are; it needs virus-specific cards (acute viral hepatitis supportive care is covered separately), with urgent hepatology referral for jaundice with coagulopathy/encephalopathy, pregnancy with hepatitis E, or immunocompromise."
+ },
+ {
+  "name": "Viral haemorrhagic fever (Ebola, Lassa, CCHF)",
+  "exclude": "Composite high-consequence infection label, not a single prescription: Ebola needs strict isolation, supportive critical care and specialist monoclonal-antibody treatment where available, whereas ribavirin is used only for Lassa fever and Crimean-Congo haemorrhagic fever and is teratogenic and haemolytic. Safe management depends on immediate isolation, infection-control and public-health/reference-laboratory notification before drug choice (WHO/MSF viral haemorrhagic fever guidance); a generic Rx card could delay isolation or lead to ribavirin being given for Ebola. Exclude pending virus-specific, specialist-led cards."
+ },
+ {
+  "name": "de Quervain tendinopathy",
+  "title": "de Quervain tendinopathy — NSAID and injection options (adult)",
+  "lines": [
+   "First line: activity modification avoiding repetitive thumb/wrist strain, thumb-spica splinting, and ice/heat as preferred, usually reviewed after 4–6 weeks.",
+   "Ibuprofen 400 mg orally three times daily with food for 10–14 days if no contraindication, then as required at the lowest effective dose.",
+   "Alternative if oral NSAID is unsuitable: diclofenac 1% gel, about 2 g applied to the painful wrist area up to four times daily (maximum 8 g/day to one upper limb), or naproxen 250–500 mg orally twice daily with food for a short course if an oral NSAID is preferred and safe.",
+   "If symptoms persist despite conservative care: corticosteroid injection into the first dorsal compartment by a trained clinician, e.g. methylprednisolone acetate 20 mg with lidocaine 1% 1 mL; triamcinolone 10 mg with lidocaine is an alternative preparation.",
+   "A second injection may be considered after at least 4–6 weeks if the first helped but symptoms recur; repeated injections (generally no more than 2–3) and persistent symptoms need hand-surgery referral for possible first-compartment release."
+  ],
+  "safety": "NSAIDs: avoid or seek advice with ulcer/GI bleeding, kidney impairment, heart failure, anticoagulant use, NSAID allergy or pregnancy, and add gastroprotection according to GI risk. Injection must be into the sheath, not the tendon: risks include skin/fat atrophy, depigmentation, infection, tendon weakening/rupture, post-injection flare and transient hyperglycaemia. Septic tenosynovitis (hot, swollen, severe pain, fever) is a different emergency and must not be injected with steroid.",
+  "source": "European HANDGUIDE de Quervain consensus and AAFP/hand-surgery reviews; BNF NSAID and soft-tissue injection dosing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Womb lining overgrowth",
+  "title": "Womb lining overgrowth — endometrial hyperplasia without atypia only (adult)",
+  "lines": [
+   "Scope: this card covers only histologically confirmed endometrial hyperplasia WITHOUT atypia, managed with gynaecology. It does not cover atypical hyperplasia/endometrial intraepithelial neoplasia, where hysterectomy is usually recommended and fertility-sparing treatment is specialist-only.",
+   "First-line medical treatment: levonorgestrel-releasing intrauterine system 52 mg (initially releasing about 20 micrograms/day) inserted into the uterine cavity, for a minimum of 6 months to induce regression.",
+   "If tolerated and fertility is not desired, the system may be retained for up to 5 years to reduce relapse, with endometrial surveillance sampling at least every 6 months until regression and per gynaecology thereafter.",
+   "Alternatives if the intrauterine system is declined or unsuitable: continuous oral progestogen for a minimum of 6 months — medroxyprogesterone 10–20 mg orally once daily, or norethisterone 10–15 mg orally once daily. Cyclical progestogen is not recommended for regression.",
+   "Address reversible drivers with gynaecology: review oestrogen-only HRT, tamoxifen, obesity and chronic anovulation/PCOS; failure to regress, relapse or progression needs hysterectomy discussion."
+  ],
+  "safety": "Exclude pregnancy and endometrial cancer before treatment; irregular bleeding is common initially but persistent/postmenopausal bleeding needs reassessment and sampling. Intrauterine system risks include expulsion, perforation at insertion, pelvic infection and hormonal effects; oral progestogens can cause mood change, bloating, breast tenderness and, depending on agent/dose, venous thromboembolism risk — check individual contraindications, especially breast cancer history.",
+  "source": "RCOG/BSGE Green-top Guideline No. 67, Management of Endometrial Hyperplasia (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vocal cord nerve palsy",
+  "exclude": "No drug treatment is proven to restore vocal cord movement: oral corticosteroids have not shown superiority over placebo for recurrent laryngeal nerve palsy after thyroid/parathyroid surgery or for idiopathic unilateral palsy in trial/observational evidence, and antivirals have no established indication. Management is urgent ENT/speech-and-language assessment, exclusion of malignancy and other causes along the vagus/recurrent laryngeal nerve course, voice therapy, aspiration precautions, and injection medialisation or surgery in selected persistent cases. A steroid/antiviral dose card would imply unproven benefit and could delay cause-finding; stridor or bilateral palsy is an airway emergency."
+ },
+ {
+  "name": "Brainstem or cerebellar stroke",
+  "title": "Brainstem or cerebellar stroke — safety scope: ischaemic posterior-circulation stroke (adult)",
+  "lines": [
+   "Scope: this card applies only to acute ISCHAEMIC brainstem/cerebellar (posterior-circulation) stroke after urgent imaging has excluded haemorrhage. Do not give aspirin, thrombolysis or anticoagulation for undifferentiated 'stroke' or for posterior-fossa haemorrhage.",
+   "Activate the stroke pathway immediately: brain imaging plus CT/MR angiography of the vertebrobasilar circulation, swallow screen before oral intake/medication, glucose and physiology correction, and specialist assessment for IV thrombolysis within the licensed window (up to 4.5 hours) and for thrombectomy in basilar/proximal posterior occlusion, which may be considered up to 24 hours in selected patients.",
+   "If haemorrhage is excluded and thrombolysis is not given: aspirin 300 mg orally (or by NG tube/rectally if swallowing is unsafe) as soon as possible and within 24 hours, then aspirin 300 mg once daily for 2 weeks in total unless the stroke team directs otherwise. If thrombolysed, delay aspirin for 24 hours and repeat imaging first, per stroke protocol.",
+   "Long-term secondary prevention after the aspirin course is usually clopidogrel 75 mg orally once daily, unless atrial fibrillation or another indication requires anticoagulation — timing and agent are stroke-team decisions; add statin and blood-pressure treatment per secondary-prevention guidance once the acute phase allows.",
+   "Cerebellar infarction can swell and cause hydrocephalus/brainstem compression: reduced consciousness, worsening headache/vomiting or new gaze/pupil signs need urgent repeat imaging and neurosurgical referral for possible decompression/CSF diversion."
+  ],
+  "safety": "Posterior-circulation stroke is easily missed and a low NIHSS does not exclude disabling deficits (gait failure, diplopia, dysphagia, dysarthria). Do not lower blood pressure acutely unless the stroke team directs it (e.g. thrombolysis thresholds, haemorrhage or hypertensive emergency). Aspirin/clopidogrel increase bleeding risk and must wait until haemorrhage is excluded; check allergy and concurrent anticoagulant/NSAID use.",
+  "source": "NICE NG128 Stroke and TIA in over 16s (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Biliary obstruction / choledocholithiasis",
+  "title": "Biliary obstruction / choledocholithiasis — drainage is definitive; antibiotics only for cholangitis (adult)",
+  "lines": [
+   "Scope: common bile duct stone with or without obstruction. Definitive treatment is duct clearance/drainage — usually ERCP with sphincterotomy and stone extraction (stent if clearance is incomplete or the patient is unstable), or surgical duct exploration/cholecystectomy pathways — not antibiotics or analgesia alone.",
+   "Analgesia while arranging definitive care: paracetamol 1 g orally every 6 hours regularly (maximum 4 g/24 hours, reduced if low weight/hepatic risk), plus morphine immediate-release 5–10 mg orally every 4 hours as required for severe pain, titrated with laxative/antiemetic cover and review.",
+   "Antibiotics only if acute cholangitis/sepsis is present (fever/rigors, jaundice, pain, hypotension or organ dysfunction): take blood cultures, resuscitate, and start IV antibiotics promptly per local protocol, e.g. piperacillin-tazobactam 4.5 g IV every 6–8 hours, adjusted for renal function.",
+   "Cholangitis drainage timing: as soon as possible and within 12 hours for severe cholangitis with septic shock, within 48–72 hours for moderate disease, and electively for mild disease responding to antibiotics (ESGE); continue antibiotics for about 4–7 days after successful source control, narrowed by cultures.",
+   "Alternatives: a cephalosporin plus metronidazole, or a carbapenem, only as directed by local antimicrobial policy/microbiology for allergy, prior biliary instrumentation, healthcare-associated infection or resistance risk. Correct coagulopathy/vitamin K deficiency and involve gastroenterology, surgery and critical care as severity dictates."
+  ],
+  "safety": "Antibiotics do not sterilise an obstructed duct and must never delay drainage in cholangitis. ERCP risks include pancreatitis, bleeding, perforation and sedation complications; check anticoagulant/antiplatelet therapy and allergy/renal function before antibiotics and instrumentation. Worsening jaundice, fever, confusion or hypotension means escalate urgently.",
+  "source": "ESGE guideline on endoscopic management of common bile duct stones and cholangitis timing; Tokyo Guidelines 2018 acute cholangitis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Aortic stenosis / HOCM",
+  "title": "Aortic stenosis / HOCM — safety scope: two different obstructions (adult)",
+  "lines": [
+   "Scope: aortic stenosis (fixed valve obstruction) and hypertrophic obstructive cardiomyopathy, HOCM (dynamic left-ventricular outflow obstruction), are different diseases — confirm which is present on echocardiography and manage with cardiology. The drug advice below must not be swapped between them.",
+   "Aortic stenosis: no drug slows progression or replaces valve intervention; symptomatic severe disease needs prompt Heart Team assessment for surgical or transcatheter aortic valve replacement. For pulmonary congestion only, furosemide 20–40 mg orally or IV cautiously, titrated to the lowest dose that relieves congestion.",
+   "HOCM with exertional symptoms: a non-vasodilating beta-blocker first line, e.g. bisoprolol 2.5 mg orally once daily, titrated as tolerated towards 5–10 mg once daily according to symptoms, heart rate and blood pressure, continued long term while beneficial.",
+   "HOCM alternative if beta-blocker is not tolerated/contraindicated: verapamil orally in divided/modified-release doses titrated by cardiology (total daily doses up to 480 mg are used), or diltiazem; disopyramide, cardiac myosin inhibitors and septal-reduction therapy are specialist-centre decisions only.",
+   "In both conditions, treat atrial fibrillation, hypertension and congestion only with cardiology input; in HOCM, anticoagulation for AF is generally recommended irrespective of CHA2DS2-VASc score, with agent/dose chosen by cardiology."
+  ],
+  "safety": "In severe aortic stenosis, nitrates, vasodilators and over-diuresis can precipitate catastrophic hypotension/collapse. In HOCM, avoid vasodilators (including dihydropyridine calcium-channel blockers and, in obstruction, ACE inhibitors/ARBs), dehydration and high-dose diuretics, which worsen the gradient; do not combine beta-blocker with verapamil/diltiazem without specialist direction (bradycardia/heart block), and avoid verapamil in severe obstruction with hypotension or decompensated heart failure. Syncope, chest pain or severe breathlessness in either condition needs urgent assessment.",
+  "source": "ESC/EACTS valvular heart disease guideline; AHA/ACC hypertrophic cardiomyopathy guideline 2024 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]
