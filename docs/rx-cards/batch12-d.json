@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Renal parenchymal or renal artery disease",
+    "title": "Renal parenchymal / renal artery disease — blood-pressure safety card (adult)",
+    "lines": [
+      "Scope: hypertension attributed to kidney parenchymal disease or renal artery stenosis. This card covers blood-pressure drugs only; the underlying cause (glomerular disease, vasculitis, fibromuscular dysplasia, atherosclerotic stenosis) needs nephrology/vascular assessment, urinalysis, renal function, imaging and cause-specific treatment.",
+      "Amlodipine 5 mg PO once daily is a usual starting option, titrated to 10 mg once daily according to blood pressure and oedema; alternative calcium-channel blocker per formulary if intolerant.",
+      "ACE inhibitor or ARB (e.g. ramipril 2.5 mg PO once daily initially, titrated) is often used for proteinuric parenchymal disease and unilateral renal artery stenosis, but only with baseline and 1–2-week creatinine/eGFR and potassium checks.",
+      "Add a thiazide-like diuretic or other agent stepwise per hypertension guidance if blood pressure remains above target; resistant, early-onset, flash pulmonary oedema or deteriorating renal function needs specialist referral and consideration of revascularisation in selected cases."
+    ],
+    "safety": "Avoid ACE inhibitor/ARB, or use only with specialist supervision, in bilateral renal artery stenosis or stenosis of a solitary functioning kidney — risk of acute kidney injury and hyperkalaemia. Stop and seek advice if creatinine rises >30% or potassium rises significantly after starting. ACE inhibitors/ARBs are teratogenic; avoid NSAIDs and dehydration ('sick-day' rules).",
+    "source": "NICE NG136 Hypertension in adults; BNF amlodipine, ramipril monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Renal cell carcinoma (varicocele sign)",
+    "title": "Renal cell carcinoma presenting with varicocele — specialist treatment (adult)",
+    "lines": [
+      "Scope: a new, especially left-sided non-reducing, varicocele can signal renal vein/inferior vena cava involvement by renal cell carcinoma. Definitive treatment is urology/oncology-led: staging CT, assessment for partial/radical nephrectomy and thrombectomy; drugs do not replace surgery for localised disease.",
+      "For advanced/metastatic disease, systemic therapy is chosen by oncology by risk group and histology — modern regimens are immunotherapy-based combinations or targeted therapy; do not start outside a cancer centre.",
+      "Example targeted agent where oncology selects it: sunitinib 50 mg PO once daily for 4 weeks, then 2 weeks off (6-week cycle), repeated until progression or unacceptable toxicity, dose-adjusted in 12.5 mg steps. Alternatives (e.g. pazopanib, cabozantinib, immunotherapy combinations) are oncology-selected, not interchangeable at ward level.",
+      "Supportive care: analgesia, antiemetics, blood-pressure and thyroid monitoring on tyrosine-kinase inhibitors, and VTE assessment."
+    ],
+    "safety": "Sunitinib and similar agents cause hypertension, hand–foot syndrome, fatigue, diarrhoea, hypothyroidism, cardiac dysfunction and bleeding; check BP, FBC, LFTs, TFTs and ECG/QT and interactions (CYP3A4) before each cycle. Haematuria, flank pain, weight loss or a palpable mass needs urgent urology referral even if the varicocele seems benign.",
+    "source": "NICE TA169 sunitinib for advanced/metastatic renal cell carcinoma; EAU renal cell carcinoma guideline principles (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Renal carcinoma",
+    "title": "Renal carcinoma — surgery-first, oncology-led systemic therapy (adult)",
+    "lines": [
+      "Scope: renal carcinoma (usually renal cell carcinoma). Localised disease is treated surgically (partial nephrectomy where feasible, otherwise radical nephrectomy) after staging; active surveillance or ablation may suit selected small masses in frail patients — urology decision.",
+      "No adjuvant or metastatic drug should be started without histology, staging, performance status and oncology review; choice depends on clear-cell vs non-clear-cell histology and prognostic risk.",
+      "Where oncology selects a tyrosine-kinase inhibitor, an example regimen is sunitinib 50 mg PO once daily for 4 weeks followed by 2 weeks rest, repeated in 6-week cycles until progression/intolerance, with 12.5 mg dose adjustments. Immunotherapy combinations are common alternatives in current practice and are protocol-prescribed only.",
+      "Treat symptoms and complications: analgesia, correction of hypercalcaemia/anaemia, BP control, and bone-health measures if bone metastases (specialist-led)."
+    ],
+    "safety": "Do not delay referral for drug treatment of a resectable tumour. Targeted therapies/immunotherapy have serious toxicities (hypertension, pneumonitis, colitis, hepatitis, endocrinopathies) needing baseline organ function, counselling and 24-hour toxicity pathways.",
+    "source": "NICE TA169; EAU Guidelines on Renal Cell Carcinoma (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Reflux, ulcer or IBS pain",
+    "title": "Reflux / peptic ulcer / IBS pain — distinguish before treating (adult)",
+    "lines": [
+      "Scope: three different pain mechanisms. Reflux/ulcer pain is acid-related; IBS pain is gut–brain/spasm-related and does not respond reliably to acid suppression. Alarm features (dysphagia, weight loss, anaemia, vomiting, melaena, age-appropriate cancer concern) need endoscopy/referral, not empirical treatment alone.",
+      "Reflux or uninvestigated dyspepsia: omeprazole 20 mg PO once daily for 4 weeks (4–8 weeks for gastro-oesophageal reflux disease), then step down to the lowest effective dose/on-demand use. Alternatives: lansoprazole 30 mg PO once daily or pantoprazole 40 mg PO once daily.",
+      "Peptic ulcer: omeprazole 20 mg PO once daily — 4 weeks for duodenal ulcer, 8 weeks for gastric ulcer (increase to 40 mg daily if severe/recurrent). Test for H. pylori; if positive, 7 days twice-daily: PPI (e.g. omeprazole 20 mg) + amoxicillin 1 g + clarithromycin 500 mg, all PO twice daily (metronidazole 400 mg twice daily instead of clarithromycin, or in penicillin allergy use clarithromycin + metronidazole per local guidance). Stop NSAIDs where possible.",
+      "IBS spasm pain: mebeverine 135 mg PO three times daily, preferably 20 minutes before meals, reviewed after several weeks and reduced/stopped if ineffective. Alternatives: peppermint oil capsules or another antispasmodic per formulary; diet, fibre/bowel-habit treatment and gut–brain therapies matter more than escalating analgesia."
+    ],
+    "safety": "Check clarithromycin interactions (statins, QT-prolonging drugs, anticoagulants) and penicillin allergy before eradication therapy; retest for H. pylori after ulcer treatment. Long-term PPI: use lowest effective dose; consider magnesium, B12, bone and C. difficile risks. Avoid opioids for IBS pain.",
+    "source": "BNF omeprazole and mebeverine monographs; NICE CG184 gastro-oesophageal reflux/dyspepsia; NICE CKS irritable bowel syndrome (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Reflux / oesophageal or gastric disease incl. cancer",
+    "title": "Reflux / oesophageal or gastric disease including cancer — safety card (adult)",
+    "lines": [
+      "Scope: this label spans benign reflux/oesophagitis through to oesophageal and gastric cancer. Acid suppression treats benign acid disease only; it must never delay investigation of alarm symptoms (progressive dysphagia, weight loss, iron-deficiency anaemia, persistent vomiting, haematemesis/melaena, epigastric mass).",
+      "Benign reflux/oesophagitis: omeprazole 20 mg PO once daily for 4–8 weeks; severe oesophagitis 40 mg PO once daily for 8 weeks, then maintenance at the lowest effective dose. Alternatives: lansoprazole 30 mg or pantoprazole 40 mg PO once daily (40 mg twice-daily equivalents only for severe/refractory oesophagitis under specialist advice).",
+      "If H. pylori positive with ulcer/dyspepsia, give 7-day twice-daily eradication: PPI + amoxicillin 1 g + clarithromycin 500 mg PO (alternatives per allergy/prior exposure and local resistance).",
+      "Confirmed oesophageal/gastric cancer: staging, nutrition, stenting/surgery/chemoradiation and systemic therapy are upper-GI oncology decisions; no chemotherapy dose is given on this card. Continue PPI for reflux/ulcer symptoms and provide analgesia/antiemetics as needed."
+    ],
+    "safety": "A symptomatic response to a PPI does not exclude cancer. Urgent suspected-cancer referral/endoscopy for alarm features; check FBC/iron, review NSAIDs/anticoagulants, and counsel on long-term PPI adverse effects and interactions (e.g. clopidogrel — seek pharmacy advice).",
+    "source": "BNF omeprazole monograph; NICE CG184; NICE NG12 suspected cancer recognition/referral principles (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Reflex (vasovagal, situational)",
+    "title": "Reflex (vasovagal / situational) syncope — mostly non-drug treatment (adult)",
+    "lines": [
+      "Scope: reflex syncope after dangerous causes (cardiac syncope, orthostatic hypotension from drugs/bleeding, seizure) have been considered. First-line treatment is explanation, trigger avoidance, recognising prodrome, lying down/sitting with legs raised, and physical counter-pressure manoeuvres (leg crossing, hand grip, arm/abdominal tensing).",
+      "Increase fluid intake to about 2–2.5 L/day and dietary salt only if not contraindicated by hypertension, heart failure or kidney disease; review and reduce culprit antihypertensives/diuretics where safe.",
+      "Drugs are only for frequent, recurrent episodes despite the above, ideally syncope-clinic led: midodrine 2.5–10 mg PO three times daily during upright hours (avoid late-evening doses), titrated to response; alternative/add-on in selected younger patients with low-normal BP: fludrocortisone 100–200 micrograms PO once daily.",
+      "Beta-blockers are not first-line for vasovagal syncope. Pacing is reserved for selected older patients with documented cardioinhibitory reflex and recurrent severe syncope — cardiology decision."
+    ],
+    "safety": "Midodrine can cause supine hypertension, piloerection and urinary retention — check lying/standing BP and avoid in severe hypertension/heart failure. Fludrocortisone can cause hypertension, oedema, hypokalaemia and heart-failure decompensation; monitor BP, electrolytes and weight. Advise on driving/occupational safety per local rules.",
+    "source": "ESC 2018 Syncope Guidelines; BNF midodrine and fludrocortisone monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Referred lumbar spine / sciatica",
+    "title": "Referred lumbar spine pain / sciatica — analgesia and neuropathic options (adult)",
+    "lines": [
+      "Scope: radicular leg pain referred from the lumbar spine. Exclude cauda equina syndrome (saddle anaesthesia, bladder/bowel dysfunction), progressive weakness, infection, malignancy and fracture — these need urgent imaging/referral, not analgesia alone. Encourage staying active and physiotherapy/exercise.",
+      "First-line analgesia if no contraindication: an NSAID at the lowest effective dose for the shortest time, e.g. naproxen 250–500 mg PO twice daily with food, plus gastroprotection (e.g. omeprazole 20 mg PO once daily) if at GI risk. Paracetamol alone is not recommended for sciatica; a short weak-opioid course only if NSAIDs are unsuitable/insufficient and after risk assessment.",
+      "For persistent neuropathic radicular pain, consider amitriptyline 10 mg PO at night, increased by 10 mg at weekly intervals to effect/tolerability (usual maximum 75 mg daily in primary care), reviewed over 6–8 weeks. Alternative: duloxetine 30–60 mg PO once daily per formulary/specialist advice.",
+      "Do not offer gabapentinoids, benzodiazepines or long-term opioids for sciatica. Epidural steroid injection or surgery is for selected persistent/severe radicular pain — specialist decision."
+    ],
+    "safety": "NSAIDs: avoid/caution in kidney disease, heart failure, hypertension, asthma, peptic ulcer, anticoagulant use and older age; monitor BP/renal function. Amitriptyline: sedation, dry mouth, constipation, urinary retention, falls and QT prolongation — caution in cardiac disease, glaucoma, prostatism and with serotonergic drugs; taper rather than stop abruptly.",
+    "source": "NICE NG59 low back pain and sciatica; NICE CG173 neuropathic pain; BNF naproxen/amitriptyline monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Referred cardiac pain (MI / angina)",
+    "title": "Referred cardiac pain — suspected MI/angina emergency treatment (adult)",
+    "lines": [
+      "Scope: pain referred from myocardial ischaemia/infarction (chest, arm, jaw, epigastrium or back). Treat as acute coronary syndrome until proven otherwise: ECG, monitoring, IV access, urgent cardiology/primary-PCI pathway for STEMI; do not let analgesia delay reperfusion.",
+      "Aspirin 300 mg PO chewed/dispersed as a single loading dose as soon as possible, unless clear allergy or active major bleeding. Further antiplatelet/anticoagulant therapy only per cardiology/ACS protocol after diagnosis.",
+      "Glyceryl trinitrate 400 micrograms sublingual spray (1–2 sprays) or 500 micrograms sublingual tablet for ongoing ischaemic pain, repeatable every 5 minutes up to 3 doses if blood pressure permits. Oxygen only if SpO2 <94% (target 94–98%).",
+      "Severe pain/distress: morphine 5–10 mg slow IV (2.5–5 mg if frail/elderly), titrated, with an antiemetic per local protocol; reassess pain, BP, rhythm and ECG."
+    ],
+    "safety": "Avoid nitrates in hypotension, suspected right-ventricular infarction, severe aortic stenosis, or recent phosphodiesterase-5 inhibitor use. Morphine can cause hypotension, respiratory depression and delayed antiplatelet absorption — use the lowest effective dose. Aspirin allergy/bleeding risk needs immediate senior/cardiology input, not omission without a plan.",
+    "source": "NICE NG185 acute coronary syndromes; NICE CG95 chest pain; BNF aspirin/glyceryl trinitrate/morphine monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rectal/vaginal foreign body",
+    "title": "Rectal / vaginal foreign body — removal first, antibiotics only if injury (adult)",
+    "lines": [
+      "Scope: definitive treatment is safe removal and inspection for mucosal injury/perforation, usually with analgesia, sedation or anaesthesia and surgical/gynaecology involvement for high, sharp, glass or retained objects. Do not attempt blind forceful extraction, and do not give laxatives/enemas to expel a rectal object.",
+      "Analgesia/sedation per local procedural protocol (e.g. IV opioid with midazolam or propofol by trained staff, with monitoring); update tetanus immunisation if >10 years since last dose or history unknown for a contaminated wound.",
+      "Antibiotics are not routine after uncomplicated removal. If perforation, peritonitis, sepsis or significant mucosal disruption: give immediate broad-spectrum cover and urgent surgery, e.g. piperacillin–tazobactam 4.5 g IV as first dose (then per local intra-abdominal sepsis protocol/renal function); alternative ceftriaxone 2 g IV + metronidazole 500 mg IV, adjusted for allergy and local policy.",
+      "After removal, endoscopic/speculum inspection for injury, observation for bleeding/perforation, and safeguarding/sexual-assault pathway, STI/HIV prophylaxis and emergency contraception assessment where relevant."
+    ],
+    "safety": "Sharp/glass objects, drug packets (never grasp with sharp instruments — rupture can be fatal), peritoneal signs, fever, tachycardia or severe pain need theatre/surgical care. Check allergy, renal function and pregnancy status before antibiotics/sedation; document consent and chaperone.",
+    "source": "StatPearls Rectum Foreign Body Removal (updated 2025); BNF piperacillin–tazobactam/ceftriaxone/metronidazole monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rectal or genital injury",
+    "title": "Rectal or genital injury — resuscitation, antibiotics and repair (adult)",
+    "lines": [
+      "Scope: penetrating/blunt rectal or genital trauma. Priorities are ABCDE, haemorrhage control, pelvic binder if fracture suspected, early surgical/urology/gynaecology involvement, imaging/endoscopy as directed, and repair/diversion decisions in theatre — drugs are adjuncts.",
+      "If significant bleeding/haemorrhagic shock within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes, followed by 1 g IV infusion over 8 hours, alongside blood products and source control. Do not start >3 hours after injury.",
+      "For rectal injury, penetrating perineal wounds, faecal contamination or open genital injury: immediate broad-spectrum antibiotics, e.g. piperacillin–tazobactam 4.5 g IV first dose then per local protocol; alternative ceftriaxone 2 g IV + metronidazole 500 mg IV (allergy/renal adjustment, microbiology advice).",
+      "Analgesia titrated IV (e.g. morphine 2.5–5 mg increments in a monitored setting), tetanus prophylaxis if immunisation >10 years ago/unknown for dirty wounds (toxoid, plus immunoglobulin if incomplete history per local policy), and urinary catheter only after urethral injury is excluded."
+    ],
+    "safety": "Blood at the meatus, perineal haematoma, inability to void, rectal bleeding, peritonitis or sepsis are red flags for urethral/rectal perforation. Consider sexual assault: consent-led forensic examination, STI/HIV post-exposure prophylaxis and emergency contraception assessment. Tranexamic acid is IV only — never neuraxial.",
+    "source": "CRASH-2/WHO trauma tranexamic acid evidence; StatPearls rectal trauma/foreign body guidance; BNF antibiotic monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rectal / colorectal cancer",
+    "title": "Rectal / colorectal cancer — MDT-led surgery and systemic therapy (adult)",
+    "lines": [
+      "Scope: colorectal cancer management is multidisciplinary (surgery, oncology, radiology, pathology, stoma/nutrition). Rectal cancer may need neoadjuvant chemoradiotherapy/short-course radiotherapy; obstructing/perforated cancer needs emergency surgical assessment. This card gives one adjuvant example only.",
+      "Example adjuvant regimen for stage 3 colon cancer (and selected stage 3 rectal cancer after short-course/no preoperative treatment), oncology-prescribed: CAPOX — oxaliplatin 130 mg/m2 IV over 2 hours on day 1 + capecitabine 1000 mg/m2 PO twice daily on days 1–14, repeated every 3 weeks, usually for 3 months in this setting.",
+      "Alternatives per oncology/MDT: FOLFOX for 3–6 months, or single-agent fluoropyrimidine (e.g. capecitabine) for 6 months if oxaliplatin unsuitable; metastatic disease regimens depend on RAS/BRAF/MSI status and prior therapy.",
+      "Supportive care: antiemetics, antidiarrhoeals, dose modification for toxicity, DPD deficiency testing before fluoropyrimidines, and VTE/nutrition assessment."
+    ],
+    "safety": "Capecitabine/5-FU can be fatal in DPD deficiency and interacts with warfarin; oxaliplatin causes cumulative peripheral neuropathy and cold-induced dysaesthesia — stop/modify for significant neurotoxicity. Check FBC, renal/liver function and cardiac history (fluoropyrimidine cardiotoxicity) each cycle; counsel to seek urgent help for diarrhoea, vomiting, fever or chest pain.",
+    "source": "NICE NG151 colorectal cancer; BNF capecitabine/oxaliplatin monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Recent instrumentation / biopsy effect",
+    "exclude": "Transient explanatory effect (e.g. raised PSA, haematuria or discomfort after catheterisation, cystoscopy or prostate biopsy), not a drug-treatable diagnosis. Management is timing/repeating tests (defer PSA at least 2 weeks after urethral instrumentation/retention and at least 6 weeks after prostate biopsy/TURP), observation, and treating only complications such as infection, retention or significant bleeding under their own diagnoses; no antibiotic is indicated for the effect itself."
+  },
+  {
+    "name": "Recent ejaculation effect",
+    "exclude": "Transient physiological effect, mainly a small short-lived PSA rise, not a drug-treatable diagnosis. Management is repeat PSA under standardised conditions after at least 48 hours' abstinence from ejaculation (and avoiding UTI/manipulation), without empiric antibiotics; persistent elevation follows the high-PSA pathway."
+  },
+  {
+    "name": "Ramsay Hunt or viral nerve loss",
+    "title": "Ramsay Hunt syndrome / viral facial nerve loss — early antiviral + steroid (adult)",
+    "lines": [
+      "Scope: Ramsay Hunt syndrome is varicella-zoster reactivation with facial palsy, ear pain and vesicles on the pinna/palate (vesicles may be absent/delayed), sometimes with hearing loss/vertigo. Start treatment as early as possible, ideally within 72 hours, and involve ENT; protect the eye if closure is incomplete.",
+      "Aciclovir 800 mg PO five times daily for 7 days, plus prednisolone 60 mg PO once daily for 5 days then reduce by 10 mg daily (total 10 days); alternative steroid regimen prednisolone 50 mg PO once daily for 10 days, per local ENT guidance.",
+      "Alternative antiviral: valaciclovir 1 g PO three times daily for 7 days (renal dose adjustment). Severe/complete palsy, immunocompromise, disseminated disease or inability to swallow needs hospital/ENT advice and possible IV aciclovir.",
+      "Eye care: lubricating drops by day, ointment and taping/patch at night if the eye does not close; urgent ophthalmology for eye pain/redness/vision change. Analgesia for ear/neuropathic pain per formulary."
+    ],
+    "safety": "Adjust aciclovir/valaciclovir for renal impairment and ensure hydration (crystalluria/AKI risk). Steroids: check glucose/BP, peptic ulcer risk (consider PPI), mood/sleep, infection and diabetes; do not give antiviral alone as a substitute for combined therapy where steroids are not contraindicated. Bilateral, recurrent, slowly progressive palsy or other neurology is not Ramsay Hunt until proven otherwise.",
+    "source": "NHS ENT facial nerve palsy guidance; BNF aciclovir/valaciclovir/prednisolone monographs (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Raised intracranial pressure or intracranial mass",
+    "title": "Raised intracranial pressure / intracranial mass — emergency safety card (adult)",
+    "lines": [
+      "Scope: raised ICP from a mass (tumour, abscess, haematoma, hydrocephalus) is a neurosurgical emergency. Priorities: ABCDE, head-up 30 degrees if not hypotensive, avoid hypoxia/hypotension/hypercapnia, treat seizures/fever, urgent CT and neurosurgery/critical-care referral. Drugs buy time; they do not remove the mass.",
+      "For symptomatic vasogenic oedema around a tumour/abscess, dexamethasone is used under specialist direction, commonly up to 16 mg/day PO/IV in divided doses (e.g. 4 mg every 6 hours) for severe mass effect, then tapered to the lowest effective dose as definitive treatment proceeds. Add PPI gastroprotection and glucose monitoring.",
+      "For acute deterioration/impending herniation, hyperosmolar therapy in a monitored setting: mannitol 0.25–1 g/kg IV over 15–30 minutes as a single rescue dose, or hypertonic saline per local neurocritical-care protocol, while arranging definitive decompression/CSF diversion.",
+      "Do not use corticosteroids for raised ICP from traumatic brain injury or ischaemic/haemorrhagic stroke. Seizure treatment/prophylaxis, antibiotics for abscess/meningitis and anticoagulant reversal follow their specific protocols."
+    ],
+    "safety": "Mannitol can cause hypovolaemia, hypotension, electrolyte disturbance and kidney injury — monitor BP, urine output, electrolytes/osmolality and avoid in severe renal failure/hypotension without specialist input. Dexamethasone causes hyperglycaemia, hypertension, infection masking, GI bleeding and mood/psychosis; taper after prolonged use. Falling GCS, unequal pupils, bradycardia with hypertension or irregular breathing means immediate resuscitation and neurosurgical escalation.",
+    "source": "Neurocritical Care Society cerebral oedema guideline; BNF dexamethasone/mannitol monographs; NICE NG232 head injury principles (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  }
+]

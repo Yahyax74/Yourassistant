@@ -1,0 +1,208 @@
+[
+  {
+    "name": "Sarcopenia",
+    "title": "Sarcopenia — exercise and nutrition first; no first-line drug",
+    "lines": [
+      "Scope: older adults with low muscle strength/mass. No medicine is recommended as first-line treatment and no drug is approved specifically for sarcopenia; do not prescribe anabolic hormones for this indication.",
+      "Prescribe progressive resistance-based training (major muscle groups against gradually increasing load), ideally via physiotherapy/exercise referral, as the core treatment; reassess strength and function over months, not days.",
+      "Ensure adequate energy and protein intake alongside training: a protein-rich diet or protein supplement, commonly aiming for about 1.0–1.2 g protein/kg body weight/day in older adults (higher needs may apply in illness; individualise in severe kidney disease).",
+      "Check for and treat contributors: vitamin D deficiency (replace only if deficient, per local guidance), malnutrition, endocrine disease, malignancy, immobility and culprit medicines. Vitamin D alone, without deficiency, is not an effective sarcopenia treatment."
+    ],
+    "safety": "Tailor exercise to falls, fracture, cardiopulmonary and joint risk; start supervised if frail. High protein targets need caution in advanced chronic kidney disease not on dialysis — seek dietetic/renal advice. Testosterone/anabolic agents carry cardiovascular, prostate and haematocrit risks without established functional benefit here.",
+    "source": "ICFSR International Clinical Practice Guidelines for Sarcopenia (2018); EWGSOP2 consensus, Age Ageing 2019; PROT-AGE protein recommendations — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Salicylate (aspirin) overdose",
+    "title": "Salicylate (aspirin) overdose — alkalinisation, potassium, early dialysis advice",
+    "lines": [
+      "Discuss urgently with the local poisons service/TOXBASE and critical care/nephrology; there is no specific antidote. Measure salicylate level (repeat every 2 hours until falling), blood gas, potassium, glucose and renal function.",
+      "Activated charcoal 1 g/kg PO (maximum 50 g) if presentation is early (ideally within 1–2 hours of a potentially toxic ingestion) and the airway is protected; consider repeat doses only on poisons advice, e.g. large or modified-release ingestion.",
+      "Urinary alkalinisation for moderate–severe toxicity on specialist advice: IV sodium bicarbonate infusion (e.g. 150 mmol in 1 L glucose 5% at about 150–250 mL/hour in adults, adjusted to response) aiming for urine pH 7.5–8.0 while keeping serum pH no higher than about 7.55. Replace potassium aggressively — hypokalaemia prevents urinary alkalinisation.",
+      "Give IV glucose/dextrose-containing fluids and correct dehydration; give dextrose if there are CNS symptoms even if blood glucose is normal. Treat hyperthermia, seizures and acidosis supportively.",
+      "Emergency haemodialysis on nephrology/poisons advice for severe features: altered consciousness, new hypoxaemia, refractory acidaemia (e.g. pH ≤7.20 despite bicarbonate), renal failure, pulmonary oedema, or very high levels (around >900 mg/L acute, lower in chronic poisoning or renal impairment)."
+    ],
+    "safety": "Avoid acetazolamide (worsens systemic acidaemia and CNS salicylate entry). Avoid intubation if possible; if unavoidable, match the patient's high pre-intubation minute ventilation and give bicarbonate — a rise in PaCO2 can be fatal. Watch for fluid overload, hypokalaemia, hypocalcaemia and alkalosis during bicarbonate therapy; chronic poisoning in older/renally impaired patients is severe at lower levels.",
+    "source": "BNF poisoning guidance (summarised); BMJ Best Practice Salicylate poisoning (updated 2025); EXTRIP workgroup dialysis indications — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "SLE with CNS involvement",
+    "title": "SLE with CNS involvement — specialist immunosuppression after excluding infection/thrombosis",
+    "lines": [
+      "Scope/safety: neuropsychiatric SLE is heterogeneous — inflammatory (e.g. cerebritis, myelitis, demyelination), thrombotic/antiphospholipid-related, and non-SLE causes (infection, metabolic, drug, primary psychiatric) need different treatment. Urgent rheumatology + neurology care; exclude CNS infection before escalating immunosuppression.",
+      "Severe inflammatory CNS disease: methylprednisolone 500–1000 mg IV once daily for 3 days, then oral prednisolone (often around 0.5–1 mg/kg/day initially) tapered to the lowest effective dose, aiming for <7.5 mg/day prednisolone-equivalent in maintenance where possible.",
+      "Add specialist induction immunosuppression, typically IV cyclophosphamide pulses per local lupus protocol; rituximab 1 g IV on days 1 and 15 is an alternative in refractory/relapsing disease. Follow with maintenance immunosuppression (e.g. mycophenolate or azathioprine, specialist-dosed) to prevent relapse and spare steroids.",
+      "Hydroxychloroquine for all patients unless contraindicated: PO once daily, dose not exceeding 5 mg/kg real body weight/day.",
+      "Thrombotic/antiphospholipid-mediated events need antiplatelet/anticoagulant therapy instead of, or in addition to, immunosuppression — specialist decision. Treat seizures, psychosis, mood disorder and hypertension symptomatically with standard agents."
+    ],
+    "safety": "High-dose glucocorticoids can themselves cause psychosis/mania, hyperglycaemia, hypertension and infection — distinguish steroid-induced from lupus psychosis. Before cyclophosphamide/rituximab: screen for hepatitis B, TB and infection, check FBC/renal/liver function, pregnancy status and vaccination; cyclophosphamide risks infertility, myelosuppression, haemorrhagic cystitis and malignancy; rituximab risks infusion reactions, hepatitis B reactivation and rare PML. Provide bone, gastric and PJP prophylaxis per local protocol.",
+    "source": "EULAR recommendations for management of SLE (2019 update, Ann Rheum Dis) and neuropsychiatric SLE guidance — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rosacea",
+    "title": "Rosacea — phenotype-directed topical ± oral therapy",
+    "lines": [
+      "Papules/pustules, mild–moderate: ivermectin 1% cream applied topically once daily for 8–12 weeks; continue maintenance if responding. Alternatives: metronidazole 0.75% gel/cream topically twice daily, or azelaic acid 15% gel topically twice daily, each trialled for 8–12 weeks.",
+      "Papules/pustules, moderate–severe or inadequate topical response: add doxycycline 40 mg modified-release PO once daily in the morning for 8–16 weeks (review at 6 weeks; stop if no response), alongside topical therapy. Alternative oral tetracycline, e.g. lymecycline 408 mg PO once daily for up to 3 months, per local formulary.",
+      "Persistent erythema/flushing: trigger avoidance and daily broad-spectrum sunscreen; brimonidine 0.33% gel topically once daily may give temporary erythema reduction (warn about rebound redness). Ocular rosacea: lid hygiene and lubricants; oral tetracycline as above and ophthalmology if eye symptoms persist.",
+      "Refractory, phymatous or severely distressing disease: dermatology referral; low-dose isotretinoin is specialist-only."
+    ],
+    "safety": "Tetracyclines: avoid in pregnancy and in children under 12; photosensitivity, oesophagitis (take upright with water), GI upset; separate from iron/calcium/antacids. Topicals commonly sting or irritate initially — reduce frequency if needed. Do not use topical corticosteroids on rosacea (worsens it). Erythromycin PO is an alternative when tetracyclines are unsuitable, e.g. in pregnancy — check current BNF dosing.",
+    "source": "NICE CKS Rosacea; BNF rosacea treatment summary (summarised, not verbatim)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rhegmatogenous retinal detachment",
+    "exclude": "Definitive treatment is urgent vitreoretinal surgery/procedure (pneumatic retinopexy, scleral buckle, pars plana vitrectomy ± tamponade, laser/cryotherapy retinopexy) chosen by ophthalmology; there is no drug therapy that reattaches the retina, so an Rx card would be misleading. Peri-operative drops/anaesthesia are surgeon-directed."
+  },
+  {
+    "name": "Reversible cerebral vasoconstriction syndrome",
+    "title": "Reversible cerebral vasoconstriction syndrome (RCVS) — remove triggers, calcium-channel blocker",
+    "lines": [
+      "Remove/stop precipitants immediately: vasoactive drugs (triptans, ergots, sympathomimetics, some antidepressants), cannabis/cocaine and other recreational drugs; advise rest and avoidance of Valsalva, exertion and other headache triggers. Admit for neurology/stroke monitoring and imaging.",
+      "Nimodipine 30–60 mg PO every 4 hours (start at the lower end if blood pressure is low) for typically 4–8 weeks, then taper as symptoms and vasoconstriction resolve. Evidence is observational; benefit is mainly headache relief, stroke prevention is unproven.",
+      "Alternative: verapamil modified-release 120–240 mg PO once daily for a similar period, then taper — specialist choice, e.g. if 4-hourly nimodipine is impractical.",
+      "Simple analgesia for thunderclap headache per local protocol; treat seizures if they occur (long-term anti-seizure medication usually not needed). Manage blood pressure carefully with stroke/neurology — avoid both severe hypertension and abrupt lowering/hypotension that could worsen cerebral ischaemia."
+    ],
+    "safety": "Do NOT give glucocorticoids — associated with worse outcomes in RCVS; avoid triptans and other vasoconstrictors for headache. Nimodipine/verapamil can cause hypotension and interact via CYP3A4 (nimodipine) or with beta-blockers/digoxin (verapamil); verapamil is contraindicated in heart failure with reduced ejection fraction and high-grade AV block. Deterioration may mean infarction/haemorrhage — urgent re-imaging and specialist escalation, including intra-arterial therapy in refractory cases.",
+    "source": "Specialist RCVS reviews (J Clin Med 2024; Frontiers in Neurology 2025) — summarised, not verbatim; no RCT evidence",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Retrobulbar haematoma",
+    "title": "Retrobulbar haematoma / orbital compartment syndrome — decompress first, drugs are adjuncts only",
+    "lines": [
+      "Scope/safety: vision-threatening orbital compartment syndrome is a clinical emergency — immediate lateral canthotomy + inferior cantholysis (do not delay for imaging or drugs) and emergency ophthalmology. Irreversible vision loss can occur within about 90–120 minutes.",
+      "Adjunct while arranging/alongside decompression: elevate head of bed 30–45 degrees; acetazolamide 500 mg IV as a single dose to lower intraocular pressure.",
+      "Adjunct on ophthalmology advice: mannitol 1–2 g/kg IV infused over 30–60 minutes as a single dose.",
+      "Local anaesthesia for canthotomy, e.g. lidocaine 2% with adrenaline infiltrated at the lateral canthus, per procedural protocol. Correct coagulopathy/reverse anticoagulation in parallel on haematology advice; treat pain and nausea and avoid Valsalva/coughing."
+    ],
+    "safety": "Acetazolamide and mannitol never substitute for canthotomy/cantholysis. Acetazolamide: caution in sulfonamide allergy, severe renal impairment, electrolyte disturbance and sickle cell disease. Mannitol: caution in heart failure, pulmonary oedema, severe renal impairment and dehydration; monitor electrolytes, osmolality and urine output. Suspected globe rupture changes procedural management — shield the eye, no pressure, urgent ophthalmology.",
+    "source": "Specialist emergency ophthalmology guidance on retrobulbar haemorrhage/orbital compartment syndrome — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Retinal detachment",
+    "exclude": "Umbrella term covering rhegmatogenous, tractional and exudative detachment, whose treatments differ fundamentally (urgent vitreoretinal surgery, treatment of proliferative/diabetic traction, or treatment of the underlying inflammatory/neoplastic cause respectively). No single drug regimen exists; an Rx card under this generic name would be unsafe and misleading — use the type-specific diagnosis and urgent ophthalmology referral."
+  },
+  {
+    "name": "Retained products of conception",
+    "title": "Retained products of conception after miscarriage — misoprostol or surgical evacuation",
+    "lines": [
+      "Scope: retained tissue after early miscarriage/incomplete miscarriage in a stable patient, managed in early pregnancy/gynaecology care. This card does not cover postpartum retained placenta/haemorrhage, molar pregnancy or ectopic pregnancy — those need separate urgent pathways.",
+      "Medical management option: misoprostol 600 micrograms as a single dose vaginally, orally or sublingually (800 micrograms single dose is an accepted alternative to align protocols). Do not add mifepristone for incomplete miscarriage.",
+      "Offer analgesia and anti-emetics as needed; advise that bleeding/cramping is expected, with clear return advice for heavy bleeding, severe pain, fever or offensive discharge.",
+      "Alternatives: expectant management in selected stable patients, or surgical evacuation (manual vacuum aspiration/suction curettage) — preferred if haemodynamically unstable, infected, heavy bleeding, patient preference, or medical management fails. Give antibiotics promptly if infection/septic abortion is suspected, per local protocol, and do not delay evacuation.",
+      "Follow up with urine pregnancy test at 3 weeks after medical management; a positive test or ongoing symptoms needs review to exclude retained/molar/ectopic pregnancy. Anti-D immunoglobulin per gestation and local/NICE guidance."
+    ],
+    "safety": "Exclude ectopic and molar pregnancy before misoprostol. Misoprostol causes cramping, bleeding, nausea, diarrhoea and fever/shivering; caution with previous caesarean/uterine surgery at later gestations — specialist advice. Retained products with infection can progress to sepsis: fever, tachycardia, uterine tenderness or purulent discharge means urgent gynaecology, IV antibiotics and evacuation.",
+    "source": "NICE NG126 Ectopic pregnancy and miscarriage (2019, updated 2023) — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Restless legs syndrome",
+    "title": "Restless legs syndrome — correct iron/triggers, then alpha-2-delta ligand or dopamine agonist",
+    "lines": [
+      "First check ferritin/iron status, renal function, pregnancy and aggravating drugs (antidepressants, antihistamines, dopamine antagonists); treat iron deficiency and remove triggers where possible. Reserve drug therapy for frequent, distressing symptoms impairing sleep/function.",
+      "Option 1 (off-label, often preferred first-line now): pregabalin PO in the evening — start 75 mg once daily if under 65 years, 50 mg once daily if over 65; titrate to response, maximum 450 mg/day for this indication. Alternative: gabapentin PO in the evening — start 300 mg once daily if under 65, 100 mg once daily if over 65; titrate gradually, maximum 2700 mg/day (usually much less is needed). Reduce doses in renal impairment.",
+      "Option 2 dopamine agonist (lowest effective dose, 1–2 hours before bedtime/symptom onset): pramipexole 88 micrograms base (125 micrograms salt) PO once daily, increasing by 88 micrograms base every 4–7 days if needed, maximum 540 micrograms base/day; or ropinirole 250 micrograms PO once daily, titrated in 250–500 microgram steps, maximum 4 mg/day (many specialists cap lower). Rotigotine patch 1 mg/24 hours, titrated weekly to maximum 3 mg/24 hours, is an alternative.",
+      "Review regularly for loss of efficacy and try dose reduction/drug holidays where feasible; refer to neurology/sleep medicine if refractory, severe augmentation, or diagnostic doubt."
+    ],
+    "safety": "Dopamine agonists: counsel explicitly about augmentation (earlier, stronger, spreading symptoms with continued use — do not keep escalating dose), impulse-control disorders (gambling, shopping, hypersexuality, binge eating), somnolence/sudden sleep, nausea and postural hypotension. Pregabalin/gabapentin: sedation, dizziness, weight gain, misuse/dependence potential — taper, do not stop abruptly. Avoid dopamine antagonists for nausea/agitation where possible as they worsen symptoms.",
+    "source": "NICE CKS Restless legs syndrome; BNF (summarised, not verbatim)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Respiratory alkalosis",
+    "title": "Respiratory alkalosis — treat the cause; no alkalosis-specific drug",
+    "lines": [
+      "Scope/safety: respiratory alkalosis is a sign of hyperventilation, not a drug-treatable diagnosis. Identify and treat the cause: hypoxaemia, pulmonary embolism, pneumonia/asthma, sepsis, pain, anxiety/panic, fever, CNS disorder, salicylate poisoning, liver failure, pregnancy or excessive mechanical ventilation.",
+      "Give oxygen if hypoxaemic and treat the underlying condition with its specific therapy (e.g. anticoagulation for PE, antimicrobials/source control for sepsis, analgesia for pain). If ventilator-induced, reduce minute ventilation (rate/tidal volume) with critical-care guidance.",
+      "For anxiety hyperventilation after dangerous causes are excluded: reassurance, slow-breathing coaching and treatment of the anxiety disorder; a short-term anxiolytic only if clinically indicated. Do not use paper-bag rebreathing.",
+      "Monitor potassium, phosphate, calcium and cardiac rhythm; correct significant electrolyte disturbance. Re-check blood gas as the cause is treated."
+    ],
+    "safety": "Do not give acetazolamide for primary respiratory alkalosis and do not give acidifying agents or sedatives simply to normalise PaCO2 — both can cause harm and mask serious disease. A mixed respiratory alkalosis + metabolic acidosis should prompt consideration of salicylate poisoning and sepsis. Severe alkalaemia (pH >7.60) with arrhythmia, seizures or tetany needs critical-care input.",
+    "source": "Specialist acid–base/critical-care guidance — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Renal amyloidosis (AL)",
+    "title": "Renal AL amyloidosis — haematology-led anti-plasma-cell therapy (Dara-CyBorD)",
+    "lines": [
+      "Scope: biopsy-proven light-chain (AL) amyloidosis with renal involvement. Treatment targets the clonal plasma cells and is haematology-led; assess cardiac involvement/stage, renal function and transplant eligibility before starting. Supportive renal care (blood pressure, proteinuria, oedema, nephrotic complications) runs in parallel with nephrology.",
+      "Standard first-line induction (ANDROMEDA regimen, 28-day cycles, up to 6 cycles): daratumumab 1800 mg subcutaneously weekly in cycles 1–2, then every 2 weeks in cycles 3–6; plus cyclophosphamide 300 mg/m2 PO/IV weekly (maximum 500 mg/dose); bortezomib 1.3 mg/m2 subcutaneously weekly; dexamethasone 40 mg PO/IV weekly (reduce to 20 mg weekly if over 70, low BMI, hypervolaemia, poorly controlled diabetes or steroid intolerance).",
+      "After 6 cycles, single-agent daratumumab 1800 mg subcutaneously every 4 weeks may continue for up to about 2 years in responders, per haematology. If daratumumab is unavailable, CyBorD alone is the fallback backbone.",
+      "Selected fit patients may be considered for high-dose melphalan with autologous stem-cell transplant at a specialist centre. Premedicate for daratumumab reactions and give antimicrobial/antiviral prophylaxis per local protocol."
+    ],
+    "safety": "Not recommended outside trials in advanced cardiac disease (NYHA IIIB/IV, Mayo stage IIIB) — high early mortality. Risks: infusion/injection reactions, infections and cytopenias (daratumumab/cyclophosphamide), peripheral neuropathy and herpes zoster (bortezomib — give antiviral prophylaxis), fluid retention/hyperglycaemia (dexamethasone, dangerous with cardiac/renal amyloid), infertility and secondary malignancy (cyclophosphamide). Screen for hepatitis B before daratumumab; daratumumab interferes with blood-group antibody screening — alert transfusion laboratory.",
+    "source": "ANDROMEDA trial regimen; Nephrol Dial Transplant AL amyloidosis treatment standard review — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Renal / perinephric abscess",
+    "title": "Renal / perinephric abscess — IV antibiotics plus drainage/source control",
+    "lines": [
+      "Scope: covers renal and perinephric abscess together — both need admission, blood/urine cultures before antibiotics, contrast CT, urology + interventional radiology input, and relief of any urinary obstruction. Antibiotics alone often fail, especially perinephric or >3–5 cm abscesses; percutaneous drainage is usually required and should not be delayed.",
+      "Empiric therapy (adjust to cultures, allergy, renal function and local resistance): ceftriaxone 1–2 g IV once daily for typical Gram-negative urinary pathogens.",
+      "Severe sepsis, healthcare-associated infection or resistant-organism risk: piperacillin–tazobactam 4.5 g IV every 6–8 hours instead; meropenem 1 g IV every 8 hours if ESBL risk or failure to improve. Add vancomycin 15 mg/kg IV every 12 hours (level-guided) if MRSA/haematogenous staphylococcal infection is suspected.",
+      "Step down to a culture-directed oral agent once afebrile 24–48 hours, haemodynamically stable and source controlled; total duration usually at least 14 days and often longer depending on abscess size, drainage and response — specialist-guided. Re-image if fever persists beyond 48–72 hours."
+    ],
+    "safety": "Check renal function and dose-adjust beta-lactams/vancomycin; monitor vancomycin levels and for nephrotoxicity, especially with aminoglycosides/contrast. Fluoroquinolone step-down only if susceptible and after counselling on tendon, CNS, QT and aortic risks. Diabetes and immunosuppression worsen prognosis; undrained abscess or obstructed kidney can progress rapidly to septic shock.",
+    "source": "Specialist urology/infectious-diseases guidance on renal and perinephric abscess — summarised, not verbatim; follow local antimicrobial policy",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Relapsing polychondritis",
+    "title": "Relapsing polychondritis — severity-stratified steroids ± immunosuppression",
+    "lines": [
+      "Limited disease (auricular/nasal chondritis, arthritis, no organ threat): NSAID, e.g. naproxen 500 mg PO twice daily with food and gastroprotection as needed, and/or colchicine 0.6 mg PO twice daily; low-dose oral glucocorticoid if needed. Rheumatology supervision.",
+      "Moderate–severe flare or organ-threatening disease (airway, eye, inner ear, aorta, systemic): prednisolone 0.5–1 mg/kg PO once daily (commonly 40–60 mg/day), tapered slowly to the lowest effective dose once controlled. For severe airway/ocular/neurological involvement, methylprednisolone 1 g IV once daily for 3 days then oral prednisolone as above, specialist-led.",
+      "Add a steroid-sparing immunosuppressant for organ-threatening, relapsing or steroid-dependent disease: methotrexate 7.5–25 mg PO once weekly with folic acid, or azathioprine/mycophenolate/cyclophosphamide — all specialist-dosed with monitoring. Dapsone 50–200 mg PO once daily is an alternative in selected patients.",
+      "Refractory disease: biologics (e.g. TNF inhibitors, rituximab, tocilizumab, abatacept) only in specialist centres — evidence is from case series. Assess airway, audiology, ophthalmology and aorta; vaccinate and protect bone/stomach during prolonged steroids."
+    ],
+    "safety": "Evidence is largely empirical (rare disease, no large RCTs). NSAIDs: renal, GI, cardiovascular risk. Colchicine/dapsone: GI upset, cytopenias; dapsone needs G6PD check and monitoring for haemolysis/methaemoglobinaemia. Methotrexate: teratogenic, hepatotoxic, myelosuppressive — weekly dosing only, with FBC/LFT/creatinine monitoring and contraception. High-dose steroids: infection, diabetes, hypertension, osteoporosis, psychosis. Airway chondritis can cause life-threatening obstruction — urgent ENT/respiratory assessment for stridor or breathlessness.",
+    "source": "Specialist rheumatology reviews/StatPearls Relapsing Polychondritis — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Recurrent urinary tract infection (women)",
+    "title": "Recurrent UTI in women — prevention ladder, then prophylaxis (non-pregnant)",
+    "lines": [
+      "Scope: non-pregnant women with recurrent lower UTI (≥2 in 6 months or ≥3 in 12 months), after treating any current UTI and excluding red flags. Start with behavioural/hygiene measures and adequate hydration; consider vaginal oestrogen if peri-/postmenopausal (product/dose per BNF/local formulary).",
+      "Identifiable trigger (e.g. intercourse) and earlier measures insufficient: single-dose antibiotic prophylaxis when exposed to the trigger — first choice trimethoprim 200 mg PO single dose, or nitrofurantoin 100 mg PO single dose if eGFR ≥45 mL/min. Second choice: amoxicillin 500 mg PO single dose or cefalexin 500 mg PO single dose. Choose by recent cultures/susceptibility.",
+      "Alternative to daily antibiotics: methenamine hippurate 1 g PO twice daily in suitable women without urinary tract abnormality/neuropathic bladder.",
+      "No identifiable trigger or single-dose prophylaxis fails: continuous prophylaxis — trimethoprim 100 mg PO at night, or nitrofurantoin 50–100 mg PO at night if eGFR ≥45 mL/min; second choice amoxicillin 250 mg PO at night or cefalexin 125 mg PO at night. Review at least every 6 months and stop/rotate per cultures and local policy."
+    ],
+    "safety": "Trimethoprim: teratogenic risk in first trimester (avoid in pregnancy), hyperkalaemia and raised creatinine — caution with ACE inhibitors/ARBs, spironolactone and renal impairment; counsel on blood-disorder symptoms. Nitrofurantoin: avoid if eGFR <45 mL/min and at term in pregnancy; long-term risks include pulmonary/hepatic toxicity and peripheral neuropathy — monitor FBC, renal and liver function. Prophylaxis drives resistance: use the narrowest culture-directed agent, review need regularly, and investigate haematuria, obstruction, stones or atypical organisms.",
+    "source": "NICE NG112 Urinary tract infection (recurrent): antimicrobial prescribing (updated Dec 2024) — summarised, not verbatim",
+    "audience": [
+      "adult"
+    ]
+  }
+]

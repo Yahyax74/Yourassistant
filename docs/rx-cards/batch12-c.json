@@ -1,0 +1,193 @@
+[
+ {
+  "name": "Sedating / anticholinergic medication effect",
+  "title": "Sedating / anticholinergic drug effect — stop culprit, support, antidote only for severe toxicity (adult)",
+  "lines": [
+   "Scope: adverse effect of a sedating and/or anticholinergic medicine (e.g. sedating antihistamine, tricyclic, antipsychotic, bladder antimuscarinic), from therapeutic use or overdose. Identify and stop/hold the culprit, review total anticholinergic/sedative burden, and do not add another sedating or anticholinergic drug to treat the symptoms.",
+   "Supportive care first: airway/breathing/circulation, continuous cardiac and temperature monitoring if delirious, hyperthermic, tachycardic or overdosed; IV fluids for dehydration/hypotension, active cooling for hyperthermia, catheterise only if urinary retention, and observe until delirium/sedation clears.",
+   "Agitation, delirium or seizures: lorazepam 2-4 mg IV (titrate, repeat per response/local protocol) is the usual first-line sedative; alternative benzodiazepine per local protocol. Avoid phenothiazines and other anticholinergic antipsychotics, which can worsen delirium, hyperthermia and QT prolongation.",
+   "Severe pure anticholinergic delirium/agitation unresponsive to benzodiazepines — only on clinical-toxicology advice, with cardiac monitoring and atropine available: physostigmine 0.5-1 mg IV slowly over 5-10 minutes, may repeat after 10-15 minutes to a maximum total of 2 mg in the first hour; effect lasts about 30-60 minutes so symptoms may recur and repeat dosing/observation may be needed. Rivastigmine is a specialist toxicology alternative where physostigmine is unavailable.",
+   "Before discharge: deprescribe or substitute a less sedating/anticholinergic alternative, counsel on driving/falls, and arrange medication review — especially in older adults and dementia."
+  ],
+  "safety": "Do NOT give physostigmine if tricyclic overdose or sodium-channel blockade is suspected, QRS is widened, or there is bradycardia/AV block, bronchospasm, or bowel/bladder obstruction — risk of bradycardia, asystole, seizures and cholinergic crisis. Flumazenil is not a routine reversal agent for sedative effects and can precipitate seizures in dependence/mixed overdose. Hyperthermia, seizures, coma, arrhythmia or rhabdomyolysis need critical-care/toxicology input. Check ECG, electrolytes, glucose and creatine kinase in significant toxicity.",
+  "source": "Specialist clinical-toxicology guidance on anticholinergic toxicity and physostigmine (summarised, not copied); BNF principles for benzodiazepine sedation and anticholinergic burden",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Salivary gland tumour (parotid)",
+  "exclude": "Primary treatment is specialist surgery (parotidectomy with facial-nerve preservation where possible) with postoperative radiotherapy for adverse malignant features; systemic therapy is histology- and biomarker-specific (e.g. androgen-receptor/HER2 or NTRK-directed in selected salivary carcinomas) and concurrent chemotherapy with adjuvant radiotherapy is not routine. No generic drug dose is safe across benign and malignant histologies — urgent head-and-neck MDT referral, imaging and cytology first; analgesia only per general pain ladder."
+ },
+ {
+  "name": "Safeguarding risk to children / dependants",
+  "exclude": "Not a drug indication: this is a safeguarding risk label requiring immediate risk assessment, documentation, and referral through local child/adult safeguarding pathways (and police if imminent danger), without alerting an alleged perpetrator if that increases risk. Prescribing, if any, is for a separate identified medical condition in the patient or dependant and cannot be specified generically."
+ },
+ {
+  "name": "STI co-infection screen (not an ulcer cause)",
+  "exclude": "A screening prompt, not a diagnosis or ulcer cause: test for co-infections (e.g. chlamydia, gonorrhoea, syphilis, HIV, hepatitis as indicated by exposure) and treat only confirmed infections or syndromes meeting local sexual-health criteria, with partner notification and follow-up. Empiric antibiotic doses here would be inappropriate and could mask results or drive resistance."
+ },
+ {
+  "name": "Ruptured spleen or organ",
+  "title": "Ruptured spleen or organ — haemorrhage control, tranexamic acid, post-splenectomy protection (adult)",
+  "lines": [
+   "Scope: traumatic rupture with bleeding, principally splenic; other ruptured organs need the same resuscitation plus organ-specific surgical/interventional-radiology control. Unstable with free fluid: theatre/interventional radiology now — resuscitation runs alongside, not instead of, haemorrhage control. Stable: contrast CT and non-operative management/angioembolisation per trauma team.",
+   "Large-bore IV access, crossmatch, activate major-haemorrhage protocol: balanced red cells/plasma/platelets per local protocol, limited crystalloid, keep warm, correct calcium and coagulopathy guided by blood gas/viscoelastic testing.",
+   "Traumatic bleeding within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes, then 1 g IV infusion over 8 hours. Do not start it more than 3 hours after injury.",
+   "After splenectomy (or extensive embolisation, per specialist advice): vaccinate against pneumococcus, Haemophilus influenzae type b and meningococcus (MenACWY and MenB where available) plus annual influenza, timed per local asplenia schedule (ideally about 14 days after surgery or before discharge if follow-up is uncertain).",
+   "Antibiotic prophylaxis after splenectomy per local asplenia protocol, commonly phenoxymethylpenicillin 250 mg PO twice daily (alternative amoxicillin-based regimen if penicillin V unavailable/intolerated; macrolide only if true penicillin allergy, per local policy), with standby antibiotics and written fever action plan. Start VTE prophylaxis once bleeding is controlled."
+  ],
+  "safety": "Tranexamic acid and transfusion never replace surgical/angiographic haemorrhage control; delayed rupture and pseudoaneurysm can occur days later — worsening pain, tachycardia or falling haemoglobin needs urgent re-imaging. Asplenic patients have lifelong risk of overwhelming infection from encapsulated organisms: fever is an emergency even if vaccinated and on prophylaxis. Check allergy status before penicillin prophylaxis and document asplenia in the record/alert card.",
+  "source": "WSES splenic trauma guidance; CRASH-2 tranexamic acid regimen; UK asplenia vaccination/prophylaxis practice summarised via specialist trauma references (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Ruptured ectopic with shock",
+  "title": "Ruptured ectopic pregnancy with shock — blood and immediate surgery (adult)",
+  "lines": [
+   "Scope: ruptured ectopic pregnancy with haemodynamic instability. This is a surgical emergency: call obstetrics/gynaecology, anaesthetics and theatre immediately; bedside pregnancy test and FAST only if they do not delay theatre. Methotrexate has no role in rupture or shock.",
+   "Two large-bore IV cannulae, crossmatch, activate major-haemorrhage protocol and give red cells (group O RhD-negative if needed immediately) with other components per local protocol; use only small crystalloid boluses while blood is coming and aim to restore perfusion without diluting clotting factors before surgical control.",
+   "Definitive treatment is urgent surgery, usually salpingectomy (laparotomy if unstable, laparoscopy only if the patient and surgical expertise allow). Give analgesia and antiemetic titrated IV per local protocol once access is secured, without delaying theatre.",
+   "Check blood group and RhD status: give anti-D immunoglobulin only if RhD-negative and indicated by current local/NICE criteria for gestation and management (where indicated, at least 250 IU IM within 72 hours); never delay resuscitation or surgery for it, and explain it is a blood product."
+  ],
+  "safety": "A normal initial blood pressure does not exclude major intraperitoneal bleeding — young patients compensate then collapse. Do not send a shocked patient with a positive pregnancy test to CT or wait for quantitative hCG. Anti-D criteria have changed over time and vary by gestation/management: verify against current local policy rather than assuming every surgical ectopic needs it.",
+  "source": "NICE NG126 Ectopic pregnancy and miscarriage (including anti-D recommendations); RCOG ectopic pregnancy guidance principles (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Rhinosinusitis / cervicogenic headache",
+  "title": "Rhinosinusitis / cervicogenic headache — nasal steroid and selective antibiotic; cervicogenic pain is not sinusitis (adult)",
+  "lines": [
+   "Scope: two different causes. Acute rhinosinusitis is usually viral/post-viral and self-limiting; cervicogenic headache comes from the neck and needs neck assessment, physiotherapy/manual therapy and simple analgesia — nasal steroids and antibiotics do not treat it. Exclude orbital/intracranial complications and other headache red flags first.",
+   "Rhinosinusitis self-care: paracetamol or ibuprofen PO at standard adult doses if suitable, and saline nasal irrigation may be tried for congestion (evidence limited). Avoid prolonged topical decongestants (rebound congestion; generally no more than 5 days).",
+   "If symptoms persist beyond 10 days without improvement in an adult: consider high-dose intranasal corticosteroid, e.g. mometasone 200 micrograms intranasally twice daily for 14 days (off-label for acute sinusitis); alternative intranasal steroid per formulary. Counsel on epistaxis/nasal irritation and total steroid burden.",
+   "Antibiotic only if systemically very unwell, signs of more serious illness/complication risk, or selected persistent/severe bacterial picture: phenoxymethylpenicillin 500 mg PO four times daily for 5 days first line. If very unwell/high complication risk or worsening after 2-3 days on first choice: co-amoxiclav 500/125 mg PO three times daily for 5 days. Penicillin allergy/intolerance (non-pregnant): doxycycline 200 mg PO on day 1 then 100 mg once daily for 4 days, or clarithromycin 500 mg PO twice daily for 5 days; in pregnancy with penicillin allergy, erythromycin per NICE dosing.",
+   "Cervicogenic headache: simple analgesia as above, heat/activity modification and physiotherapy referral; do not repeat antibiotics or nasal steroids for neck-driven pain."
+  ],
+  "safety": "Periorbital swelling/redness, displaced globe, double/reduced vision, ophthalmoplegia, severe frontal headache/swelling, meningism or neurological signs need same-day emergency ENT/ophthalmology assessment, not oral antibiotics alone. Check penicillin allergy, pregnancy (avoid doxycycline), QT/interactions with clarithromycin/erythromycin, and NSAID contraindications. Most acute sinusitis improves without antibiotics.",
+  "source": "NICE NG79 Sinusitis (acute): antimicrobial prescribing; NICE CKS Sinusitis (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Rhabdomyolysis, multi-organ failure",
+  "title": "Rhabdomyolysis with multi-organ failure — ICU, cautious fluids, treat hyperkalaemia, renal replacement (adult)",
+  "lines": [
+   "Scope: severe rhabdomyolysis already complicated by multi-organ failure (e.g. acute kidney injury, hyperkalaemia, acidosis, DIC, compartment syndrome). Admit to ICU, stop/remove the cause (drugs, compression, seizures, hyperthermia), release compartment syndrome surgically if present, and involve nephrology/critical care early.",
+   "Fluids are individualised, not automatically aggressive: balanced crystalloid or 0.9% saline IV titrated to perfusion, urine output and overload signs. In oliguria/anuria, pulmonary oedema or established AKI, large-volume fluids cause harm — use dynamic assessment and early renal replacement therapy for refractory hyperkalaemia, acidosis, uraemic complications or fluid overload.",
+   "Severe hyperkalaemia (K+ 6.5 mmol/L or more, or ECG changes): calcium gluconate 10% 30 mL IV over 10 minutes for membrane stabilisation (repeat per ECG/local protocol), plus soluble insulin 10 units IV with 25 g glucose IV over 5-30 minutes to shift potassium intracellularly; follow with 10% glucose 50 mL/hour for 5 hours if pre-treatment glucose is under 7 mmol/L, monitoring glucose and potassium closely. Nebulised salbutamol 10-20 mg is an adjunct only. Definitive potassium removal is by dialysis and/or a potassium binder per nephrology (e.g. sodium zirconium cyclosilicate 10 g PO three times daily in emergency hyperkalaemia pathways).",
+   "Treat other organ failures supportively: ventilation, vasopressors, correction of acidosis/electrolytes, DIC/blood-component support per haematology/critical care, and VTE prophylaxis when bleeding risk allows. Do not use mannitol or routine bicarbonate urinary alkalinisation to 'protect' kidneys.",
+   "Monitor CK trend, potassium, calcium, phosphate, acid-base, renal and liver function, coagulation and compartment pressures; CK typically peaks at 24-72 hours."
+  ],
+  "safety": "Calcium does not lower potassium; insulin-glucose can cause delayed hypoglycaemia, especially in AKI — monitor glucose for at least 6 hours. Early hypocalcaemia in rhabdomyolysis should not be aggressively corrected unless symptomatic or needed for hyperkalaemia membrane stabilisation, as calcium can deposit in injured muscle and rebound later. Avoid nephrotoxins and potassium-raising drugs; check ECG continuously in hyperkalaemia.",
+  "source": "AAST critical-care consensus on rhabdomyolysis; BNF hyperkalaemia treatment summary and UK Kidney Association acute hyperkalaemia guidance (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Rhabdomyolysis / pigment injury",
+  "title": "Rhabdomyolysis / pigment injury — early IV fluids to brisk urine output (adult)",
+  "lines": [
+   "Scope: rhabdomyolysis with myoglobin pigment load before established multi-organ failure. Stop the cause (culprit drug, exertion/heat, compression, prolonged immobility, seizures), assess for compartment syndrome, and admit for IV hydration and monitoring if CK is markedly raised (commonly over 5,000 U/L) or there is AKI, electrolyte disturbance or dark/tea-coloured urine.",
+   "Start isotonic crystalloid IV early — balanced crystalloid (e.g. lactated Ringer's/Hartmann's) or 0.9% saline — commonly around 400 mL/hour initially in an average adult without cardiac/renal contraindication, then titrate to urine output about 1-3 mL/kg/hour (up to about 300 mL/hour) and volume status. Continue until CK is reliably falling, urine clears and oral hydration is adequate; exact rate/duration are set by CK, electrolytes, urine output and comorbidity.",
+   "Catheterise if needed for accurate urine-output monitoring; check CK every 6-12 hours until peak/downtrend, plus potassium, calcium, phosphate, bicarbonate, creatinine and ECG.",
+   "No routine sodium bicarbonate urinary alkalinisation, mannitol or loop diuretics to prevent AKI — benefit over adequate fluids is unproven. Treat hyperkalaemia, acidosis or AKI on their merits and involve nephrology/critical care if oliguric, overloaded or electrolytes are refractory.",
+   "Alternatives are fluid choice only: balanced crystalloid may be preferred for large volumes to avoid hyperchloraemic acidosis; 0.9% saline is an acceptable initial fluid."
+  ],
+  "safety": "Fluid rate must be reduced and reassessed in heart failure, CKD, older/frail patients or oliguria/anuria — pulmonary oedema is the main harm of over-resuscitation. Hyperkalaemia can be rapidly fatal: ECG monitoring and urgent treatment if K+ is high or ECG changes. Painful tense muscle compartments need urgent surgical assessment; fluids do not treat compartment syndrome. Avoid NSAIDs and other nephrotoxins.",
+  "source": "AAST critical-care consensus on rhabdomyolysis management; emergency-medicine evidence review of rhabdomyolysis fluids/urine-output goals (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Reversible cerebral vasoconstriction syndrome (RCVS pattern)",
+  "title": "RCVS pattern — remove triggers, nimodipine for headache, specialist care (adult)",
+  "lines": [
+   "Scope: thunderclap headache with reversible multifocal cerebral vasoconstriction, after excluding aneurysmal subarachnoid haemorrhage and other causes. Admit under neurology/stroke; there is no randomised-trial-proven treatment, so therapy is trigger removal, blood-pressure care and symptomatic vasodilator treatment.",
+   "Stop all vasoactive triggers immediately: triptans, ergots, sympathomimetic decongestants/stimulants, serotonergic/vasoactive drugs where implicated, cannabis/cocaine and other recreational vasoconstrictors; review recent postpartum state and blood-pressure surges. Avoid glucocorticoids, which are associated with worse outcomes in RCVS.",
+   "Nimodipine 30-60 mg PO every 4 hours, started and titrated by the specialist team (start at the lower end if blood pressure is low), typically for about 2-3 weeks and sometimes 4-8 weeks depending on symptoms and follow-up vascular imaging; taper/stop per neurology advice. It mainly improves headache; prevention of infarction is unproven.",
+   "Alternative calcium-channel blocker if nimodipine is not tolerated or 4-hourly dosing is impractical: verapamil modified-release 120-240 mg PO once daily, specialist-chosen. Severe vasoconstriction with neurological deterioration needs stroke/neurointerventional care; IV/intra-arterial vasodilators are rescue options only in specialist centres.",
+   "Simple analgesia for headache, rest, avoidance of Valsalva/exertion triggers, and careful blood-pressure management: treat severe hypertension but avoid abrupt or excessive lowering that could impair cerebral perfusion."
+  ],
+  "safety": "Nimodipine and verapamil can cause hypotension, flushing and bradycardia; nimodipine has major CYP3A4 interactions (e.g. macrolides, azole antifungals, grapefruit). Verapamil is unsafe with heart failure, AV block or with beta-blockers in some patients. New weakness, speech/visual change, seizure or worsening headache may signal infarction/haemorrhage/PRES and needs urgent re-imaging. Do not give triptans for thunderclap headache until RCVS/SAH are excluded.",
+  "source": "Specialist neurology reviews and NHS neurology patient guidance on RCVS nimodipine dosing/duration (summarised, not copied); no RCT-proven therapy",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Retinal artery or vein occlusion, hypertensive retinopathy",
+  "title": "Retinal artery/vein occlusion and hypertensive retinopathy — separate pathways, urgent eye/stroke care (adult)",
+  "lines": [
+   "Scope: three different problems. Retinal artery occlusion is an ocular stroke; retinal vein occlusion causes macular oedema/ischaemia treated in eye clinic; hypertensive retinopathy reflects blood-pressure severity. All need urgent ophthalmology, and artery occlusion also needs same-day stroke assessment. Do not use one drug regimen for all three.",
+   "Artery occlusion, non-cardioembolic secondary prevention after haemorrhage excluded and stroke team advice: clopidogrel 75 mg PO once daily long term (alternative aspirin-based regimen if clopidogrel unsuitable), plus high-intensity statin such as atorvastatin 80 mg PO once daily unless contraindicated/intolerated (lower dose if interactions, frailty or high adverse-effect risk), with blood-pressure, diabetes and smoking management. If atrial fibrillation is found, anticoagulation replaces antiplatelet therapy per stroke/cardiology guidance — do not combine routinely.",
+   "Consider giant cell arteritis in anyone over 50 with artery occlusion: scalp tenderness, jaw claudication, new headache or systemic symptoms need immediate specialist assessment and urgent corticosteroid pathway — do not delay for biopsy if vision is threatened.",
+   "Vein occlusion: no high-quality evidence for anticoagulant or antiplatelet drugs to treat the eye itself. Macular oedema is treated by ophthalmology with intravitreal anti-VEGF injections (agent, dose and interval set by the eye service; alternative intravitreal steroid implant in selected patients with intraocular-pressure/cataract monitoring), plus laser only for specific complications. Control blood pressure, lipids, diabetes and glaucoma risk.",
+   "Hypertensive retinopathy: confirm blood pressure and end-organ status. Malignant/accelerated hypertension (severe BP rise with retinopathy plus renal, cardiac or neurological involvement) is an emergency for monitored, controlled BP lowering in hospital — avoid rapid uncontrolled drops. Otherwise, start/optimise standard oral antihypertensive therapy per hypertension guidance and arrange eye and cardiovascular follow-up."
+  ],
+  "safety": "Antiplatelet/statin therapy does not restore vision already lost from artery occlusion and must not delay stroke work-up (carotid imaging, rhythm monitoring, GCA screen). Bleeding risk, allergy and interacting drugs must be checked; dual antiplatelet therapy is only for specific short-term stroke indications, not routine long-term use. Intravitreal treatment is specialist-administered — never prescribe it as a systemic drug. Rapid BP lowering in chronic severe hypertension can cause cerebral, coronary or renal ischaemia.",
+  "source": "American Heart Association scientific statement on central retinal artery occlusion; Royal College of Ophthalmologists retinal vein occlusion guideline; NICE stroke secondary-prevention principles (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Retention, constipation or pain",
+  "exclude": "Heterogeneous symptom cluster, not a single diagnosis: urinary retention needs bladder drainage and cause-finding (drugs, prostate, neurology, cauda equina red flags), constipation needs bowel regimen and obstruction exclusion, and pain needs source-specific analgesia. A generic Rx card covering all three would risk masking cauda equina syndrome, obstruction or sepsis; treat each identified cause on its own card/pathway."
+ },
+ {
+  "name": "Retained products or placenta (Tissue)",
+  "title": "Retained products / placenta — misoprostol for early-pregnancy tissue; postpartum placenta is obstetric emergency (adult)",
+  "lines": [
+   "Scope: distinguish early-pregnancy retained products of conception (after miscarriage) from retained placenta after delivery. They are managed differently; the misoprostol doses below are for early-pregnancy miscarriage tissue only, in a stable patient without infection or heavy bleeding, after ultrasound/clinical assessment and consent.",
+   "Incomplete miscarriage with retained tissue, medical management chosen: misoprostol 600 micrograms as a single vaginal dose (oral route is an acceptable alternative if the patient prefers; 800 micrograms single dose is an accepted aligned protocol in some services). Missed miscarriage: mifepristone 200 mg PO, then 48 hours later misoprostol 800 micrograms as a single vaginal dose. Expect cramping/bleeding within hours; provide analgesia/antiemetic as needed and clear return advice.",
+   "Alternatives: expectant management if stable and the patient prefers, or surgical management (manual vacuum aspiration / surgical evacuation) — preferred if heavy bleeding, haemodynamic instability, infection, suspected molar pregnancy, or patient choice. Urine pregnancy test at 3 weeks after medical management; return sooner if bleeding worsens, pain/fever develops, or test remains positive.",
+   "Infected retained tissue/septic miscarriage: urgent admission, broad-spectrum IV antibiotics per local sepsis/gynaecology protocol and prompt surgical evacuation — do not rely on misoprostol alone.",
+   "Retained placenta after vaginal delivery: call obstetrics/anaesthetics immediately, resuscitate, keep nil by mouth, and prepare for manual removal in theatre with uterotonics and antibiotics per obstetric protocol; do not use the early-pregnancy misoprostol regimen as a substitute. Check RhD status and give anti-D only if indicated by current local criteria."
+  ],
+  "safety": "Misoprostol in this setting is off-label in some jurisdictions; contraindications/cautions include suspected ectopic pregnancy, allergy, and instability/infection needing surgery. Heavy bleeding can occur — ensure access to emergency care and check haemoglobin/blood group. Retained tissue can also be molar pregnancy or, postpartum, placenta accreta spectrum: specialist assessment before instrumentation if imaging suggests abnormal adherence.",
+  "source": "NICE NG126 Ectopic pregnancy and miscarriage, medical management of miscarriage dosing; obstetric retained-placenta emergency principles (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Retained or neglected pessary with erosion or infection",
+  "title": "Retained/neglected pessary with erosion or infection — remove, rest, topical oestrogen (adult)",
+  "lines": [
+   "Scope: prolapse pessary left in too long causing vaginal erosion/ulceration, discharge, bleeding or infection. Treatment is careful removal and mucosal healing, not leaving the device in and adding antibiotics.",
+   "Remove the pessary gently with analgesia/lubrication and inspect all vaginal walls for erosion, ulceration, granulation, fistula and retained fragments. Deeply impacted/epithelialised pessary: examination under anaesthesia by gynaecology — do not force removal.",
+   "Leave the pessary out for a rest period, commonly 4-6 weeks for erosion, and use low-dose vaginal oestrogen to aid healing if postmenopausal/atrophic and no contraindication: estradiol 10 micrograms vaginal tablet once daily for 2 weeks, then one tablet twice weekly, reviewed against healing and ongoing need. Alternative: estriol vaginal cream per formulary dosing.",
+   "Take swabs if discharge/infection is suspected and treat confirmed infection with targeted antibiotics per culture/local gynaecology protocol; offensive discharge is often inflammation/erosion rather than infection, so routine empiric antibiotics are not automatic. Systemic sepsis, pelvic pain/fever or fistula symptoms need urgent gynaecology assessment and IV antibiotics per local sepsis protocol.",
+   "Re-fit only after mucosa has healed, with correct size/type, written self-care if appropriate, and a structured review/replacement schedule (commonly every 3-6 months if the patient cannot self-manage) to prevent recurrence."
+  ],
+  "safety": "Check oestrogen contraindications and unexplained vaginal bleeding: persistent bleeding/ulcer after pessary removal needs gynaecology assessment to exclude malignancy, and endometrial pathology should be considered. Vaginal oestrogen applicators can traumatise severely atrophic/ulcerated tissue — cream may be gentler initially. Urinary retention, faecal symptoms, continuous leakage or recurrent infection may indicate fistula or obstruction.",
+  "source": "IUGA expert opinion on vaginal pessaries and complications; estradiol 10-microgram vaginal tablet product dosing; specialist pessary-care reviews (summarised, not copied)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Retained foreign object",
+  "title": "Retained foreign object — safe removal first; antibiotics only for breach/infection (adult)",
+  "lines": [
+   "Scope: retained object in a body cavity/orifice or tissue (e.g. vaginal, rectal, urethral, nasal, ear, soft tissue). The drug card is secondary: locate the object (examination/imaging as appropriate), assess for perforation, obstruction, bleeding, necrosis and assault/safeguarding, and remove it by the safest route with analgesia/sedation/anaesthesia as needed. Sharp, glass, high, impacted or perforating objects need specialist/endoscopic/surgical removal — no blind traction, laxatives or enemas to expel a rectal object.",
+   "Analgesia and procedural sedation per local protocol, titrated to the patient; antibiotics are not routine for an uncomplicated, promptly removed object without tissue breach.",
+   "If perforation, deep tissue injury, pelvic/abdominal sepsis or significant contamination: resuscitate and give broad-spectrum IV antibiotics per local surgical protocol, e.g. initial ceftriaxone 2 g IV plus metronidazole 500 mg IV, then continue/adjust per microbiology, source control and allergy status. Alternative regimens per local antimicrobial policy, especially in penicillin allergy.",
+   "Update tetanus immunisation if status is unknown/incomplete or the wound is tetanus-prone, per national schedule (tetanus immunoglobulin only where criteria are met). After rectal/vaginal removal, inspect mucosa (e.g. sigmoidoscopy/speculum examination) for occult injury and observe for delayed perforation.",
+   "Consider sexual-assault, self-harm, psychiatric, intoxication and drug-concealment contexts sensitively; offer STI/HIV post-exposure assessment, emergency contraception and forensic referral where indicated and consented."
+  ],
+  "safety": "Retained button batteries, magnets, sharp objects and drug packets are time-critical special cases — follow specialist/toxicology advice and do not use generic removal advice. Fever, peritonism, free gas, bleeding or obstruction means surgical emergency, not observation. Document object type, completeness of removal and mucosal inspection; retained fragments cause ongoing infection.",
+  "source": "StatPearls rectal foreign-body removal and specialist foreign-body management principles (summarised, not copied); local antimicrobial/tetanus policy to be applied",
+  "audience": [
+   "adult"
+  ]
+ }
+]

@@ -68,7 +68,7 @@ const ctx = {}; vm.createContext(ctx);
 const get = k => vm.runInContext('(' + literal(main, k) + ')', ctx);
 const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'),
       PLAN = get('PLAN'), CCSPLIT = get('CCSPLIT'), CCRET = get('CCRET');
-/* 3.13.10: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.11: CPX moved from index.html to cpx.js (size split). */
 const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const w2 = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w2 });

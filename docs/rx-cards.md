@@ -97,3 +97,7 @@ uncovered, 143 both.
 - **3.13.10 batch 11**: 53 cards + 7 exclusions. Coverage: 846
   unique names, 1,287 of 3,344 positions. Adversarial all 60:
   2 confirmed errors fixed (oral clindamycin cap; CG178 citation).
+- **3.13.11 batch 12**: 51 cards + 9 exclusions. Coverage: 896
+  unique names, 1,340 of 3,344 positions. Adversarial all 60:
+  2 confirmed errors fixed (missed miscarriage mifepristone;
+  rabies vaccine product volume/schedule).

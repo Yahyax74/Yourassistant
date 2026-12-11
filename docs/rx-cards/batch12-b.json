@@ -1,0 +1,232 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: non-typhoidal Salmonella gastroenteritis in an adult. Uncomplicated disease in an immunocompetent adult needs no antibiotic — antibiotics do not shorten it and may prolong shedding. Give oral rehydration solution little and often, replacing ongoing losses; use IV 0.9% sodium chloride only if unable to drink, severely dehydrated or shocked, titrated to perfusion and urine output.",
+   "Paracetamol 1 g PO every 6 hours as required for fever or cramps (maximum 4 g/day; reduce if <50 kg, frail or hepatic risk). Avoid antimotility drugs if there is bloody diarrhoea, high fever or severe abdominal pain.",
+   "Give antibiotics, after stool and blood cultures, if severe/systemic illness or high risk of invasive disease (immunosuppression including HIV, older age with atherosclerosis or prosthetic valve/graft/joint, haemoglobinopathy, or bacteraemia): ciprofloxacin 500 mg PO twice daily for 7 days if susceptible and oral route reliable; extend and seek microbiology advice if immunocompromised.",
+   "If bacteraemic, vomiting or severely unwell: ceftriaxone 2 g IV once daily, with or without ciprofloxacin 400 mg IV twice daily until susceptibilities return, then narrow; bacteraemia usually needs at least 14 days total and a search for an endovascular or other metastatic focus.",
+   "Alternatives guided by susceptibility and allergy: azithromycin 500 mg PO once daily for 7 days, or co-trimoxazole 960 mg PO twice daily for 7 days. Typhoidal Salmonella (enteric fever) is outside this card and needs specialist treatment and notification pathways."
+  ],
+  "name": "Salmonella or bowel infection",
+  "safety": "Check local resistance — fluoroquinolone resistance is common in some regions, so do not continue ciprofloxacin blindly if not improving. Fluoroquinolones: tendon, QT, CNS and aortic risks; avoid in pregnancy and use caution with interacting QT-prolonging drugs. Persistent or relapsing bacteraemia in an older adult suggests infected aneurysm/graft — image the aorta. Apply enteric precautions and notify public health where required.",
+  "source": "IDSA infectious diarrhoea guideline principles; BNF ciprofloxacin, ceftriaxone, azithromycin and co-trimoxazole monographs (summarised, not copied)",
+  "title": "Salmonella bowel infection — rehydration first, antibiotics only if severe or high-risk (adult)"
+ },
+ {
+  "audience": [
+   "adult",
+   "women"
+  ],
+  "lines": [
+   "Surgical emergency: call gynaecology, theatre and anaesthetics immediately; resuscitation runs alongside transfer to theatre and must not delay haemorrhage control. Two large-bore IV cannulae, bloods including crossmatch, continuous monitoring, keep nil by mouth.",
+   "Give blood early under the major-haemorrhage protocol (emergency group O RhD-negative red cells if crossmatched blood is not yet available), with plasma/platelets and calcium as the protocol and blood results direct; use crystalloid only in small boluses while blood is coming, avoiding dilution and hypothermia. Tranexamic acid 1 g IV may be given early only if the local major-haemorrhage protocol directs it — it never substitutes for surgery or blood.",
+   "Analgesia if it does not delay theatre: morphine 2.5–5 mg IV titrated to pain and blood pressure, plus paracetamol 1 g IV/PO once (maximum 4 g/day; reduce if <50 kg or hepatic risk). Ondansetron 4 mg IV once for nausea if needed.",
+   "Definitive treatment is surgery — usually salpingectomy, laparoscopically if the patient's condition and surgical expertise allow, otherwise laparotomy. Methotrexate has no role in rupture or haemodynamic instability.",
+   "Anti-D: follow current NICE/local guidance by gestation and RhD status; where prophylaxis is indicated for an RhD-negative patient, give anti-D immunoglobulin at least 250 IU IM within 72 hours. Do not let anti-D delay resuscitation or theatre."
+  ],
+  "name": "Ruptured ectopic pregnancy",
+  "safety": "A shocked patient with a positive pregnancy test should not wait for ultrasound or beta-hCG before theatre. Avoid NSAIDs in hypovolaemia and impending surgery. Recheck haemoglobin, lactate, coagulation and fibrinogen during transfusion, and watch for transfusion reactions and hypothermia.",
+  "source": "NICE NG126 Ectopic pregnancy and miscarriage; BNF morphine, paracetamol, ondansetron and anti-D immunoglobulin monographs (summarised, not copied)",
+  "title": "Ruptured ectopic pregnancy — resuscitate and operate, no methotrexate (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First line is activity modification plus a physiotherapy-led progressive exercise programme; drugs only control pain so the patient can exercise. Avoid prolonged sling use and aggravating overhead loading.",
+   "Paracetamol 1 g PO every 6 hours as required (maximum 4 g/day; reduce if <50 kg, frail or hepatic risk), with or without ibuprofen 400 mg PO three times daily with food for the shortest effective period, typically 7–14 days then review.",
+   "Topical alternative or adjunct, especially if oral NSAID risk is high: diclofenac 1% gel 2 g applied to the shoulder four times daily (maximum 8 g/day to the upper limb), for up to 2 weeks then review.",
+   "If pain remains predominant after several weeks of analgesia and exercise, or function is very limited by pain: a single subacromial corticosteroid injection by a trained clinician, e.g. methylprednisolone acetate 40 mg into the subacromial space (often with local anaesthetic per local practice). Benefit is short-term, usually 4–8 weeks.",
+   "Do not repeat injections routinely — normally one, and no more than two in total for rotator cuff disorder. Refer to musculoskeletal/orthopaedic services if pain and function have not improved after about 3 months of comprehensive conservative care, or sooner if the diagnosis is uncertain."
+  ],
+  "name": "Rotator cuff tendonitis",
+  "safety": "NSAIDs: check renal function, GI bleeding risk, cardiovascular disease, asthma, anticoagulants and pregnancy (avoid in the third trimester); add gastroprotection if GI risk is high. Steroid injection: never inject into tendon substance; warn about transient pain flare, skin depigmentation/fat atrophy, infection (rare) and glucose rise in diabetes. Sudden weakness after trauma is a tear until proved otherwise, not tendonitis.",
+  "source": "NICE CKS Shoulder pain; BESS rotator cuff pathways; BNF paracetamol, ibuprofen, diclofenac gel and methylprednisolone monographs (summarised, not copied)",
+  "title": "Rotator cuff tendonitis — analgesia, exercise and selective steroid injection (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Acute traumatic tear with sudden pain and weakness or inability to actively raise the arm: urgent orthopaedic/musculoskeletal referral (within days, and under 6 weeks from injury) with shoulder X-ray to exclude fracture/dislocation; do not simply prescribe and review in months. Keep the arm supported for comfort but avoid prolonged immobilisation unless advised.",
+   "Analgesia: paracetamol 1 g PO every 6 hours as required (maximum 4 g/day; reduce if <50 kg, frail or hepatic risk), plus ibuprofen 400 mg PO three times daily with food for the shortest effective period if not contraindicated. Alternative topical diclofenac 1% gel 2 g to the shoulder four times daily (maximum 8 g/day to the upper limb).",
+   "For severe short-term pain despite the above, codeine 30–60 mg PO every 6 hours as required for a few days only (maximum 240 mg/day), with a laxative such as senna 15 mg PO at night if used regularly.",
+   "Degenerative tears without major trauma: physiotherapy-led exercise is first line for at least 3 months. A single subacromial methylprednisolone acetate 40 mg injection may be considered only if pain, not weakness, is predominant and surgery is not imminent — discuss with the shoulder service first in a confirmed full-thickness tear.",
+   "Surgery is considered for acute tears in younger/active patients, or persistent severe pain and functional limitation after a comprehensive conservative programme; no drug reattaches the tendon."
+  ],
+  "name": "Rotator cuff tear",
+  "safety": "NSAID and codeine cautions as usual: renal/GI/cardiovascular risk, sedation, constipation and dependence — keep opioid courses short. Repeated steroid injections may weaken tendon and complicate repair; normally no more than two, and avoid intratendinous injection. Progressive weakness, a hot swollen joint, or trauma with deformity needs same-day assessment.",
+  "source": "NICE CKS Shoulder pain; BESS/NHS rotator cuff tear referral pathways; BNF analgesic monographs (summarised, not copied)",
+  "title": "Rotator cuff tear — analgesia without masking weakness, early referral if traumatic (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: rib and/or sternal fracture in an adult after assessment for pneumothorax, haemothorax, pulmonary contusion, flail segment and, with sternal fracture, cardiac injury. The aim of analgesia is a patient who can breathe deeply, cough and mobilise; add incentive spirometry and physiotherapy.",
+   "Regular paracetamol 1 g PO/IV every 6 hours (maximum 4 g/day; reduce dose if <50 kg, frail or hepatic risk), plus ibuprofen 400 mg PO three times daily with food if no renal impairment, GI bleeding risk, active bleeding, severe heart failure or NSAID-sensitive asthma.",
+   "Add a weak opioid for moderate pain: dihydrocodeine 30 mg PO four times daily as required, or codeine 30–60 mg PO every 6 hours as required (maximum 240 mg/day). For severe pain: morphine immediate-release 10 mg PO every 4 hours as required, titrated to effect; in hospital, morphine 2.5–5 mg IV titrated or patient-controlled analgesia if repeated doses are needed.",
+   "With any opioid: senna 15 mg PO at night regularly, adjusted to bowel habit, and cyclizine 50 mg PO/IV every 8 hours as required for nausea (maximum 150 mg/day).",
+   "If pain still prevents deep breathing or coughing, or there are multiple/flail fractures, older age or chronic lung disease: urgent acute-pain/anaesthetic referral for regional analgesia (e.g. serratus anterior, erector spinae or paravertebral catheter, or epidural) rather than simply escalating opioids. Step analgesia down over 1–3 weeks as pain allows; rib pain commonly takes 2–6 weeks to settle."
+  ],
+  "name": "Rib or sternum fracture",
+  "safety": "Under-treated pain causes splinting, atelectasis and pneumonia; over-sedation does the same — monitor respiratory rate, oxygen saturation and sedation after strong opioids, especially in older or frail patients, and have naloxone available. Avoid NSAIDs with hypovolaemia, renal injury or bleeding. New breathlessness, hypoxia, haemoptysis, chest deformity or worsening pain needs urgent re-imaging and senior review.",
+  "source": "NHS rib-fracture analgesia guidelines; NICE NG38 Fractures pain-relief principles; BNF paracetamol, ibuprofen, opioid, senna and cyclizine monographs (summarised, not copied)",
+  "title": "Rib or sternum fracture — multimodal analgesia to allow deep breathing and cough (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: interstitial lung disease associated with rheumatoid arthritis or another systemic autoimmune/connective-tissue disease, managed jointly by respiratory and rheumatology. No drug on this card should be started in primary care; first exclude infection, cardiac failure, drug-induced lung disease and acute exacerbation, and define pattern and pace with HRCT and lung function.",
+   "Preferred first-line immunosuppression for most such ILD: mycophenolate mofetil PO, titrated by the specialist as tolerated — commonly starting 500 mg twice daily and increasing towards 1–1.5 g twice daily (about 2–3 g/day) — continued long-term with monitoring while benefit outweighs harm.",
+   "Short-term glucocorticoid bridging may be added by the specialist for inflammatory or rapidly progressive disease, e.g. prednisolone PO tapered over weeks to a few months; rapidly progressive disease may need methylprednisolone up to 1 g IV once daily for 3 days in hospital. Exception: avoid glucocorticoids as ILD treatment in systemic sclerosis because of scleroderma renal-crisis risk.",
+   "Alternatives or add-on agents, specialist-chosen by disease and pattern: rituximab, azathioprine, cyclophosphamide or tocilizumab; do not use methotrexate, leflunomide or TNF inhibitors to treat the ILD itself, and review whether any current drug is causing lung injury.",
+   "If there is a progressive fibrosing phenotype despite immunosuppression: nintedanib 150 mg PO twice daily with food, reduced to 100 mg twice daily if not tolerated, initiated and monitored by the specialist ILD service. Add oxygen if hypoxaemic, vaccinations, smoking cessation, pulmonary rehabilitation and transplant referral where appropriate."
+  ],
+  "name": "Rheumatoid / connective-tissue ILD",
+  "safety": "Mycophenolate is teratogenic — pregnancy must be excluded and effective contraception ensured; monitor FBC and liver function and watch for infection and GI intolerance. Screen for latent infection before immunosuppression and consider Pneumocystis prophylaxis when prednisolone-equivalent is at least 20 mg daily for at least 4 weeks or with combination therapy. Nintedanib commonly causes diarrhoea and liver-enzyme rises, and increases bleeding risk — check LFTs and anticoagulant use. New fever, cough or hypoxia on immunosuppression is infection until proved otherwise.",
+  "source": "2023 ACR/CHEST guideline for ILD in systemic autoimmune rheumatic diseases; BNF mycophenolate, prednisolone, methylprednisolone and nintedanib monographs (summarised, not copied)",
+  "title": "Rheumatoid / connective-tissue ILD — specialist immunosuppression, antifibrotic if progressive fibrosis (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: cytomegalovirus retinitis, usually in advanced HIV or other severe immunosuppression — a sight-threatening emergency needing same-day ophthalmology and HIV/infectious-diseases input. Do not wait for CMV blood results before referral.",
+   "If oral absorption is reliable and renal function allows: valganciclovir 900 mg PO twice daily with food for induction, usually 14–21 days and until the retina is controlled, then 900 mg PO once daily maintenance until immune recovery criteria are met under specialist direction.",
+   "Alternative if severely ill, unable to absorb oral drug, or immediately sight-threatening disease needs IV therapy: ganciclovir 5 mg/kg IV every 12 hours for 14–21 days, renally adjusted, then step down to oral valganciclovir maintenance as above.",
+   "Ophthalmology may add intravitreal ganciclovir (commonly 2 mg per injection, about weekly during induction) for immediately sight-threatening lesions; intravitreal treatment alone does not protect the other eye or prevent systemic CMV, so systemic therapy is still required.",
+   "Optimise antiretroviral therapy or reduce other immunosuppression with the specialist team, timing ART to balance immune-recovery uveitis risk; foscarnet or other salvage agents are specialist-only alternatives for intolerance or resistance."
+  ],
+  "name": "Retinitis from infection (CMV)",
+  "safety": "Valganciclovir/ganciclovir cause myelosuppression and renal injury — check FBC and creatinine at baseline and regularly, adjust dose for renal function, and review interacting marrow-suppressing drugs. Both are teratogenic and may impair fertility; use effective contraception. New floaters, field loss or reduced vision in the other eye needs urgent review; stopping maintenance too early risks relapse and blindness.",
+  "source": "Valganciclovir/ganciclovir product information and HIV opportunistic-infection guidance for CMV retinitis; BNF monographs (summarised, not copied)",
+  "title": "CMV retinitis — urgent ophthalmology and systemic valganciclovir (adult)"
+ },
+ {
+  "exclude": "No drug treatment seals a retinal tear: management is same-day/urgent ophthalmology assessment with laser retinopexy or cryotherapy for symptomatic tears, observation only for selected low-risk breaks, and surgery if detachment has occurred. An Rx card could falsely imply drops or tablets are an alternative and delay sight-saving treatment; analgesia is not normally required as tears are painless.",
+  "name": "Retinal tear"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: minor aphthae (small, round, painful ulcers healing within about 7–14 days without scarring). Mild infrequent ulcers may need no drug treatment; avoid triggers such as oral trauma and irritant foods, and use a saline mouthwash for comfort.",
+   "First line if treatment is needed: hydrocortisone oromucosal (mucoadhesive buccal) tablets 2.5 mg, one allowed to dissolve slowly in contact with the ulcer four times daily for 5 days; do not suck or swallow the tablet whole.",
+   "Alternatives: triamcinolone acetonide 0.1% oral paste applied thinly to the ulcer two to three times daily, or betamethasone soluble tablets 500 micrograms dissolved in 10–20 mL water, rinsed around the mouth for a few minutes and spat out, four times daily (unlicensed use) — each for the shortest course that settles the episode, typically up to 5–7 days.",
+   "For pain: benzydamine hydrochloride 0.15% mouthwash 15 mL rinsed every 1.5–3 hours as required, or benzydamine 0.15% oromucosal spray 4–8 sprays every 1.5–3 hours as required. Chlorhexidine 0.2% mouthwash 10 mL twice daily may help oral hygiene during an episode; separate it from toothpaste use.",
+   "Systemic steroids and other immunosuppressants are not for minor aphthae. If ulcers are frequent, large, prolonged or disabling, check ferritin, B12, folate and coeliac serology and review drugs, and refer to oral medicine."
+  ],
+  "name": "Recurrent aphthous stomatitis (minor)",
+  "safety": "Topical steroids can promote oral candidiasis — use the shortest effective course and review if white plaques or soreness develop. Betamethasone mouthwash must be spat out, not swallowed. Any unexplained mouth ulcer lasting more than 3 weeks needs urgent specialist referral to exclude oral cancer; genital ulcers, eye inflammation, diarrhoea or weight loss suggest systemic disease rather than simple aphthae.",
+  "source": "BNF treatment summary: oral ulceration and inflammation; BNF hydrocortisone oromucosal, benzydamine and chlorhexidine monographs (summarised, not copied)",
+  "title": "Minor recurrent aphthous stomatitis — topical steroid and pain relief (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this label covers two different treatments, so establish which is present first — take a sexual history, test rectal swabs for gonorrhoea and chlamydia (including LGV typing if positive), syphilis and HIV serology, stool infection screen, and assess IBD extent and severity. Do not start rectal steroids until infection has been considered.",
+   "Ulcerative proctitis, mild to moderate: mesalazine 1 g suppository rectally once daily at bedtime, continued if effective; review response at 2–4 weeks. If response is incomplete, add oral mesalazine (commonly 2.4–4.8 g PO daily in one or divided doses by brand) and/or increase suppository frequency under IBD-team advice.",
+   "If topical mesalazine is insufficient or not tolerated: prednisolone 5 mg suppository rectally twice daily for 2–4 weeks, usually while continuing mesalazine. Severe or refractory proctitis needs gastroenterology input; oral prednisolone 40 mg once daily tapering by 5 mg weekly is a specialist-directed option, with bone and gastroprotection assessed.",
+   "Acute infectious proctitis, treat empirically after swabs if sexually acquired infection is likely: ceftriaxone 1 g IM as a single dose plus doxycycline 100 mg PO twice daily for 7 days; extend doxycycline to 21 days if LGV is confirmed or strongly suspected (bloody discharge, ulcers, tenesmus with positive rectal chlamydia).",
+   "Add aciclovir 400 mg PO three times daily for 7–10 days if herpes simplex is suspected (painful perianal/rectal ulcers), treat partners, advise abstinence until treatment is complete and partners are treated, and arrange test of cure/follow-up through sexual-health services. Crohn's proctitis, radiation proctitis and solitary rectal ulcer need specialist-directed therapy outside this card."
+  ],
+  "name": "Rectal inflammation (IBD / proctitis / infection)",
+  "safety": "Mesalazine: check renal function and watch for hypersensitivity, pancreatitis and blood dyscrasias; report unexplained bleeding, bruising, sore throat or fever. Doxycycline: photosensitivity, oesophagitis (take upright with water) and avoid in pregnancy. Ceftriaxone: check cephalosporin/penicillin allergy history. Rectal bleeding with severe pain, fever, tachycardia, >6 bloody stools daily or systemic upset may be severe colitis or sepsis — admit and involve gastroenterology/surgery urgently.",
+  "source": "NICE NG130 Ulcerative colitis management; BSG IBD consensus guidance; CDC/BASHH sexually transmitted proctitis guidance; BNF mesalazine, prednisolone, ceftriaxone, doxycycline and aciclovir monographs (summarised, not copied)",
+  "title": "Rectal inflammation — separate IBD proctitis from infectious proctitis before prescribing (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: tender regional nodes draining a local source such as skin infection, dental infection, pharyngitis or a wound. Reactive nodes from viral or non-bacterial inflammation need no antibiotic: treat the source, give paracetamol 1 g PO every 6 hours as required (maximum 4 g/day; reduce if <50 kg or hepatic risk) and/or ibuprofen 400 mg PO three times daily with food short-term if not contraindicated, and review.",
+   "If bacterial lymphadenitis is likely (hot, tender, enlarging nodes with a bacterial source, fever or spreading cellulitis/lymphangitis): flucloxacillin 500 mg–1 g PO four times daily for 7 days, then review and extend only if still improving but not resolved. Take cultures from the source and blood cultures if systemically unwell before starting, without delaying treatment in sepsis.",
+   "Penicillin-allergic alternative: doxycycline 100 mg PO twice daily for 7 days, adjusted by local antimicrobial policy and culture results; clarithromycin 500 mg PO twice daily for 7 days is another alternative if doxycycline is unsuitable, subject to interactions and QT risk.",
+   "Severe infection, sepsis, immunocompromise or inability to take oral drugs: admit for flucloxacillin 1–2 g IV four times daily (renally adjusted) and senior/microbiology review; use vancomycin dosed by weight and levels instead if MRSA is suspected or there is true penicillin allergy.",
+   "A fluctuant node/abscess needs drainage and culture, not antibiotics alone. Dental, tonsillar, skin or bite sources each need their own source control and, for bites or dental infection, different antimicrobial cover per local policy."
+  ],
+  "name": "Reactive / bacterial lymphadenitis from a local source",
+  "safety": "Nodes that keep enlarging, are hard/fixed, supraclavicular, associated with weight loss, night sweats or persistent fever, or fail to settle within about 2–4 weeks need urgent investigation for tuberculosis, lymphoma or metastatic disease rather than repeated antibiotic courses. Flucloxacillin can cause cholestatic jaundice, especially in older patients and longer courses — stop and seek advice if jaundice or dark urine develops. Doxycycline: photosensitivity and oesophagitis; avoid in pregnancy.",
+  "source": "NICE NG141 Cellulitis and erysipelas antimicrobial prescribing principles; BNF flucloxacillin, doxycycline and clarithromycin monographs (summarised, not copied)",
+  "title": "Reactive or bacterial lymphadenitis — treat the source, antibiotics only for bacterial infection (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: early reaction during or within hours of antivenom (antivenin) infusion. Stop or pause the infusion immediately, call for help, assess airway, breathing and circulation, give oxygen if hypoxaemic, and seek toxicology/poisons-centre advice. Adrenaline must be at the bedside before any antivenom is given.",
+   "Anaphylaxis (airway swelling, bronchospasm, hypotension or collapse): adrenaline 0.5 mg IM (0.5 mL of 1 mg/mL, 1:1000) into the anterolateral thigh immediately; repeat every 5 minutes as needed according to response. Do not delay adrenaline to give antihistamines or steroids.",
+   "For hypotension: sodium chloride 0.9% or balanced crystalloid 500–1000 mL IV rapidly, repeated to response with monitoring. For bronchospasm persisting despite adrenaline: salbutamol 5 mg nebulised, repeated as needed.",
+   "Adjuncts only after adrenaline and resuscitation are under way: chlorphenamine 10 mg IV once and hydrocortisone 100–200 mg IV once. For a pyrogenic reaction (fever, rigors) without anaphylaxis: slow or pause the infusion and give paracetamol 1 g PO/IV once (maximum 4 g/day; reduce if <50 kg or hepatic risk).",
+   "Once the reaction is controlled, toxicology may advise restarting antivenom at a slower rate with close monitoring if envenoming still warrants it — a reaction is not an automatic reason to abandon life-saving antivenom. Delayed serum sickness days later (fever, rash, joint pains): chlorphenamine 4 mg PO four times daily and prednisolone 5 mg PO four times daily initially, tapered over about 1–2 weeks under specialist advice."
+  ],
+  "name": "Reaction to antivenin",
+  "safety": "Use IM adrenaline, not IV bolus, unless cardiac arrest or expert critical-care direction with monitoring. Antihistamines and steroids do not treat airway obstruction or shock. Observe for biphasic reaction and for recurrent envenoming after antivenom is stopped. Skin/sensitivity testing does not reliably predict reactions and should not delay indicated antivenom.",
+  "source": "WHO snakebite antivenom guidance; Resuscitation Council UK anaphylaxis principles; BNF adrenaline, chlorphenamine, hydrocortisone, salbutamol and prednisolone monographs (summarised, not copied)",
+  "title": "Reaction to antivenin — stop infusion, adrenaline first for anaphylaxis (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Treat every potential exposure as urgent and follow national rabies risk assessment/public-health advice the same day; do not wait for animal test results if prophylaxis is advised. Wash the wound immediately and thoroughly with soap and running water for about 15 minutes, then apply povidone-iodine or alcohol-based antiseptic if available; avoid primary suturing where possible.",
+   "Previously unvaccinated, immunocompetent adult: rabies vaccine one full dose by product (Rabipur 1 mL; Verorab 0.5 mL) IM into the deltoid on days 0, 3, 7 and 14 (four-dose schedule), using a cell-culture vaccine; some national programmes use a five-dose or intradermal regimen — follow the local schedule exactly and document batch and sites.",
+   "Add rabies immunoglobulin for category III exposure (transdermal bite/scratch, mucous-membrane contamination, bat exposure as locally defined) and for immunocompromised patients with category II exposure: human rabies immunoglobulin 20 IU/kg once, infiltrated into and around the wound as much as anatomically feasible, with any remainder IM at a site distant from the vaccine. Give with the first vaccine dose if possible, and no later than 7 days after it.",
+   "Previously fully vaccinated: rabies vaccine one full dose by product (Rabipur 1 mL; Verorab 0.5 mL) IM on days 0 and 3 only, with no immunoglobulin. Immunocompromised patients need the extended schedule (an additional day-28 dose) plus immunoglobulin and specialist advice.",
+   "Separately assess tetanus status and bacterial bite infection, and treat those on their own merits; neither replaces rabies prophylaxis.",
+   "Schedule: UK/BNF — immunocompetent days 0, 3, 7 and 21; immunosuppressed days 0, 3, 7, 14 and 30 with immunoglobulin. The days 0, 3, 7, 14 (+28 if immunosuppressed) schedule is the US CDC schedule — follow local public-health advice."
+  ],
+  "name": "Rabies exposure",
+  "safety": "Never exceed 20 IU/kg human immunoglobulin — excess can blunt the vaccine response — and never give immunoglobulin and vaccine in the same syringe or anatomical site. Pregnancy and breastfeeding are not contraindications to post-exposure prophylaxis. Once clinical rabies develops it is almost invariably fatal, so late presentation still warrants urgent specialist/public-health advice rather than reassurance.",
+  "source": "WHO rabies post-exposure prophylaxis guidance; CDC rabies biologics guidance; BNF rabies vaccine and immunoglobulin monographs (summarised, not copied)",
+  "title": "Rabies exposure — wash wound, vaccine and immunoglobulin without delay (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: deep muscle infection (pyomyositis) or bone infection (osteomyelitis) presenting with overlying redness — not simple cellulitis. Admit, take blood cultures, arrange urgent MRI and orthopaedic/infection-specialist review, and look for abscess, septic arthritis, endocarditis and metastatic infection. Drainable pus needs drainage/debridement and culture; antibiotics alone will fail without source control.",
+   "Empirical first line in an adult with normal renal function, after cultures and without delaying treatment in sepsis: flucloxacillin 2 g IV four times daily, targeting Staphylococcus aureus, the commonest pathogen in both conditions.",
+   "True penicillin allergy or suspected MRSA: vancomycin IV dosed by weight, renal function and levels under local policy, or clindamycin 600 mg IV four times daily if advised by microbiology. Add Gram-negative or anaerobic cover only on specialist advice, e.g. immunocompromise, diabetes with foot involvement, penetrating injury or injecting-drug use.",
+   "Duration is prolonged and specialist-set: pyomyositis usually about 3–4 weeks total (range 2–6 weeks by response and drainage), osteomyelitis usually about 6 weeks total for acute infection. IV-to-oral switch, choice of oral agent and any rifampicin/fusidic-acid combination are microbiology decisions based on cultures — never rifampicin alone.",
+   "Analgesia: paracetamol 1 g PO/IV every 6 hours (maximum 4 g/day; reduce if <50 kg or hepatic risk), plus opioid only as needed short-term with laxative cover; rest and elevate the limb initially, then physiotherapy as infection settles."
+  ],
+  "name": "Pyomyositis or osteomyelitis under the redness",
+  "safety": "Persistent fever, rising CRP or ongoing pain after 48–72 hours suggests undrained abscess, wrong organism or a second focus — re-image rather than simply continuing. Monitor FBC, renal and liver function on prolonged flucloxacillin (cholestatic jaundice, interstitial nephritis), vancomycin levels and renal function, and clindamycin-associated C. difficile diarrhoea. Chronic osteomyelitis, prosthetic material or diabetic-foot infection follows different specialist pathways.",
+  "source": "BNF musculoskeletal infection antibacterial summary; NHS acute osteomyelitis antimicrobial guidelines; IDSA skin and soft-tissue infection principles for pyomyositis (summarised, not copied)",
+  "title": "Pyomyositis or osteomyelitis under the redness — deep infection, IV anti-staphylococcal therapy and source control (adult)"
+ },
+ {
+  "audience": [
+   "child"
+  ],
+  "lines": [
+   "Scope: infantile hypertrophic pyloric stenosis in a young infant with projectile non-bilious vomiting. Admit under paediatrics/paediatric surgery, keep nil by mouth, pass a nasogastric tube if vomiting persists, and confirm with ultrasound. Surgery is urgent but not an emergency — correction of fluid and electrolyte disturbance comes first.",
+   "If clinically dehydrated: sodium chloride 0.9% 10 mL/kg IV as a bolus, then reassess perfusion, capillary refill and urine output before repeating; monitor glucose closely.",
+   "Then give maintenance plus deficit replacement with sodium chloride 0.9% with glucose 5% and potassium chloride 10 mmol per 500 mL IV at about 150 mL/kg/day until electrolytes correct, reducing to about 100 mL/kg/day once corrected, all under local paediatric fluid policy and strict fluid-balance charting.",
+   "Replace nasogastric/vomit losses mL-for-mL with sodium chloride 0.9% with potassium chloride 10 mmol per 500 mL IV. Check urea and electrolytes, blood gas and glucose at least 12-hourly during correction.",
+   "Proceed to pyloromyotomy (laparoscopic or open) once bicarbonate is <28 mmol/L, chloride >100 mmol/L and potassium has normalised, as directed by the surgical/anaesthetic team. A proton-pump inhibitor is only for blood-stained aspirates, dosed by weight from the BNF for Children on specialist advice."
+  ],
+  "name": "Pyloric stenosis",
+  "safety": "Operating with uncorrected hypochloraemic, hypokalaemic metabolic alkalosis risks postoperative hypoventilation and apnoea. Check urine output and potassium before and during potassium-containing fluids, watch for fluid overload, and do not use hypotonic fluids. Bilious vomiting, blood in stool, fever or a sick-looking infant suggests a different surgical emergency — escalate immediately.",
+  "source": "NHS paediatric pyloric stenosis clinical guidelines (Royal Cornwall and NHS Greater Glasgow and Clyde); BNF for Children fluid principles (summarised, not copied)",
+  "title": "Pyloric stenosis — correct dehydration and alkalosis before pyloromyotomy (child)"
+ }
+]
