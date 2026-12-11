@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Inflammatory disease",
+    "exclude": "This is a non-specific label for fever from many inflammatory causes with no single drug treatment; identify and treat the underlying infection, autoimmune or other cause rather than giving empiric anti-inflammatory therapy."
+  },
+  {
+    "name": "Inhalation (airway) burn",
+    "title": "Inhalation/airway burn — high-flow oxygen, early airway control, bronchodilator only for bronchospasm",
+    "lines": [
+      "Scope: suspected thermal/chemical airway injury after fire or smoke exposure in an adult; this is an airway emergency — assess for soot, singed nasal hairs, hoarseness, stridor and facial burns, involve anaesthetics/critical care and the burns centre early, and intubate before progressive oedema makes it impossible. Check carboxyhaemoglobin, lactate and blood gases.",
+      "Give high-flow oxygen via non-rebreather mask initially (100% oxygen where carbon monoxide poisoning is possible), then titrate to target saturations once carbon monoxide is excluded/cleared.",
+      "For bronchospasm/wheeze: salbutamol 5 mg by oxygen-driven nebuliser, repeated as needed according to response and heart rate/potassium. Nebulised heparin and/or N-acetylcysteine for moderate-severe inhalation injury are burns-centre decisions only, as evidence and regimens vary.",
+      "Alternatives/escalation: if cyanide poisoning is suspected (closed-space fire, coma, severe lactic acidosis or cardiovascular compromise), give hydroxocobalamin 5 g intravenously and seek poisons-centre advice; a second 5 g dose may be advised. Do not give prophylactic antibiotics or corticosteroids for inhalation injury; treat documented infection and use lung-protective ventilation/bronchoscopy in critical care."
+    ],
+    "safety": "Airway oedema can progress rapidly — do not delay intubation or transfer for drug therapy. Salbutamol causes tachycardia, tremor, hypokalaemia and lactic acidosis. Hydroxocobalamin turns skin/urine red and interferes with some laboratory and co-oximetry measurements; take bloods first if this does not delay treatment.",
+    "source": "ISBI/expert-panel burn inhalation injury guidance and BNF salbutamol/hydroxocobalamin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inhaled foreign body / upper airway obstruction",
+    "exclude": "No drug removes an inhaled foreign body or relieves mechanical upper-airway obstruction; management is immediate airway manoeuvres/resuscitation and urgent ENT, anaesthetic or bronchoscopy removal."
+  },
+  {
+    "name": "Inhaled or swallowed tooth",
+    "exclude": "No drug treatment retrieves an inhaled or swallowed tooth; management is airway assessment, imaging to locate it, and bronchoscopic/endoscopic removal or observation with safety-netting if it has passed into the gut."
+  },
+  {
+    "name": "Injecting-related skin/soft-tissue infection or abscess",
+    "title": "Injecting-related skin/soft-tissue infection — drain abscess, flucloxacillin for cellulitis, watch for necrotising infection",
+    "lines": [
+      "Scope: cellulitis, abscess or ulcer at injecting sites in an adult. Incision and drainage is the definitive treatment for a fluctuant abscess — antibiotics do not replace it. Send pus/wound swab, check tetanus status, assess for endocarditis, deep vein thrombosis, necrotising fasciitis and sepsis, and offer harm-reduction, wound care and blood-borne virus testing/vaccination.",
+      "Mild-moderate cellulitis without systemic upset: flucloxacillin 500 mg to 1 g orally four times daily for 5-7 days, reviewing at 48 hours and extending only if still improving but not resolved. A small drained abscess with no surrounding cellulitis and no systemic features may need no antibiotic.",
+      "Severe, spreading or systemic infection: flucloxacillin 1-2 g intravenously four times daily initially, stepping down to oral when improving, usually 7 days total and longer only on microbiology advice. Add broader cover only on microbiology advice if Gram-negative/anaerobic infection, contamination or necrotising infection is suspected — the latter needs emergency surgical debridement, not antibiotics alone.",
+      "Alternatives: for penicillin allergy or suspected MRSA, doxycycline 100 mg orally twice daily for 5-7 days (mild-moderate), or intravenous vancomycin dosed by weight/levels per local policy if severe, guided by cultures and microbiology. Analgesia with paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g/day, as needed."
+    ],
+    "safety": "Pain out of proportion, bullae, crepitus, rapid spread, hypotension or dusky skin means possible necrotising fasciitis — emergency surgery. Flucloxacillin can cause cholestatic jaundice (more likely with prolonged courses) and interacts with warfarin; doxycycline causes photosensitivity and oesophagitis and is avoided in pregnancy. Do not delay drainage or sepsis treatment for swab results.",
+    "source": "NICE NG141 cellulitis antimicrobial guidance, NHS injecting-related skin infection formularies and BNF flucloxacillin/doxycycline dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inner collarbone dislocation",
+    "exclude": "No drug treatment reduces a sternoclavicular (inner collarbone) dislocation; it needs urgent orthopaedic assessment and imaging, with emergency reduction/surgery for posterior dislocation threatening airway or great vessels."
+  },
+  {
+    "name": "Insulinoma",
+    "title": "Insulinoma — treat hypoglycaemia, diazoxide first-line medical therapy, surgery is definitive",
+    "lines": [
+      "Scope: endogenous hyperinsulinaemic hypoglycaemia from an insulinoma in an adult, confirmed biochemically and localised under endocrinology care. Surgical resection is the definitive treatment for localised benign disease; drugs control hypoglycaemia while awaiting surgery or if surgery is impossible/declined. Frequent small carbohydrate meals and a bedtime snack help.",
+      "Acute hypoglycaemia: if conscious and able to swallow, fast-acting glucose 15-30 g orally, repeated after 15 minutes if still low, followed by long-acting carbohydrate. If unable to swallow, give intravenous glucose per local hypoglycaemia protocol and start a glucose infusion if hypoglycaemia recurs, with close monitoring.",
+      "Diazoxide is first-line medical therapy: start at about 5 mg/kg/day orally in 2-3 divided doses under specialist supervision, titrated to glucose and tolerability (published adult regimens often start 50 mg two to three times daily). A thiazide diuretic is often added by the specialist to counter fluid retention.",
+      "Alternatives: octreotide 50 micrograms subcutaneously every 8 hours initially, titrated by response (up to 500 micrograms every 8 hours in published protocols), or a long-acting somatostatin analogue, specialist-only — test the first dose under observation because it can paradoxically worsen hypoglycaemia by suppressing glucagon. Everolimus or other therapy for malignant/unresectable disease is oncology/endocrinology-led."
+    ],
+    "safety": "Diazoxide commonly causes fluid retention/oedema (can precipitate heart failure), hypertrichosis, nausea, hyperuricaemia and blood dyscrasias — monitor weight, blood pressure, electrolytes, urate and FBC. Octreotide causes gallstones/biliary sludge, gastrointestinal upset and glucose disturbance. Never let drug therapy delay localisation and surgical referral.",
+    "source": "Endocrine Society/ENETS-aligned insulinoma and hyperinsulinaemic hypoglycaemia reviews for diazoxide/octreotide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Internal bleeding (brain, cavities)",
+    "title": "Internal bleeding — source control and transfusion first; tranexamic acid only in trauma, reverse anticoagulation",
+    "lines": [
+      "Scope: major internal bleeding into brain, chest, abdomen or other cavities in an adult. Drugs are adjuncts only: activate the major haemorrhage protocol, give balanced blood products, keep the patient warm, correct calcium, and get immediate surgical/interventional-radiology/neurosurgical source control. Stop anticoagulants and antiplatelets and seek haematology advice.",
+      "Traumatic bleeding only: tranexamic acid 1 g intravenously over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g intravenously over 8 hours. Do not start it more than 3 hours after injury unless hyperfibrinolysis is demonstrated. It is not routine treatment for spontaneous intracerebral or gastrointestinal bleeding.",
+      "Warfarin-associated major bleeding: four-factor prothrombin complex concentrate 25-50 units/kg intravenously (dose by INR/weight per local protocol) plus phytomenadione (vitamin K) 5 mg by slow intravenous injection, without waiting for the INR if bleeding is life-threatening; recheck INR after treatment.",
+      "Alternatives/escalation: direct oral anticoagulant or heparin reversal, platelet transfusion and fibrinogen replacement are haematology-guided and indication-specific; platelet transfusion is not routine for antiplatelet-associated intracerebral haemorrhage. Permissive hypotension until surgical control may apply in trauma without brain injury, per the trauma team."
+    ],
+    "safety": "Tranexamic acid given late after trauma may increase mortality and can cause seizures at high dose; rapid intravenous injection causes hypotension. Prothrombin complex concentrate is prothrombotic and vitamin K given intravenously can rarely cause anaphylactoid reactions — give slowly with monitoring. Reversal never substitutes for stopping the bleeding source.",
+    "source": "NICE NG39 major trauma, BSH major haemorrhage/anticoagulant reversal guidance and BNF tranexamic acid/vitamin K dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Internal chest or abdominal injury",
+    "exclude": "No drug treatment repairs internal chest or abdominal injury; management is trauma resuscitation, imaging and surgical/interventional source control, with tranexamic acid and transfusion as adjuncts under the major haemorrhage protocol."
+  },
+  {
+    "name": "Internuclear ophthalmoplegia (MS or brainstem stroke)",
+    "title": "Internuclear ophthalmoplegia — steroids only for a disabling MS relapse, not for stroke",
+    "lines": [
+      "Scope: internuclear ophthalmoplegia from a multiple sclerosis relapse or a brainstem stroke in an adult; urgent neurology/stroke assessment and MRI distinguish the two, because drug treatment differs completely. Patching one eye or prisms can relieve diplopia while awaiting recovery.",
+      "If this is a functionally limiting MS relapse (new symptoms over 24 hours, infection excluded, discussed with the MS team): methylprednisolone 500 mg orally once daily for 5 days, taken in the morning with food. This hastens recovery but does not change long-term outcome; no taper is routinely needed after this course.",
+      "Alternative for severe relapse, vomiting, previous oral intolerance or inpatient care: methylprednisolone 1 g intravenously once daily for 3 days, on neurology advice. Add gastric protection, e.g. omeprazole 20 mg orally once daily during the course, only if at risk of peptic ulceration or on NSAIDs/antithrombotics.",
+      "Alternatives/escalation: if this is a brainstem stroke, do not give steroids — management is acute stroke care and secondary prevention (antiplatelet, statin, anticoagulation if atrial fibrillation, risk-factor control) prescribed by the stroke team. Plasma exchange for a severe steroid-unresponsive MS relapse is specialist-only."
+    ],
+    "safety": "High-dose methylprednisolone causes insomnia, mood change/psychosis, hyperglycaemia, hypertension, fluid retention and infection risk, and rarely avascular necrosis; exclude/treat infection (especially urinary) first and monitor glucose and blood pressure, particularly in diabetes. Avoid frequent or prolonged courses without neurology advice.",
+    "source": "NICE NG220 multiple sclerosis relapse guidance and NHS MS relapse protocols for methylprednisolone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Intracerebral haemorrhage",
+    "title": "Intracerebral haemorrhage — early smooth blood-pressure lowering and anticoagulant reversal",
+    "lines": [
+      "Scope: acute spontaneous intracerebral haemorrhage in an adult, managed with stroke/neurosurgery and critical care as needed. Stop anticoagulants/antiplatelets, keep nil by mouth until swallow is assessed, treat seizures if they occur (not prophylactically), and do not give tranexamic acid, steroids or routine platelet transfusion.",
+      "Blood pressure: if presenting within 6 hours with systolic pressure 150-220 mmHg, offer rapid lowering aiming for systolic 130-140 mmHg within 1 hour of starting treatment and maintain for at least 7 days; consider the same beyond 6 hours or above 220 mmHg on specialist advice, avoiding abrupt large falls and systolic below 130 mmHg.",
+      "Labetalol 10-20 mg intravenously over 1-2 minutes, repeated or doubled every 10 minutes to a maximum cumulative 300 mg, or as a titrated infusion, with frequent blood-pressure monitoring. Alternative where available and labetalol is unsuitable: nicardipine infusion starting at 5 mg/hour intravenously, increased by 2.5 mg/hour every 5-15 minutes to a maximum of 15 mg/hour.",
+      "Alternatives/escalation: warfarin-associated haemorrhage needs four-factor prothrombin complex concentrate 25-50 units/kg intravenously plus phytomenadione 5 mg by slow intravenous injection immediately; other anticoagulant reversal is haematology-guided. Neurosurgical evacuation, external ventricular drainage and intracranial-pressure management are specialist decisions."
+    ],
+    "safety": "Labetalol is avoided in asthma, bradycardia/heart block and decompensated heart failure; nicardipine can cause reflex tachycardia and headache. Over-rapid or excessive blood-pressure lowering risks cerebral and renal hypoperfusion — smooth, monitored titration is essential. Prothrombin complex concentrate is prothrombotic.",
+    "source": "NICE NG128 stroke guidance, AHA/ASA spontaneous intracerebral haemorrhage guideline and BNF labetalol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Intracerebral or subarachnoid bleed",
+    "title": "Intracerebral/subarachnoid bleed after head injury — tranexamic acid early; nimodipine only if aneurysmal",
+    "lines": [
+      "Scope: intracerebral or subarachnoid blood on imaging after head injury in an adult, with neurosurgical referral. Distinguish traumatic bleeding from a ruptured aneurysm, because nimodipine is for aneurysmal subarachnoid haemorrhage only. Stop anticoagulants and reverse them urgently (see below).",
+      "Traumatic brain injury with bleeding: tranexamic acid 1 g intravenously over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g intravenously over 8 hours (some head-injury protocols use a single 2 g intravenous dose — follow local protocol). Do not start more than 3 hours after injury.",
+      "Aneurysmal subarachnoid haemorrhage only: nimodipine 60 mg orally (or by nasogastric tube) every 4 hours for 21 days, started as soon as possible and within 96 hours, alongside urgent aneurysm securing by coiling/clipping. Reduce to 30 mg every 4 hours if hypotension or hepatic impairment requires it, on specialist advice.",
+      "Alternatives/escalation: warfarin reversal with four-factor prothrombin complex concentrate 25-50 units/kg intravenously plus phytomenadione 5 mg by slow intravenous injection; other reversal is haematology-guided. Blood-pressure targets, seizure treatment, hydrocephalus drainage and vasospasm management are neurosurgical/critical-care decisions."
+    ],
+    "safety": "Nimodipine commonly lowers blood pressure and must never be given intravenously from oral preparations; avoid enzyme-inducing/inhibiting interactions and grapefruit. Tranexamic acid after 3 hours may cause harm. Do not let drug therapy delay imaging, reversal or neurosurgical transfer.",
+    "source": "NICE NG232 head injury, CRASH-3 tranexamic acid regimen and BNF nimodipine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Intracranial / sinonasal tumour",
+    "title": "Intracranial/sinonasal tumour — dexamethasone for symptomatic cerebral oedema only",
+    "lines": [
+      "Scope: suspected intracranial or sinonasal tumour in an adult causing headache, vomiting, focal deficit or reduced smell from mass effect/oedema. Urgent imaging and neurosurgical/ENT-oncology referral are definitive; steroids relieve oedema symptoms but do not treat the tumour. Withhold steroids and seek urgent specialist advice first if primary CNS lymphoma is suspected, as steroids can obscure histology.",
+      "For symptomatic vasogenic cerebral oedema: dexamethasone 8 mg orally twice daily (morning and midday) for 3 days, then reduce to 4 mg twice daily and taper to the lowest effective dose as symptoms and specialist review allow. Milder symptoms may need only 4-8 mg/day in total; severe oedema/raised intracranial pressure is managed in hospital, sometimes intravenously.",
+      "Give gastric protection while on high-dose dexamethasone, e.g. omeprazole 20 mg orally once daily, especially with NSAIDs, anticoagulants or ulcer history. Monitor glucose and blood pressure and consider bone protection, mood/sleep effects and infection if treatment continues beyond a few weeks.",
+      "Alternatives/escalation: paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g/day, for headache; avoid sedating analgesics that mask consciousness level. Seizure treatment, surgery, radiotherapy and chemotherapy are specialist decisions; anticonvulsant prophylaxis is not routine without seizures."
+    ],
+    "safety": "Dexamethasone causes hyperglycaemia, hypertension, insomnia, mood change/psychosis, fluid retention, infection, proximal myopathy and, with prolonged use, osteoporosis and adrenal suppression — use the lowest dose for the shortest time and taper rather than stopping abruptly after prolonged use. Worsening headache, vomiting, drowsiness or new weakness needs emergency reassessment.",
+    "source": "Neuro-oncology dexamethasone-for-cerebral-oedema guidelines and BNF dexamethasone/omeprazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Intracranial spread / cavernous sinus thrombosis",
+    "title": "Cavernous sinus thrombosis/intracranial spread — immediate broad-spectrum IV antibiotics, source control",
+    "lines": [
+      "Scope: septic cavernous sinus thrombosis or intracranial spread from sinus, facial, dental or orbital infection in an adult — a life- and sight-threatening emergency needing ENT, ophthalmology, neurology/neurosurgery and microbiology. Take blood cultures and image urgently, but do not delay antibiotics or drainage/debridement of the source.",
+      "Start immediately with empiric cover for Staphylococcus aureus (including MRSA), streptococci/Gram-negatives and anaerobes: vancomycin intravenously, dosed by weight and levels per local policy, plus ceftriaxone 2 g intravenously twice daily plus metronidazole 500 mg intravenously every 8 hours. Adjust to cultures, allergy and local antimicrobial policy with microbiology; if MSSA is confirmed, switch vancomycin to an anti-staphylococcal beta-lactam on microbiology advice.",
+      "Continue intravenous therapy typically for 3-4 weeks in total (longer, 6-8 weeks, if intracranial suppuration), stepping down only on specialist advice. Consider invasive fungal disease in diabetes/immunocompromise — that needs urgent specialist antifungal therapy and surgical debridement, not antibacterial escalation alone.",
+      "Alternatives/escalation: anticoagulation is controversial and specialist-only; if the multidisciplinary team advises it and there is no intracranial haemorrhage, therapeutic enoxaparin 1 mg/kg subcutaneously twice daily is a usual regimen, with duration individualised. Corticosteroids are not routine and are reserved for specific indications such as pituitary insufficiency."
+    ],
+    "safety": "Ceftriaxone: allergy, biliary sludge and Clostridioides difficile risk; metronidazole interacts with warfarin and alcohol and causes neuropathy with prolonged use; vancomycin needs level, renal and infusion-reaction monitoring. Anticoagulation risks intracranial haemorrhage extension. Deteriorating vision, eye movements, consciousness or fever means emergency re-imaging and surgical review.",
+    "source": "Cavernous sinus thrombosis reviews/guidance and BNF ceftriaxone/metronidazole/enoxaparin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Intraocular lymphoma or vitreous amyloid",
+    "title": "Intraocular (vitreoretinal) lymphoma — intravitreal methotrexate, specialist-only; amyloid needs vitrectomy",
+    "lines": [
+      "Scope: primary vitreoretinal lymphoma in an adult, confirmed by vitreous sampling under ophthalmology/haematology care, with brain MRI and systemic staging because CNS involvement is common. Vitreous amyloid in this label has no drug treatment — symptomatic cases are managed by pars plana vitrectomy and treatment of the underlying amyloid type.",
+      "Intravitreal methotrexate 400 micrograms in 0.1 mL per injection is the most widely used local regimen: twice weekly for 4 weeks (induction), once weekly for 8 weeks (consolidation), then once monthly for 9 months (maintenance), adjusted or stopped early by the specialist according to response and corneal toxicity.",
+      "Alternative local therapy: intravitreal rituximab 1 mg in 0.1 mL for B-cell disease unresponsive to or intolerant of methotrexate, on specialist protocol; ocular radiotherapy is another selected option. Systemic high-dose methotrexate-based chemotherapy and/or CNS-directed therapy are haematology decisions, especially with CNS disease.",
+      "Supportive care: preservative-free lubricating eye drops frequently during methotrexate therapy for keratopathy, and urgent ophthalmology review for pain, redness, discharge or visual loss after any intravitreal injection."
+    ],
+    "safety": "Intravitreal injection risks endophthalmitis, retinal detachment, haemorrhage, cataract and raised intraocular pressure; methotrexate commonly causes corneal epitheliopathy/keratitis. This is never a primary-care prescription — dosing, asepsis and follow-up are ophthalmology-led, and systemic staging must not be omitted.",
+    "source": "Vitreoretinal lymphoma intravitreal methotrexate protocol literature (Frenkel et al., Br J Ophthalmol) and intravitreal chemotherapy reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

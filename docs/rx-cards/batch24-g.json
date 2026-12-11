@@ -1,0 +1,216 @@
+[
+  {
+    "name": "MAC infection",
+    "title": "MAC infection in HIV — macrolide plus ethambutol, specialist-led, start/optimise ART",
+    "lines": [
+      "Scope: disseminated Mycobacterium avium complex (MAC) in advanced HIV (typically CD4 <50 cells/mm3), after cultures/speciation and exclusion of tuberculosis; treatment is HIV/infection-specialist led and must be combined with effective antiretroviral therapy (ART). Never use macrolide monotherapy for established disease.",
+      "Azithromycin 500 mg orally once daily plus ethambutol 15 mg/kg orally once daily (maximum 1.6 g daily); alternative macrolide is clarithromycin 500 mg orally twice daily plus the same ethambutol dose, chosen by interactions and tolerance.",
+      "Include rifabutin 300 mg orally once daily (or rifampicin where the specialist prefers it) as a first-line component of combination therapy for disseminated MAC, not only for severe disease, with dose adjustment for interacting ART (especially ritonavir-boosted regimens); omit or substitute only on specialist advice (e.g. intolerance or interactions).",
+      "Duration/alternatives: continue for at least 12 months and until clinical improvement, culture conversion and successful ART with undetectable viral load and CD4 >100 cells/mm3 sustained for at least 6 months, then specialist review before stopping; macrolide-resistant disease needs an entirely specialist-designed regimen. Watch for immune reconstitution inflammatory syndrome after starting ART."
+    ],
+    "safety": "Ethambutol: baseline and periodic visual acuity/colour vision, stop and seek urgent ophthalmology review for visual change; dose-adjust in renal impairment. Macrolides: QT prolongation, hearing loss, GI upset and major ART interactions (clarithromycin more than azithromycin). Rifabutin: uveitis, cytopenias, orange urine and interactions. Check LFTs, FBC and ECG where indicated.",
+    "source": "BHIVA opportunistic infection guidelines: nontuberculous mycobacteria 2024; ATS/ERS/ESCMID/IDSA NTM guideline; BNF drug dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Maisonneuve fracture",
+    "title": "Maisonneuve fracture — analgesia, splint, non-weight-bearing, urgent orthopaedics",
+    "lines": [
+      "Scope: proximal fibular fracture with ankle syndesmotic/medial injury — an unstable ankle injury pattern, not a simple fibular fracture. Splint in a below-knee backslab, elevate, keep non-weight-bearing, check neurovascular status and compartment signs, and refer urgently to orthopaedics; definitive treatment is usually surgical stabilisation.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if <50 kg, frail or liver disease).",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if no contraindication; if pain remains severe, codeine 30-60 mg orally every 6 hours as needed (maximum 240 mg in 24 hours) or titrated IV morphine in hospital, with an antiemetic and laxative as needed.",
+      "Alternatives/escalation: regional block (e.g. popliteal sciatic/saphenous as locally appropriate) by trained clinicians, and assess VTE prophylaxis per NICE NG89 while immobilised/non-weight-bearing. Open injury needs immediate IV antibiotics and orthoplastic referral per open-fracture protocol."
+    ],
+    "safety": "Avoid NSAIDs with renal impairment, peptic ulcer/GI bleeding, anticoagulation, NSAID-sensitive asthma or dehydration. Opioids/codeine: sedation, nausea and constipation; avoid driving if affected. Escalating pain, tense calf, pain on passive stretch or paraesthesia suggests compartment syndrome — urgent surgical review, loosen splint and elevate to heart level.",
+    "source": "NICE NG38 fractures and NG89 VTE prophylaxis; BNF paracetamol/ibuprofen/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Major bleeding (shock)",
+    "title": "Major bleeding with shock — activate major haemorrhage protocol, blood products and TXA if trauma",
+    "lines": [
+      "Scope: life-threatening bleeding with hypovolaemic shock from any site — call for help, apply direct pressure/tourniquet/pelvic binder as appropriate, secure large-bore IV/IO access, activate the local major haemorrhage protocol and get immediate surgical/interventional-radiology/endoscopy source control. Drugs do not replace stopping the bleeding.",
+      "Give warmed blood products early in the local protocol ratio (in trauma, plasma:red cells about 1:1) rather than large-volume crystalloid; use small crystalloid boluses only as a bridge, targeting permissive hypotension until bleeding is controlled unless traumatic brain injury coexists.",
+      "If traumatic bleeding and within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes as soon as possible, followed by 1 g IV over 8 hours. Do not start >3 hours after injury unless hyperfibrinolysis is shown. TXA is not recommended for acute GI bleeding.",
+      "Alternatives/escalation: rapidly reverse anticoagulation on haematology advice (e.g. 4-factor PCC for warfarin/DOAC bleeding per local protocol), correct calcium, keep warm, and replace fibrinogen/platelets guided by major-haemorrhage protocol and viscoelastic/laboratory testing."
+    ],
+    "safety": "Avoid delaying transfusion or source control for imaging in an unstable patient. Watch for transfusion reactions, hypocalcaemia, hypothermia, hyperkalaemia and dilutional coagulopathy. TXA given late after trauma may cause harm; rapid IV push can cause hypotension — infuse as directed.",
+    "source": "NICE NG39 major trauma; British Society for Haematology major haemorrhage guideline 2022; BNF tranexamic acid, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Major burn",
+    "title": "Major burn — airway, titrated IV morphine, fluids and urgent burns-centre referral",
+    "lines": [
+      "Scope: major thermal burn in an adult — stop the burning process, cool the burn (not the patient) if early and feasible, cover with clean cling film/dry dressing, assess airway/inhalation injury, give high-flow oxygen if smoke exposure or hypoxia, keep warm and refer immediately to a burns centre. Estimate %TBSA counting partial- and full-thickness burn only.",
+      "Analgesia IV (absorption by oral/IM routes is unreliable in major burns): morphine 2-10 mg IV titrated in small increments to effect, with monitoring; add paracetamol 500 mg to 1 g orally/IV every 4-6 hours, maximum 4 g in 24 hours, once feasible.",
+      "Fluids: start balanced crystalloid (e.g. Hartmann's/lactated Ringer's) at an initial estimate of 2 mL x weight (kg) x %TBSA over the first 24 hours from time of injury (American Burn Association 2024 starting estimate, rather than the older 4 mL Parkland figure), half in the first 8 hours, then titrate hourly to urine output about 0.5 mL/kg/hour and perfusion — the formula is a starting point, not a fixed order; electrical burns and some burns units use higher starting estimates, so follow the receiving unit.",
+      "Alternatives/escalation: early intubation by an experienced clinician for airway burn/stridor/falling GCS, escharotomy assessment for circumferential burns, tetanus prophylaxis per immunisation history, urinary catheter and NG tube for large burns. No prophylactic systemic antibiotics."
+    ],
+    "safety": "Opioids: respiratory depression and hypotension, especially with hypovolaemia — titrate, monitor and have naloxone available. Both under- and over-resuscitation harm: reassess perfusion, urine output, lactate and compartment signs frequently, and avoid hypothermia during cooling/transfer.",
+    "source": "American Burn Association clinical practice guideline on burn shock resuscitation 2024 (2 mL/kg/%TBSA starting estimate); BNF morphine/paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Major burn (fluids, burns unit)",
+    "title": "Major burn fluids — 2 mL/kg/%TBSA starting estimate titrated to urine output in a burns unit",
+    "lines": [
+      "Scope: adult with a major burn (typically >=20% TBSA partial/full thickness) managed with a burns centre/unit — formal fluid resuscitation, urinary catheter, hourly urine output, core temperature, lactate/base deficit and compartment monitoring. Count only partial- and full-thickness burn in %TBSA.",
+      "Balanced crystalloid (Hartmann's/lactated Ringer's) IV: initial estimate 2 mL x weight (kg) x %TBSA for the first 24 hours from the time of injury (American Burn Association 2024), half given in the first 8 hours and half over the next 16 hours; the older Parkland estimate was 4 mL/kg/%TBSA and some centres still start between 2 and 4 — follow the receiving burns unit's formula, with higher estimates for electrical burns.",
+      "Titrate the infusion rate hourly to urine output about 0.5 mL/kg/hour (about 30-50 mL/hour in an average adult), perfusion and lactate rather than following the calculated volume blindly; increase for oliguria after excluding catheter problems, reduce for sustained high output.",
+      "Alternatives/escalation: colloid/albumin rescue, vasopressors, renal replacement therapy and escharotomy/fasciotomy are burns-unit/critical-care decisions for refractory shock, abdominal/limb compartment syndrome or AKI. After 24 hours switch toward maintenance fluids and enteral nutrition per burns-unit protocol; give IV morphine titrated for pain and no prophylactic antibiotics."
+    ],
+    "safety": "Fluid creep causes oedema, compartment syndrome and ARDS; under-resuscitation causes burn shock and AKI — document cumulative volume, weight and hourly balance. Watch potassium, calcium, glucose and temperature; electrical burns and myoglobinuria need higher urine-output targets on specialist advice.",
+    "source": "American Burn Association clinical practice guideline on burn shock resuscitation 2024, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Major haemorrhage",
+    "title": "Major haemorrhage from penetrating trauma — pressure, blood products, TXA within 3 hours",
+    "lines": [
+      "Scope: major haemorrhage from a penetrating wound — direct pressure, wound packing, tourniquet for limb bleeding unresponsive to pressure, large-bore IV/IO access, activate the major haemorrhage protocol and move rapidly to surgical/interventional source control. Do not remove impaled objects outside theatre.",
+      "Warmed blood products early per local major-haemorrhage protocol (trauma plasma:red cells about 1:1, plus platelets/fibrinogen as protocol or viscoelastic testing directs); minimise crystalloid and use permissive hypotension until bleeding is controlled unless traumatic brain injury coexists.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g IV over 8 hours; do not start after 3 hours unless hyperfibrinolysis is demonstrated.",
+      "Alternatives/escalation: reverse anticoagulation rapidly on haematology advice, correct ionised calcium, prevent hypothermia, and give tetanus prophylaxis and broad-spectrum antibiotics only as the wound/surgical plan requires. Analgesia with titrated IV morphine once resuscitation is under way."
+    ],
+    "safety": "TXA is an adjunct, never a substitute for pressure, transfusion and operative control; late administration after trauma may increase mortality. Monitor for transfusion reaction, hypocalcaemia, hyperkalaemia, hypothermia and coagulopathy, and reassess tourniquet time and distal perfusion.",
+    "source": "NICE NG39 major trauma; British Society for Haematology major haemorrhage guideline 2022; BNF tranexamic acid, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malaria",
+    "title": "Malaria — treat as falciparum until species known; artemether-lumefantrine or IV artesunate if severe",
+    "lines": [
+      "Scope: confirmed or strongly suspected malaria in an adult, presenting here with jaundice — same-day urgent malaria film/antigen test, FBC, U&E, LFTs, glucose and lactate, discuss immediately with infection/tropical specialists and admit if falciparum, unwell, pregnant, parasitaemia high or unable to take oral therapy. Treat as P. falciparum until species is identified.",
+      "Uncomplicated malaria, weight >35 kg: artemether-lumefantrine (20 mg/120 mg tablets) 4 tablets orally at 0, 8, 24, 36, 48 and 60 hours with fatty food/milk (6 doses over 3 days).",
+      "Severe malaria (impaired consciousness, acidosis, AKI, severe anaemia, hypoglycaemia, shock, pulmonary oedema, bleeding or inability to swallow/vomiting): artesunate 2.4 mg/kg IV at 0, 12 and 24 hours, then once daily (maximum 5 days), with critical-care involvement; after at least 24 hours IV and once swallowing reliably, complete a full oral artemether-lumefantrine course.",
+      "Alternatives/relapse prevention: if artesunate is unavailable, start IV quinine on specialist advice rather than delaying treatment. For P. vivax add primaquine 30 mg orally once daily for 14 days, and for P. ovale 15 mg once daily for 14 days, only after G6PD testing and specialist advice, to prevent relapse."
+    ],
+    "safety": "Artemether-lumefantrine: QT prolongation — check ECG/electrolytes and interacting QT-prolonging drugs, and ensure fatty food for absorption. Artesunate: delayed haemolysis in 10-15% — check haemoglobin about 14 days after treatment. Primaquine causes haemolysis in G6PD deficiency and must not be given in pregnancy. Beware hypoglycaemia, especially with quinine.",
+    "source": "UK malaria treatment guidelines; WHO malaria guideline; BNF antimalarial dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malaria (falciparum until excluded)",
+    "title": "Fever after travel, falciparum until excluded — test now, treat on specialist advice if positive/severe",
+    "lines": [
+      "Scope: febrile traveller from a malaria-endemic area — malaria is a medical emergency: urgent same-day malaria film/antigen test (repeat if initially negative and suspicion persists), FBC, U&E, LFTs, glucose, and immediate discussion with infection/tropical specialists. Do not give empirical antimalarials to a stable patient before testing where testing is immediately available; if severe features are present, treat without waiting for full speciation.",
+      "If falciparum/mixed/unspeciated and uncomplicated, weight >35 kg: artemether-lumefantrine (20 mg/120 mg) 4 tablets orally at 0, 8, 24, 36, 48 and 60 hours with fatty food/milk, usually as an inpatient or under close specialist-directed observation.",
+      "If severe or unable to take/absorb oral therapy: artesunate 2.4 mg/kg IV at 0, 12 and 24 hours, then once daily (maximum 5 days) with critical-care review; after >=24 hours IV and reliable swallowing, complete a full oral artemether-lumefantrine course.",
+      "Alternatives: IV quinine only if artesunate is unavailable and on specialist advice — never delay effective therapy while sourcing the preferred drug. Also assess for other travel infections (dengue, typhoid, rickettsial disease, viral haemorrhagic fever risk) and isolate/escalate per local protocol if indicated."
+    ],
+    "safety": "A single negative test does not exclude malaria — safety-net and repeat testing if fever persists. Artemether-lumefantrine prolongs QT; artesunate can cause delayed haemolysis (check Hb ~14 days later). Deterioration can be rapid: impaired consciousness, breathlessness, oliguria, jaundice, bleeding or hypoglycaemia needs emergency escalation.",
+    "source": "UK malaria treatment guidelines; WHO malaria guideline, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malaria / hypersplenism / kala-azar",
+    "title": "Malaria, hypersplenism or kala-azar — confirm cause first; antimalarial or liposomal amphotericin B",
+    "lines": [
+      "Scope: bleeding/bruising with splenomegaly/pancytopenia where malaria, hypersplenism and visceral leishmaniasis (kala-azar) are in the differential — urgent FBC, malaria film/antigen test, blood cultures, HIV test and immediate infection/haematology discussion. Treatment differs completely by cause; do not treat blindly except severe suspected malaria, which is treated as falciparum until excluded.",
+      "Malaria, uncomplicated, weight >35 kg: artemether-lumefantrine (20 mg/120 mg) 4 tablets orally at 0, 8, 24, 36, 48 and 60 hours with fatty food; severe malaria: artesunate 2.4 mg/kg IV at 0, 12 and 24 hours then daily (maximum 5 days), followed by a full oral course once swallowing. Add primaquine for vivax (30 mg daily) or ovale (15 mg daily) for 14 days after G6PD testing.",
+      "Kala-azar (visceral leishmaniasis), confirmed/specialist-diagnosed: liposomal amphotericin B IV is first-line in most settings — total dose and schedule are region- and host-dependent (e.g. total 20 mg/kg in divided doses in immunocompetent patients in many regions; higher total doses, up to 40 mg/kg, and combination therapy in HIV co-infection/East Africa), so the exact regimen must be set by tropical/infection specialists.",
+      "Hypersplenism itself has no drug cure: treat the underlying cause (portal hypertension, haematological malignancy, infection), transfuse only for symptomatic/severe cytopenias on haematology advice, and consider splenectomy/embolisation only in selected refractory cases after specialist review, with vaccination planning."
+    ],
+    "safety": "Liposomal amphotericin B: infusion reactions, nephrotoxicity and hypokalaemia/hypomagnesaemia — monitor U&E and replace electrolytes; miltefosine (if used in combination) is teratogenic. Primaquine: haemolysis in G6PD deficiency, avoid in pregnancy. Splenectomy carries lifelong overwhelming-infection risk. Severe thrombocytopenia: avoid IM injections, NSAIDs and unnecessary invasive procedures.",
+    "source": "UK malaria treatment guidelines; WHO visceral leishmaniasis / liposomal amphotericin B guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malaria or tropical infection",
+    "title": "Malaria or tropical infection with fever — exclude malaria urgently, then treat the confirmed cause",
+    "lines": [
+      "Scope: fever in a traveller/migrant where malaria and other tropical infections are possible — urgent same-day malaria test, FBC, U&E, LFTs, blood cultures, urinalysis/culture and exposure history (region, rural/freshwater/animal/mosquito exposure, sexual history, sick contacts), with early infection/tropical advice and viral-haemorrhagic-fever risk assessment before invasive procedures.",
+      "If malaria confirmed or severe suspected malaria: treat as falciparum until speciated — uncomplicated, weight >35 kg, artemether-lumefantrine (20 mg/120 mg) 4 tablets orally at 0, 8, 24, 36, 48 and 60 hours with fatty food; severe/unable to swallow, artesunate 2.4 mg/kg IV at 0, 12 and 24 hours then daily (maximum 5 days), then a full oral course.",
+      "Other causes need pathogen-specific therapy only once assessed (e.g. doxycycline-based regimens for rickettsial disease/leptospirosis, ceftriaxone-based therapy for typhoid per local resistance guidance) — doses must follow local antimicrobial policy and specialist advice rather than empirical guessing in a stable patient.",
+      "Alternatives/supportive: paracetamol 500 mg to 1 g orally every 4-6 hours (maximum 4 g/24 hours) for fever, oral/IV fluids for dehydration, and admission if haemodynamically unstable, jaundiced, oliguric, breathless, confused or unable to safety-net. Repeat malaria testing if fever persists despite an initial negative result."
+    ],
+    "safety": "Missing falciparum malaria is the key harm — never attribute fever to a viral illness in a returned traveller without testing. Avoid NSAIDs if dengue, thrombocytopenia, AKI or bleeding is possible. Artemether-lumefantrine prolongs QT; artesunate can cause delayed haemolysis.",
+    "source": "UK malaria treatment guidelines; WHO malaria guideline; BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Male breast cancer",
+    "title": "Male breast cancer — urgent breast referral; tamoxifen for ER-positive disease on oncology advice",
+    "lines": [
+      "Scope: confirmed/suspected breast cancer in a man — urgent suspected-cancer breast referral for imaging, core biopsy, receptor status (ER/PR/HER2), staging and genetics assessment. Surgery, radiotherapy, chemotherapy and HER2-directed therapy are oncology/breast-team decisions; no drug should be started in primary/acute care before histology except on specialist advice.",
+      "ER-positive invasive disease, adjuvant endocrine therapy: tamoxifen 20 mg orally once daily, initially for 5 years; men at high recurrence risk who tolerate it may be offered a further 5 years by oncology.",
+      "Advanced/metastatic ER-positive, HER2-negative disease: endocrine therapy is first-line unless visceral crisis/rapid progression — tamoxifen 20 mg orally once daily is a standard option, with alternatives chosen by oncology.",
+      "Alternatives: if tamoxifen is contraindicated or not tolerated, testicular function suppression (GnRH analogue) combined with an aromatase inhibitor may be considered by oncology (off-label); an aromatase inhibitor alone must not be used in men with testes. Bone-modifying agents are for osteoporosis/bone metastases indications, not routine recurrence prevention in early male disease."
+    ],
+    "safety": "Tamoxifen: venous thromboembolism, hot flushes, mood/libido change and, rarely, visual disturbance — seek urgent care for leg swelling, chest pain or breathlessness, and review interacting drugs (strong CYP2D6 inhibitors such as paroxetine/fluoxetine may reduce activation). Support adherence: side effects are a common reason men stop therapy early.",
+    "source": "NICE NG101 early/locally advanced breast cancer; ASCO male breast cancer guideline; BNF tamoxifen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malignancy (bone, Pancoast, metastasis)",
+    "title": "Malignancy causing shoulder pain — analgesic ladder, bone protection and urgent oncology/radiotherapy referral",
+    "lines": [
+      "Scope: shoulder/arm pain from bone metastasis, primary bone tumour or Pancoast (apical lung) tumour — urgent imaging, staging and oncology referral; check corrected calcium, FBC, U&E and neurology (cord/plexus compression is an emergency). Definitive treatment is oncological (radiotherapy, systemic therapy, selected surgery), with drugs here for pain and bone complications.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours regularly, maximum 4 g in 24 hours; add an NSAID such as ibuprofen 400 mg orally three times daily with food for bone pain if renal function, GI risk and platelets allow, with PPI cover where indicated.",
+      "For moderate-severe or breakthrough pain: immediate-release morphine 5-10 mg orally every 4 hours as needed (lower starting dose if older, frail or opioid-naive), titrated and converted to a regular regimen by the treating/palliative team, with a laxative and antiemetic prescribed alongside.",
+      "Alternatives/escalation: bone metastases from solid tumours — zoledronic acid 4 mg IV over at least 15 minutes every 3-4 weeks (renal dose adjustment, dental check) or denosumab per oncology protocol to reduce skeletal events; neuropathic Pancoast/plexus pain may need a specialist-titrated adjuvant (e.g. gabapentinoid) and radiotherapy, which is often the most effective analgesic for localised bone pain. Treat hypercalcaemia if present."
+    ],
+    "safety": "NSAIDs: GI bleeding, AKI and platelet dysfunction — avoid with thrombocytopenia, renal impairment or anticoagulation. Opioids: constipation, sedation and respiratory depression, especially with renal impairment. Bisphosphonates: hypocalcaemia, renal injury and osteonecrosis of the jaw — check calcium, vitamin D, creatinine and dentition. New weakness, sphincter change or saddle anaesthesia: emergency MRI for cord compression.",
+    "source": "NICE NG101/advanced cancer pain principles; BNF paracetamol/ibuprofen/morphine/zoledronic acid dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malignancy / infiltrative disease (metastases, lymphoma, amyloid)",
+    "exclude": "No generic drug treats infiltrative liver disease from metastases, lymphoma or amyloid; management is urgent diagnosis (imaging, biopsy, haematology/oncology referral) and disease-specific systemic therapy chosen by specialists, plus avoiding hepatotoxic drugs and treating complications such as coagulopathy or portal hypertension individually. A standard prescription card would risk inappropriate chemotherapy, steroids or anticoagulation without a confirmed diagnosis."
+  },
+  {
+    "name": "Malignancy with high calcium",
+    "title": "Malignancy with high calcium — IV saline first, then zoledronic acid; treat the cancer",
+    "lines": [
+      "Scope: hypercalcaemia of malignancy (here causing hiccups) — check albumin-corrected calcium, U&E, phosphate, PTH, vitamin D and ECG (short QT), stop calcium/vitamin D supplements and thiazides, review lithium, and involve oncology/endocrinology. Corrected calcium >=3.0 mmol/L, or symptomatic at any level, needs prompt inpatient treatment.",
+      "Rehydrate first: sodium chloride 0.9% IV, typically 4-6 litres over 24 hours if cardiac and renal function allow, titrated to urine output and fluid balance; do not give loop diuretics before euvolaemia — reserve them for fluid overload.",
+      "After rehydration, if calcium remains raised: zoledronic acid 4 mg IV in 100 mL over at least 15 minutes as a single dose (check creatinine first; seek pharmacy/oncology advice in significant renal impairment, where pamidronate 30-90 mg IV by calcium level may be preferred). Effect peaks over 2-4 days; recheck corrected calcium around day 5.",
+      "Alternatives/escalation: calcitonin for severe/symptomatic hypercalcaemia needing faster control, denosumab for refractory/recurrent hypercalcaemia of malignancy, glucocorticoids where calcitriol-mediated (e.g. lymphoma), and dialysis in severe renal failure — all specialist-led, alongside definitive anti-cancer therapy."
+    ],
+    "safety": "Fluid overload is the main early risk in older patients and cardiac/renal impairment — monitor JVP, lung bases, oxygen saturation and daily weights. Bisphosphonates: renal injury, hypocalcaemia/hypophosphataemia and osteonecrosis of the jaw; withhold other nephrotoxics and ensure dental review if repeated dosing. Falling consciousness, vomiting, polyuria/dehydration or arrhythmia needs emergency escalation.",
+    "source": "Society for Endocrinology acute hypercalcaemia guidance; BNF zoledronic acid/pamidronate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malignancy-related ascites (peritoneal / ovarian / GI)",
+    "title": "Malignancy-related ascites — paracentesis for relief, diuretics only if portal-hypertensive component",
+    "lines": [
+      "Scope: ascites from peritoneal/ovarian/GI malignancy — confirm with imaging and diagnostic tap (cytology, protein, albumin/SAAG, culture), involve oncology and palliative care, and treat the underlying cancer where feasible. Peritoneal carcinomatosis ascites often responds poorly to diuretics; drainage is the mainstay for symptom relief.",
+      "Therapeutic paracentesis (ultrasound-guided where loculated or uncertain) for tense/symptomatic ascites, draining to symptom relief under local protocol with observations and fluid-balance monitoring; recurrent large-volume need may justify a tunnelled indwelling catheter (e.g. PleurX) via specialist/palliative services.",
+      "If a portal-hypertensive component is present (e.g. massive liver metastases, high SAAG) and renal function/electrolytes allow: spironolactone 100 mg orally once daily, titrated in 100 mg steps no more often than every 72 hours to a maximum 400 mg daily, adding furosemide 40 mg orally once daily (maximum 160 mg daily) if response is inadequate, with weight, U&E and blood-pressure monitoring.",
+      "Alternatives: sodium restriction only if it does not worsen nutrition/quality of life in advanced disease; IV albumin is not routine after malignant-ascites drainage (unlike cirrhotic large-volume paracentesis) unless hypotension, AKI or local protocol dictates. Avoid NSAIDs and review nephrotoxic/antihypertensive drugs."
+    ],
+    "safety": "Paracentesis: hypotension, AKI, bleeding, bowel injury and infection — check platelets/coagulation per local policy and monitor after large-volume drainage. Diuretics: AKI, hyponatraemia, hyperkalaemia (spironolactone) or hypokalaemia (furosemide) and gynaecomastia; stop/reduce for AKI, sodium <125 mmol/L or symptomatic hypotension. Fever, abdominal pain or encephalopathy needs exclusion of infected ascites.",
+    "source": "EASL/AASLD ascites principles applied to malignant ascites and palliative-care guidance; BNF spironolactone/furosemide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

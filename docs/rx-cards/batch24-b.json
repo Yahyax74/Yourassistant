@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Immune checkpoint inhibitor inflammatory arthritis / irAE",
+    "title": "Checkpoint-inhibitor inflammatory arthritis — NSAID if mild, prednisolone by grade, early rheumatology",
+    "lines": [
+      "Scope: inflammatory arthritis as an immune-related adverse event (irAE) of a checkpoint inhibitor; exclude septic arthritis (especially a single hot joint), gout and disease progression, grade severity, and liaise same day with oncology and rheumatology before altering cancer therapy.",
+      "Grade 1 (mild): continue checkpoint inhibitor usually, with paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/24 hours) and/or ibuprofen 400 mg orally three times daily with food for the shortest effective course if NSAIDs are safe.",
+      "Grade 2 (moderate, limiting instrumental activities): consider holding the checkpoint inhibitor; if analgesia is inadequate start prednisolone 10-20 mg orally once daily, taper slowly over 4-6 weeks once improving, and consider intra-articular steroid for a large joint. Grade 3-4 (severe/disabling): hold the checkpoint inhibitor and start prednisolone 0.5-1 mg/kg orally once daily, tapering by response.",
+      "Alternatives/escalation: if no improvement after about 2 weeks at grade 3, or prednisolone cannot be reduced below 10 mg/day after 6-8 weeks, rheumatology should add a conventional or biologic DMARD (e.g. methotrexate, anti-TNF or IL-6 inhibitor) as a steroid-sparer; avoid IL-6 inhibition with concomitant immune-related colitis."
+    ],
+    "safety": "Steroids/DMARDs: hyperglycaemia, hypertension, infection, mood/sleep disturbance and bone loss — assess glucose, blood pressure, infection and bone/GI protection, and taper rather than stop abruptly after prolonged use. NSAIDs: GI, renal, cardiovascular and asthma cautions. Do not restart the checkpoint inhibitor without oncology/rheumatology agreement.",
+    "source": "ASCO guideline update on immune-related adverse events from checkpoint inhibitor therapy (2021), musculoskeletal toxicity, and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Immune checkpoint inhibitor myositis / irAE overlap",
+    "title": "Checkpoint-inhibitor myositis / overlap — hold drug, high-dose steroid, screen heart and myasthenia",
+    "lines": [
+      "Scope: myositis during checkpoint-inhibitor therapy, which may overlap with myocarditis and myasthenia gravis (the 'MMM' overlap) and can be fatal. Hold the checkpoint inhibitor, admit, check CK, troponin, ECG, respiratory function and swallowing, and involve oncology, rheumatology/neurology and cardiology urgently; exclude infection, statin myopathy and disease progression.",
+      "Grade 2 (moderate weakness, CK at least 3 times upper limit): prednisolone 0.5-1 mg/kg orally once daily, with NSAID analgesia if safe; do not restart immunotherapy until CK is normal, symptoms resolved and prednisolone is below 10 mg/day, if at all.",
+      "Grade 3-4 (severe weakness, dysphagia, respiratory compromise or rhabdomyolysis): prednisolone 1 mg/kg orally once daily, or for severe compromise methylprednisolone 1-2 mg/kg IV once daily. If myocarditis is present or suspected, pulse methylprednisolone 500 mg to 1 g IV once daily is used initially under specialist/critical-care direction, then tapered over weeks by response.",
+      "Alternatives/escalation: IV immunoglobulin or plasma exchange, and other immunosuppressants, are specialist options for severe, refractory or myasthenic disease (plasma exchange immediately after IVIG removes immunoglobulin, so sequencing matters). Permanent discontinuation is usual with myocardial involvement."
+    ],
+    "safety": "High-dose steroids: severe hyperglycaemia, hypertension, infection, psychosis and fluid retention — monitor closely and give bone/GI protection and infection prophylaxis per local protocol. Weakness can progress to respiratory failure or arrhythmia despite treatment; escalate early to critical care for dysphagia, falling vital capacity, chest pain or ECG change.",
+    "source": "ASCO guideline update on immune-related adverse events (2021) myositis recommendations and ESMO overlap-syndrome summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Immune reconstitution inflammatory syndrome (IRIS)",
+    "title": "IRIS — continue ART and treat the opportunistic infection; NSAID if mild, steroid if severe (not crypto/KS)",
+    "lines": [
+      "Scope: paradoxical worsening or unmasking of an opportunistic infection after starting or restarting antiretroviral therapy (ART), most often TB. Continue ART in almost all cases, start or optimise treatment of the underlying opportunistic infection, and first exclude treatment failure, drug resistance, a new infection and drug reactions, with HIV specialist input.",
+      "Non-severe IRIS: ibuprofen 200-400 mg orally three to four times daily with food (maximum 1,200 mg/day in this setting) for the shortest effective duration, plus paracetamol 500 mg to 1 g every 4-6 hours as needed (maximum 4 g/24 hours).",
+      "Severe IRIS (respiratory distress, neurological signs, hospitalisation) not due to cryptococcal meningitis or Kaposi sarcoma: prednisolone 1-2 mg/kg orally once daily for 1-2 weeks, then an individualised taper; for severe TB-IRIS a studied regimen is prednisolone 1.5 mg/kg once daily for 2 weeks, then 0.75 mg/kg once daily for 2 weeks.",
+      "Alternatives/escalation: do not use corticosteroids for cryptococcal meningitis IRIS or Kaposi sarcoma IRIS, where they cause harm. Interrupting ART is reserved for life-threatening IRIS on specialist advice. Prevention in selected TB/HIV patients starting ART is a separate specialist decision."
+    ],
+    "safety": "Steroids in advanced HIV increase opportunistic infection risk (including CMV retinitis and TB dissemination) and hyperglycaemia — monitor and taper. NSAIDs: renal, GI and cardiovascular cautions, especially with tenofovir or dehydration. Worsening headache, confusion, breathlessness or fever needs urgent reassessment for raised intracranial pressure or a missed infection.",
+    "source": "NYSDOH AIDS Institute IRIS guideline (2024) and MSF TB-IRIS guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Immune thrombocytopenia (ITP)",
+    "title": "ITP in adults — treat bleeding risk, not the number alone; steroid first line, IVIG for rapid rise",
+    "lines": [
+      "Scope: primary immune thrombocytopenia in adults after excluding pseudothrombocytopenia, drugs, marrow disease, liver disease/splenomegaly, HIV/hepatitis and other causes, with haematology input. Observe without drug treatment if platelets are at least 30 x10^9/L and there is no bleeding; treat if below 30 x10^9/L, with significant bleeding, or before a procedure.",
+      "First line: prednisolone 1 mg/kg orally once daily (maximum 80 mg) for 2-4 weeks, then taper and stop, keeping the total steroid course to about 6 weeks or less. Alternative: dexamethasone 40 mg orally once daily for 4 days, which may be repeated in cycles on haematology advice.",
+      "For active significant bleeding or when a rapid platelet rise is needed: add IV immunoglobulin 1 g/kg IV as a single dose (may be repeated if response is inadequate), alongside corticosteroid. Life-threatening bleeding needs emergency haematology care, high-dose steroid plus IVIG and platelet transfusion despite their short survival.",
+      "Alternatives/escalation: thrombopoietin-receptor agonists, rituximab, other immunosuppressants and splenectomy are second-line specialist options. Stop or avoid NSAIDs, IM injections and, where possible, anticoagulant/antiplatelet drugs while platelets are very low, balancing thrombotic risk."
+    ],
+    "safety": "Steroids: hyperglycaemia, hypertension, infection, mood change and bone loss — do not continue indefinitely for a platelet number. IVIG: renal impairment, thrombosis, haemolysis and aseptic meningitis; check renal function and hydration. Seek urgent help for head injury, blood in urine/stool/vomit, heavy menstrual bleeding or neurological symptoms.",
+    "source": "ASH 2019 ITP guideline recommendations as summarised in UK-aligned reviews, and NICE technology appraisals for second-line agents, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Impaired awareness of hypoglycaemia",
+    "title": "Impaired hypoglycaemia awareness — rescue glucose/glucagon, relax targets, CGM and driving safety",
+    "lines": [
+      "Scope: loss of warning symptoms of hypoglycaemia, usually in insulin-treated diabetes, with high risk of severe episodes. The treatment is prevention and rescue planning with the diabetes team: structured education, relaxed glucose targets for a period, review of insulin/sulfonylurea doses, alcohol and exercise, and continuous glucose monitoring with alarms where eligible.",
+      "Conscious and able to swallow: 15-20 g fast-acting carbohydrate orally (e.g. glucose tablets or 150 mL full-sugar drink), recheck capillary glucose after 15 minutes and repeat up to 3 cycles if still below 4 mmol/L; once above 4 mmol/L give 15-20 g long-acting carbohydrate or the next meal if due.",
+      "Unable to swallow, uncooperative or unconscious: glucagon 1 mg IM or SC by a trained person (prescribe by brand and train household members), or IV glucose by professionals (e.g. 150-200 mL of 10% glucose IV); recheck after 10 minutes, then give oral carbohydrate when safe — about 40 g long-acting carbohydrate after glucagon to replenish glycogen.",
+      "Alternatives/escalation: recurrent severe episodes despite optimised therapy need specialist review for insulin pump/automated insulin delivery, psychological support and, rarely, islet/pancreas transplant assessment. Advise not to drive with impaired awareness and to follow DVLA notification rules; check glucose before driving."
+    ],
+    "safety": "Glucagon may fail if glycogen stores are depleted (alcohol, malnutrition, liver disease) and commonly causes nausea/vomiting — call emergency services for unconsciousness or no recovery in 10 minutes, and never give oral fluids to someone who cannot swallow. Sulfonylurea hypoglycaemia can relapse for days and needs admission.",
+    "source": "NICE NG17/NG28 hypoglycaemia principles, Joint British Diabetes Societies hospital hypoglycaemia guidance and BNF glucagon dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Incarcerated inguinal hernia",
+    "exclude": "No drug frees an incarcerated inguinal hernia; definitive treatment is urgent surgical assessment with manual reduction only if no strangulation, otherwise emergency repair, plus fluids, analgesia and antibiotics only as supportive care."
+  },
+  {
+    "name": "Inducible laryngeal obstruction (vocal cord dysfunction)",
+    "exclude": "No medication effectively controls inducible laryngeal obstruction; treatment is speech and language therapy breathing retraining and trigger management, while continuing inhalers only for coexisting confirmed asthma."
+  },
+  {
+    "name": "Infection (HIV, Lyme, sarcoid, TB)",
+    "title": "Facial weakness from Lyme, TB, HIV or sarcoid — treat the identified cause, protect the eye",
+    "lines": [
+      "Scope: lower-motor-neurone facial weakness attributed to Lyme disease, tuberculosis, HIV seroconversion/related disease or sarcoidosis (sarcoid is inflammatory, not an infection). Confirm the cause with history, HIV and Lyme testing, imaging/CSF as indicated and neurology/ENT input; do not give steroid alone until infection is excluded. Lubricating eye drops and night-time eye protection are needed if closure is incomplete.",
+      "Lyme disease limited to cranial/peripheral nerves: doxycycline 100 mg orally twice daily for 21 days. Lyme disease affecting the central nervous system (e.g. meningitis): IV ceftriaxone 2 g twice daily or 4 g once daily for 21 days under specialist care, with oral alternatives only on specialist advice.",
+      "Neurosarcoidosis with facial palsy: prednisolone about 0.5 mg/kg orally once daily initially under neurology/rheumatology, then tapered slowly by response over months; methotrexate or other steroid-sparing therapy is added by specialists for relapsing or refractory disease.",
+      "Alternatives/escalation: TB requires full specialist anti-tuberculosis therapy (with corticosteroid added for TB meningitis by the TB team, not as a substitute), and HIV requires prompt antiretroviral therapy through HIV services. Bilateral palsy, meningism, other cranial neuropathies or progression needs urgent specialist assessment."
+    ],
+    "safety": "Doxycycline: photosensitivity, oesophagitis (take upright with water, not at bedtime) and avoid in pregnancy; separate from iron, calcium and antacids. Steroids can worsen untreated TB or other infection and cause hyperglycaemia, hypertension and bone loss. Corneal exposure can ulcerate — seek urgent eye review for pain, redness or visual change.",
+    "source": "NICE NG95 Lyme disease antimicrobial table and neurosarcoidosis treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infection in the immunocompromised",
+    "title": "Fever in the immunocompromised — cultures then immediate broad-spectrum antibiotic, source-directed review",
+    "lines": [
+      "Scope: fever or suspected infection in an immunocompromised adult (neutropenia, chemotherapy, transplant, biologics, advanced HIV or high-dose steroids). Assess for sepsis, take blood cultures and source samples, check full blood count/neutrophils, lactate and prior resistant organisms, and involve the parent specialty/microbiology immediately — presentation may be blunted and deterioration rapid.",
+      "Neutropenic fever/sepsis: piperacillin-tazobactam 4.5 g IV every 6 hours (renally adjusted), started within 1 hour of recognition and not delayed for investigations. Add or substitute agents only for specific indications on microbiology advice, e.g. meropenem 1 g IV every 8 hours for prior ESBL colonisation or serious penicillin allergy pathways, and glycopeptide cover only where MRSA/line infection is suspected.",
+      "Non-neutropenic immunocompromise: start empiric therapy directed at the likely source and the type of immune defect per local policy (bacterial, viral, fungal and Pneumocystis causes differ), then narrow with results. Review daily for de-escalation, source control, line removal and antifungal/antiviral escalation if fever persists.",
+      "Alternatives/escalation: paracetamol 500 mg to 1 g orally/IV every 4-6 hours as needed (maximum 4 g/24 hours) for comfort, recognising it may mask fever. Persistent fever beyond 72-96 hours, hypoxia, hypotension or new infiltrates needs urgent specialist review for fungal/viral infection and critical-care assessment."
+    ],
+    "safety": "Piperacillin-tazobactam/meropenem: allergy, seizures in renal impairment, Clostridioides difficile and electrolyte disturbance — adjust for renal function and check interacting drugs (e.g. valproate with carbapenems). Avoid NSAIDs where thrombocytopenia, renal impairment or bleeding risk coexists. Do not delay the first antibiotic dose in neutropenic sepsis.",
+    "source": "NICE NG151 neutropenic sepsis principles and BNF piperacillin-tazobactam neutropenic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infection near tendon sheath",
+    "title": "Hand infection near a tendon sheath — same-day hand surgery assessment plus anti-staphylococcal antibiotic",
+    "lines": [
+      "Scope: cellulitis or a collection close to a flexor tendon sheath, where spread into the sheath threatens tendon survival and hand function. Arrange same-day hand surgery/plastics assessment, elevate and splint the hand, mark the erythema edge, check tetanus status, diabetes and immune status, and look for Kanavel signs of established sheath infection.",
+      "Early, mild infection without sheath signs and only if the hand team agrees to outpatient care: flucloxacillin 1 g orally four times daily for 5-7 days, with review within 24-48 hours or sooner if pain, swelling or stiffness worsens.",
+      "More severe, spreading or systemic infection: flucloxacillin 2 g IV four times daily initially in hospital, adjusted by cultures and local policy. For bite-related or contaminated wounds use co-amoxiclav 625 mg orally three times daily (IV equivalent in hospital) for 5-7 days, longer if deep infection is confirmed.",
+      "Alternatives/escalation: penicillin allergy or MRSA risk needs microbiology-directed alternatives (e.g. doxycycline or a glycopeptide by local policy). Any fluctuant collection, pain on passive stretch, fusiform finger swelling or failure to improve needs operative drainage/washout — antibiotics alone do not penetrate an abscess or an infected sheath."
+    ],
+    "safety": "Flucloxacillin/co-amoxiclav: allergy, GI upset, cholestatic jaundice (flucloxacillin, especially older age/prolonged use) and C. difficile. Do not be reassured by partial improvement: increasing pain, stiffness, numbness or loss of movement is an emergency for the hand.",
+    "source": "NICE NG141 cellulitis antimicrobial prescribing and hand-infection surgical reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infectious flexor tenosynovitis",
+    "title": "Infectious flexor tenosynovitis — IV antibiotic now and urgent sheath washout",
+    "lines": [
+      "Scope: bacterial infection inside a flexor tendon sheath (Kanavel signs: fusiform swelling, finger held flexed, tenderness along the sheath, severe pain on passive extension). This is a hand surgical emergency: admit, elevate and splint, keep nil by mouth for theatre, check tetanus status and involve hand surgery immediately.",
+      "Start empiric IV therapy at once, e.g. flucloxacillin 2 g IV four times daily for staphylococcal/streptococcal cover, adjusted to local policy, cultures, allergy and renal function; broaden cover on microbiology advice for bites, water exposure, diabetes/immunocompromise or Gram-negative risk.",
+      "Definitive treatment is urgent operative drainage and irrigation of the sheath, usually within 24 hours and sooner if severe, with samples for culture; a trial of IV antibiotics alone is only for very early mild cases chosen by a senior hand surgeon, with surgery if no improvement within 24 hours.",
+      "Alternatives/escalation: MRSA risk requires added glycopeptide or other cover per microbiology; disseminated gonococcal infection, if suspected, is treated with ceftriaxone-based therapy on specialist advice. Continue antibiotics after washout, stepping down to oral therapy by culture results and clinical response, with hand therapy to prevent stiffness."
+    ],
+    "safety": "Delay risks tendon necrosis, rupture, stiffness and amputation — do not manage as simple cellulitis in the community. Flucloxacillin: allergy and cholestatic jaundice; aminoglycoside/glycopeptide additions need level and renal monitoring. Worsening pain or swelling after starting treatment needs immediate surgical re-review.",
+    "source": "Hand surgery reviews of pyogenic flexor tenosynovitis and BNF/NICE flucloxacillin dosing principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Infective endocarditis / bacteraemia risk with injecting",
+    "title": "Endocarditis in people who inject drugs — cultures first, prolonged IV anti-staphylococcal therapy, harm reduction",
+    "lines": [
+      "Scope: suspected infective endocarditis or Staphylococcus aureus bacteraemia in a person who injects drugs, where right-sided (tricuspid) disease with septic pulmonary emboli is typical but left-sided disease also occurs. Take at least 2-3 sets of blood cultures from separate sites before antibiotics if this does not delay treatment in sepsis, arrange echocardiography and endocarditis-team review, and assess for metastatic infection.",
+      "Empiric therapy where S. aureus is likely: flucloxacillin 2 g IV every 4-6 hours (12 g/day in 4-6 divided doses, renally adjusted), with broader empiric cover (e.g. added amoxicillin and gentamicin, or vancomycin for MRSA risk) only per local endocarditis policy and microbiology advice.",
+      "Confirmed methicillin-susceptible S. aureus native-valve endocarditis: flucloxacillin 12 g/day IV in 4-6 divided doses for 4-6 weeks (4 weeks may suffice if uncomplicated; shorter courses only in strictly selected uncomplicated right-sided disease on specialist advice). MRSA disease uses vancomycin dosed by weight/levels or an alternative agent for 4-6 weeks.",
+      "Alternatives/escalation: surgery is assessed for heart failure, uncontrolled infection, large/mobile vegetations with emboli or prosthetic-valve disease. Offer opioid substitution therapy, injecting-equipment and wound-care advice, HIV/hepatitis testing and vaccination, and plan OPAT or oral step-down only through the endocarditis team."
+    ],
+    "safety": "Do not give a short oral antibiotic course and discharge: S. aureus bacteraemia is never a contaminant and needs repeat cultures and source control. Flucloxacillin: allergy, sodium load, cholestatic jaundice and neutropenia on prolonged courses; gentamicin/vancomycin need renal and level monitoring. New breathlessness, chest pain, focal neurology or heart-failure signs need urgent reassessment.",
+    "source": "ESC 2023 infective endocarditis guideline staphylococcal regimens as summarised in UK antimicrobial policies, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inferior heart attack or pericarditis",
+    "title": "Inferior MI versus pericarditis — aspirin and reperfusion for STEMI; NSAID plus colchicine for pericarditis",
+    "lines": [
+      "Scope: this label sits in the hiccups differential because inferior myocardial infarction and pericarditis can irritate the diaphragm/phrenic pathways, but management is of the cardiac cause. Distinguish them urgently with ECG (reciprocal ST depression, especially in aVL, favours inferior STEMI), troponin, echocardiography and cardiology input; if in doubt treat as STEMI.",
+      "Inferior STEMI: aspirin 300 mg orally as a single loading dose as soon as possible unless clearly allergic, activate primary PCI (or fibrinolysis if PCI cannot be delivered in time), and give a second antiplatelet and anticoagulant per cardiology/local protocol, e.g. ticagrelor 180 mg orally loading or prasugrel 60 mg orally loading for primary PCI where eligible. Morphine only for severe pain, titrated IV with an antiemetic.",
+      "Acute pericarditis (after MI excluded): ibuprofen 600 mg orally three times daily with food for 1-2 weeks, then taper by symptoms/CRP, plus colchicine 0.5 mg orally twice daily if at least 70 kg or 0.5 mg once daily if under 70 kg, for 3 months, with gastroprotection such as omeprazole 20 mg orally once daily during NSAID therapy. Aspirin 750-1,000 mg orally three times daily is the alternative anti-inflammatory, preferred if antiplatelet therapy is already indicated.",
+      "Alternatives/escalation: corticosteroids (prednisolone 0.2-0.5 mg/kg/day) are second line in pericarditis only if NSAID/colchicine are contraindicated or fail, or for a specific autoimmune indication, as they increase recurrence; avoid NSAIDs other than aspirin after MI. Tamponade, hypotension or a large effusion needs emergency cardiology/pericardiocentesis assessment."
+    ],
+    "safety": "Antiplatelets/anticoagulants: bleeding risk, and prasugrel is contraindicated after prior stroke/TIA. Colchicine: diarrhoea, marrow suppression and major interactions (clarithromycin, ciclosporin, some statins) — reduce or avoid in renal/hepatic impairment. High-dose NSAID/aspirin: GI bleeding, renal impairment and bronchospasm. Hiccups persisting after cardiac treatment need their own cause review.",
+    "source": "NICE NG185 acute coronary syndromes (STEMI aspirin/reperfusion) and ESC pericardial disease guideline dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inflammatory arthritis / polymyalgia rheumatica",
+    "title": "Inflammatory shoulder pain / PMR — prednisolone taper for PMR, DMARD pathway for inflammatory arthritis",
+    "lines": [
+      "Scope: bilateral shoulder/hip girdle pain and morning stiffness from polymyalgia rheumatica (PMR), or peripheral inflammatory arthritis (e.g. rheumatoid) presenting at the shoulder. Exclude septic arthritis, crystal disease, rotator-cuff disease, malignancy and infection, check inflammatory markers, and actively ask about giant cell arteritis symptoms (new headache, scalp tenderness, jaw claudication, visual change) at every contact.",
+      "PMR without giant cell arteritis: prednisolone 15 mg orally once daily for 3 weeks, then 12.5 mg daily for 3 weeks, then 10 mg daily for 4-6 weeks, then reduce by 1 mg every 4-8 weeks by symptoms and markers; treatment usually lasts 1-2 years. A rapid response within days is typical — poor response should prompt diagnostic review.",
+      "Inflammatory arthritis such as rheumatoid arthritis: urgent rheumatology referral for disease-modifying therapy, typically methotrexate started by specialists at 7.5-10 mg orally ONCE WEEKLY (never daily), titrated to response (maximum 25 mg weekly), with folic acid 5 mg orally once weekly on a different day, plus short-term bridging glucocorticoid or NSAID such as ibuprofen 400 mg three times daily with food if safe.",
+      "Alternatives/escalation: suspected giant cell arteritis needs same-day specialist assessment and immediate high-dose glucocorticoid on their direction — do not wait for biopsy. Relapse of PMR on taper: return to the last effective prednisolone dose and taper more slowly; steroid-sparing therapy is a rheumatology decision."
+    ],
+    "safety": "Glucocorticoids: hyperglycaemia, hypertension, infection, mood/sleep change, cataract/glaucoma and bone loss — assess bone protection, glucose, blood pressure and GI risk, give a steroid card, and never stop abruptly after prolonged use. Methotrexate is teratogenic and hepatotoxic/myelosuppressive: weekly dosing, contraception, alcohol review and regular FBC/LFT monitoring are mandatory.",
+    "source": "BSR/BHPR polymyalgia rheumatica guideline regimen and NICE NG100 rheumatoid arthritis DMARD principles with shared-care methotrexate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Inflammatory cancer",
+    "exclude": "Inflammatory breast cancer has no single standard drug dose; treatment is urgent breast-oncology trimodality care with subtype-specific neoadjuvant systemic therapy, then mastectomy and radiotherapy, and repeated antibiotics for presumed mastitis must not delay biopsy."
+  }
+]

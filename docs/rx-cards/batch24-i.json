@@ -1,0 +1,197 @@
+[
+  {
+    "name": "Medical mimics (DKA, MI, pneumonia, zoster)",
+    "title": "Medical mimics of abdominal pain — treat the mimic, not the abdomen",
+    "lines": [
+      "Scope: abdominal pain actually due to diabetic ketoacidosis (DKA), myocardial infarction (MI), basal pneumonia or herpes zoster. Confirm with glucose/ketones/gas, ECG/troponin, chest examination/imaging and skin inspection; treat the identified cause urgently and re-examine the abdomen, as surgical disease can coexist.",
+      "DKA: 0.9% sodium chloride IV per local/JBDS pathway plus fixed-rate IV insulin infusion 0.1 unit/kg/hour (50 units soluble insulin in 50 mL saline), continuing usual long-acting insulin, with potassium replacement to keep potassium 4.0-5.5 mmol/L; add 10% glucose 125 mL/hour when glucose falls below 14 mmol/L and continue until ketones <0.6 mmol/L and pH >7.3.",
+      "MI: aspirin 300 mg orally chewed/dispersed as a single loading dose (unless true allergy or already loaded) and immediate reperfusion/ACS pathway activation; further antiplatelet, anticoagulant and reperfusion therapy per cardiology protocol. Pneumonia, low severity: amoxicillin 500 mg orally three times daily for 5 days, escalating by severity/local antimicrobial policy.",
+      "Zoster: aciclovir 800 mg orally five times daily for 7 days when indicated (e.g. within 72 hours of rash, new lesions, ophthalmic involvement or immunocompromise — IV therapy and specialist advice if severe/immunocompromised), plus simple analgesia. Alternatives for each mimic follow its own guideline; do not delay MI/DKA treatment for abdominal imaging if the mimic is clear."
+    ],
+    "safety": "Insulin/fluids risk hypokalaemia, hypoglycaemia and fluid overload — hourly glucose/ketones and regular potassium/gas monitoring. Aspirin risks bleeding; aciclovir needs renal dose adjustment and hydration; check penicillin allergy before amoxicillin.",
+    "source": "JBDS DKA pathway; NICE pneumonia antimicrobial guidance; BNF aspirin/aciclovir dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mesenteric ischaemia",
+    "title": "Acute mesenteric ischaemia — heparin, antibiotics and emergency revascularisation",
+    "lines": [
+      "Scope: suspected acute mesenteric ischaemia (pain out of proportion, AF/embolic source, lactate rise) is a vascular emergency: resuscitate, nil by mouth, urgent CT angiography and immediate general/vascular surgery and interventional radiology involvement. Drugs do not replace reperfusion or resection of dead bowel.",
+      "Unfractionated heparin IV as soon as diagnosis is confirmed/strongly suspected and no active bleeding or immediate contraindication: e.g. 5,000 units IV loading then infusion 20,000-40,000 units per 24 hours adjusted to APTT per local weight-based protocol, continued through intervention/surgery as the surgical team directs.",
+      "Broad-spectrum IV antibiotics early, e.g. piperacillin-tazobactam 4.5 g IV every 6 hours (renal adjustment; alternative per local policy/allergy), with balanced crystalloid resuscitation, electrolyte correction and analgesia; avoid vasopressors where possible as they may worsen splanchnic vasoconstriction.",
+      "Alternatives/escalation: endovascular or open revascularisation/embolectomy/bypass and laparotomy for peritonitis or non-viable bowel, with second-look surgery as needed. Mesenteric venous thrombosis is often managed with heparin alone initially; non-occlusive ischaemia needs shock reversal and specialist intra-arterial vasodilator consideration. Long-term anticoagulation/antiplatelet therapy is decided by cause."
+    ],
+    "safety": "Heparin: bleeding, heparin-induced thrombocytopenia — check platelets/APTT and avoid if active bleeding, recent intracranial haemorrhage or aortic dissection until senior decision. Piperacillin-tazobactam: allergy, renal dose, C. difficile risk. Do not let anticoagulation delay imaging or theatre.",
+    "source": "WSES acute mesenteric ischaemia guideline 2022 and BNF heparin/piperacillin-tazobactam dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic (hypercalcaemia, uraemia, DKA)",
+    "title": "Metabolic cause of reduced intake — correct calcium, uraemia or ketoacidosis",
+    "lines": [
+      "Scope: decreased oral intake from hypercalcaemia, uraemia/AKI or DKA. Check corrected calcium, renal function, glucose/ketones, gas and ECG, stop culprit drugs (thiazides, lithium, vitamin D/calcium supplements, nephrotoxins) and treat the specific disorder; antiemetics alone do not correct it.",
+      "Hypercalcaemia (moderate-severe/symptomatic): 0.9% sodium chloride IV, typically 4-6 L over 24 hours if cardiac/renal status allows, aiming urine output 100-150 mL/hour; then zoledronic acid 4 mg IV over at least 15 minutes once rehydrated (renal adjustment/specialist advice), recognising full effect takes 2-4 days. Calcitonin 4 units/kg subcutaneously/intramuscularly every 12 hours for up to 48-72 hours may bridge severe cases.",
+      "Uraemia/AKI: stop nephrotoxins, correct volume and electrolytes, treat obstruction/sepsis, and arrange urgent nephrology/dialysis for refractory hyperkalaemia, acidosis, fluid overload or uraemic complications — no drug substitutes for dialysis when indicated.",
+      "DKA: fixed-rate IV insulin 0.1 unit/kg/hour with saline and potassium per JBDS pathway until ketones <0.6 mmol/L and pH >7.3, adding 10% glucose 125 mL/hour when glucose <14 mmol/L. Alternatives: denosumab or other antiresorptives only on specialist advice for refractory hypercalcaemia; treat the underlying malignancy, hyperparathyroidism or other cause."
+    ],
+    "safety": "Aggressive saline risks fluid overload in heart failure/oliguric AKI. Zoledronic acid is nephrotoxic and can cause hypocalcaemia — check creatinine, calcium, phosphate, magnesium and vitamin D; avoid repeat dose within 7 days. Insulin risks hypokalaemia/hypoglycaemia.",
+    "source": "Society for Endocrinology/Endocrine Society hypercalcaemia guidance, zoledronic acid labelling and JBDS DKA pathway, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic acidosis",
+    "title": "Metabolic acidosis causing breathlessness — treat the cause; bicarbonate only if severe",
+    "lines": [
+      "Scope: metabolic acidosis with compensatory hyperventilation. Identify the cause from anion gap, lactate, ketones, renal function and toxins (DKA, lactic acidosis/shock, renal failure, poisoning, bicarbonate loss); treatment is cause-specific resuscitation, not routine alkali.",
+      "DKA: saline plus fixed-rate IV insulin 0.1 unit/kg/hour and potassium replacement per JBDS pathway. Shock/lactic acidosis: restore perfusion and treat sepsis/ischaemia source. Renal failure: nephrology and dialysis assessment for refractory acidosis.",
+      "Sodium bicarbonate IV only for severe acidaemia in selected settings (e.g. pH below about 7.1 with bicarbonate-loss/normal-gap acidosis, AKI or hyperkalaemia, or specific poisonings), on critical-care/nephrology advice: typically 1-2 mmol/kg IV slowly (8.4% solution contains 1 mmol/mL), then recheck gas/electrolytes before more, ensuring ventilation can clear generated CO2.",
+      "Alternatives/escalation: ventilatory support if compensation fails or consciousness falls, antidotes/dialysis for toxic alcohols/salicylate/metformin-associated lactic acidosis per TOXBASE/specialist advice, and correction of potassium, phosphate and magnesium."
+    ],
+    "safety": "Bicarbonate can cause hypernatraemia, hyperosmolality, hypokalaemia, ionised hypocalcaemia, fluid overload and paradoxical worsening if ventilation is inadequate; it is not routine in DKA or lactic acidosis. Do not suppress compensatory hyperventilation without ventilatory support.",
+    "source": "JBDS DKA pathway and acute metabolic acidosis guidance on selective bicarbonate use, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic acidosis, normal anion gap",
+    "title": "Normal anion gap acidosis — stop bicarbonate/chloride loss, replace alkali if needed",
+    "lines": [
+      "Scope: hyperchloraemic, normal anion gap metabolic acidosis from diarrhoea/enteric bicarbonate loss, renal tubular acidosis (RTA), early renal impairment or large-volume 0.9% saline. Treat the cause, review drugs (acetazolamide, topiramate) and check potassium, which guides RTA type and safety of alkali.",
+      "Stop excess saline and switch to balanced crystalloid; replace enteric losses and volume with balanced crystalloid/oral rehydration as severity dictates, and treat diarrhoea's cause. Correct potassium and magnesium before/with alkali.",
+      "If acidosis persists (e.g. bicarbonate below 18 mmol/L, symptomatic, or chronic RTA/CKD with bicarbonate <22 mmol/L): oral sodium bicarbonate about 2-4 g/day in divided doses (roughly 25-50 mmol/day), titrated to bicarbonate around 22 mmol/L; RTA may need about 1-2 mmol/kg/day in divided doses under nephrology advice.",
+      "Alternatives/escalation: IV sodium bicarbonate 1-2 mmol/kg slowly only for severe acidaemia (pH below about 7.1) or haemodynamic compromise, with gas/electrolyte recheck and adequate ventilation. Potassium citrate is a specialist alternative in some RTA/stone disease if potassium allows."
+    ],
+    "safety": "Alkali risks sodium/fluid overload, hypertension, hypokalaemia and overshoot alkalosis; use caution in heart failure, hypertension and hypokalaemia. Over-correction to normal/high bicarbonate is not the target; monitor sodium, potassium, chloride and bicarbonate.",
+    "source": "KDIGO CKD metabolic acidosis principles and normal-anion-gap acidosis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic cause (electrolytes, AKI, ketoacidosis)",
+    "title": "Metabolic mimic of alcohol withdrawal — correct electrolytes/AKI/ketoacidosis, give thiamine",
+    "lines": [
+      "Scope: shaking/sweating after stopping alcohol that is actually driven by electrolyte disturbance, AKI or ketoacidosis (alcoholic or diabetic), which may coexist with withdrawal. Check glucose, ketones, gas, sodium, potassium, magnesium, phosphate, calcium, renal and liver function and ECG; do not attribute everything to withdrawal.",
+      "Give thiamine before IV glucose: if malnourished, vomiting, unwell or otherwise at high Wernicke risk but without Wernicke features, Pabrinex IV 1 pair of ampoules by IV infusion over 30 minutes once daily for 3-5 days as prophylaxis (some local protocols use twice daily); if Wernicke encephalopathy is suspected, use the treatment dose — Pabrinex IV 2 pairs of ampoules three times daily by IV infusion over 30 minutes for 3-5 days — then oral thiamine 100 mg three times daily, per NICE/BNF alcohol guidance and local protocol.",
+      "Correct potassium, magnesium and phosphate with monitored IV/oral replacement per local electrolyte protocol (magnesium correction is needed for refractory hypokalaemia), restore volume with balanced crystalloid/saline as AKI and sodium dictate, stop nephrotoxins and treat obstruction/sepsis; dialysis assessment for refractory AKI complications.",
+      "Ketoacidosis: DKA needs fixed-rate IV insulin 0.1 unit/kg/hour with saline/potassium per JBDS pathway; alcoholic ketoacidosis usually needs dextrose-containing fluids after thiamine, electrolyte replacement and insulin only if hyperglycaemic/diabetic, on specialist advice. Treat true withdrawal in parallel with a benzodiazepine regimen by its own guideline."
+    ],
+    "safety": "Pabrinex can rarely cause anaphylaxis — give by slow infusion with resuscitation available. Rapid sodium correction risks osmotic demyelination; over-rapid potassium/magnesium/phosphate replacement risks arrhythmia and hypotension, and refeeding syndrome must be watched for when nutrition restarts.",
+    "source": "NICE alcohol-use disorders guidance (CG100), BNF Pabrinex/thiamine dosing and JBDS DKA pathway, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metastatic cancer in nodes",
+    "exclude": "No drug can be chosen for metastatic cancer in lymph nodes without histology, primary site, staging and oncology assessment; management is urgent biopsy/imaging and primary-specific systemic therapy, radiotherapy or surgery."
+  },
+  {
+    "name": "Microangiopathy (HUS, TTP)",
+    "title": "Thrombotic microangiopathy — plasma exchange for TTP, complement blockade for aHUS",
+    "lines": [
+      "Scope: microangiopathic haemolytic anaemia with thrombocytopenia and renal/neurological injury. This is an emergency: urgent haematology/nephrology, ADAMTS13 sample before plasma therapy if it does not delay treatment, blood film, LDH, renal function, stool testing and drug/pregnancy/malignancy review. Do not transfuse platelets routinely.",
+      "Suspected immune TTP: start therapeutic plasma exchange within hours, 1-1.5 plasma volumes daily until platelet count is sustained above 150 x 10^9/L, plus corticosteroid (e.g. prednisolone 1 mg/kg orally once daily; methylprednisolone 1 g IV once daily for 3 days in severe/high-risk disease, per haematology).",
+      "Add caplacizumab 10 mg IV before first plasma exchange and a further 10 mg subcutaneously after that first exchange on day 1, then 10 mg subcutaneously once daily after each exchange during daily exchange and for 30 days after the last exchange, and rituximab 375 mg/m2 IV once weekly for 4 doses (given after exchange sessions), as haematology directs; folic acid 5 mg orally once daily during haemolysis.",
+      "Alternatives by cause: complement-mediated (atypical) HUS needs urgent eculizumab, e.g. 900 mg IV once weekly for 4 doses, then 1,200 mg IV in week 5 and every 2 weeks thereafter in adults, with meningococcal vaccination/antibiotic prophylaxis, specialist-initiated. Shiga-toxin HUS is mainly supportive care and dialysis if needed; plasma exchange is not routine. Stop culprit drugs and treat underlying cause in secondary microangiopathy."
+    ],
+    "safety": "Plasma exchange risks line infection, hypotension, citrate toxicity and plasma reactions. Caplacizumab and thrombocytopenia increase bleeding risk; rituximab/steroids increase infection risk and rituximab needs hepatitis B screening. Eculizumab markedly increases meningococcal infection risk despite vaccination.",
+    "source": "British Society for Haematology TTP/thrombotic microangiopathy guideline 2023, ISTH TTP guidance and NICE eculizumab appraisal, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Middle ear disease or cholesteatoma",
+    "title": "Facial weakness from middle-ear disease/cholesteatoma — IV antibiotics and urgent ENT surgery",
+    "lines": [
+      "Scope: facial weakness with acute otitis media/mastoiditis or chronic suppurative otitis media/cholesteatoma is not Bell palsy. Urgent ENT assessment, otoscopy, CT temporal bones and eye protection; cholesteatoma with palsy implies facial-canal erosion until proven otherwise.",
+      "Start prompt IV empirical antibiotics per local ENT/microbiology policy, e.g. co-amoxiclav 1.2 g IV three times daily (renal adjustment; alternative regimen for penicillin allergy, Pseudomonas risk or intracranial extension on microbiology advice), with cultures/swabs taken where possible without delaying treatment.",
+      "Acute otitis media with palsy: myringotomy with or without ventilation tube to drain/decompress, alongside antibiotics. Corticosteroids are sometimes used by ENT for acute otitis-media palsy but evidence is limited and they are not a substitute for drainage or surgery in cholesteatoma.",
+      "Alternatives/escalation: urgent mastoid exploration/decompression for cholesteatoma, coalescent mastoiditis, abscess or deterioration; neurosurgical involvement for intracranial complications. Lubricating eye drops/ointment and taping/patch at night if eye closure is incomplete, with ophthalmology review if exposure symptoms."
+    ],
+    "safety": "Co-amoxiclav: penicillin allergy, liver injury, C. difficile and renal dose adjustment. Avoid ototoxic ear drops if the tympanic membrane is perforated unless ENT advises. Delay in cholesteatoma surgery risks permanent facial palsy, labyrinthitis and intracranial infection.",
+    "source": "Otogenic facial nerve palsy reviews and BNF co-amoxiclav dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Miscarriage",
+    "title": "Miscarriage — expectant, medical (mifepristone/misoprostol) or surgical management",
+    "lines": [
+      "Scope: confirmed first-trimester missed or incomplete miscarriage in a haemodynamically stable woman without infection, after excluding ectopic and molar pregnancy and offering expectant, medical and surgical options with written information and follow-up pregnancy testing. Heavy bleeding, shock, infection or severe pain needs emergency gynaecology care.",
+      "Missed miscarriage, medical management: mifepristone 200 mg orally as a single dose, then 48 hours later misoprostol 800 micrograms vaginally as a single dose (oral route if the woman prefers), per NICE/local early-pregnancy protocol; contact the unit if bleeding has not started within 48 hours of misoprostol.",
+      "Incomplete miscarriage: misoprostol 600 micrograms vaginally as a single dose (800 micrograms may be used to align protocols), without routine mifepristone. Offer analgesia such as paracetamol 500 mg to 1 g orally every 4-6 hours (maximum 4 g/day) with an NSAID if safe, and an antiemetic as needed.",
+      "Alternatives/escalation: expectant management for suitable women who prefer it, or surgical management (vacuum aspiration) for heavy/prolonged bleeding, infection, retained tissue, failed medical management or patient preference. Anti-D: do not offer it for miscarriage up to and including 11+6 weeks whatever the management (expectant, medical or surgical); offer at least 250 IU to RhD-negative women at 12+0 to 12+6 weeks having medical or surgical management, and follow local policy beyond that gestation (NICE NG126, updated June 2026)."
+    ],
+    "safety": "Misoprostol/mifepristone cause cramping, heavy bleeding, nausea, diarrhoea and fever/shivering; seek urgent care for soaking bleeding, dizziness, severe pain, offensive discharge or fever. Confirm completion as advised, as retained tissue and ongoing pregnancy must not be missed; misoprostol use here is unlicensed in the UK.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage (anti-D recommendations updated June 2026) and NHS medical-management-of-miscarriage protocols, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Mitral regurgitation (severe)",
+    "title": "Severe mitral regurgitation — decongestion and heart-failure therapy; repair is definitive",
+    "lines": [
+      "Scope: severe mitral regurgitation with breathlessness. Distinguish acute severe MR (papillary muscle rupture, endocarditis, chordal rupture — surgical emergency) from chronic primary MR and secondary/functional MR; urgent echocardiography and cardiology/cardiac-surgery assessment. Drugs relieve congestion but do not repair a primary valve lesion.",
+      "Congestion/pulmonary oedema: furosemide 20-40 mg IV as an initial dose in a diuretic-naive adult (at least the usual daily oral dose IV if already on loop diuretic), titrated to urine output, weight and renal function/electrolytes; oxygen and ventilatory support as needed.",
+      "Secondary MR/left-ventricular impairment: optimise guideline-directed heart-failure therapy as tolerated, e.g. ACE inhibitor such as enalapril 2.5 mg orally twice daily titrated upward, beta-blocker, mineralocorticoid-receptor antagonist and SGLT2 inhibitor per heart-failure guidance, with blood pressure, renal function and potassium monitoring. Treat AF rate and anticoagulate if indicated.",
+      "Alternatives/escalation: acute severe MR with hypotension/pulmonary oedema needs critical care, afterload reduction/inotrope or mechanical support only as a bridge, and emergency mitral surgery. Chronic severe primary MR meeting symptom/ventricular criteria needs mitral repair/replacement assessment; transcatheter edge-to-edge repair is an option for selected secondary MR despite optimal therapy."
+    ],
+    "safety": "Loop diuretics and ACE inhibitors risk hypotension, AKI and electrolyte disturbance (hypokalaemia/hypomagnesaemia with diuretics, hyperkalaemia with ACE inhibitor/MRA). Vasodilators can precipitate collapse in hypotensive acute MR; do not let medical stabilisation delay surgery.",
+    "source": "ESC valvular heart disease and heart-failure guidance and BNF furosemide/enalapril dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mixed acid-base disorder",
+    "exclude": "No single drug corrects a mixed acid-base disorder; management is identifying and treating each component cause, supporting ventilation/perfusion and specialist critical-care or nephrology input, with alkali only for a defined severe component."
+  },
+  {
+    "name": "Moderate or severe hypothermia",
+    "exclude": "No drug rewarms moderate or severe hypothermia; treatment is gentle handling, insulation, active external and core rewarming, warmed fluids/oxygen, arrhythmia-aware resuscitation and extracorporeal rewarming for instability or arrest."
+  },
+  {
+    "name": "Moderate sting, level 2",
+    "title": "Moderate (level 2) scorpion sting — observation, analgesia and prazosin for autonomic signs",
+    "lines": [
+      "Scope: moderate scorpion envenomation with systemic/autonomic features (sweating, salivation, vomiting, tachycardia, hypertension, priapism) but without pulmonary oedema or shock, recognising species and regional protocols vary. Admit for monitored observation, ECG, blood pressure, glucose and respiratory assessment; escalate immediately for breathlessness, hypoxia or hypotension.",
+      "Analgesia and local care: paracetamol 500 mg to 1 g orally every 4-6 hours as needed in adults (maximum 4 g/day; weight-based dosing in children), cold pack and local anaesthetic infiltration by a trained clinician for severe local pain. Avoid sedatives that mask deterioration.",
+      "For autonomic storm from species where prazosin is used (e.g. Indian red scorpion): prazosin 500 micrograms orally in adults, or 30 micrograms/kg orally in children, repeated every 3 hours according to response until extremities are warm and dry and autonomic signs settle, keeping the patient supine and monitored for first-dose hypotension, per regional protocol.",
+      "Alternatives/escalation: scorpion antivenom, where available and indicated for the species, given early IV per regional protocol (dose in vials is product/species-specific) may shorten recovery alongside prazosin. Pulmonary oedema/shock needs oxygen/ventilation, vasodilator and inotrope therapy in critical care; prazosin/antivenom practice for North American bark scorpion differs and follows local toxicology advice."
+    ],
+    "safety": "Prazosin can cause marked postural/first-dose hypotension, syncope and reflex tachycardia — monitor blood pressure lying and standing only when safe. Antivenom risks anaphylaxis and serum sickness; give where adrenaline and resuscitation are available. Children deteriorate faster and need paediatric monitoring.",
+    "source": "Scorpion envenoming systematic review and Bawaskar prazosin/antivenom studies, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Molar pregnancy",
+    "title": "Molar pregnancy — suction evacuation, anti-D if Rh-negative, hCG surveillance",
+    "lines": [
+      "Scope: complete or partial molar pregnancy with vaginal bleeding. Urgent gynaecology referral, resuscitation and crossmatch if bleeding, thyroid/blood-pressure assessment, histology of evacuated tissue and registration with a trophoblastic centre for serial hCG follow-up. Suction curettage is the method of choice for complete mole; avoid medical evacuation of a complete mole.",
+      "Anti-D immunoglobulin for RhD-negative women after removal of a molar pregnancy: 250 units by deep intramuscular injection within 72 hours up to 20 weeks' gestation, or 500 units after 20 weeks (with fetomaternal haemorrhage testing after 20 weeks), per BNF/local transfusion policy.",
+      "Avoid oxytocic infusion before evacuation is complete unless significant haemorrhage forces a risk-balanced decision by an experienced clinician; cervical preparation immediately before surgery is acceptable. Provide contraception advice during hCG surveillance as the trophoblastic centre directs.",
+      "Alternatives/escalation: plateauing/rising hCG indicates gestational trophoblastic neoplasia and needs trophoblastic-centre staging and chemotherapy — low-risk disease is usually single-agent methotrexate (e.g. 50 mg intramuscularly on days 1, 3, 5 and 7 of a cycle with folinic-acid rescue, centre protocol) and high-risk disease multi-agent therapy; do not start chemotherapy outside the centre."
+    ],
+    "safety": "Evacuation risks haemorrhage, perforation, infection and trophoblastic embolisation, especially with a large uterus, hyperthyroidism or pre-eclampsia. Anti-D is a blood product with rare hypersensitivity. Missing hCG follow-up risks undetected neoplasia; new bleeding, cough/haemoptysis or neurological symptoms need urgent review.",
+    "source": "RCOG Green-top Guideline No. 38 gestational trophoblastic disease and BNF anti-D immunoglobulin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  }
+]

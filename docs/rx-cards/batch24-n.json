@@ -1,0 +1,213 @@
+[
+  {
+    "name": "Multiple endocrine neoplasia type 1",
+    "title": "MEN1 — treat each tumour, lifelong surveillance, specialist MDT",
+    "lines": [
+      "Scope: adult with MEN1 (parathyroid, pancreatic/duodenal neuroendocrine and pituitary tumours); management is tumour-specific under endocrinology/MDT with genetic counselling and family screening — no single drug treats MEN1 itself.",
+      "Hyperparathyroidism: hydration (about 2-3 L/day if cardiac/renal status allows); definitive treatment is usually subtotal (3.5-gland) parathyroidectomy by an experienced surgeon. If surgery is not possible/failed, cinacalcet 30 mg orally twice daily, titrated to calcium (usual range 30-90 mg twice daily) on specialist advice.",
+      "Gastrinoma/Zollinger-Ellison: high-dose PPI, e.g. omeprazole 40-60 mg orally twice daily titrated to acid control; correcting hypercalcaemia also reduces gastrin drive. Insulinoma: surgery is treatment of choice; diazoxide or octreotide only as specialist bridging if unresectable. Prolactinoma: cabergoline per pituitary protocol (specialist-titrated).",
+      "Alternatives/escalation: pancreatic NETs >2 cm, functioning or growing need surgical/oncology review (somatostatin analogues, targeted therapy or PRRT for metastatic disease are specialist-only). Annual calcium/PTH and periodic pituitary/pancreatic imaging and fasting gut hormones per surveillance protocol."
+    ],
+    "safety": "Cinacalcet: nausea, hypocalcaemia — monitor calcium. High-dose PPI long term: magnesium, B12, bone health. Do not delay surgery referral for symptomatic hypercalcaemia, stones, bone loss or a growing pancreatic lesion; hypoglycaemia from insulinoma needs urgent specialist care.",
+    "source": "Endocrine Society MEN1 guideline and BMJ Best Practice MEN syndromes; BNF cinacalcet/omeprazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Obsessive-compulsive disorder",
+    "title": "OCD — CBT with ERP plus an SSRI at OCD doses",
+    "lines": [
+      "Scope: adult OCD; offer CBT including exposure and response prevention (ERP) — combined CBT/ERP + SSRI is preferred for moderate-severe illness or if either alone is insufficient/declined. Assess risk, depression and function.",
+      "SSRI example: sertraline 50 mg orally once daily, increased in 50 mg steps every 1-2 weeks as tolerated towards 150-200 mg once daily (OCD often needs higher doses than depression); or fluoxetine 20 mg once daily increased to 40-60 mg once daily. Judge response after 10-12 weeks at a tolerated therapeutic dose; continue at least 12 months after remission, then taper slowly.",
+      "Alternatives/escalation: switch to another SSRI, or clomipramine (second line, specialist initiation/titration with ECG) if SSRIs fail; inadequate response after adequate trials needs specialist psychiatry for augmentation (e.g. antipsychotic) and intensive ERP. Do not use benzodiazepines as OCD treatment."
+    ],
+    "safety": "SSRIs: nausea, sexual dysfunction, hyponatraemia, bleeding risk with NSAIDs/anticoagulants, discontinuation symptoms if stopped abruptly, serotonin syndrome with interacting drugs. Early activation/anxiety and suicidal thoughts need review, especially in younger adults.",
+    "source": "NICE CG31 OCD; BNF sertraline/fluoxetine/clomipramine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Opioid-induced constipation",
+    "title": "Opioid-induced constipation — laxatives first, naloxegol if inadequate",
+    "lines": [
+      "Scope: adult constipation caused by opioids; exclude obstruction/impaction and other causes, review opioid dose/need, encourage fluids, activity and toilet routine. Tolerance does not develop to this effect, so prescribe laxatives alongside regular opioids.",
+      "Macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water, titrated to soft stool, plus senna 15 mg orally at night if response is inadequate; avoid bulk-forming laxatives. Treat impaction first if present (rectal measures/enema per local protocol).",
+      "Alternatives/escalation: if inadequate response to laxatives, naloxegol 25 mg orally once daily in the morning (12.5 mg if renal impairment or moderate CYP3A4 inhibitor), per NICE TA345. Consider opioid rotation/dose reduction with pain/palliative advice; methylnaltrexone is a specialist/palliative option."
+    ],
+    "safety": "Naloxegol: abdominal pain, diarrhoea, flatulence; avoid in bowel obstruction and with strong CYP3A4 inhibitors; rare GI perforation risk with compromised bowel wall. Laxatives can cause cramps, diarrhoea and electrolyte disturbance if overused.",
+    "source": "NICE TA345 naloxegol and CKS constipation; BNF macrogol/senna/naloxegol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Osmotic agent",
+    "title": "Osmotic-agent polyuria — stop/reduce the solute load, replace losses",
+    "lines": [
+      "Scope: polyuria from an osmotic agent/solute diuresis (e.g. mannitol, hyperglycaemia/glycosuria, urea load, large saline loads); urine osmolality is typically >300 mOsm/kg, unlike diabetes insipidus. Identify and treat the solute source; check glucose, sodium, potassium, calcium, renal function and volume status.",
+      "Stop or reduce mannitol/other osmotic agent where the indication allows (specialist decision if used for raised intracranial pressure); treat hyperglycaemia with insulin per local protocol if that is the driver. Replace fluid/electrolyte losses guided by hourly urine output, daily weights and frequent U&E — oral water if able, otherwise IV fluids chosen to match losses and sodium trend.",
+      "Alternatives/escalation: no drug switches off osmotic diuresis directly; desmopressin has no role unless separate AVP deficiency is proven. Escalate to critical care/nephrology if hypovolaemia, severe hypernatraemia/hypokalaemia, AKI or inability to keep up with losses."
+    ],
+    "safety": "Over-replacement perpetuates diuresis and under-replacement causes AKI/hypernatraemia; correct chronic hypernatraemia slowly (about ≤10 mmol/L/day). Mannitol itself can worsen renal failure and electrolyte disturbance — monitor osmolality/osmolar gap.",
+    "source": "Polyuria/solute-diuresis reviews and BNF mannitol/insulin principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Paget disease of bone",
+    "title": "Paget disease of bone — single zoledronic acid infusion for active disease",
+    "lines": [
+      "Scope: adult with active Paget disease (bone pain, raised ALP, or disease at risk of complications — skull, spine, long bones, near joints); asymptomatic inactive disease may need monitoring only. Check calcium, vitamin D, renal function and dental health first; paracetamol 500 mg-1 g orally every 4-6 hours (max 4 g/day) for pain.",
+      "Zoledronic acid 5 mg IV as a single infusion over at least 15 minutes is treatment of choice if creatinine clearance ≥35 mL/min and vitamin D/calcium are replete; give calcium/vitamin D supplementation around the infusion per product guidance (e.g. elemental calcium 1,500 mg/day in divided doses and vitamin D 800 IU/day, particularly for 2 weeks after).",
+      "Alternatives/escalation: risedronate 30 mg orally once daily for 2 months, or alendronate 40 mg once daily for 6 months, if IV therapy is unsuitable. Monitor ALP for response/relapse (retreat on specialist advice); refer orthopaedics/ENT/neurosurgery for deformity, fracture, hearing loss or cord/nerve compression."
+    ],
+    "safety": "Zoledronic acid: acute-phase flu-like reaction, hypocalcaemia, renal injury, rare osteonecrosis of jaw/atypical fracture. Avoid if hypocalcaemic, vitamin D deficient or CrCl <35 mL/min; ensure hydration and dental review.",
+    "source": "Endocrine Society Paget guideline; BNF/product zoledronic acid and risedronate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Palindromic rheumatism",
+    "title": "Palindromic rheumatism — NSAID for flares, hydroxychloroquine to prevent",
+    "lines": [
+      "Scope: adult with recurrent brief self-resolving attacks of joint/periarticular inflammation with normal joints between attacks; exclude crystal/septic arthritis during a flare and monitor for evolution to rheumatoid arthritis (anti-CCP/RF, rheumatology follow-up). No RCT-based guideline exists — treatment is empirical.",
+      "Flare: naproxen 250-500 mg orally twice daily with food for the few days of the attack (add PPI if GI risk), plus rest/ice; paracetamol 500 mg-1 g every 4-6 hours (max 4 g/day) as adjunct.",
+      "Alternatives/escalation: frequent flares or positive anti-CCP — hydroxychloroquine 200-400 mg orally once daily (not exceeding 5 mg/kg/day; rheumatology-supervised, baseline and periodic eye screening) to reduce flare frequency. Inadequate response: rheumatology may add/switch to methotrexate or another DMARD, especially if persistent arthritis develops."
+    ],
+    "safety": "NSAIDs: GI bleed, renal, cardiovascular and asthma risks — shortest course. Hydroxychloroquine: retinal toxicity (dose/duration-related), QT prolongation, rash, cytopenias; methotrexate needs folate, blood monitoring and pregnancy avoidance.",
+    "source": "Palindromic rheumatism systematic reviews; BNF naproxen/hydroxychloroquine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pharyngeal pouch",
+    "title": "Pharyngeal pouch — no drug treatment; ENT/endoscopic surgery if symptomatic",
+    "lines": [
+      "Scope: adult Zenker/pharyngeal pouch with dysphagia, regurgitation, halitosis, neck lump or aspiration; confirm with contrast swallow and ENT/upper-GI assessment. Small asymptomatic pouches (<2 cm) usually need observation only.",
+      "No medication shrinks the pouch. Supportive measures: small mouthfuls, thorough chewing, upright posture, oral hygiene, dietitian/speech-and-language advice if aspiration or weight loss; treat aspiration pneumonia/reflux on their own merits if present.",
+      "Alternatives/escalation: symptomatic pouch — endoscopic stapling/diverticulotomy (Dohlman) or laser/Z-POEM in specialist centres, dividing cricopharyngeus; open diverticulectomy with myotomy if anatomy is unfavourable or endoscopy fails. Botulinum toxin/balloon dilatation are temporary options for small pouches or patients unfit for surgery."
+    ],
+    "safety": "Avoid blind NG tube/endoscopy — perforation risk into the pouch. Post-procedure fever, chest pain, tachycardia or surgical emphysema may signal perforation/mediastinitis and needs urgent assessment. Recurrence can occur and may need repeat procedure.",
+    "source": "Zenker diverticulum reviews/StatPearls; no BNF drug therapy — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Polycystic kidney disease",
+    "title": "Polycystic kidney disease — BP control, tolvaptan only if rapidly progressive ADPKD",
+    "lines": [
+      "Scope: adult autosomal dominant PKD (confirm type — recessive disease differs); nephrology follow-up, family screening/genetics, cardiovascular risk reduction, avoid NSAID excess and nephrotoxins, treat stones/infection/haematuria promptly. Counsel on aneurysm symptoms and screening if family history.",
+      "Blood pressure: ACE inhibitor or ARB first line, e.g. lisinopril 10 mg orally once daily titrated to BP and renal function/potassium, targeting ≤130/80 mmHg in most adults (lower specialist target in selected young patients). Encourage high fluid intake spread through the day if not contraindicated, low salt, weight control, no smoking.",
+      "Alternatives/escalation: tolvaptan only for adults at risk of rapidly progressing ADPKD under nephrology — 45 mg orally on waking + 15 mg 8 hours later, titrated at ≥weekly intervals to 60+30 mg then 90+30 mg daily as tolerated, with mandatory liver monitoring. Plan kidney replacement therapy/transplant referral as CKD advances; cyst infection needs prolonged lipophilic antibiotic per specialist advice."
+    ],
+    "safety": "Tolvaptan: serious liver injury, polyuria/thirst/nocturia, hypernatraemia, dehydration; contraindicated in pregnancy/significant liver disease, strong CYP3A inhibitor interactions. ACEi/ARB: cough, hyperkalaemia, creatinine rise, teratogenic — stop before conception.",
+    "source": "KDIGO ADPKD guideline and NICE tolvaptan guidance; BNF lisinopril/tolvaptan dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Post-thrombotic syndrome",
+    "title": "Post-thrombotic syndrome — compression, exercise, skin care; no routine anticoagulation",
+    "lines": [
+      "Scope: adult chronic leg pain, swelling, heaviness, skin change or ulceration after DVT; exclude recurrent DVT, arterial disease (ABPI before compression), heart failure and cellulitis. Anticoagulation is not continued solely for post-thrombotic syndrome — duration follows the original VTE indication.",
+      "Compression stockings/bandaging fitted to leg measurements (e.g. class 2, 23-32 mmHg, if arterial supply is adequate) worn during the day, leg elevation, regular walking/calf-muscle exercise, weight control and emollients for eczema; paracetamol 500 mg-1 g orally every 4-6 hours (max 4 g/day) for pain, avoiding long-term NSAIDs if possible.",
+      "Alternatives/escalation: venous ulcer — tissue-viability/vascular referral, compression therapy and dressings per local protocol, treat infection only if cellulitis. Severe/refractory symptoms or suspected iliac obstruction: vascular referral for imaging and selected endovascular/surgical options; venoactive drugs/rutosides have limited evidence and are not routine."
+    ],
+    "safety": "Compression can worsen ischaemia in peripheral arterial disease and decompensate heart failure — assess first. New unilateral swelling/pain, chest pain or breathlessness needs same-day assessment for recurrent VTE.",
+    "source": "Post-thrombotic syndrome guidance (ASH/CHEST principles) and NICE venous ulcer/leg swelling pathways; BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Post-traumatic stress",
+    "title": "Post-traumatic stress disorder — trauma-focused therapy first, SSRI/venlafaxine if needed",
+    "lines": [
+      "Scope: adult PTSD; first-line treatment is trauma-focused psychological therapy (trauma-focused CBT or EMDR). Offer drug treatment if therapy is declined/unavailable or insufficient, or alongside it by preference/severity; assess risk, comorbidity, substance use and safeguarding.",
+      "Sertraline 25 mg orally once daily for 1 week, then 50 mg once daily, increased in 50 mg steps at ≥weekly intervals if partial response and tolerated, maximum 200 mg once daily; allow 8-12 weeks to judge response and continue at least 12 months after remission before slow taper. Paroxetine 20 mg once daily (max 50 mg) is the other UK-licensed SSRI.",
+      "Alternatives/escalation: venlafaxine modified-release 75 mg orally once daily, increased at ≥2-week intervals to a maximum of 225 mg once daily (unlicensed for PTSD, NICE-supported option). Avoid benzodiazepines and routine antipsychotics; specialist psychiatry for complex PTSD, dissociation, severe comorbidity or non-response (prazosin for nightmares is specialist/off-label with limited evidence)."
+    ],
+    "safety": "SSRIs/venlafaxine: nausea, sexual dysfunction, hyponatraemia, bleeding, discontinuation symptoms (marked with paroxetine/venlafaxine), serotonin syndrome with interactions; venlafaxine raises blood pressure — monitor. Early activation/suicidal thoughts need review.",
+    "source": "NICE NG116 PTSD and CKS prescribing information; BNF sertraline/paroxetine/venlafaxine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Postherpetic neuralgia",
+    "title": "Postherpetic neuralgia — neuropathic-pain drug, topical options for localised pain",
+    "lines": [
+      "Scope: adult persistent neuropathic pain in a dermatome after shingles; confirm no new rash/ocular involvement, assess sleep, mood and function. Simple analgesics alone are usually insufficient; antivirals do not treat established neuralgia.",
+      "Offer one first-line agent and titrate: amitriptyline 10 mg orally at night, increased gradually to the effective/tolerated dose, usually up to 75 mg at night; or pregabalin starting 75 mg orally twice daily (lower, e.g. 25 mg twice daily, in older/renally impaired patients) titrated to a maximum of 300 mg twice daily; or gabapentin 300 mg orally once on day 1, 300 mg twice daily on day 2, then 300 mg three times daily on day 3, increased in steps of 300 mg/day every 2-3 days to a maximum of 3,600 mg/day in 3 divided doses (start lower and titrate more slowly in older/frail patients; renal dose adjustment). Review after an adequate trial and switch class if ineffective/intolerable.",
+      "Alternatives/escalation: duloxetine 60 mg orally once daily (max 120 mg/day) as another first-line option; topical lidocaine 5% plaster (12 hours on/12 off) or capsaicin cream for localised pain if oral drugs are unsuitable. Tramadol only as short-term rescue; refer pain service if refractory. Shingles vaccination per eligibility helps prevent future episodes, not current pain."
+    ],
+    "safety": "Amitriptyline: sedation, dry mouth, constipation, urinary retention, falls, cardiac conduction — caution in older adults. Pregabalin/gabapentin: dizziness, sedation, weight gain, misuse/dependence (controlled drugs) — taper, do not stop abruptly; adjust in renal impairment.",
+    "source": "NICE CG173 neuropathic pain; BNF amitriptyline/pregabalin/gabapentin/duloxetine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pseudogout (CPPD)",
+    "title": "Pseudogout (acute CPP crystal arthritis) — aspiration/steroid, NSAID or colchicine",
+    "lines": [
+      "Scope: adult acute CPPD flare; aspirate the joint if feasible to confirm crystals and exclude sepsis (do not inject steroid until infection is excluded). Rest, ice/cool pack and elevation; look for triggers and associated hyperparathyroidism, haemochromatosis, hypomagnesaemia/hypophosphatasia in recurrent/young cases. No treatment dissolves CPP crystals; asymptomatic CPPD needs none.",
+      "Choose by comorbidity: naproxen 500 mg orally twice daily with food and PPI cover until 1-2 days after the flare settles; or colchicine 500 micrograms orally two to three times daily until settling (reduce in renal impairment/interactions); or prednisolone 30-35 mg orally once daily for 3-5 days if NSAID/colchicine are unsuitable. Intra-articular corticosteroid after aspiration is often sufficient for a single accessible joint.",
+      "Alternatives/escalation: recurrent flares — prophylactic low-dose colchicine 500 micrograms orally once or twice daily (0.5-1.0 mg/day) and/or NSAID with gastroprotection, rheumatology-supervised. Chronic inflammatory CPPD: low-dose corticosteroid, hydroxychloroquine or methotrexate are specialist options with limited evidence."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular risks, especially in older adults. Colchicine: diarrhoea, myelosuppression/myopathy; avoid/reduce with severe renal impairment and strong CYP3A4/P-gp inhibitors (clarithromycin, ciclosporin, verapamil). Steroids: hyperglycaemia, hypertension, mood/sleep disturbance.",
+    "source": "EULAR CPPD management recommendations; BNF naproxen/colchicine/prednisolone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Recovering acute tubular necrosis",
+    "title": "Recovering ATN (polyuric phase) — match fluids/electrolytes, avoid nephrotoxins",
+    "lines": [
+      "Scope: adult in recovery/polyuric phase of acute tubular necrosis after AKI; rising urine output with still-impaired concentrating ability. No drug hastens tubular recovery — supportive care, strict fluid balance, daily weights and frequent U&E/magnesium/phosphate/calcium.",
+      "Replace losses to maintain euvolaemia: oral fluids if able, otherwise IV crystalloid titrated to urine output, blood pressure, weight and electrolytes rather than fixed full replacement (to avoid perpetuating diuresis); replace potassium/magnesium/phosphate as levels dictate, guided by local AKI protocol. Reintroduce/adjust renally cleared and antihypertensive/diuretic drugs cautiously as GFR recovers.",
+      "Alternatives/escalation: stop/avoid nephrotoxins (NSAIDs, aminoglycosides where possible, ACEi/ARB/diuretics until volume and creatinine stabilise), review contrast exposure, treat sepsis/obstruction if present. Nephrology/critical care if refractory hyperkalaemia, acidosis, fluid overload, uraemic complications or failure to recover; arrange post-AKI creatinine/urine monitoring and medication review."
+    ],
+    "safety": "Polyuria can cause hypovolaemia, hypokalaemia, hypomagnesaemia and recurrent AKI; over-replacement causes overload/hyponatraemia. Furosemide does not improve ATN recovery and should not be used to force urine output.",
+    "source": "NICE NG148 AKI and KDIGO AKI principles; BNF fluid/electrolyte replacement principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Recovering obstructive uropathy",
+    "title": "Post-obstructive diuresis — relieve obstruction, replace losses, monitor closely",
+    "lines": [
+      "Scope: adult polyuria after relief of urinary obstruction (catheter, stent or nephrostomy); distinguish appropriate excretion of retained salt/water/urea from pathological salt-wasting tubular dysfunction. Confirm drainage is patent and obstruction is fully relieved; involve urology/nephrology.",
+      "Monitor hourly urine output, fluid balance, daily weights, lying/standing BP and U&E/magnesium/phosphate at least daily (more often if output is very high). Encourage oral fluids if able; if IV replacement is needed, titrate crystalloid to a fraction of the previous hour's output and to volume/sodium status per local protocol rather than replacing millilitre-for-millilitre indefinitely, and replace potassium/magnesium losses.",
+      "Alternatives/escalation: treat infection, review nephrotoxins and renally cleared drugs, plan definitive stone/prostate/malignancy management and catheter/stent follow-up. Escalate if hypovolaemia/hypotension, severe electrolyte disturbance, rising creatinine despite drainage (re-obstruction, sepsis, ATN) or diuresis persisting beyond a few days."
+    ],
+    "safety": "Under-replacement causes AKI/hypotension; over-replacement perpetuates diuresis and overload. Do not clamp the catheter to 'slow' diuresis without urology advice — it can re-obstruct and injure the kidneys.",
+    "source": "Post-obstructive diuresis reviews and NICE NG148 AKI principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sarcoidosis",
+    "title": "Sarcoidosis — treat only if organ-threatening or quality-of-life limiting; prednisolone first line",
+    "lines": [
+      "Scope: adult sarcoidosis under respiratory/specialist care; many cases remit without treatment. Treat if there is danger of death/permanent disability (cardiac, neurological, ocular, hypercalcaemia, progressive lung disease) or unacceptable loss of quality of life. Baseline eye, cardiac, calcium, lung-function and infection screening before immunosuppression.",
+      "Prednisolone 20 mg orally once daily initially for organ-threatening/significant disease (lower, about 10 mg daily, may suffice for quality-of-life indications), reassessed over 1-3 months then tapered to the lowest effective dose, often 5-10 mg daily or alternate-day, over at least 6-12 months. Add bone/GI protection and glucose/BP monitoring per steroid protocol; avoid excess vitamin D/calcium supplements if hypercalcaemic.",
+      "Alternatives/escalation: if prednisolone >10 mg/day is needed beyond about 6 months, intolerance or relapse — methotrexate 10-15 mg orally once weekly with folic acid (specialist-supervised) is the preferred steroid-sparer; azathioprine/leflunomide/mycophenolate and anti-TNF agents (infliximab/adalimumab) are specialist options for refractory disease. Hydroxychloroquine 200-400 mg once daily may help skin/joint disease and hypercalcaemia."
+    ],
+    "safety": "Steroids: diabetes, hypertension, weight gain, osteoporosis, cataract/glaucoma, infection, adrenal suppression — taper, never stop abruptly after prolonged use. Methotrexate: hepatotoxicity, cytopenias, pneumonitis, teratogenicity; anti-TNF: TB/infection screening required.",
+    "source": "ERS sarcoidosis treatment guideline and BTS pulmonary sarcoidosis statement; BNF prednisolone/methotrexate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

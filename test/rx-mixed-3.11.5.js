@@ -39,7 +39,7 @@ function lit(name) {
 }
 
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
-const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 }); vm.runInNewContext(fs.readFileSync(path.join(root, 'rxcards.js'), 'utf8'), { window: w2 }); /* 3.13.21 guideline Rx cards */
+const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'r3rx.js'), 'utf8'), { window: w2 }); vm.runInNewContext(fs.readFileSync(path.join(root, 'rxcards.js'), 'utf8'), { window: w2 }); /* 3.13.22 guideline Rx cards */
 const w3 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'sexfilter.js'), 'utf8'), { window: w3 });
 const w4 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'), 'utf8'), { window: w4 });
 
@@ -82,7 +82,7 @@ ctx.window.window = ctx.window;
 ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.DXM = w.DXM2 || {};
 vm.createContext(ctx);
 
-let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.21: CPX split out of index.html into cpx.js */
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.22: CPX split out of index.html into cpx.js */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
 code += main.slice(main.indexOf('var DXK={}'), main.indexOf('var GPT=')) + '\n';
 code += 'var LIB=' + lit('LIB') + ';\n';
@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.13.21') && html.includes('APPV="3.13.21"') && html.includes('{v:"3.13.21"'), 'version 3.13.21');
+ok(html.includes('v3.13.22') && html.includes('APPV="3.13.22"') && html.includes('{v:"3.13.21"'), 'version 3.13.22');
 ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
@@ -197,9 +197,9 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
-ok(s.rxBtn === 2097, '2,097 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 7, '7 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 1240, '1,240 positions show no Rx button at all, got ' + s.nothing);
+ok(s.rxBtn === 2375, '2,375 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 6, '6 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 963, '963 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
 ok(s.related === 86, '86 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
@@ -209,8 +209,8 @@ const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 1615 && nameCat.warn === 7 && nameCat.none === 1047,
-  'unique-name counts 2669 = 1319 real + 12 warning-only + 1338 none (3.13.21 guideline cards)');
+ok(names.length === 2669 && nameCat.real === 1814 && nameCat.warn === 6 && nameCat.none === 849,
+  'unique-name counts 2669 = 1814 real + 6 warning-only + 849 none (3.13.22 guideline cards)');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };

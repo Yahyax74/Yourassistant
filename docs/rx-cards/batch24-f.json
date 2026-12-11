@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Lithium toxicity (coarse tremor)",
+    "title": "Lithium toxicity — stop lithium, hydrate, dialysis if severe; no antidote",
+    "lines": [
+      "Scope: coarse tremor as a sign of lithium toxicity in an adult, often chronic toxicity precipitated by dehydration, acute kidney injury or a new NSAID/ACE inhibitor/ARB/thiazide. Stop lithium and lithium-raising/nephrotoxic drugs, check serial lithium levels, renal function, electrolytes, calcium and ECG, and discuss early with toxicology/nephrology; neurological signs can occur at modest levels in chronic toxicity.",
+      "There is no antidote and activated charcoal does not bind lithium. Restore volume with IV 0.9% sodium chloride titrated to euvolaemia and urine output (caution in cardiac failure and nephrogenic diabetes insipidus — monitor sodium closely and do not restrict oral fluids in a thirsty patient with diabetes insipidus).",
+      "Escalation/alternatives: haemodialysis (preferred; continuous renal replacement an acceptable alternative) is recommended with decreased consciousness, seizures or life-threatening dysrhythmia at any level, or lithium >4.0 mmol/L with impaired kidney function; it is suggested if lithium >5.0 mmol/L, significant confusion, or the level is not expected to fall below 1.0 mmol/L within 36 hours. Continue until clinical improvement or lithium <1.0 mmol/L, then recheck for rebound. Do not restart lithium without psychiatry/nephrology review."
+    ],
+    "safety": "Do not give diuretics to 'flush out' lithium and do not delay dialysis discussion while awaiting repeat levels in a patient with neurotoxicity. Watch for hypernatraemia, fluid overload and rebound rise after dialysis; propranolol for tremor has no role in acute toxicity and can mask/mislead assessment.",
+    "source": "EXTRIP workgroup recommendations for lithium poisoning and BNF lithium toxicity guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Liver metastasis or primary liver cancer",
+    "exclude": "Excluded: liver metastases and primary liver cancers (hepatocellular carcinoma, cholangiocarcinoma) require histology, staging, liver-function/Child-Pugh assessment, performance status and MDT decision between resection, ablation, embolisation, systemic therapy or best supportive care. Regimens are primary- and biomarker-specific with major hepatic toxicity, so a generic Rx card would be unsafe and misleading; correct action is urgent hepatology/oncology MDT referral with individualised symptom control."
+  },
+  {
+    "name": "Long QT / torsades de pointes",
+    "title": "Long QT / torsades de pointes — magnesium, potassium to high-normal, stop the culprit",
+    "lines": [
+      "Scope: acquired long QT (drug-induced, hypokalaemia, hypomagnesaemia, hypocalcaemia, bradycardia) with or without torsades de pointes in an adult; congenital long QT needs cardiology-directed therapy. Stop all QT-prolonging drugs, attach continuous ECG monitoring, check potassium, magnesium, calcium and renal function, and involve cardiology/critical care.",
+      "Magnesium sulfate 2 g (8 mmol) IV over 10-15 minutes for torsades, even if serum magnesium is normal; may be repeated on specialist advice. Correct potassium to high-normal, target about 4.5-5.0 mmol/L, using IV potassium chloride at no more than 10 mmol/hour peripherally (faster only centrally with monitoring), and correct calcium/magnesium deficits.",
+      "Alternatives/escalation: unsynchronised defibrillation for pulseless or haemodynamically unstable torsades. Recurrent pause-dependent torsades despite magnesium and potassium needs specialist overdrive pacing or isoprenaline infusion to shorten the QT. Avoid amiodarone and other QT-prolonging antiarrhythmics."
+    ],
+    "safety": "Magnesium can cause hypotension, flushing and respiratory depression, especially in renal impairment — give slowly with monitoring and reduce dose if kidneys are impaired. Recheck electrolytes and QTc after correction, and document the culprit drug to prevent re-exposure.",
+    "source": "Resuscitation Council UK tachyarrhythmia guidance and BNF magnesium sulfate/potassium dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low oxygen, shock or low temperature",
+    "title": "Low oxygen, shock or low temperature — ABCDE, oxygen, fluids, rewarm, treat the cause",
+    "lines": [
+      "Scope: confusion from hypoxia, shock or hypothermia in an adult — a resuscitation label, not a single diagnosis. ABCDE assessment, continuous monitoring, capillary glucose, ECG, blood gas with lactate, and early critical-care involvement; find and treat the cause (sepsis, bleeding, cardiac, respiratory, environmental) in parallel.",
+      "Oxygen titrated to SpO2 94-98% (88-92% if at risk of hypercapnic respiratory failure). If shocked and not fluid-overloaded, balanced crystalloid 500 mL IV bolus with reassessment of pulse, blood pressure, capillary refill, urine output and lactate, repeated as needed; blood products instead if haemorrhagic shock. Vasopressors such as noradrenaline are ICU infusions, not ward bolus drugs.",
+      "Alternatives/escalation: hypothermia — remove wet clothing, insulate, warm environment and warmed IV fluids, handle gently, and rewarm actively in a monitored setting; severe hypothermia with instability needs critical care and consideration of extracorporeal rewarming. Suspected sepsis needs cultures then broad-spectrum antibiotics within 1 hour per local policy, without delaying fluids or source control."
+    ],
+    "safety": "Avoid hyperoxia once saturations recover and avoid indiscriminate large-volume fluids in cardiac failure or pulmonary oedema. Hypothermic patients are prone to arrhythmia with rough handling or rapid peripheral rewarming; do not declare death in severe hypothermia until rewarmed, per resuscitation guidance.",
+    "source": "Resuscitation Council UK, NICE NG51 sepsis and NICE IV fluid therapy guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low platelets (ITP)",
+    "title": "Immune thrombocytopenia (ITP) — steroids first line, IVIG if bleeding/urgent",
+    "lines": [
+      "Scope: primary immune thrombocytopenia in an adult after excluding other causes of thrombocytopenia (drugs, liver disease, marrow disease, DIC/TTP). Adults with platelets >=30 x10^9/L and no bleeding usually need observation and haematology advice rather than drug treatment; treat if platelets <30 x10^9/L, active bleeding, or a procedure is needed.",
+      "Prednisolone 1 mg/kg orally once daily (maximum 80 mg) for 2 weeks, maximum 3 weeks, then taper aiming to stop by 6 weeks if responding; or dexamethasone 40 mg orally once daily for 4 days, which may be repeated up to 3 times, on haematology advice.",
+      "Alternatives/escalation: IV immunoglobulin 1 g/kg IV on 1 or 2 consecutive days (or 0.4 g/kg/day for 5 days) when a rapid rise is needed for bleeding, high bleeding risk, surgery or steroid non-response. Life-threatening bleeding needs emergency haematology input, platelet transfusion and combined therapy. Second-line options (thrombopoietin receptor agonists, rituximab, splenectomy) are specialist decisions."
+    ],
+    "safety": "Steroids: hyperglycaemia, hypertension, mood/sleep disturbance, infection and bone loss — monitor glucose and blood pressure and consider gastroprotection and bone protection per duration. IVIG: renal injury, thrombosis, haemolysis and aseptic meningitis; check renal function and hydration. Avoid NSAIDs, IM injections and contact sports while platelets are very low.",
+    "source": "International consensus report on primary ITP and ASH ITP guideline, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low potassium muscle weakness",
+    "title": "Hypokalaemia with muscle weakness — replace potassium and magnesium, find the loss",
+    "lines": [
+      "Scope: muscle weakness from hypokalaemia in an adult (diuretics, vomiting/diarrhoea, poor intake, insulin/beta-agonist shift, renal tubular or endocrine causes). Check ECG, magnesium, calcium, renal function and acid-base status; weakness, ECG changes or potassium <2.5 mmol/L needs monitored inpatient replacement.",
+      "Oral route if gut works and weakness is mild: potassium chloride about 40 mmol orally, repeated and titrated to level and ongoing losses, with recheck. IV route if severe, symptomatic or unable to swallow: potassium chloride infusion at no more than 10 mmol/hour via a peripheral vein; up to 20 mmol/hour only via central access with continuous ECG monitoring in severe depletion, per local policy.",
+      "Alternatives/escalation: replace magnesium if low (e.g. magnesium sulfate 2 g IV over 1-2 hours in monitored setting) or potassium will keep leaking renally. Stop or reduce culprit diuretics/laxatives where safe, treat vomiting/diarrhoea, and review insulin/dextrose and salbutamol that shift potassium intracellularly. Recheck potassium 2-4 hours after IV replacement."
+    ],
+    "safety": "Never give IV potassium as a rapid bolus or concentrated peripheral infusion — fatal arrhythmia and extravasation injury. Reduce dose and monitor closely in renal impairment and with ACE inhibitors/ARBs or potassium-sparing diuretics; overcorrection causes hyperkalaemia, especially once the shifting cause resolves.",
+    "source": "BNF potassium chloride and magnesium sulfate dosing and hypokalaemia replacement guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low sugar",
+    "title": "Hypoglycaemia — fast carbohydrate, IV glucose or glucagon, then long-acting carbohydrate",
+    "lines": [
+      "Scope: hypoglycaemia (glucose <4.0 mmol/L) in an adult, usually insulin or sulfonylurea related, causing falls/unsteadiness. Stop IV insulin if running, assess ABCDE and ability to swallow, and look for the cause once treated.",
+      "Conscious and able to swallow: 15-20 g fast-acting carbohydrate orally (e.g. 150-200 mL fruit juice or glucose tablets to labelled carbohydrate), recheck glucose after 10-15 minutes and repeat up to 3 cycles if still <4.0 mmol/L. Once >=4.0 mmol/L, give 20 g long-acting carbohydrate (e.g. two biscuits, a slice of bread or 200-300 mL milk) unless a meal is due.",
+      "Alternatives/escalation: reduced consciousness, seizure or unsafe swallow — glucose 10% 150-200 mL IV over 10-15 minutes (or glucose 20% 75-100 mL IV), recheck after 10 minutes and repeat if still low; if no IV access, glucagon 1 mg IM once while access is obtained. Recurrent or sulfonylurea-induced hypoglycaemia needs a glucose 10% IV infusion and prolonged observation (36-48 hours may be needed) because relapse is common."
+    ],
+    "safety": "Glucagon may fail in undernourished patients, severe liver disease, heavy alcohol use or sulfonylurea hypoglycaemia and must not replace IV glucose. Avoid oral carbohydrate if swallowing is unsafe; concentrated glucose extravasation causes tissue injury. Review diabetes medication, renal function, alcohol and driving safety before discharge.",
+    "source": "Joint British Diabetes Societies hospital hypoglycaemia guidance and BNF glucose/glucagon dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low-velocity gunshot",
+    "title": "Low-velocity gunshot wound — analgesia, tetanus cover, antibiotics only if indicated",
+    "lines": [
+      "Scope: low-velocity gunshot wound in an adult after ATLS assessment, haemorrhage control, imaging for trajectory/retained bullet and surgical review. Wound care, debridement of devitalised tissue and decisions on exploration/closure are surgical; this card covers drug adjuncts only.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g in 24 hours from all sources, plus an NSAID such as ibuprofen 400 mg orally three times daily with food if bleeding, renal function and GI risk allow; severe pain may need titrated IV opioid in a monitored setting.",
+      "Alternatives/escalation: routine prophylactic antibiotics are not clearly beneficial for uncomplicated low-velocity soft-tissue wounds; give antibiotics per local/surgical policy if there is fracture, joint, abdominal, chest or head involvement, gross contamination or delayed presentation. Tetanus: give a tetanus-containing vaccine booster if immunisation is incomplete or >10 years ago (sooner for tetanus-prone wounds per schedule), and human tetanus immunoglobulin 250 IU IM if immunisation is incomplete/unknown and the wound is tetanus-prone."
+    ],
+    "safety": "Do not let a small entry wound reassure — trajectory, cavitation and retained fragments can injure vessels, nerves, bowel or joint; worsening pain, swelling, numbness or fever needs urgent surgical reassessment. NSAIDs/opioids: bleeding, renal injury, sedation and constipation; check tetanus history rather than assuming cover.",
+    "source": "BNF analgesic and tetanus immunisation guidance and gunshot-wound antibiotic reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lung abscess",
+    "title": "Lung abscess — prolonged anaerobic-cover antibiotics, respiratory/microbiology led",
+    "lines": [
+      "Scope: lung abscess in an adult, usually aspiration-related polymicrobial infection including anaerobes. Admit, send sputum/blood cultures, exclude TB and obstructing tumour, involve respiratory and microbiology, and arrange dental/source review; most resolve with antibiotics alone, drainage/surgery is for failure or complications.",
+      "Co-amoxiclav 1.2 g IV every 8 hours initially (anaerobic cover included; do not add metronidazole routinely to co-amoxiclav), switching to oral co-amoxiclav 625 mg every 8 hours once improving, afebrile and absorbing, for a total course typically 4-6 weeks guided by clinical and radiographic resolution.",
+      "Alternatives/escalation: penicillin allergy — levofloxacin 500 mg orally every 12 hours plus metronidazole 400 mg orally every 8 hours, or clindamycin-based regimens, only on microbiology advice after allergy and safety checks. Hospital-acquired, MRSA or Pseudomonas risk needs broader cover per local policy. Failure to improve in 1-2 weeks, large abscess, haemoptysis or empyema needs bronchoscopy/drainage/surgical opinion."
+    ],
+    "safety": "Co-amoxiclav: cholestatic jaundice, diarrhoea/C. difficile and allergy — check liver function on prolonged courses. Fluoroquinolones carry tendon, QT, CNS and aortic warnings; metronidazole interacts with alcohol and warfarin and can cause neuropathy on long courses. Avoid antitussives that impair drainage.",
+    "source": "NHS antimicrobial guidance for lung abscess and BNF co-amoxiclav/metronidazole/levofloxacin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lung cancer / chest mass",
+    "exclude": "Excluded: lung cancer and chest masses span small-cell and non-small-cell histologies, molecular subtypes, stages and performance statuses; surgery, radiotherapy, chemotherapy, targeted therapy and immunotherapy are MDT decisions after histology, molecular testing and staging. A generic anticancer Rx card would be unsafe and misleading. Correct action is urgent respiratory/oncology MDT referral, with dexamethasone for superior vena cava obstruction or symptomatic brain metastases and opioids for cough/breathlessness only as individually prescribed under NICE NG122."
+  },
+  {
+    "name": "Lung contusion",
+    "title": "Lung contusion — oxygen, multimodal analgesia and physiotherapy; no steroids",
+    "lines": [
+      "Scope: pulmonary contusion after blunt chest trauma in an adult, often with rib fractures; hypoxaemia typically peaks at 24-72 hours. Admit for monitoring, exclude pneumo/haemothorax and other injuries, and involve trauma/critical care if oxygen requirement rises.",
+      "Oxygen titrated to SpO2 94-98% (88-92% if hypercapnia risk), with CPAP/NIV or ventilation for worsening respiratory failure. Multimodal analgesia to allow deep breathing and coughing: paracetamol 500 mg to 1 g orally every 4-6 hours, maximum 4 g in 24 hours, plus ibuprofen 400 mg orally three times daily with food if bleeding/renal/GI risk allows, plus judicious opioid or regional/epidural analgesia for severe chest-wall pain on specialist advice.",
+      "Alternatives/escalation: aggressive chest physiotherapy, incentive spirometry, mobilisation and secretion clearance; resuscitate to adequate perfusion but avoid unnecessary IV fluid that worsens pulmonary oedema. No corticosteroids and no routine prophylactic antibiotics for isolated contusion; treat pneumonia if it develops."
+    ],
+    "safety": "Excess opioid causes hypoventilation, atelectasis and secretion retention — balance pain control against respiratory depression and monitor sedation. NSAIDs risk bleeding and renal injury after trauma; reassess if pain or breathlessness worsens, as contusion can deteriorate over 1-3 days.",
+    "source": "EAST pulmonary contusion/flail chest practice guideline and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lung infection or tumour",
+    "title": "Hiccups from lung infection or tumour — treat the cause, then anti-hiccup drugs if persistent",
+    "lines": [
+      "Scope: hiccups attributed to lung infection or tumour (diaphragmatic/phrenic/vagal irritation) in an adult. Treat the underlying cause first — antibiotics for pneumonia per local policy, oncology/respiratory review for tumour — and review culprit drugs, electrolytes, reflux and gastric distension. Simple measures first for hiccups under 48 hours.",
+      "If hiccups persist beyond 48 hours despite treating the cause, options with limited evidence include baclofen 5-10 mg orally three times daily (unlicensed for hiccups), metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups; lower dose if under 60 kg, older or renal impairment), or chlorpromazine 25 mg orally three times daily (licensed only for intractable hiccups), chosen by comorbidity and specialist advice.",
+      "Alternatives/escalation: persistent hiccups with weight loss, vomiting, dehydration or sleep deprivation needs investigation for mediastinal, CNS, metabolic and GI causes and palliative/respiratory input; do not keep escalating sedating drugs without review."
+    ],
+    "safety": "Baclofen and chlorpromazine cause sedation, hypotension and falls; chlorpromazine and metoclopramide prolong QT and can cause extrapyramidal effects. Taper baclofen rather than stopping suddenly after regular use, and check ECG/electrolytes before QT-prolonging choices.",
+    "source": "BNF baclofen/metoclopramide/chlorpromazine dosing and persistent hiccup treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lupus nephritis / systemic vasculitis",
+    "title": "Lupus nephritis / systemic vasculitis — biopsy-led immunosuppression, specialist only",
+    "lines": [
+      "Scope: active lupus nephritis (especially class III/IV with or without V) or systemic vasculitis with renal involvement in an adult. Urgent nephrology/rheumatology, kidney biopsy where feasible, infection screen, blood pressure and proteinuria control, and vaccination/PJP-risk assessment before immunosuppression; regimens below are specialist-initiated examples, not primary-care prescriptions.",
+      "Hydroxychloroquine 200-400 mg orally once daily (maximum about 5 mg/kg/day) for essentially all patients with lupus nephritis unless contraindicated. For active proliferative lupus nephritis: methylprednisolone 250-500 mg IV once daily for 1-3 days, then prednisolone about 0.35-1.0 mg/kg orally once daily (maximum 80 mg) with a taper over months, plus mycophenolate mofetil 1.0-1.5 g orally twice daily, on specialist direction.",
+      "Alternatives/escalation: low-dose IV cyclophosphamide 500 mg every 2 weeks for 6 doses instead of mycophenolate, and add-on belimumab or a calcineurin inhibitor such as voclosporin 23.7 mg orally twice daily (with mycophenolate, if eGFR >45) as triple therapy per KDIGO 2024. ANCA-associated vasculitis instead uses rituximab or cyclophosphamide-based induction per vasculitis protocol — do not interchange regimens without specialist diagnosis."
+    ],
+    "safety": "Immunosuppression: serious infection, cytopenias, hyperglycaemia, hypertension and bone loss — monitor FBC, renal/liver function, glucose and blood pressure, and give gastro/bone protection and antimicrobial prophylaxis per protocol. Mycophenolate and cyclophosphamide are teratogenic (cyclophosphamide also causes infertility and bladder toxicity); hydroxychloroquine needs baseline retinal assessment and annual screening after 5 years of use, earlier if dose/renal or retinal risk factors.",
+    "source": "KDIGO 2024 lupus nephritis guideline, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lymphangioleiomyomatosis (LAM)",
+    "title": "Lymphangioleiomyomatosis (LAM) — sirolimus under specialist monitoring",
+    "lines": [
+      "Scope: lymphangioleiomyomatosis, a cystic lung disease mainly affecting women, with progressive breathlessness and pneumothorax risk. Diagnosis, severity assessment and treatment decisions belong to a specialist LAM/respiratory centre; avoid oestrogen-containing therapy unless the specialist advises otherwise, and counsel on air travel and pneumothorax symptoms.",
+      "Sirolimus 2 mg orally once daily, taken consistently with or without food, as the initial dose where the specialist judges treatment indicated (declining lung function or problematic chylous complications). Measure whole-blood trough concentration after 10-20 days and adjust dose to maintain 5-15 ng/mL; once stable, monitor trough at least every 3 months.",
+      "Alternatives/escalation: everolimus is a specialist alternative in selected patients; bronchodilators only if reversible airflow obstruction is demonstrated. Recurrent pneumothorax, chylous effusions or end-stage disease need pleural, dietary/lymphatic and transplant referral pathways."
+    ],
+    "safety": "Sirolimus is immunosuppressive: stomatitis, diarrhoea, acne, oedema, hypercholesterolaemia, cytopenias and infection, including pneumonitis — monitor lipids, FBC, renal/liver function and trough levels. Strong CYP3A4/P-gp inhibitors and inducers and grapefruit alter levels; avoid live vaccines and discuss pregnancy avoidance with the specialist.",
+    "source": "FDA sirolimus prescribing information for LAM and ATS/JRS LAM guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Lymphoma (Hodgkin or non-Hodgkin)",
+    "exclude": "Excluded: Hodgkin and non-Hodgkin lymphomas comprise many histologies, stages and risk groups; chemotherapy, immunotherapy, radiotherapy and transplant decisions require biopsy subtype, staging, cardiac/fertility assessment and haematology MDT planning. Corticosteroids given before biopsy can mask histology, and a generic regimen card would be unsafe and misleading. Correct action is urgent haematology referral, avoiding pre-biopsy steroids unless airway/superior vena cava compromise forces specialist-directed treatment."
+  }
+]

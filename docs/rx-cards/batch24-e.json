@@ -1,0 +1,229 @@
+[
+  {
+    "name": "Kidney or liver failure",
+    "title": "Confusion in kidney/liver failure — treat precipitant, lactulose for hepatic encephalopathy",
+    "lines": [
+      "Scope: confusion/memory loss attributed to uraemia or liver failure/hepatic encephalopathy. Urgently exclude hypoglycaemia, sepsis, stroke, drugs/sedatives, alcohol withdrawal and electrolyte disturbance; assess airway, correct electrolytes and treat infection/bleeding/constipation precipitants. Uraemic encephalopathy needs urgent nephrology/dialysis assessment — no drug substitutes for it.",
+      "Hepatic encephalopathy: lactulose 30-45 mL orally every 1-2 hours until laxative effect, then titrate (often 30-45 mL three to four times daily) to 2-3 soft stools daily; if unable to swallow safely use nasogastric route or lactulose retention enema 300 mL in 700 mL water/saline retained 30-60 minutes, repeated every 4-6 hours, in hospital.",
+      "Add rifaximin 550 mg orally twice daily as adjunct for overt/recurrent hepatic encephalopathy on specialist advice, particularly to prevent recurrence after an episode.",
+      "Alternatives/escalation: stop sedatives/opioids where possible, avoid protein restriction, give thiamine if malnutrition/alcohol risk (hospital protocol), and involve hepatology/critical care for grade 3-4 encephalopathy, acute liver failure or hepatorenal physiology. Dialysis decisions in kidney failure are nephrology-led."
+    ],
+    "safety": "Lactulose excess causes diarrhoea, dehydration, hypernatraemia and hypokalaemia, which can worsen encephalopathy/AKI — titrate to stool count, not a fixed dose. Rifaximin: avoid if hypersensitive; review interactions. Sedating an encephalopathic patient can precipitate coma/airway loss.",
+    "source": "EASL hepatic encephalopathy guidance and BMJ Best Practice lactulose/rifaximin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Knee dislocation",
+    "title": "Knee dislocation — urgent reduction under analgesia/sedation, vascular assessment",
+    "lines": [
+      "Scope: tibiofemoral knee dislocation (including spontaneously reduced) is a limb-threatening emergency: immediate orthopaedic/vascular involvement, document neurovascular status before and after reduction, ankle-brachial index and CT angiography if abnormal/absent pulses. Do not delay reduction for imaging if perfusion is threatened.",
+      "Paracetamol 1 g orally/IV every 6 hours (maximum 4 g/24 hours; reduce if <50 kg or liver risk) plus morphine 2.5-5 mg IV titrated every 5-10 minutes to pain/sedation in a monitored setting, with an antiemetic if needed.",
+      "Reduction under procedural sedation/anaesthesia by trained clinicians per local protocol (e.g. ketamine or propofol-based sedation with airway monitoring); specific sedation dosing is protocol/anaesthetist-led.",
+      "Alternatives/escalation: splint after reduction, admit for serial vascular checks even if pulses return. Open dislocation needs urgent theatre, tetanus update and IV antibiotics per open-fracture/local protocol. Heparin/anticoagulation only on vascular-surgery advice if arterial injury/repair; no routine anticoagulation for uncomplicated dislocation."
+    ],
+    "safety": "Morphine/sedation: respiratory depression, hypotension and aspiration — monitor, have naloxone/airway support available. A palpable pulse does not exclude popliteal intimal injury; worsening pain, pallor, paraesthesia or tense calf suggests vascular injury/compartment syndrome.",
+    "source": "Knee dislocation reviews and BNF paracetamol/morphine principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Knocked-out tooth",
+    "title": "Avulsed permanent tooth — replant immediately, then antibiotic and analgesia",
+    "lines": [
+      "Scope: knocked-out permanent tooth in an adult. Replant as soon as possible (hold by crown, rinse briefly with saline/milk, do not scrub root); if impossible store in milk or Hank's balanced salt solution/saline and seek emergency dental care immediately. Do not replant primary teeth.",
+      "After replantation, doxycycline 100 mg orally twice daily for 7 days is the usual adult antibiotic to reduce healing complications/root resorption, on dental advice.",
+      "Alternative: amoxicillin 500 mg orally three times daily for 7 days if doxycycline unsuitable (e.g. pregnancy); penicillin-allergy alternatives per dentist/local guidance. Chlorhexidine mouth rinse twice daily for up to 2 weeks may be advised by the dentist.",
+      "Analgesia: paracetamol 500 mg to 1 g orally every 4-6 hours (maximum 4 g/24 hours) and/or ibuprofen 400 mg orally three times daily with food short-term if safe. Check tetanus status and boost per wound/immunisation history."
+    ],
+    "safety": "Doxycycline: photosensitivity, oesophagitis (take upright with water), avoid in pregnancy. Amoxicillin allergy and NSAID GI/renal/asthma cautions apply. Delay, dry storage or touching the root markedly worsens tooth survival — drugs do not compensate.",
+    "source": "IADT avulsion of permanent teeth guideline 2020, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Labour, baby coming",
+    "title": "Imminent birth — call for help, oxytocin for third stage/PPH, no delay to transfer if birth unavoidable",
+    "lines": [
+      "Scope: labour with baby coming/imminent birth. Call emergency/midwifery help, do not delay an unavoidable birth to transfer, support spontaneous birth, keep mother and baby warm, dry/stimulate baby and assess breathing; clamp/cut cord per training and local protocol.",
+      "Active third stage where trained and available: oxytocin 10 units intramuscularly (or 5 units by slow IV injection in hospital) after birth of the baby, per NICE intrapartum guidance and local protocol.",
+      "Postpartum haemorrhage: call for help, uterine massage, empty bladder, IV access/fluids and oxytocin 5 units slow IV or 10 units IM if not already given, plus tranexamic acid 1 g IV as soon as possible within 3 hours of birth/bleeding onset (repeat 1 g if bleeding continues after at least 30 minutes, per protocol).",
+      "Alternatives/escalation (hospital): ergometrine 500 micrograms IM (avoid in hypertension/pre-eclampsia), oxytocin infusion 40 units in 500 mL over 4 hours, carboprost/misoprostol and blood products/surgery per obstetric major-haemorrhage protocol. Analgesia in labour (e.g. Entonox, opioids, epidural) is setting- and stage-dependent and must not delay birth/resuscitation."
+    ],
+    "safety": "Oxytocin IV must be slow — rapid injection causes hypotension/tachycardia. Ergometrine causes hypertension/vomiting and is contraindicated in hypertensive disease. Tranexamic acid is time-critical in PPH; do not let drug preparation delay calling help, massage or transfer.",
+    "source": "NICE NG235 intrapartum care and postpartum haemorrhage visual summary, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Lead poisoning",
+    "title": "Lead poisoning — remove exposure first, chelation only on toxicology advice",
+    "lines": [
+      "Scope: suspected lead poisoning (e.g. abdominal colic, constipation, anaemia, neuropathy, encephalopathy) with raised blood lead. Remove from exposure/source control and discuss urgently with clinical toxicology/poisons centre; chelation is not for low-level asymptomatic exposure and thresholds depend on symptoms, level, age and pregnancy.",
+      "If toxicology advises oral chelation in a stable adult, succimer (DMSA) 10 mg/kg orally every 8 hours for 5 days, then 10 mg/kg orally every 12 hours for 14 days (19-day course), with repeat blood lead monitoring for rebound.",
+      "Alternatives/escalation: encephalopathy, very high levels or inability to take oral therapy needs hospital/toxicology-directed parenteral chelation (e.g. sodium calcium edetate and/or dimercaprol regimens) — dosing is specialist-only because of renal and redistribution risks. Treat colic/constipation supportively; avoid opioids worsening constipation where possible.",
+      "Correct iron/calcium deficiency if present, assess renal function, FBC, blood pressure, neurocognitive effects and household/occupational contacts, and notify occupational/public-health services as required."
+    ],
+    "safety": "Succimer causes GI upset, rash and raised transaminases and increases zinc/copper excretion; monitor FBC, liver and renal function. Chelating while exposure continues, or at low levels without indication, can cause harm without benefit. Pregnancy and children need specialist thresholds — do not extrapolate this adult card.",
+    "source": "MSD Manual chelation table and lead-poisoning reviews for succimer dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leaking membranes (PPROM)",
+    "title": "PPROM — erythromycin prophylaxis, steroids/MgSO4 by gestation, infection surveillance",
+    "lines": [
+      "Scope: preterm prelabour rupture of membranes before 37 weeks, confirmed/strongly suspected, without established labour. Urgent obstetric assessment, gestation, fetal wellbeing, infection signs, group B streptococcus status and neonatal-unit planning; digital vaginal examination is generally avoided unless labour is suspected.",
+      "Erythromycin 250 mg orally four times daily for a maximum of 10 days or until established labour, whichever is sooner, as prophylaxis for intrauterine infection. Do not use co-amoxiclav for this prophylaxis.",
+      "If erythromycin is not tolerated/contraindicated, consider an oral penicillin for up to 10 days or until established labour, per NICE/local protocol and allergy history.",
+      "Antenatal corticosteroids by gestation if preterm birth is anticipated (offer 24+0 to 33+6 weeks, consider 34+0 to 35+6): e.g. betamethasone 12 mg IM, two doses 24 hours apart. Magnesium sulfate for fetal neuroprotection if in established preterm labour/planned birth within 24 hours (offer 24+0 to 29+6, consider 30+0 to 33+6): 4 g IV bolus over 15 minutes then 1 g/hour until birth or 24 hours. Chorioamnionitis needs broad-spectrum IV antibiotics and expedited birth planning, not prophylaxis alone."
+    ],
+    "safety": "Erythromycin: GI upset, QT prolongation and interactions (e.g. statins, warfarin). Steroids raise maternal glucose — monitor in diabetes. Magnesium causes flushing, hypotension and respiratory depression in excess; monitor reflexes, respiration, urine output and renal function, with calcium gluconate available.",
+    "source": "NICE NG25 preterm labour and birth (PPROM antibiotics, steroids, magnesium), summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Leptospirosis (Weil disease)",
+    "title": "Severe leptospirosis/Weil disease — IV ceftriaxone or benzylpenicillin plus organ support",
+    "lines": [
+      "Scope: severe leptospirosis with jaundice, AKI/rising creatinine, pulmonary haemorrhage, meningism or shock after contaminated water/animal-urine exposure. Admit (often HDU/ICU), notify public health, send serology/PCR and cultures but start antibiotics immediately on suspicion.",
+      "Ceftriaxone 1-2 g IV once daily for 7 days (2 g daily commonly used in severe disease) is a first-line hospital option.",
+      "Alternative: benzylpenicillin 1.5 million units IV every 6 hours for 7 days (renal dose adjustment and local protocol apply). IV/oral doxycycline 100 mg twice daily for 7 days is an alternative, especially if rickettsial infection is also possible.",
+      "Supportive care is decisive: careful fluids/electrolytes, oxygen/ventilation for pulmonary involvement, dialysis for refractory AKI/acidosis/hyperkalaemia, transfusion for bleeding and avoidance of nephrotoxins/NSAIDs. Step down to oral therapy only when improving and absorbing, completing about 7 days total."
+    ],
+    "safety": "Watch for Jarisch-Herxheimer-type worsening after first dose. Penicillin/cephalosporin allergy, ceftriaxone biliary sludging and benzylpenicillin neurotoxicity in renal failure need review. Doxycycline: avoid in pregnancy where alternatives exist; photosensitivity/oesophagitis.",
+    "source": "Leptospirosis treatment reviews/MSF guidance for severe-disease regimens, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leptospirosis / infection",
+    "title": "Leptospirosis with jaundice — grade severity; doxycycline if mild, IV therapy if Weil disease",
+    "lines": [
+      "Scope: leptospirosis presenting with jaundice/fever after freshwater, farming, flooding or rat-urine exposure. Jaundice implies potentially severe disease — assess creatinine, bilirubin/transaminases, platelets, CK, oxygenation and bleeding, and admit if any organ dysfunction. Exclude viral hepatitis, malaria, sepsis/cholangitis and rickettsial infection as appropriate.",
+      "Mild, non-severe disease in an adult who can absorb oral therapy: doxycycline 100 mg orally twice daily for 7 days, started on suspicion without waiting for confirmation.",
+      "Alternatives for mild disease: amoxicillin 500 mg orally three times daily for 5-7 days, or azithromycin 500 mg orally once daily for 3 days (preferred options in pregnancy, specialist advice).",
+      "Escalation: jaundice with AKI, oliguria, dyspnoea/haemoptysis, confusion, bleeding or hypotension is Weil disease — use IV ceftriaxone 1-2 g once daily or benzylpenicillin 1.5 million units every 6 hours for 7 days in hospital with organ support. Notify public health."
+    ],
+    "safety": "Doxycycline: take upright with water, photosensitivity, avoid in pregnancy if alternatives suitable. Antibiotics do not replace monitoring — creatinine and respiratory status can deteriorate after presentation. Warn about transient fever/rigors after starting treatment.",
+    "source": "Leptospirosis antimicrobial treatment tables/reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leukaemia / CLL",
+    "title": "CLL with swollen glands — haematology staging, watch-and-wait if early, no empiric steroids/chemo",
+    "lines": [
+      "Scope: chronic lymphocytic leukaemia suspected/confirmed presenting with lymphadenopathy. Urgent haematology referral for blood film/flow cytometry, staging, FBC, renal/liver function, immunoglobulins, infection screen and assessment for autoimmune cytopenias/Richter transformation. Many early-stage patients need watch-and-wait, not immediate anticancer therapy.",
+      "No routine drug shrinks CLL glands in primary care: do not start corticosteroids, chemotherapy or BTK/BCL2 inhibitors from this card; treatment indications (progressive cytopenias, bulky/symptomatic nodes, B symptoms, rapid lymphocyte doubling) and regimen choice are haematology decisions.",
+      "Supportive: paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/24 hours) for discomfort/fever; avoid NSAIDs if thrombocytopenic, anticoagulated or renal impairment. Keep vaccinations up to date per haematology advice (avoid live vaccines if immunosuppressed) and treat infections promptly.",
+      "Alternatives/escalation: rapidly enlarging single node, fever/night sweats/weight loss, rising LDH or new cytopenias may be Richter transformation — urgent haematology/biopsy. When systemic therapy starts, tumour-lysis prophylaxis (hydration ± allopurinol/rasburicase by risk) and antimicrobial prophylaxis are protocol-led."
+    ],
+    "safety": "Steroids can mask lymphoma histology, precipitate tumour lysis/infection and worsen hyperglycaemia. CLL causes hypogammaglobulinaemia and infection risk — fever, especially if neutropenic/on treatment, is an emergency. Check interactions before any future targeted therapy (e.g. BTK inhibitors with anticoagulants).",
+    "source": "CLL watch-and-wait/treatment-indication principles and BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leukaemia / lymphoma involving bone",
+    "title": "Bone involvement by leukaemia/lymphoma — analgesia, calcium check, urgent haematology/oncology",
+    "lines": [
+      "Scope: bone pain from leukaemia/lymphoma involvement. Urgent haematology/oncology assessment with FBC, calcium, renal function, LDH/urate, imaging and cord-compression screen (back pain, weakness, sphincter change). Disease-modifying therapy, radiotherapy and surgery decisions are specialist-led; do not start steroids/chemotherapy before tissue diagnosis unless specialists direct it for an emergency.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours regularly as needed, maximum 4 g in 24 hours from all sources (reduce in low weight/liver risk).",
+      "Add an opioid for moderate-severe bone pain, e.g. morphine immediate-release 5-10 mg orally every 4 hours as needed in an opioid-naive adult (lower in frailty/renal impairment), with laxative and antiemetic co-prescribed and dose titrated to pain/sedation.",
+      "Alternatives/escalation: NSAID such as ibuprofen 400 mg orally three times daily with food only short-term if platelets, renal function, GI risk and anticoagulation allow — often unsafe in marrow infiltration. Hypercalcaemia needs hospital fluids and specialist bisphosphonate therapy; impending fracture/cord compression needs urgent orthopaedic/neurosurgical and radiotherapy referral. Bisphosphonates/denosumab are not routine for lymphoma bone disease without specialist indication."
+    ],
+    "safety": "Opioids: sedation, constipation, nausea and respiratory depression, especially with renal impairment or sedatives. NSAIDs increase bleeding risk with thrombocytopenia and can precipitate AKI/hypercalcaemia complications. New weakness, saddle anaesthesia or retention is cord compression until proven otherwise.",
+    "source": "Cancer bone-pain analgesia principles and BNF paracetamol/morphine/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leukaemia on blood count",
+    "title": "Leukaemia on blood count — same-day haematology, TLS precautions, ATRA if APML suspected",
+    "lines": [
+      "Scope: blasts/abnormal count suggesting acute leukaemia (facial weakness may reflect CNS infiltration, infection or another cause and needs urgent assessment). Same-day haematology, repeat FBC/film, coagulation/DIC screen, renal/liver function, calcium/phosphate, LDH/urate, group-and-save and infection assessment. Do not start steroids or chemotherapy before specialist diagnosis except as below.",
+      "Tumour-lysis precautions on haematology advice: vigorous hydration if cardiac/renal status allows and allopurinol commonly 300 mg orally once daily for intermediate-risk prophylaxis (renal dose adjustment; duration by risk/protocol). High-risk or established TLS: rasburicase, e.g. single 3 mg IV fixed-dose prophylaxis in high-risk adults or 0.2 mg/kg/day IV for established TLS, specialist-led.",
+      "If acute promyelocytic leukaemia is suspected (promyelocytes, DIC/bleeding), haematology should start tretinoin (ATRA) immediately without waiting for genetics: 45 mg/m2/day orally in two divided doses, with aggressive platelet/fibrinogen support to specialist targets.",
+      "Alternatives/escalation: febrile neutropenia needs IV broad-spectrum antibiotics within 1 hour per local policy. Leukostasis (hypoxia, confusion, visual change with very high WBC) is a critical-care/haematology emergency; avoid unnecessary red-cell transfusion and leukapheresis decisions are specialist-only. Facial weakness needs imaging/lumbar-puncture decisions by specialists after platelet/coagulation review."
+    ],
+    "safety": "ATRA is highly teratogenic and can cause differentiation syndrome (fever, dyspnoea, effusions, hypotension) — dexamethasone 10 mg IV twice daily at earliest suspicion, specialist-led. Rasburicase is contraindicated in G6PD deficiency (haemolysis/methaemoglobinaemia) and falsely lowers urate if samples are mishandled. Allopurinol interacts with azathioprine/mercaptopurine and needs renal adjustment.",
+    "source": "British Journal of Haematology tumour-lysis guideline and European LeukemiaNet APML recommendations, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Leukaemia, myelodysplasia",
+    "title": "Leukaemia/myelodysplasia with bleeding — platelet support, stop bleeding risks, urgent haematology",
+    "lines": [
+      "Scope: bleeding/bruising from leukaemia or myelodysplastic syndrome, usually thrombocytopenia ± coagulopathy. Urgent haematology, FBC/film, coagulation/fibrinogen, group-and-save; assess bleeding site/severity, medicines (anticoagulants/antiplatelets/NSAIDs/alcohol) and DIC/APML features.",
+      "Stop/avoid NSAIDs, IM injections and unnecessary invasive procedures; apply local pressure/packing for accessible bleeding and correct reversible coagulopathy on specialist advice.",
+      "Platelet transfusion is haematology/transfusion-led: commonly prophylactic at <10 x 10^9/L in stable hypoproliferative thrombocytopenia, and therapeutic/higher thresholds (often aiming >50 x 10^9/L) for significant bleeding or procedures, individualised to cause and bleeding.",
+      "Alternatives/escalation: tranexamic acid may be considered by haematology for mucosal/chronic bone-marrow-failure bleeding, but is not routine and must be avoided/used cautiously with DIC/thrombosis or urinary-tract bleeding; dose per specialist/local protocol. Suspected APML with DIC needs immediate ATRA pathway (see leukaemia card) and fibrinogen/platelet support. Definitive MDS/leukaemia therapy is specialist-only."
+    ],
+    "safety": "Platelet transfusion risks include allergic/febrile reactions, TRALI/TACO, alloimmunisation and infection; avoid platelets in TTP/HIT unless life-threatening bleeding and specialists advise. Tranexamic acid increases thrombotic/seizure risk at high dose and can cause obstructive clots in haematuria.",
+    "source": "British Society for Haematology platelet-transfusion guidance summary, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lightning injury",
+    "title": "Lightning injury — resuscitation and supportive care, no specific antidote",
+    "lines": [
+      "Scope: lightning strike with possible cardiac/respiratory arrest, burns, tympanic rupture, eye injury, keraunoparalysis and secondary trauma. Scene safety first; in mass casualty, reverse triage — treat apparently dead first. Prolonged CPR/ventilation is warranted because respiratory arrest may outlast cardiac recovery.",
+      "Cardiac arrest/arrhythmia: standard advanced life support, e.g. adrenaline 1 mg IV every 3-5 minutes during CPR and amiodarone 300 mg IV for shock-refractory VF/pulseless VT, per resuscitation protocol, with defibrillation where indicated.",
+      "Analgesia for burns/musculoskeletal injury: paracetamol 500 mg to 1 g orally/IV every 4-6 hours (maximum 4 g/24 hours) ± morphine 2.5-5 mg IV titrated in a monitored setting for severe pain.",
+      "Alternatives/escalation: ECG and cardiac monitoring (admit at least 24 hours if arrest, loss of consciousness, abnormal ECG, chest pain or significant injury), wound/burn care, tetanus update, eye/ENT review, and fluids only as indicated by hypotension, burns or rhabdomyolysis (unlike high-voltage injury, deep tissue destruction is uncommon — avoid indiscriminate large-volume fluids if head injury/cerebral oedema is a concern). No routine antibiotics or steroids."
+    ],
+    "safety": "Fixed dilated pupils and cold/pulseless limbs (keraunoparalysis) do not prove death after lightning. QT-prolonging drugs need caution if ECG is abnormal. Morphine/sedation can depress respiration after arrest/head injury — monitor closely.",
+    "source": "MSD Manual lightning injuries and Wilderness Medical Society guidance principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Limb artery injury",
+    "title": "Limb artery injury — haemorrhage control, TXA within 3 hours, urgent vascular surgery",
+    "lines": [
+      "Scope: arterial injury to a limb in multiple injuries (hard signs: pulsatile bleeding, expanding haematoma, bruit/thrill, absent pulses, ischaemic limb). Direct pressure/tourniquet for life-threatening limb bleeding, major-haemorrhage protocol, permissive hypotension until surgical control if no brain injury, and immediate vascular/trauma surgery — drugs do not replace repair/shunt.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury if bleeding or at risk of significant bleeding, followed by 1 g IV infusion over 8 hours, per major-trauma protocol.",
+      "Analgesia: morphine 2.5-5 mg IV titrated every 5-10 minutes in a monitored setting (lower in shock/frailty), plus paracetamol 1 g IV/orally every 6 hours if weight/liver allow. Update tetanus and give IV antibiotics for open/contaminated wounds per local trauma protocol.",
+      "Alternatives/escalation: blood products and calcium per major-haemorrhage protocol, splint fractures/reduce dislocations threatening perfusion, CT angiography only if it does not delay theatre in an unstable/ischaemic limb. Systemic heparin is vascular-surgery-led (often intra-operative/local) and must not be given routinely where bleeding/other injuries coexist. Watch for compartment syndrome after reperfusion; fasciotomy may be needed."
+    ],
+    "safety": "Tranexamic acid after 3 hours may increase mortality — do not start late. Tourniquet time must be documented and reviewed by surgeons; prolonged ischaemia risks limb loss. Morphine in shock causes hypotension/respiratory depression. Heparin can worsen haemorrhage from associated injuries.",
+    "source": "European guideline on major bleeding/coagulopathy after trauma (TXA dosing) and vascular-trauma principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Line infection / bacteraemia / sepsis",
+    "title": "Line infection/bacteraemia/sepsis — cultures, remove line, vancomycin plus Gram-negative cover if septic",
+    "lines": [
+      "Scope: fever/pain after an operation with suspected central/peripheral line infection, bacteraemia or sepsis. Sepsis bundle within 1 hour if high-risk: oxygen to target, blood cultures (peripheral and through line before antibiotics if no delay), lactate, urine output, IV fluids and senior/microbiology review. Remove/replace the infected line wherever possible and send tip for culture.",
+      "Empiric Gram-positive cover: vancomycin IV 15-20 mg/kg every 8-12 hours (maximum 2 g per dose), adjusted by levels/renal function; in seriously ill patients a loading dose of 25-30 mg/kg (usual maximum 2 g) may be used, infused slowly per local protocol.",
+      "If septic, neutropenic, hypotensive or Gram-negative/Pseudomonas risk: add piperacillin-tazobactam 4.5 g IV every 8 hours (every 6 hours if Pseudomonas is a significant concern; renal adjustment), or local sepsis-regimen equivalent. Penicillin-allergy regimens are microbiology-led.",
+      "Alternatives/escalation: narrow/stop by cultures and source control; Staphylococcus aureus bacteraemia needs line removal, echocardiography/metastatic-infection screen and at least 14 days of appropriate IV therapy from first negative culture, longer if complicated. Consider antifungal cover only on microbiology advice (e.g. Candida risk). Duration otherwise is organism/source-specific, commonly 7-14 days for uncomplicated catheter-related bacteraemia after removal and clearance."
+    ],
+    "safety": "Vancomycin: nephrotoxicity, ototoxicity and infusion reaction — monitor levels, creatinine and interacting nephrotoxins (aminoglycosides, contrast, piperacillin-tazobactam). Piperacillin-tazobactam: allergy, cytopenias, hypokalaemia and renal dose adjustment. Do not delay antibiotics or line removal while awaiting imaging in septic shock.",
+    "source": "BNF vancomycin dosing and NHS line-sepsis/central-line infection guidance summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
