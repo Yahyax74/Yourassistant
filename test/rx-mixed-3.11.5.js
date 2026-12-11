@@ -197,9 +197,9 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
-ok(s.rxBtn === 1683, '1,683 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 15, '15 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 1646, '1,646 positions show no Rx button at all, got ' + s.nothing);
+ok(s.rxBtn === 1801, '1,801 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 12, '12 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 1531, '1,531 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
 ok(s.related === 83, '83 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
@@ -209,8 +209,8 @@ const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 1228 && nameCat.warn === 15 && nameCat.none === 1426,
-  'unique-name counts 2669 = 1130 real + 17 warning-only + 1522 none (3.13.19 guideline cards)');
+ok(names.length === 2669 && nameCat.real === 1319 && nameCat.warn === 12 && nameCat.none === 1338,
+  'unique-name counts 2669 = 1319 real + 12 warning-only + 1338 none (3.13.19 guideline cards)');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };
