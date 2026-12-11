@@ -1,0 +1,241 @@
+[
+  {
+    "name": "Tuberculous peritonitis",
+    "title": "Drug-susceptible extrapulmonary TB — specialist-supervised 6-month regimen",
+    "lines": [
+      "Scope: confirmed/probable drug-susceptible tuberculous peritonitis without CNS disease; start with TB specialist, after samples where feasible — do not delay if specialist advises treatment.",
+      "Initial phase 2 months, oral once daily (prefer fixed-dose combination): rifampicin 450 mg if <50 kg or 600 mg if ≥50 kg + isoniazid 300 mg + pyrazinamide 1.5 g if <50 kg or 2 g if ≥50 kg + ethambutol 15 mg/kg.",
+      "Continuation phase 4 months, oral once daily: rifampicin (450/600 mg by weight as above) + isoniazid 300 mg.",
+      "Add pyridoxine 10–20 mg orally once daily while on isoniazid to prevent neuropathy.",
+      "Alternative: any resistance, intolerance, HIV, pregnancy, liver/renal disease or drug interaction requires a specialist-modified regimen — do not substitute single drugs."
+    ],
+    "safety": "Baseline and monitored LFTs, FBC, renal function, HIV test, vision/colour vision (ethambutol), weight; counsel orange urine/tears and major interactions (rifampicin induces many drugs incl. contraceptives/anticoagulants). Seek urgent care for jaundice, vomiting, visual change, rash or worsening abdominal pain/obstruction; surgery only for complications.",
+    "source": "BNF/NICE Tuberculosis treatment summary; NICE NG33 Tuberculosis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tuberculous lymphadenitis",
+    "title": "Drug-susceptible lymph-node TB — specialist-supervised 6-month regimen",
+    "lines": [
+      "Scope: confirmed/probable drug-susceptible tuberculous lymphadenitis without CNS disease; obtain node sample for microbiology/histology and manage with TB specialist.",
+      "Initial phase 2 months, oral once daily (prefer fixed-dose combination): rifampicin 450 mg if <50 kg or 600 mg if ≥50 kg + isoniazid 300 mg + pyrazinamide 1.5 g if <50 kg or 2 g if ≥50 kg + ethambutol 15 mg/kg.",
+      "Continuation phase 4 months, oral once daily: rifampicin (450/600 mg by weight as above) + isoniazid 300 mg.",
+      "Add pyridoxine 10–20 mg orally once daily while on isoniazid.",
+      "Alternative: paradoxical node enlargement during treatment does not by itself prove failure — specialist review before changing drugs; resistance/intolerance needs specialist regimen. Avoid incision and drainage where possible (fistula risk)."
+    ],
+    "safety": "Baseline/monitored LFTs, FBC, renal function, HIV test, vision/colour vision; counsel orange discoloration and rifampicin interactions. Urgent review for jaundice, visual change, severe rash, rapidly enlarging/fluctuant node or systemic deterioration.",
+    "source": "BNF/NICE Tuberculosis treatment summary; NICE NG33 Tuberculosis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Trypanosomiasis (sleeping sickness)",
+    "title": "Human African trypanosomiasis — urgent tropical/WHO-programme treatment",
+    "lines": [
+      "Scope: confirmed Trypanosoma brucei gambiense or rhodesiense infection; species, stage/severity, age and weight determine therapy — urgent specialist and national programme/WHO supply route.",
+      "First choice if age ≥6 years and weight ≥20 kg and no severe disease features requiring another regimen: fexinidazole orally once daily with food for 10 days — weight 20 to <35 kg: 1200 mg days 1–4 then 600 mg days 5–10; weight ≥35 kg: 1800 mg days 1–4 then 1200 mg days 5–10.",
+      "Alternatives (specialist only, by species/stage/severity): pentamidine IM or nifurtimox–eflornithine combination for gambiense disease; suramin IV (early rhodesiense) or melarsoprol IV (late/severe disease where indicated).",
+      "Follow-up for relapse after treatment per specialist/WHO schedule, especially rhodesiense disease."
+    ],
+    "safety": "Do not start empirically without specialist confirmation except on specialist advice. Fexinidazole must be taken with food and observed as advised; monitor for vomiting, neuropsychiatric symptoms, QT/liver effects per programme. Melarsoprol and suramin have major toxicity — inpatient specialist use only.",
+    "source": "WHO Guidelines for the treatment of human African trypanosomiasis (2024 update); MSD Manual African Trypanosomiasis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tricyclic antidepressant toxicity",
+    "title": "TCA poisoning — resuscitation, ECG-guided sodium bicarbonate, poisons advice",
+    "lines": [
+      "Immediate: ABCDE, continuous ECG/BP monitoring, IV access, blood gas/electrolytes/glucose; contact poisons service/TOXBASE early; activated charcoal 50 g orally only within 1 hour and only if airway is protected/patient can protect it and poisons advice agrees.",
+      "Sodium bicarbonate 8.4% IV 1–2 mmol/kg bolus (e.g. 50 mL = 50 mmol in an adult) if QRS widening (>100–120 ms), ventricular arrhythmia, hypotension or metabolic acidosis; repeat/titrate to QRS narrowing and pH about 7.45–7.55 under senior/toxicology guidance, then infusion only as advised.",
+      "Seizures/agitation: benzodiazepine IV (e.g. lorazepam 2–4 mg, repeat as needed) with airway support; correct hypoxia/acidosis.",
+      "Hypotension: IV crystalloid first, bicarbonate as above, then vasopressor (e.g. noradrenaline infusion) in critical care if refractory.",
+      "Alternatives for refractory cardiotoxicity — IV lipid emulsion, lidocaine or ECMO — only on toxicology/critical-care advice."
+    ],
+    "safety": "Avoid class Ia/Ic and QT-prolonging antiarrhythmics (incl. amiodarone where possible), physostigmine and flumazenil. Monitor sodium, potassium, calcium, pH and fluid overload with bicarbonate. Observe in monitored setting; deterioration can be delayed and prolonged — discharge only per poisons advice.",
+    "source": "RCEMLearning Toxicology (TOXBASE-aligned); GEMNet guideline for tricyclic antidepressant overdose, Emerg Med J 2011",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Transverse myelitis",
+    "title": "Acute immune-mediated myelitis — urgent neurology, high-dose steroid ± plasma exchange",
+    "lines": [
+      "Scope: presumed immune-mediated transverse myelitis after urgent MRI excludes cord compression and infection is being excluded/treated; neurology-led.",
+      "Methylprednisolone 1 g IV once daily for 3–5 days, started urgently once compression is excluded and specialist agrees.",
+      "Alternative/escalation: therapeutic plasma exchange early if severe deficit, rapid progression, or insufficient recovery in the first days of steroid — typically 5 exchanges on alternate days, apheresis/neurology directed.",
+      "IV immunoglobulin (total 2 g/kg IV over 5 days) only if plasma exchange is unavailable/contraindicated and neurology advises.",
+      "Oral prednisolone taper after IV therapy only if neurology advises (depends on cause e.g. NMOSD/MOGAD/MS); treat underlying cause and start relapse prevention only after aetiology work-up."
+    ],
+    "safety": "Do not let steroids delay MRI or treatment of infection/compression. Monitor glucose, BP, mood/sleep, infection and GI bleeding; give gastroprotection and VTE prophylaxis per local policy. Bladder/bowel, pressure-area and rehab care are essential; escalate for respiratory weakness or ascending level.",
+    "source": "SRNA Transverse Myelitis acute treatments; Continuum/AAN review of transverse myelitis treatment",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Transient eye loss (amaurosis fugax)",
+    "title": "Retinal TIA — immediate aspirin and same-day stroke/eye assessment",
+    "lines": [
+      "Scope: transient monocular visual loss presumed retinal ischaemia/TIA; persistent loss is an emergency stroke/eye pathway, not this card.",
+      "Aspirin 300 mg orally immediately (loading dose) unless contraindicated or already anticoagulated/loaded — then specialist assessment within 24 hours, sooner if within the last week or crescendo symptoms.",
+      "Long-term secondary prevention after specialist assessment: clopidogrel 75 mg orally once daily is the usual antiplatelet; alternative if clopidogrel not tolerated: aspirin 75 mg once daily + modified-release dipyridamole 200 mg twice daily.",
+      "Short-course dual antiplatelet therapy only if the stroke specialist confirms eligibility; anticoagulation instead if atrial fibrillation/cardioembolic source is found.",
+      "Urgent carotid imaging if candidate for intervention; statin/BP/diabetes/smoking management per stroke team."
+    ],
+    "safety": "Check for giant cell arteritis in older patients (scalp tenderness, jaw claudication, raised ESR/CRP) — if suspected, immediate high-dose steroid and urgent specialist advice, do not wait. Advise not to drive until assessed; call emergency services for recurrent/persistent weakness, speech or visual loss. Bleeding risk with antiplatelets — add PPI if high GI risk.",
+    "source": "NICE NG128 Stroke and transient ischaemic attack in over 16s",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Viral bronchitis / post-viral airway reactivity",
+    "title": "Acute viral bronchitis / post-viral cough — no routine antibiotic or inhaler",
+    "lines": [
+      "Scope: acute cough/bronchitis presumed viral or post-viral airway reactivity in an adult without pneumonia, sepsis or underlying asthma/COPD exacerbation.",
+      "No antibiotic routinely: illness usually settles in 3–4 weeks; antibiotics shorten cough by about half a day on average and cause adverse effects.",
+      "Symptomatic: paracetamol 0.5–1 g orally every 4–6 hours as needed, maximum 4 g/day (lower maximum if <50 kg or liver risk); honey/over-the-counter cough remedies may be tried as self-care.",
+      "Do not offer oral/inhaled bronchodilator (e.g. salbutamol) or oral/inhaled corticosteroid for acute bronchitis unless underlying airways disease such as asthma — if asthma/COPD is present, treat that condition on its own pathway.",
+      "Alternative: if systemically very unwell, high risk of complications, or pneumonia suspected — reassess and use pneumonia/antimicrobial guidance, not this card."
+    ],
+    "safety": "Safety-net: seek care for breathlessness, wheeze not settling, chest pain, haemoptysis, fever persisting/worsening, or cough not improving after 3–4 weeks. Avoid codeine cough medicines; check paracetamol in combination cold remedies to avoid overdose.",
+    "source": "NICE NG120 Cough (acute): antimicrobial prescribing; BNF Paracetamol",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vertebral collapse with cord compression",
+    "title": "Cord compression safety card — dexamethasone only for suspected malignant compression",
+    "lines": [
+      "Scope: vertebral collapse with cord/cauda equina compression — cause may be malignant, osteoporotic, traumatic or infective; this card does not replace emergency MRI and spinal/oncology referral.",
+      "If malignancy is known/suspected and neurological symptoms/signs are present: dexamethasone 16 mg orally (or IV equivalent) as soon as possible, then 16 mg daily while awaiting surgery/radiotherapy, reducing gradually after definitive treatment starts.",
+      "If no neurological signs, steroids are not routine; consider only for severe pain or haematological cancer on specialist advice.",
+      "Non-malignant collapse (osteoporosis/trauma/infection): no routine dexamethasone — urgent spinal team, analgesia (paracetamol 0.5–1 g orally every 4–6 hours, max 4 g/day, plus opioid/NSAID only if safe), immobilise/log-roll if instability suspected, treat infection if present.",
+      "Alternative definitive treatments are surgery and/or radiotherapy (malignant) or stabilisation/decompression (other causes) — specialist decision."
+    ],
+    "safety": "Whole-spine MRI as soon as possible and within 24 hours for suspected malignant compression; contact MSCC coordinator immediately. Monitor glucose and give PPI while on dexamethasone; stop steroid if malignant compression is ruled out. Caution: steroids can obscure lymphoma histology — discuss urgently if lymphoma suspected and patient stable. Bladder scan/catheter, VTE and pressure-area care.",
+    "source": "NICE NG234 Spinal metastases and metastatic spinal cord compression",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vasculitic ulcer",
+    "title": "Vasculitic ulcer — specialist-led; steroid only after systemic/infection assessment",
+    "lines": [
+      "Scope: ulcer attributed to cutaneous/systemic vasculitis; treatment depends on vasculitis type and organ involvement — dermatology/rheumatology-led, with biopsy, infection exclusion and systemic screen first.",
+      "Wound care for all: gentle dressings, leg elevation/rest, avoid prolonged standing; compression only if arterial supply is adequate and specialist advises.",
+      "If severe, painful, necrotic or ulcerative skin-limited disease and specialist advises systemic steroid: prednisolone 0.5–1 mg/kg orally once daily initially, then taper slowly to prevent rebound — duration set by specialist response.",
+      "Alternatives/steroid-sparing options (specialist only): colchicine, dapsone, azathioprine or other immunosuppression according to type; systemic vasculitis with organ threat needs disease-specific induction (e.g. cyclophosphamide/rituximab pathways), not this card alone.",
+      "Treat triggers and infection: stop culprit drug if identified; antibiotics only for documented/suspected wound infection, guided by culture."
+    ],
+    "safety": "Do not start immunosuppression over an undiagnosed infected, ischaemic or malignant ulcer. Before steroids/immunosuppressants screen BP, glucose, bone/GI risk, infection (incl. TB/hepatitis where relevant) and vaccination; monitor FBC/LFT/renal function and urinalysis. Urgent review for spreading pain, necrosis, fever, haematuria, breathlessness or new purpura.",
+    "source": "Cutaneous vasculitis management reviews (WoundReference; Management of Cutaneous Vasculitis)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Uveitis or intraocular inflammation",
+    "title": "Acute anterior uveitis safety card — topical steroid + cycloplegic, urgent eye review",
+    "lines": [
+      "Scope: acute anterior (non-infectious) uveitis only. Intermediate/posterior/panuveitis, infectious uveitis and endophthalmitis are outside this card and need urgent ophthalmology/systemic therapy.",
+      "Prednisolone acetate 1% eye drops: 1 drop every 1–2 waking hours initially until inflammation is controlled, then taper frequency gradually over at least 6 weeks under eye supervision.",
+      "Alternative topical steroid: dexamethasone 0.1% eye drops 1 drop four to six times daily until controlled, then taper as advised.",
+      "Cyclopentolate 1% eye drops: 1 drop up to three times daily initially (after angle-closure risk assessed), reducing/stopping as inflammation and pain improve — prevents synechiae and eases ciliary spasm.",
+      "Review within 48 hours where possible and sooner if vision drops, pain worsens or pupil becomes irregular; systemic prednisolone (e.g. 1 mg/kg/day, max 60 mg) only on ophthalmology advice for posterior/bilateral/severe disease."
+    ],
+    "safety": "Never use topical steroid for a red eye without excluding herpetic/infectious keratitis and angle-closure glaucoma. Monitor intraocular pressure and lens with prolonged steroids; taper, do not stop abruptly after frequent use. Leave 5–10 minutes between different eye drops; do not drive with blurred vision from cycloplegia.",
+    "source": "NHS Scotland Eyecare Guidelines: Acute anterior uveitis; College of Optometrists Uveitis (anterior) guideline",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urostomy urinary infection / pyelonephritis",
+    "title": "Urostomy infection safety card — treat symptoms, not colonisation; separate pyelonephritis",
+    "lines": [
+      "Scope: adult with urostomy and symptomatic urinary infection. Bacteriuria/colonisation of a stoma is common — do not treat a positive dipstick/culture alone without symptoms, unless specialist advises.",
+      "Before antibiotics: fresh urine sample from stoma (clean, catheterised conduit sample per local method, not from the bag) for culture; review prior cultures/resistance, obstruction, stones and stoma output.",
+      "Lower-tract symptoms only, not systemically unwell: cefalexin 500 mg orally three times daily for 7 days is a usual complicated-UTI option, adjusted to culture/local policy; alternatives per culture include co-amoxiclav 500/125 mg three times daily for 7 days.",
+      "Pyelonephritis (fever, flank pain, vomiting, systemic upset): cefalexin 500 mg orally two to three times daily (up to 1–1.5 g three to four times daily if severe) for 7–10 days if oral route reliable; alternatives if culture-susceptible: co-amoxiclav 500/125 mg three times daily 7–10 days, trimethoprim 200 mg twice daily 14 days, or ciprofloxacin 500 mg twice daily 7 days only if other options unsuitable.",
+      "Admit/IV therapy and urology advice if septic, obstructed, vomiting, pregnant, immunosuppressed or not improving in 48 hours; nitrofurantoin and fosfomycin do not treat pyelonephritis."
+    ],
+    "safety": "Check allergy, renal function/eGFR, pregnancy and interactions before prescribing; fluoroquinolones carry tendon, QT, CNS and aortic risks — reserve as above. Reduced stoma output, flank pain or fever may mean obstruction — urgent assessment/imaging. Review culture at 48 hours and narrow/stop accordingly.",
+    "source": "NICE NG109 Urinary tract infection (lower); NICE NG111 Pyelonephritis (acute): antimicrobial prescribing",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urine infection",
+    "title": "Lower urinary tract infection — scope-limited adult card (not pyelonephritis)",
+    "lines": [
+      "Scope: symptomatic lower UTI/cystitis in adults without catheter, fever/flank pain/vomiting (pyelonephritis), sepsis or prostatitis — those need their own pathway. Do not treat asymptomatic bacteriuria except in pregnancy or before certain urological procedures.",
+      "Non-pregnant women, first choice: nitrofurantoin 100 mg modified-release orally twice daily for 3 days if eGFR ≥45 mL/min, or trimethoprim 200 mg orally twice daily for 3 days if low resistance risk.",
+      "Non-pregnant women, alternatives: pivmecillinam 400 mg orally once then 200 mg three times daily to complete 3 days, or fosfomycin 3 g orally single dose, or cefalexin 500 mg twice daily for 7 days — per culture/local policy.",
+      "Men: trimethoprim 200 mg orally twice daily for 7 days, or nitrofurantoin 100 mg modified-release twice daily for 7 days if eGFR ≥45; send culture and consider prostate/STI causes.",
+      "Pregnant women: nitrofurantoin 100 mg modified-release twice daily for 7 days if eGFR ≥45 and not at term; alternatives cefalexin 500 mg twice daily for 7 days or amoxicillin 500 mg three times daily for 7 days only if culture-susceptible. Send culture in pregnancy, men, recurrence or treatment failure."
+    ],
+    "safety": "Avoid nitrofurantoin if eGFR <45, in late pregnancy/at term, or for upper-tract infection; counsel nausea and rare lung/liver/neuropathy effects with longer use. Trimethoprim: check renal function, potassium, folate/pregnancy and interactions. Reassess if worsening or no improvement in 48 hours; visible haematuria needs follow-up after infection clears.",
+    "source": "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Upper airway obstruction",
+    "title": "Acute upper airway obstruction — temporising drugs only, definitive airway help immediately",
+    "lines": [
+      "Scope: adult with stridor/upper airway obstruction from inflammatory swelling, infection, angioedema/anaphylaxis or tumour — drugs buy time only; call anaesthetics and ENT immediately, sit upright, high-flow oxygen, do not leave unattended.",
+      "Nebulised adrenaline 1 mg/mL (1:1000): 1–5 mL nebulised with oxygen as a temporising measure for airway swelling, senior-directed; effect is transient and rebound can occur.",
+      "Dexamethasone 6.6–8 mg IV once for inflammatory/infective swelling (higher 16 mg dosing is used in malignant obstruction under specialist/palliative guidance).",
+      "If anaphylaxis: adrenaline 500 micrograms IM into anterolateral thigh immediately, repeat every 5 minutes as needed — nebulised adrenaline/steroid/antihistamine are adjuncts, never substitutes.",
+      "If supraglottitis/deep neck infection suspected and airway help is present: ceftriaxone 2 g IV once daily + metronidazole 500 mg IV three times daily per local policy, after cultures if this does not delay airway care; alternatives per allergy/local guidance."
+    ],
+    "safety": "Avoid sedating the patient or instrumenting the airway without the most experienced airway operator and surgical-airway backup. Monitor ECG/BP with adrenaline (tachycardia, hypertension, arrhythmia). Foreign-body obstruction follows choking/CPR sequence, not drugs. Observe for rebound obstruction after nebulised adrenaline.",
+    "source": "NHS Borders Acute adult upper airway obstruction guideline (Right Decisions); Resuscitation Council UK anaphylaxis guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Unexplained infertility (tests normal so far)",
+    "title": "Unexplained infertility — no ovarian stimulation drugs; folic acid and IVF pathway",
+    "lines": [
+      "Scope: couple with unexplained infertility and normal tests so far; this is a no-drug/protective card — there is no proven oral drug treatment for unexplained infertility itself.",
+      "Folic acid 0.4 mg orally once daily for the woman before conception and up to 12 weeks' gestation; higher dose only if specific neural-tube-defect risk factors — clinician to confirm.",
+      "Do not offer oral ovarian stimulation agents (clomifene/clomiphene, letrozole or anastrozole) for unexplained infertility.",
+      "Expectant management with regular unprotected intercourse, then IVF referral: NICE advises offering IVF after 2 years of regular unprotected intercourse without conception (age and local access criteria apply; earlier referral if age or other factors make delay unwise).",
+      "Alternatives are assisted-conception options decided by fertility specialist (IVF/ICSI where indicated); intrauterine insemination is not routinely offered for unexplained infertility except in specific circumstances."
+    ],
+    "safety": "Review medicines, smoking, alcohol, weight, thyroid/prolactin and other factors with both partners; avoid unproven supplements or stimulation bought online (multiple pregnancy and ovarian hyperstimulation risks without benefit here). Offer psychological support and clear timelines so age-related decline is not missed.",
+    "source": "NICE CG156 Fertility problems: assessment and treatment",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tumour / raised ICP",
+    "title": "Tumour-related raised intracranial pressure — dexamethasone for vasogenic oedema, urgent neuro referral",
+    "lines": [
+      "Scope: raised ICP from an intracranial tumour/metastasis with vasogenic oedema. This card does not cover traumatic brain injury, stroke oedema, meningitis or hydrocephalus without tumour — steroids are not for ischaemic-stroke oedema.",
+      "Dexamethasone 8–10 mg IV once initially if symptomatic/significant oedema, then 4 mg orally/IV four times daily (16 mg/day) in divided doses, using the lowest effective dose and tapering as symptoms and definitive treatment allow, neuro-oncology/neurosurgery directed.",
+      "Add gastroprotection while on high-dose steroid, e.g. omeprazole 20 mg orally once daily; monitor glucose and BP.",
+      "Impending herniation/coning only, with senior/neurosurgical advice: mannitol 20% IV about 0.5–1 g/kg over 15–30 minutes as a bridge to definitive treatment, or hypertonic saline per critical-care/neurosurgical protocol — not long-term therapy.",
+      "Analgesia/antiemetic as needed; levetiracetam or other antiseizure medicine only if seizures have occurred or specialist advises — no routine prophylaxis. Definitive treatment is surgery/radiotherapy/systemic therapy or CSF diversion as advised."
+    ],
+    "safety": "Head-up positioning, urgent imaging and neurosurgical/neuro-oncology discussion; do not perform lumbar puncture with suspected raised ICP/mass lesion. Steroids: hyperglycaemia, insomnia/agitation, infection, GI bleeding, proximal weakness — taper, do not stop abruptly after prolonged use. Mannitol/hypertonic saline: monitor sodium, osmolality, renal function and fluid status; caution in cardiac/renal failure. If lymphoma is possible, steroids may obscure histology — discuss urgently before starting if the patient is stable.",
+    "source": "NHS Greater Glasgow & Clyde Raised intracranial pressure in cancer guideline; AHA scientific statement on cerebral oedema (tumour vasogenic oedema dosing)",
+    "audience": [
+      "adult"
+    ]
+  }
+]

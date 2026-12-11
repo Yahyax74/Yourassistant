@@ -28,7 +28,7 @@ function ok(c, m, d) { checks++; if (!c) { fails++; console.log('FAIL', m, d ? '
 /* ---- version stamps agree (cache must not stick on broken 3.11.2) ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
 const swv = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/yourlog-([0-9.]+)/) || [])[1];
-ok(appv === '3.13.6' && swv === appv, 'APPV/sw version 3.13.6', appv + '/' + swv);
+ok(appv === '3.13.7' && swv === appv, 'APPV/sw version 3.13.7', appv + '/' + swv);
 ok(html.includes('<script src="planchoice.js?v=' + appv + '"></script>'),
    'planchoice.js loaded version-stamped ' + appv);
 
@@ -133,7 +133,7 @@ ok(ctx.draft.cc === 'Chest pain' && ctx.draft.plan[0] === 'ECG',
 
 /* 3.11.4: sexfilter.js loads bare, before the main script, no app globals */
 ok(html.includes('<script src="sexfilter.js?v=' + appv + '"></script>'), 'sexfilter.js loaded version-stamped');
-ok(html.indexOf('sexfilter.js') < html.indexOf('var GROUPS='), 'sexfilter loads before main data/script (3.13.6: CPX moved to cpx.js)');
+ok(html.indexOf('sexfilter.js') < html.indexOf('var GROUPS='), 'sexfilter loads before main data/script (3.13.7: CPX moved to cpx.js)');
 try {
   const sx = { window: {} }; sx.window.window = sx.window;
   vm.runInNewContext(fs.readFileSync(path.join(root, 'sexfilter.js'), 'utf8'), sx);

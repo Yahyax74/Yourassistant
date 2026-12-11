@@ -1,0 +1,195 @@
+[
+ {
+  "name": "Wax or foreign body",
+  "title": "Ear wax softening — foreign body is removal/referral, not drops (adult)",
+  "lines": [
+   "Scope: this card covers impacted wax only. A foreign body needs removal by a trained clinician / ENT referral; do not use drops or irrigation to wash out a foreign body, and do not attempt blind instrumentation.",
+   "Wax, first line: olive oil ear drops, 2-3 drops into the affected ear 3-4 times daily for 3-5 days, lying with that ear uppermost for 5-10 minutes after instillation.",
+   "Alternative: sodium bicarbonate 5% ear drops, 3-4 times daily for 3-5 days initially (do not continue beyond a few days — irritation).",
+   "If symptoms persist after softening: ear irrigation by a trained practitioner if no contraindication, or microsuction / manual removal where available; refer ENT if removal fails, irrigation is contraindicated, or canal/eardrum pathology is suspected."
+  ],
+  "safety": "Do NOT use drops or irrigation if perforated tympanic membrane is suspected, or with active ear-canal infection/dermatitis, grommet, previous ear surgery/mastoid cavity, or an only-hearing ear — use microsuction/ENT instead. Drops may transiently worsen hearing/blockage. Almond oil: avoid if almond allergy.",
+  "source": "NICE CKS Earwax (revised 2025, summarised); NICE NG98 Hearing loss in adults",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Viral infection (EBV, CMV, other viruses)",
+  "title": "EBV/CMV and other viral infection — supportive care, no routine antiviral/antibiotic (adult)",
+  "lines": [
+   "Scope: immunocompetent adult with EBV infectious mononucleosis, CMV mononucleosis-like illness or other self-limiting viral infection. No routine antiviral, antibiotic or corticosteroid alters the course.",
+   "Paracetamol 0.5-1 g PO every 4-6 hours as needed for fever/pain, maximum 4 g/day (reduce dose if <50 kg or hepatotoxicity risk); fluids and rest.",
+   "Alternative analgesic/antipyretic if no contraindication: an NSAID at standard BNF dose with food, for the shortest duration needed.",
+   "CMV/EBV in immunocompromise, pregnancy, or with organ disease (pneumonitis, colitis, retinitis, hepatitis, cytopenias, airway obstruction): urgent specialist care — antivirals such as ganciclovir/valganciclovir for CMV are specialist-initiated only, dosed by organ involvement and renal function, so no general dose is given here.",
+   "Corticosteroids only on specialist advice for complications such as impending airway obstruction, severe thrombocytopenia/haemolysis or neurological disease."
+  ],
+  "safety": "Avoid amoxicillin/ampicillin when EBV is possible — frequent maculopapular rash, often mislabelled penicillin allergy; if streptococcal co-infection is confirmed use a non-aminopenicillin choice per local guidance. Avoid contact sports/heavy lifting for at least 3-4 weeks (splenic rupture risk) and seek urgent care for sudden severe left-upper-quadrant/shoulder-tip pain, stridor or inability to swallow fluids. Avoid alcohol if hepatitis/LFT abnormality.",
+  "source": "NICE CKS Glandular fever / infectious mononucleosis (summarised); BNF paracetamol monograph",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Viral haemorrhagic fever",
+  "title": "Viral haemorrhagic fever — isolate, notify, supportive care; ribavirin only for selected causes (adult)",
+  "lines": [
+   "Immediate: isolate, use strict infection-control/PPE, notify public-health/infection specialist urgently and arrange transfer to a designated unit; minimise invasive procedures and blood sampling to what is essential, handled as high-risk.",
+   "Supportive care is the cornerstone: oral/IV fluids and electrolyte correction, oxygen, treatment of shock/organ dysfunction in critical care, and antiemetic as needed.",
+   "Paracetamol 0.5-1 g PO/IV every 4-6 hours as needed, maximum 4 g/day (reduce if <50 kg/liver risk) for fever/pain.",
+   "Ribavirin is recommended only for Lassa fever and Crimean-Congo haemorrhagic fever (and selected hantavirus disease), started early on specialist/public-health advice; dosing is weight-based IV/oral per specialist protocol, so no general dose is given here. No ribavirin for Ebola/Marburg — disease-specific monoclonal/other therapies are specialist-unit only.",
+   "Treat co-infections on specialist advice (e.g. malaria testing/treatment and empiric antibiotics if bacterial sepsis is suspected); do not delay isolation/notification for test results."
+  ],
+  "safety": "Avoid aspirin and NSAIDs (bleeding risk) and IM injections/unnecessary venepuncture. Ribavirin causes haemolysis and is teratogenic — specialist supervision, pregnancy testing and monitoring required. Any suspected case is a public-health emergency; do not manage in an open ward/clinic.",
+  "source": "WHO viral haemorrhagic fever / Ebola and Lassa guidance; MSF Clinical Guidelines, viral haemorrhagic fevers chapter (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vestibular or migraine nausea",
+  "title": "Vestibular or migraine nausea — short-term antiemetic (adult)",
+  "lines": [
+   "Scope: nausea/vomiting from a vestibular disorder or migraine once dangerous causes have been assessed; treat the underlying migraine/vertigo separately and use antiemetics short-term only.",
+   "Vestibular nausea, first line: cyclizine 50 mg PO up to three times daily as needed (alternative route if vomiting: cyclizine 50 mg IM/IV up to three times daily), for a few days only.",
+   "Alternative: prochlorperazine 5-10 mg PO two to three times daily for prevention/short-term use; acute attack: 20 mg PO once, then 10 mg PO 2 hours later if needed. Buccal prochlorperazine 3 mg twice daily is an option in migraine nausea when oral tablets are not retained.",
+   "Migraine nausea alternative: metoclopramide at standard BNF antiemetic dose for the shortest duration (maximum 5 days) — check BNF/local protocol for dose and restrictions before prescribing.",
+   "Stop the antiemetic as soon as nausea settles; persistent vertigo needs vestibular rehabilitation / ENT-neurology assessment rather than prolonged suppressants."
+  ],
+  "safety": "Cyclizine: sedation, dry mouth, urinary retention, tachycardia — caution in severe heart disease, glaucoma, prostatic obstruction; avoid driving if drowsy. Prochlorperazine/metoclopramide: extrapyramidal effects/dystonia (especially young patients), sedation, QT prolongation, neuroleptic malignant syndrome rarely; avoid in Parkinson disease and check interacting QT-prolonging drugs. Do not let an antiemetic mask a posterior-circulation stroke — focal neurology, severe headache or inability to walk needs urgent assessment.",
+  "source": "BNF treatment summary: Nausea and labyrinth disorders; BNF cyclizine/prochlorperazine monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vessel cause (pulsing sound)",
+  "exclude": "No drug treats pulsatile tinnitus itself and no safe general Rx dose exists: management is vascular imaging and treatment of the specific cause (dural arteriovenous fistula, carotid stenosis/dissection, paraganglioma, venous sinus stenosis/idiopathic intracranial hypertension, high-output states) by ENT/neurology/interventional radiology. Prescribing antiplatelet, anticoagulant, antihypertensive or tinnitus supplements without a confirmed cause can cause harm and delay diagnosis; refer for dedicated vascular imaging (e.g. CTA/MRA/MRV as locally directed) and audiology, urgently if objective bruit, neurology, visual symptoms or sudden hearing loss. (NICE NG155 Tinnitus; AAO-HNS tinnitus guideline, summarised.)"
+ },
+ {
+  "name": "Venous outflow obstruction (pelvis, IVC or SVC)",
+  "title": "Venous outflow obstruction — cause-directed; SVC obstruction measures (adult)",
+  "lines": [
+   "Scope: drug measures below are mainly for superior vena cava (SVC) obstruction; pelvic/IVC obstruction treatment depends on cause (thrombus, extrinsic compression, malignancy) and needs vascular/interventional-radiology and oncology input — anticoagulation, stenting or cancer therapy as directed.",
+   "SVC obstruction, severe symptoms/airway or cerebral oedema: sit upright, oxygen if hypoxic, urgent oncology/respiratory + interventional radiology discussion for endovascular stenting (fastest relief) and tissue diagnosis.",
+   "Dexamethasone, only after urgent specialist discussion (steroids can obscure lymphoma histology): 16 mg PO/IV immediately, then 8 mg PO twice daily (second dose before 14:00) the following day onwards, reviewed daily, stopped promptly if no benefit and tapered in responders.",
+   "If obstruction is thrombotic (e.g. catheter-related): therapeutic anticoagulation per local VTE protocol/specialist advice, usually for at least 3 months, and review whether the catheter is still needed/functioning; do not start anticoagulation for pure extrinsic compression without specialist advice.",
+   "Definitive treatment is cause-directed: chemotherapy for chemosensitive tumours (small-cell lung cancer, lymphoma, germ-cell), radiotherapy/stent for others, per oncology."
+  ],
+  "safety": "In a stable patient with suspected malignancy, obtain histology before steroids/radiotherapy whenever feasible. Dexamethasone: hyperglycaemia, hypertension, infection, mood/sleep disturbance, GI bleeding risk — monitor glucose, give gastroprotection where indicated, taper rather than stop abruptly after prolonged use. Use lower-limb IV access in SVC obstruction; upper-limb infusions/BP readings are unreliable.",
+  "source": "Scottish Palliative Care Guidelines: Superior vena cava obstruction (summarised); specialist SVC obstruction reviews",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vasovagal or hyperventilation",
+  "title": "Vasovagal syncope / hyperventilation — non-drug first, drugs only for refractory vasovagal (adult)",
+  "lines": [
+   "Scope: confirmed vasovagal (reflex) syncope after cardiac causes excluded, and hyperventilation once PE, asthma, ACS and metabolic causes are excluded. Most patients need no drug.",
+   "Vasovagal first line: explanation, trigger avoidance, lie/sit down at prodrome, physical counter-pressure manoeuvres (leg crossing with muscle tensing, hand grip/arm tensing, squatting), and increased fluid intake (about 2-2.5 L/day) and salt if not contraindicated; review/stop hypotensive drugs where possible.",
+   "Refractory recurrent vasovagal syncope, specialist-initiated only: midodrine 2.5-10 mg PO three times daily during daytime/upright hours (avoid late-evening dose), OR fludrocortisone 0.1-0.2 mg PO once daily in selected younger patients with low-normal BP.",
+   "Hyperventilation: calm reassurance, slow controlled breathing coaching and treatment of the trigger (pain, anxiety, fever); no routine sedative. Do not use paper-bag rebreathing.",
+   "Beta-blockers are not recommended for vasovagal syncope."
+  ],
+  "safety": "Midodrine: supine hypertension, piloerection, urinary retention — avoid in severe hypertension, heart failure, urinary retention; monitor lying/standing BP. Fludrocortisone: hypertension, oedema, hypokalaemia, heart-failure worsening — monitor BP, potassium and fluid status; avoid extra salt/fluids in hypertension, heart failure or renal disease. Recurrent syncope with injury, exertional/chest-pain syncope or abnormal ECG needs cardiology assessment, not reassurance.",
+  "source": "ESC Guidelines for diagnosis and management of syncope 2018 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vasculitis, serum sickness, lupus",
+  "exclude": "Heterogeneous compound label with no single safe general Rx dose: organ-threatening vasculitis/lupus needs urgent rheumatology/nephrology-led glucocorticoid and immunosuppression (e.g. rituximab/cyclophosphamide/mycophenolate) dosed by organ involvement, biopsy, infection screening and prophylaxis, while mild serum sickness may need only stopping the trigger drug plus symptomatic treatment. Starting steroids/immunosuppressants from a generic card risks masking infection, losing biopsy yield and major toxicity; stop any suspected trigger, assess airway/renal/lung/skin involvement and refer same-day/urgently, with paracetamol for fever/pain and antihistamine for itch per BNF if needed. (EULAR/ACR vasculitis and lupus guidance principles, summarised.)"
+ },
+ {
+  "name": "Vascular injury",
+  "title": "Vascular injury with significant bleeding — haemorrhage control and tranexamic acid (adult)",
+  "lines": [
+   "Immediate: direct pressure, wound packing, tourniquet 5-8 cm proximal to extremity arterial bleeding (tighten until bleeding/distal pulse stops, record time), pelvic binder if indicated, activate major-haemorrhage/trauma protocol and urgent vascular/trauma surgery — drugs never replace haemorrhage control or operative/endovascular repair.",
+   "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g IV infusion over 8 hours, for trauma with significant bleeding or risk of significant bleeding.",
+   "Balanced blood-product resuscitation and correction of hypothermia, acidosis, coagulopathy and hypocalcaemia per major-haemorrhage protocol; permissive hypotension before surgical control unless traumatic brain injury coexists (specialist-directed).",
+   "Alternative if IV access impossible: intraosseous access for resuscitation drugs/fluids per trauma protocol; no oral substitute for tranexamic acid in this setting.",
+   "Review tetanus status and give wound/antibiotic cover per local trauma protocol once bleeding is controlled."
+  ],
+  "safety": "Do NOT give tranexamic acid more than 3 hours after injury (may increase bleeding death). Rapid IV push can cause hypotension — give loading dose over 10 minutes. Check for active thromboembolic disease/history and renal impairment, but do not delay in life-threatening bleeding without senior advice. Reassess tourniquet and distal perfusion; prolonged tourniquet time risks limb ischaemia.",
+  "source": "CRASH-2 trial regimen; NICE NG39 Major trauma; European guideline on major bleeding in trauma (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Valve disease (aortic)",
+  "title": "Aortic valve disease — no curative drug; treat congestion, refer for valve intervention (adult)",
+  "lines": [
+   "Scope: aortic stenosis and/or regurgitation. No drug reverses significant aortic valve disease; severe/symptomatic disease needs cardiology/heart-valve-team assessment for surgical AVR or TAVI (stenosis) or valve repair/replacement (regurgitation).",
+   "Acute congestion/pulmonary oedema, loop-diuretic naive: furosemide 20-40 mg IV, titrated to response/urine output; if already on an oral loop diuretic, give an IV dose at least equivalent to the usual total daily oral dose and titrate.",
+   "Chronic congestion: oral loop diuretic at the lowest dose controlling fluid overload, adjusted by weight, symptoms, renal function and electrolytes (specialist/GP titration).",
+   "Treat hypertension, atrial fibrillation, coronary disease and heart failure on their own merits with cardiology guidance; anticoagulate only for a separate indication such as AF or a mechanical prosthesis, per specialist protocol.",
+   "Acute severe regurgitation with pulmonary oedema/shock (endocarditis, dissection, cusp rupture) is a surgical emergency — urgent cardiology/cardiothoracic referral and critical care; vasodilator/inotrope use is specialist-only."
+  ],
+  "safety": "In severe aortic stenosis (fixed-output state) nitrates and other vasodilators, and aggressive diuresis/dehydration, can cause catastrophic hypotension/syncope — use only with senior/cardiology advice and close BP monitoring. Furosemide: hypokalaemia, hypomagnesaemia, AKI, ototoxicity at high IV doses — monitor U&E/creatinine and fluid balance. New angina, syncope or breathlessness in severe AS means urgent referral, not medical optimisation alone.",
+  "source": "ESC/EACTS Guidelines for management of valvular heart disease; ESC heart failure guidance on IV loop diuretics (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vaginal or cervical malignancy",
+  "exclude": "No general Rx card is safe: treatment is stage-, histology- and fertility-dependent surgery, radiotherapy/chemoradiation or systemic therapy decided by gynaecological-oncology MDT after biopsy and staging, and empiric hormones, antibiotics or chemotherapy doses from a generic card would be harmful. Action is urgent suspected-cancer referral (do not wait for cervical screening if cervix looks malignant, or for an unexplained vaginal mass), examination, biopsy/imaging via the cancer pathway, and symptom control (analgesia/antiemetic per BNF) while awaiting specialist care. (NICE NG12 Suspected cancer, summarised.)"
+ },
+ {
+  "name": "Vaginal infection or pelvic cause",
+  "title": "Vaginal infection — BV, candida, trichomoniasis; pelvic cause needs separate assessment (adult women)",
+  "lines": [
+   "Scope: this card covers bacterial vaginosis (BV), vulvovaginal candidiasis and trichomoniasis confirmed/suspected on testing. Pelvic causes (PID, tubo-ovarian abscess, ectopic pregnancy, retained tampon/foreign body, malignancy) are NOT covered — pelvic pain, fever, cervical excitation, positive pregnancy test or a mass needs urgent gynaecology/sexual-health assessment and PID treatment per its own protocol.",
+   "BV, first line: metronidazole 500 mg PO twice daily for 7 days. Alternatives: metronidazole 0.75% vaginal gel, one 5 g applicator intravaginally once daily for 5 days, or clindamycin 2% vaginal cream, one 5 g applicator intravaginally at night for 7 days. Partner treatment not routinely required.",
+   "Uncomplicated candidiasis: fluconazole 150 mg PO single dose, OR clotrimazole 1% cream intravaginally for 7 days (or 2% for 3 days) / miconazole vaginal preparation per product directions. Severe/recurrent disease needs longer/specialist regimens and diabetes/immunosuppression review.",
+   "Trichomoniasis: metronidazole 500 mg PO twice daily for 7 days in women; treat sexual partners, advise abstinence until treatment complete, and screen for other STIs with retesting as locally directed.",
+   "Test before treatment where possible (vaginal swabs/NAAT, pH/microscopy) and review if symptoms persist — mixed infection is common."
+  ],
+  "safety": "Avoid alcohol during metronidazole and for 48 hours after (disulfiram-like reaction); metronidazole interacts with warfarin. Oral fluconazole: avoid in pregnancy (use topical azole), check QT-prolonging and interacting drugs (e.g. warfarin, sulfonylureas) and liver disease. Vaginal preparations can damage latex condoms/diaphragms — check product advice. Do not treat asymptomatic BV/candida routinely.",
+  "source": "CDC Sexually Transmitted Infections Treatment Guidelines 2021; BASHH/BNF vaginal infection guidance (summarised)",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Urostomy stenosis / hydronephrosis",
+  "exclude": "Procedural/urological problem with no drug that relieves stenosis: management is urgent urology/interventional-radiology assessment for decompression (nephrostomy or stent/urostomy revision) and treatment of the underlying cause. Antibiotics alone fail an infected obstructed kidney and a generic antibiotic dose here would delay source control; if fever/sepsis/AKI is present, take cultures, start empiric IV antibiotics per local urosepsis protocol and arrange same-day drainage. (CIRSE standards on nephrostomy/ureteric stenting; infected obstructed kidney principles, summarised.)"
+ },
+ {
+  "name": "Urinary retention or recurrent UTI secondary to prolapse",
+  "title": "Retention / recurrent UTI from prolapse — drain, reduce prolapse, treat proven UTI (adult women)",
+  "lines": [
+   "Scope: pelvic organ prolapse causing incomplete emptying/retention or recurrent UTI. Acute painful retention: urgent bladder drainage by urethral catheter (suprapubic if urethral route impossible/contraindicated, specialist-guided), measure residual, check renal function and refer urogynaecology/urology; no drug substitutes for drainage.",
+   "Definitive prolapse measures: pelvic-floor muscle training, weight/constipation/heavy-lifting advice, vaginal pessary fitting, or surgery — via urogynaecology. Reducing the prolapse (pessary/manual) often restores voiding.",
+   "Postmenopausal with genitourinary atrophy symptoms: consider vaginal oestrogen, e.g. estradiol 10 micrograms vaginal tablet once daily for 2 weeks, then one tablet twice weekly, reviewed periodically (alternative cream/pessary/ring per BNF/product directions).",
+   "Treat only symptomatic, culture-supported UTI: send urine culture before antibiotics, then choose by susceptibility/local guidance — e.g. for uncomplicated lower UTI in non-pregnant women nitrofurantoin 100 mg modified-release PO twice daily (eGFR 45 or more) or trimethoprim 200 mg PO twice daily if low resistance risk, duration per NICE/complicated-UTI assessment (retention/prolapse usually needs longer than a 3-day course and specialist review).",
+   "Recurrent UTI: confirm with cultures, assess post-void residual and prolapse grade, review pessary hygiene/fit and constipation; antibiotic prophylaxis only on specialist advice after reversible causes are addressed."
+  ],
+  "safety": "Do not use nitrofurantoin if pyelonephritis/tissue infection is suspected (poor tissue levels) or eGFR <45 (caution 30-44 only in selected multidrug-resistant lower UTI); trimethoprim: hyperkalaemia/AKI risk, folate antagonism in early pregnancy, interactions. Vaginal oestrogen: investigate unexplained vaginal bleeding; caution with oestrogen-dependent cancer history — specialist advice. Neglected pessary can cause ulceration/fistula — ensure follow-up/removal schedule. Fever, flank pain, vomiting or AKI suggests infected obstruction/pyelonephritis — urgent admission.",
+  "source": "NICE NG123 Urinary incontinence and pelvic organ prolapse in women; NICE NG109 Lower UTI antimicrobial prescribing (summarised)",
+  "audience": [
+   "adult",
+   "women"
+  ]
+ },
+ {
+  "name": "Urinary infection / pyelonephritis",
+  "title": "Lower UTI vs acute pyelonephritis — different antibiotics and durations (adult)",
+  "lines": [
+   "First separate lower UTI (dysuria/frequency, no fever/flank pain) from pyelonephritis (fever, loin pain/tenderness, vomiting, systemic upset). Send urine culture in pyelonephritis, men, pregnancy, recurrence, treatment failure or complicated UTI; check prior cultures/resistance and local guidance.",
+   "Lower UTI, non-pregnant women, first choice: nitrofurantoin 100 mg modified-release PO twice daily for 3 days if eGFR 45 or more, OR trimethoprim 200 mg PO twice daily for 3 days if low resistance risk. Men and pregnant women: 7-day courses per NICE tables (pregnancy choice differs — check NICE NG109/BNF).",
+   "Second choices for lower UTI in non-pregnant women if first choice unsuitable/no improvement at 48 hours: pivmecillinam 400 mg PO initial dose then 200 mg three times daily to complete 3 days, or fosfomycin 3 g PO single-dose sachet.",
+   "Acute pyelonephritis, non-pregnant adults, oral first choice: cefalexin 500 mg PO twice or three times daily (up to 1-1.5 g three or four times daily in severe infection) for 7-10 days. Alternatives only if culture-susceptible: co-amoxiclav 500/125 mg PO three times daily for 7-10 days, or trimethoprim 200 mg PO twice daily for 14 days; ciprofloxacin 500 mg PO twice daily for 7 days only if other first choices are unsuitable.",
+   "Pyelonephritis with vomiting, inability to take oral drugs or severe illness: admit for IV therapy, e.g. cefuroxime 750 mg-1.5 g IV three or four times daily, or ceftriaxone 1-2 g IV once daily, per local protocol/allergy, then oral step-down by culture to complete the course."
+  ],
+  "safety": "Nitrofurantoin must NOT be used for pyelonephritis (inadequate tissue levels) and needs eGFR 45 or more (avoid at term in pregnancy). Fluoroquinolones (ciprofloxacin): MHRA restrictions — disabling tendon, nerve, CNS and aortic effects; use only when other antibiotics are inappropriate. Check penicillin/cephalosporin allergy, renal function and pregnancy status before choosing; trimethoprim risks hyperkalaemia/AKI and interacts with warfarin/methotrexate. Obstruction, catheter, male sex, pregnancy, sepsis or failure to improve in 48 hours needs urgent reassessment/imaging.",
+  "source": "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing; NICE NG111 Pyelonephritis (acute): antimicrobial prescribing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

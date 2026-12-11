@@ -84,3 +84,6 @@ uncovered, 143 both.
 - **3.13.6 batch 7**: 47 cards + 13 exclusions. Coverage: 647
   unique names, 1,085 of 3,344 positions. Adversarial all 60:
   no confirmed errors.
+- **3.13.7 batch 8**: 52 cards + 8 exclusions. Coverage: 699
+  unique names, 1,138 of 3,344 positions. Adversarial all 60:
+  no confirmed errors.

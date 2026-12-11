@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const main=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).reduce((a,b)=>b.length>a.length?b:a,'');
 function braceEnd(src,i){let d=0,s=null,e=false;for(let k=i;k<src.length;k++){const c=src[k];if(s){if(e)e=false;else if(c==='\\')e=true;else if(c===s)s=null;continue}if(c==='"'||c==="'"||c==='`'){s=c;continue}if(c==='{'||c==='['||c==='(')d++;else if(c==='}'||c===']'||c===')'){d--;if(!d)return k+1}}throw new Error('unbalanced')}
-/* 3.13.6: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.7: CPX moved from index.html to cpx.js (size split). */
 const CPX=(()=>{const s={};vm.runInNewContext(fs.readFileSync(path.join(root,'cpx.js'),'utf8'),s);return s.CPX;})();
 const w={};vm.runInNewContext(fs.readFileSync(path.join(root,'cpx2.js'),'utf8'),{window:w});
 Object.assign(CPX,w.CPX2||{});

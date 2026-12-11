@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Urinary infection / catheter infection",
+    "title": "Lower UTI and catheter-associated UTI — adults (not pyelonephritis/sepsis)",
+    "lines": [
+      "Scope: symptomatic lower UTI; send urine culture in men, pregnancy, catheterised, recurrent or treatment-failure cases, and remove/change a long-term catheter before sampling/treatment where possible.",
+      "First line: nitrofurantoin modified-release 100 mg orally twice daily — 3 days in non-pregnant women; 7 days in men, pregnancy and catheter-associated infection.",
+      "Alternative if low resistance risk: trimethoprim 200 mg orally twice daily for the same duration; or cefalexin 500 mg orally twice daily for 7 days when guided by culture/local policy.",
+      "Do not treat asymptomatic bacteriuria in catheterised patients; pregnancy is the exception and needs culture-directed treatment."
+    ],
+    "safety": "Avoid nitrofurantoin if eGFR <45 mL/min/1.73m², near term in pregnancy, or if pyelonephritis/prostatitis is suspected (poor tissue levels). Avoid trimethoprim in first trimester and check potassium/creatinine and interacting drugs. Fever, loin pain, vomiting or sepsis needs upper-UTI/sepsis pathway, not this card.",
+    "source": "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing; NICE NG111 pyelonephritis distinction",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Urethritis (non-gonococcal or gonorrhoea)",
+    "title": "Urethritis — cover gonorrhoea and chlamydia/NGU as indicated",
+    "lines": [
+      "Take NAAT for gonorrhoea/chlamydia (and gonococcal culture where available) before antibiotics, but do not delay treatment if STI is likely; refer to sexual health, treat partners and advise abstinence until treatment complete and partners treated.",
+      "Non-gonococcal urethritis/chlamydia first line: doxycycline 100 mg orally twice daily for 7 days.",
+      "Alternative if doxycycline contraindicated/not tolerated: azithromycin 1 g orally on day 1, then 500 mg orally once daily on days 2–3.",
+      "Gonorrhoea: ceftriaxone 1 g intramuscularly as a single dose; add doxycycline 100 mg orally twice daily for 7 days if chlamydia has not been excluded. Arrange test of cure per sexual-health advice."
+    ],
+    "safety": "Avoid doxycycline in pregnancy — seek sexual-health advice for azithromycin/amoxicillin-based alternatives. Check cephalosporin allergy; persistent symptoms may be Mycoplasma genitalium, trichomonas, reinfection or resistance and need specialist testing rather than blind repeats.",
+    "source": "NICE CKS Urethritis — male; BASHH gonorrhoea and non-gonococcal urethritis guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Uraemic / fluid-overload complication",
+    "title": "Fluid overload in uraemia/AKI — diuretic bridge, dialysis if refractory",
+    "lines": [
+      "Scope: fluid overload/oedema or pulmonary oedema with uraemia/AKI; sit up, give oxygen to target saturation, stop IV fluids and nephrotoxins, monitor urine output, weight, potassium and acid–base.",
+      "Furosemide 20–50 mg slow IV as a single dose; reassess response and increase in 20 mg steps every 2 hours if required (doses >50 mg by IV infusion; BNF maximum 1.5 g/day).",
+      "If oral route appropriate and overload is milder: furosemide 40 mg orally once daily initially, then 20–40 mg daily maintenance, titrated to weight/urine output.",
+      "Alternative/definitive: urgent nephrology/critical-care referral for renal replacement therapy/ultrafiltration if pulmonary oedema or overload does not respond to medical treatment."
+    ],
+    "safety": "Loop diuretics treat overload, not AKI itself, and will fail in anuria. Watch hypotension, hypokalaemia, hypomagnesaemia, ototoxicity with rapid/high IV doses, and worsening AKI. Do not delay dialysis referral for refractory overload, hyperkalaemia, acidosis or uraemic pericarditis/encephalopathy.",
+    "source": "NICE NG148 Acute kidney injury; BNF furosemide",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Uraemic / electrolyte complication state",
+    "title": "Electrolyte complication of uraemia — hyperkalaemia regimen (other electrolytes need specific correction)",
+    "lines": [
+      "Scope: this card covers hyperkalaemia only. Confirm with venous gas/ECG, stop potassium-raising drugs/supplements, and seek senior/nephrology help for K+ ≥6.0 mmol/L or ECG changes.",
+      "Protect heart if ECG changes: calcium gluconate 10% 30 mL IV over 10 minutes with cardiac monitoring; repeat ECG and consider further dose if changes persist.",
+      "Shift potassium: soluble insulin 10 units IV with 25 g glucose over 15–30 minutes; if pre-treatment glucose <7 mmol/L follow with glucose 10% at 50 mL/hour for 5 hours. Add salbutamol 10–20 mg nebulised as adjunct, never alone.",
+      "Remove potassium: sodium zirconium cyclosilicate 10 g orally three times daily for up to 72 hours in severe hyperkalaemia, and/or dialysis if refractory, oliguric or uraemic."
+    ],
+    "safety": "Calcium does not lower potassium. Insulin–glucose commonly causes delayed hypoglycaemia — monitor glucose for at least 6 hours and potassium at 1, 2, 4, 6 and 24 hours. Salbutamol causes tachycardia/tremor. Sodium bicarbonate is not routine; use only specialist advice in severe acidosis.",
+    "source": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults; NICE NG148",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Uraemia / liver failure",
+    "title": "Uraemia with liver failure — hepatorenal syndrome in cirrhosis and encephalopathy (specialist-led)",
+    "lines": [
+      "Scope: hepatorenal syndrome–AKI in decompensated cirrhosis; stop diuretics, beta-blockers if hypotensive, and nephrotoxins, treat infection/bleeding, and involve hepatology/nephrology/critical care early. Acute liver failure without cirrhosis is a separate transplant-centre emergency.",
+      "Terlipressin 1 mg IV every 4–6 hours with albumin (1 g/kg IV on day 1, maximum 100 g, then 20–40 g IV daily), titrated/stopped by specialist response, usually up to 14 days.",
+      "Alternative in ICU: noradrenaline IV infusion with albumin, titrated to mean arterial pressure, when terlipressin is unavailable or unsuitable.",
+      "Hepatic encephalopathy: lactulose orally titrated to 2–3 soft stools daily (commonly 15–45 mL two to four times daily); add rifaximin 550 mg orally twice daily for recurrent/overt encephalopathy per specialist advice."
+    ],
+    "safety": "Terlipressin/albumin can cause respiratory failure from fluid overload, ischaemia and hyponatraemia — avoid or stop with hypoxaemia/rising oxygen need and monitor closely. Correct precipitants, avoid sedatives, and consider renal replacement only as bridge to recovery/transplant decision.",
+    "source": "EASL Clinical Practice Guidelines: decompensated cirrhosis / hepatorenal syndrome; BNF terlipressin, albumin, lactulose, rifaximin",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Upper airway obstruction / laryngeal dysfunction",
+    "title": "Acute upper-airway obstruction — buy time, secure airway; functional laryngeal dysfunction needs no drug",
+    "lines": [
+      "Scope: stridor/airway swelling. Call anaesthetics and ENT immediately, sit upright, give high-flow oxygen, avoid sedation and do not delay definitive airway management for drugs.",
+      "Nebulised adrenaline 1 mg (1 mL of 1 mg/mL) made up to 5 mL with 0.9% saline, oxygen-driven; repeat as needed for temporary relief.",
+      "Dexamethasone 6.6–8 mg IV as a single dose for inflammatory/infective swelling.",
+      "If anaphylaxis/allergic angioedema: adrenaline 500 micrograms IM (0.5 mL of 1 mg/mL) into thigh, repeat after 5 minutes if needed. If supraglottitis/deep neck infection is likely, add ceftriaxone 2 g IV plus metronidazole 500 mg IV initially, then specialist/local regimen.",
+      "Functional laryngeal dysfunction/inducible laryngeal obstruction without swelling: no adrenaline/steroid/antibiotic — reassurance, breathing-pattern/speech-and-language therapy and trigger management."
+    ],
+    "safety": "Nebulised adrenaline and steroids only buy time; obstruction can complete suddenly. Bradykinin-mediated angioedema (e.g. ACE-inhibitor/hereditary) responds poorly to adrenaline/steroids/antihistamines and needs airway plus specialist treatment. Monitor glucose/BP after steroids and tachycardia/hypertension after adrenaline.",
+    "source": "NHS acute adult upper airway obstruction guidance; Resuscitation Council UK anaphylaxis guidance; BNF adrenaline/dexamethasone",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ulcer / gallbladder / pancreas",
+    "title": "Composite label — separate regimens: peptic ulcer, acute gallbladder infection, pancreatitis",
+    "lines": [
+      "Peptic ulcer: pantoprazole 40 mg orally once daily — 4 weeks for duodenal ulcer, 8 weeks for gastric/NSAID-associated ulcer; stop NSAID where possible and test/treat H. pylori with a guideline eradication regimen if positive.",
+      "Analgesia for gallbladder/pancreatic pain: paracetamol 0.5–1 g orally every 4–6 hours, maximum 4 g/day (reduce in low weight/liver risk); opioid only titrated in monitored care if severe.",
+      "Acute cholecystitis/cholangitis: admit for fluids, analgesia, surgical assessment and local-guideline antibiotics — example regimen amoxicillin 1 g IV every 8 hours plus gentamicin dosed by local renal/weight protocol, adding metronidazole 500 mg IV every 8 hours if empyema/anaerobes suspected; piperacillin–tazobactam 4.5 g IV three times daily is an alternative when gentamicin is unsuitable, per local policy.",
+      "Acute pancreatitis: IV crystalloid resuscitation and analgesia; antibiotics are not routine — reserve for cholangitis, cholecystitis, extra-pancreatic infection or suspected infected necrosis, using local/specialist regimens."
+    ],
+    "safety": "This composite name must not be treated as one diagnosis: bleeding/perforated ulcer, cholangitis, gallbladder empyema and severe pancreatitis are emergencies. Avoid NSAIDs in ulcer, AKI, bleeding risk or hypovolaemia. Gentamicin needs level/renal monitoring; PPI can mask gastric malignancy — follow endoscopy/biopsy and healing checks.",
+    "source": "BNF pantoprazole and paracetamol; NICE CG184 dyspepsia/peptic ulcer, NG89 gallstone disease, NG104 pancreatitis; NICE CKS acute cholecystitis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tubal factor (PID, ectopic, surgery, sterilisation)",
+    "title": "Tubal factor — antibiotics only for active PID; structural causes need fertility/surgical care",
+    "lines": [
+      "Scope: established tubal damage, prior ectopic, tubal surgery or sterilisation has no drug that restores tubal patency — refer to fertility/gynaecology for tubal assessment, IVF discussion or reversal advice where appropriate.",
+      "Active pelvic inflammatory disease, outpatient first line: ceftriaxone 1 g IM single dose, plus doxycycline 100 mg orally twice daily and metronidazole 400 mg orally twice daily, both for 14 days.",
+      "Alternative PID regimen if first line unsuitable: ofloxacin 400 mg orally twice daily plus metronidazole 400 mg orally twice daily for 14 days, or moxifloxacin 400 mg orally once daily for 14 days — sexual-health advice, noting fluoroquinolone safety restrictions.",
+      "Ectopic pregnancy is not treated from this card: urgent early-pregnancy/gynaecology assessment; methotrexate or surgery only under specialist criteria and follow-up."
+    ],
+    "safety": "Always exclude pregnancy before PID treatment; avoid doxycycline and fluoroquinolones in pregnancy and seek specialist regimen. Treat partners, advise abstinence until course complete, and review within 72 hours — worsening pain, fever, vomiting or tubo-ovarian abscess needs admission. Metronidazole: avoid alcohol and check warfarin interaction.",
+    "source": "BASHH UK National Guideline for Management of Pelvic Inflammatory Disease (2019 update); NICE NG126 ectopic pregnancy",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Treatment-related (insulin)",
+    "title": "Insulin-related hypoglycaemia — fast glucose, then long-acting carbohydrate and regimen review",
+    "lines": [
+      "Scope: hypoglycaemia attributed to insulin treatment. If conscious and able to swallow: fast-acting carbohydrate 15–20 g orally (e.g. glucose tablets/drink), recheck capillary glucose after 10–15 minutes and repeat up to 3 times if still <4 mmol/L.",
+      "Once glucose ≥4 mmol/L: long-acting carbohydrate 20 g orally (40 g if glucagon was used), unless next meal is due and contains carbohydrate.",
+      "If unconscious, fitting, unable to swallow or nil by mouth: glucose 10% 200 mL IV over 15 minutes (or 20% 100 mL IV over 15 minutes) with urgent medical help; recheck after 10 minutes and repeat if still <4 mmol/L.",
+      "Alternative without IV access: glucagon 1 mg IM or subcutaneously as a single dose, then oral/IV glucose once able; it may fail if glycogen stores are depleted.",
+      "After recovery: do not omit subsequent insulin automatically — review dose, timing, meals, alcohol, renal function and driving safety with diabetes team."
+    ],
+    "safety": "Long-acting insulin, renal impairment, low weight or sulfonylurea co-treatment can cause recurrent hypoglycaemia for 24–48 hours — observe and monitor. Never give oral carbohydrate if swallowing is unsafe. Glucagon can cause vomiting; place in recovery position and protect airway.",
+    "source": "BNF treatment of hypoglycaemia; Joint British Diabetes Societies hospital hypoglycaemia guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Traumatic ulcer (sharp tooth, bite, denture)",
+    "title": "Traumatic mouth ulcer — remove cause, topical symptom control",
+    "lines": [
+      "Definitive step: dental review to smooth sharp tooth/filling or adjust denture/brace; avoid further trauma, very hot/spicy/acidic foods and alcohol-based mouthwash while healing.",
+      "Chlorhexidine 0.2% mouthwash 10 mL rinsed for 1 minute twice daily and spat out, until healed and normal oral hygiene is possible; leave at least 30 minutes from toothpaste.",
+      "Pain relief options: benzydamine 0.15% mouthwash 15 mL rinsed/gargled every 1.5–3 hours as required, usually maximum 7 days; and/or paracetamol 0.5–1 g orally every 4–6 hours, maximum 4 g/day.",
+      "Alternative topical anti-inflammatory if infection excluded: hydrocortisone oromucosal tablets 2.5 mg placed against ulcer and allowed to dissolve, four times daily for up to 5 days."
+    ],
+    "safety": "An ulcer persisting >3 weeks, enlarging, indurated, bleeding or with neck lump needs urgent suspected-cancer/dental referral — do not keep repeating topical steroids. Chlorhexidine can stain teeth/taste disturbance; benzydamine may sting and can be diluted. Check allergy and pregnancy product advice.",
+    "source": "BNF oral ulceration and inflammation; SDCEP Drug Prescribing for Dentistry; NICE NG12 suspected cancer (oral ulcer >3 weeks)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Trauma or urethral injury",
+    "title": "Urethral injury — do not force a catheter; analgesia and urology diversion",
+    "lines": [
+      "Scope: blood at meatus, perineal haematoma, urinary retention or pelvic fracture suggesting urethral injury. Stop blind urethral catheter attempts and get urgent urology/trauma assessment with retrograde urethrography where indicated.",
+      "Analgesia: paracetamol 0.5–1 g orally/IV every 4–6 hours, maximum 4 g/day (weight/liver-adjusted); add opioid only titrated in monitored care for severe pain.",
+      "Urinary diversion is procedural: suprapubic catheter or specialist-placed urethral catheter/endoscopic realignment depending on injury type and stability.",
+      "Antibiotics are not routine for uncomplicated urethral injury — give only for infection, open/contaminated wounds or peri-operative prophylaxis using culture/local urology policy. Check tetanus status for open wounds."
+    ],
+    "safety": "Forcing a catheter can convert partial to complete rupture and worsen stricture risk. Watch for retention, extravasation, sepsis and associated bladder/pelvic injuries. NSAIDs need caution with bleeding, AKI or pelvic fracture surgery.",
+    "source": "EAU Guidelines on Urological Trauma; BNF paracetamol",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Trauma in pregnancy",
+    "title": "Trauma in pregnancy — maternal resuscitation first, anti-D for RhD-negative sensitising trauma",
+    "lines": [
+      "Scope: assess and resuscitate the mother first with obstetric/trauma teams; left lateral tilt if hypotensive and uterus palpable, fetal assessment after maternal stabilisation.",
+      "Analgesia: paracetamol 0.5–1 g orally every 4–6 hours, maximum 4 g/day (weight/liver-adjusted). Opioid only titrated in monitored care if severe pain.",
+      "Anti-D immunoglobulin for non-sensitised RhD-negative patients after abdominal trauma/sensitising event from 12 weeks: at least 250 IU IM before 20 weeks; 500 IU IM at/after 20 weeks, ideally within 72 hours.",
+      "At/after 20 weeks send Kleihauer/fetomaternal haemorrhage test and give additional anti-D if laboratory calculation requires it."
+    ],
+    "safety": "Anti-D is not needed if already sensitised with immune anti-D, and does not treat abruption, preterm labour or fetal injury. Avoid NSAIDs in pregnancy unless specialist advises, especially in third trimester. Vaginal bleeding, pain, contractions, reduced fetal movements or ruptured membranes need urgent obstetric review even after minor trauma.",
+    "source": "BSH/NICE anti-D prophylaxis guidance; IAEM anti-D in trauma in pregnancy guideline; BNF paracetamol in pregnancy",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Trauma / contact irritation / fissure",
+    "title": "Anal fissure and contact irritation — remove irritant, soften stool, topical sphincter relaxant if chronic",
+    "lines": [
+      "Scope: this card covers anal fissure/contact irritation. Stop the irritant (scented wipes, harsh soaps, topical allergens), use water cleansing, barrier protection and avoid straining; keep stools soft with fluid/fibre and laxative only if constipated.",
+      "Acute fissure pain: paracetamol 0.5–1 g orally every 4–6 hours, maximum 4 g/day; short-term lidocaine ointment/gel may be used before defecation per product directions.",
+      "Chronic anal fissure (≥6 weeks): glyceryl trinitrate rectal ointment 0.4% applied to anal canal twice daily until pain stops, maximum 8 weeks.",
+      "Alternative if GTN headache/intolerance or failure: diltiazem 2% cream/ointment (unlicensed) applied twice daily for up to 8 weeks, or colorectal referral for botulinum toxin/surgery assessment."
+    ],
+    "safety": "GTN commonly causes headache and can cause dizziness/hypotension; do not confuse with stronger angina preparations and avoid with phosphodiesterase-5 inhibitors. Atypical, lateral/multiple, painless or non-healing fissures, bleeding, weight loss or IBD features need examination/referral rather than repeated topical therapy.",
+    "source": "BNF anal fissure treatment summary; NICE CKS anal fissure",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Trauma",
+    "title": "General trauma — analgesia and tetanus prophylaxis only; injury-specific care takes precedence",
+    "lines": [
+      "Scope: undifferentiated trauma. This card does not replace ATLS assessment, haemorrhage control, imaging, wound care, splinting or surgical referral.",
+      "Paracetamol 0.5–1 g orally/IV every 4–6 hours, maximum 4 g/day (reduce for low weight, liver risk or frailty).",
+      "Severe pain in monitored care: morphine immediate-release 5–10 mg orally every 4 hours as required, titrated to pain/sedation/respiratory rate, with antiemetic and laxative if repeated; IV titration only where monitoring/resuscitation available.",
+      "Tetanus-prone wound with incomplete/uncertain immunisation or immunocompromise: human tetanus immunoglobulin 250 IU IM single dose (500 IU IM if >24 hours since injury, heavy contamination, burn or open fracture), plus tetanus-containing vaccine per schedule at a separate site. Thorough wound cleaning/debridement is essential."
+    ],
+    "safety": "Avoid NSAIDs until bleeding, renal function, fracture/surgery plans and GI risk are assessed. Opioids cause respiratory depression, nausea and constipation — reduce dose in older/frail, renal impairment, head injury or sedative co-use, and have naloxone available in monitored settings. Antibiotics only for specific wound/injury indications.",
+    "source": "BNF paracetamol and morphine; UKHSA tetanus-prone wound prophylaxis / WHO tetanus guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Transient proteinuria (fever, exercise, UTI, heart failure flare)",
+    "exclude": "No drug treatment for transient proteinuria itself: repeat urine albumin:creatinine ratio on an early-morning sample after fever, exercise, UTI or heart-failure flare resolves, and investigate/treat only if proteinuria persists or the underlying cause needs treatment. Starting ACE inhibitor/ARB or antibiotics solely for a transient result would be inappropriate."
+  }
+]
