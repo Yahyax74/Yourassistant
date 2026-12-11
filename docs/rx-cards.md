@@ -72,3 +72,9 @@ uncovered, 143 both.
   pregnancy doxycycline-free regimen; meningitis adult
   dexamethasone 10 mg q6h and continuation rule; Listeria cover
   in severe beta-lactam allergy).
+- **3.13.4 batch 5**: 54 cards + 6 exclusions (vitreous
+  haemorrhage, subdural haematoma, spinal cord lesion, sigmoid
+  volvulus, squamous cell carcinoma, raised ICP composite).
+  Coverage: 546 unique names, 917 of 3,344 positions.
+  Adversarial all 60: 1 confirmed error fixed (adult measles
+  vitamin A 200,000 units x 2 days, WHO).

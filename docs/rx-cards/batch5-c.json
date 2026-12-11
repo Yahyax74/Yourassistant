@@ -1,0 +1,227 @@
+[
+ {
+  "name": "Obesity hypoventilation syndrome",
+  "title": "Obesity hypoventilation syndrome — PAP first, no routine drug (adult)",
+  "lines": [
+   "No routine medicine replaces positive airway pressure (PAP): start nocturnal PAP after sleep/respiratory assessment — CPAP first if stable with severe obstructive sleep apnoea; bilevel non-invasive ventilation if hypoventilation persists, OSA is not severe, or after acute hypercapnic respiratory failure until titration.",
+   "Acute hypercapnic decompensation: controlled oxygen to target saturation set by blood gases, bilevel NIV in a monitored setting, treat triggers (infection, fluid overload, sedatives); do not give uncontrolled high-flow oxygen.",
+   "Sustained weight loss is disease-modifying: structured programme, consider anti-obesity pharmacotherapy or bariatric surgery referral per local obesity pathway (drug choice/dose specialist-led, not an OHS-specific prescription).",
+   "Alternatives/adjuncts: acetazolamide or other respiratory stimulants are not routine first-line therapy — specialist only if hypercapnia persists despite optimised PAP. Review and minimise opioids, benzodiazepines and other sedatives."
+  ],
+  "safety": "Oxygen alone can worsen hypercapnia and does not treat hypoventilation. Screen for pulmonary hypertension, heart failure and polycythaemia; counsel on driving/sleepiness and PAP adherence. Reassess gases/bicarbonate after PAP titration.",
+  "source": "ATS Clinical Practice Guideline: Evaluation and Management of Obesity Hypoventilation Syndrome, Am J Respir Crit Care Med 2019 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Neurosyphilis",
+  "title": "Neurosyphilis — high-dose IV benzylpenicillin (adult)",
+  "lines": [
+   "First line (including ocular/otic syphilis, managed as neurosyphilis): aqueous benzylpenicillin 3–4 million units IV every 4 hours (18–24 million units/day) for 10–14 days; some UK regimens use 17 days — follow local sexual-health/ID policy. Admit; involve ID/GUM, neurology and ophthalmology as indicated.",
+   "Alternative if IV therapy impractical and adherence assured: procaine benzylpenicillin 1.8–2.4 million units IM once daily plus probenecid 500 mg PO four times daily for 17 days (UK regimen).",
+   "Penicillin allergy: do not substitute benzathine penicillin (inadequate CSF levels). Specialist options include ceftriaxone 2 g IV/IM once daily for 10–14 days, or desensitisation and penicillin — especially in pregnancy.",
+   "After the neurosyphilis course, some guidelines add benzathine benzylpenicillin 2.4 million units IM weekly for 1–3 weeks to match latent-syphilis total duration — specialist decision. Test/treat partners, screen for HIV and other STIs, arrange serological and CSF follow-up."
+  ],
+  "safety": "Warn about Jarisch–Herxheimer reaction in the first 24 hours (fever, worsening neurology/vision) — observe closely; corticosteroid cover only on specialist advice. Check allergy history carefully; monitor renal function/electrolytes with high-dose penicillin and probenecid interactions.",
+  "source": "CDC STI Treatment Guidelines: Neurosyphilis, Ocular Syphilis and Otosyphilis; BASHH/UK syphilis regimens via NHS formulary summaries (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Nephrogenic diabetes insipidus",
+  "title": "Nephrogenic diabetes insipidus (AVP resistance) — cause, water, thiazide/amiloride (adult)",
+  "lines": [
+   "Ensure free access to water and treat the cause: correct hypercalcaemia/hypokalaemia, review lithium and other culprits with psychiatry/nephrology before stopping; low-salt (and moderate-protein) diet to reduce solute load. Desmopressin is usually ineffective — do not rely on it as in central DI.",
+   "Thiazide (paradoxically reduces urine volume): e.g. hydrochlorothiazide 25 mg PO once daily, titrated by specialist within the usual 25–50 mg/day range, long term while monitoring sodium, potassium, calcium, renal function and BP.",
+   "Add/choose amiloride 5 mg PO once daily (usual range 5–10 mg/day), particularly in lithium-induced disease, as it reduces lithium entry into collecting-duct cells; monitor potassium and renal function.",
+   "Alternatives: NSAID (e.g. indometacin) only short term/specialist due to renal and GI risk; combination thiazide + amiloride for severe inherited disease. Acute hypernatraemia: replace water deficit cautiously with specialist input — avoid rapid sodium shifts."
+  ],
+  "safety": "Never fluid-restrict. Thiazides can precipitate lithium toxicity and hypokalaemia; amiloride can cause hyperkalaemia. Sick-day plan: seek care early if unable to drink, vomiting, fever or reduced urine access — hypernatraemic dehydration can develop quickly.",
+  "source": "BNF thiazide/amiloride monographs; endocrine/nephrology reviews of arginine vasopressin resistance management (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Necrotising soft-tissue infection",
+  "title": "Necrotising soft-tissue infection — immediate surgery plus broad IV antibiotics (adult)",
+  "lines": [
+   "Emergency: resuscitate, give antibiotics within 1 hour and refer immediately for surgical exploration/debridement — do not delay surgery for imaging if suspicion is high. Broad cover for Gram-positive, Gram-negative and anaerobic organisms plus toxin suppression, per local antimicrobial policy/microbiology.",
+   "Example empiric regimen (normal renal function): piperacillin–tazobactam 4.5 g IV every 6 hours OR meropenem 1 g IV every 8 hours (2 g every 8 hours in some NHS regimens), PLUS clindamycin 900 mg IV every 8 hours for toxin suppression.",
+   "Add MRSA cover where risk/local policy dictates: vancomycin IV dosed by weight/levels, or linezolid 600 mg IV every 12 hours (also suppresses toxin production, so clindamycin may then be omitted on microbiology advice).",
+   "Narrow once cultures return (e.g. confirmed group A streptococcus: benzylpenicillin plus clindamycin). Continue until no further debridement is needed, the patient is improving and afebrile — duration set daily with surgery/microbiology, not a fixed course."
+  ],
+  "safety": "Pain out of proportion, bullae, crepitus, rapid spread or shock = act now; a normal LRINEC score does not exclude it. Adjust doses for renal function/weight, monitor vancomycin levels, watch for Clostridioides difficile with clindamycin. IVIG only for streptococcal toxic shock on specialist advice.",
+  "source": "IDSA Skin and Soft Tissue Infection guideline; WSES necrotising soft-tissue infection pathways; NHS antimicrobial guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Necrotising fasciitis",
+  "title": "Necrotising fasciitis — debridement plus toxin-suppressing antibiotics (adult)",
+  "lines": [
+   "Emergency surgical debridement is the definitive treatment: resuscitate, broad-spectrum IV antibiotics immediately, urgent surgical and critical-care referral, repeat inspection/debridement as needed.",
+   "Example empiric regimen (normal renal function, per NHS guidance): meropenem 1–2 g IV every 8 hours (dose per local policy/severity) PLUS clindamycin 1.2 g IV every 6 hours (or 900 mg IV every 8 hours) for toxin suppression; piperacillin–tazobactam 4.5 g IV every 6–8 hours is an alternative backbone in some formularies.",
+   "Add MRSA cover per local policy/risk (vancomycin by weight/levels, or linezolid 600 mg IV every 12 hours). Penicillin-allergy regimens must be agreed urgently with microbiology — do not delay first doses.",
+   "De-escalate on operative cultures; continue until debridement is complete, infection is controlled and fever has settled, then step down on microbiology advice. Supportive care: fluids/vasopressors, glycaemic control, VTE prophylaxis when bleeding risk allows."
+  ],
+  "safety": "Do not treat as cellulitis or wait for MRI/crepitus. Renal dose adjustment, vancomycin monitoring and C. difficile risk apply. Document tetanus status and involve microbiology from the first dose.",
+  "source": "NHS Right Decisions / NHS trust necrotising fasciitis antimicrobial guidance; IDSA SSTI guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Myocarditis",
+  "title": "Myocarditis — supportive, heart-failure therapy, avoid routine NSAID/steroid (adult)",
+  "lines": [
+   "Admit for telemetry if troponin raised, ECG abnormal, arrhythmia, heart block or LV impairment; restrict strenuous exercise until specialist review/remission. Treat the cause (stop culprit drugs such as immune-checkpoint inhibitors, treat systemic autoimmune disease) with cardiology.",
+   "If LV systolic dysfunction/heart failure: guideline heart-failure therapy once stable — e.g. bisoprolol 1.25 mg PO once daily titrated slowly towards 10 mg once daily as tolerated, plus ACE inhibitor/ARNI, mineralocorticoid antagonist and SGLT2 inhibitor per cardiology; furosemide 20–40 mg PO/IV for congestion, titrated to weight/symptoms.",
+   "Pain/fever: paracetamol 0.5–1 g PO every 4–6 hours as required, maximum 4 g/24 hours (reduced if <50 kg or liver risk). Avoid NSAIDs if LV function reduced or heart failure; NSAID/aspirin only for a pericarditis component with preserved EF, with gastroprotection.",
+   "Myopericarditis: colchicine 500 micrograms PO once daily if ≤70 kg or twice daily if >70 kg, usually 3 months, on cardiology advice. Immunosuppression (high-dose corticosteroid ± other agents) only for specific subtypes — giant-cell, eosinophilic, sarcoid, checkpoint-inhibitor or proven autoimmune disease — in a specialist centre."
+  ],
+  "safety": "Fulminant disease (shock, ventricular arrhythmia, high-grade block) needs critical care/mechanical support referral early. Check renal function/potassium with HF drugs and colchicine interactions (clarithromycin, ciclosporin, verapamil/diltiazem); colchicine dose-reduce in renal impairment.",
+  "source": "ESC myocarditis/pericardial guidance and contemporary myocarditis reviews; BNF bisoprolol/colchicine monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Myasthenia gravis",
+  "title": "Myasthenia gravis — pyridostigmine, prednisolone, specialist immunosuppression (adult)",
+  "lines": [
+   "Symptomatic first line: pyridostigmine PO titrated to lowest effective dose — e.g. 30 mg four times daily for 2–4 days, then 60 mg four times daily, increasing to 90 mg four times daily over a week if needed (usual per-dose range 30–120 mg at intervals through the day; >360 mg/day only with specialist advice).",
+   "If symptoms persist: prednisolone under neurology, typically alternate-day escalation in outpatients (start 10 mg on alternate days, increase by 10 mg every three doses until improvement; maximum about 100 mg on alternate days or 1.5 mg/kg for generalised disease), then slow taper to minimum effective dose once remission achieved, with bone/GI protection and glucose/BP monitoring.",
+   "Steroid-sparing alternative/add-on: azathioprine (or mycophenolate/other agents) initiated and monitored by neurology, especially if relapse on prednisolone taper at ≥7.5–10 mg/day. Consider thymectomy assessment in AChR-positive patients, particularly under 45 or with thymoma.",
+   "Myasthenic crisis (bulbar/respiratory failure): emergency airway/ventilation support, stop/avoid triggers, IV immunoglobulin or plasma exchange and high-dose corticosteroid only in critical-care/neurology setting."
+  ],
+  "safety": "Starting/increasing corticosteroid can transiently worsen weakness in the first 2–3 weeks — warn and monitor. Pyridostigmine excess causes cholinergic effects (diarrhoea, cramps, salivation, bradycardia). Flag drugs that worsen MG (e.g. magnesium, aminoglycosides, fluoroquinolones, beta-blockers) and check before prescribing.",
+  "source": "Association of British Neurologists myasthenia gravis management guidelines, Pract Neurol 2015; BNF neuromuscular disorders summary (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Mobitz II / high-grade AV block",
+  "title": "Mobitz II / high-grade AV block — pacing is definitive, drugs are a bridge (adult)",
+  "lines": [
+   "Monitor, IV access, 12-lead ECG, stop AV-nodal blockers and correct reversible causes (hyperkalaemia, ischaemia, drug toxicity, hypothyroidism). Urgent cardiology referral: Mobitz II/high-grade block usually needs permanent pacing if not reversible, even with few symptoms.",
+   "If adverse features (shock, syncope, ischaemia, heart failure): atropine 500 micrograms IV, repeated every 3–5 minutes to maximum 3 mg — but expect poor response in infranodal block and do not let repeated doses delay pacing.",
+   "Bridge if atropine fails: transcutaneous pacing (with analgesia/sedation) and/or isoprenaline infusion starting 5 micrograms/minute IV, or adrenaline 2–10 micrograms/minute IV, titrated to rate/BP while arranging transvenous pacing.",
+   "Alternatives for specific causes: glucagon for beta-blocker/calcium-channel-blocker toxicity, calcium/insulin–dextrose for hyperkalaemia — per toxicology/ALS guidance. Definitive: temporary then permanent pacemaker as cardiology advises."
+  ],
+  "safety": "Atropine doses <500 micrograms may worsen bradycardia. Isoprenaline/adrenaline can provoke ventricular arrhythmias and ischaemia — continuous ECG/BP monitoring. Even if the patient stabilises, Mobitz II is an asystole risk: monitored bed and pacing pads on.",
+  "source": "Resuscitation Council UK / ERC adult bradycardia algorithm; ESC 2021 cardiac pacing guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Mitral stenosis (rheumatic)",
+  "title": "Rheumatic mitral stenosis — rate control, diuretic, warfarin if AF, penicillin prophylaxis (adult)",
+  "lines": [
+   "Congestion: furosemide 20–40 mg PO once daily initially, titrated to symptoms/weight (higher/IV doses if pulmonary oedema); salt/fluid advice. Avoid over-diuresis and abrupt vasodilatation, which can drop cardiac output.",
+   "Rate control to lengthen diastole, especially in AF or exertional symptoms: beta-blocker such as bisoprolol PO once daily titrated to heart rate/BP (heart-failure titration starts 1.25 mg daily; rate-control dose individualised), or rate-limiting calcium-channel blocker/digoxin if beta-blocker unsuitable — cardiology-guided.",
+   "Anticoagulation: warfarin to INR 2–3 if AF, previous embolism or left-atrial thrombus. Do NOT substitute a DOAC in moderate–severe rheumatic mitral stenosis. No routine anticoagulant in sinus rhythm without those features.",
+   "Secondary rheumatic-fever prophylaxis: benzathine benzylpenicillin 1.2 million units IM every 3–4 weeks; with residual valve disease continue at least 10 years after last attack or until age 40, whichever longer, often lifelong after valve surgery — per cardiology/local policy. Definitive treatment of severe symptomatic disease is balloon mitral commissurotomy or surgery, not medicines."
+  ],
+  "safety": "New AF with rapid rate can precipitate pulmonary oedema — urgent assessment; cardioversion only after thrombus/anticoagulation addressed. Check penicillin allergy before prophylaxis, monitor INR interactions, and plan pregnancy care early with cardiology/obstetrics.",
+  "source": "ESC/EACTS valvular heart disease guidelines; WHO rheumatic fever/rheumatic heart disease guideline 2024; BNF bisoprolol monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Methaemoglobinaemia",
+  "title": "Methaemoglobinaemia — stop oxidant, methylene blue if symptomatic/high level (adult)",
+  "lines": [
+   "Stop the oxidant cause (e.g. dapsone, nitrites, local anaesthetics, nitrates), give high-flow oxygen, confirm with co-oximetry blood gas (pulse oximetry is unreliable) and seek toxicology advice.",
+   "Treat if symptomatic (dyspnoea, chest pain, confusion) or methaemoglobin roughly >20–30%: methylene blue 1–2 mg/kg IV slowly over about 5 minutes (0.1–0.2 mL/kg of 1% solution), followed by saline flush.",
+   "If inadequate response after 30–60 minutes, a further 1 mg/kg IV may be given on toxicology advice; long-acting oxidants (e.g. dapsone) may need repeat dosing every 6–8 hours for days. No response after two doses: reconsider G6PD deficiency or reductase deficiency rather than escalating blindly.",
+   "Alternatives if methylene blue contraindicated/ineffective: supportive oxygen, transfusion/exchange or hyperbaric oxygen only via toxicology/critical-care specialists; ascorbic acid is too slow for acute symptomatic disease."
+  ],
+  "safety": "Methylene blue can cause haemolysis and may be ineffective in G6PD deficiency; it is a potent MAO-A inhibitor — serotonin-toxicity risk with serotonergic drugs. Doses >7 mg/kg can paradoxically worsen methaemoglobinaemia. Expect blue-green urine and falsely low SpO2 readings.",
+  "source": "TOXBASE-style toxicology references via LITFL methylene blue/methaemoglobinaemia summaries; Goldfrank-based antidote dosing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Mesenteric venous thrombosis",
+  "title": "Mesenteric venous thrombosis — early therapeutic anticoagulation (adult)",
+  "lines": [
+   "Start therapeutic anticoagulation promptly once diagnosed unless active major bleeding, with surgical/gastroenterology/haematology input; peritonitis or bowel infarction needs emergency laparotomy. Resuscitate, keep nil by mouth if ileus/ischaemia suspected, broad-spectrum antibiotics only if sepsis/perforation.",
+   "Initial: unfractionated heparin IV infusion per local protocol if surgery likely, renal failure or rapid reversibility needed; otherwise LMWH such as enoxaparin 1 mg/kg SC every 12 hours (1.5 mg/kg once daily is a lower-intensity VTE regimen — high-risk thrombosis generally uses twice-daily dosing), adjusted for weight/renal function.",
+   "Transition when stable and absorbing: warfarin to INR 2–3, or a DOAC on specialist advice (absorption may be unreliable with bowel oedema; avoid DOAC if antiphospholipid syndrome or other contraindication).",
+   "Duration: at least 6 months for acute symptomatic disease with a reversible cause (some guidance 3–6 months minimum); indefinite if thrombophilia, persistent risk factor, progression or recurrent thrombosis. Investigate cause: local inflammation/cancer, cirrhosis/portal hypertension, myeloproliferative neoplasm/JAK2, thrombophilia."
+  ],
+  "safety": "GI bleeding is not an automatic contraindication — balance with bowel-infarction risk and seek specialist advice rather than withholding by default. Monitor platelets for heparin-induced thrombocytopenia, renal function for LMWH/DOAC, and reassess urgently for worsening pain, lactate rise or peritonism.",
+  "source": "ACG guideline on disorders of hepatic/mesenteric circulation; CHEST splanchnic vein thrombosis guidance; BNF enoxaparin monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Measles",
+  "title": "Measles — supportive care, vitamin A in children, no routine antibiotic/antiviral (adult)",
+  "lines": [
+   "No approved specific antiviral for uncomplicated measles: supportive care, fluids, isolation/infection control and notification per local public-health rules. Paracetamol 0.5–1 g PO every 4–6 hours as required, maximum 4 g/24 hours in adults (reduced if <50 kg or liver risk); ibuprofen only if no contraindication.",
+   "Antibiotics only for secondary bacterial infection (pneumonia, otitis media) chosen per local guidance — not prophylactically.",
+   "Alternatives/specialist only: ribavirin is unapproved and unproven for measles, considered only in severe disease/immunocompromise by specialists; immunoglobulin is for post-exposure prophylaxis in high-risk contacts, not treatment of established uncomplicated disease.",
+   "Vitamin A (WHO): adults 200,000 units PO once daily for 2 consecutive days; seek specialist advice in pregnancy because of teratogenicity risk."
+  ],
+  "safety": "Assess for pneumonia, encephalitis, dehydration, keratoconjunctivitis and immunocompromise/pregnancy — lower threshold for admission. Vitamin A does not prevent measles or replace vaccination; excess unsupervised dosing causes toxicity. Arrange contact tracing and MMR catch-up after recovery per public health.",
+  "source": "WHO measles guidance; CDC measles clinical overview and Yellow Book vitamin A dosing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lymphogranuloma venereum",
+  "title": "Lymphogranuloma venereum — doxycycline 21 days (adult)",
+  "lines": [
+   "First line: doxycycline 100 mg PO twice daily for 21 days. Start on clinical suspicion in at-risk proctitis/inguinal syndrome while awaiting LGV typing; test for HIV, syphilis, gonorrhoea and chlamydia at all exposed sites.",
+   "Alternatives (e.g. tetracycline intolerance): azithromycin 1 g PO once weekly for 3 weeks, or erythromycin base 500 mg PO four times daily for 21 days — with test-of-cure NAAT about 4 weeks after completion if an alternative regimen is used.",
+   "Pregnancy: avoid doxycycline — use erythromycin/azithromycin regimen with sexual-health specialist advice. Fluctuant buboes may need needle aspiration through healthy skin; strictures/fistulae need surgical referral, but antibiotics come first.",
+   "Partners from the last 60 days: test and presumptively treat (doxycycline 100 mg PO twice daily for 7 days, extending to 21 days if LGV/chlamydia confirmed); abstain until treatment complete and symptoms resolved; retest at 3 months."
+  ],
+  "safety": "Doxycycline: photosensitivity, oesophagitis (take upright with water/food), avoid in pregnancy and with interacting cations/antacids. Persistent rectal symptoms after 21 days need re-assessment for IBD, other STIs, HIV and structural complications rather than repeated blind courses.",
+  "source": "CDC Sexually Transmitted Infections Treatment Guidelines 2021: Lymphogranuloma Venereum; BASHH LGV guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Ludwig angina",
+  "title": "Ludwig angina — airway first, IV co-amoxiclav, surgical drainage (adult)",
+  "lines": [
+   "Airway emergency: sit up, high-flow oxygen if hypoxic, immediate anaesthetics/ENT/maxillofacial referral, prepare for difficult intubation or surgical airway; do not send an unstable airway to CT unescorted. IV fluids, nil by mouth, urgent imaging only if safe.",
+   "Empiric antibiotics (normal renal function, NHS ENT guidance): co-amoxiclav 1.2 g IV every 8 hours; review IV route at 48 hours and step down to co-amoxiclav 625 mg PO every 8 hours when improving, total usually 7–10 days guided by source control/response.",
+   "Penicillin allergy: regimen with microbiology — e.g. ceftriaxone plus metronidazole 500 mg IV every 8 hours for non-anaphylactic allergy, or clindamycin 600–900 mg IV every 8 hours (± levofloxacin 500 mg PO/IV once daily in anaphylaxis regimens) per local policy. Add MRSA cover only if risk factors.",
+   "Source control: urgent surgical drainage of submandibular/sublingual spaces and dental extraction/treatment of the causative tooth; corticosteroid (e.g. dexamethasone) only as an adjunct on ENT/anaesthetics advice, never instead of airway/drainage."
+  ],
+  "safety": "Drooling, stridor, tongue elevation, trismus or neck swelling can progress to complete obstruction within hours — continuous observation in a monitored/ICU setting. Adjust doses for renal function; metronidazole interacts with alcohol/warfarin, fluoroquinolones carry tendon/QT/aortic warnings.",
+  "source": "NHS ENT empirical antimicrobial guideline: Ludwig's angina; deep neck space infection reviews (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lithium toxicity",
+  "title": "Lithium toxicity — stop lithium, saline, dialysis thresholds (adult)",
+  "lines": [
+   "Stop lithium and precipitants (NSAIDs, ACE inhibitors/ARBs, thiazides, dehydration), ABCDE, cardiac monitoring, timed lithium level with renal function, sodium, calcium, glucose and ECG; repeat levels until clearly falling. Discuss early with toxicology (TOXBASE/NPIS) and nephrology.",
+   "Volume repletion with IV isotonic saline (e.g. 1–2 L initially if volume-depleted and no heart-failure contraindication, then guided by urine output, sodium and fluid balance) to restore GFR and lithium clearance; avoid forced diuresis and diuretics.",
+   "Activated charcoal does not bind lithium. Whole-bowel irrigation only for large acute/sustained-release ingestion with protected airway, on toxicology advice. Treat seizures/agitation with benzodiazepines and correct electrolytes.",
+   "Haemodialysis (EXTRIP): recommended if impaired kidney function with lithium >4.0 mmol/L, or decreased consciousness, seizures or life-threatening dysrhythmia at any level; consider if lithium >5.0 mmol/L, significant confusion, or expected time to fall below 1.0 mmol/L exceeds 36 hours. Continue until clinical improvement and lithium <1.0 mmol/L, then recheck for rebound."
+  ],
+  "safety": "Chronic toxicity can be severe at levels only modestly above the therapeutic range, and levels lag tissue toxicity — treat the patient, not just the number. Watch sodium closely (nephrogenic DI/hypernatraemia), avoid restarting lithium without psychiatry/nephrology plan and education on sick-day rules.",
+  "source": "EXTRIP lithium poisoning recommendations; TOXBASE lithium guidance via NHS toxicology summaries; BNF lithium monitoring (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

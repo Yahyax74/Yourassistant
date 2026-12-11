@@ -31,10 +31,10 @@ const QIN = (() => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(
 
 /* ---- 0. version, size, split ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
-ok(appv === '3.13.3', 'APPV 3.13.3', appv);
-ok(sw.includes('yourlog-3.13.3'), 'service worker cache 3.13.3');
+ok(appv === '3.13.4', 'APPV 3.13.4', appv);
+ok(sw.includes('yourlog-3.13.4'), 'service worker cache 3.13.4');
 ok(html.indexOf('<script src="cpx.js?v=') > -1 && html.indexOf('<script src="cpx.js?v=') < html.indexOf('<script src="cpx2.js?v='), 'cpx.js loads before cpx2.js');
-ok(sw.includes('"cpx.js?v=3.13.3"'), 'service worker caches cpx.js');
+ok(sw.includes('"cpx.js?v=3.13.4"'), 'service worker caches cpx.js');
 ok(Object.keys(CPX).length === 174, '174 complaints in CPX+CPX2', Object.keys(CPX).length);
 ok(Object.values(CPX).reduce((a, c) => a + (c.PL || []).length, 0) === 5287, '5287 plan rows');
 const transfer = Buffer.byteLength(JSON.stringify(html));
@@ -131,7 +131,7 @@ ok(ALTMAP.some(e => e.cc === 'Cough' && e.label === 'Amoxicillin + macrolide or 
 
 /* ---- 5. 3.11.9 cards + 3.11.8 sepsis summary still hold ---- */
 ok(html.includes('function cpDxCardPick(') && html.includes('data-cpdxcard="'), '3.11.9: tappable DDx card pick present');
-ok(html.includes('{v:"3.13.3",') && html.indexOf('{v:"3.13.3",') < html.indexOf('{v:"3.11.9",'), "3.13.3: what's-new entry first");
+ok(html.includes('{v:"3.13.4",') && html.indexOf('{v:"3.13.4",') < html.indexOf('{v:"3.11.9",'), "3.13.4: what's-new entry first");
 ok(ALTMAP.some(e => e.label === 'IV antibiotics for sepsis' && e.step === 'Antibiotics within 60 minutes'), '3.11.8: sepsis parent entry still carries its step');
 
 console.log('merge-3.12: ' + (checks - fails) + '/' + checks + ' checks passed');

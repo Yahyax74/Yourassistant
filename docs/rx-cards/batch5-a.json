@@ -1,0 +1,189 @@
+[
+  {
+    "name": "Wilson disease (hepatic presentation)",
+    "title": "Wilson disease — hepatic: lifelong copper control (specialist-led)",
+    "lines": [
+      "Chelation for symptomatic hepatic disease, specialist choice: trientine 750–1500 mg/day PO in 2–3 divided doses, 1 h before or 2 h after meals; lifelong, dose reduced ~25% once stable.",
+      "Alternative: D-penicillamine 750–1500 mg/day PO in 2–4 divided doses on an empty stomach (max ~20 mg/kg/day), plus pyridoxine 25–50 mg PO daily; lifelong.",
+      "Maintenance / presymptomatic option: elemental zinc 50 mg PO three times daily (150 mg/day), away from meals; separate from any chelator by 5–6 h if combined.",
+      "Decompensated cirrhosis or acute liver failure: urgent transplant-centre referral — chelation alone may be insufficient."
+    ],
+    "safety": "Never stop therapy abruptly (risk of fulminant hepatic failure). Monitor FBC, renal function/urinalysis, LFTs and 24-h urinary copper. Penicillamine: marrow suppression, nephrotic syndrome, lupus-like reactions, rash/fever — switch to trientine if intolerant. Avoid copper-rich foods; screen siblings.",
+    "source": "AASLD Practice Guidance on Wilson disease (2022 update); EASL Clinical Practice Guidelines: Wilson's disease",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Wernicke encephalopathy (thiamine deficiency)",
+    "title": "Wernicke encephalopathy — immediate high-dose IV thiamine",
+    "lines": [
+      "Thiamine 500 mg IV three times daily for 3 days (e.g. Pabrinex 2 pairs IV three times daily where used), then 250 mg IV/IM once daily for 3–5 days or until no further improvement.",
+      "Then thiamine 100 mg PO three times daily long-term while risk persists, plus oral B-complex/multivitamin.",
+      "Give thiamine before or with any IV glucose; correct magnesium (and potassium/phosphate) — hypomagnesaemia blunts thiamine response.",
+      "Treat on suspicion; do not wait for thiamine levels or MRI."
+    ],
+    "safety": "Oral thiamine is inadequate for acute treatment. IV thiamine/Pabrinex: rare anaphylactoid reaction — give by slow infusion with resuscitation facilities available, but do not withhold. Watch for refeeding syndrome when nutrition restarts.",
+    "source": "NICE NG11 (alcohol-use disorders: physical complications); Royal College of Physicians / BNF thiamine recommendations; EFNS guideline on Wernicke encephalopathy",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Vitreous haemorrhage",
+    "exclude": "No standard systemic drug treatment; management is urgent ophthalmology assessment, cause-directed laser/intravitreal anti-VEGF in selected neovascular disease, or pars plana vitrectomy for non-clearing haemorrhage. A generic Rx card would mislead."
+  },
+  {
+    "name": "Vertebrobasilar TIA",
+    "title": "Vertebrobasilar TIA — urgent antiplatelet secondary prevention",
+    "lines": [
+      "Aspirin 300 mg PO loading dose immediately (unless contraindicated / already anticoagulated), pending same-day specialist TIA assessment.",
+      "If seen within 24 h, low bleeding risk and non-cardioembolic: dual therapy 21 days — clopidogrel 300 mg PO loading then 75 mg PO daily, plus aspirin 75 mg PO daily after loading; then clopidogrel 75 mg PO daily long-term.",
+      "If dual therapy unsuitable: clopidogrel 300 mg PO loading then 75 mg PO daily long-term (alternative: aspirin 75 mg daily + dipyridamole MR 200 mg PO twice daily if clopidogrel not tolerated).",
+      "Add gastroprotection (PPI, avoiding omeprazole with clopidogrel) if GI bleeding risk; start high-intensity statin and treat BP/diabetes per stroke-prevention pathway.",
+      "If AF or other cardioembolic source found: anticoagulate instead of antiplatelet per specialist advice."
+    ],
+    "safety": "Exclude intracranial haemorrhage/mimics before loading if any doubt; check bleeding risk, allergy, concurrent anticoagulant/NSAID. Posterior-circulation symptoms can herald basilar occlusion — escalate urgently if recurrent/progressive, and image vertebrobasilar arteries.",
+    "source": "NICE NG128 Stroke and TIA in over 16s; ESO guideline on TIA/minor stroke dual antiplatelet therapy",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ventricular tachycardia",
+    "title": "Ventricular tachycardia with a pulse — peri-arrest drug therapy",
+    "lines": [
+      "Unstable (hypotension, syncope, ischaemia, heart failure): synchronised DC cardioversion first (sedate if conscious); drugs do not replace shock.",
+      "If shocks fail: amiodarone 300 mg IV over 10–20 min, then repeat synchronised shock; may follow with amiodarone 900 mg IV over 24 h.",
+      "Alternative: procainamide 10–15 mg/kg IV over 20 min (max 1 g), especially in stable regular monomorphic VT when sedation risk is high.",
+      "Stable VT: expert help; procainamide 10–15 mg/kg IV over 20 min, or if unavailable/contraindicated amiodarone 300 mg IV over 10–60 min then 900 mg IV over 24 h; shock if drugs fail or deterioration.",
+      "Polymorphic VT with QT prolongation (torsades): magnesium sulfate 8 mmol (2 g) IV over 10 min, stop QT-prolonging drugs, correct K+/Mg2+; avoid amiodarone.",
+      "Pulseless VT: ALS — defibrillation, adrenaline 1 mg IV, amiodarone 300 mg IV after 3rd shock (further 150 mg after 5th)."
+    ],
+    "safety": "Continuous ECG/BP monitoring in resus/critical care. Amiodarone: hypotension, bradycardia, QT prolongation, interactions (warfarin, digoxin). Procainamide: hypotension, QRS widening — avoid in torsades/severe HF. Correct K+ (>4 mmol/L) and Mg2+, treat ischaemia/cause.",
+    "source": "Resuscitation Council UK Adult tachyarrhythmia algorithm / ALS guidelines; BNF amiodarone and procainamide monographs",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Takayasu arteritis",
+    "title": "Takayasu arteritis — glucocorticoid plus steroid-sparing agent (specialist-led)",
+    "lines": [
+      "Active disease: prednisolone 40–60 mg PO once daily (~1 mg/kg/day, max 60 mg) until remission, then taper slowly (aim 15–20 mg/day by 2–3 months, ≤10 mg/day by ~1 year, slower if relapse).",
+      "Add early steroid-sparing immunosuppressant: methotrexate 15–25 mg PO/SC once weekly (with folic acid), or azathioprine ~2 mg/kg PO daily; alternatives mycophenolate or leflunomide 20 mg PO daily.",
+      "Organ-/life-threatening ischaemia: methylprednisolone 500–1000 mg IV daily for 3 days, then oral prednisolone — specialist decision.",
+      "Refractory/relapsing: biologic (e.g. infliximab 5 mg/kg IV at weeks 0, 2, 6 then every 4–8 weeks, or tocilizumab) in expert centre.",
+      "Consider low-dose aspirin 75 mg PO daily for critical stenotic/ischaemic disease per specialist; treat hypertension cautiously (measure in unaffected limb)."
+    ],
+    "safety": "Screen for TB/hepatitis before immunosuppression; monitor FBC/LFTs (methotrexate/azathioprine), BP, glucose, bone health; give PPI/bisphosphonate and vaccinations as indicated, PJP prophylaxis if prednisolone >20 mg/day prolonged. Methotrexate teratogenic — contraception required. Delay elective revascularisation until inflammation controlled.",
+    "source": "EULAR recommendations for large-vessel vasculitis; 2021 ACR/Vasculitis Foundation guideline for giant cell arteritis and Takayasu arteritis; BMJ Best Practice Takayasu arteritis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Systemic mastocytosis",
+    "title": "Systemic mastocytosis — anti-mediator therapy; cytoreduction only if advanced",
+    "lines": [
+      "Indolent/smouldering: H1-antihistamine daily (e.g. cetirizine 10 mg PO daily, may escalate up to 4× standard dose under specialist care) for flushing/pruritus.",
+      "Add H2-antihistamine for GI symptoms (e.g. famotidine 10–20 mg PO twice daily) and/or PPI (e.g. omeprazole 20 mg PO daily).",
+      "Adjuncts for refractory mediator symptoms: sodium cromoglicate 800–1200 mg PO/day in 4 divided doses, or montelukast 10 mg PO daily.",
+      "Carry adrenaline auto-injector (300 micrograms IM) ×2 with anaphylaxis plan; omalizumab 150–300 mg SC every 2–4 weeks (specialist, off-label) for recurrent anaphylaxis despite anti-mediator therapy.",
+      "Advanced disease only, haematology-led: midostaurin 100 mg PO twice daily with food, or avapritinib per KIT status/platelets and local approval."
+    ],
+    "safety": "Avoid known triggers (alcohol, NSAIDs/opioids, contrast, hymenoptera stings — venom immunotherapy if allergic). High-dose antihistamines: sedation/QT effects. Midostaurin/avapritinib: cytopenias, GI upset, bleeding risk (avapritinib — avoid if platelets <50×10⁹/L), major interactions via CYP3A. Monitor tryptase, FBC, bone health.",
+    "source": "NCCN Guidelines: Systemic Mastocytosis; review of treatment of indolent and advanced systemic mastocytosis (Mediterr J Hematol Infect Dis 2022)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Superior vena cava obstruction",
+    "title": "Superior vena cava obstruction — symptom relief plus cause-directed therapy",
+    "lines": [
+      "Sit upright, oxygen if hypoxic; urgent oncology/interventional radiology referral — endovascular stent gives fastest relief in severe symptoms.",
+      "Dexamethasone 8 mg PO/IV twice daily (morning and lunchtime) with gastroprotection (e.g. omeprazole 20 mg PO daily) if no contraindication; reduce gradually as symptoms improve, stop if no benefit within ~7 days.",
+      "If thrombus (especially catheter-related): therapeutic anticoagulation, e.g. weight-based LMWH SC or heparin infusion per local VTE protocol, for at least 3 months and while catheter remains; consider catheter removal if infected/unneeded.",
+      "Definitive treatment is cause-directed: chemotherapy for chemosensitive tumours (small-cell lung cancer, lymphoma, germ-cell), radiotherapy, or stent."
+    ],
+    "safety": "Steroids can obscure lymphoma histology — obtain tissue first in a stable patient without airway compromise/cerebral oedema. Evidence for steroids/diuretics is weak; do not let them delay stenting or diagnosis. Use lower-limb IV access; monitor glucose/BP on dexamethasone and bleeding risk on anticoagulation.",
+    "source": "Scottish Palliative Care Guidelines: Superior vena cava obstruction; NHS Greater Glasgow & Clyde SVCO initial-management guideline",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sudden sensorineural hearing loss",
+    "title": "Sudden sensorineural hearing loss — early corticosteroid, urgent ENT/audiology",
+    "lines": [
+      "Start ideally within 14 days of onset: prednisolone 1 mg/kg PO once daily (usual max 60 mg/day) for 7–14 days, then taper over a similar period.",
+      "Alternatives: methylprednisolone 48 mg PO daily or dexamethasone 10 mg PO daily on the same schedule.",
+      "If systemic steroid contraindicated, or incomplete recovery at 2–6 weeks (salvage): intratympanic dexamethasone (10 or 24 mg/mL, 0.4–0.8 mL into middle ear, up to 4 injections over 2 weeks) by ENT.",
+      "Do not routinely give antivirals, thrombolytics or vasodilators."
+    ],
+    "safety": "Confirm sensorineural (not conductive) loss with audiometry and arrange MRI internal auditory meati to exclude retrocochlear lesion; bilateral/recurrent loss or focal neurology needs urgent work-up. Steroids: hyperglycaemia, hypertension, mood/sleep disturbance, GI bleeding — gastroprotection if at risk, caution in diabetes/glaucoma/psychosis.",
+    "source": "AAO-HNS Clinical Practice Guideline: Sudden Hearing Loss (2019 update)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Subdural haematoma",
+    "exclude": "No disease-modifying drug therapy; management is neurosurgical assessment, imaging/observation, and reversal of anticoagulation/coagulopathy specific to the agent taken. A generic Rx card would be unsafe and misleading."
+  },
+  {
+    "name": "Spontaneous bacterial peritonitis",
+    "title": "Spontaneous bacterial peritonitis — immediate cefotaxime plus albumin",
+    "lines": [
+      "Start immediately after diagnostic paracentesis if ascitic neutrophils ≥250 cells/mm³; do not wait for culture: cefotaxime 2 g IV every 8 h for 5 days.",
+      "Albumin 1.5 g/kg IV within 6 h of diagnosis, then 1 g/kg IV on day 3 (especially if creatinine >1 mg/dL, urea raised, or bilirubin >4 mg/dL).",
+      "Alternatives per local resistance/allergy: ceftriaxone 2 g IV daily, or co-amoxiclav/ciprofloxacin in selected uncomplicated cases; broaden cover (e.g. add glycopeptide) for nosocomial/high-resistance settings with microbiology advice.",
+      "After an episode: secondary prophylaxis norfloxacin 400 mg PO daily (or ciprofloxacin 500 mg PO daily) until transplant/resolution of ascites; assess for transplant referral."
+    ],
+    "safety": "Adjust cefotaxime in renal impairment; check beta-lactam allergy. Albumin: watch for pulmonary oedema/fluid overload. Hold nephrotoxics and review diuretics/beta-blockers; repeat paracentesis at 48 h if not improving to exclude secondary peritonitis/resistance.",
+    "source": "EASL Clinical Practice Guidelines for decompensated cirrhosis; AASLD guidance on ascites and spontaneous bacterial peritonitis",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Spinal cord lesion",
+    "exclude": "Umbrella term spanning compression, infarction, demyelination, infection and tumour, each with entirely different drug therapy (e.g. steroids, antimicrobials, anticoagulation avoidance). No single safe Rx card; requires urgent MRI and cause-specific specialist treatment."
+  },
+  {
+    "name": "Sigmoid volvulus",
+    "exclude": "No drug treatment; uncomplicated cases need urgent endoscopic detorsion/decompression followed by sigmoid resection, and peritonitis/ischaemia/perforation needs emergency surgery. Supportive fluids/antibiotics are not disease-specific prescribing."
+  },
+  {
+    "name": "Sheehan syndrome",
+    "title": "Sheehan syndrome — lifelong hormone replacement, cortisol first",
+    "lines": [
+      "Glucocorticoid first: hydrocortisone 15–25 mg PO/day in divided doses (e.g. 10–15 mg on waking, 5 mg early afternoon), lifelong; double/triple dose in illness and give stress cover for surgery.",
+      "If adrenal crisis/shock: hydrocortisone 100 mg IV bolus, then 50 mg IV every 6 h (or infusion), with IV saline/dextrose, then taper to oral replacement.",
+      "Only after cortisol replaced: levothyroxine ~1.6 micrograms/kg PO once daily, titrated to free T4 in upper half of reference range (TSH unreliable in central hypothyroidism).",
+      "Premenopausal: oestrogen–progestogen replacement until ~age 50–52 for bone/cardiovascular protection; growth hormone only in selected patients under endocrinology.",
+      "Provide steroid emergency card, sick-day rules and hydrocortisone 100 mg IM emergency injection kit."
+    ],
+    "safety": "Never start levothyroxine before glucocorticoid — precipitates adrenal crisis. No routine fludrocortisone in secondary adrenal insufficiency (aldosterone preserved). Avoid over-replacement (weight, BP, glucose, bone loss); monitor free T4, electrolytes, bone density.",
+    "source": "Endocrine Society Clinical Practice Guideline: Hormonal Replacement in Hypopituitarism in Adults; Karaca et al., Sheehan syndrome, Nat Rev Dis Primers 2016",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Serotonin syndrome",
+    "title": "Serotonin syndrome — stop serotonergic drugs, benzodiazepine sedation",
+    "lines": [
+      "Stop all serotonergic agents immediately; supportive care, IV fluids, active cooling for hyperthermia (antipyretics ineffective).",
+      "Benzodiazepine first-line, titrated: e.g. lorazepam 2–4 mg IV or diazepam 5–10 mg IV, repeated every 5–10 min as needed to control agitation, clonus and hyperthermia (large doses may be required in severe cases).",
+      "Adjunct if inadequate response and enteral route available: cyproheptadine 12 mg PO/NG loading, then 2 mg PO/NG every 2 h until response (max ~32 mg/day), then 8 mg every 6 h while needed.",
+      "Severe hyperthermia/rigidity: early intubation, deep sedation and non-depolarising paralysis (e.g. rocuronium/vecuronium) in critical care; avoid succinylcholine."
+    ],
+    "safety": "Avoid further serotonergic drugs (tramadol, fentanyl, linezolid, triptans, dextromethorphan, St John's wort) and physical restraint without sedation (worsens hyperthermia/lactic acidosis). Cyproheptadine is oral-only, sedating/anticholinergic, evidence limited — never delay sedation/cooling/paralysis for it. Monitor CK, renal function, temperature, DIC.",
+    "source": "Boyer & Shannon, The serotonin syndrome, N Engl J Med 2005; toxicology reviews of serotonin syndrome management",
+    "audience": [
+      "adult"
+    ]
+  }
+]

@@ -1,0 +1,241 @@
+[
+ {
+  "name": "Septic shoulder joint",
+  "title": "Septic shoulder joint — empiric antibiotics and source control (adult)",
+  "lines": [
+   "Urgent orthopaedic + infection referral: aspirate for Gram stain/culture and arrange washout; do not delay antibiotics in sepsis.",
+   "First choice (native joint, no MRSA risk): flucloxacillin 2 g IV every 6 hours.",
+   "Penicillin allergy or suspected MRSA: vancomycin IV dosed by local calculator/levels (aim trough 15–20 mg/L where that target is used); clindamycin 600 mg IV four times daily is an alternative in penicillin allergy per local policy.",
+   "Add Gram-negative cover (e.g. gentamicin by local calculator) only if Gram-negative risk, immunocompromise or specialist advice; tailor to cultures.",
+   "Duration: usually 4–6 weeks total; consider IV-to-oral switch after about 2 weeks if improving and organism susceptible (e.g. flucloxacillin 1 g PO every 6 hours), specialist-guided."
+  ],
+  "safety": "Antibiotics alone are insufficient without drainage/washout. Check allergy, renal function and vancomycin/gentamicin levels; flucloxacillin can cause hepatitis and interstitial nephritis.",
+  "source": "BNF septic arthritis summary; NHS antimicrobial guidelines for septic arthritis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "SVT / WPW",
+  "title": "SVT / WPW — acute conversion and pre-excited AF warning (adult)",
+  "lines": [
+   "Haemodynamically unstable: synchronised DC cardioversion with sedation if feasible; do not delay for drugs.",
+   "Stable regular narrow-complex SVT / orthodromic AVRT: modified Valsalva first, then adenosine 6 mg rapid IV push with saline flush; if no conversion after 1–2 minutes give 12 mg rapid IV, and a further 12 mg may be given.",
+   "Alternative if adenosine fails or is unsuitable and rhythm is regular narrow-complex: verapamil 5–10 mg IV over at least 2 minutes, only if no hypotension, decompensated heart failure, possible VT or pre-excited AF.",
+   "Pre-excited AF (fast, irregular, wide/bizarre QRS): do NOT give adenosine, verapamil/diltiazem, beta-blocker, digoxin or amiodarone; urgent cardiology/critical care — cardioversion, or procainamide/ibutilide where specialist-directed.",
+   "Long term: catheter ablation is definitive for symptomatic recurrent AVRT/WPW; chronic suppressive drugs only on cardiology advice."
+  ],
+  "safety": "Adenosine causes transient flushing, chest tightness and dyspnoea and can trigger AF — have monitoring and a defibrillator ready, especially with WPW. Avoid verapamil in hypotension or reduced ejection fraction.",
+  "source": "2019 ESC supraventricular tachycardia guideline; BNF adenosine/verapamil monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Rhabdomyolysis",
+  "title": "Rhabdomyolysis — fluids and electrolyte protection (adult)",
+  "lines": [
+   "Stop/treat the cause (drugs, seizures, compression, ischaemia) and start early isotonic crystalloid IV, e.g. 0.9% saline or balanced crystalloid at about 400 mL/hour initially in a typical adult, titrated to volume status.",
+   "Target urine output about 1–3 mL/kg/hour (up to about 200–300 mL/hour); continue vigorous hydration until CK is consistently falling, urine clears and oral hydration is adequate — specialist/nephrology-guided in AKI or cardiac disease.",
+   "Treat hyperkalaemia and other electrolyte disturbance urgently by standard protocols with ECG monitoring; involve critical care/nephrology early for oliguria, acidosis or refractory hyperkalaemia (kidney replacement therapy may be needed).",
+   "Do not use routine urinary alkalinisation with sodium bicarbonate, mannitol or loop diuretics to prevent AKI; reserve for selected specialist indications."
+  ],
+  "safety": "Watch for fluid overload, especially with cardiac/renal disease or oliguria. Do not give calcium for asymptomatic early hypocalcaemia unless needed for hyperkalaemic ECG changes or symptoms.",
+  "source": "AAST Critical Care Committee consensus on rhabdomyolysis; specialist reviews (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Renal vein thrombosis",
+  "title": "Renal vein thrombosis — anticoagulation (adult)",
+  "lines": [
+   "Start therapeutic anticoagulation promptly unless bleeding risk prohibits: enoxaparin 1 mg/kg SC twice daily (renally adjusted) as initial therapy in most adults; use IV unfractionated heparin instead if severe renal impairment or rapid reversal may be needed.",
+   "Usual long-term agent, especially with nephrotic syndrome: warfarin PO titrated to INR 2.0–3.0, overlapped with heparin for at least 5 days and until INR is therapeutic.",
+   "Alternative long-term LMWH if warfarin unsuitable, in pregnancy, or on nephrology/haematology advice; DOACs are not well studied in nephrotic RVT — specialist decision only.",
+   "Duration: at least 6–12 months and generally for as long as the patient remains nephrotic; provoked non-nephrotic RVT may need 3–6 months, while persistent risk factors may need indefinite therapy — joint nephrology/haematology review.",
+   "Catheter thrombolysis/thrombectomy only in selected bilateral RVT with AKI or IVC extension, specialist-directed."
+  ],
+  "safety": "Check bleeding risk, renal function, platelets and pregnancy status; heparin effect may be reduced by urinary antithrombin loss in nephrotic syndrome — monitor anti-Xa/INR as advised. Treat the underlying cause (e.g. membranous nephropathy, malignancy, APS).",
+  "source": "StatPearls renal vein thrombosis; nephrology reviews of nephrotic RVT anticoagulation (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pyoderma gangrenosum",
+  "title": "Pyoderma gangrenosum — systemic immunosuppression (adult)",
+  "lines": [
+   "Dermatology-led care; exclude infection/vasculitis/malignancy mimics and treat associated disease (e.g. IBD, arthritis, haematological disease). Avoid surgical debridement/pathergy where possible.",
+   "Option 1: prednisolone 0.75 mg/kg PO once daily (maximum 75 mg/day), continued until inflammation is controlled, then tapered slowly over months as the ulcer heals.",
+   "Option 2 (comparable efficacy in STOP GAP): ciclosporin 4 mg/kg PO daily in divided doses (maximum 400 mg/day), dermatology-supervised, tapered/stopped after healing or if toxicity.",
+   "Assess response over the first 6 weeks; healing often takes months (about half healed by 6 months in STOP GAP). Refractory disease: specialist escalation (e.g. biologic therapy) rather than prolonged high-dose steroid alone.",
+   "Limited/localised disease may be managed with potent topical therapy under dermatology instead of systemic treatment."
+  ],
+  "safety": "Screen for infection, diabetes, hypertension and osteoporosis risk with steroids; ciclosporin needs blood pressure, renal function, lipids and interaction monitoring. Serious infections were more common with prednisolone in STOP GAP.",
+  "source": "STOP GAP randomised trial, BMJ 2015 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pulmonary hypertension",
+  "title": "Pulmonary hypertension — PAH-specific therapy, specialist centre only (adult)",
+  "lines": [
+   "Do not start PAH-specific drugs outside a pulmonary hypertension centre: confirm group/classification and right-heart catheterisation first; groups 2–3 are treated by managing the underlying heart/lung disease, not routine PAH drugs.",
+   "Group 1 PAH, low/intermediate risk without major cardiopulmonary comorbidity — initial dual oral therapy is usual, e.g. ambrisentan 5 mg PO once daily increased to 10 mg once daily after 4 weeks if tolerated, plus tadalafil 20 mg PO once daily increased to 40 mg once daily.",
+   "Alternatives on specialist advice: macitentan 10 mg PO once daily as the endothelin-receptor antagonist, or sildenafil 20 mg PO three times daily as the PDE5 inhibitor.",
+   "High-risk PAH or inadequate response: specialist escalation including prostacyclin-pathway therapy and transplant assessment; diuretics for right-heart congestion and oxygen/anticoagulation only for specific indications.",
+   "Duration: long-term continuous therapy with regular risk reassessment; do not stop abruptly without specialist advice."
+  ],
+  "safety": "Endothelin-receptor antagonists are teratogenic — exclude pregnancy and ensure contraception; monitor haemoglobin, liver tests, oedema and interactions. Never combine PDE5 inhibitors with nitrates or riociguat (hypotension).",
+  "source": "2022 ESC/ERS pulmonary hypertension guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Psychotic depression",
+  "title": "Psychotic depression — antidepressant plus antipsychotic (adult)",
+  "lines": [
+   "Urgent specialist psychiatry care; assess suicide risk, nutrition/hydration and need for admission. First-line drug treatment is an antidepressant combined with an antipsychotic, not either alone.",
+   "Best-studied combination: sertraline 50 mg PO once daily, titrated gradually towards 150–200 mg PO once daily as tolerated, plus olanzapine 5 mg PO once daily (usually at night), titrated towards 15–20 mg PO once daily.",
+   "Alternative antipsychotic (e.g. quetiapine) or antidepressant choice is specialist-guided by comorbidity, interactions and tolerability.",
+   "Continue both drugs after remission and review duration with psychiatry — stopping the antipsychotic early increases relapse (STOP-PD II continued combination for 36 weeks); taper only slowly after sustained remission.",
+   "ECT is an alternative for need for rapid response, patient preference after previous good response, severe refusal of food/fluids, or failure of drug treatment."
+  ],
+  "safety": "Monitor weight, glucose/lipids, blood pressure, EPS/akathisia and QT/interactions; watch for hyponatraemia/bleeding risk with SSRIs and for emergent suicidality early in treatment.",
+  "source": "NICE NG222 Depression in adults; STOP-PD II trial, JAMA 2019 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Psoas abscess",
+  "title": "Psoas abscess — empiric antibiotics plus drainage (adult)",
+  "lines": [
+   "Urgent imaging, blood cultures and interventional radiology/surgical referral: most abscesses need CT-guided percutaneous drainage; small abscesses (about ≤3 cm) may occasionally be treated with antibiotics alone, specialist-guided.",
+   "Empiric first choice: piperacillin–tazobactam 4.5 g IV every 8 hours (every 6 hours in severe infection), renally adjusted, covering staphylococci, enteric Gram-negatives and anaerobes.",
+   "Alternative: ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 8 hours.",
+   "Add vancomycin 15–20 mg/kg IV every 8–12 hours (levels-guided) if MRSA risk; de-escalate to culture results and switch to oral therapy once improving and bacteraemia cleared.",
+   "Duration: tailor to source control and organism — commonly 3–6 weeks total; consider tuberculosis in the differential (prolonged anti-TB therapy if confirmed) and look for spinal/disc, bowel or urinary source."
+  ],
+  "safety": "Antibiotics without drainage commonly fail. Adjust beta-lactam/vancomycin doses for renal function and monitor levels, blood counts and C. difficile risk.",
+  "source": "IDSA complicated intra-abdominal infection guidance; psoas abscess specialist reviews (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Prosthetic valve thrombosis / dysfunction",
+  "title": "Prosthetic valve thrombosis / dysfunction — Heart Team emergency (adult)",
+  "lines": [
+   "Immediate cardiology/cardiothoracic (Heart Team) referral with echo/fluoroscopy: distinguish thrombosis from pannus, structural degeneration and endocarditis — non-thrombotic dysfunction has no drug cure and usually needs surgery/intervention.",
+   "Obstructive mechanical valve thrombosis: urgent surgery is preferred, especially if critically ill/shocked; fibrinolysis is the alternative when surgical risk is prohibitive, surgery is unavailable, or for right-sided thrombosis.",
+   "If fibrinolysis chosen and patient stable enough: low-dose slow alteplase 25 mg IV over 6 hours without bolus, repeated only on specialist advice with imaging reassessment; faster standard-dose regimens (e.g. alteplase 10 mg IV bolus then 90 mg over 90 minutes with heparin) carry higher bleeding/embolic risk and are specialist-only.",
+   "Start IV unfractionated heparin infusion (aPTT-guided by local protocol) when thrombosis is likely and bleeding risk allows, unless immediate surgery/lysis plan dictates otherwise; then optimise long-term warfarin to the valve/position-specific INR target set by cardiology.",
+   "Non-obstructive thrombosis: optimise anticoagulation and repeat imaging under cardiology; escalate if obstruction or embolism develops."
+  ],
+  "safety": "Thrombolysis can cause stroke/systemic embolism and major bleeding — exclude endocarditis and recent stroke/bleeding first. Never use a DOAC for a mechanical prosthesis.",
+  "source": "ESC/EACTS valvular heart disease guidance and ACC/AHA prosthetic valve guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Premature ovarian insufficiency / low ovarian reserve",
+  "title": "Premature ovarian insufficiency — hormone replacement (adult women)",
+  "lines": [
+   "Confirmed POI: offer hormone therapy unless contraindicated, continued at least until the usual age of natural menopause (about 51 years), for symptoms, bone and cardiovascular protection.",
+   "Estradiol replacement at physiological dose: transdermal estradiol 100 micrograms/day (patch/gel equivalent) OR oral estradiol at least 2 mg PO once daily; higher doses may be needed for symptoms/bone health, specialist-guided.",
+   "If uterus present, add progestogen for endometrial protection, e.g. micronised progesterone 200 mg PO at night continuously or 300–400 mg PO at night for 12–14 days each month in a sequential regimen — increase progestogen dose if estrogen dose is increased.",
+   "Alternative endometrial protection/contraception: levonorgestrel 52 mg intrauterine system for up to 5 years. Combined oral contraception is an alternative for some women who need contraception, specialist-advised.",
+   "Low ovarian reserve without POI/hypo-oestrogenism is not by itself an indication for hormone replacement; fertility advice/referral is the priority."
+  ],
+  "safety": "Transdermal estradiol is preferred with obesity or cardiovascular/VTE risk factors. Unopposed estrogen with a uterus risks endometrial hyperplasia/cancer; review bleeding, migraine, blood pressure and breast symptoms.",
+  "source": "2024 ESHRE/ASRM/IMS evidence-based POI guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Postpartum psychosis",
+  "title": "Postpartum psychosis — psychiatric emergency treatment (adult women)",
+  "lines": [
+   "Psychiatric emergency: urgent perinatal psychiatry assessment, admission (mother-and-baby unit where possible), supervised contact with the baby, and exclusion of organic causes (infection, thyroid disease, eclampsia, autoimmune encephalitis).",
+   "Antipsychotic first line, e.g. olanzapine 5–10 mg PO at night, titrated to response/tolerability up to 20 mg PO daily; alternatives such as quetiapine or risperidone are specialist-chosen, including for breastfeeding plans.",
+   "Short-term lorazepam 1–2 mg PO/IM for severe agitation/insomnia, lowest effective dose and duration, specialist-supervised.",
+   "Add lithium on specialist advice where bipolar-spectrum illness is likely or for relapse prevention, dosed to serum level (often about 0.6–1.0 mmol/L postpartum) with renal/thyroid monitoring; ECT for severe, refractory or catatonic presentations.",
+   "Continue effective treatment after remission and taper only slowly with perinatal psychiatry; plan prophylaxis immediately after any future delivery."
+  ],
+  "safety": "Assess risk to mother and baby at every contact. Lithium and sedating drugs affect breastfeeding decisions — take specialist advice; monitor lithium levels closely with postpartum fluid shifts, dehydration and interacting drugs (NSAIDs, ACE inhibitors, diuretics).",
+  "source": "NICE CG192 Antenatal and postnatal mental health; postpartum psychosis specialist reviews (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Posterior reversible encephalopathy syndrome (PRES)",
+  "title": "PRES — controlled BP lowering and cause removal (adult)",
+  "lines": [
+   "Admit for close/neuro monitoring, MRI and cause removal: stop culprit drugs (e.g. calcineurin inhibitors, cytotoxic/VEGF therapy) with the prescribing team, and treat eclampsia, renal failure or hypertensive emergency as applicable.",
+   "If hypertensive: lower mean arterial pressure by no more than about 25% in the first hours, then gradually towards normal over 24–48 hours — avoid precipitous falls.",
+   "Option 1: nicardipine IV infusion starting 5 mg/hour, increased by 2.5 mg/hour every 5–15 minutes to effect (usual maximum 15 mg/hour).",
+   "Option 2: labetalol 20 mg slow IV over about 3 minutes, then additional 40 mg IV at 10-minute intervals to effect (maximum cumulative 300 mg), avoiding use in asthma, bradycardia or heart block.",
+   "Seizures: treat with a standard antiseizure medicine, e.g. levetiracetam 500–1000 mg IV/PO twice daily (renally adjusted), neurology-guided and usually time-limited; in eclampsia use magnesium sulfate and delivery planning per obstetric protocol instead."
+  ],
+  "safety": "Over-rapid BP lowering risks cerebral, coronary and renal ischaemia. Avoid nitrates where possible (may worsen cerebral oedema) and ACE inhibitors in pregnancy.",
+  "source": "PRES diagnosis and management review, Practical Neurology 2022; hypertensive emergency guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pituitary apoplexy",
+  "title": "Pituitary apoplexy — emergency hydrocortisone (adult)",
+  "lines": [
+   "Emergency: urgent endocrine + neurosurgical referral, MRI, visual assessment and haemodynamic support with IV 0.9% saline; do not delay steroids for confirmatory cortisol testing if instability, reduced consciousness or severe visual loss.",
+   "Hydrocortisone 100 mg IV/IM bolus immediately, then 50–100 mg IM every 6 hours OR 100–200 mg IV bolus followed by hydrocortisone 2–4 mg/hour IV infusion.",
+   "Once stable, taper parenteral hydrocortisone over days to oral maintenance, typically hydrocortisone 15–25 mg PO daily in 2–3 divided doses if adrenal insufficiency persists, with sick-day rules and emergency injection training.",
+   "Start levothyroxine only after glucocorticoid cover if central hypothyroidism, e.g. about 1 microgram/kg PO once daily initially, endocrine-titrated; replace other pituitary hormones as assessed.",
+   "Transsphenoidal decompression is considered urgently for deteriorating vision/consciousness; conservative management only in selected stable patients under the joint specialist team."
+  ],
+  "safety": "Giving levothyroxine before steroids can precipitate adrenal crisis. Monitor sodium, fluid balance and urine output for diabetes insipidus/SIADH after apoplexy or surgery.",
+  "source": "Society for Endocrinology emergency guidance: pituitary apoplexy; UK pituitary apoplexy guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Peritoneal dialysis peritonitis",
+  "title": "Peritoneal dialysis peritonitis — intraperitoneal antibiotics (adult)",
+  "lines": [
+   "Sample effluent for cell count, Gram stain and culture before antibiotics, then start empiric intraperitoneal (IP) therapy immediately with the PD/nephrology team; use IV therapy without delay if systemic sepsis.",
+   "Empiric Gram-positive + Gram-negative cover, e.g. cefazolin 15–20 mg/kg IP once daily in one exchange (dwell at least 6 hours) plus ceftazidime 1–1.5 g IP once daily in one exchange (dwell at least 6 hours), adjusted for residual renal function and local protocol.",
+   "Alternative Gram-positive agent where MRSA/high resistance risk: vancomycin 15–30 mg/kg IP every 5–7 days, dosed by serum levels; tailor/stop agents once cultures return.",
+   "Duration: about 14 days for coagulase-negative staphylococci/streptococci and culture-negative improving episodes; about 21 days for Staphylococcus aureus, Pseudomonas, enterococci and most Gram-negative infections.",
+   "Remove the catheter and seek urgent nephrology/surgical advice for refractory peritonitis (no improvement by day 5), fungal peritonitis, faecal/enteric peritonitis, or relapsing infection."
+  ],
+  "safety": "IP dosing depends on dwell time, exchange schedule (CAPD vs APD) and residual renal function — confirm against the local PD protocol. Monitor vancomycin levels and residual urine output; aminoglycosides risk loss of residual renal function.",
+  "source": "ISPD peritonitis recommendations 2022 update (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Optic neuritis",
+  "title": "Optic neuritis — high-dose corticosteroid (adult)",
+  "lines": [
+   "Urgent ophthalmology/neurology assessment with MRI; first exclude infectious, ischaemic, compressive and atypical causes (bilateral, severe, painless, or poor recovery suggests NMOSD/MOGAD or other disease).",
+   "Typical acute optic neuritis, if treatment chosen: methylprednisolone 1 g IV once daily for 3 days, started as early as possible; this speeds visual recovery but does not improve final visual outcome.",
+   "Optional oral tail per ONTT protocol: prednisolone 1 mg/kg PO once daily for 11 days then a short taper — many specialists omit the tail in typical cases.",
+   "Do NOT use standard-dose oral prednisolone (about 1 mg/kg/day) alone: it does not help and increased recurrence in the ONTT.",
+   "Atypical/NMOSD/MOGAD optic neuritis: methylprednisolone 1 g IV daily for 5 days and early plasma exchange if poor response, specialist-directed, followed by relapse-prevention planning."
+  ],
+  "safety": "Check glucose, blood pressure, mood/sleep, infection risk and gastric protection need with high-dose steroids; screen for diabetes and hypertension and warn about metallic taste/flushing.",
+  "source": "Optic Neuritis Treatment Trial (ONTT); BMJ Best Practice optic neuritis (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]
