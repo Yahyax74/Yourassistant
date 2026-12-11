@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Paget's disease",
+    "title": "Paget's disease of bone — single zoledronic acid infusion for active disease",
+    "lines": [
+      "Scope: active Paget's disease of bone (raised alkaline phosphatase, bone pain, deformity or sites at risk of fracture/neurological compression), specialist-confirmed; not every incidental, inactive lesion needs treatment. Correct vitamin D deficiency and check calcium, renal function and dental health first.",
+      "Zoledronic acid 5 mg by intravenous infusion over at least 15 minutes as a single dose (specialist use), with at least 500 mg elemental calcium orally twice daily plus vitamin D for at least 10 days afterwards.",
+      "Alternative if IV treatment is unsuitable: risedronate 30 mg orally once daily for 2 months, taken fasting and remaining upright, per specialist advice. Simple analgesia (paracetamol/NSAID if safe) may still be needed for mechanical or osteoarthritic pain, which bisphosphonates do not reliably relieve.",
+      "Alternatives/escalation: monitor alkaline phosphatase and symptoms for response and relapse; retreatment is specialist-led. Urgent assessment for new severe pain (fracture), deformity progression, hearing loss or cord/cauda equina symptoms; surgery is for complications, not routine disease control."
+    ],
+    "safety": "Avoid zoledronic acid in Paget's disease if creatinine clearance is below 35 mL/minute; risks include hypocalcaemia, flu-like acute-phase reaction, renal injury and, rarely, osteonecrosis of the jaw or atypical fracture. Oral bisphosphonates can cause oesophagitis — follow fasting/upright instructions strictly.",
+    "source": "BNF zoledronic acid dosing and Endocrine Society Paget's disease guideline, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pain from ear or sinus",
+    "title": "Ear or sinus pain — analgesia first, antibiotics only for defined bacterial disease",
+    "lines": [
+      "Scope: pain attributed to ear or sinus disease in an adult presenting with toothache/dental-type pain; examine ear, nose, teeth and jaw and exclude dental abscess, mastoiditis, orbital/intracranial complications and temporomandibular pain. Most acute sinusitis and much ear pain is viral/self-limiting.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe.",
+      "If acute sinusitis symptoms last around 10 days or more without improvement, consider mometasone nasal spray 200 micrograms in each nostril twice daily for 14 days (off-label high dose), plus saline irrigation if helpful.",
+      "Alternatives/escalation: antibiotics are not routine. If bacterial sinusitis criteria are met (severe/prolonged/worsening course), phenoxymethylpenicillin 500 mg orally four times daily for 5 days is NICE first choice, subject to allergy/local guidance. Ear discharge, perforation, vertigo, facial weakness, swelling behind the ear, eye swelling/vision change or severe headache needs urgent ENT/dental assessment."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants and pregnancy. Nasal steroids can cause epistaxis and nasal irritation; do not use oral decongestants/antihistamines routinely for sinusitis.",
+    "source": "NICE NG79 acute sinusitis and CKS sinusitis; BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatic (type 3c) diabetes",
+    "title": "Type 3c diabetes — treat endocrine and exocrine failure together, watch hypoglycaemia",
+    "lines": [
+      "Scope: diabetes after pancreatic disease/resection, often with exocrine insufficiency, malnutrition and impaired glucagon response, so hypoglycaemia risk is high and control can be brittle. Manage with diabetes/pancreatic specialists, dietitian input, alcohol abstinence support and fat-soluble vitamin/bone-health review.",
+      "If hyperglycaemia is mild and some insulin secretion remains, metformin standard-release 500 mg orally once daily with breakfast for at least 1 week, then 500 mg twice daily with meals, then up to 500 mg three times daily as tolerated (maximum 2 g/day in UK practice), if renal function and nutrition allow.",
+      "Insulin is commonly required, especially with weight loss, ketosis, HbA1c well above target or low C-peptide: a specialist-set basal-bolus regimen (long-acting basal plus rapid-acting meal insulin, doses individualised to weight, meals, enzyme use and glucose monitoring) rather than a fixed dose here. Add pancreatic enzyme replacement if exocrine insufficiency is present (see enzyme card dosing) to stabilise absorption.",
+      "Alternatives/escalation: sulfonylureas and incretin-based drugs need specialist caution (hypoglycaemia, weight loss, pancreatitis history); SGLT2 inhibitors risk ketoacidosis and volume depletion in insulin-deficient/malnourished patients. Provide hypoglycaemia education, driving advice and sick-day rules; investigate new/worsening type 3c diabetes for pancreatic cancer where clinically indicated."
+    ],
+    "safety": "Metformin: GI upset, vitamin B12 deficiency and lactic acidosis risk — avoid if eGFR below 30 mL/minute/1.73 m2 and pause during acute illness/dehydration per local rules. Insulin/sulfonylureas can cause prolonged hypoglycaemia, especially with alcohol, missed meals or malabsorption.",
+    "source": "Pancreatogenic (type 3c) diabetes reviews and NICE CKS/BNF metformin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatic ascites",
+    "title": "Pancreatic ascites — drain, rest the pancreas, stent the leak; octreotide is adjunct only",
+    "lines": [
+      "Scope: high-amylase ascites from pancreatic duct disruption or leaking pseudocyst, usually in chronic pancreatitis; confirm with diagnostic paracentesis (amylase/protein), imaging/MRCP and specialist gastroenterology/hepatobiliary referral. Exclude cirrhotic, malignant and tuberculous ascites and treat infection/malnutrition.",
+      "Conservative measures first in stable patients: therapeutic paracentesis for tense/symptomatic ascites, nil-by-mouth or low-fat enteral feeding with dietitian-led nutritional support (parenteral nutrition if enteral route fails), alcohol abstinence and correction of electrolytes.",
+      "A specialist may add octreotide 100 micrograms subcutaneously three times daily (unlicensed for this indication, evidence limited to case series) for a defined trial while definitive duct treatment is arranged; stop if no benefit.",
+      "Alternatives/escalation: ERCP with transpapillary pancreatic duct stenting across the leak is often definitive; surgery (cyst drainage or distal pancreatectomy) if endoscopy fails, duct is completely disrupted or complications occur. Diuretics alone do not close a pancreatic leak."
+    ],
+    "safety": "Octreotide can cause gallstones/sludge, glucose disturbance (both hypo- and hyperglycaemia), bradycardia, GI upset and injection-site reactions. Repeated paracentesis risks infection, protein/electrolyte loss and hypotension; fever or abdominal pain may signal infected ascites/peritonitis.",
+    "source": "Pancreatic ascites reviews/StatPearls and pancreatic fistula case-series evidence for octreotide and duct stenting, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatic exocrine insufficiency",
+    "title": "Pancreatic exocrine insufficiency — enzyme replacement with every meal and snack",
+    "lines": [
+      "Scope: steatorrhoea/diarrhoea, weight loss or fat-soluble vitamin deficiency from chronic pancreatitis, pancreatic resection/cancer or cystic fibrosis, supported by faecal elastase/clinical assessment. Treat the cause, stop alcohol/smoking where relevant and involve dietitian and pancreatic specialists.",
+      "Pancreatic enzyme replacement with every meal and snack, dosed by lipase units: a typical adult start is about 40,000-50,000 lipase units orally with each main meal and about 20,000-25,000 units with snacks (roughly half the meal dose), taken during the meal and titrated to stool, weight and nutrition; do not exceed 2,500 lipase units/kg/meal or 10,000 units/kg/day without specialist review.",
+      "Review response after starting: stool frequency/form, weight, pain, HbA1c and vitamins A, D, E and K/bone health; increase the meal dose in steps if steatorrhoea persists despite correct timing and adherence, and consider acid suppression only on specialist advice if response remains poor.",
+      "Alternatives/escalation: if diarrhoea persists on adequate enzymes, look for bile-acid diarrhoea, coeliac disease, small-bowel bacterial overgrowth, infection, medication effects or ongoing pancreatic disease rather than endlessly raising the dose. Do not use a low-fat diet as a substitute for enzymes unless dietitian-directed."
+    ],
+    "safety": "Enzymes are generally well tolerated; high doses can cause abdominal pain, constipation/diarrhoea and, rarely, fibrosing colonopathy, hence the dose ceiling. Capsules should be swallowed whole during food, not chewed or taken long before/after eating; check pork-product acceptability/allergy where relevant.",
+    "source": "Pancreatic enzyme replacement product labelling (lipase-unit dosing/ceilings) and chronic pancreatitis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatic insufficiency",
+    "title": "Pancreatic insufficiency — replace enzymes, replace vitamins, monitor nutrition",
+    "lines": [
+      "Scope: change in bowel habit from pancreatic insufficiency (exocrine failure, with or without type 3c diabetes); confirm cause and severity, screen for diabetes, malnutrition, fat-soluble vitamin deficiency and bone disease, and refer gastroenterology/dietitian.",
+      "Pancreatic enzyme replacement with every meal and snack, dosed by lipase units: a typical adult start is about 40,000-50,000 lipase units orally with each main meal and about 20,000-25,000 units with snacks (roughly half the meal dose), taken during the meal and titrated to stool, weight and nutrition; do not exceed 2,500 lipase units/kg/meal or 10,000 units/kg/day without specialist review.",
+      "Take enzymes spread through the meal (start with the first mouthfuls); snacks and milky drinks containing fat/protein also need a smaller dose. Titrate to formed stools, stable/gaining weight and normalised nutrition markers, reviewing adherence and meal fat content before labelling treatment a failure.",
+      "Alternatives/escalation: replace documented vitamin D and other fat-soluble vitamin deficiencies per local protocol, treat diabetes and pain by their own pathways, and investigate persistent diarrhoea/weight loss for coeliac disease, bile-acid malabsorption, infection or pancreatic cancer progression."
+    ],
+    "safety": "Excess enzyme doses risk abdominal symptoms and rarely fibrosing colonopathy; under-dosing risks ongoing malabsorption, sarcopenia and osteoporosis. Enzyme timing errors are a common cause of apparent non-response.",
+    "source": "Pancreatic enzyme replacement product labelling (lipase-unit dosing/ceilings) and chronic pancreatitis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatic or lactase cause",
+    "title": "Pancreatic or lactase cause of diarrhoea — enzymes for pancreas, lactase/lactose reduction for lactose",
+    "lines": [
+      "Scope: diarrhoea in HIV/AIDS-related care attributed to pancreatic exocrine insufficiency or lactase deficiency; first exclude opportunistic infection, antiretroviral and other drug effects, coeliac disease and malignancy, and check nutrition, CD4/viral load and medication adherence with HIV/gastroenterology teams.",
+      "If pancreatic insufficiency is confirmed: pancreatic enzyme replacement with every meal and snack, dosed by lipase units: a typical adult start is about 40,000-50,000 lipase units orally with each main meal and about 20,000-25,000 units with snacks (roughly half the meal dose), taken during the meal and titrated to stool, weight and nutrition; do not exceed 2,500 lipase units/kg/meal or 10,000 units/kg/day without specialist review.",
+      "If lactose intolerance is the driver: reduce lactose load (lactose-free milk, hard cheese/yoghurt are often tolerated) and/or lactase enzyme 3,000-9,000 FCC units orally with the first bite/sip of dairy, repeated if dairy intake continues beyond about 30-45 minutes, following the product label.",
+      "Alternatives/escalation: dietitian review to protect calcium/protein intake if dairy is restricted; persistent diarrhoea, blood, fever, dehydration or weight loss needs stool studies/endoscopy rather than enzyme escalation alone."
+    ],
+    "safety": "Lactase is a supplement, not a treatment for milk-protein allergy, and response varies with lactose dose. High-dose pancreatic enzymes risk abdominal symptoms and rarely fibrosing colonopathy; do not let enzyme therapy delay diagnosis of infection or drug toxicity.",
+    "source": "Pancreatic enzyme product labelling and lactase enzyme dosing references, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pancreatitis, IBD or diverticular pain",
+    "title": "Chronic pancreatitis / IBD / diverticular pain — treat inflammation, simple analgesia, avoid opioid escalation",
+    "lines": [
+      "Scope: chronic abdominal pain from chronic pancreatitis, inflammatory bowel disease or diverticular disease, after excluding flare complications (obstruction, abscess, perforation, toxic megacolon, pseudocyst, biliary obstruction) and malignancy. Disease-modifying therapy for IBD/pancreatitis causes is specialist-led; this card covers pain control only.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Use regularly during flares rather than escalating opioids.",
+      "For cramping/spasm-predominant pain without obstruction, hyoscine butylbromide 10-20 mg orally up to four times daily for short courses may help; stop and seek review if pain worsens or fever/vomiting/bleeding develops.",
+      "Alternatives/escalation: avoid NSAIDs in IBD and use great caution in pancreatitis/diverticular disease. Avoid long-term opioids (dependence, constipation, narcotic bowel, worse IBD outcomes); neuropathic-type pancreatic pain, repeated admissions or weight loss needs specialist pain/gastroenterology review for neuromodulators, enzyme optimisation, endoscopic/surgical options or IBD therapy escalation. Alcohol and smoking cessation are essential in chronic pancreatitis."
+    ],
+    "safety": "Hyoscine butylbromide: dry mouth, constipation, urinary retention, tachycardia and blurred vision; avoid in obstruction/ileus, untreated angle-closure glaucoma and myasthenia gravis. Paracetamol overdose risk rises with low body weight, malnutrition and alcohol use — reduce dose and seek advice in those groups.",
+    "source": "BNF/SmPC hyoscine butylbromide and paracetamol dosing; chronic pancreatitis and IBD pain guidance principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Parasomnia",
+    "title": "Parasomnia — safety and triggers first; melatonin or clonazepam only for injurious/persistent episodes",
+    "lines": [
+      "Scope: NREM parasomnia (sleepwalking, confusional arousals, sleep terrors) or REM sleep behaviour disorder (dream enactment) causing insomnia complaint or injury risk. Distinguish from nocturnal seizures, sleep apnoea and drug/alcohol effects; sleep-medicine referral and video-polysomnography if diagnosis is uncertain, episodes are injurious or onset is in later adult life.",
+      "First line for all: safe sleep environment (lock doors/windows, remove weapons/sharp objects, protect bed partner, consider mattress on floor), regular sufficient sleep, avoid sleep deprivation/alcohol, treat sleep apnoea/restless legs and review culprit drugs (e.g. some antidepressants, sedative-hypnotics).",
+      "If episodes persist and are dangerous or highly disruptive, a specialist may use immediate-release melatonin 3 mg orally at bedtime, titrated within a usual 3-12 mg nightly range (evidence mainly for REM sleep behaviour disorder), or clonazepam 0.25-0.5 mg orally at bedtime, increased cautiously to the lowest effective dose (often 0.5-1 mg nightly).",
+      "Alternatives/escalation: scheduled waking can help predictable NREM episodes in selected patients. New REM sleep behaviour disorder in an older adult needs neurological follow-up as it can precede Parkinson's disease/dementia with Lewy bodies; do not start long-term benzodiazepines in primary care without specialist input."
+    ],
+    "safety": "Clonazepam: dependence, tolerance, falls, cognitive impairment, worsened sleep apnoea and next-day sedation — avoid alcohol and taper rather than stopping abruptly after regular use. Melatonin can cause headache, dizziness and daytime sleepiness; product quality/dose varies by preparation.",
+    "source": "AASM REM sleep behaviour disorder guideline and parasomnia reviews (melatonin/clonazepam dosing), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Parkinson or small-vessel brain disease",
+    "title": "Parkinson's or small-vessel disease with falls — optimise mobility, treat orthostatic hypotension, prevent fractures",
+    "lines": [
+      "Scope: falls/unsteady walking from Parkinson's disease or cerebral small-vessel disease; assess gait, orthostatic blood pressure, cognition, vision, feet/footwear, home hazards and culprit drugs (antihypertensives, sedatives, antipsychotics). Physiotherapy, occupational therapy, walking aids and bone-health assessment are core treatment for both.",
+      "Parkinson's disease: levodopa-based therapy is specialist-titrated to motor benefit versus dyskinesia/hallucinations (no fixed dose here); give doses strictly on time and never stop abruptly. Small-vessel disease has no levodopa-responsive treatment — control vascular risk factors and rehabilitate instead.",
+      "If symptomatic orthostatic hypotension persists after medication review, fluids/salt advice where appropriate, compression and counter-manoeuvres, a specialist may start midodrine 2.5 mg orally three times daily during upright hours, increased weekly by 2.5 mg per dose to a maximum of 10 mg three times daily, with the last dose at least 4 hours before bedtime.",
+      "Alternatives/escalation: fludrocortisone is an unlicensed specialist alternative for orthostatic hypotension. Treat vitamin D deficiency, review anticoagulant/antiplatelet balance after falls, and refer falls/neurology/geriatrics for recurrent falls, syncope, freezing, dementia or rapid progression."
+    ],
+    "safety": "Midodrine can cause dangerous supine hypertension, urinary retention, piloerection and bradycardia interactions — monitor lying/standing BP and avoid in severe hypertension, urinary retention, thyrotoxicosis or phaeochromocytoma. Dopaminergic drugs can worsen postural hypotension, hallucinations and impulse-control disorders; abrupt withdrawal risks neuroleptic malignant-like syndrome.",
+    "source": "NICE NG71 Parkinson's disease and midodrine SmPC dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Parkinsonism / levodopa dyskinesia",
+    "title": "Levodopa dyskinesia — smooth dopaminergic delivery, amantadine as adjunct",
+    "lines": [
+      "Scope: involuntary movements in Parkinson's disease/parkinsonism, distinguishing peak-dose levodopa dyskinesia from tremor, dystonia (often early-morning/off-period) and drug-induced movement disorders. All changes are specialist-led; do not stop levodopa abruptly.",
+      "First step is regimen adjustment by the Parkinson's team: smaller, more frequent levodopa doses, modified-release preparations, or adjuvants to reduce total levodopa peaks, balancing dyskinesia against off-period immobility.",
+      "Amantadine 100 mg orally once daily initially, increased after at least a week to 100 mg twice daily if tolerated and needed (lower/slower in older people and renal impairment; maximum 400 mg/day only under close specialist supervision) can reduce dyskinesia.",
+      "Alternatives/escalation: continuous therapies (apomorphine infusion, levodopa intestinal gel, foslevodopa infusion) or deep brain stimulation are specialist options for disabling fluctuations/dyskinesia despite oral therapy. Review dopamine agonists/MAO-B inhibitors/COMT inhibitors that may be contributing."
+    ],
+    "safety": "Amantadine: hallucinations/confusion, insomnia, livedo reticularis, ankle oedema, dry mouth, urinary retention and orthostatic hypotension; dose-reduce in renal impairment and taper rather than stopping suddenly (withdrawal can precipitate delirium/neuroleptic malignant-like syndrome).",
+    "source": "NICE NG71 Parkinson's disease dyskinesia recommendations and amantadine dosing references, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Parotid tumour",
+    "exclude": "No drug treatment shrinks a parotid tumour; management is ENT/maxillofacial assessment, imaging and usually surgical excision with histology, plus oncology referral if malignant."
+  },
+  {
+    "name": "Patellar tendon rupture",
+    "exclude": "No drug repairs a ruptured patellar tendon; management is urgent orthopaedic assessment, immobilisation in extension, analgesia as needed and usually surgical repair, followed by rehabilitation."
+  },
+  {
+    "name": "Patellofemoral pain",
+    "title": "Patellofemoral pain — exercise therapy first, simple analgesia for flares",
+    "lines": [
+      "Scope: anterior knee pain around/behind the patella, worse with stairs, squatting, running or prolonged sitting, after excluding ligament/meniscal injury, inflammatory arthritis, infection and referred hip pain. Progressive quadriceps/hip strengthening, load management, footwear/activity modification and weight management where relevant are the main treatment.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Use for flare-ups while rehabilitation continues.",
+      "Alternative/addition: topical NSAID gel applied to the knee per product instructions for short courses, or ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe.",
+      "Alternatives/escalation: physiotherapy-led exercise for at least 6-12 weeks before judging failure; taping/orthoses may help selected patients short-term. Refer sports/orthopaedics for locking, giving way, effusion, trauma, night pain or failure of conservative care; injections/surgery are not routine for uncomplicated patellofemoral pain."
+    ],
+    "safety": "Oral NSAIDs: GI, renal, cardiovascular and asthma cautions, and avoid in pregnancy unless specialist-advised. Topical NSAIDs can irritate skin — do not apply to broken skin or combine casually with oral NSAIDs in high-risk patients.",
+    "source": "Patellofemoral pain exercise-therapy guidance and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "PBC / sclerosing cholangitis",
+    "title": "PBC / primary sclerosing cholangitis — UDCA for PBC, no proven drug for PSC, treat itch and complications",
+    "lines": [
+      "Scope: cholestatic jaundice from primary biliary cholangitis (PBC) or primary sclerosing cholangitis (PSC), hepatology-confirmed; assess fibrosis stage, fat-soluble vitamins, bone health, thyroid/autoimmune comorbidity, IBD in PSC and cholangiocarcinoma risk. Exclude biliary obstruction needing drainage.",
+      "PBC: ursodeoxycholic acid 13-15 mg/kg/day orally in 2-4 divided doses with food, long-term, with biochemical response assessed by hepatology after 12 months.",
+      "PSC: no drug, including ursodeoxycholic acid at standard or high dose, is proven to slow progression or improve survival — do not start it routinely for PSC outside specialist direction. Care is surveillance, IBD management, endoscopic dilatation of dominant strictures and transplant referral when indicated.",
+      "Cholestatic itch (either disease): colestyramine 4 g orally once daily initially (mixed in water/juice), increased as needed within a usual 4-8 g/day range for pruritus, taken at least 1 hour before or 4-6 hours after other medicines. Alternatives/escalation: hepatology-only second-line PBC therapy (e.g. obeticholic acid or fibrates) for inadequate UDCA response, bezafibrate for refractory itch, fat-soluble vitamin replacement, and urgent review for cholangitis (fever, pain, worsening jaundice)."
+    ],
+    "safety": "Ursodeoxycholic acid: diarrhoea, nausea and, in decompensated disease, worsening liver tests — specialist monitoring required. Colestyramine causes constipation/bloating, binds other drugs and fat-soluble vitamins, and is ineffective in complete biliary obstruction.",
+    "source": "EASL/AASLD PBC and PSC guidance principles; ursodeoxycholic acid and colestyramine dosing references, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

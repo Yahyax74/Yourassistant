@@ -1,0 +1,217 @@
+[
+  {
+    "name": "Lupus or dermatomyositis",
+    "title": "Lupus/dermatomyositis facial swelling — photoprotection, hydroxychloroquine and specialist immunosuppression",
+    "lines": [
+      "Scope: facial/periorbital swelling and rash from cutaneous/systemic lupus or dermatomyositis (heliotrope rash) in an adult, after excluding angio-oedema, infection, nephrotic syndrome and drug causes. Urgent rheumatology/dermatology assessment, screen for muscle weakness, lung, kidney and malignancy associations, and use strict photoprotection (SPF 50+ sunscreen, protective clothing).",
+      "Hydroxychloroquine 200-400 mg orally once daily (not exceeding 5 mg/kg/day actual body weight) long term for cutaneous lupus and as skin-directed adjunct in dermatomyositis, specialist-initiated; benefit may take up to 3 months. Add a potent topical corticosteroid to localised lesions for up to 4 weeks, or a topical calcineurin inhibitor for face/eyelids, per dermatology.",
+      "Dermatomyositis with muscle or systemic disease usually needs prednisolone about 1 mg/kg orally once daily (commonly 60-80 mg maximum) until response, then taper over months, plus an early steroid-sparing agent such as methotrexate 15-25 mg orally/subcutaneously once weekly with folic acid, or azathioprine/mycophenolate, all specialist-supervised.",
+      "Alternatives/escalation: severe weakness, dysphagia, respiratory involvement or rapidly progressive lung disease needs hospital care, pulse methylprednisolone and escalation such as IV immunoglobulin or rituximab on specialist advice. Lupus with major organ involvement likewise needs organ-specific immunosuppression, not hydroxychloroquine alone."
+    ],
+    "safety": "Hydroxychloroquine: baseline and periodic retinal screening, QT prolongation and interactions, hypoglycaemia. Corticosteroids: infection, hyperglycaemia, hypertension, bone loss and mood effects — do not stop abruptly after prolonged use. Methotrexate is teratogenic and hepatotoxic/myelotoxic; weekly (never daily) dosing with blood monitoring.",
+    "source": "British Association of Dermatologists cutaneous lupus guideline 2021; dermatomyositis treatment reviews and BNF hydroxychloroquine/prednisolone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lymphangitis or wound infection",
+    "title": "Lymphangitis/wound infection — prompt flucloxacillin, escalate if spreading or systemic",
+    "lines": [
+      "Scope: acute bacterial lymphangitis (red streaking from a portal/wound) or infected wound in an adult; mark the edge, assess sepsis, tetanus status, diabetes/immunosuppression, bites, water exposure and abscess/necrotising infection. Lymphangitis itself is a reason to consider hospital referral or specialist advice.",
+      "Flucloxacillin 500 mg to 1 g orally four times daily for 5-7 days if systemically well and able to take oral treatment; use the higher end for lymphangitis/spreading infection and review within 48 hours or sooner.",
+      "Penicillin allergy or flucloxacillin unsuitable: clarithromycin 500 mg orally twice daily for 5-7 days, or doxycycline 200 mg orally on day 1 then 100 mg once daily for a total of 5-7 days (non-pregnant adults), per NICE cellulitis guidance. Infection near eyes/nose: co-amoxiclav 500/125 mg orally three times daily for 7 days and seek specialist advice.",
+      "Alternatives/escalation: wound cleaning, elevation, analgesia and drainage of any abscess; swab only if skin broken with penetrating injury, water exposure, overseas acquisition or non-response. IV therapy/hospital for sepsis, rapid spread, severe pain, immunocompromise, inability to take oral drugs or failure to improve — bites, diabetic foot and surgical wounds follow their own pathways."
+    ],
+    "safety": "Check penicillin allergy nature before beta-lactams. Clarithromycin/doxycycline: QT and drug interactions (clarithromycin), photosensitivity and oesophagitis (doxycycline; avoid in pregnancy). Worsening pain, blistering, crepitus, hypotension or spreading beyond the mark needs emergency reassessment for necrotising infection/sepsis.",
+    "source": "NICE NG141 cellulitis and erysipelas antimicrobial prescribing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "MAC diarrhoea",
+    "title": "Disseminated MAC in HIV — macrolide plus ethambutol, at least 12 months, with ART",
+    "lines": [
+      "Scope: diarrhoea from disseminated Mycobacterium avium complex in advanced HIV (usually CD4 below 50 cells/mm3), confirmed/suspected after mycobacterial blood cultures and exclusion of other opportunistic and bacterial causes; HIV-specialist care, start/optimise antiretroviral therapy and check interactions before choosing the macrolide.",
+      "Clarithromycin 500 mg orally twice daily plus ethambutol 15 mg/kg orally once daily, as at least two-drug initial therapy to prevent resistance; test macrolide susceptibility.",
+      "Alternative macrolide when interactions, intolerance or adherence preclude clarithromycin: azithromycin 500-600 mg orally once daily plus ethambutol 15 mg/kg orally once daily.",
+      "Add a third drug such as rifabutin 300 mg orally once daily (dose-adjusted for antiretroviral interactions) for severe disease, high mycobacterial load, no ART/viral suppression or high resistance risk. Duration at least 12 months, and CD4 should be above 100 cells/mm3 for at least 6 months on ART before stopping, on specialist advice. Support hydration/nutrition; avoid antimotility agents if inflammatory diarrhoea is a concern."
+    ],
+    "safety": "Macrolides: QT prolongation, liver effects and major interactions (clarithromycin especially with antiretrovirals/statins). Ethambutol: optic neuritis — baseline and monitored visual acuity/colour vision, dose caution in renal impairment. Rifabutin: uveitis, cytopenias, orange urine and interactions. Watch for immune reconstitution inflammatory syndrome after starting ART.",
+    "source": "NIH HIV opportunistic infections guideline, disseminated MAC section, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Madura foot",
+    "title": "Madura foot (mycetoma) — identify fungal vs bacterial type; prolonged targeted therapy plus surgery",
+    "lines": [
+      "Scope: chronic mycetoma of the foot with swelling, sinuses and grains, in a diabetic-foot presentation that must not be assumed to be ordinary diabetic infection. Refer tropical/infectious diseases, dermatology and surgery; diagnosis needs grain examination, culture/histology and imaging for bone involvement, because eumycetoma (fungal) and actinomycetoma (bacterial) are treated differently.",
+      "Eumycetoma: itraconazole 200 mg orally twice daily for a prolonged course, commonly 12-24 months or longer, usually combined with surgical debridement/excision; complete cure with antifungal alone is uncommon.",
+      "Actinomycetoma: co-trimoxazole (trimethoprim-sulfamethoxazole) about 8/40 mg/kg/day orally in divided doses, in reported 5-week cycles, plus amikacin 15 mg/kg/day IV/IM in two divided doses for the first 3 weeks of a cycle for severe/bone-risk disease, under specialist supervision; total treatment often extends beyond a year.",
+      "Alternatives/escalation: voriconazole or posaconazole for refractory eumycetoma, and alternative antibacterial combinations for resistant actinomycetoma, are specialist choices. Extensive bone destruction may need major surgery/amputation; optimise diabetes and wound care throughout."
+    ],
+    "safety": "Itraconazole: hepatotoxicity, QT prolongation, heart-failure caution and many CYP3A4 interactions — monitor liver function. Co-trimoxazole: hyperkalaemia, renal impairment, myelosuppression, rash and interactions. Amikacin: nephrotoxicity and ototoxicity — levels, renal function and hearing monitoring required.",
+    "source": "WHO mycetoma fact sheet principles and mycetoma treatment reviews (itraconazole/co-trimoxazole-amikacin dosing), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mainly psychosocial cause",
+    "title": "Chronic primary pain, mainly psychosocial — exercise and psychological therapy; antidepressant only as adjunct",
+    "lines": [
+      "Scope: chronic pain (over 3 months) judged mainly psychosocial/chronic primary pain after excluding secondary causes needing their own treatment. Care is biopsychosocial: explanation, supervised group exercise, sleep/activity pacing, and psychological therapy such as CBT or acceptance and commitment therapy; a single course of acupuncture/dry needling may be considered.",
+      "Do not start paracetamol, NSAIDs, opioids, benzodiazepines or gabapentinoids for chronic primary pain — NICE advises harms outweigh benefits. Review and taper such drugs if already prescribed for this indication, with a plan.",
+      "An antidepressant may be considered in adults (off-label for pain, even without depression) after discussing benefits/harms: amitriptyline starting at the lowest possible dose, e.g. 10 mg orally at night, titrated slowly within a usual 10-75 mg daily range and not above 100 mg/day for chronic primary pain, as a time-limited trial with agreed outcomes.",
+      "Alternatives: duloxetine or an SSRI at BNF depression doses may be chosen by comorbidity/tolerability. Treat coexisting depression, anxiety, insomnia and substance use by their own guidance; stop/taper the antidepressant if no meaningful benefit after an adequate trial."
+    ],
+    "safety": "Amitriptyline: sedation, dry mouth, constipation, urinary retention, postural hypotension, QT effects and danger in overdose; caution in older people and cardiac disease. Antidepressants: discontinuation symptoms if stopped abruptly, hyponatraemia and bleeding risk with NSAIDs/anticoagulants (SSRI/SNRI). Reassess promptly if new red-flag symptoms emerge — a psychosocial label must not miss new pathology.",
+    "source": "NICE NG193 chronic pain (primary and secondary) in over 16s, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Major / complex aphthosis",
+    "title": "Major/complex aphthosis — potent topical steroid first, systemic therapy only if severe/refractory",
+    "lines": [
+      "Scope: major aphthae (over 10 mm, lasting weeks, scarring) or complex aphthosis with frequent/multiple ulcers, after excluding Behçet disease, inflammatory bowel disease, coeliac disease, HIV/immunodeficiency, neutropenia and iron/B12/folate deficiency; correct any deficiency and refer oral medicine if persistent, atypical or over 2-3 weeks without healing.",
+      "Betamethasone sodium phosphate 500 micrograms dissolved in 10 mL water as a mouth rinse, held in the mouth 2-3 minutes then spat out, up to four times daily until healing; or triamcinolone acetonide 0.1% paste applied to the dried ulcer 2-4 times daily for localised lesions.",
+      "Add pain control: benzydamine mouthwash/spray before eating, barrier preparations, and paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) for severe pain; chlorhexidine 0.2% mouthwash may reduce secondary infection/severity.",
+      "Alternatives/escalation (specialist): intralesional triamcinolone, a short systemic corticosteroid course such as prednisolone 30-60 mg orally once daily for about 1 week then taper over the second week for highly symptomatic disease, or steroid-sparing colchicine 0.5-1.5 mg orally daily in divided doses for recurrent/complex disease. Thalidomide is specialist-only with strict pregnancy prevention."
+    ],
+    "safety": "Topical steroids: oral candidiasis and, with prolonged potent use, some systemic absorption — spit, do not swallow, and treat candida if it occurs. Systemic steroids: infection, hyperglycaemia, hypertension and mood effects. Colchicine: diarrhoea, myelosuppression and toxicity in renal/hepatic impairment or with interacting drugs (e.g. clarithromycin).",
+    "source": "NICE CKS aphthous ulcer principles and recurrent aphthous stomatitis treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malabsorption (coeliac, pancreas)",
+    "title": "Malabsorption — gluten-free diet for coeliac disease, enzyme replacement for pancreatic insufficiency",
+    "lines": [
+      "Scope: diarrhoea/steatorrhoea and weight loss from coeliac disease and/or exocrine pancreatic insufficiency, confirmed by serology/biopsy and faecal elastase/imaging as appropriate, with dietitian and gastroenterology input. Do not start a gluten-free diet before coeliac testing is complete, as tests become falsely negative.",
+      "Coeliac disease: strict lifelong gluten-free diet is the only accepted treatment — no drug substitutes for it. Check and correct iron, folate, vitamin B12, vitamin D and calcium deficiency, and monitor bone health and adherence.",
+      "Pancreatic insufficiency: pancreatic enzyme replacement with every meal and snack, starting at about 500 lipase units/kg/meal orally (500-1,000 lipase units/kg/meal in chronic pancreatitis/pancreatectomy), titrated to stool, weight and fat intake; do not exceed 2,500 lipase units/kg/meal or 10,000 lipase units/kg/day without further investigation.",
+      "Alternatives/escalation: half the meal dose with snacks is a common practical pattern within the weight-based ceiling, adjusted by dietitian. Non-responsive coeliac disease needs specialist review for inadvertent gluten, refractory disease and lymphoma; severe malabsorption/dehydration needs hospital fluids, electrolytes and nutrition support."
+    ],
+    "safety": "Enzyme capsules: take with food, do not chew enteric-coated granules; very high doses have been linked to fibrosing colonopathy, hence the ceiling. Correcting deficiencies without finding the cause, or masking coeliac serology by early gluten withdrawal, delays diagnosis. Fat-soluble vitamin excess is possible with unsupervised supplementation.",
+    "source": "NICE NG20 coeliac disease and pancreatic enzyme (Creon) prescribing information dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malabsorption (coeliac)",
+    "title": "Coeliac malabsorption with pallor — gluten-free diet plus targeted anaemia correction",
+    "lines": [
+      "Scope: pallor/anaemia from coeliac malabsorption; confirm coeliac disease before starting a gluten-free diet, then strict lifelong gluten-free diet with dietitian support. Check full blood count, ferritin/iron, folate, vitamin B12, vitamin D and calcium, and investigate other blood loss if anaemia does not fit or fails to recover.",
+      "Iron deficiency: ferrous sulfate 200 mg orally once daily (65 mg elemental iron) is a reasonable starting regimen, increasing only if tolerated/needed; continue about 3 months after haemoglobin normalises to replenish stores. Take apart from tea, calcium and levothyroxine; alternate-day dosing may improve tolerance/absorption.",
+      "Folate deficiency: folic acid 5 mg orally once daily for 4 months, only after vitamin B12 deficiency has been excluded or is being treated, so B12 neurology is not masked. Vitamin B12 deficiency without neurology: hydroxocobalamin 1 mg IM three times a week for 2 weeks, then 1 mg IM every 3 months if malabsorption persists; with neurology, alternate-day injections until no further improvement, then every 2 months, with specialist advice.",
+      "Alternatives/escalation: IV iron if oral iron is not tolerated, not absorbed or anaemia is severe/symptomatic, per local protocol; transfusion only for haemodynamic compromise or severe symptoms, not a number alone. Non-responsive coeliac disease needs gastroenterology review."
+    ],
+    "safety": "Oral iron: nausea, constipation/diarrhoea and black stools; keep away from children (poisoning risk). Never give folic acid alone in undiagnosed megaloblastic anaemia. Hydroxocobalamin injections can rarely cause hypersensitivity; check potassium early in severe megaloblastic anaemia treatment.",
+    "source": "NICE NG20 coeliac disease; BNF-aligned iron/folic acid/hydroxocobalamin dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Male hypogonadism (incl. anabolic/testosterone suppression)",
+    "title": "Hypogonadism when conceiving — stop exogenous androgens; gonadotropins, never testosterone",
+    "lines": [
+      "Scope: male hypogonadism/infertility including suppression from anabolic steroids or exogenous testosterone. Confirm with morning testosterone, LH/FSH, prolactin and semen analysis, identify primary vs secondary cause, and refer endocrinology/andrology with the partner's fertility assessment in parallel.",
+      "Stop anabolic steroids and exogenous testosterone — they suppress spermatogenesis and can cause azoospermia; recovery may take months and occasionally longer. Do not prescribe testosterone replacement to a man actively seeking fertility.",
+      "For hypogonadotropic hypogonadism seeking fertility, specialist gonadotropin therapy: hCG 500-2,500 IU subcutaneously/IM two to three times weekly to stimulate endogenous testosterone, adding FSH if spermatogenesis remains inadequate; treatment commonly continues 12-24 months with semen and hormone monitoring.",
+      "Alternatives/escalation: treat prolactinoma, haemochromatosis, obesity, opioids/glucocorticoids and other reversible causes by their own pathways. Off-label clomiphene is specialist-only with limited evidence. If sperm recovery fails, assisted reproduction/sperm retrieval options need fertility-centre discussion."
+    ],
+    "safety": "hCG/FSH: injection reactions, gynaecomastia, acne, mood change and, with hCG, rising haematocrit/oestradiol — monitor testosterone, oestradiol and haematocrit. Anabolic steroid withdrawal can cause low mood/depression and sexual symptoms; screen mood and cardiovascular/lipid/liver harm and offer support rather than substitute androgens.",
+    "source": "Society for Endocrinology male hypogonadism guideline principles and gonadotropin fertility treatment summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Male hypogonadism / low testosterone",
+    "title": "Male hypogonadism with fatigue — confirm twice, treat cause, testosterone only if not seeking fertility",
+    "lines": [
+      "Scope: fatigue with confirmed male hypogonadism — symptoms plus low morning testosterone on two occasions, with LH/FSH, prolactin, SHBG/free testosterone where indicated, and exclusion of acute illness, obesity, opioids, glucocorticoids, hyperprolactinaemia and other reversible causes. Fatigue alone is non-specific; do not treat a single low result.",
+      "If hypogonadism is confirmed, fertility is not sought and contraindications are excluded, testosterone gel is a reversible starting option: e.g. testosterone 40.5 mg transdermally once daily, adjusted in 20.25 mg steps to response/levels, maximum 81 mg/day, applied to clean dry skin per product instructions.",
+      "Alternatives: testosterone undecanoate 1,000 mg IM every 10-14 weeks (first interval may be shortened to a minimum of 6 weeks) or mixed testosterone esters 250 mg IM usually every 3 weeks, specialist-initiated with level-guided adjustment. Review symptoms, testosterone, haematocrit/haemoglobin and PSA, with prostate assessment before starting.",
+      "Alternatives/escalation: if fertility is desired, use the gonadotropin pathway instead — testosterone suppresses spermatogenesis. Treat sleep apnoea, depression, diabetes, thyroid disease and medication causes of fatigue in parallel; stop/reassess testosterone if no benefit or haematocrit rises excessively."
+    ],
+    "safety": "Testosterone: polycythaemia, acne, gynaecomastia, prostate growth/PSA rise, infertility, possible cardiovascular risk and transfer to women/children from gel sites — wash hands and cover the area. Avoid in prostate/breast cancer, untreated severe sleep apnoea, high haematocrit or when seeking fertility; monitor haematocrit and PSA.",
+    "source": "Society for Endocrinology testosterone replacement guideline and NHS shared-care/BNF-aligned gel and injection dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Male obstructive / ejaculatory / erectile cause",
+    "title": "Male-factor infertility — obstruction needs surgery/retrieval; PDE5 inhibitor for erectile cause",
+    "lines": [
+      "Scope: difficulty conceiving from male obstructive azoospermia, ejaculatory dysfunction and/or erectile dysfunction. Confirm with semen analyses, hormones (FSH, LH, morning testosterone), examination and partner assessment; normal FSH/testicular volume with azoospermia suggests obstruction. Refer andrology/fertility services early, especially with advancing partner age.",
+      "Obstruction has no effective drug treatment: options are vasovasostomy/vasoepididymostomy, transurethral resection of ejaculatory ducts for ejaculatory-duct obstruction, or sperm retrieval (PESA/MESA/TESA/micro-TESE) with ICSI, chosen by cause and couple preference.",
+      "Erectile dysfunction preventing intercourse: sildenafil 50 mg orally about 1 hour before sexual activity, adjusted within 50-100 mg per dose, maximum once daily, after cardiovascular risk assessment and medication review; tadalafil 10-20 mg orally before activity is an alternative. Counsel that stimulation is still required and review response over several attempts.",
+      "Alternatives/escalation: retrograde ejaculation/anejaculation needs specialist assessment (post-ejaculate urine, medication review — e.g. alpha-blockers/antidepressants — diabetes/neurology, sperm recovery from urine or electroejaculation/vibratory stimulation). Premature ejaculation, hypogonadism and prolactinoma follow their own pathways; stop exogenous testosterone/anabolic steroids."
+    ],
+    "safety": "PDE5 inhibitors are contraindicated with nitrates (and caution with alpha-blockers/antihypertensives) because of severe hypotension; seek emergency care for erection lasting over 4 hours, chest pain, sudden vision/hearing loss. Do not use empirical hormones/antioxidants as a substitute for timely fertility referral.",
+    "source": "ASRM male sexual dysfunction in infertility committee opinion and male infertility treatment summaries; BNF-aligned sildenafil dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Malignancy / bone metastasis / myeloma",
+    "title": "Malignant bone pain in hip — analgesia, bone-modifying agent, radiotherapy/surgery assessment",
+    "lines": [
+      "Scope: hip pain from malignancy, bone metastasis or myeloma; urgent oncology/haematology and orthopaedic assessment for pathological fracture risk, cord compression, hypercalcaemia and performance status. Disease-specific anticancer/myeloma therapy is specialist-directed and is the definitive treatment; this card covers pain and skeletal protection.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/day, plus ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe, as bone pain often responds partly to NSAIDs. Escalate to a strong opioid by the local cancer-pain pathway if pain remains moderate/severe, with laxative and antiemetic co-prescription.",
+      "Bone-modifying therapy on specialist advice: zoledronic acid 4 mg IV over at least 15 minutes every 3-4 weeks (dose-reduced for creatinine clearance 30-60 mL/min, avoided below 30), or denosumab 120 mg subcutaneously every 4 weeks, with calcium/vitamin D supplementation (at least 500 mg calcium + 400 IU vitamin D daily) unless hypercalcaemic.",
+      "Alternatives/escalation: palliative radiotherapy for localised painful metastasis, orthopaedic fixation/prophylactic stabilisation for impending or actual hip fracture, and treatment of hypercalcaemia by its emergency pathway. Review analgesia, bowel habit, sedation and function regularly."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment (common in myeloma), hypertension and interactions. Zoledronic acid: renal toxicity and hypocalcaemia — check creatinine and adjusted calcium before each dose. Denosumab: hypocalcaemia, especially in renal impairment. Both: osteonecrosis of the jaw and atypical femoral fracture — dental review, report jaw pain or new thigh/groin pain. Opioids: constipation, sedation and falls.",
+    "source": "ASCO/IMWG bone-modifying agent guidance and NHS skeletal-related-event prevention dosing; BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Meatal inflammation / pressure sore",
+    "exclude": "No drug heals catheter meatal inflammation or a meatal pressure sore; management is removing or downsizing the catheter, relieving traction with securement, hygiene and urology/continence review, reserving antibiotics for proven infection."
+  },
+  {
+    "name": "Medial epicondylalgia (golfer elbow)",
+    "title": "Golfer elbow — load modification and physiotherapy; short analgesia, avoid routine steroid injection",
+    "lines": [
+      "Scope: medial epicondylalgia (golfer elbow), a flexor-pronator tendinopathy, after excluding ulnar neuropathy, medial collateral ligament injury, arthritis and referred pain. Most cases improve without surgery over months: modify gripping/wrist-flexion load, ice after activity, counterforce brace if helpful, and progressive stretching/eccentric strengthening physiotherapy.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/day, for flare-ups.",
+      "Alternative/addition: topical NSAID gel to the medial elbow as directed on the product, or ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe; evidence for oral NSAIDs in tendinopathy is limited, so keep courses brief.",
+      "Alternatives/escalation: corticosteroid injection is not routinely recommended — any relief is short term (under about 12 weeks) with higher recurrence and worse long-term tendon outcomes, plus ulnar nerve risk at this site. Refer sports medicine/orthopaedics if pain/function remain unacceptable after 6-12 months of conservative care, or sooner for neurological symptoms or instability; PRP/shockwave evidence is limited."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions, and avoid combining oral plus topical NSAID unnecessarily in high-risk patients. Protect skin from ice burns. New ulnar-distribution tingling, hand weakness or elbow instability needs prompt reassessment.",
+    "source": "StatPearls medial epicondylitis/injection review and NHS golfer elbow guidance; BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Medical / treatment-induced ovarian failure",
+    "title": "Treatment-induced ovarian failure — physiological oestrogen replacement until about age 51",
+    "lines": [
+      "Scope: hot flushes/menopausal symptoms from medical or treatment-induced ovarian failure (chemotherapy, radiotherapy, surgery, GnRH analogues or other causes), including premature ovarian insufficiency under 40. Confirm cause/permanence, pregnancy exclusion where relevant, bone and cardiovascular risk, and whether oestrogen is safe after the underlying condition — especially hormone-sensitive cancer, where oncology must agree the plan.",
+      "Offer hormone replacement at least until the average age of natural menopause (about 51) unless contraindicated, usually at a higher, physiological dose than standard menopause HRT: e.g. transdermal estradiol patch 75-100 micrograms/day (changed per product schedule) or oral estradiol 2 mg once daily, titrated to symptoms and bone density; transdermal is preferred with VTE/cardiovascular risk, migraine or obesity.",
+      "If the uterus is present, add progestogen for endometrial protection proportionate to oestrogen dose, e.g. micronised progesterone 200 mg orally at night continuously or 300-400 mg at night for 12-14 days per month sequentially at these higher oestrogen doses, or a 52 mg levonorgestrel intrauterine system; no progestogen is needed after total hysterectomy. HRT is not contraception — add contraception if pregnancy is possible and not desired.",
+      "Alternatives: a combined oral contraceptive containing 30 micrograms ethinylestradiol, often in an extended regimen, is an alternative until about 51 for women who prefer it and are eligible. Vaginal estradiol 10 micrograms pessarily daily for 2 weeks then twice weekly treats genitourinary symptoms and can accompany systemic HRT. If oestrogen is contraindicated, non-hormonal flush treatments and bone protection need specialist selection; monitor DXA, calcium/vitamin D, lipids and blood pressure."
+    ],
+    "safety": "Oestrogen: VTE and stroke risk is higher with oral than transdermal therapy; breast tenderness, bleeding pattern change and, with combined therapy, breast cancer risk need counselling. Unopposed oestrogen with a uterus risks endometrial hyperplasia/cancer. Report unscheduled bleeding, leg swelling/chest pain or new breast lump. Do not use HRT to delay oncology follow-up after cancer treatment.",
+    "source": "NICE NG23 menopause principles and premature ovarian insufficiency hormone-therapy reviews (ESHRE/British Menopause Society-aligned dosing), summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "name": "Postictal confusion / agitation",
+    "title": "Postictal confusion/agitation — protect and observe; sedate only if dangerous or prolonged",
+    "lines": [
+      "Scope: confusion, unresponsiveness or hyperactive agitation after a seizure, usually self-limiting over minutes to hours. Protect from injury, recovery position if drowsy, check glucose, oxygen, temperature and for head injury, ongoing/non-convulsive seizure, infection, metabolic cause and alcohol/drug withdrawal; prolonged confusion needs urgent medical/neurology assessment and EEG consideration.",
+      "Most short-lived postictal agitation needs calm supervision, removal of hazards and de-escalation, not routine sedation or restraint, which can worsen agitation.",
+      "If agitation is prolonged, extremely violent or risks harm/autonomic instability, in a monitored setting: lorazepam 1-2 mg orally/IV/IM, repeated cautiously according to response and local rapid-tranquillisation protocol, especially if further seizure activity is a concern.",
+      "Alternative: haloperidol 0.5-1 mg orally (or IM if oral route impossible), repeated only on senior advice, if benzodiazepine is ineffective/contraindicated or paradoxical benzodiazepine agitation is suspected. Restart/optimise usual antiseizure medication and treat the precipitant; do not give a loading antiseizure drug for postictal confusion alone."
+    ],
+    "safety": "Lorazepam: respiratory depression, hypotension, oversedation and paradoxical agitation, especially with alcohol/opioids or in older people — monitor airway, breathing and observations. Haloperidol: QT prolongation, extrapyramidal effects and lowering of seizure threshold; check ECG/electrolytes and interacting drugs where possible.",
+    "source": "Postictal delirium/agitation reviews and acute agitation guidance for lorazepam/haloperidol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Postpartum or painless thyroiditis",
+    "title": "Postpartum/painless thyroiditis — beta-blocker for thyrotoxic symptoms, levothyroxine if hypothyroid phase needs it",
+    "lines": [
+      "Scope: destructive (painless) thyroiditis, including within 12 months postpartum, often biphasic: transient thyrotoxicosis from hormone release, then hypothyroidism, then recovery in most. Confirm with TFTs/antibodies and exclude Graves disease if thyrotoxicosis persists or worsens; monitor TFTs every 4-8 weeks through phases.",
+      "Symptomatic thyrotoxic phase: propranolol 20-40 mg orally two to three times daily (lower dose, e.g. 20 mg three times daily, if breastfeeding), titrated to pulse/tremor and stopped as free T4 normalises. Antithyroid drugs such as carbimazole do not work in destructive thyroiditis and should not be used for this phase.",
+      "Hypothyroid phase: levothyroxine 50 micrograms orally once daily initially if overt hypothyroidism, symptomatic, breastfeeding, planning pregnancy, or TSH above 10 mIU/L, titrated by TFTs every 4-6 weeks to normal TSH; milder asymptomatic subclinical hypothyroidism may be monitored.",
+      "Alternatives/escalation: after about 6-12 months of levothyroxine, a supervised taper/stop with TFT recheck 4-8 weeks later is reasonable unless pregnant/planning pregnancy or hypothyroidism persists, as some develop permanent hypothyroidism needing lifelong replacement and annual TFTs."
+    ],
+    "safety": "Beta-blockers: avoid/caution in asthma, bradycardia, heart block and decompensated heart failure; propranolol is preferred in breastfeeding at low dose but watch the infant. Levothyroxine excess causes palpitations, tremor and bone loss; take consistently apart from iron/calcium.",
+    "source": "ATA thyroid disease in pregnancy/postpartum guidance, StatPearls postpartum thyroiditis and NHS thyroiditis pathway dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Postpartum thyroiditis",
+    "title": "Postpartum thyroiditis — phase-based treatment, no antithyroid drug",
+    "lines": [
+      "Scope: painless destructive thyroiditis within 12 months of delivery/miscarriage, often thyrotoxicosis at 1-4 months then hypothyroidism at 4-8 months, with recovery in most but permanent hypothyroidism in a minority. Exclude Graves disease if thyrotoxicosis is severe, prolonged or worsening; repeat TFTs every 4-8 weeks.",
+      "Symptomatic thyrotoxic phase: propranolol 20 mg orally three times daily if breastfeeding (20-40 mg two to three times daily otherwise), titrated to symptoms/pulse and stopped as free T4 normalises. Carbimazole/propylthiouracil are ineffective because hormone is released, not newly synthesised.",
+      "Hypothyroid phase: levothyroxine 50 micrograms orally once daily initially if overt hypothyroidism, symptomatic, breastfeeding, trying to conceive, or TSH above 10 mIU/L, titrated by TFTs every 4-6 weeks; asymptomatic TSH below 10 mIU/L not planning pregnancy may be monitored every 4-8 weeks.",
+      "Alternatives/escalation: attempt levothyroxine taper after 6-12 months with TFT recheck 4-8 weeks after dose change unless pregnant/planning pregnancy; continue long term and monitor annually if hypothyroidism persists, and check TFTs in future pregnancies/postpartum."
+    ],
+    "safety": "Beta-blockers: caution in asthma, bradycardia and heart failure; observe breastfed infant for poor feeding/lethargy, though propranolol transfer is low. Levothyroxine is compatible with breastfeeding; excess causes thyrotoxic symptoms and bone loss.",
+    "source": "ATA pregnancy/postpartum thyroid guidance and StatPearls postpartum thyroiditis, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Postural orthostatic tachycardia syndrome (POTS)",
+    "title": "POTS — fluids, salt, compression and exercise first; phenotype-matched drug if needed (off-label)",
+    "lines": [
+      "Scope: sustained heart-rate rise of 30 bpm or more within 10 minutes of standing without orthostatic hypotension, with chronic orthostatic symptoms, after excluding anaemia, thyroid/adrenal disease, dehydration, arrhythmia and culprit drugs. Foundation for all: 2-3 L fluid daily, increased salt (about 8-10 g sodium chloride/day) only if safe, waist-high/abdominal compression, counter-manoeuvres and graded recumbent-to-upright exercise.",
+      "If tachycardia predominates: propranolol 10-20 mg orally up to four times daily (off-label; higher doses may be less effective), titrated to standing heart rate/symptoms.",
+      "Alternatives by phenotype, specialist-guided and off-label: midodrine 2.5-10 mg orally three times daily in daytime (last dose at least 4 hours before bed) for low standing BP/pooling; ivabradine 2.5-5 mg orally twice daily, up to 7.5 mg twice daily, if beta-blocker intolerant or BP low; fludrocortisone 0.05-0.1 mg orally once daily in the morning (maximum usually 0.2 mg daily) for hypovolaemia with salt/fluids; pyridostigmine 30-60 mg orally three times daily in selected cases.",
+      "Review benefit after several weeks and stop ineffective drugs; treat coexisting migraine, hypermobility, mast-cell or gastrointestinal symptoms by their own guidance and avoid chronic IV saline."
+    ],
+    "safety": "Salt/fludrocortisone: hypertension, oedema and hypokalaemia — avoid excess salt in hypertension, heart/kidney failure or pregnancy without specialist advice and monitor BP/potassium. Midodrine causes supine hypertension and piloerection; propranolol causes fatigue/bronchospasm and masks hypoglycaemia; ivabradine causes bradycardia, visual phosphenes and interacts with CYP3A4 inhibitors.",
+    "source": "Heart Rhythm Society POTS statement and POTS pharmacotherapy reviews for dose ranges, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pre-tibial laceration",
+    "title": "Pre-tibial laceration — wound care, elevation and simple analgesia; antibiotics only if infected",
+    "lines": [
+      "Scope: shin laceration/skin tear, often in older people with thin skin, slow to heal over weeks to months. Assess depth, haematoma, circulation, sensation, fracture/compartment signs, anticoagulant use and tetanus status; clean/irrigate, approximate flap without tension, non-adherent dressing, toe-to-knee support bandage if circulation allows, elevation above hip level, ankle exercises and regular wound review.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose in low body weight, frailty or liver disease), for the first days to weeks.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course only if pain/inflammation persists and NSAIDs are safe; many older/anticoagulated patients should avoid it.",
+      "Alternatives/escalation: tetanus booster 0.5 mL IM (Td/IPV) if immunisation is incomplete/unknown or a booster is due for a tetanus-prone wound, per national schedule, with immunoglobulin only on specialist/public-health advice for high-risk wounds in non-immune patients. No routine prophylactic antibiotic; if cellulitis develops, treat by local cellulitis guidance (e.g. flucloxacillin) and refer urgently for expanding haematoma, necrosis, exposed bone/tendon, uncontrolled bleeding or infection."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, heart failure and interaction with anticoagulants/antiplatelets, especially in older people. Compression must not impair circulation — remove and seek review for increasing pain, swelling, numbness or toe discolouration; watch for infection and delayed healing in diabetes/vascular disease.",
+    "source": "NHS pre-tibial laceration leaflets, BNF paracetamol/ibuprofen and UK tetanus immunisation principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pregnancy itch (exclude obstetric cholestasis)",
+    "title": "Pregnancy itch without obstetric cholestasis — emollients and antihistamine for sleep",
+    "lines": [
+      "Scope: itching in pregnancy only after obstetric cholestasis/intrahepatic cholestasis has been excluded with bile acids and LFTs and other causes/rash assessed; itch may precede biochemical change, so repeat bile acids/LFTs if unexplained itch persists and refer obstetrics/dermatology for rash, jaundice, dark urine/pale stool or reduced fetal movements.",
+      "Emollient liberally and frequently, plus aqueous cream with menthol 1% or calamine lotion applied to itchy areas as needed; lukewarm baths, loose cotton clothing and avoidance of fragranced products and scratching.",
+      "If itch disturbs sleep: chlorphenamine 4 mg orally every 4-6 hours as needed, maximum 24 mg in 24 hours, using the lowest effective dose, often just at night; sedation may help sleep rather than itch itself.",
+      "Alternatives: cetirizine 10 mg orally once daily or loratadine 10 mg orally once daily if a non-sedating antihistamine is preferred, on midwife/GP/pharmacist advice. Treat any specific dermatosis (eczema, polymorphic eruption, pemphigoid gestationis) by its own guidance; ursodeoxycholic acid is not for non-cholestatic itch."
+    ],
+    "safety": "Chlorphenamine causes drowsiness — avoid driving and alcohol and use caution near delivery/breastfeeding. Do not let symptomatic treatment delay rechecking for obstetric cholestasis if itch persists, especially palms/soles or at night.",
+    "source": "BMJ Best Practice gestational pruritus, NHS itch-in-pregnancy pathways and BNF antihistamine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Pregnancy or pelvic mass",
+    "title": "Constipation from pregnancy or pelvic mass — pregnancy-safe laxatives; investigate the mass",
+    "lines": [
+      "Scope: constipation attributed to pregnancy (progesterone, uterine pressure, iron) or a pelvic mass compressing bowel. A pelvic mass needs examination/imaging and gynaecology referral to exclude malignancy and obstruction; vomiting, absolute constipation, severe pain/distension or bleeding needs urgent assessment and laxatives must be avoided if obstruction is suspected.",
+      "In pregnancy, diet/fluid/activity as tolerated and review iron formulation/dose with midwife/GP. First-line: ispaghula husk 1 sachet orally twice daily in a full glass of water, or macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water, titrated to soft stool.",
+      "Alternative osmotic: lactulose 15 mL orally twice daily, titrated to response, recognising bloating/flatulence. Macrogol/lactulose and bulk-forming laxatives are the usual pregnancy choices because systemic absorption is minimal.",
+      "Alternatives/escalation: if stools are soft but hard to pass, a short course of a stimulant such as senna 15 mg orally at night may be used only on clinician/pharmacist advice in pregnancy, or glycerol suppositories for rectal loading. For a non-pregnant pelvic mass, the same laxatives may relieve symptoms but do not treat the mass, which needs cause-specific surgical/medical management."
+    ],
+    "safety": "Avoid all laxatives in suspected bowel obstruction/perforation. Bulk-forming laxatives need adequate fluid and can worsen impaction/obstruction; lactulose/macrogol can cause bloating, diarrhoea and electrolyte disturbance if overused. Avoid castor oil and high-dose magnesium salts in pregnancy.",
+    "source": "NICE CKS constipation principles, pregnancy constipation reviews (macrogol/lactulose first-line) and BNF laxative dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Pregnancy rash (PUPPP)",
+    "title": "PUPPP/polymorphic eruption of pregnancy — topical steroid and antihistamine; oral steroid if severe",
+    "lines": [
+      "Scope: intensely itchy urticarial papules/plaques usually starting in abdominal striae in late pregnancy, sparing umbilicus/palms/soles/face, benign for mother and baby and resolving days to weeks after delivery. Exclude pemphigoid gestationis (blisters, umbilical involvement), obstetric cholestasis (itch without primary rash, raised bile acids) and infection; refer dermatology/obstetrics if atypical or blistering.",
+      "Emollients plus a mid-potency topical corticosteroid, e.g. triamcinolone acetonide 0.1% cream applied thinly to affected areas two to three times daily, stepping down to once daily/stopping as itch settles; use the lowest effective potency and avoid prolonged potent steroids over large areas.",
+      "For itch/sleep: chlorphenamine 4 mg orally every 4-6 hours as needed, maximum 24 mg in 24 hours, often at night, or a non-sedating alternative such as cetirizine 10 mg orally once daily or loratadine 10 mg orally once daily on clinician/pharmacist advice.",
+      "Alternatives/escalation: widespread or refractory severe itch may need prednisolone 40 mg orally once daily for a few days then tapered over 1-2 weeks, on obstetric/dermatology advice. PUPPP alone is not an indication for early delivery."
+    ],
+    "safety": "Topical steroids: skin thinning/striae and masking infection with prolonged/potent use; systemic steroids raise glucose/BP and disturb sleep/mood, so monitor in diabetes/hypertension. Chlorphenamine causes drowsiness; avoid hydroxyzine in pregnancy, especially early pregnancy.",
+    "source": "Polymorphic eruption of pregnancy reviews/MSD Manual and BNF antihistamine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Pregnancy-associated sleep apnoea",
+    "exclude": "No drug treats pregnancy-associated obstructive sleep apnoea; management is sleep/obstetric assessment, positive airway pressure (CPAP/APAP) when indicated, positional measures and postpartum reassessment."
+  },
+  {
+    "name": "Preseptal (periorbital) cellulitis",
+    "title": "Preseptal cellulitis — oral co-amoxiclav near the eye, urgent referral if orbital signs",
+    "lines": [
+      "Scope: infection anterior to the orbital septum with eyelid erythema/swelling but normal vision, eye movements and no proptosis. Because infection is near the eye, consider same-day hospital/ophthalmology advice, especially in children, immunocompromise, sinusitis, trauma, diabetes or systemic illness; pain on eye movement, reduced vision/colour vision, proptosis, ophthalmoplegia, fever or rapid spread means possible orbital cellulitis and emergency referral.",
+      "First choice if oral therapy is appropriate (NICE, infection near eyes/nose): co-amoxiclav 500/125 mg orally three times daily for 7 days in adults, adjusted for renal function and local antimicrobial policy.",
+      "Flucloxacillin is not the NICE near-eye first choice and may miss sinus/anaerobic organisms: use flucloxacillin 500 mg to 1 g orally four times daily for 5-7 days only if a skin-break/staphylococcal source predominates and specialist/local policy explicitly advises it.",
+      "Alternatives/escalation: penicillin allergy near the eye has no direct NICE-listed oral substitute — clarithromycin 500 mg orally twice daily for 5-7 days, doxycycline 200 mg orally on day 1 then 100 mg once daily for 5-7 days total, or erythromycin 500 mg orally four times daily for 5-7 days in pregnancy are general-cellulitis alternatives and must be chosen with specialist/local antimicrobial advice, including whether added sinus/anaerobic cover (e.g. metronidazole) is needed. Severely unwell, unable to take orals or not improving within 24-48 hours needs IV antibiotics and imaging/specialist care."
+    ],
+    "safety": "Co-amoxiclav: allergy, diarrhoea/C. difficile, cholestatic jaundice and renal dose adjustment; flucloxacillin also risks cholestatic hepatitis. Clarithromycin prolongs QT and interacts widely; doxycycline causes photosensitivity/oesophagitis and is avoided in pregnancy. Safety-net explicitly for vision change or eye-movement pain.",
+    "source": "NICE NG141 cellulitis and erysipelas antimicrobial prescribing (periorbital infection), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary biliary cholangitis",
+    "title": "Primary biliary cholangitis — lifelong ursodeoxycholic acid; second-line specialist therapy if inadequate response",
+    "lines": [
+      "Scope: chronic autoimmune cholestatic liver disease under hepatology, confirmed by cholestatic LFTs/antimitochondrial antibody with or without biopsy. Treat disease progression and symptoms (itch, fatigue, bone disease, fat-soluble vitamin deficiency) and monitor for cirrhosis, portal hypertension and hepatocellular carcinoma as advised.",
+      "Ursodeoxycholic acid 13-15 mg/kg orally daily in divided doses (e.g. two divided doses), long term/lifelong, for all patients; assess biochemical response after 12 months.",
+      "Alternatives/escalation: inadequate response (e.g. alkaline phosphatase above 1.67 times upper limit of normal and/or raised bilirubin) or intolerance needs hepatology second-line therapy chosen by current local licence/approval — options may include a PPAR agonist (elafibranor or seladelpar where approved), a fibrate, or, only where it remains licensed (its EU authorisation was revoked and it was withdrawn from the US market; UK status must be checked), obeticholic acid 5 mg orally once daily initially, increased to 10 mg once daily after 3-6 months if tolerated and response inadequate, with major dose reduction/avoidance in advanced cirrhosis per label.",
+      "Symptomatic itch: emollients and, on specialist advice, bile-acid sequestrants separated from other drugs, rifampicin, naltrexone or sertraline in sequence; replace fat-soluble vitamins and manage osteoporosis by DEXA/local guidance."
+    ],
+    "safety": "Ursodeoxycholic acid: diarrhoea and weight gain; separate from bile-acid sequestrants/antacids. Obeticholic acid commonly worsens itch, raises LDL cholesterol and can cause serious liver injury/decompensation, especially if dosed incorrectly in cirrhosis — specialist initiation, current local licence check and liver monitoring only; do not start it where authorisation has been revoked/withdrawn. Avoid alcohol excess and review hepatotoxic drugs.",
+    "source": "BSG/UK-PBC primary biliary cholangitis guideline (UDCA 13-15 mg/kg/day), EMA revocation of obeticholic acid EU authorisation (2024) and US market withdrawal (2025), and PPAR-agonist approvals/product dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary nephrotic syndrome (minimal change / FSGS / membranous)",
+    "title": "Primary nephrotic syndrome — histology-guided immunosuppression under nephrology, plus supportive care",
+    "lines": [
+      "Scope: adult nephrotic syndrome from minimal change disease, primary FSGS or primary membranous nephropathy, after renal biopsy/anti-PLA2R and exclusion of secondary causes, under nephrology. All need salt restriction, diuretic for oedema, ACE inhibitor/ARB for proteinuria/BP if tolerated, statin, vaccination, bone/gastroprotection as indicated and thrombosis risk assessment, especially membranous disease with very low albumin.",
+      "Minimal change disease, initial episode: prednisolone 1 mg/kg orally once daily (maximum 80 mg) or 2 mg/kg on alternate days (maximum 120 mg), maintained at high dose for at least 4 weeks if complete remission, up to 16 weeks if not, then tapered slowly over months on nephrology advice.",
+      "Primary FSGS with nephrotic syndrome: prednisolone 1 mg/kg orally once daily (maximum 80 mg) or 2 mg/kg on alternate days (maximum 120 mg), continued for a minimum of 4 weeks and up to a maximum of 16 weeks or until complete remission, whichever is first, then tapered slowly (total glucocorticoid course about 6 months) on nephrology advice; do not keep high-dose steroid beyond 16 weeks to judge response. Steroid-resistant/dependent disease needs a calcineurin inhibitor or other specialist immunosuppression.",
+      "Alternatives/escalation: primary membranous nephropathy is risk-stratified — low risk may be supportive only; moderate/high risk usually rituximab, or cyclical corticosteroid/alkylating-agent therapy, or a calcineurin inhibitor, all nephrology-dosed with infection prophylaxis/monitoring. Frequently relapsing/steroid-dependent minimal change may need cyclophosphamide, calcineurin inhibitor, mycophenolate or rituximab. Do not start immunosuppression without nephrology, infection screening and vaccination review."
+    ],
+    "safety": "High-dose steroids: hyperglycaemia, hypertension, infection, mood/sleep disturbance, bone loss, cataract and adrenal suppression — taper, do not stop abruptly, and give steroid emergency advice. Immunosuppressants risk serious infection, cytopenia, infertility/malignancy (alkylating agents) and nephrotoxicity (calcineurin inhibitors); ACE inhibitor/ARB and diuretics need creatinine/potassium monitoring, and nephrotic patients are at high venous thromboembolism risk.",
+    "source": "KDIGO 2021 glomerular diseases guideline principles for minimal change, FSGS and membranous nephropathy, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary ovarian insufficiency",
+    "title": "Primary ovarian insufficiency — physiological hormone therapy until about age 51",
+    "lines": [
+      "Scope: loss of ovarian function before age 40 with oligo/amenorrhoea and raised FSH, after excluding pregnancy and other causes and assessing karyotype/autoimmune associations, bone health, cardiovascular risk, fertility wishes and psychological impact, under gynaecology/endocrinology. Hormone therapy is replacement, not optional menopause treatment, unless contraindicated.",
+      "Oestrogen at physiological dose until at least the average age of natural menopause (about 51 years): transdermal estradiol 100 micrograms daily by patch (75-100 micrograms/day range) or oral estradiol 2 mg once daily, titrated to symptoms and bone health.",
+      "If uterus present, add endometrial protection proportionate to the oestrogen dose: with a high-dose 100 micrograms/day estradiol patch, offer micronized progesterone 300 mg orally at night for 12-14 days each month (sequential) or 200 mg orally at night continuously, because standard-dose progesterone (200 mg sequential / 100 mg continuous) may under-protect the endometrium at that oestrogen dose; a levonorgestrel intrauterine system or another progestogen at an appropriately increased dose is an alternative by specialist choice. Oestrogen alone only if no uterus.",
+      "Alternatives: combined oral contraception is an alternative if contraception/cycle control is wanted and the woman is eligible, recognising hormone therapy may be better for bone and does not reliably prevent pregnancy (spontaneous conception can still occur). Ensure calcium/vitamin D sufficiency, weight-bearing exercise, smoking cessation, DEXA and cardiovascular risk management; fertility usually needs donor-egg IVF discussion."
+    ],
+    "safety": "Assess contraindications (breast cancer, VTE, stroke, liver disease, migraine with aura for combined contraception); transdermal estradiol has lower VTE risk than oral. Unopposed oestrogen with a uterus risks endometrial hyperplasia/cancer — report unscheduled bleeding. Progesterone can cause sedation/bloating; take at night.",
+    "source": "ESHRE/ASRM/IMS 2024 premature ovarian insufficiency guideline, suggested hormone-therapy dose tables and BMS 2024 high-dose-oestrogen progestogen guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Primary progressive aphasia",
+    "exclude": "No medicine is shown to treat primary progressive aphasia; management is speech and language therapy, communication strategies/aids, caregiver training and treatment of coexisting mood or behavioural symptoms by their own guidance."
+  },
+  {
+    "name": "Proctalgia fugax",
+    "title": "Proctalgia fugax — reassurance and warm baths; salbutamol or topical relaxant for severe attacks",
+    "lines": [
+      "Scope: brief, severe, self-limiting anorectal pain attacks lasting seconds to minutes, often at night, with normal examination between attacks, after excluding fissure, abscess, thrombosed haemorrhoid, prostatitis/gynaecological pain, inflammatory bowel disease and malignancy if red flags or atypical features. Most need explanation, reassurance, warm baths, relaxation, gentle pressure/position change and constipation avoidance, with no daily drug.",
+      "For prolonged/severe attacks, inhaled salbutamol 200 micrograms (2 puffs of 100 micrograms via metered-dose inhaler, ideally with spacer) at attack onset may shorten severe episodes, based on a small randomised trial; use only as needed for attacks.",
+      "Alternative for frequent/severe attacks, specialist/GP-guided: topical glyceryl trinitrate 0.2% ointment applied sparingly to the anal margin once or twice daily for a defined trial, or topical diltiazem 2% cream applied twice daily, recognising evidence is case-report level and timing brief attacks is difficult.",
+      "Alternatives/escalation: pelvic-floor physiotherapy/biofeedback if pelvic-floor tension coexists; persistent disabling cases need colorectal referral for consideration of local anaesthetic block, botulinum toxin or other specialist options. Simple analgesics often act too slowly for an attack."
+    ],
+    "safety": "Salbutamol: tremor, palpitations, tachycardia and hypokalaemia with repeated doses; caution in ischaemic heart disease/hyperthyroidism. Topical GTN commonly causes headache and hypotension and must not be combined with PDE5 inhibitors; diltiazem cream can irritate locally. Reassess urgently for bleeding, fever, swelling, persistent pain or change in bowel habit.",
+    "source": "Proctalgia fugax evidence-based management pathway (reassurance, warm baths, topical GTN/diltiazem, salbutamol inhalation), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

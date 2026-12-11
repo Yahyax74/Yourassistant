@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.13.23') && html.includes('APPV="3.13.23"') && html.includes('{v:"3.13.22"'), 'version 3.13.23');
+ok(html.includes('v3.13.24') && html.includes('APPV="3.13.24"') && html.includes('{v:"3.13.23"'), 'version 3.13.24');
 ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
@@ -197,9 +197,9 @@ ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
  * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
  * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
  * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
-ok(s.rxBtn === 2560, '2,560 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 4, '4 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 780, '780 positions show no Rx button at all, got ' + s.nothing);
+ok(s.rxBtn === 2744, '2,744 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 3, '3 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 597, '597 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
 ok(s.related === 87, '87 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
@@ -209,8 +209,8 @@ const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 1999 && nameCat.warn === 4 && nameCat.none === 666,
-  'unique-name counts 2669 = 1999 real + 4 warning-only + 666 none (3.13.23 guideline cards)');
+ok(names.length === 2669 && nameCat.real === 2183 && nameCat.warn === 3 && nameCat.none === 483,
+  'unique-name counts 2669 = 2183 real + 3 warning-only + 483 none (3.13.24 guideline cards)');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };
@@ -227,12 +227,8 @@ R('CPC="";cpSet("Allergic reaction")');
 ok(R('cpRxBtn("dx_chron","Chronic spontaneous urticaria",0)').includes('data-rx='), 'synonym card opens: chronic spontaneous = chronic idiopathic urticaria');
 ok(R('rxRelatedTitles("cq49_dx_chron")').includes('Urticaria'), 'synonym card labelled Related inside');
 /* Rejected related links: no button, warning text stays. */
-for (const [cc, id, nm2] of [['Seizure','dx_cyst','Neurocysticercosis (brain cyst)']]) {
-  ctx.draft = { cc, age: '35', sex: '', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };
-  R('CPC="";cpSet(' + JSON.stringify(cc) + ')');
-  const hh = R('cpRxBtn(' + JSON.stringify(id) + ',' + JSON.stringify(nm2) + ',0)');
-  ok(!hh.includes('data-rx=') && hh.includes('rxwarn'), 'rejected related card, warning kept: ' + nm2);
-}
+R('CPC="";cpSet("Seizure")');
+ok(R('cpRxBtn("dx_cyst","Neurocysticercosis (brain cyst)",0)').includes('data-rx='), 'neurocysticercosis: own guideline card now');
 ctx.draft = { cc: 'Dyspepsia', age: '35', sex: '', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };
 R('CPC="";cpSet("Dyspepsia")');
 ok(R('cpRxBtn("dx_fd","Functional dyspepsia",0)').includes('data-rx=') && !R('rxRelatedTitles(CP2.P+"_dx_fd")').some(function(x){return /gastritis/i.test(x)}), 'functional dyspepsia: own guideline card, rejected related still hidden');

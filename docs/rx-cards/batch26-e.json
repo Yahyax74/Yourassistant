@@ -1,0 +1,163 @@
+[
+  {
+    "name": "Neurogenic bowel (MS, Parkinson, stroke, spinal, dementia)",
+    "title": "Neurogenic bowel — scheduled evacuation plus titrated laxatives",
+    "lines": [
+      "Scope: constipation and/or faecal incontinence from neurological disease, after excluding obstruction, impaction with overflow, drugs and colorectal disease. Foundation is a regular bowel routine timed after meals, adequate fluid/fibre as tolerated, toileting position/access, and rectal stimulation/manual evacuation or transanal irrigation only if trained and advised by continence/neurology services.",
+      "Macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water, titrated to soft formed stool (usual range 1-3 sachets daily); for impaction use a disimpaction regimen per BNF/local protocol rather than maintenance dosing.",
+      "Add senna 7.5-15 mg orally at night (maximum 30 mg daily) if stool is soft but difficult to pass, timing the dose so evacuation follows the planned routine; glycerol suppositories or a phosphate enema may be used as part of a specialist bowel programme.",
+      "Alternatives/escalation: review constipating drugs (antimuscarinics, opioids, iron); avoid bulk-forming laxatives if fluid intake/mobility is poor or impaction is present. Refer continence, gastroenterology or spinal/MS/Parkinson services for recurrent impaction, incontinence despite routine, blood loss, weight loss or autonomic dysreflexia risk in spinal cord injury."
+    ],
+    "safety": "Over-treatment causes diarrhoea, incontinence, dehydration and electrolyte disturbance; stimulants/enemas can cause cramps and rectal trauma. In spinal cord injury above T6, bowel distension or evacuation can trigger autonomic dysreflexia — follow the individual emergency plan.",
+    "source": "NICE CKS constipation and NHS neurogenic bowel guidance; BNF macrogol/senna dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Neurological disease",
+    "exclude": "No single drug treats weight loss from neurological disease; management is cause-specific treatment plus swallow, dietetic and nutritional support, so no generic Rx card is safe."
+  },
+  {
+    "name": "Night eating syndrome (OSFED)",
+    "title": "Night eating syndrome — CBT/behavioural treatment; sertraline is the best-studied drug",
+    "lines": [
+      "Scope: evening hyperphagia and/or nocturnal ingestions with awareness/recall, morning anorexia and insomnia, after excluding sleep-related eating disorder (reduced awareness), binge-eating disorder, depression, drugs, sleep apnoea and endocrine causes. Eating-disorder/psychology assessment, regular daytime meals, sleep hygiene and CBT adapted for night eating are first-line.",
+      "If drug treatment is chosen by a specialist/prescriber, sertraline (unlicensed for night eating syndrome) 50 mg orally once daily with the evening meal, increased in 50 mg steps at intervals of at least 1 week according to response/tolerance to a usual trial range of 50-200 mg daily; assess after 8-12 weeks at a tolerated dose.",
+      "Alternatives: treat coexisting depression/anxiety or sleep disorder by their own guidelines; escitalopram and topiramate have only small/open-label or case evidence and are specialist-only. Weight-management treatment is added on its own indications, not as a substitute for eating-disorder care.",
+      "Escalation: dietitian and eating-disorder service referral, screening for diabetes/lipids/hypertension, and review if nocturnal eating is automatic with poor recall, injury risk or sedative use, suggesting a parasomnia pathway instead."
+    ],
+    "safety": "Sertraline: nausea, insomnia/activation, sexual dysfunction, hyponatraemia, bleeding risk with NSAIDs/anticoagulants, serotonin syndrome with interacting drugs and discontinuation symptoms if stopped abruptly; monitor mood/suicide risk early, especially in younger adults.",
+    "source": "Night eating syndrome treatment reviews and the randomised sertraline trial (50-200 mg/day), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Nipple thrush or vasospasm",
+    "title": "Nipple thrush or vasospasm — treat mother and baby for thrush; warmth, then nifedipine for vasospasm",
+    "lines": [
+      "Scope: breastfeeding nipple pain from Candida (burning pain, shiny/flaky nipple, baby oral thrush) or vasospasm/Raynaud phenomenon (blanching then purple/red colour change, pain with cold/after feeds). First correct attachment/positioning and exclude mastitis, bacterial infection, eczema/dermatitis and tongue-tie; the two conditions are often confused.",
+      "Thrush: treat mother and baby simultaneously. Mother: miconazole 2% cream applied sparingly to nipples after every feed for 14 days, wiping off excess before the next feed. Baby needs age-appropriate oral antifungal treatment per BNFC/local guidance. Hygiene: hand washing, change breast pads frequently, wash bras at 60°C, sterilise dummies/teats.",
+      "Ductal/deep breast thrush or persistent surface thrush despite topical treatment: fluconazole (unlicensed in breastfeeding) 150-300 mg orally as a single loading dose, then 50-100 mg orally twice daily for 10 days, continuing topical treatment and baby treatment, with review after 1 week.",
+      "Vasospasm: keep nipples warm, apply a warm compress immediately after feeds, cover breasts promptly, avoid cold and smoking/caffeine triggers. If pain persists, nifedipine modified-release 30 mg orally once daily for 2 weeks initially (may increase to 30-60 mg daily in divided/sustained-release dosing on specialist advice) is used off-label; paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/24 hours, may help pain."
+    ],
+    "safety": "Fluconazole interacts via CYP inhibition (e.g. warfarin, some statins, QT-prolonging drugs) and can cause nausea, headache and liver injury; avoid in pregnancy unless specialist advises. Nifedipine can cause headache, flushing, ankle swelling and hypotension — check blood pressure and avoid immediate-release capsules for this indication. Seek urgent care for fever, spreading redness, lump/abscess or a systemically unwell baby.",
+    "source": "NICE CKS breastfeeding problems, Breastfeeding Network thrush/Raynaud guidance and ABM persistent breastfeeding pain protocol, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Nocturnal reflux / laryngospasm",
+    "title": "Nocturnal reflux with laryngospasm — PPI trial, alginate at night, airway safety-netting",
+    "lines": [
+      "Scope: night-time gastro-oesophageal reflux with cough, choking or laryngospasm after excluding asthma, sleep apnoea, cardiac disease, allergy/anaphylaxis and primary laryngeal disease. Measures: weight loss if overweight, avoid late/heavy meals, alcohol and smoking, raise the head of the bed, and review drugs that worsen reflux or sphincter tone.",
+      "Omeprazole 20 mg orally once daily, 30-60 minutes before breakfast, for 4-8 weeks; if response is partial and reflux remains likely, specialist advice may use 20 mg twice daily before meals or switch PPI, then step down to the lowest effective dose.",
+      "Add an alginate (e.g. sodium alginate/potassium bicarbonate) 10-20 mL orally after the evening meal and at bedtime for nocturnal breakthrough, separated from other oral medicines. A bedtime H2-receptor antagonist is specialist/selected use only because tachyphylaxis develops.",
+      "Alternatives/escalation: ENT/respiratory/gastroenterology referral for recurrent laryngospasm, stridor, hoarseness, dysphagia, weight loss, anaemia, vomiting or poor PPI response; speech-and-language/laryngeal hygiene therapy may help laryngeal hypersensitivity. Do not continue high-dose PPI indefinitely without review."
+    ],
+    "safety": "PPIs: headache, GI upset, hypomagnesaemia, B12/iron malabsorption, bone fracture and enteric infection with long-term use, and interactions (e.g. clopidogrel, methotrexate). Alginates contain sodium/potassium — caution in hypertension, heart failure and renal impairment. Prolonged stridor, cyanosis or inability to breathe is an emergency.",
+    "source": "NICE CG184 gastro-oesophageal reflux disease and BNF omeprazole/alginate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Non-liver ALP: bone growth/disease, healing fracture, placenta",
+    "exclude": "No drug treats a raised alkaline phosphatase itself; physiological bone/placental sources need explanation and follow-up, while bone disease needs cause-specific investigation and treatment."
+  },
+  {
+    "name": "Nonclassic congenital adrenal hyperplasia",
+    "title": "Nonclassic CAH — treat symptoms/fertility, not the number; glucocorticoid only if indicated",
+    "lines": [
+      "Scope: adult nonclassic 21-hydroxylase deficiency presenting with hirsutism, acne, irregular periods or infertility, confirmed by endocrine assessment and distinguished from PCOS and other androgen excess. Asymptomatic non-pregnant adults should not receive glucocorticoid treatment.",
+      "For hyperandrogenism in a woman not seeking pregnancy: a combined oral contraceptive once daily if eligible after VTE/migraine/blood-pressure assessment, plus cosmetic hair removal; allow at least 6 months to judge hair response. Add spironolactone (unlicensed for hirsutism) 50 mg orally once daily, increased to 100 mg once daily if tolerated and needed, only with reliable contraception.",
+      "For patient-important hyperandrogenism refractory to the above, or infertility/anovulation when seeking pregnancy, endocrinology may use low-dose glucocorticoid, e.g. hydrocortisone 15-20 mg orally daily in 2-3 divided doses before conception and through pregnancy, or prednisolone 2.5-5 mg orally daily outside pregnancy; use the lowest effective dose and do not aim to fully suppress adrenal steroids.",
+      "Alternatives/escalation: fertility referral, genetic counselling where relevant, and monitoring of blood pressure, weight, glucose, bone health and androgens. Stress-dose glucocorticoid is needed only if cosyntropin-stimulated cortisol is suboptimal or there is iatrogenic adrenal suppression, per endocrine plan."
+    ],
+    "safety": "Combined contraceptives: VTE, migraine with aura, hypertension and smoking/age restrictions. Spironolactone: hyperkalaemia, renal impairment, postural hypotension, breast tenderness and menstrual irregularity; avoid in pregnancy. Glucocorticoid excess causes weight gain, diabetes, hypertension, osteoporosis and adrenal suppression — never stop regular therapy abruptly.",
+    "source": "Endocrine Society congenital adrenal hyperplasia guideline 2018 (nonclassic CAH recommendations) and hirsutism treatment references, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Normal pressure hydrocephalus",
+    "exclude": "No drug treatment is effective for normal pressure hydrocephalus; management is specialist assessment, CSF tap/infusion testing in selected patients and ventriculoperitoneal shunting where appropriate."
+  },
+  {
+    "name": "Normal short sleeper",
+    "exclude": "No drug treatment is indicated for a normal short sleeper who wakes refreshed without daytime impairment; management is reassurance, sleep-hygiene advice and excluding insomnia or sleep apnoea if symptoms exist."
+  },
+  {
+    "name": "Not from the chest (nose, throat, stomach)",
+    "exclude": "No single drug treats pseudo-haemoptysis from nose, throat or stomach; management is identifying and treating the exact source, with urgent assessment if bleeding is heavy or the airway is threatened."
+  },
+  {
+    "name": "Not immune to tetanus",
+    "title": "Not immune to tetanus — wound care, vaccine now, immunoglobulin for tetanus-prone wounds",
+    "lines": [
+      "Scope: a person with no, incomplete or unknown tetanus immunisation presenting with a wound. Thoroughly clean/debride the wound, assess whether it is tetanus-prone or high-risk (contamination with soil/manure, devitalised tissue, puncture/foreign body, compound fracture, burns, sepsis or delayed surgery), and do not delay prophylaxis.",
+      "Give a tetanus-containing vaccine now: for adults, Td/IPV (tetanus, low-dose diphtheria and inactivated polio) 0.5 mL intramuscularly into the deltoid, then arrange completion of the primary course/five-dose schedule through primary care at the recommended intervals.",
+      "For a tetanus-prone wound in a non-immune person, also give human tetanus immunoglobulin 250 IU intramuscularly at a different site; use 500 IU if more than 24 hours have elapsed, there is heavy contamination, or following burns, per UK Green Book/local protocol. For a clean wound, vaccine without immunoglobulin is usually sufficient.",
+      "Alternatives/escalation: antibiotics do not replace immunisation/immunoglobulin and are used only for wound infection or specific bite/contamination indications. Suspected clinical tetanus (trismus, spasms, rigidity) is an emergency needing hospital, airway support, immunoglobulin, metronidazole and intensive care."
+    ],
+    "safety": "Vaccine: local pain/swelling, fever and rare allergy. Immunoglobulin: local pain and rare hypersensitivity; record batch/site and check prior reactions. Immunosuppressed patients may not respond to vaccine and need specialist/Green Book advice even if previously immunised.",
+    "source": "UK Green Book tetanus chapter and UKHSA tetanus-prone wound guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Obesity-related hyperfiltration / FSGS pattern",
+    "title": "Obesity-related hyperfiltration/FSGS pattern — weight loss and RAAS blockade, no immunosuppression",
+    "lines": [
+      "Scope: proteinuria with obesity-related glomerulopathy/adaptive FSGS pattern, after nephrology assessment excluding primary FSGS/nephrotic syndrome, diabetic kidney disease, viral/drug causes and other glomerular disease. Cornerstones are sustained weight loss, blood-pressure and metabolic control, sodium restriction, smoking cessation and sleep-apnoea treatment.",
+      "Ramipril initially 1.25-2.5 mg orally once daily, increased at intervals of 2-4 weeks to the maximum tolerated dose up to 10 mg once daily for proteinuria/blood pressure, checking creatinine/eGFR and potassium 1-2 weeks after starting and each dose increase. Alternative if ACE-inhibitor cough/intolerance: losartan 50 mg orally once daily, increased to 100 mg once daily if tolerated.",
+      "Add dapagliflozin 10 mg orally once daily for chronic kidney disease/proteinuria where eligible by eGFR, albuminuria, diabetes status and local NICE criteria, alongside a statin and diabetes/lipid treatment on their own indications.",
+      "Alternatives/escalation: structured weight-management, GLP-1 receptor agonist or metabolic surgery assessment on obesity/diabetes criteria; do not use corticosteroids or other immunosuppression for adaptive obesity-related FSGS. Refer nephrology for rising proteinuria, falling eGFR, haematuria, oedema/hypoalbuminaemia or diagnostic doubt."
+    ],
+    "safety": "ACE inhibitors/ARBs: cough, angioedema, hyperkalaemia, renal impairment and teratogenicity — avoid in pregnancy and during acute dehydration/AKI. Dapagliflozin: genital mycotic infection, volume depletion and rare euglycaemic ketoacidosis; apply sick-day rules. Rapid weight loss needs gallstone/nutrition monitoring.",
+    "source": "KDIGO glomerular disease/CKD principles, obesity-related glomerulopathy reviews and BNF ramipril/dapagliflozin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Object in ear",
+    "exclude": "No drug removes an object from the ear; management is careful removal under direct vision or ENT referral, avoiding blind instrumentation, irrigation for button batteries/vegetable matter, and treating injury or infection afterwards."
+  },
+  {
+    "name": "Obsessive-compulsive disorder affecting eating",
+    "title": "OCD affecting eating — CBT with ERP plus an SSRI; protect nutrition",
+    "lines": [
+      "Scope: obsessions/compulsions around food, contamination, ordering, rituals or avoidance that impair eating, after distinguishing OCD from anorexia/bulimia, ARFID, psychosis and medical causes, and assessing weight, nutrition, electrolytes and suicide risk. Referral to mental-health/eating-disorder services as severity requires.",
+      "CBT including exposure and response prevention (ERP), adapted to eating-related rituals with dietetic support, is a core treatment; for moderate-severe OCD combine ERP with an SSRI rather than relying on reassurance or ritual accommodation.",
+      "Sertraline 50 mg orally once daily, increased in 50 mg steps at intervals of at least 1 week if needed and tolerated to a maximum of 200 mg daily; judge response after 12 weeks, as OCD often needs higher doses and longer than depression. Alternative: fluoxetine 20 mg orally once daily, increased gradually to a maximum of 60 mg daily in UK practice.",
+      "Alternatives/escalation: if response is inadequate, specialist options include switching SSRI, clomipramine, or antipsychotic augmentation; treat coexisting depression/anxiety and correct nutritional deficiencies. Continue effective treatment for at least 12 months before slow, planned taper."
+    ],
+    "safety": "SSRIs: nausea/appetite change, activation/insomnia, sexual dysfunction, hyponatraemia, bleeding risk and discontinuation symptoms; monitor suicide risk early and be cautious with low weight/electrolyte disturbance, QT-prolonging drugs and interacting serotonergic medicines. Clomipramine/antipsychotic augmentation need ECG, metabolic and movement-disorder monitoring.",
+    "source": "NICE CG31 obsessive-compulsive disorder and BNF sertraline/fluoxetine OCD dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Occult / insufficiency fracture",
+    "title": "Occult/insufficiency fracture — analgesia, protected loading and bone-health treatment",
+    "lines": [
+      "Scope: knee-region occult or insufficiency fracture (e.g. tibial plateau/femoral condyle) confirmed or strongly suspected on MRI after excluding malignancy, infection and inflammatory disease. Management is protected weight-bearing/crutches or brace as orthopaedics advises, physiotherapy, falls assessment and investigation of bone health (calcium, phosphate, ALP, vitamin D, PTH, renal/thyroid function, myeloma screen where indicated, DXA/FRAX).",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Add ibuprofen 400 mg orally three times daily with food for a short course only if pain requires it and NSAIDs are safe, considering fracture-healing, renal, GI and cardiovascular risks.",
+      "Ensure calcium intake of about 1,000-1,200 mg/day preferably from diet and colecalciferol 800 units (20 micrograms) orally once daily if vitamin D intake/status is inadequate; correct frank vitamin D deficiency with a loading regimen per local guidance before antiresorptive therapy.",
+      "If osteoporosis/high fracture risk is confirmed, alendronic acid 70 mg orally once weekly (swallowed whole with plain water on an empty stomach, remaining upright and fasting for at least 30 minutes) is first-line where eGFR and oesophageal/swallowing status allow, usually reviewed after 5 years. Alternatives (risedronate, zoledronic acid, denosumab or anabolic therapy) are specialist/NICE-criteria based."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, heart failure, hypertension and asthma cautions. Alendronic acid: oesophagitis, hypocalcaemia if vitamin D/calcium deficient, renal impairment, osteonecrosis of the jaw and atypical femoral fracture with long-term use; dental review and correct calcium/vitamin D first. Escalate for inability to bear weight, deformity, neurovascular symptoms or worsening pain.",
+    "source": "NICE osteoporosis/fragility fracture guidance, NOGG principles and BNF analgesic/alendronic acid dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

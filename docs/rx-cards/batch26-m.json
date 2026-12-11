@@ -1,0 +1,197 @@
+[
+  {
+    "name": "Retained foreign body",
+    "title": "Retained foreign body in wound — removal, analgesia and tetanus prophylaxis; antibiotics only if infected",
+    "lines": [
+      "Scope: penetrating wound with a retained foreign body (e.g. wood, glass, metal, thorn). No drug dissolves or expels it: imaging as indicated, wound exploration/removal (surgical referral for deep, joint, eye, neurovascular or inaccessible objects), thorough cleaning/debridement and reassessment for tendon/nerve/vessel injury are definitive.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course if safe and bleeding is controlled.",
+      "Tetanus: a wound containing a foreign body is tetanus-prone. Give a tetanus-containing vaccine dose if immunisation is incomplete/unknown or the last dose was over 10 years ago, and human tetanus immunoglobulin 250 IU intramuscularly (500 IU if over 24 hours since injury, heavy contamination or burns) if immunisation is incomplete/unknown or the wound is high-risk tetanus-prone (heavy soil/manure contamination, extensive devitalised tissue, or surgery delayed over 6 hours), at a different site from vaccine, per UK Green Book/local protocol.",
+      "Alternatives/escalation: do not give routine prophylactic antibiotics for a clean wound after prompt removal. If there is spreading cellulitis, pus, fever, delayed presentation, bite/contamination or immunocompromise, take cultures where possible and start local-policy therapy, e.g. flucloxacillin 500 mg to 1 g orally four times daily for 5-7 days, widening cover on microbiology advice; urgent surgery if abscess, necrotising infection, compartment syndrome or retained material cannot be cleared."
+    ],
+    "safety": "NSAIDs: avoid with bleeding, renal impairment, ulcer, anticoagulants or NSAID-sensitive asthma. Immunoglobulin/vaccine: allergy/anaphylaxis precautions and record batch/site. Increasing pain, swelling, redness, discharge, fever, numbness or loss of movement needs urgent review for retained material or deep infection.",
+    "source": "UKHSA Green Book tetanus guidance and human tetanus immunoglobulin SmPC dosing; BNF paracetamol/ibuprofen/flucloxacillin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Retrograde ejaculation",
+    "title": "Retrograde ejaculation — remove culprit drugs; off-label sympathomimetic if fertility sought",
+    "lines": [
+      "Scope: dry/low-volume ejaculate with sperm passing into the bladder, from alpha-blockers, antidepressants/antipsychotics, diabetes/autonomic neuropathy, prostate/bladder-neck surgery or spinal disease. Confirm with post-ejaculate urine where needed, review culprit drugs and switch/stop them only with the prescriber; no treatment is needed if fertility is not sought and the cause is benign.",
+      "If fertility is sought and a drug cause cannot be removed, urology may trial off-label pseudoephedrine 60 mg orally 1-2 hours before intercourse (some regimens use 60-120 mg 2-3 hours before; use the lowest effective dose, not daily long-term without review).",
+      "Alternative: imipramine 25-50 mg orally once daily at night (off-label; some series 25 mg twice daily), trialled for a few weeks around attempts to conceive, on specialist advice. Combination therapy is specialist-only.",
+      "Alternatives/escalation: if antegrade ejaculation is not restored, referral to fertility/urology for sperm retrieval from alkalinised post-ejaculate urine for insemination/IVF, or surgical sperm retrieval; treat erectile dysfunction and diabetes by their own guidance."
+    ],
+    "safety": "Pseudoephedrine: hypertension, tachycardia, arrhythmia, insomnia, anxiety and urinary retention — avoid/caution in uncontrolled hypertension, ischaemic heart disease, hyperthyroidism, glaucoma and with MAOIs. Imipramine: sedation, dry mouth, constipation, retention, postural hypotension, QT prolongation and toxicity in overdose; avoid with interacting serotonergic/anticholinergic drugs.",
+    "source": "EAU/AUA-aligned ejaculatory-disorder reviews for pseudoephedrine/imipramine off-label dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rhinitis medicamentosa (decongestant rebound)",
+    "title": "Rhinitis medicamentosa — stop topical decongestant, bridge with intranasal steroid",
+    "lines": [
+      "Scope: rebound nasal congestion from topical decongestant (oxymetazoline/xylometazoline/phenylephrine) used beyond about 3-5 days. The essential treatment is stopping the decongestant — abruptly, or one nostril at a time if abrupt withdrawal is intolerable — and treating the underlying rhinitis; warn congestion often worsens for several days before improving over 1-2 weeks or longer.",
+      "Fluticasone propionate nasal spray 100 micrograms (2 x 50 microgram sprays) into each nostril once daily, aimed outward without sniffing hard, continued for at least 2-4 weeks and longer if allergic/chronic rhinitis persists; saline irrigation may ease crusting/congestion.",
+      "Alternative intranasal steroid: mometasone furoate 100 micrograms (2 x 50 microgram sprays) into each nostril once daily for 2-4 weeks or longer for underlying rhinitis.",
+      "Alternatives/escalation: a short oral steroid course is only for severe obstruction preventing nasal airflow/sleep despite the above, on clinician advice, e.g. prednisolone 30 mg orally once daily for 5 days. Do not substitute oral decongestants routinely. Refer ENT/allergy if unilateral blockage, epistaxis, anosmia, polyps, septal perforation or no improvement after withdrawal."
+    ],
+    "safety": "Intranasal steroids: epistaxis, nasal irritation/ulceration and, rarely, septal perforation; avoid spraying onto the septum. Prednisolone: hyperglycaemia, hypertension, mood/sleep disturbance and infection masking — caution in diabetes, hypertension, peptic ulcer and psychiatric history. Future topical decongestant use must be limited to a few days.",
+    "source": "Rhinitis medicamentosa treatment reviews and BNF fluticasone/mometasone nasal dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rickets or osteomalacia",
+    "title": "Osteomalacia/rickets from vitamin D deficiency — loading colecalciferol then maintenance",
+    "lines": [
+      "Scope: adult osteomalacia (and, by extension, the principle in rickets) due to vitamin D deficiency, after checking 25(OH)D, calcium, phosphate, ALP, PTH, renal function and causes such as malabsorption, limited sunlight/diet, anticonvulsants or renal disease. Children with rickets, hypocalcaemia, deformity, phosphate-wasting or renal disease need paediatric/metabolic-bone specialist dosing and follow-up; the doses below are adult doses.",
+      "Colecalciferol loading orally to about 300,000 IU total over 6-10 weeks, e.g. 50,000 IU once weekly for 6 weeks or 40,000 IU once weekly for 7 weeks, using a licensed product where possible.",
+      "Then maintenance colecalciferol 800-2,000 IU orally once daily (occasionally up to 4,000 IU daily on specialist advice), usually starting about 1 month after loading, with adequate dietary calcium; add a calcium supplement only if dietary intake is insufficient or hypocalcaemia is present, per specialist/local pathway.",
+      "Alternatives/escalation: ergocalciferol is an alternative where colecalciferol is unsuitable. Activated vitamin D (alfacalcidol/calcitriol) is not routine treatment for nutritional deficiency and is reserved for renal/hypoparathyroid or other specialist indications. Recheck calcium and 25(OH)D and review pain, weakness and fractures; investigate non-response for malabsorption or phosphate wasting."
+    ],
+    "safety": "Excess vitamin D/calcium causes hypercalcaemia, hypercalciuria, renal stones and renal impairment — caution in sarcoidosis/granulomatous disease, hyperparathyroidism, renal stone disease and with thiazides/digoxin. Symptomatic hypocalcaemia (tetany, seizures, prolonged QT) needs emergency IV calcium, not oral loading alone.",
+    "source": "NICE CKS vitamin D deficiency in adults and Royal Osteoporosis Society vitamin D guideline loading/maintenance dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Right colon / small bowel source",
+    "exclude": "No drug stops bleeding from a right-colon or small-bowel source causing melena; management is resuscitation, transfusion/reversal as indicated, and localisation with endoscopy, CT angiography, capsule/enteroscopy, interventional radiology or surgery. Tranexamic acid and acid suppression are not substitutes for haemostasis in lower/small-bowel bleeding."
+  },
+  {
+    "name": "Rodent ulcer (BCC)",
+    "exclude": "A rodent ulcer is usually a nodular/ulcerated basal cell carcinoma, for which no cream or oral drug is curative treatment; management is urgent skin-cancer referral, biopsy/dermoscopy as advised, and complete surgical excision (or radiotherapy/other specialist treatment if surgery is unsuitable). Topical imiquimod/fluorouracil is only for selected small superficial BCC, not a rodent ulcer."
+  },
+  {
+    "name": "Rumination disorder",
+    "title": "Rumination disorder — diaphragmatic breathing first; baclofen only if refractory",
+    "lines": [
+      "Scope: effortless postprandial regurgitation with re-chewing, re-swallowing or spitting, without retching, after excluding reflux, gastroparesis, obstruction, eating-disorder purging and structural disease. Explain the learned abdominothoracic reflex; acid suppression alone does not treat rumination.",
+      "First-line, non-drug: postprandial diaphragmatic breathing taught by a trained clinician/speech therapist/psychologist/gastroenterology team, with biofeedback where available, practised after meals and when regurgitation threatens; dietitian and psychological support where weight loss, food avoidance or anxiety coexist.",
+      "If refractory despite behavioural therapy, gastroenterology may trial baclofen 10 mg orally three times daily (off-label; start 5 mg three times daily if sedation-prone, older or renally impaired), reviewed after a few weeks and continued only if regurgitation clearly falls.",
+      "Alternatives/escalation: treat coexisting reflux, nausea, anxiety/depression or malnutrition by their own guidance. Refer urgently for dehydration, significant weight loss, haematemesis, dysphagia or electrolyte disturbance; surgery/antiemetics are not routine rumination treatment."
+    ],
+    "safety": "Baclofen causes sedation, dizziness, confusion, weakness and hypotension, and abrupt withdrawal after regular use can cause rebound spasticity, hallucinations and seizures — taper to stop. Caution in renal impairment, older people, epilepsy and with alcohol/sedatives; advise about driving.",
+    "source": "AGA clinical practice update on rumination syndrome (diaphragmatic breathing first-line; baclofen 10 mg three times daily if refractory), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ruptured ovarian cyst",
+    "title": "Ruptured ovarian cyst in pregnancy emergency — paracetamol, observation, surgery if unstable",
+    "lines": [
+      "Scope: acute pelvic/abdominal pain attributed to a ruptured ovarian (often corpus luteum) cyst where pregnancy is possible/confirmed. First exclude ectopic pregnancy and ovarian torsion, assess haemodynamics, haemoglobin and free fluid, confirm intrauterine pregnancy/viability as appropriate, and involve gynaecology/obstetrics early; most stable cases settle with observation.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a few days until pain settles; this is the preferred analgesic in pregnancy.",
+      "Severe pain in hospital may need titrated IV opioid with an antiemetic such as ondansetron 4 mg orally/IV as needed, IV fluids, group-and-save/crossmatch, serial observations/haemoglobin and admission. Avoid NSAIDs in pregnancy unless a specialist advises otherwise, especially in the third trimester, and avoid them with ongoing bleeding.",
+      "Alternatives/escalation: haemodynamic instability, falling haemoglobin, expanding haemoperitoneum, peritonism or diagnostic uncertainty (including possible torsion/ectopic) needs emergency laparoscopy/laparotomy for haemostasis with ovarian conservation where possible. Anti-D is not given for cyst rupture itself; follow local anti-D policy only if there is a separate sensitising event/surgery indication."
+    ],
+    "safety": "Do not let analgesia mask deterioration: worsening pain, shoulder-tip pain, dizziness, tachycardia, hypotension, vaginal bleeding or reduced fetal movements (if applicable) needs urgent reassessment. Opioids cause sedation, nausea and constipation; ondansetron can prolong QT. NSAIDs in pregnancy risk fetal ductal/renal effects, particularly later in pregnancy.",
+    "source": "Ovarian cyst rupture reviews and BNF paracetamol/ondansetron dosing in pregnancy, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Salivary duct stone",
+    "title": "Salivary duct stone — hydration, sialogogues and analgesia; antibiotic only for sialadenitis",
+    "lines": [
+      "Scope: sialolithiasis causing meal-related gland pain/swelling, usually submandibular. No drug dissolves the stone: hydration, warm compresses, gland massage/milking toward the duct orifice and sialogogues (sour sweets/citrus, chewing gum) may help a small distal stone pass; persistent, recurrent or proximal stones need ENT/oral-maxillofacial referral for sialendoscopy, duct surgery or gland excision.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course if safe.",
+      "Antibiotics only if secondary bacterial sialadenitis (fever, spreading pain/swelling, pus from duct, trismus or systemic upset): flucloxacillin 500 mg to 1 g orally four times daily for 7-10 days, adjusted to local antimicrobial policy and culture where pus is available.",
+      "Alternatives/escalation: co-amoxiclav 625 mg orally three times daily for 7-10 days is an alternative per local policy (e.g. broader oral cover); penicillin allergy needs microbiology/local-policy choice such as clindamycin. Admit for IV antibiotics, imaging and drainage/surgical review if abscess, airway/floor-of-mouth swelling, dehydration or failure to improve in 48 hours."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions. Flucloxacillin/co-amoxiclav: penicillin allergy, diarrhoea/C. difficile and, for flucloxacillin, cholestatic jaundice; co-amoxiclav needs dose adjustment in renal impairment. Recurrent swelling after infection settles still needs stone assessment.",
+    "source": "NHS sialadenitis antimicrobial guidance (flucloxacillin/co-amoxiclav dosing) and sialolithiasis reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Salt, calcium or sugar disturbance",
+    "title": "Hiccups from salt/calcium/sugar disturbance — correct the metabolic cause, do not just suppress hiccups",
+    "lines": [
+      "Scope: persistent hiccups where testing shows a metabolic trigger such as hyponatraemia/hypernatraemia, hypo/hypercalcaemia, hypomagnesaemia, uraemia or hypo/hyperglycaemia. Treat the disturbance and its cause (drugs, SIADH, endocrine, renal, malignancy) with monitored correction; hiccup suppressants are adjuncts only and must not delay correction.",
+      "Hypoglycaemia: if conscious and able to swallow, fast-acting glucose 15-20 g orally, recheck in 15 minutes and repeat if still low, then long-acting carbohydrate/cause review. If unable to swallow or severely symptomatic, glucose 10% 100 mL IV (or local protocol equivalent) in hospital, recheck frequently and seek the cause, especially sulfonylurea/insulin excess.",
+      "Symptomatic hypocalcaemia (tetany, seizures, prolonged QT): calcium gluconate 10% 10-20 mL IV over 10 minutes with cardiac monitoring in hospital, repeated as required, then infusion/oral calcium and vitamin D/magnesium correction on specialist advice. Hypercalcaemia: stop culprits, IV isotonic saline rehydration if not contraindicated and urgent specialist treatment (e.g. bisphosphonate) by severity/cause — do not use a hiccup drug as treatment.",
+      "Sodium disturbance: correct slowly by cause and volume status under senior/endocrine guidance; hypertonic saline (e.g. 150 mL of 3% sodium chloride IV over 20 minutes) is only for severe symptomatic hyponatraemia in a monitored setting, aiming for a small initial rise, not normalisation. If hiccups persist after correction, baclofen 5-10 mg orally three times daily (unlicensed for hiccups) or other agents need specialist selection by comorbidity."
+    ],
+    "safety": "Over-rapid sodium correction risks osmotic demyelination (hyponatraemia) or cerebral oedema (hypernatraemia); IV calcium risks arrhythmia/extravasation injury, especially with digoxin; glucose overtreatment and recurrent hypoglycaemia are common with sulfonylureas. Baclofen causes sedation/confusion and must be tapered after regular use. Check magnesium, potassium, renal function and ECG.",
+    "source": "European/Society for Endocrinology hyponatraemia principles, BNF hypoglycaemia/hypocalcaemia dosing and persistent-hiccup reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Saphena varix",
+    "exclude": "No drug shrinks or cures a saphena varix, which is a dilated great saphenous vein at the saphenofemoral junction; management is duplex ultrasound and vascular referral for endothermal ablation, foam sclerotherapy or surgery if symptomatic/refluxing, with compression only if intervention is unsuitable. A painful, irreducible groin lump must first be distinguished from hernia and thrombophlebitis/DVT."
+  },
+  {
+    "name": "Saphenous varix / Baker cyst differential",
+    "title": "Saphenous varix vs Baker cyst — analgesia/steroid for Baker cyst; varix needs vascular treatment",
+    "lines": [
+      "Scope: this differential label must be resolved first, usually with ultrasound/duplex. A saphenous varix (dilated saphenous vein with reflux) has no curative drug and needs vascular referral for ablation/sclerotherapy/surgery if symptomatic; the drug treatment below is for a symptomatic Baker (popliteal) cyst, after excluding DVT, ruptured cyst with calf haematoma, infection and knee sepsis, and treating underlying knee osteoarthritis/meniscal disease.",
+      "For Baker cyst pain: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, plus rest/ice/elevation and physiotherapy for the knee.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if inflammation/pain persists and NSAIDs are safe; topical NSAID gel to the knee is a lower-systemic-risk alternative.",
+      "Alternatives/escalation: persistent symptomatic Baker cyst may be treated by ultrasound-guided aspiration with corticosteroid injection by a trained clinician, e.g. triamcinolone acetonide 40 mg into the cyst (or methylprednisolone acetate 40 mg) with local anaesthetic; recurrence is common if knee pathology persists. Refer orthopaedics/rheumatology for mechanical locking, large/recurrent cyst, neurovascular compression or diagnostic doubt, and vascular surgery for confirmed varix with reflux, skin change, bleeding or ulceration."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions. Steroid injection risks infection, bleeding, skin depigmentation/fat atrophy, post-injection flare and transient hyperglycaemia; do not inject through infected skin or if septic arthritis/DVT is suspected. Sudden calf pain/swelling needs same-day DVT/ruptured-cyst assessment, not simple analgesia.",
+    "source": "NICE varicose veins guidance for saphenous reflux and Baker cyst aspiration/steroid-injection series (triamcinolone/methylprednisolone 40 mg); BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Scarlet fever",
+    "title": "Scarlet fever — 10 days phenoxymethylpenicillin; notify and safety-net",
+    "lines": [
+      "Scope: group A streptococcal scarlet fever (fever, sore throat, sandpaper rash, strawberry tongue), mainly in children but also adults. Start antibiotics promptly on clinical suspicion, notify the local health-protection team per local rules, advise exclusion from school/work until at least 24 hours after starting antibiotics and feeling better, and admit if severe, dehydrated, immunocompromised or complications are suspected.",
+      "Adults and children 12 years and over: phenoxymethylpenicillin 500 mg orally four times daily for 10 days. Children: 1-11 months 62.5 mg four times daily, 1-5 years 125 mg four times daily, 6-11 years 250 mg four times daily, each orally for 10 days (confirm weight/formulation in BNF for Children).",
+      "Paracetamol at age/weight-appropriate dose for fever/sore throat (adults 500 mg to 1 g orally every 4-6 hours, maximum 4 g in 24 hours); ibuprofen may be used if safe and preferred, at BNF/BNFC dose.",
+      "Alternatives: penicillin allergy, non-pregnant and over 6 months old — azithromycin 500 mg orally once daily for 5 days in adults (children 12 mg/kg once daily, maximum 500 mg, for 5 days, by BNFC weight bands). Under 6 months: clarithromycin by BNFC weight for 10 days. In pregnancy or within 28 days after childbirth: erythromycin 500 mg orally four times daily (or 1 g twice daily) for 10 days, per UKHSA/local guidance. Seek microbiology advice for severe allergy or treatment failure."
+    ],
+    "safety": "Penicillin/macrolide allergy including anaphylaxis; macrolides prolong QT and interact with statins and many other drugs, and clarithromycin/erythromycin commonly cause GI upset. Safety-net for otitis media, sinusitis, pneumonia, rheumatic fever and post-streptococcal glomerulonephritis (dark urine, oedema, breathlessness, joint pain) in the following weeks.",
+    "source": "NICE CKS scarlet fever and NICE antimicrobial prescribing guidance for scarlet fever (phenoxymethylpenicillin 10 days), summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Scarring alopecia",
+    "title": "Scarring alopecia — early dermatology, potent topical/intralesional steroid; systemic therapy by subtype",
+    "lines": [
+      "Scope: cicatricial alopecia (e.g. lichen planopilaris/frontal fibrosing alopecia, discoid lupus, folliculitis decalvans, dissecting cellulitis). Hair already scarred does not regrow; urgent dermatology assessment, trichoscopy and usually scalp biopsy are needed because treatment differs by subtype and delay loses follicles. The regimen below is for lymphocytic scarring alopecia such as lichen planopilaris under dermatology care, not a substitute for subtype diagnosis.",
+      "Clobetasol propionate 0.05% scalp solution/foam applied thinly to the active margin once or twice daily for a defined course (often 6-12 weeks, then tapered/intermittent maintenance on dermatology advice), avoiding prolonged continuous superpotent steroid on atrophic skin.",
+      "Dermatology may add intralesional triamcinolone acetonide 5-10 mg/mL injected into the active margin every 4-6 weeks for a limited number of sessions, and/or topical tacrolimus/minoxidil as adjuncts by subtype.",
+      "Alternatives/escalation: for extensive, symptomatic or progressing lymphocytic disease, hydroxychloroquine 200 mg orally twice daily (not exceeding 5 mg/kg/day actual body weight) after baseline bloods and retinal screening, reviewed over 3-6 months; doxycycline 100 mg orally twice daily is an anti-inflammatory alternative/adjunct in selected subtypes. Neutrophilic scarring alopecias need antimicrobial/isotretinoin-based specialist regimens, and refractory disease may need methotrexate, mycophenolate or other immunosuppression — all specialist-only."
+    ],
+    "safety": "Topical/intralesional steroids: skin atrophy, telangiectasia, folliculitis and, with extensive use, systemic absorption. Hydroxychloroquine: retinal toxicity (dose by weight, eye screening), QT prolongation, cytopenias, liver/renal effects and interactions; doxycycline: photosensitivity, oesophagitis and GI upset, avoid in pregnancy/children under 12 unless specialist advises. Rapid spread, pain, pustules or scaling needs prompt review.",
+    "source": "Scarring alopecia/lichen planopilaris treatment reviews for clobetasol, intralesional triamcinolone and hydroxychloroquine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Schistosomiasis (Katayama fever)",
+    "title": "Katayama fever — steroids for the hypersensitivity illness, timed praziquantel under tropical care",
+    "lines": [
+      "Scope: acute schistosomiasis/Katayama syndrome 2-12 weeks after freshwater exposure in an endemic area, with fever, urticaria, cough, myalgia/abdominal pain and often eosinophilia. Discuss urgently with tropical/infectious-diseases services, exclude malaria and other travel infections, and assess for neurological, cardiac or severe pulmonary involvement; early serology/egg tests may be negative.",
+      "For significant Katayama symptoms, corticosteroid first under specialist advice, e.g. prednisolone 30 mg orally once daily for 5 days, then taper/stop by response and specialist plan; more severe disease may need a longer tapering course. Screen for Strongyloides risk and treat/cover before immunosuppression where advised.",
+      "Praziquantel, timed by the specialist because it acts mainly on adult worms and can flare acute symptoms if given too early: for Schistosoma mansoni/haematobium/intercalatum, 40 mg/kg orally in 2 divided doses in one day; for S. japonicum/mekongi, 60 mg/kg orally in 3 divided doses in one day, usually at/after 6-8 weeks from last exposure with steroid cover as advised.",
+      "Alternatives/escalation: repeat praziquantel about 6-8 weeks after the first course in acute infection to kill worms that were immature, and recheck serology, eosinophils, stool/urine eggs and organ involvement. Admit and seek specialist care for hypoxia, chest pain, neurological signs, severe abdominal pain, jaundice or persistent fever; chronic schistosomiasis complications need organ-specific follow-up."
+    ],
+    "safety": "Steroids: hyperglycaemia, hypertension, mood/sleep disturbance, infection masking and Strongyloides hyperinfection if unscreened. Praziquantel: nausea, dizziness, headache, abdominal pain and transient worsening of Katayama symptoms; caution with ocular/neurocysticercosis co-infection and interacting enzyme inducers. Do not delay malaria testing/treatment in a febrile traveller.",
+    "source": "WHO schistosomiasis guideline/fact sheet and UK/tropical acute schistosomiasis reviews for prednisolone and praziquantel dosing/timing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

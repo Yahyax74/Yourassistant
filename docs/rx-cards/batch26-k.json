@@ -1,0 +1,171 @@
+[
+  {
+    "name": "Pseudo-rise (muscle mass, creatine, secretion blockers, lab variation)",
+    "exclude": "No drug treatment: this is a non-GFR rise in creatinine (muscle mass/creatine supplements, tubular secretion blockers such as trimethoprim, or assay variation), managed by medication review, repeat testing and cystatin C/eGFR interpretation rather than prescribing."
+  },
+  {
+    "name": "Pseudohyponatraemia / hyperglycaemia-related low sodium",
+    "exclude": "No sodium-raising drug is indicated: measured sodium is diluted by hyperglycaemia (or assay artefact from lipids/proteins), so correct sodium for glucose and treat the underlying hyperglycaemia/volume state under DKA/HHS protocols instead."
+  },
+  {
+    "name": "Psoriatic / reactive arthritis",
+    "title": "Psoriatic/reactive arthritis — NSAID first, rheumatology DMARD if persistent",
+    "lines": [
+      "Scope: adult inflammatory knee arthritis from psoriatic arthritis or reactive arthritis after excluding septic arthritis and crystal disease; assess skin/nails, entheses, axial symptoms, preceding gut/genitourinary infection, uveitis and cardiovascular risk, and refer to rheumatology.",
+      "Naproxen 250-500 mg orally twice daily with food at the lowest effective dose for a short course (typically 2-4 weeks, then review/taper), or ibuprofen 400 mg orally three times daily with food; add paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, if needed.",
+      "Add gastroprotection where GI risk is increased, e.g. omeprazole 20 mg orally once daily while on the NSAID, per BNF/local policy.",
+      "Alternatives/escalation: intra-articular corticosteroid by a trained clinician for a persistent mono-/oligoarthritis once infection is excluded. Persistent, erosive or functionally limiting disease needs rheumatology DMARD/biologic therapy (see psoriatic arthritis card); treat a proven triggering chlamydial infection and partner(s) per sexual-health guidance — antibiotics do not treat sterile reactive joints themselves."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with renal impairment, heart failure, hypertension, peptic ulcer/GI bleeding, anticoagulants, NSAID-sensitive asthma and in pregnancy; monitor BP, renal function and GI symptoms. Do not give intra-articular steroid or DMARDs until septic arthritis is excluded.",
+    "source": "BMJ Best Practice reactive arthritis treatment algorithm; NICE NG65 spondyloarthritis and BNF naproxen/ibuprofen/paracetamol/omeprazole dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Psoriatic arthritis",
+    "title": "Psoriatic arthritis — NSAID for symptoms, specialist DMARD (methotrexate) for peripheral disease",
+    "lines": [
+      "Scope: adult psoriatic arthritis (peripheral, axial, enthesitis/dactylitis and skin/nail disease) under rheumatology; screen for cardiovascular/metabolic comorbidity, uveitis and inflammatory bowel disease, and do not delay referral for DMARD assessment.",
+      "For symptom relief: naproxen 250-500 mg orally twice daily with food, lowest effective dose for the shortest time, with omeprazole 20 mg orally once daily if GI risk is increased; paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, may be added.",
+      "Specialist-initiated conventional DMARD for peripheral disease, e.g. methotrexate 7.5-15 mg orally (or subcutaneously if intolerant/inadequate response) ONCE WEEKLY on the same weekday, titrated by rheumatology to a usual maximum of 25 mg once weekly, with folic acid 5 mg orally once weekly on a different day (regimens vary by shared-care protocol).",
+      "Alternatives/escalation: leflunomide, sulfasalazine or hydroxychloroquine in selected patterns, short bridging glucocorticoid (oral, intramuscular or intra-articular) on specialist advice, and biologic/targeted therapy (e.g. TNF, IL-17, IL-12/23 or JAK inhibitor pathways) via NICE technology appraisals if response is inadequate. Axial/enthesitis-predominant disease follows spondyloarthritis pathways and physiotherapy."
+    ],
+    "safety": "Methotrexate is teratogenic and can cause marrow, liver and lung toxicity: weekly (never daily) dosing, baseline and monitored FBC/LFT/creatinine, alcohol and interaction review (trimethoprim, NSAIDs), infection vigilance, contraception advice and shared-care monitoring are mandatory. NSAID cautions as above; avoid systemic steroids where possible as withdrawal may flare psoriasis.",
+    "source": "NICE NG65/BSR-EULAR psoriatic arthritis pathways and NHS shared-care methotrexate guidance; BNF dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Psychosis or drug-induced",
+    "title": "Psychosis, including drug-induced — stop culprit, specialist antipsychotic, safety first",
+    "lines": [
+      "Scope: adult psychosis (hallucinations, delusions, disorganisation) including drug-induced psychosis (e.g. stimulants, cannabis, steroids, dopaminergics); assess risk to self/others, capacity, physical causes (delirium, infection, metabolic, neurological), substance use and safeguarding, and involve psychiatry/crisis services urgently. Stop or reduce a culprit drug where safe and treat withdrawal/intoxication.",
+      "Antipsychotic choice and starting dose are specialist-led after baseline weight, BP/pulse, glucose/HbA1c, lipids, prolactin, movement assessment and ECG where indicated (NICE CG178): examples are risperidone 1 mg orally once daily initially, titrated to a usual 2-4 mg once daily, or olanzapine 5 mg orally once daily initially, titrated to a usual 10 mg once daily, reviewed for response over 4-6 weeks at a therapeutic dose.",
+      "Alternatives/escalation: aripiprazole, quetiapine, amisulpride or another antipsychotic chosen by adverse-effect profile and patient preference; clozapine only via specialist services for treatment-resistant schizophrenia. Acute severe agitation/distress follows local rapid-tranquillisation policy in a monitored setting — do not improvise doses. Drug-induced psychosis often settles as the culprit clears and may need only short-term treatment, decided by psychiatry."
+    ],
+    "safety": "Antipsychotics: metabolic syndrome/weight gain (especially olanzapine), extrapyramidal effects and hyperprolactinaemia (especially risperidone), QT prolongation, postural hypotension, sedation and rare neuroleptic malignant syndrome; monitor accordingly and counsel on driving, alcohol and adherence. Avoid antipsychotics as a substitute for treating delirium, withdrawal or an ongoing culprit drug.",
+    "source": "NICE CG178 psychosis and schizophrenia in adults; BNF risperidone/olanzapine dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pulled elbow (radial head subluxation)",
+    "title": "Pulled elbow — closed reduction, weight-based simple analgesia",
+    "lines": [
+      "Scope: young child (typically 1-4 years) with radial head subluxation after longitudinal traction, arm held pronated and not used, without swelling/deformity; if trauma, swelling, bruising or neurovascular concern, image and assess for fracture instead. Definitive treatment is prompt closed reduction (hyperpronation or supination-flexion) by a trained clinician; sedation is usually unnecessary.",
+      "Paracetamol 15 mg/kg orally as a single dose (maximum 1 g) if in pain, then age/weight-appropriate doses every 4-6 hours as needed, maximum 4 doses in 24 hours.",
+      "And/or ibuprofen 10 mg/kg orally as a single dose (maximum 400 mg) if aged 3 months or over and NSAIDs are safe, then age/weight-appropriate doses every 6-8 hours as needed, maximum 3 doses in 24 hours, with food/milk.",
+      "Alternatives/escalation: most children use the arm within minutes to an hour after reduction; if not using it, re-examine, consider repeat attempt by an experienced clinician, X-ray and orthopaedic/ED review, with a sling meanwhile. Advise carers not to pull or swing the child by the arm/hand."
+    ],
+    "safety": "Check weight, allergy, asthma, dehydration/renal problems and other paracetamol-containing medicines before dosing; avoid ibuprofen in infants under 3 months, dehydration, renal impairment or NSAID-sensitive asthma. Do not attempt reduction if fracture/dislocation or infection is suspected.",
+    "source": "NHS pulled-elbow guidance and paediatric emergency protocols; BNF for Children paracetamol/ibuprofen dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Pulp space infection",
+    "title": "Pulp space infection (felon) — drain tense pulp, anti-staphylococcal antibiotic",
+    "lines": [
+      "Scope: adult bacterial infection of the fingertip pulp space, usually Staphylococcus aureus after minor penetrating injury; a tense, throbbing, exquisitely tender pad needs same-day incision and drainage/decompression (hand surgery/ED) — antibiotics alone are insufficient once pus/pressure has formed. Exclude herpetic whitlow (grouped vesicles — do not incise), flexor sheath infection and osteomyelitis; check tetanus status, diabetes and immune status.",
+      "Flucloxacillin 500 mg orally four times daily for 7 days as adjunct to drainage (or first-line only in very early, non-tense infection with close review), taken on an empty stomach where possible.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours; elevate the hand and review within 24-48 hours.",
+      "Alternatives/escalation: if penicillin-allergic, clarithromycin 500 mg orally twice daily for 7 days (check interactions/QT); broader cover and IV therapy per local hand-infection policy for diabetes, immunocompromise, bite/contamination, spreading cellulitis or systemic upset. Send pus for culture at drainage."
+    ],
+    "safety": "Flucloxacillin: allergy, GI upset and rare cholestatic jaundice/hepatitis (report jaundice/dark urine, risk rises with prolonged courses); clarithromycin interacts with many drugs and prolongs QT. Worsening pain, spreading redness, numbness, pallor, fever or inability to move the finger needs urgent reassessment.",
+    "source": "MSD Manual felon and NHS hand-infection guidance; BNF flucloxacillin/clarithromycin dosing for skin and soft-tissue infection — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pulsatile tinnitus (vascular)",
+    "exclude": "No drug treats pulsatile tinnitus itself: it is a symptom of vascular/structural causes (e.g. dural fistula, carotid stenosis/dissection, paraganglioma, raised intracranial pressure) requiring ENT/neurovascular imaging and cause-specific procedural or disease treatment."
+  },
+  {
+    "name": "Purging disorder (OSFED)",
+    "title": "Purging disorder (OSFED) — psychological therapy first; no licensed anti-purging drug",
+    "lines": [
+      "Scope: adult purging disorder (recurrent self-induced vomiting and/or laxative/diuretic misuse without regular binge eating, OSFED) — eating-disorder-focused psychological therapy (e.g. CBT-ED) and dietetic/medical monitoring are the treatment; medication is not a substitute and no drug is licensed specifically for purging disorder. Assess weight/BMI, vitals, ECG, U&Es, magnesium, phosphate, bicarbonate, renal function, dental erosion and suicide risk, and refer to eating-disorder services.",
+      "Correct dehydration and electrolyte disturbance found on testing: oral electrolyte supplementation is preferred unless absorption is impaired or disturbance is severe (NICE NG69), with the preparation and dose set by the measured potassium/magnesium/phosphate and local protocol — recheck after replacement and as purging behaviour changes.",
+      "Advise gradual reduction and stopping of laxative/diuretic misuse (they do not meaningfully reduce calorie absorption), regular eating, dental review, non-acid mouthwash after vomiting and not brushing teeth immediately after vomiting.",
+      "Alternatives/escalation: emergency medical admission for severe electrolyte imbalance, dehydration, syncope, arrhythmia or organ failure. Fluoxetine 60 mg orally once daily is licensed for bulimia nervosa, not purging disorder; any antidepressant for comorbid depression/anxiety or bulimic symptoms is a specialist decision, never sole treatment."
+    ],
+    "safety": "Hypokalaemia/hypomagnesaemia can cause fatal arrhythmia, especially with QT-prolonging drugs; potassium replacement needs renal-function and ECG awareness and must not overshoot as vomiting stops. SSRIs add hyponatraemia, bleeding, serotonin-syndrome and discontinuation risks and need caution with electrolyte disturbance.",
+    "source": "NICE NG69 eating disorders: recognition and treatment; BNF fluoxetine (bulimia) dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pyogenic granuloma",
+    "title": "Pyogenic granuloma — removal with histology; topical timolol for selected small lesions",
+    "lines": [
+      "Scope: adult benign lobular capillary haemangioma — a rapidly growing friable red papule/nodule that bleeds easily; definitive treatment is usually procedural (shave/curettage with cautery, or full-thickness excision for large/recurrent lesions) with tissue sent for histology to exclude amelanotic melanoma and other mimics. Review triggers (trauma, pregnancy, retinoids/EGFR inhibitors) and refer to dermatology.",
+      "For selected small, early or periungual lesions where surgery is deferred, dermatology may use timolol 0.5% gel applied topically twice daily under occlusion (unlicensed for this indication), reviewed after a few weeks and stopped if no response or irritation occurs.",
+      "Silver nitrate chemical cautery by a clinician is an option for small lesions/nail-fold granulomas, protecting surrounding skin from staining/burns.",
+      "Alternatives/escalation: cryotherapy, pulsed-dye laser or intralesional steroid in specialist hands; oral antibiotics are not treatment unless secondary bacterial infection is present. Any atypical, pigmented, ulcerated or non-healing lesion needs urgent suspected-cancer pathway assessment rather than topical therapy."
+    ],
+    "safety": "Do not cut, tie off or burn lesions at home — heavy bleeding, infection and recurrence are common and histology is lost. Topical timolol is a beta-blocker: use caution with asthma/COPD, bradycardia/heart block and in children/pregnancy, and only on specialist advice.",
+    "source": "American Academy of Dermatology / dermatology reviews of pyogenic granuloma; topical timolol evidence summarised — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Quadriceps tendon rupture",
+    "exclude": "Definitive treatment is urgent orthopaedic assessment and usually surgical repair of the ruptured quadriceps tendon with immobilisation and rehabilitation; analgesia is generic supportive care and no drug restores tendon continuity."
+  },
+  {
+    "name": "Radiation / post-surgical rectal dysfunction",
+    "title": "Radiation/post-surgical rectal dysfunction — stool consistency, loperamide for loose-stool incontinence",
+    "lines": [
+      "Scope: adult faecal urgency/incontinence or rectal dysfunction after pelvic radiotherapy or rectal surgery; exclude recurrence, infection, overflow from impaction, bile-acid diarrhoea and sphincter injury, and refer to colorectal/continence services for pelvic-floor training, biofeedback and rectal irrigation assessment. Diet, scheduled toileting and skin protection are core treatment.",
+      "If loose stools drive incontinence and obstruction/impaction is excluded: loperamide starting very low, e.g. 500 micrograms to 2 mg orally once daily (syrup for doses under 2 mg), titrated by the patient to a formed (Bristol 3-4) stool, long-term range 0.5-16 mg orally daily in divided/as-needed doses, maximum 16 mg in 24 hours (NICE CG49).",
+      "If hard/infrequent stools or incomplete emptying predominate instead, do not use loperamide: use a laxative regimen such as macrogol compound oral powder 1 sachet orally once or twice daily in 125 mL water titrated to soft stool, on continence/colorectal advice.",
+      "Alternatives/escalation: codeine phosphate or co-phenotrope only if loperamide is not tolerated, specialist-supervised; bile-acid sequestrants if bile-acid malabsorption is proven; sacral nerve stimulation, sphincter repair or stoma surgery for refractory cases."
+    ],
+    "safety": "Loperamide: constipation, abdominal distension and, at high/abused doses, serious cardiac arrhythmia — never exceed 16 mg daily and avoid in acute undiagnosed diarrhoea, ulcerative colitis flare, hard/infrequent stools or suspected obstruction. Macrogols can cause bloating/diarrhoea and electrolyte disturbance if overused.",
+    "source": "NICE CG49 faecal incontinence in adults; BNF loperamide/macrogol dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Radiation colitis / proctitis",
+    "title": "Radiation colitis/proctitis — supportive care, sucralfate enema for chronic bleeding, specialist escalation",
+    "lines": [
+      "Scope: adult bowel inflammation after pelvic radiotherapy — acute disease (during/within weeks: diarrhoea, urgency, tenesmus, cramps) usually settles supportively, while chronic disease (months-years: bleeding, urgency, stricture/fistula) needs gastroenterology/colorectal and oncology input and exclusion of recurrence, infection and inflammatory bowel disease. Check FBC, iron status and hydration.",
+      "For diarrhoea without obstruction/infection: loperamide 2 mg orally as needed after loose stools, titrated to stool consistency, maximum 16 mg in 24 hours; maintain oral hydration/electrolytes and a low-residue diet during flares as advised by the treating team.",
+      "For chronic radiation proctitis with rectal bleeding: sucralfate enema 2 g in 30-50 mL water rectally twice daily initially (unlicensed preparation, specialist-initiated), retained as long as possible (at least 20 minutes), then tapered by response; oral sucralfate is not recommended for this.",
+      "Alternatives/escalation: topical mesalazine or corticosteroid preparations only as specialist adjuncts (evidence limited); argon plasma coagulation is first-line endoscopic therapy for persistent bleeding telangiectasia, with hyperbaric oxygen, formalin application or surgery/diversion for refractory, stricturing or fistulating disease. Correct iron deficiency and review anticoagulant/antiplatelet therapy with the prescriber — do not stop it unilaterally."
+    ],
+    "safety": "Loperamide cautions as above; sucralfate enemas can cause constipation and rectal discomfort and bind other rectal medicines. Heavy bleeding, dizziness, severe pain, fever, vomiting, obstruction or fistula discharge needs urgent assessment; biopsies and endoscopic therapy in irradiated rectum carry perforation/fistula risk and are specialist decisions.",
+    "source": "ESMO/ASCRS radiation proctitis guidance and systematic reviews; BNF loperamide dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Radiation proctitis",
+    "title": "Radiation proctitis with rectal bleeding — sucralfate enema, endoscopic therapy if persistent",
+    "lines": [
+      "Scope: adult chronic radiation proctitis presenting with rectal bleeding from friable telangiectasia months to years after pelvic radiotherapy; confirm with specialist endoscopy, exclude recurrence, haemorrhoids, infection and other bleeding sources, and check FBC/iron status and anticoagulant use. Mild bleeding may settle spontaneously.",
+      "Sucralfate enema 2 g in 30-50 mL water rectally twice daily initially (unlicensed, specialist-initiated), rolling to coat the rectum and retaining at least 20 minutes or as long as possible, then reducing frequency as bleeding settles over weeks.",
+      "Keep stools soft to reduce mucosal trauma, e.g. macrogol compound oral powder 1 sachet orally once daily in 125 mL water titrated to soft stool if constipated; treat proven iron deficiency per local protocol.",
+      "Alternatives/escalation: topical mesalazine/steroid adjuncts have limited evidence and are specialist choices; argon plasma coagulation is first-line endoscopic treatment for mild-to-moderate persistent bleeding, with repeat sessions as needed. Transfusion-dependent bleeding, ulceration, stricture or fistula needs tertiary gastroenterology/colorectal care (hyperbaric oxygen, formalin or surgical diversion in selected cases)."
+    ],
+    "safety": "Avoid NSAIDs where possible in active rectal bleeding and review antithrombotics with the prescriber rather than stopping them abruptly. Sucralfate can constipate; macrogols can cause bloating/diarrhoea. Heavy or ongoing bleeding, syncope, severe pain or fever is an emergency.",
+    "source": "ESMO guidance on chronic radiation-induced proctitis and ASCRS clinical practice guidance; BNF macrogol dosing — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rectal prolapse",
+    "exclude": "Definitive treatment of full-thickness rectal prolapse is colorectal surgical repair (abdominal or perineal approach by fitness); conservative stool-softening and pelvic-floor measures are adjuncts only and no drug corrects the prolapse."
+  }
+]

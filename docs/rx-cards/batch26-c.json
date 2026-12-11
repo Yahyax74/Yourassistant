@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Medication-induced low mood",
+    "title": "Medication-induced low mood — remove the culprit first, antidepressant only if depression persists",
+    "lines": [
+      "Scope: low mood temporally linked to a medicine or substance (e.g. corticosteroids, interferons, isotretinoin, hormonal treatments, some antivirals/antimicrobials, alcohol or sedative withdrawal); assess suicide risk, psychosis, prior depression and other causes, and confirm the timeline before labelling major depression.",
+      "Stop, reduce or substitute the culprit where safe, in agreement with the prescriber of the original indication; taper corticosteroids and other dependence-forming drugs rather than stopping abruptly, and review mood over the following days to weeks as the effect wears off.",
+      "If a depressive episode persists after the culprit is removed, or the culprit cannot be stopped and symptoms are moderate-severe, treat as depression under NICE NG222: psychological therapy and, where indicated, an SSRI such as sertraline 50 mg orally once daily, titrated by response/tolerability (usual range 50-200 mg daily), reviewed within 1-2 weeks of starting.",
+      "Alternatives: choose the antidepressant by comorbidity and interactions (e.g. avoid adding serotonergic load with tramadol/triptans/MAOIs); urgent psychiatry/crisis referral for suicidal intent, psychosis, mania or inability to self-care. Do not rechallenge with a drug that caused severe mood symptoms without specialist advice."
+    ],
+    "safety": "SSRIs: nausea, sexual dysfunction, hyponatraemia, bleeding risk with NSAIDs/anticoagulants and discontinuation symptoms if stopped suddenly; monitor for emergent suicidal thoughts early in treatment, especially in younger adults. Stopping steroids abruptly risks adrenal insufficiency; stopping antiepileptics/antipsychotics risks relapse of the underlying disease.",
+    "source": "NICE NG222 depression in adults; BNF sertraline dosing and drug-induced psychiatric effects reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Medicine or substance effect on appetite/weight",
+    "title": "Medicine/substance effect on appetite or weight — switch or mitigate, metformin for antipsychotic weight gain",
+    "lines": [
+      "Scope: weight gain or loss/appetite change caused by a medicine or substance — gain with antipsychotics (especially olanzapine/clozapine), mirtazapine, valproate, steroids, insulin/sulfonylureas; loss with stimulants, GLP-1 agonists, metformin, topiramate, alcohol or other substances. Record weight/BMI trajectory, glucose/HbA1c, lipids and BP, and exclude thyroid disease, malignancy and eating disorder where loss is unexplained.",
+      "First line: lifestyle support and, where psychiatrically/medically safe, dose reduction or switch to a lower-risk alternative (e.g. a more weight-neutral antipsychotic) with the responsible specialist; never stop clozapine, antiepileptics or steroids abruptly to chase weight.",
+      "Antipsychotic-induced weight gain: metformin (unlicensed for this use) starting 500 mg orally once daily, increasing to 500 mg twice daily over 2 weeks then by 500 mg every 2 weeks as tolerated up to 1 g twice daily, particularly with high-risk antipsychotics or >3% weight gain in the first year; GLP-1 receptor agonists may be considered by specialists if BMI >30 or cardiometabolic disease coexists and eligibility criteria are met.",
+      "Appetite/weight loss: remove or reduce the culprit, dietitian input, treat nausea/pain/depression and substance use; routine appetite stimulants such as megestrol are not recommended because harms outweigh benefit in most adults."
+    ],
+    "safety": "Metformin: GI upset, vitamin B12 lowering and rare lactic acidosis — avoid/reduce in significant renal impairment, acute illness with hypoxia/dehydration and harmful alcohol use, and stop if BMI falls below 20. Switching antipsychotics risks psychiatric relapse; GLP-1 agonists cause nausea/vomiting and need caution with gastroparesis/pancreatitis history.",
+    "source": "Carolan et al. metformin for antipsychotic-induced weight gain guideline, Schizophrenia Bulletin 2024; BNF metformin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Meniere disease",
+    "title": "Ménière disease — short vestibular suppressant for attacks, betahistine trial to reduce attack frequency",
+    "lines": [
+      "Scope: episodic vertigo with fluctuating aural fullness, tinnitus and sensorineural hearing loss; ENT/audiology assessment, exclude retrocochlear and central causes, and advise on driving/DVLA rules and attack safety. No drug restores hearing or cures the disease.",
+      "Acute attack: prochlorperazine 5-10 mg orally three times daily for a few days only (buccal 3-6 mg twice daily if vomiting; 12.5 mg IM once in severe attacks in a monitored setting), or cyclizine 50 mg orally up to three times daily short-term; stop vestibular suppressants as the attack settles so compensation is not delayed.",
+      "Prevention of attacks: trial betahistine 16 mg orally three times daily with food (maintenance 24-48 mg daily in divided doses, maximum 48 mg/day) for several months and continue only if attack frequency/severity clearly improves; evidence of benefit is modest/contested, so agree a stop date if ineffective. Salt moderation and limiting caffeine/alcohol may help some patients.",
+      "Alternatives/escalation (ENT-led): intratympanic steroid or gentamicin, endolymphatic sac surgery or labyrinthectomy for disabling refractory attacks, balancing hearing risk; hearing aids and tinnitus support for persistent loss/tinnitus. Diuretics and antivirals are not routine Ménière treatment."
+    ],
+    "safety": "Prochlorperazine/cyclizine: sedation, dry mouth, urinary retention and, with prochlorperazine, dystonia/parkinsonism and QT prolongation — avoid prolonged use and caution in Parkinson disease and older adults. Betahistine: headache and GI upset; caution in asthma and peptic ulcer, avoid in phaeochromocytoma.",
+    "source": "BNF Ménière disease and betahistine/prochlorperazine dosing; NHS Ménière guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Meniere or inner ear disease",
+    "title": "Ménière/inner-ear disease with tinnitus — treat attacks, trial betahistine, ENT for refractory disease",
+    "lines": [
+      "Scope: tinnitus/vertigo attributed to Ménière or other inner-ear disease after excluding wax, infection, ototoxic drugs, sudden sensorineural loss (urgent ENT/steroid pathway) and retrocochlear lesions; audiogram and ENT referral, with tinnitus support and hearing rehabilitation where loss persists.",
+      "Acute vertigo attack: prochlorperazine 5-10 mg orally three times daily for a few days only (buccal 3-6 mg twice daily if vomiting), or cyclizine 50 mg orally up to three times daily short-term; do not continue vestibular suppressants between attacks.",
+      "If Ménière disease is the diagnosis: trial betahistine 16 mg orally three times daily with food (maintenance 24-48 mg daily in divided doses, maximum 48 mg/day) for several months, continuing only with clear reduction in attacks — evidence is modest, so set a review/stop point. Review/stop ototoxic culprits (e.g. aminoglycosides, high-dose salicylates) where relevant.",
+      "Alternatives/escalation: ENT-led intratympanic steroid/gentamicin or surgery only for disabling refractory Ménière attacks; no drug reliably abolishes tinnitus — offer hearing aids if hearing loss, sound therapy/CBT-based tinnitus support, and treat anxiety/insomnia on their merits."
+    ],
+    "safety": "Sedating anti-vertigo drugs impair driving and increase falls; prochlorperazine can cause extrapyramidal effects and QT prolongation. Betahistine caution in asthma/peptic ulcer and avoid in phaeochromocytoma. Intratympanic gentamicin risks permanent hearing loss and imbalance.",
+    "source": "BNF Ménière disease and betahistine/prochlorperazine dosing; NHS tinnitus/Ménière guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mesenteric adenitis / Yersinia",
+    "title": "Mesenteric adenitis/Yersinia — supportive care, antibiotics only for severe or systemic disease",
+    "lines": [
+      "Scope: right iliac fossa pain/fever from mesenteric adenitis or Yersinia ileitis mimicking appendicitis, in an adult; surgical assessment/imaging where appendicitis cannot be excluded, stool culture/PCR and blood cultures if systemically unwell. Most cases are self-limiting.",
+      "Supportive: oral/IV hydration and paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, until pain and fever settle over days; avoid antimotility drugs in febrile/inflammatory diarrhoea.",
+      "Antibiotics only for severe, systemic, bacteraemic or immunocompromised disease, guided by microbiology/susceptibilities: ciprofloxacin 500 mg orally twice daily for 7-10 days, or co-trimoxazole 960 mg orally twice daily for 5 days as an alternative; severe sepsis needs IV therapy (e.g. a third-generation cephalosporin ± aminoglycoside) under local antimicrobial policy.",
+      "Alternatives/escalation: Yersinia is typically resistant to penicillins/first-generation cephalosporins, so do not rely on amoxicillin/co-amoxiclav. Antibiotics do not prevent post-infectious reactive arthritis/erythema nodosum; worsening peritonism needs surgical review regardless of a Yersinia label."
+    ],
+    "safety": "Ciprofloxacin: tendon rupture, QT prolongation, CNS effects, dysglycaemia and aortic aneurysm risk — reserve for where benefit outweighs harm and counsel to stop and seek help for tendon pain. Co-trimoxazole: hyperkalaemia, renal injury, myelosuppression and severe skin reactions; check interactions (warfarin, methotrexate).",
+    "source": "IDSA infectious diarrhoea guidance and Yersinia treatment reviews; BNF ciprofloxacin/co-trimoxazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic alkalosis from vomiting/diuretics (find cause)",
+    "title": "Metabolic alkalosis from vomiting/diuretics — saline plus potassium chloride, and stop the losses",
+    "lines": [
+      "Scope: chloride-responsive metabolic alkalosis from vomiting/NG losses or diuretics; find and treat the cause (obstruction, gastroparesis, hyperemesis, diuretic misuse), check U&E, magnesium, calcium, blood gas and urine chloride, and assess volume status and ECG if potassium is low.",
+      "Replace chloride and volume with 0.9% sodium chloride IV, rate/volume guided by dehydration, cardiac/renal status and ongoing losses, plus potassium chloride replacement (oral if mild and absorbing, IV with cardiac monitoring if severe/symptomatic, per local protocol) — alkalosis will not correct until potassium and chloride are repleted; also replace magnesium if low.",
+      "Stop or reduce the culprit diuretic where safe and control vomiting, e.g. ondansetron 4 mg orally/IV as needed, while treating the underlying cause; a PPI may reduce gastric acid losses where NG aspiration/vomiting is ongoing, on specialist advice.",
+      "Alternatives: if volume-overloaded (e.g. heart failure) and saline cannot be given, acetazolamide 250-375 mg orally/IV once or twice daily promotes bicarbonate excretion under specialist supervision with close electrolyte monitoring."
+    ],
+    "safety": "Over-rapid saline risks pulmonary oedema in cardiac/renal disease; IV potassium risks hyperkalaemia/arrhythmia and extravasation injury — monitor U&E and ECG. Acetazolamide worsens potassium/phosphate losses and can cause metabolic acidosis; ondansetron prolongs QT.",
+    "source": "Metabolic alkalosis clinical reviews (chloride-responsive management); BNF sodium chloride/potassium/acetazolamide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic alkalosis, saline-resistant",
+    "title": "Saline-resistant metabolic alkalosis — treat mineralocorticoid excess or tubular cause, not saline",
+    "lines": [
+      "Scope: metabolic alkalosis with high urine chloride that will not correct with saline — primary aldosteronism, Cushing syndrome, liquorice, Liddle syndrome, Bartter/Gitelman syndromes, severe potassium/magnesium depletion or ongoing diuretic effect; check BP, U&E, magnesium, renin/aldosterone and cortisol pathway as indicated, with endocrine/nephrology input.",
+      "Replete potassium chloride and magnesium (oral or IV by severity/local protocol) and stop culprits such as liquorice or unnecessary diuretics; correction of potassium/magnesium depletion is essential before judging response.",
+      "Mineralocorticoid excess: spironolactone starting 12.5-25 mg orally once daily, titrated gradually to BP/potassium (usual maximum 100 mg/day; a higher starting dose such as 50 mg/day only for severe disease/profound hypokalaemia on specialist advice) — eplerenone starting 25 mg orally twice daily is an alternative if endocrine side effects limit spironolactone, while arranging definitive treatment — adrenalectomy for a unilateral aldosterone-producing adenoma, or Cushing-directed therapy.",
+      "Alternatives: amiloride (specialist-led) for Liddle syndrome or Bartter/Gitelman potassium wasting, with potassium/magnesium supplements; acetazolamide 250-375 mg orally/IV once or twice daily only as a specialist adjunct where bicarbonate must be lowered and volume status precludes saline."
+    ],
+    "safety": "Spironolactone/eplerenone/amiloride: hyperkalaemia and renal deterioration, especially with ACE inhibitors/ARBs, trimethoprim or CKD — monitor U&E/creatinine after starting and dose changes; spironolactone also causes gynaecomastia/menstrual disturbance. Do not give large saline loads expecting correction; it mainly raises BP/oedema risk here.",
+    "source": "Metabolic alkalosis and primary aldosteronism management reviews; BNF spironolactone/eplerenone dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic syndrome / insulin resistance pattern",
+    "title": "Metabolic syndrome — no single drug; treat each component and overall cardiovascular risk",
+    "lines": [
+      "Scope: central obesity with raised BP, dyslipidaemia and impaired glucose/insulin resistance; assess QRISK, HbA1c, lipids, BP, smoking, fatty liver, sleep apnoea and PCOS where relevant. Lifestyle change (weight loss, Mediterranean-style diet, activity, smoking cessation) is the treatment that improves every component.",
+      "Lipids/CVD risk: atorvastatin 20 mg orally once daily for primary prevention where NICE criteria are met (e.g. QRISK3 ≥10% or diabetes with additional risk), titrated/escalated per lipid response and secondary-prevention guidance; treat severe hypertriglyceridaemia specifically to prevent pancreatitis.",
+      "Blood pressure: treat to NICE NG136 targets, e.g. amlodipine 5 mg orally once daily or an ACE inhibitor/ARB chosen by age, ethnicity, diabetes and albuminuria, titrated with U&E/BP monitoring.",
+      "Glucose: intensive lifestyle/diabetes-prevention programme for non-diabetic hyperglycaemia, with metformin considered under NICE criteria if glucose keeps rising despite lifestyle measures; if type 2 diabetes is present, glucose-lowering therapy follows NICE NG28, prioritising agents with cardiovascular/renal benefit and weight neutrality or loss where indicated. Weight-management drugs/surgery only within eligibility and specialist pathways."
+    ],
+    "safety": "Statins: muscle pain/rhabdomyolysis rarely, liver enzyme rises and interactions (clarithromycin, ciclosporin); avoid in pregnancy. ACE inhibitors/ARBs: cough, angioedema, hyperkalaemia/renal injury and fetal toxicity. Metformin: GI upset, B12 lowering, rare lactic acidosis in renal impairment/acute illness.",
+    "source": "NICE NG238 cardiovascular risk/lipids, NG136 hypertension, NG28 type 2 diabetes and diabetes-prevention guidance; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Metabolic/endocrine (thyroid, diabetes, kidney/liver, B12/zinc)",
+    "title": "Metabolic/endocrine smell or taste loss — correct the specific deficiency or organ disease",
+    "lines": [
+      "Scope: loss/distortion of smell or taste attributed to thyroid disease, diabetes, kidney/liver disease, or vitamin B12/zinc deficiency; confirm with TSH/free T4, HbA1c, U&E/LFTs and B12 (zinc only where deficiency is plausible), review culprit drugs, and do not miss sinonasal, post-viral or neurological causes.",
+      "Vitamin B12 deficiency with neurological involvement: hydroxocobalamin 1 mg IM on alternate days until no further improvement, then 1 mg IM every 2 months; without neurological involvement, 1 mg IM three times a week for 2 weeks, then 1 mg every 2-3 months if the cause is not dietary — and investigate/treat the cause (pernicious anaemia, malabsorption, metformin, diet).",
+      "Thyroid/diabetes/kidney/liver disease: treat the underlying disorder to its own guideline targets (e.g. levothyroxine replacement for hypothyroidism, diabetes and CKD/liver care pathways); smell/taste recovery, if it occurs, follows control of the cause over weeks to months and is not guaranteed.",
+      "Alternatives: zinc supplementation only for proven zinc deficiency under specialist/dietitian supervision — empiric high-dose zinc is not recommended and can cause copper deficiency. Olfactory training and ENT referral for persistent loss; safety advice on smoke/gas alarms and food expiry dates."
+    ],
+    "safety": "Hydroxocobalamin is generally well tolerated; caution with cobalt allergy and monitor potassium early in severe megaloblastic anaemia treatment. Excess zinc causes nausea, copper-deficiency anaemia/neutropenia and neurological harm; intranasal zinc products have been linked to permanent smell loss and must be avoided.",
+    "source": "BNF hydroxocobalamin dosing; NICE vitamin B12 deficiency guidance and smell/taste disorder reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Microsporidia diarrhoea",
+    "title": "Microsporidia diarrhoea in HIV — immune reconstitution first, albendazole by species",
+    "lines": [
+      "Scope: chronic watery diarrhoea/malabsorption from intestinal microsporidiosis, usually with advanced HIV (CD4 often <100 cells/mm3); confirm species where possible, assess hydration/nutrition, exclude co-pathogens, and involve HIV/infectious-diseases specialists. Species determines drug response.",
+      "Start or optimise antiretroviral therapy to restore CD4 count (>100, ideally >200 cells/mm3) with fluid/electrolyte and nutritional support — this is the best treatment, especially for Enterocytozoon bieneusi, for which no reliably available specific drug exists (fumagillin 60 mg orally daily is effective but generally unavailable/toxic; nitazoxanide 1,000 mg orally twice daily is a weak-evidence alternative (response may be minimal at low CD4 counts)).",
+      "Microsporidia other than E. bieneusi (e.g. Encephalitozoon intestinalis): albendazole 400 mg orally twice daily, continuing until the CD4 count has been >200 cells/mm3 for more than 6 months after starting ART, per HIV opportunistic-infection guidance (if CD4 is already >200 cells/mm3, continue until symptoms resolve).",
+      "Alternatives/escalation: disseminated Trachipleistophora/Anncaliia disease needs itraconazole 400 mg orally daily plus albendazole 400 mg twice daily under specialist care; ocular disease needs ophthalmology and topical therapy. Antimotility agents only cautiously once invasive co-infection is excluded."
+    ],
+    "safety": "Albendazole: liver injury, marrow suppression and alopecia — monitor FBC/LFTs on prolonged courses and avoid in the first trimester of pregnancy. Itraconazole: QT prolongation, heart failure and major CYP interactions including with antiretrovirals; check levels/interactions. Watch for immune reconstitution inflammatory syndrome after ART starts.",
+    "source": "NIH/CDC HIV opportunistic infections guideline: microsporidiosis, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mild hypothermia",
+    "exclude": "No drug treats mild hypothermia (core 32-35 C); management is removal from cold, dry insulation/passive and active external rewarming, warm oral fluids if alert, monitoring and treating the underlying cause."
+  },
+  {
+    "name": "Mitral stenosis / pulmonary hypertension",
+    "title": "Mitral stenosis with pulmonary hypertension — decongest, control rate, warfarin if AF/thrombus, valve intervention",
+    "lines": [
+      "Scope: breathlessness/haemoptysis from mitral stenosis with pulmonary hypertension; urgent assessment for pulmonary oedema/major haemoptysis, echocardiography and cardiology/heart-team referral. Drugs relieve congestion and rate but do not open the valve; pulmonary vasodilators for group 2 (left-heart) pulmonary hypertension are not routine and need a pulmonary hypertension centre.",
+      "Congestion: furosemide 40 mg orally once daily initially, titrated to breathlessness, weight, BP, U&E and renal function (IV furosemide in acute pulmonary oedema under hospital protocol); salt/fluid advice and treat precipitants such as anaemia, infection, pregnancy load or fast AF.",
+      "Rate control, especially in AF: a beta-blocker such as bisoprolol 2.5-5 mg orally once daily titrated to resting heart rate and BP (rate-limiting calcium-channel blocker or digoxin are alternatives by comorbidity/specialist advice) to prolong diastolic filling.",
+      "Anticoagulation: warfarin, target INR 2.0-3.0, if AF (paroxysmal/persistent/permanent), previous embolism or left atrial thrombus — DOACs must not be used in moderate-severe rheumatic mitral stenosis with AF. Definitive treatment is percutaneous balloon mitral commissurotomy if anatomy is favourable, otherwise surgery, for symptomatic significant stenosis."
+    ],
+    "safety": "Diuretics/beta-blockers: hypotension, renal injury, electrolyte disturbance, bradycardia and bronchospasm (beta-blocker); over-diuresis drops preload and cardiac output in fixed stenosis. Warfarin: bleeding, many interactions and fetal harm; haemoptysis on anticoagulation needs urgent specialist balancing of bleeding versus thrombus risk — do not stop or reverse without cardiology input unless life-threatening.",
+    "source": "ESC/EACTS valvular heart disease guidance on mitral stenosis; BNF furosemide/bisoprolol/warfarin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Motor neuron disease",
+    "title": "Motor neuron disease — riluzole for ALS, plus proactive symptom and multidisciplinary care",
+    "lines": [
+      "Scope: progressive weakness from motor neuron disease; neurology-led multidisciplinary care (respiratory, nutrition/gastrostomy, speech, physio/OT, palliative care) with advance care planning. No drug cures or reverses MND.",
+      "Amyotrophic lateral sclerosis (including progressive bulbar palsy): riluzole 50 mg orally twice daily, 12 hours apart on an empty stomach (oral suspension if swallowing is difficult), started by a neurology specialist to extend life/time to ventilation by a modest amount; not licensed for other MND forms.",
+      "Symptoms: baclofen for spasticity starting 5 mg orally three times daily, titrated slowly to effect/tolerability; treat cramps, sialorrhoea, pseudobulbar affect, pain, constipation, anxiety/depression and breathlessness on their merits with specialist/palliative input, and review drugs that worsen weakness or sedation.",
+      "Alternatives/escalation: non-invasive ventilation and gastrostomy decisions by respiratory/nutrition assessment and patient preference; edaravone and other disease-modifying options are not NICE-recommended routine UK care — any use is specialist/trial based. Early referral avoids crisis decisions."
+    ],
+    "safety": "Riluzole: nausea, asthenia, dizziness, raised transaminases, neutropenia and rare interstitial lung disease — baseline and periodic FBC/LFT monitoring (monthly for 3 months, then 3-monthly for the first year), stop and seek advice for fever, jaundice or breathlessness, and avoid in significant liver disease/pregnancy. Baclofen: sedation, weakness and falls; taper rather than stopping abruptly after regular use.",
+    "source": "NICE TA20 riluzole and NG42 motor neurone disease; BNF riluzole/baclofen dosing and shared-care monitoring, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "MRKH / absent womb (Müllerian agenesis)",
+    "exclude": "No drug creates a uterus or vagina in MRKH/Mullerian agenesis and ovarian hormone production is usually normal, so hormone replacement is not routinely needed; care is specialist counselling, vaginal dilation first-line if wanted, surgery only if dilation fails or is declined, renal/skeletal screening and fertility advice."
+  },
+  {
+    "name": "MS relapse or CNS inflammation",
+    "title": "MS relapse/CNS inflammation — high-dose methylprednisolone early, after excluding pseudo-relapse",
+    "lines": [
+      "Scope: new/worsening neurological symptoms lasting >24 hours after ≥1 month of stability, without infection/fever (pseudo-relapse); contact the MS/neurology team promptly, screen for urinary/other infection, and distinguish other CNS inflammation (NMOSD, MOGAD, ADEM, vasculitis, infection) which may need different urgent therapy.",
+      "Functionally limiting relapse: methylprednisolone 500 mg orally once daily in the morning with food for 5 days, started as early as possible and within 14 days of onset; no taper is needed after this course and lower doses should not be used. Steroids hasten recovery but do not improve final outcome or prevent future relapses.",
+      "Alternatives: methylprednisolone 1 g IV once daily for 3-5 days if oral treatment has failed/not been tolerated, or for severe relapse needing admission, under neurology supervision; plasma exchange is a specialist option for severe steroid-refractory attacks, especially in NMOSD.",
+      "Supportive: gastroprotection (e.g. omeprazole 20 mg orally daily during the course) if peptic ulcer/gastritis risk, NSAID or antithrombotic use; monitor glucose/BP/mood/sleep, treat spasticity/pain/bladder symptoms, and arrange rehabilitation and disease-modifying therapy review after the relapse."
+    ],
+    "safety": "High-dose steroids: hyperglycaemia (warn people with diabetes to monitor closely), hypertension, fluid retention, insomnia, mood elevation/psychosis, dyspepsia/GI bleeding and infection masking; repeated frequent courses risk avascular necrosis, osteoporosis and adrenal suppression — do not keep steroids at home for self-treatment of future relapses without specialist agreement.",
+    "source": "NICE NG220 multiple sclerosis in adults: relapse treatment; BNF methylprednisolone/omeprazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

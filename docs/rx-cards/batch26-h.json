@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Pelvic disease",
+    "exclude": "This broad label has no single drug treatment; sexual dysfunction from pelvic disease needs cause-specific gynaecology/urology assessment and treatment of the underlying lesion, infection or pain syndrome."
+  },
+  {
+    "name": "Pelvic mass / obstructed return",
+    "exclude": "No drug relieves venous or lymphatic return obstructed by a pelvic mass; management is urgent imaging and treatment of the mass, leg elevation/compression if arterial supply allows, and anticoagulation only if thrombosis is confirmed."
+  },
+  {
+    "name": "PEP adverse effects / interactions to manage",
+    "title": "HIV PEP adverse effects/interactions — support completion, avoid cation antacids with raltegravir",
+    "lines": [
+      "Scope: adverse effects or interactions during HIV post-exposure prophylaxis, usually tenofovir disoproxil/emtricitabine 245/200 mg orally once daily plus raltegravir 1200 mg orally once daily for a minimum of 28 days. Do not stop or swap PEP without urgent sexual-health/HIV specialist advice; check every prescribed, over-the-counter and herbal medicine against an HIV interactions checker.",
+      "Nausea/vomiting: take with food if that helps and seek advice promptly if vomiting threatens doses; an antiemetic such as ondansetron 4 mg orally as needed (up to three times daily for a short period) may be prescribed. Diarrhoea: hydration and loperamide 4 mg orally initially, then 2 mg after each loose stool, maximum 16 mg in 24 hours, for a short period if no blood/fever.",
+      "Interactions: avoid antacids containing aluminium, magnesium or calcium and calcium/iron/magnesium or multivitamin supplements while on once-daily raltegravir, as cations reduce its absorption; if such treatment cannot be avoided, the specialist may switch to raltegravir 400 mg orally twice daily with separation, or another third agent such as dolutegravir 50 mg orally once daily (also cation-sensitive, so timing advice is essential).",
+      "Alternatives/escalation: baseline and follow-up renal/liver bloods and HIV testing per protocol; renal impairment, pregnancy, hepatitis B, rash, jaundice, severe vomiting/diarrhoea, muscle pain or inability to complete doses needs same-day specialist review for regimen change rather than simple discontinuation. If more than 48 hours have elapsed since the last dose, contact the clinic urgently."
+    ],
+    "safety": "Common effects are nausea, diarrhoea, headache, fatigue, abdominal pain, dizziness, insomnia and rash; tenofovir can impair renal function and raltegravir rarely causes hypersensitivity or muscle injury. Ondansetron prolongs QT and constipates; loperamide must not mask infective or bloody diarrhoea. Never double a missed PEP dose.",
+    "source": "BASHH UK guideline for HIV post-exposure prophylaxis 2021 (2023 amendment) and BNF ondansetron/loperamide dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Perforated drum",
+    "title": "Perforated eardrum with pain/discharge — keep dry, analgesia, non-ototoxic drops only if infected",
+    "lines": [
+      "Scope: tympanic membrane perforation presenting with ear pain or discharge, from infection or trauma. Keep the ear dry, do not irrigate, insert objects or use over-the-counter drops, and arrange ENT/audiology follow-up; most traumatic perforations heal spontaneously. Urgent ENT assessment for vertigo, facial weakness, severe hearing loss, mastoid pain/swelling or head injury.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources; add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe.",
+      "If there is infected discharge, after aural toilet a non-ototoxic topical fluoroquinolone may be used on ENT/local protocol advice, e.g. ciprofloxacin 0.3%/dexamethasone 0.1% ear drops, 4 drops into the affected ear twice daily for 7 days, lying with the ear up for a few minutes. A dry, uninfected traumatic perforation needs no routine antibiotic drops or oral antibiotic.",
+      "Alternatives/escalation: acute otitis media with perforation, spreading cellulitis, diabetes/immunocompromise or failure to improve needs systemic antibiotic and ENT advice by local antimicrobial guidance. Persistent perforation or conductive hearing loss after healing time may need myringoplasty/tympanoplasty assessment."
+    ],
+    "safety": "Avoid aminoglycoside-containing ear drops (e.g. neomycin/gentamicin preparations) and alcohol/acid drops with a perforation because of ototoxicity and pain. NSAIDs: GI, renal, cardiovascular and asthma cautions. Water entry, swimming and forceful nose-blowing can reintroduce infection until cleared.",
+    "source": "BNF paracetamol/ibuprofen dosing and tympanic membrane perforation/chronic suppurative otitis media treatment reviews for topical fluoroquinolone use, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Perforated eardrum",
+    "title": "Perforated eardrum with hearing loss — protect the ear, treat infection, ENT/audiology follow-up",
+    "lines": [
+      "Scope: tympanic membrane perforation presenting mainly with hearing loss. Confirm with otoscopy, document hearing, keep the ear dry and arrange ENT/audiology follow-up; many perforations close spontaneously over weeks, but persistent perforation causes conductive loss and recurrent infection risk. Sudden sensorineural loss, vertigo or facial weakness is not explained by a simple perforation and needs urgent assessment.",
+      "No drug closes a perforation. For pain use paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, with ibuprofen 400 mg orally three times daily with food for a short course if needed and safe.",
+      "If discharge/infection is present, after aural toilet use only a non-ototoxic topical fluoroquinolone on ENT/local protocol advice, e.g. ciprofloxacin 0.3%/dexamethasone 0.1% ear drops, 4 drops into the affected ear twice daily for 7 days. Do not use routine oral antibiotics for a dry traumatic perforation.",
+      "Alternatives/escalation: hearing aids are used cautiously and only with ENT/audiology advice while a perforation persists. Non-healing perforation, recurrent discharge, cholesteatoma concern or significant conductive loss needs ENT consideration of myringoplasty/tympanoplasty."
+    ],
+    "safety": "Avoid aminoglycoside ear drops, alcohol/acid preparations, irrigation and water entry with a perforation because of ototoxicity and middle-ear infection. Reassess urgently for worsening pain, discharge, fever, vertigo or further hearing drop.",
+    "source": "BNF paracetamol/ibuprofen dosing and tympanic membrane perforation treatment reviews for topical fluoroquinolone use, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pericarditis",
+    "title": "Acute pericarditis — full-dose NSAID/aspirin plus colchicine, taper by symptoms and CRP",
+    "lines": [
+      "Scope: acute pericarditis after excluding myocardial infarction, aortic dissection, pulmonary embolism and tamponade, and seeking a cause (viral/idiopathic, post-MI, uraemia, TB, autoimmune, malignancy). Restrict strenuous exercise until symptoms and inflammatory markers settle; admit if fever, large effusion, tamponade, immunosuppression, anticoagulant use or failure to respond.",
+      "Ibuprofen 600 mg orally three times daily with food for 1-2 weeks, continued until pain resolves and CRP normalises, then tapered by 200-400 mg every 1-2 weeks. Alternative, especially if already taking aspirin or with ischaemic heart disease: aspirin 750-1000 mg orally three times daily for 1-2 weeks, then taper by 250-500 mg every 1-2 weeks. Add gastroprotection, e.g. omeprazole 20 mg orally once daily while on high-dose NSAID/aspirin.",
+      "Add colchicine 0.5 mg orally twice daily if body weight is 70 kg or more, or 0.5 mg orally once daily if under 70 kg, for 3 months for a first episode (at least 6 months for recurrence), reducing dose for intolerance or renal/hepatic impairment and interacting drugs.",
+      "Alternatives/escalation: if NSAID/aspirin is contraindicated, not tolerated or ineffective, or there is a specific indication, cardiology may use prednisolone about 0.2-0.5 mg/kg orally once daily with a very slow taper while continuing colchicine. Treat the underlying cause; tamponade needs emergency pericardiocentesis, and recurrent steroid-dependent colchicine-resistant disease is specialist territory."
+    ],
+    "safety": "High-dose NSAID/aspirin: GI bleeding, renal impairment, hypertension, heart failure and asthma exacerbation; avoid NSAIDs other than aspirin early after MI unless cardiology advises. Colchicine causes diarrhoea and, in overdose or with CYP3A4/P-gp inhibitors (e.g. clarithromycin, ciclosporin, verapamil) or renal/hepatic impairment, myelosuppression and neuromyopathy. Steroids increase recurrence if tapered fast.",
+    "source": "ESC pericardial diseases guideline anti-inflammatory dosing (aspirin/ibuprofen/colchicine, taper and gastroprotection), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Peristomal fungal skin infection",
+    "title": "Peristomal candidiasis — antifungal powder crusting under the appliance, not greasy cream",
+    "lines": [
+      "Scope: itchy bright-red peristomal rash with satellite papules/pustules consistent with Candida under the appliance. Correct moisture and leakage with stoma-nurse review of fit; powder formulations are preferred because creams/ointments destroy appliance adhesion.",
+      "Dust a thin layer of antifungal powder, e.g. clotrimazole 1% powder or miconazole 2% powder (nystatin powder where available), onto clean dry affected skin at each appliance change, brush off all excess, seal with a no-sting barrier film, allow to dry fully, then apply the appliance. Continue at each change until the rash has cleared, usually reviewing within 7-14 days.",
+      "Alternatives/escalation: extensive, recurrent or non-responding infection, or candidiasis elsewhere, may need oral fluconazole 100-200 mg orally once daily for 7-14 days on clinician advice, after checking interactions and liver risk. A combined antifungal-mild steroid is only for marked inflammation on specialist/stoma advice and for a short period.",
+      "Review antibiotics, diabetes control, immunosuppression and appliance change frequency if infection recurs; spreading pain, ulceration or no improvement in a week needs reassessment for bacterial infection, contact dermatitis or pyoderma gangrenosum."
+    ],
+    "safety": "Do not put greasy antifungal cream/ointment under the wafer: leakage worsens skin damage. Topical azoles can irritate; oral fluconazole interacts with warfarin, sulfonylureas, some statins and QT-prolonging drugs and can injure the liver. Avoid topical steroid alone, which can worsen fungal infection.",
+    "source": "Peristomal skin complication reviews (WOCN-aligned) for antifungal powder crusting and refractory fluconazole range, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Peristomal pyoderma gangrenosum",
+    "title": "Peristomal pyoderma gangrenosum — topical tacrolimus/ultrapotent steroid, systemic therapy if large",
+    "lines": [
+      "Scope: painful peristomal ulcer with violaceous undermined edge consistent with pyoderma gangrenosum, often with inflammatory bowel disease. This needs joint dermatology, gastroenterology/colorectal and stoma-nurse care; exclude infection, malignancy and leak dermatitis, optimise appliance seal and pain control, and avoid sharp debridement or trauma because of pathergy.",
+      "For limited disease, specialist topical therapy under/around the appliance, e.g. tacrolimus 0.1% ointment applied thinly once to twice daily to the ulcer edge (0.3% in carmellose paste is a specialist peristomal formulation where available), or clobetasol propionate 0.05% ointment once to twice daily for a limited period, using the least greasy vehicle that still allows a seal. Healing typically takes weeks; review frequently.",
+      "Alternatives/escalation: large, rapidly progressive or topical-refractory ulcers need systemic immunosuppression chosen by specialists, e.g. prednisolone about 0.5-1 mg/kg orally once daily initially with taper, ciclosporin, or anti-TNF therapy such as infliximab where inflammatory bowel disease coexists. Treat underlying IBD activity in parallel.",
+      "Analgesia: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours; stronger analgesia only by pain assessment. Antibiotics only for documented secondary infection, not as pyoderma treatment."
+    ],
+    "safety": "Topical tacrolimus burns/itches and ultrapotent steroids thin skin and impair appliance adhesion; both can worsen unrecognised infection. Systemic steroids/ciclosporin/biologics need infection screening, blood pressure, glucose, renal and blood monitoring. Worsening pain or rapid enlargement needs urgent specialist review, not debridement.",
+    "source": "Peristomal pyoderma gangrenosum topical tacrolimus/clobetasol studies and pyoderma gangrenosum treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Peristomal skin damage from leak",
+    "exclude": "No drug heals leak-related peristomal skin damage while effluent keeps reaching the skin; treatment is stoma-nurse refitting of the appliance, barrier rings/paste or convexity, crusting of weeping areas and prompt change after leakage."
+  },
+  {
+    "name": "Persistent idiopathic facial pain",
+    "title": "Persistent idiopathic facial pain — low-dose amitriptyline trial, avoid repeated dental procedures",
+    "lines": [
+      "Scope: persistent facial/oral pain recurring daily for more than 2 hours over more than 3 months without neurological deficit or dental, sinus, temporomandibular or trigeminal-neuralgia explanation, after appropriate dental and neurological exclusion. Explain the diagnosis, discourage repeated irreversible dental treatment, and combine drug therapy with sleep, mood and pain self-management support.",
+      "Amitriptyline (unlicensed for facial pain) 10 mg orally at night for 1 week, increased by 10 mg each week as tolerated to about 50 mg at night; maximum for pain usually 75 mg daily. Judge benefit after 6 weeks at a tolerated dose, continue the lowest effective dose if helpful, and taper slowly when stopping after sustained benefit.",
+      "Alternatives: nortriptyline may be better tolerated where available, started low at night and titrated by specialist/pain advice; duloxetine 30 mg orally once daily increased to 60 mg once daily is an alternative neuropathic-pain option in selected patients. Gabapentinoids, carbamazepine and opioids are not routine for this dull persistent pain without a neuropathic/trigeminal phenotype.",
+      "Escalation: orofacial pain, neurology or pain-service referral for diagnostic doubt, new numbness/weakness, visual symptoms, weight loss, or failure of first-line therapy; treat coexisting depression, anxiety and insomnia by their own guidance."
+    ],
+    "safety": "Amitriptyline causes dry mouth, constipation, urinary retention, blurred vision, sedation, postural hypotension and QT/conduction effects; use caution in older people, glaucoma, prostatic obstruction, cardiac disease and with other anticholinergic or QT-prolonging drugs, and avoid abrupt withdrawal. Duloxetine can raise blood pressure and must not be stopped suddenly.",
+    "source": "NHS amitriptyline-for-facial-pain dosing schedule and persistent idiopathic facial pain treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Persistent pelvic pain syndrome (nociplastic, no lesion found)",
+    "title": "Persistent pelvic pain syndrome, no lesion — biopsychosocial care plus amitriptyline trial",
+    "lines": [
+      "Scope: persistent pelvic pain with nociplastic features and no lesion found after appropriate gynaecology/urology, bowel, bladder, musculoskeletal and infection assessment. Management is biopsychosocial: explanation, pelvic-floor physiotherapy where overactivity is present, exercise, sleep and psychological pain therapy; repeated antibiotics, opioids and surgery without a target lesion are not treatment.",
+      "Consider an antidepressant for chronic primary/neuropathic-type pain even without depression: amitriptyline 10 mg orally at night, increased by 10 mg every 1-2 weeks as tolerated to 25-75 mg at night. Review after 6-8 weeks at a tolerated dose; continue only if there is meaningful benefit in pain, sleep or function, and taper slowly to stop.",
+      "Alternative: duloxetine 30 mg orally once daily for 1 week, then 60 mg orally once daily if tolerated, with the same benefit review. Simple analgesia may be used for flares, e.g. paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, but long-term NSAIDs, paracetamol, gabapentinoids, benzodiazepines and opioids should not be started for chronic primary pain.",
+      "Alternatives/escalation: multidisciplinary pelvic-pain referral for refractory symptoms, bladder/bowel dysfunction, sexual pain, trauma history or major mood/sleep disturbance; reassess promptly if new bleeding, fever, urinary retention, neurological symptoms or a mass appears."
+    ],
+    "safety": "Amitriptyline: anticholinergic effects, sedation, postural hypotension, QT/conduction risk and danger in overdose; caution in older people, glaucoma, urinary retention and cardiac disease. Duloxetine: nausea, blood-pressure rise, hyponatraemia, bleeding risk with NSAIDs/anticoagulants and discontinuation symptoms if stopped abruptly.",
+    "source": "NICE NG193 chronic primary pain principles and EAU chronic pelvic pain guideline amitriptyline/duloxetine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Personality disorder",
+    "exclude": "No drug treats the core features of personality disorder; NICE advises against drug treatment specifically for the disorder or its individual behaviours, with psychological therapy, crisis planning and treatment of comorbid disorders instead."
+  },
+  {
+    "name": "Pertussis (whooping cough)",
+    "title": "Pertussis — macrolide early to reduce infectivity; cough persists despite antibiotics",
+    "lines": [
+      "Scope: suspected or confirmed pertussis. Antibiotics mainly eradicate Bordetella pertussis and reduce transmission; they do not shorten established paroxysmal cough. Treat if cough onset is within the previous 14 days (longer windows apply for infants and pregnant people near term on public-health advice), notify public health, and advise exclusion until 48 hours of effective antibiotic therapy or 21 days from cough onset if untreated (public-health teams may advise a shorter untreated exclusion in some current UK situations). Admit infants with apnoea, cyanosis, poor feeding or respiratory distress.",
+      "Non-pregnant adults and children 12 years and over: clarithromycin 500 mg orally twice daily for 7 days. Alternative: azithromycin 500 mg orally once daily for 3 days.",
+      "Children 1 month to under 12 years: clarithromycin by weight orally twice daily for 7 days (under 8 kg: 7.5 mg/kg twice daily; 8-11 kg: 62.5 mg twice daily; 12-19 kg: 125 mg twice daily; 20-29 kg: 187.5 mg twice daily; 30-40 kg: 250 mg twice daily), or azithromycin 10 mg/kg orally once daily (maximum 500 mg) for 3 days. Infants under 1 month need specialist/public-health dosing, usually clarithromycin 7.5 mg/kg orally twice daily for 7 days.",
+      "Alternatives: in pregnancy erythromycin 500 mg orally four times daily for 7 days is preferred in UK practice. If macrolides cannot be used, co-trimoxazole 960 mg orally twice daily for 7 days in adults (weight-based in children over 6 weeks) may be used on specialist/public-health advice. Offer post-exposure prophylaxis to priority contacts and check immunisation."
+    ],
+    "safety": "Macrolides cause GI upset and QT prolongation and interact via CYP3A4 (clarithromycin/erythromycin especially: statins, warfarin, some antiarrhythmics and immunosuppressants); erythromycin in early infancy is associated with pyloric stenosis, hence specialist choice. Co-trimoxazole is avoided in pregnancy and infants under 6 weeks and can cause hyperkalaemia, renal injury and marrow suppression.",
+    "source": "NICE CKS whooping cough antimicrobial table as reproduced in NHS primary-care antimicrobial guidelines, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "child"
+    ]
+  },
+  {
+    "name": "Peyronie disease",
+    "title": "Peyronie disease — analgesia in active phase, treat erectile dysfunction, specialist for curvature",
+    "lines": [
+      "Scope: Peyronie disease with penile plaque/curvature. In the active phase pain and curvature may change over 12-18 months; in the stable phase pain settles and curvature is fixed. No oral drug is recommended to reverse plaque or curvature (vitamin E, tamoxifen, potassium aminobenzoate and similar have inadequate evidence), so do not prescribe them for that purpose. Refer urology, especially if intercourse is impossible, curvature is severe, or erectile dysfunction coexists.",
+      "For active-phase pain: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, and/or ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe.",
+      "For coexisting erectile dysfunction, a PDE5 inhibitor may be used by its own guidance, e.g. sildenafil 50 mg orally as needed about 1 hour before sexual activity, maximum once daily, adjusted between 25-100 mg by response and tolerability; this treats erections, not curvature.",
+      "Alternatives/escalation: penile traction and intralesional injections (verapamil or interferon off-label; collagenase is not routinely available in the UK/EU) are specialist-selected for stable disease, and surgery is for stable, functionally important curvature. Psychological/sexual-health support is often needed."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions. PDE5 inhibitors must never be combined with nitrates, need caution with alpha-blockers and hypotension, and require urgent care for erection lasting over 4 hours or sudden vision/hearing loss. Intralesional therapy risks haematoma, pain and, rarely with collagenase, corporal rupture.",
+    "source": "AUA/EAU-aligned Peyronie disease guidance summaries and BNF paracetamol/ibuprofen/sildenafil dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Phimosis or foreskin problem",
+    "title": "Phimosis — topical betamethasone with gentle stretching; urgent care for paraphimosis/retention",
+    "lines": [
+      "Scope: non-retractile foreskin in an adult, distinguishing scarring/lichen sclerosus, recurrent balanitis and diabetes from a tight but healthy foreskin. Treat balanitis and check glucose where relevant. Paraphimosis (retracted foreskin trapped behind the glans), urinary retention, necrosis or severe swelling is an emergency needing immediate reduction/urology, not cream.",
+      "Betamethasone valerate 0.1% ointment applied thinly to the tight preputial ring twice daily for 4-8 weeks, with gentle retraction/stretching only as far as comfortable and never forceful retraction; wash hands before and after and replace the foreskin after cleaning. Review response at the end of the course.",
+      "Alternatives: another potent topical corticosteroid such as mometasone 0.1% once daily for 4-8 weeks may be substituted on clinician advice. Emollient/barrier care and avoidance of irritants help associated dermatitis; antifungal or antibiotic treatment is added only for documented balanitis by its own guidance.",
+      "Escalation: refer urology for failed topical therapy, dense scarring/lichen sclerosus, recurrent balanitis, urinary symptoms, suspected penile cancer (non-healing ulcer, lump or bleeding) or patient preference for circumcision/preputioplasty discussion."
+    ],
+    "safety": "Potent topical steroid on genital skin can thin skin, mask fungal infection and worsen untreated balanitis; use the stated limited course and reassess rather than continuing indefinitely. Forceful retraction can tear skin and cause paraphimosis. Seek urgent care for inability to replace the foreskin, inability to pass urine or rapidly increasing swelling/pain.",
+    "source": "NICE CKS-aligned foreskin guidance and topical betamethasone phimosis treatment reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "name": "Kneecap dislocation",
+    "title": "Kneecap dislocation — reduction, analgesia and physiotherapy",
+    "lines": [
+      "Scope: acute lateral patellar dislocation in an adult; confirm reduction (spontaneous or in ED), exclude fracture/osteochondral injury and neurovascular compromise with examination and X-ray, then rest, ice, compression, elevation and early physiotherapy. No drug keeps the patella reduced.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for the first few days.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course (a few days) if NSAIDs are safe; for moderate pain despite this, codeine phosphate 30-60 mg orally every 4 hours as needed, maximum 240 mg/day, for the shortest possible time.",
+      "Alternatives/escalation: recurrent dislocation, loose body, large effusion/haemarthrosis, inability to straight-leg raise or associated fracture needs orthopaedic referral; surgery is for selected recurrent/structural cases, not routine first dislocation."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with peptic ulcer/GI bleeding, renal impairment, heart failure, anticoagulants or NSAID-sensitive asthma. Codeine causes constipation, sedation and dependence; do not drive if sedated. Worsening swelling, locking, giving way or re-dislocation needs reassessment.",
+    "source": "BNF paracetamol/ibuprofen/codeine dosing and NHS patellar dislocation guidance; NICE NG38 fracture analgesia principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Kneecap fracture",
+    "title": "Kneecap fracture — analgesia, immobilisation and orthopaedic decision",
+    "lines": [
+      "Scope: patellar fracture in an adult; assess extensor mechanism (straight-leg raise), displacement, open injury and associated injuries, X-ray, splint/brace and urgent orthopaedic referral. Drugs treat pain only; displaced fractures or extensor failure usually need surgery.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources.",
+      "For moderate pain add codeine phosphate 30-60 mg orally every 4 hours as needed, maximum 240 mg/day, short term; severe pain in hospital may need titrated IV opioid such as morphine with monitoring, per local protocol.",
+      "Alternative: ibuprofen 400 mg orally three times daily with food for a short course only if NSAIDs are safe and the treating team agrees; non-displaced fractures with intact extensor mechanism may be managed in a brace with physiotherapy."
+    ],
+    "safety": "NSAIDs increase GI, renal and cardiovascular risk, especially in older/frail people and with anticoagulants. Opioids cause sedation, constipation and dependence. Increasing pain, swelling, numbness, pale/cold foot or inability to extend the knee needs urgent review.",
+    "source": "NICE NG38 fractures (non-complex) pain relief and BNF paracetamol/codeine/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Labral / biceps tendon problem",
+    "title": "Labral / biceps tendon problem — analgesia, physiotherapy, referral if mechanical",
+    "lines": [
+      "Scope: shoulder labral tear and/or long-head biceps tendinopathy in an adult after excluding fracture, dislocation, infection, cervical referral and full-thickness cuff tear; main treatment is activity modification and progressive physiotherapy, with orthopaedic/sports referral for instability, mechanical catching, weakness or failure to improve.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for short-term pain relief.",
+      "Ibuprofen 400 mg orally three times daily with food for 5-7 days (lowest effective dose, shortest course) if NSAIDs are safe; a topical NSAID gel applied to the shoulder up to three times daily is an alternative with less systemic exposure.",
+      "Alternatives/escalation: specialist image-guided corticosteroid injection around (never into) the biceps tendon or into the joint may be considered for selected inflammatory pain; arthroscopic labral repair/biceps tenodesis or tenotomy is a surgical decision for persistent mechanical/instability symptoms. Avoid repeated opioid use for chronic shoulder pain."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal impairment, hypertension/heart failure and interactions with anticoagulants/antiplatelets; use gastroprotection per BNF if at GI risk. Steroid injection can weaken/rupture tendon, raise glucose and rarely infect the joint; new pop, deformity (Popeye sign), fever or inability to move the arm needs urgent assessment.",
+    "source": "BNF ibuprofen/paracetamol dosing and shoulder tendinopathy/labral management reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lambert-Eaton syndrome",
+    "title": "Lambert-Eaton syndrome — specialist amifampridine, treat any underlying cancer",
+    "lines": [
+      "Scope: confirmed Lambert-Eaton myasthenic syndrome in an adult under neurology; screen for and treat underlying malignancy (especially small-cell lung cancer), review drugs that worsen neuromuscular transmission, and assess swallowing, breathing and falls. Symptomatic and immune treatment is specialist-led.",
+      "Amifampridine orally, specialist initiated: licensed adult starting dose 15 mg/day in 3-4 divided doses, increased by 5 mg/day every 4-5 days according to response, maximum 60 mg/day and maximum 20 mg per single dose; lower starting doses in renal/hepatic impairment per product guidance.",
+      "Pyridostigmine may be added by the specialist as an adjunct, e.g. starting 30-60 mg orally twice daily and titrated to effect/tolerability; benefit alone is usually modest and it may help dry mouth.",
+      "Alternatives/escalation: inadequate response, non-paraneoplastic or rapidly progressive disease may need specialist immunosuppression, IV immunoglobulin or plasma exchange in selected severe cases; treating the cancer can improve the syndrome. Do not start steroids/immunosuppressants without neurology."
+    ],
+    "safety": "Amifampridine can cause paraesthesia, abdominal pain, QT prolongation and seizures at higher doses; avoid in epilepsy/uncontrolled asthma and check ECG, electrolytes and QT-prolonging or narrow-therapeutic-index interacting drugs. Pyridostigmine causes diarrhoea, cramps, salivation and bradycardia. Seek urgent care for breathlessness, weak cough or swallowing failure.",
+    "source": "BNF/product guidance for amifampridine and BMJ Best Practice Lambert-Eaton syndrome, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lichen sclerosus",
+    "title": "Lichen sclerosus — ultrapotent topical steroid taper plus emollient",
+    "lines": [
+      "Scope: anogenital (or extragenital) lichen sclerosus in an adult, ideally confirmed clinically/by dermatology, gynaecology or urology; exclude infection, eczema/lichen planus and malignancy, and biopsy atypical, ulcerated or treatment-resistant areas. Treatment controls inflammation and scarring but is not curative.",
+      "Clobetasol propionate 0.05% ointment, a fingertip unit applied thinly to affected skin once daily at night for 1 month, then alternate nights for 1 month, then twice weekly for 1 month, then review; a 30 g tube should last about 3 months. In men with genital disease, once daily for 1-3 months is used before review.",
+      "Use a bland emollient daily as a soap substitute/barrier and avoid irritants/fragranced products; after induction, maintenance clobetasol once or twice weekly, or as needed for flares, is often required long term under follow-up.",
+      "Alternatives/escalation: topical calcineurin inhibitors (specialist, unlicensed for this use) if steroids are not tolerated or ineffective; surgery only for scarring complications (e.g. phimosis, meatal or introital narrowing) or suspected cancer, not as a substitute for anti-inflammatory treatment."
+    ],
+    "safety": "Use exactly as directed: overuse can cause skin thinning, stinging, infection and masking of other disease, while underuse risks scarring and architectural change. Report non-healing ulcer, lump, bleeding, urinary difficulty or worsening pain promptly because of squamous cell carcinoma risk; long-term follow-up is needed.",
+    "source": "British Association of Dermatologists lichen sclerosus guideline 2018 and BNF clobetasol guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lip or tongue cut",
+    "title": "Lip or tongue cut — pressure, repair if gaping, simple analgesia",
+    "lines": [
+      "Scope: lip or tongue laceration in an adult; control bleeding with firm gauze pressure for 10-15 minutes, inspect for through-and-through injury, dental fragments/foreign body, vermilion-border misalignment and duct/nerve injury, and check tetanus status. Small non-gaping cuts usually heal without sutures; gaping, deep, flap, actively bleeding or border-crossing wounds need repair/maxillofacial or dental referral.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours; ibuprofen 400 mg orally three times daily with food may be added once bleeding has stopped and if NSAIDs are safe.",
+      "Chlorhexidine 0.12% mouth rinse, swish and spit twice daily for about 7 days after intra-oral repair or for a contaminated oral wound, alongside gentle oral hygiene and soft cool food; salt-water rinses are an alternative.",
+      "Alternatives/escalation: antibiotics are not routine for clean cuts; for deep/full-thickness, heavily contaminated, bite or immunocompromised cases, e.g. amoxicillin 500 mg orally three times daily for 5 days may be used on local/dental advice, with an alternative regimen if penicillin-allergic."
+    ],
+    "safety": "Continued bleeding after 15 minutes of pressure, expanding swelling, drooling, breathing difficulty, fever, worsening pain after 48 hours or numbness needs urgent care. NSAIDs can worsen bleeding and GI/renal risk; chlorhexidine can stain teeth and alter taste, and rarely causes allergy.",
+    "source": "Emergency medicine oral laceration guidance and BNF paracetamol/ibuprofen/amoxicillin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lipedema (fat, not fluid)",
+    "exclude": "No drug has been shown to treat lipedema itself or remove lipedema fat; diuretics are not indicated for fat (as opposed to coexistent fluid). Management is compression, movement/physiotherapy, skin care, weight and pain support, psychological support and specialist assessment for lymph-sparing liposuction in selected cases."
+  },
+  {
+    "name": "Lithium or immunotherapy-induced thyroid dysfunction",
+    "title": "Lithium / immunotherapy thyroid dysfunction — replace hormone, do not stop culprit alone",
+    "lines": [
+      "Scope: thyroid dysfunction attributed to lithium or immune checkpoint inhibitor therapy in an adult, coordinated with psychiatry/oncology and endocrinology. Lithium usually causes hypothyroidism (rarely hyperthyroidism); checkpoint inhibitors often cause transient thyrotoxicosis from thyroiditis followed by permanent hypothyroidism. Check TSH/free T4, consider adrenal insufficiency before levothyroxine in immunotherapy patients, and do not stop lithium or immunotherapy solely for hypothyroidism without specialist advice.",
+      "Overt hypothyroidism: levothyroxine orally once daily on an empty stomach — about 1.0-1.6 micrograms/kg/day in a young healthy adult, but start 25-50 micrograms once daily if older, frail or cardiac disease, and titrate by TSH/free T4 every 4-6 weeks. Subclinical hypothyroidism with TSH below 10 mIU/L and normal free T4 is often monitored rather than treated immediately.",
+      "Thyrotoxic phase: beta-blocker for palpitations/tremor if not contraindicated, prescribed at BNF dose for the chosen agent; antithyroid drugs and high-dose steroids are not routine for destructive thyroiditis and need endocrine advice, as does possible Graves' disease.",
+      "Alternatives/escalation: severe hypothyroidism/myxoedema or thyroid storm is an emergency for hospital endocrine care. Lithium hyperthyroidism, goitre with compression, or persistent dysfunction after stopping the culprit needs endocrine review; immunotherapy usually continues once hormone replacement is in place."
+    ],
+    "safety": "Levothyroxine excess causes palpitations, tremor, weight loss, atrial fibrillation and bone loss; starting it with unrecognised adrenal insufficiency can precipitate adrenal crisis. Separate levothyroxine from iron/calcium. Beta-blockers can worsen asthma, bradycardia and hypotension. Monitor lithium level, renal function and calcium as part of lithium care.",
+    "source": "ESE/SITC immune checkpoint inhibitor endocrine guidance, lithium hypothyroidism reviews and BNF levothyroxine principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Liver disease or alcohol",
+    "title": "Liver disease or alcohol causing pallor — find the anaemia cause, replace deficiencies",
+    "lines": [
+      "Scope: pallor/anaemia in an adult with liver disease and/or harmful alcohol use; urgently assess bleeding (including variceal/GI), haemolysis, hypersplenism, marrow suppression, renal disease and iron, folate and B12 deficiency, with FBC, reticulocytes, iron studies, folate/B12, liver and renal tests. Support alcohol abstinence/reduction and treat the liver disease; transfusion is by symptoms, haemodynamics and local thresholds, not pallor alone.",
+      "If folate-deficient megaloblastic anaemia is confirmed and B12 deficiency excluded or treated concurrently: folic acid 5 mg orally once daily for 4 months (higher doses may be needed in malabsorption, on specialist advice).",
+      "Thiamine for harmful/dependent drinkers who are malnourished, at risk of malnourishment or have decompensated liver disease: thiamine 100 mg orally three times daily, with parenteral thiamine in hospital if high Wernicke risk or unable to absorb, per NICE CG100/local protocol.",
+      "Alternatives/escalation: iron only if iron deficiency is proven and the source investigated, at BNF dose/route for the chosen preparation; B12 replacement if deficient. Active bleeding, chest pain, breathlessness, syncope or rapidly falling haemoglobin needs emergency care and endoscopy/haematology/hepatology input as indicated."
+    ],
+    "safety": "Never give folic acid alone in undiagnosed megaloblastic anaemia without addressing B12 deficiency, as neuropathy can be precipitated. Paracetamol and sedatives need caution in liver disease/alcohol use; NSAIDs increase bleeding and renal risk in cirrhosis and should generally be avoided. Alcohol withdrawal can be dangerous and needs a supervised plan.",
+    "source": "NICE CG100 alcohol-use disorders, BNF folic acid/thiamine dosing and liver anaemia reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Liver disease, alcohol",
+    "title": "Liver disease / alcohol with epistaxis — pressure, tranexamic acid, correct coagulopathy selectively",
+    "lines": [
+      "Scope: nosebleed in an adult with liver disease and/or alcohol use; sit leaning forward and pinch the soft nose continuously for 10-15 minutes, assess haemodynamics, FBC, coagulation, platelets, renal function and anticoagulant/antiplatelet use, and involve ENT if bleeding persists, is posterior, or packing/cautery is needed. Treat alcohol/liver disease and review bleeding-risk drugs.",
+      "Tranexamic acid 1 g orally three times daily for up to 7 days may be used for epistaxis if no contraindication, alongside first aid; topical tranexamic acid 500 mg in 5 mL on a pledget for 10-15 minutes is an ED/ENT alternative with mixed evidence.",
+      "For crusting/vestibulitis after the bleed: chlorhexidine/neomycin nasal cream (Naseptin) applied to the nostrils four times daily for 10 days, if not allergic to its components (contains peanut/arachis oil).",
+      "Alternatives/escalation: vitamin K, blood products, platelets or reversal agents only on haematology/hepatology advice for documented deficiency, warfarin effect or major bleeding — an abnormal INR in cirrhosis does not by itself predict bleeding and should not be corrected routinely with plasma. Cautery or packing for persistent anterior bleeding; admit if heavy, recurrent or haemodynamically significant."
+    ],
+    "safety": "Tranexamic acid: avoid/caution with active thromboembolism, history of thrombosis, severe renal impairment (dose reduction needed) and seizures at high dose; GI upset is common. Avoid NSAIDs in cirrhosis where possible. Heavy bleeding, vomiting blood, dizziness, breathlessness or bleeding elsewhere needs urgent care.",
+    "source": "NICE CKS epistaxis, ENT UK epistaxis guidance and BNF tranexamic acid dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Liver or kidney disease",
+    "title": "Liver or kidney disease with abnormal vaginal bleeding — exclude pregnancy and structural causes",
+    "lines": [
+      "Scope: abnormal vaginal bleeding in an adult woman with liver and/or kidney disease; first exclude pregnancy, then assess haemodynamics, FBC/iron, coagulation/platelets, renal and liver function, thyroid and drug causes (anticoagulants, hormones), and arrange pelvic examination/imaging and gynaecology referral for structural or endometrial causes. Uraemic platelet dysfunction and hepatic coagulopathy are diagnoses of exclusion alongside local pathology.",
+      "For heavy menstrual-type bleeding once pregnancy and urgent structural causes are addressed: tranexamic acid 1 g orally three times daily from the start of bleeding for up to 4 days, maximum 4 g/day, with dose reduction or avoidance in significant renal impairment and specialist advice in liver disease.",
+      "Treat iron-deficiency anaemia if proven, at BNF dose/route for the chosen iron preparation, and investigate its source; transfusion only for haemodynamic compromise or local thresholds.",
+      "Alternatives/escalation: hormonal treatment (levonorgestrel intrauterine system, progestogen or combined hormonal contraception) only after gynaecology/hepatology/nephrology assessment of thrombosis, liver and blood-pressure risks; desmopressin, dialysis optimisation, vitamin K or blood products only on specialist advice for uraemic/hepatic bleeding. Heavy bleeding with dizziness, pain or possible pregnancy needs urgent care."
+    ],
+    "safety": "Tranexamic acid increases thrombosis risk and accumulates in renal impairment; avoid with active/history of thromboembolism unless specialists advise otherwise. NSAIDs should generally be avoided in kidney disease and cirrhosis because of renal, GI and bleeding risk. Do not let drug treatment delay investigation of postmenopausal or persistent intermenstrual bleeding.",
+    "source": "NICE NG88 heavy menstrual bleeding, BNF tranexamic acid dosing and renal/hepatic bleeding reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  },
+  {
+    "name": "Liver tumour / metastases",
+    "title": "Liver tumour / metastases with jaundice — relieve obstruction, treat cholestatic itch",
+    "lines": [
+      "Scope: jaundice from a liver tumour or metastases in an adult, with hepatology/oncology and interventional radiology/gastroenterology input; distinguish intrahepatic disease from extrahepatic biliary obstruction, check for cholangitis, coagulopathy, renal injury and drug causes, and image the biliary tree. The definitive treatment for obstruction is drainage/stenting or surgery in selected cases; no drug dissolves the tumour or reliably clears jaundice.",
+      "For cholestatic pruritus with partial (not complete) biliary obstruction: colestyramine 4 g orally once daily, increased to a total of 4-8 g daily in divided doses according to response (the licensed/BNF dose range for pruritus in partial biliary obstruction), mixed with fluid and taken apart from other medicines.",
+      "Paracetamol for pain/fever only at a dose agreed with the liver team, maximum 4 g in 24 hours from all sources in a standard adult and often lower in liver disease, low body weight or alcohol use; avoid NSAIDs in cirrhosis/renal impairment where possible.",
+      "Alternatives/escalation: fever, rigors, right-upper-quadrant pain or hypotension suggests cholangitis and needs emergency antibiotics and biliary drainage. Vitamin K or blood products only on specialist advice for coagulopathy/procedures. Specialist second-line anti-itch drugs (e.g. bezafibrate, rifampicin, naltrexone or sertraline, off-label) need hepatology supervision. Palliative care input for symptom control and goals of care."
+    ],
+    "safety": "Colestyramine is ineffective in complete biliary obstruction and causes constipation, bloating and malabsorption of fat-soluble vitamins and other drugs; take other medicines at least 1 hour before or 4-6 hours after it. Rifampicin/bezafibrate/naltrexone have hepatic, renal and interaction risks. Worsening jaundice with confusion, bleeding, oliguria or severe itch needs urgent review.",
+    "source": "BNF colestyramine guidance and cholestatic pruritus/malignant biliary obstruction reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Local wound infection",
+    "title": "Local wound infection — clean/drain, flucloxacillin for cellulitis",
+    "lines": [
+      "Scope: localised infected wound in an adult (including after needlestick/body-fluid exposure, where blood-borne virus risk assessment and follow-up are also required); clean and dress the wound, remove foreign body, drain any abscess, mark spreading erythema, check tetanus status, and take a swab/culture if discharge, recurrent, severe or immunocompromised. Colonisation without clinical infection does not need antibiotics.",
+      "Flucloxacillin 500 mg orally four times daily for 5-7 days for mild wound infection/cellulitis, increased to 1 g orally four times daily for moderate infection, taken on an empty stomach; review at 48-72 hours and extend only if still improving but not resolved.",
+      "Alternative if penicillin-allergic or MRSA suspected (on local antimicrobial advice): doxycycline 100 mg orally twice daily for 5-7 days. Add metronidazole 400 mg orally three times daily only for dirty/penetrating, bite, ischaemic or anaerobic-risk wounds, per local guidance.",
+      "Alternatives/escalation: IV antibiotics and surgical review for systemic sepsis, rapidly spreading infection, deep/hand/face/genital involvement, necrotic tissue, immunocompromise or failure to improve; suspected necrotising fasciitis is a surgical emergency. Tetanus vaccination/immunoglobulin per immunisation history and wound type."
+    ],
+    "safety": "Flucloxacillin: allergy, GI upset and rare cholestatic jaundice/hepatitis, especially in older people and prolonged courses. Doxycycline: photosensitivity, oesophagitis and avoid in pregnancy; separate from iron/calcium/antacids. Metronidazole interacts with alcohol and warfarin. Increasing pain out of proportion, blistering, crepitus or fever needs emergency care.",
+    "source": "NICE NG141 cellulitis antimicrobial guidance, BNF flucloxacillin/doxycycline/metronidazole dosing and NHS wound-infection guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low albumin: malnutrition or protein-losing gut",
+    "title": "Low albumin from malnutrition or protein-losing gut — feed and treat the cause, not the number",
+    "lines": [
+      "Scope: hypoalbuminaemia in an adult attributed to malnutrition and/or protein-losing enteropathy, after excluding or addressing inflammation, liver synthetic failure, nephrotic-range proteinuria, fluid overload and acute illness (albumin is a negative acute-phase reactant). Involve dietetics and gastroenterology, identify and treat the gut cause (e.g. inflammatory, lymphatic, infective or malignant), and screen for iron, folate, B12, vitamin D and other deficiencies.",
+      "Nutrition support: dietitian-set energy and protein targets, commonly about 30-35 kcal/kg/day and 1.2-1.5 g protein/kg/day in protein-losing states if renal/liver status allows, using food fortification and oral nutritional supplements between meals; enteral feeding if oral intake remains inadequate and consistent with goals of care.",
+      "If at refeeding risk when nutrition is restarted: thiamine 200-300 mg orally daily, plus vitamin B compound strong 1-2 tablets three times daily and a balanced multivitamin/trace-element supplement once daily, immediately before and during the first 10 days of feeding, with phosphate, potassium and magnesium monitoring and replacement per NICE CG32.",
+      "Alternatives/escalation: albumin infusion is not recommended to correct the albumin number in malnutrition or protein-losing enteropathy and does not improve outcomes; diuretics only for fluid overload on specialist advice. Disease-specific gut treatment (e.g. anti-inflammatory, antimicrobial, lymphatic or surgical therapy) is specialist-led."
+    ],
+    "safety": "Refeeding syndrome can cause fatal electrolyte shifts, cardiac failure and Wernicke encephalopathy: start feeding cautiously in high-risk patients and monitor electrolytes. High protein loads need caution in advanced kidney/liver disease. Rapidly increasing oedema, breathlessness, diarrhoea, vomiting or inability to eat needs urgent review.",
+    "source": "NICE CG32 nutrition support, ESPEN/protein-losing enteropathy reviews and albumin-use guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low testosterone",
+    "title": "Low testosterone — confirm deficiency, specialist-initiated replacement",
+    "lines": [
+      "Scope: symptomatic low testosterone in an adult man confirmed on at least two early-morning fasting samples with LH/FSH, prolactin and assessment for pituitary/testicular disease, obesity, sleep apnoea, drugs, alcohol and acute illness; treatment is initiated by endocrinology/urology after discussing fertility, prostate and cardiovascular risks. Do not treat a single low result or non-specific symptoms alone.",
+      "Testosterone gel applied once daily in the morning to clean dry intact skin, prescribed by brand: e.g. Testogel 16.2 mg/g 40.5 mg once daily (2 pump actuations), adjusted in 20.25 mg steps to a maximum 81 mg/day; or Testavan 20 mg/g 23 mg once daily, maximum 69 mg/day. Wash hands and avoid skin-to-skin transfer to women/children.",
+      "Alternative: testosterone undecanoate 1000 mg by deep intramuscular injection every 10-14 weeks in clinic, interval adjusted to trough levels and symptoms; shorter-acting esters (e.g. Sustanon 250 mg IM about every 3 weeks) are specialist alternatives.",
+      "Alternatives/escalation: if fertility is desired, testosterone replacement suppresses spermatogenesis and should not be used — refer for gonadotrophin or other specialist therapy. Treat reversible causes and optimise weight, sleep apnoea, diabetes and medicines. Monitor testosterone, haematocrit, PSA/prostate assessment and symptoms per shared-care guidance."
+    ],
+    "safety": "Avoid or seek specialist advice with prostate/breast cancer, palpable prostate nodule, raised PSA, haematocrit above range, severe untreated sleep apnoea, uncontrolled heart failure or recent cardiovascular event. Risks include erythrocytosis, acne, gynaecomastia, testicular shrinkage/infertility and gel transfer virilisation. Stop and seek advice for urinary retention, chest pain or marked mood change.",
+    "source": "Endocrine Society testosterone guideline, BNF/shared-care testosterone gel and undecanoate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
