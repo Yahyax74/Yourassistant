@@ -47,7 +47,7 @@ function fn(src, name) {
 const ctx = { console };
 vm.createContext(ctx);
 let code = '';
-code += fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.12: CPX split out of index.html into cpx.js */
+code += fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.13: CPX split out of index.html into cpx.js */
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
 code += 'var CPX2=' + JSON.stringify(w.CPX2 || {}) + ';\nfor(var _k in CPX2)CPX[_k]=CPX2[_k];\n';
 code += 'var GUIDE=' + lit('GUIDE') + ';\n';

@@ -105,3 +105,6 @@ uncovered, 143 both.
   unique names, 1,398 of 3,344 positions. Adversarial all 60:
   3 confirmed errors fixed (rivaroxaban Child-Pugh B, ondansetron
   hyperemesis regimen, labetalol maximum).
+- **3.13.13 batch 14**: 53 cards + 7 exclusions. Coverage: 1,004
+  unique names, 1,452 of 3,344 positions. Adversarial all 60:
+  1 confirmed error fixed (perforated ulcer pantoprazole).
