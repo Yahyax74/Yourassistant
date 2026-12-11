@@ -1,0 +1,216 @@
+[
+ {
+  "name": "Pregnancy-related (incl. luteoma, rare)",
+  "title": "Pregnancy-related problem incl. luteoma — safety scope, no routine drug",
+  "lines": [
+   "Scope: this card covers only a suspected pregnancy luteoma and general pregnancy prescribing safety; it does not cover ectopic pregnancy, miscarriage, pre-eclampsia or other pregnancy complications, which need their own urgent pathways.",
+   "No medicine shrinks a luteoma: if specialist assessment strongly favours luteoma, management is usually observation during pregnancy with postpartum imaging follow-up, as lesions typically regress after delivery; surgery is reserved for diagnostic uncertainty or complications such as torsion, haemorrhage or mass effect.",
+   "For simple pain in pregnancy, paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, is the usual first choice; use the lowest effective dose for the shortest time.",
+   "Alternatives: non-drug measures and obstetric review; do not start hormonal or anti-androgen treatment for virilisation in pregnancy outside specialist care."
+  ],
+  "safety": "Maternal virilisation can affect a female fetus, and a luteoma can mimic ovarian malignancy — refer urgently to obstetrics/gynaecology. Avoid NSAIDs in pregnancy unless a specialist advises them, especially in the third trimester, and check every drug for pregnancy safety before prescribing.",
+  "source": "Specialist literature on pregnancy luteomas (clinical presentations and management strategies, PubMed); BNF pregnancy prescribing principles (summarised, not copied).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pregnancy risk after sexual assault (time-sensitive)",
+  "title": "Emergency contraception after sexual assault — act within hours",
+  "lines": [
+   "Offer emergency contraception as soon as possible after unprotected intercourse: copper intrauterine device inserted within 5 days is the most effective option and also provides ongoing contraception.",
+   "Oral alternative: ulipristal acetate 30 mg orally as a single dose, within 120 hours (5 days); generally preferred over levonorgestrel, especially 72-120 hours or with higher body weight.",
+   "Alternative oral option: levonorgestrel 1.5 mg orally as a single dose, licensed within 72 hours and taken as early as possible; efficacy falls with time and may be reduced at higher body weight.",
+   "Do a pregnancy test first if there is any chance of an existing pregnancy, arrange follow-up pregnancy testing if the next period is late or abnormal, and offer STI testing/prophylaxis, HIV post-exposure assessment, forensic and safeguarding referral through a sexual assault service."
+  ],
+  "safety": "Time-critical: do not delay for non-essential tests. Oral emergency contraception does not end an established pregnancy and does not protect against later intercourse in the same cycle; vomiting soon after a dose may require a repeat dose — seek pharmacist/specialist advice. Respect consent, privacy and local legal/safeguarding duties.",
+  "source": "NICE CKS Contraception — emergency; FSRH emergency contraception guidance; BNF emergency contraception (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pregnancy or hyperemesis",
+  "title": "Hyperemesis gravidarum — antiemetics in pregnancy (scope: vomiting, not all pregnancy problems)",
+  "lines": [
+   "Scope: this card covers nausea/vomiting of pregnancy and hyperemesis only; abdominal pain, bleeding, fever or reduced urine output need assessment for other causes.",
+   "First-line options (choose one, review response): cyclizine 50 mg orally/intramuscularly/intravenously every 8 hours, or promethazine 12.5-25 mg orally every 4-8 hours, or prochlorperazine 5-10 mg orally every 6-8 hours; doxylamine/pyridoxine combination is another first-line option where available.",
+   "Second-line, specialist-guided: metoclopramide 5-10 mg orally/intravenously every 8 hours for the shortest duration (usually no more than 5 days), or ondansetron 4-8 mg orally/intravenously every 8 hours after counselling, particularly beyond the first trimester.",
+   "Supportive care is essential: oral/IV rehydration and electrolyte correction in a monitored setting when dehydrated, thiamine before any glucose-containing fluids in prolonged vomiting, and thromboprophylaxis assessment if admitted/immobile."
+  ],
+  "safety": "Seek urgent obstetric assessment for inability to keep fluids down, weight loss, dizziness, ketosis with dehydration, abnormal electrolytes, or vomiting beyond the usual pattern. Avoid combining dopamine-antagonist antiemetics (extrapyramidal effects); metoclopramide and prochlorperazine can cause dystonia, especially in younger patients.",
+  "source": "RCOG Green-top Guideline 69, Nausea and vomiting in pregnancy and hyperemesis gravidarum; NICE NG201 Antenatal care (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Pregnancy complication needing urgent assessment",
+  "title": "Pregnancy complication needing urgent assessment — do not treat and wait",
+  "lines": [
+   "Scope: a safety card only — no outpatient medicine substitutes for same-day obstetric assessment of bleeding, severe abdominal pain, severe headache/visual change, epigastric pain, reduced fetal movements, rupture of membranes, fever, or blood pressure 160/110 mmHg or higher.",
+   "Do not delay transfer to give oral treatment; keep nil by mouth if surgery may be needed, establish IV access and monitor mother and fetus according to local emergency protocol.",
+   "In hospital, severe hypertension/pre-eclampsia treatment (for example IV labetalol or hydralazine, magnesium sulfate for seizure prophylaxis) is specialist-led with continuous monitoring — doses must follow the local obstetric protocol and BNF, not this card.",
+   "Prevention is different from treatment: aspirin 75-150 mg orally once daily in the evening from 12 weeks until birth is used only for people assessed at high risk of pre-eclampsia; it does not treat an acute complication."
+  ],
+  "safety": "ACE inhibitors, ARBs and direct renin inhibitors are avoided in pregnancy. Reduced fetal movements, heavy bleeding, seizures, chest pain or breathlessness are emergencies — escalate immediately.",
+  "source": "NICE NG133 Hypertension in pregnancy; NICE NG126 Ectopic pregnancy and miscarriage (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Postural low BP",
+  "title": "Postural (orthostatic) hypotension — cause first, drugs specialist-led",
+  "lines": [
+   "First: review culprit medicines (antihypertensives, diuretics, alpha-blockers, antidepressants), dehydration, anaemia and autonomic causes; advise slow position change, leg muscle pumping, adequate fluids/salt only if not contraindicated, and head-up sleep if supine hypertension coexists.",
+   "Drug treatment is specialist-initiated for persistent symptomatic cases: midodrine 2.5 mg orally three times daily initially, increased at weekly intervals if needed to a maximum of 10 mg three times daily, with the last dose at least 4 hours before bedtime.",
+   "Alternative: fludrocortisone 50-100 micrograms orally once daily initially (unlicensed for this use), titrated by a specialist, usually to no more than 300 micrograms once daily.",
+   "Review benefit and standing/supine blood pressure regularly; stop or reduce treatment that is not helping symptoms or falls."
+  ],
+  "safety": "Midodrine can cause supine hypertension and urinary retention; fludrocortisone can cause fluid retention, heart-failure decompensation, hypertension and hypokalaemia — monitor electrolytes, weight and oedema, and do not stop long-term fludrocortisone abruptly without advice. Falls risk: assess driving and home safety.",
+  "source": "BNF postural hypotension treatment summaries; NICE evidence summaries ESUOM20 (fludrocortisone) and ESNM61 (midodrine), summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Posterior vitreous detachment, no tear",
+  "title": "Posterior vitreous detachment without tear — no drug treatment",
+  "lines": [
+   "No eye drops or tablets treat an uncomplicated posterior vitreous detachment; management is observation after a dilated retinal examination has excluded a tear or detachment.",
+   "Arrange the follow-up eye examination advised by ophthalmology/optometry, commonly again within about 4-6 weeks, sooner if symptoms change.",
+   "Floaters and flashes usually become less noticeable over weeks to months; no activity restriction is routinely required unless the eye specialist advises otherwise.",
+   "Alternatives: none pharmacological; laser or surgery is only for a retinal tear/detachment or other complication, not for PVD alone."
+  ],
+  "safety": "Seek same-day eye assessment for a shower of new floaters, increased flashes, a curtain/shadow over vision, or any visual loss — these may signal a delayed retinal tear or detachment.",
+  "source": "American Academy of Ophthalmology, posterior vitreous detachment guidance; StatPearls vitreous floaters/PVD (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Posterior urethral valves (baby)",
+  "exclude": "Excluded: a neonatal/paediatric surgical condition outside YourLog's adult scope. Care is specialist paediatric urology/nephrology — bladder catheter drainage, fluid/electrolyte correction, weight-based antibiotic prophylaxis and endoscopic valve ablation or vesicostomy; no safe adult-style fixed dose can be stated on this card."
+ },
+ {
+  "name": "Posterior circulation stroke / multiple sclerosis",
+  "title": "Posterior circulation stroke or MS relapse — distinguish first, treatments differ",
+  "lines": [
+   "Scope: two different conditions that can both cause vertigo, diplopia or ataxia; urgent brain imaging and specialist assessment must separate them before disease-specific treatment.",
+   "If acute ischaemic stroke is confirmed and eligible: alteplase 900 micrograms/kg intravenously (maximum 90 mg), 10% as a bolus and the rest over 60 minutes, started within 4.5 hours of onset after haemorrhage is excluded — stroke-team only; tenecteplase is an alternative in some centres per local protocol.",
+   "Aspirin 300 mg orally (or by enteral tube/rectally if swallowing is unsafe) once daily for 2 weeks after haemorrhage exclusion, delaying the first dose until 24 hours after thrombolysis; then long-term secondary prevention per stroke team.",
+   "If instead a functionally limiting MS relapse is confirmed (symptoms over 24 hours, no infection/fever): methylprednisolone 500 mg orally once daily for 5 days, started as early as possible and within 14 days; alternative IV methylprednisolone 1 g once daily for 3-5 days if oral treatment fails/is not tolerated or the relapse is severe."
+  ],
+  "safety": "Never give thrombolysis or high-dose steroids on clinical impression alone: haemorrhage, infection and mimics must be excluded. Steroids raise glucose and blood pressure and disturb mood/sleep — check glucose, consider gastroprotection, and do not use lower steroid doses or repeated courses without neurology advice.",
+  "source": "NICE NG128 Stroke and TIA in over 16s; NICE NG220 Multiple sclerosis in adults (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Post-viral muscle pain",
+  "title": "Post-viral muscle pain — simple analgesia, short course",
+  "lines": [
+   "Usually self-limiting: rest, fluids and gradual return to activity; no antibiotic or antiviral is indicated for uncomplicated post-viral myalgia.",
+   "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for a few days while pain persists.",
+   "Alternative or addition if no contraindication: ibuprofen 200-400 mg orally every 6-8 hours with food, maximum 1.2 g daily over the counter, for the shortest time (usually a few days).",
+   "Topical NSAID gel applied to intact skin over a localised painful area is an alternative with lower systemic exposure, used as directed on the product label."
+  ],
+  "safety": "Avoid NSAIDs with peptic ulcer, kidney disease, uncontrolled hypertension, heart failure, NSAID-sensitive asthma, anticoagulant use or pregnancy. Seek review for dark/cola-coloured urine, severe muscle swelling or weakness, fever recurrence, breathlessness or pain persisting beyond a few weeks — consider rhabdomyolysis or another cause.",
+  "source": "BNF paracetamol and ibuprofen monographs; NHS painkiller advice (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Possible urine or prostate cancer",
+  "title": "Possible urinary tract or prostate cancer — referral, no empirical drug",
+  "lines": [
+   "Scope: a safety/referral card — no medicine treats or excludes suspected bladder, kidney or prostate cancer, and empirical antibiotics or prostate drugs must not delay referral.",
+   "Use the suspected-cancer pathway for unexplained visible haematuria (aged 45 or over, or persisting/recurring after UTI treatment), a prostate that feels malignant on examination, or PSA above the age-specific reference range after counselling.",
+   "Treat a proven urinary tract infection on its own merits, then recheck: haematuria persisting after successful UTI treatment still needs referral.",
+   "For troublesome lower urinary tract symptoms while awaiting assessment, any alpha-blocker or other prostate medicine should follow a separate benign-prostatic-hyperplasia assessment and must not be presented as cancer treatment."
+  ],
+  "safety": "Clot retention, inability to pass urine, heavy bleeding, fever/flank pain or acute kidney injury need urgent care. A normal PSA or benign-feeling prostate does not by itself exclude cancer when red-flag features persist.",
+  "source": "NICE NG12 Suspected cancer: recognition and referral; NICE CKS Urological cancers — recognition and referral (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Possible child abuse",
+  "title": "Possible child abuse — safeguarding first, no drug treatment",
+  "lines": [
+   "Scope: a safety card — there is no medicine for suspected abuse or neglect; the treatment is protection, assessment and referral.",
+   "If the child is at immediate risk, contact emergency services/police and do not discharge the child into an unsafe situation; otherwise refer promptly to children's social care and the local safeguarding/paediatric team according to local procedure.",
+   "Record objectively what was seen and heard, from whom and when, including the child's own words; examine and treat any injury on its merits and arrange paediatric assessment for unexplained bruising, fractures, burns or inconsistent explanations.",
+   "Offer support and follow-up to the child and safe carers, share information with safeguarding partners as required, and consider emergency contraception, STI/HIV assessment and forensic referral after sexual abuse through specialist services."
+  ],
+  "safety": "Do not promise secrecy, do not confront an alleged perpetrator, and do not let uncertainty delay referral — suspicion, not proof, is the threshold. Sedating or other medicines must never be used to manage disclosure or behaviour in this context.",
+  "source": "NICE CG89 Child maltreatment: when to suspect maltreatment in under 18s; NICE NG89 Child abuse and neglect (summarised).",
+  "audience": [
+   "child"
+  ]
+ },
+ {
+  "name": "Poor sleep habit",
+  "title": "Poor sleep habit — sleep hygiene and CBT-I before any hypnotic",
+  "lines": [
+   "First-line: regular wake time, daylight and exercise, no caffeine late in the day, limit alcohol and daytime naps, screens and work out of bed, and a wind-down routine; keep a 1-2 week sleep diary.",
+   "Cognitive behavioural therapy for insomnia (CBT-I), including approved digital CBT-I, is the preferred treatment if poor sleep persists — benefits outlast medication.",
+   "No routine hypnotic for a sleep-habit problem. Only if short-term insomnia causes severe daytime impairment and is likely to resolve soon, a prescriber may consider a very short course such as zopiclone 3.75-7.5 mg orally at night for 3-7 nights, lowest effective dose, intermittent if possible.",
+   "Alternative: treat contributors (pain, reflux, mood, sleep apnoea, restless legs, culprit medicines) rather than adding sedation; avoid routine sedating antihistamines."
+  ],
+  "safety": "Hypnotics cause dependence, tolerance, next-day sedation, falls and driving impairment, especially in older people — avoid where possible, never combine with alcohol, and do not continue beyond 2 weeks without review. Warn about tired driving.",
+  "source": "NICE CKS Insomnia; BNF hypnotics guidance (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Poor posture neck pain",
+  "title": "Posture-related neck pain — keep moving, simple analgesia",
+  "lines": [
+   "Stay active, vary posture and break up prolonged desk/phone positions, use gentle neck movement and strengthening exercises, heat or cold packs, and a supportive pillow; avoid a neck collar.",
+   "Paracetamol 500 mg-1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for a few days.",
+   "Alternative or addition if no contraindication: ibuprofen 200-400 mg orally every 6-8 hours with food, maximum 1.2 g daily over the counter, shortest course; or topical ibuprofen/diclofenac gel on intact skin as directed on the label.",
+   "Physiotherapy/exercise therapy if pain persists beyond a few weeks or keeps recurring; manual therapy only as an adjunct to exercise."
+  ],
+  "safety": "Avoid NSAIDs with ulcer, kidney disease, NSAID-sensitive asthma, anticoagulants or pregnancy. Seek urgent assessment for trauma, progressive arm/hand weakness or numbness, gait disturbance, fever with neck stiffness, unexplained weight loss, or pain that is severe and unremitting.",
+  "source": "NICE CKS Neck pain — non-specific; NHS neck pain advice; BNF analgesic monographs (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Poor eyes or ears",
+  "title": "Poor vision or hearing — correction and assessment, no routine drug",
+  "lines": [
+   "Scope: a safety card for gradual poor eyesight or hearing; no drops, tablets or supplements routinely restore age-related vision or hearing.",
+   "Eyes: arrange an eye test for refractive correction (glasses/contact lenses) and assessment for cataract, glaucoma and retinal disease; treat any specific condition found on its own pathway.",
+   "Ears: check for and remove obstructing earwax, arrange audiology assessment and hearing aids if they will help, and use assistive listening devices and communication strategies.",
+   "Alternatives are condition-specific only (for example cataract surgery or glaucoma drops) after specialist/optometric diagnosis — do not start steroid, antibiotic or 'ear/vision' preparations empirically for gradual loss."
+  ],
+  "safety": "Sudden vision loss, a curtain over vision, painful red eye, or sudden hearing loss in one or both ears needs same-day/urgent specialist assessment — sudden sensorineural hearing loss is time-sensitive. Asymmetric hearing loss or persistent one-sided tinnitus needs ENT/audiovestibular referral.",
+  "source": "NICE NG98 Hearing loss in adults; NICE NG81 Glaucoma and NG77 Cataracts referral principles (summarised).",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Poor blood supply or DVT",
+  "title": "Poor arterial supply or DVT — distinguish first, treatments differ",
+  "lines": [
+   "Scope: two different conditions — chronic poor arterial supply (peripheral arterial disease) and venous deep vein thrombosis; confirm which is present before treatment, as antiplatelet and anticoagulant therapy are not interchangeable.",
+   "If DVT is confirmed (or strongly suspected while awaiting imaging, per local pathway): apixaban 10 mg orally twice daily for 7 days, then 5 mg orally twice daily, for at least 3 months in total, with duration reviewed by the thrombosis team.",
+   "Alternative DVT treatment: rivaroxaban 15 mg orally twice daily with food for 21 days, then 20 mg once daily with food; or weight-based low-molecular-weight heparin followed by warfarin/DOAC where a DOAC is unsuitable, specialist-guided.",
+   "If instead peripheral arterial disease is confirmed: clopidogrel 75 mg orally once daily long term (aspirin 75 mg once daily if clopidogrel cannot be used), plus statin, smoking cessation, exercise and risk-factor control per vascular guidance."
+  ],
+  "safety": "A pale, painful, pulseless, cold leg, new rest pain, ulceration/gangrene, chest pain or breathlessness is an emergency. Anticoagulants and antiplatelets increase bleeding — check renal function, interacting drugs, pregnancy status (DOACs avoided) and bleeding risk before starting; do not combine them without specialist advice.",
+  "source": "NICE NG158 Venous thromboembolic diseases; NICE CG147 Peripheral arterial disease (summarised).",
+  "audience": [
+   "adult"
+  ]
+ }
+]

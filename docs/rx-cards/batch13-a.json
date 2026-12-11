@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Prosthetic joint infection",
+    "title": "Prosthetic joint infection — specialist surgical + targeted antimicrobial therapy",
+    "lines": [
+      "Scope: adult prosthetic joint infection; urgent orthopaedic/infection referral, cultures before antibiotics if stable, and surgical strategy (debridement with retention, one-/two-stage exchange, resection) determines duration.",
+      "Staphylococcal infection with retained implant or one-stage exchange: pathogen-specific IV therapy for 2–6 weeks plus rifampicin 300–450 mg orally twice daily, then rifampicin plus an oral companion to complete about 3 months (hip) or 6 months (knee) after debridement-retention; one-stage total about 3 months.",
+      "Companion options by susceptibility: ciprofloxacin or levofloxacin orally; alternatives co-trimoxazole, doxycycline/minocycline, or an oral first-generation cephalosporin/antistaphylococcal penicillin.",
+      "Other organisms, or resection arthroplasty: 4–6 weeks of pathogen-specific IV or highly bioavailable oral therapy. If rifampicin cannot be used, 4–6 weeks IV pathogen-specific therapy."
+    ],
+    "safety": "Never rifampicin alone (rapid resistance); start only with a companion and after bacteraemia/source control as advised. Check interactions (anticoagulants, contraceptives, transplant/HIV drugs), LFTs, allergy and renal dose; fluoroquinolone tendon/QT/CNS warnings.",
+    "source": "IDSA prosthetic joint infection guideline (Osmon et al., Clin Infect Dis) — summarised, doses checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Prostatic abscess",
+    "title": "Prostatic abscess — antibiotics plus drainage assessment",
+    "lines": [
+      "Scope: adult; urgent urology, blood/urine cultures, imaging (TRUS/CT/MRI), bladder drainage if retention (suprapubic often preferred), and drainage for larger (>2 cm), septic, obstructing or non-responding abscesses.",
+      "Empiric IV Gram-negative cover per local policy, e.g. piperacillin–tazobactam 4.5 g IV three times daily, or a third/fourth-generation cephalosporin such as ceftriaxone 1–2 g IV once daily; add MRSA cover only if risk/culture dictates.",
+      "Step down to a prostate-penetrating oral agent by susceptibility, e.g. ciprofloxacin 500 mg orally twice daily or co-trimoxazole if susceptible; total course usually at least 2 weeks and commonly about 4 weeks, guided by drainage and repeat imaging.",
+      "If sexually transmitted infection is suspected, add doxycycline 100 mg orally twice daily and test/treat partners per local guidance."
+    ],
+    "safety": "Adjust for renal function and local resistance; fluoroquinolone tendon/QT/CNS and dysglycaemia warnings. Do not delay drainage/source control in sepsis or retention; diabetes/immunosuppression lowers threshold for intervention.",
+    "source": "EAU urological infections guidance via urology textbook summary; StatPearls prostatic abscess — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary sclerosing cholangitis",
+    "title": "Primary sclerosing cholangitis — no routine disease-modifying drug; treat pruritus and complications",
+    "lines": [
+      "Scope: adult classic PSC under hepatology. No medicine is proven to alter natural history; ursodeoxycholic acid is not recommended routinely in newly diagnosed PSC and high-dose UDCA (28–30 mg/kg/day) may cause harm — do not start/stop without specialist advice.",
+      "Cholestatic pruritus, first line: colestyramine 4 g orally once daily, titrated within 4–12 g/day (occasionally up to 16 g/day) as tolerated, long term while helpful.",
+      "Alternatives specialist-initiated if inadequate/intolerant: colesevelam 1.25–3.75 g/day orally in divided doses (off-label), bezafibrate MR 400 mg orally once daily (off-label), or rifampicin 150–450 mg orally once daily (max 600 mg/day, off-label, hepatology only).",
+      "Corticosteroids/immunosuppressants are not for classic PSC; reserve for overlap autoimmune hepatitis or IgG4-related disease. Treat bacterial cholangitis, dominant strictures, fat-soluble vitamin deficiency, bone disease and IBD separately; transplant assessment when indicated."
+    ],
+    "safety": "Separate colestyramine from other oral medicines (take others at least 1 hour before or 4–6 hours after); constipation/bloating common. Rifampicin: hepatotoxicity and major interactions, monitor LFTs. Fever/jaundice/right-upper-quadrant pain may be cholangitis — urgent assessment.",
+    "source": "BSG/UK-PSC guideline, Gut 2019; EASL sclerosing cholangitis guidance; NHS formulary pruritus doses — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary insomnia / chronic sleep deprivation",
+    "title": "Primary insomnia / chronic sleep deprivation — CBT-I first; time-limited drugs only",
+    "lines": [
+      "Scope: adult primary/long-term insomnia and chronic sleep deprivation; exclude sleep apnoea, restless legs, mood disorder, pain, caffeine/alcohol and medicines. Sleep hygiene plus CBT-I (including digital CBT-I) is first line; chronic sleep deprivation needs sleep extension/schedule correction, not a hypnotic.",
+      "Long-term insomnia (≥3 nights/week for ≥3 months, daytime function considerably affected) if CBT-I failed/unavailable/unsuitable: daridorexant 50 mg orally once nightly within 30 minutes of bed; review within 3 months, stop if inadequate response, reassess regularly (trial data to 12 months).",
+      "Alternative in adults ≥55 years with primary insomnia: modified-release melatonin 2 mg orally at night for up to 13 weeks.",
+      "Short-term severe insomnia only: zopiclone 7.5 mg orally at bedtime (3.75 mg in older/frail adults) for a few days, preferably <1–2 weeks and not beyond 4 weeks including taper."
+    ],
+    "safety": "Avoid alcohol and other sedatives; next-day sleepiness/driving risk, falls, dependence/withdrawal with Z-drugs. Daridorexant: check CYP3A interactions and hepatic impairment, allow a full night in bed. Do not use hypnotics to compensate for voluntary chronic sleep restriction.",
+    "source": "NICE TA922 daridorexant; NICE CKS insomnia; BNF/NICE TA77 Z-drugs — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary focal segmental glomerulosclerosis (FSGS)",
+    "title": "Primary FSGS with nephrotic syndrome — nephrology-led immunosuppression",
+    "lines": [
+      "Scope: adult primary (idiopathic) FSGS, usually nephrotic syndrome, after excluding secondary/genetic causes; RAS blockade and supportive care for all as tolerated.",
+      "First line: prednisolone 1 mg/kg orally once daily (max 80 mg) or 2 mg/kg on alternate days (max 120 mg), for at least 4 weeks and up to 16 weeks or until complete remission; then taper by 5 mg every 1–2 weeks to complete about 6 months total.",
+      "Steroid-resistant, intolerant or contraindicated: calcineurin inhibitor — ciclosporin 3–5 mg/kg/day orally in 2 divided doses (trough about 100–175 ng/mL) or tacrolimus 0.05–0.1 mg/kg/day orally in 2 divided doses (trough about 5–10 ng/mL); allow 4–6 months to judge response and continue ≥12 months if remission, then slow taper.",
+      "Resistant to steroids and calcineurin inhibitors: specialist centre, re-biopsy/genetics, alternative therapy or trial; do not improvise combinations."
+    ],
+    "safety": "Nephrology supervision only. Monitor BP, glucose, weight, bone health, infection, mood/sleep on steroids; creatinine/eGFR, potassium, magnesium, lipids, tremor and drug levels/interactions on calcineurin inhibitors. Caution if eGFR <30 mL/min/1.73 m² (nephrotoxicity); give gastroprotection/bone/infection prophylaxis per local protocol.",
+    "source": "KDIGO 2021 glomerular diseases guideline (primary FSGS) — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary Raynaud phenomenon",
+    "title": "Primary Raynaud phenomenon — warming measures plus calcium-channel blocker if needed",
+    "lines": [
+      "Scope: adult primary Raynaud phenomenon without digital ulceration/tissue loss; keep whole body and hands warm, stop smoking, review vasoconstrictors (e.g. beta-blockers, decongestants, stimulants) where possible.",
+      "If attacks remain frequent/severe: nifedipine immediate-release 5 mg orally three times daily initially, adjusted by response up to 20 mg three times daily; a modified-release preparation is often better tolerated in practice per local formulary.",
+      "Alternatives by specialist/formulary: amlodipine 5 mg orally once daily, felodipine MR 2.5–5 mg once daily, diltiazem 60 mg twice daily, or losartan 25–50 mg once daily.",
+      "Digital ulceration, gangrene, asymmetry, late onset or connective-tissue features suggest secondary Raynaud — urgent rheumatology/vascular assessment rather than primary-care escalation alone."
+    ],
+    "safety": "Headache, flushing, dizziness, ankle oedema and hypotension; avoid abrupt withdrawal in coronary disease. Check pregnancy plans and interacting CYP3A drugs. Seek urgent care for a persistently pale/blue painful digit or ulcer.",
+    "source": "BNF nifedipine (Raynaud syndrome); NHS Raynaud pathway — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Priapism",
+    "title": "Priapism — ischaemic type is an emergency; intracavernosal phenylephrine",
+    "lines": [
+      "Scope: adult acute ischaemic (low-flow) priapism, typically painful erection >4 hours; urgent urology/emergency care, analgesia, identify cause (intracavernosal therapy, sickle cell disease, drugs). Non-ischaemic high-flow priapism is managed differently (compression/embolisation) — do not inject sympathomimetics.",
+      "First line: corporal aspiration with/without saline irrigation plus phenylephrine 100–500 micrograms intracavernosally (diluted to 100–500 micrograms/mL in saline, ideally pharmacy-premixed), repeated every 3–5 minutes until detumescence; EAU-style cap 1 mg within 1 hour is a prudent limit unless urology directs otherwise.",
+      "After intracavernosal erectile-dysfunction injection with erection ≤4 hours, intracavernosal phenylephrine is first line and may precede aspiration.",
+      "Failure, prolonged duration, or recurrence: urgent urology for shunt/prosthesis pathway and cause-specific treatment; oral terbutaline/pseudoephedrine must not delay definitive care."
+    ],
+    "safety": "Monitor BP and pulse; use lower doses and close monitoring in severe cardiovascular disease/hypertension/prior stroke. Confirm dilution to avoid dosing error. Time-critical: delay increases erectile dysfunction risk.",
+    "source": "AUA/SMSNA acute ischaemic priapism guideline 2021; EAU sexual and reproductive health guidance — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pressure sore (bed sore)",
+    "title": "Pressure sore (pressure ulcer) — offloading and wound care; no routine systemic antibiotic",
+    "lines": [
+      "Scope: adult pressure ulcer; the treatment is pressure relief/offloading, repositioning, support surface, skin care, nutrition/hydration assessment and category-based wound care — there is no drug that heals a pressure ulcer without offloading.",
+      "Dressing for category 2–4 ulcers: choose a dressing that maintains a warm, moist healing environment, matched to exudate, site, pain and change frequency; do not use gauze as the primary dressing. Consider autolytic debridement dressing; sharp debridement/surgery via tissue-viability/surgical team if needed.",
+      "Analgesia if painful: paracetamol 0.5–1 g orally every 4–6 hours, max 4 g/day (reduce if <50 kg or liver risk); add ibuprofen 400 mg orally three times daily with food only if no contraindication and for the shortest time.",
+      "Systemic antibiotics only for spreading infection/cellulitis, systemic sepsis, or suspected osteomyelitis — then follow local antimicrobial policy and seek specialist advice; do not give antibiotics for colonisation or odour alone."
+    ],
+    "safety": "Escalate urgently for fever, spreading erythema, increasing pain, purulence, exposed bone, or sepsis. NSAID caution: renal impairment, GI bleed, heart failure, anticoagulants, asthma, pregnancy, older age. Reassess size/depth/category regularly and document.",
+    "source": "NICE CG179 pressure ulcers: prevention and management; BNF analgesia doses — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Premenstrual syndrome / PMDD",
+    "title": "Premenstrual syndrome / PMDD — SSRI for moderate–severe mood symptoms",
+    "lines": [
+      "Scope: adult PMS/PMDD confirmed with prospective symptom diary over 2–3 cycles; lifestyle, sleep, exercise and CBT where appropriate. Mild physical symptoms: paracetamol or an NSAID as needed within labelled doses.",
+      "Moderate–severe PMS with mood symptoms or PMDD: SSRI (off-label in the UK), e.g. fluoxetine 20 mg orally once daily or sertraline 50 mg orally once daily, either continuously or luteal-phase only (from about day 14/15 to onset of menses); judge response over 2–3 cycles.",
+      "Alternatives: citalopram 10–20 mg orally once daily or escitalopram 10–20 mg once daily, continuous or luteal-phase; specialist may increase dose (e.g. fluoxetine 40 mg daily) if partial response.",
+      "Other specialist options: continuous combined hormonal contraception (drospirenone-containing where suitable), spironolactone 50–100 mg orally once daily for physical/bloating symptoms, or oestradiol patch with endometrial protection / GnRH analogue with add-back for severe refractory disease."
+    ],
+    "safety": "Counsel on nausea, sexual dysfunction, activation, hyponatraemia/bleeding interactions, discontinuation symptoms (especially paroxetine/venlafaxine if used) and pregnancy plans. Screen for bipolar disorder, suicidality and other psychiatric/medical mimics; combined contraception needs VTE/migraine assessment.",
+    "source": "NICE CKS premenstrual syndrome (2024); RCOG/NAPS PMS guidance summarised in NHS pathways — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Prediabetes",
+    "title": "Prediabetes — lifestyle first; metformin only for selected progressing high risk",
+    "lines": [
+      "Scope: adult prediabetes/non-diabetic hyperglycaemia; intensive lifestyle change (weight loss if overweight, diet, ≥150 min/week activity as able, smoking cessation) and cardiovascular risk management are the main treatment.",
+      "Consider metformin only to support lifestyle change if HbA1c/fasting glucose deteriorates despite an intensive programme, or the person cannot participate (particularly BMI >35 kg/m²): start 500 mg orally once daily, increase gradually as tolerated to 1500–2000 mg/day in divided doses.",
+      "Use modified-release metformin if standard-release is not tolerated. Prescribe initially for 6–12 months, check HbA1c/fasting glucose about every 3 months, and stop if no effect.",
+      "Alternatives: structured diabetes-prevention programme referral; orlistat only as part of an obesity plan where criteria are met — not a substitute for lifestyle change."
+    ],
+    "safety": "Check renal function before starting and at least twice yearly; withhold during acute illness/dehydration and follow contrast/AKI rules. GI upset common; long-term vitamin B12 deficiency possible — check if anaemia/neuropathy. Discuss that benefit is delaying/reducing progression, and lifestyle change can be more effective.",
+    "source": "NICE PH38 type 2 diabetes prevention in people at high risk — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Postpartum sepsis",
+    "title": "Postpartum sepsis — immediate broad-spectrum IV antibiotics and source control",
+    "lines": [
+      "Scope: adult sepsis up to 42 days postpartum; resuscitate, cultures/lactate, urgent obstetric/critical-care involvement, identify source (endometritis, wound, urinary, mastitis, retained products, pelvic collection) and achieve source control without delaying antibiotics.",
+      "Empiric IV regimen per local policy, e.g. piperacillin–tazobactam 4.5 g IV every 8 hours; for severe sepsis add gentamicin 5 mg/kg IV once daily (renal/level-guided) where local policy advises.",
+      "Alternative backbone: ceftriaxone 1–2 g IV once daily plus metronidazole 500 mg IV every 8 hours; add clindamycin 900 mg IV every 8 hours if group A streptococcal toxic shock/necrotising infection is suspected, for toxin suppression.",
+      "Narrow by cultures and clinical response; duration depends on source, bacteraemia and source control — review daily, step down to oral only when afebrile, improving and absorbing, per microbiology advice."
+    ],
+    "safety": "Do not delay first dose for investigations in septic shock. Check allergy, renal function, gentamicin levels/hearing, C. difficile risk and breastfeeding compatibility. Escalate for hypotension, lactate rise, oliguria, confusion, rash/desquamation or severe pain out of proportion.",
+    "source": "WHO maternal peripartum infection recommendations; RCOG bacterial sepsis following pregnancy; Surviving Sepsis principles — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Portal vein thrombosis",
+    "title": "Portal vein thrombosis — anticoagulate recent/non-tumour thrombus, duration by cause",
+    "lines": [
+      "Scope: adult recent (acute) non-tumour portal vein thrombosis, with or without cirrhosis; hepatology/haematology input, assess bowel ischaemia, variceal bleeding risk, malignancy and thrombophilia. Chronic cavernous transformation without recent thrombus often gains no benefit from anticoagulation.",
+      "Initial anticoagulation unless high bleeding risk: enoxaparin 1.5 mg/kg subcutaneously once daily or 1 mg/kg twice daily (renal/weight-adjusted), especially if intestinal oedema, procedures or unstable liver disease make oral absorption/reversibility a concern.",
+      "Maintenance options by liver/renal function and specialist choice: warfarin orally titrated to INR 2–3, continued LMWH, or a DOAC in selected patients, e.g. apixaban 10 mg orally twice daily for 7 days then 5 mg twice daily, or rivaroxaban 15 mg twice daily for 21 days then 20 mg once daily with food (standard VTE dosing; PVT use is specialist/off-label in many settings).",
+      "Duration: at least 6 months for recent PVT (EASL/Baveno approach; AASLD minimum 3 months in some settings), longer/indefinite if persistent prothrombotic state, mesenteric extension, prior intestinal ischaemia, recurrence, or until transplant if listed."
+    ],
+    "safety": "Bleeding risk with varices/portal hypertension — arrange variceal prophylaxis assessment; do not withhold solely for thrombocytopenia without specialist advice. Avoid DOACs in moderate–severe hepatic impairment/antiphospholipid syndrome/pregnancy; check renal function, interactions and platelet count (HIT). Severe abdominal pain may be bowel infarction — emergency.",
+    "source": "EASL vascular diseases of the liver; AASLD vascular liver disorders; Baveno VII — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Posterior circulation TIA",
+    "title": "Posterior circulation TIA — urgent antiplatelet and secondary prevention",
+    "lines": [
+      "Scope: adult suspected posterior circulation TIA (vertebrobasilar territory); same-day specialist TIA assessment, brain/vascular imaging and ECG/rhythm monitoring. Antiplatelet choice does not differ by territory; mechanism (atherosclerosis vs cardioembolism vs dissection) drives therapy.",
+      "If seen within 24 hours, non-cardioembolic and low bleeding risk: short-term dual antiplatelet therapy — aspirin 300 mg orally loading then 75 mg once daily plus clopidogrel 300 mg loading then 75 mg once daily for 21 days, then clopidogrel 75 mg once daily long term.",
+      "If not for DAPT: clopidogrel 300 mg orally loading then 75 mg once daily long term; if clopidogrel not tolerated, aspirin 75 mg once daily (or aspirin plus modified-release dipyridamole 200 mg twice daily where used).",
+      "Add high-intensity statin if atherosclerosis/no contraindication: atorvastatin 80 mg orally once daily long term (lower dose if interactions, CKD or high adverse-effect risk); treat hypertension/diabetes and smoking. If atrial fibrillation/cardioembolism is found, anticoagulate instead of antiplatelet therapy per stroke advice."
+    ],
+    "safety": "Exclude haemorrhage/mimics and assess bleeding risk before loading doses; add PPI if high GI-bleed risk. Do not extend DAPT beyond the planned short course without a separate indication. Recurrent vertigo/diplopia/ataxia/weakness or speech disturbance is an emergency — posterior circulation events can progress to basilar occlusion.",
+    "source": "NICE NG128 stroke and TIA in over 16s; UK secondary-prevention pathways — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Post-viral olfactory loss",
+    "title": "Post-viral olfactory loss — olfactory training first; intranasal steroid adjunct",
+    "lines": [
+      "Scope: adult persistent smell loss after viral infection, after excluding sinonasal disease, polyps, trauma, neurological causes and ongoing infection; safety advice on smoke/gas alarms, food storage and occupational hazards.",
+      "First line: olfactory training — sniff 4 distinct odours (e.g. rose, lemon, eucalyptus, clove) for about 5 minutes twice daily for at least 12 weeks, continuing for several months; recovery is often gradual.",
+      "Adjunct option: intranasal corticosteroid, e.g. mometasone 100 micrograms into each nostril once daily (200 micrograms total/day), for about 3 months, then review; benefit is modest/uncertain but harm is low in most adults.",
+      "Do not routinely use systemic corticosteroids for post-viral loss (equivocal benefit, clear harms); ENT may consider short courses only to exclude/treat a confounding inflammatory cause. Alpha-lipoic acid, vitamin A drops and supplements are not recommended as standard therapy."
+    ],
+    "safety": "Intranasal steroid: aim away from septum; epistaxis/irritation, avoid with untreated nasal infection or recent nasal surgery until healed. Refer ENT if unilateral loss, epistaxis, mass, neurological signs, or no improvement after training.",
+    "source": "Clinical Olfactory Working Group consensus on postinfectious olfactory dysfunction; CMAJ postviral olfactory dysfunction; BNF mometasone — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pulpitis or caries",
+    "title": "Pulpitis or caries — dental treatment and analgesia; antibiotics only if spreading infection",
+    "lines": [
+      "Scope: adult pulpitis/caries. Definitive treatment is dental (restoration, pulp therapy/root canal, or extraction); analgesia does not cure pulpitis and antibiotics do not relieve irreversible pulpitis pain.",
+      "Analgesia: ibuprofen 400 mg orally three times daily with food if no contraindication, with or without paracetamol 0.5–1 g orally every 4–6 hours (max 4 g/day; reduce if <50 kg/liver risk), for the shortest time until dental treatment.",
+      "Antibiotics only if spreading infection/systemic features (fever, malaise, lymphadenopathy, trismus, diffuse swelling/cellulitis) or immunocompromise, alongside urgent dental drainage/treatment: amoxicillin 500 mg–1 g orally three times daily for 5 days, review at 3 days; or phenoxymethylpenicillin 500 mg–1 g four times daily for 5 days.",
+      "Penicillin allergy/intolerance: clarithromycin 500 mg orally twice daily for 5 days (review at 3 days). Add metronidazole 400 mg orally three times daily for 5 days only if severe/spreading infection, per local dental antimicrobial guidance."
+    ],
+    "safety": "Urgent dental/maxillofacial assessment for facial swelling, trismus, dysphagia, drooling, eye involvement, fever or airway concern. NSAID caution in renal/GI/cardiac disease, asthma, anticoagulant use and pregnancy; check clarithromycin/metronidazole interactions and alcohol with metronidazole.",
+    "source": "NICE/BNF-aligned NHS dental abscess antimicrobial guidance; SDCEP/FGDP dental prescribing principles — summarised, checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

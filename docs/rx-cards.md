@@ -101,3 +101,7 @@ uncovered, 143 both.
   unique names, 1,340 of 3,344 positions. Adversarial all 60:
   2 confirmed errors fixed (missed miscarriage mifepristone;
   rabies vaccine product volume/schedule).
+- **3.13.12 batch 13**: 56 cards + 4 exclusions. Coverage: 951
+  unique names, 1,398 of 3,344 positions. Adversarial all 60:
+  3 confirmed errors fixed (rivaroxaban Child-Pugh B, ondansetron
+  hyperemesis regimen, labetalol maximum).

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 3.13.11: guideline Rx cards (rxcards.js, built from docs/rx-cards/*.json).
+/* 3.13.12: guideline Rx cards (rxcards.js, built from docs/rx-cards/*.json).
  * Every card name is a real diagnosis name; every card renders with dose
  * lines, a safety line and a named source; the Rx button appears for a
  * covered position and never for a documented exclusion; shipped
@@ -76,5 +76,5 @@ for (const name of Object.keys(RXCARDS.exclude)) {
 const pe = R('rxCardHTML(' + JSON.stringify(RXCARDS.byName['Pulmonary embolism'][0]) + ')');
 ok(/apixaban/i.test(pe) && /10 mg/i.test(pe), 'PE card names apixaban 10 mg');
 
-console.log('rxcards-3.13.11:', (n - f) + '/' + n, 'cards:', Object.keys(RXCARDS.byName).length, 'exclusions:', Object.keys(RXCARDS.exclude).length);
+console.log('rxcards-3.13.12:', (n - f) + '/' + n, 'cards:', Object.keys(RXCARDS.byName).length, 'exclusions:', Object.keys(RXCARDS.exclude).length);
 process.exit(f ? 1 : 0);

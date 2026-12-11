@@ -1,0 +1,193 @@
+[
+  {
+    "name": "Raised ICP / tumour",
+    "title": "Raised ICP / tumour — emergency bridge, specialist care",
+    "lines": [
+      "Scope: vasogenic oedema from tumour and acute deterioration/herniation only; urgent neurosurgery/neuro-oncology and imaging — drugs are a bridge, not definitive treatment.",
+      "Dexamethasone 10 mg IV once, then 4 mg IV/PO every 6 hours for symptomatic tumour vasogenic oedema; taper to lowest effective dose over days as specialist advises.",
+      "Rescue osmotherapy for herniation signs: mannitol 0.25–0.5 g/kg IV over 15–20 min, repeat per critical-care protocol; alternative hypertonic saline 3% 150–250 mL IV over 10–30 min per local protocol.",
+      "Paracetamol 500 mg–1 g PO/IV every 4–6 h, max 4 g/day if >50 kg, for headache/fever; treat seizures only if they occur, per specialist."
+    ],
+    "safety": "Do NOT use dexamethasone for traumatic brain injury or ischaemic-stroke oedema. Steroids: hyperglycaemia, infection, GI bleed, insomnia/psychosis — add gastroprotection if high risk and taper, do not stop abruptly after prolonged use. Mannitol can cause hypotension, AKI and electrolyte disturbance; hypertonic saline hypernatraemia/volume overload — monitor BP, sodium, osmolality, renal function in critical care. Avoid lumbar puncture and sedatives masking neurology.",
+    "source": "BNF dexamethasone/mannitol summaries; AHA cerebral oedema guidance; neurocritical-care osmotherapy reviews (summarised, doses checked 2026-12-11)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Puncture injury",
+    "title": "Puncture injury — wound care, tetanus, selective antibiotics",
+    "lines": [
+      "Irrigate thoroughly, remove foreign body, do not primarily close contaminated puncture wounds; assess depth, joint/tendon/nerve injury and retained material.",
+      "Tetanus: tetanus-containing vaccine 0.5 mL IM if incomplete/uncertain history or >5 years since last dose for tetanus-prone wound; add human tetanus immunoglobulin 250 IU IM at separate site if incomplete/uncertain immunity or immunocompromised/high-risk wound, per Green Book/local policy.",
+      "No routine antibiotic for clean, early, uninfected puncture in healthy adult. If deep/crushed, hand/face/genital, immunocompromised, asplenic/liver disease, or joint/periosteum penetration: co-amoxiclav 625 mg PO every 8 h for 5 days; penicillin allergy — seek microbiology advice.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day; alternative/add ibuprofen 400 mg PO every 8 h with food if no contraindication."
+    ],
+    "safety": "Through-shoe foot puncture, bite, soil/manure contamination, diabetes, vascular disease or spreading pain/redness/fever needs urgent review — Pseudomonas and deep infection risk. Check vaccine/immunoglobulin allergy and document batch/site. NSAID caution: asthma, ulcer, CKD, anticoagulants, pregnancy.",
+    "source": "BNF tetanus vaccine summary; UKHSA Green Book tetanus chapter; NHS lacerated/puncture wound formulary guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pulmonary embolism (wheeze uncommon)",
+    "title": "Pulmonary embolism — anticoagulate, thrombolyse only if hypotensive",
+    "lines": [
+      "Start anticoagulation immediately if PE likely and bleeding risk allows, without waiting for imaging. Apixaban 10 mg PO twice daily for 7 days, then 5 mg PO twice daily.",
+      "Alternative: rivaroxaban 15 mg PO twice daily with food for 21 days, then 20 mg PO once daily with food. Other alternatives: LMWH ≥5 days then dabigatran/edoxaban or warfarin INR 2–3, per NICE/specialist.",
+      "Duration: at least 3 months; longer/indefinite if unprovoked, recurrent, active cancer or persistent risk, after bleeding-risk review. Reduced-dose apixaban 2.5 mg twice daily or rivaroxaban 10 mg daily only after ≥6 months treatment if extended therapy chosen.",
+      "High-risk PE with sustained hypotension/shock: alteplase 100 mg IV over 2 h in monitored setting per local protocol, plus critical-care/PE response team; catheter/surgical options if thrombolysis contraindicated or fails.",
+      "Oxygen to target saturation; wheeze is uncommon in PE — do not let bronchodilator response delay PE work-up."
+    ],
+    "safety": "Check bleeding risk, platelets, renal/liver function, pregnancy (DOACs contraindicated — use LMWH), cancer/antiphospholipid syndrome, interacting CYP3A4/P-gp drugs. Thrombolysis only for haemodynamic instability, not stable PE; major/intracranial bleeding risk. Counsel adherence and bleeding signs; avoid NSAIDs/IM injections.",
+    "source": "NICE NG158 venous thromboembolism; BNF apixaban/rivaroxaban/alteplase summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Psychological cause",
+    "exclude": "Umbrella label with no single diagnosis or drug: anxiety, depression, panic, functional/somatic symptoms and stress reactions each need their own assessment and card. Prescribing an antidepressant, anxiolytic or sedative from this label alone would be unsafe and non-specific; management is explanation, safety-netting, psychological therapy/CBT where indicated, and treatment of any specifically diagnosed disorder."
+  },
+  {
+    "name": "Pseudoascites (obesity, gas, constipation, bladder, pregnancy, cyst/mass)",
+    "title": "Pseudoascites — treat the mimic, no diuretic",
+    "lines": [
+      "Scope: abdominal distension without true ascites. No diuretic and no paracentesis for obesity, gas, constipation, full bladder, pregnancy or cyst/mass — identify and treat the actual cause.",
+      "Constipation: macrogol compound 1 sachet PO once–twice daily dissolved in 125 mL water, titrate to soft stool; alternative lactulose 15 mL PO twice daily, or add senna/bisacodyl per BNF if needed. Review constipating drugs, fibre/fluid/activity as appropriate.",
+      "Urinary retention/full bladder: bladder scan and catheterisation if retention confirmed — no drug substitutes for drainage; then investigate cause.",
+      "Pregnancy, ovarian cyst/mass: obstetric/gynaecology pathway; analgesia paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day."
+    ],
+    "safety": "Do not give furosemide/spironolactone or albumin for pseudoascites — dehydration, AKI and electrolyte harm without benefit. Laxatives contraindicated/caution in obstruction, ileus, acute abdomen: vomiting, absolute constipation, severe pain or peritonism needs urgent surgical assessment. Rapid distension, weight loss, early satiety or pelvic mass needs imaging/referral to exclude malignancy/true ascites.",
+    "source": "BNF macrogol/lactulose summaries; NHS constipation formulary guidance; clinical pseudoascites differential (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pseudo-froth, no proteinuria (stream, cleaners, concentrated urine)",
+    "exclude": "No drug treatment indicated: with proteinuria excluded, froth from forceful stream, toilet cleaners or concentrated urine is benign and needs reassurance, normal hydration and repeat urine testing only if persistent layered foam, oedema, hypertension or other renal features develop. ACE inhibitors/diuretics/antibiotics would be unjustified."
+  },
+  {
+    "name": "Prosthesis loosening / dislocation / wear",
+    "title": "Prosthesis loosening / dislocation / wear — analgesia, urgent orthopaedics",
+    "lines": [
+      "Scope: mechanical failure of a joint prosthesis. No drug re-fixes, relocates or reverses wear — urgent orthopaedic assessment, imaging, protected weight-bearing; dislocation needs prompt reduction under sedation/anaesthesia by trained team.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day if >50 kg.",
+      "Add ibuprofen 400 mg PO every 8 h with food for short course if no contraindication; alternative naproxen per BNF. Add opioid only short-term for severe pain per local ladder, with laxative/antiemetic if needed.",
+      "Antibiotics only if prosthetic joint infection suspected/septic — take blood cultures and, if stable, joint aspirate before antibiotics, then empiric therapy per microbiology/orthopaedics (e.g. vancomycin-based regimen, dose by weight/renal function)."
+    ],
+    "safety": "Fever, wound drainage, sinus, hot swollen joint, rigors or sepsis = prosthetic joint infection until proven otherwise; do not mask with prolonged oral antibiotics before cultures. NSAID caution: older age, CKD, ulcer, heart failure, anticoagulants — consider PPI if high GI risk. Neurovascular compromise after dislocation is an emergency.",
+    "source": "BNF analgesic summaries; IDSA prosthetic joint infection guidance; NHS septic/prosthetic joint antimicrobial guidance",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Prostate or pelvic cancer",
+    "title": "Prostate or pelvic cancer — supportive scope only, oncology-led",
+    "lines": [
+      "Scope: this composite covers different primaries/stages — no single hormone, chemotherapy or radiotherapy regimen can be prescribed from this label. Urgent urology/gynaecology/oncology staging and MDT plan determine disease-modifying treatment.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day; add ibuprofen 400 mg PO every 8 h with food if bone/soft-tissue pain and no contraindication.",
+      "Opioid for moderate–severe cancer pain per WHO ladder/local palliative guidance, titrated to effect, with regular laxative and antiemetic available.",
+      "Bone metastases: zoledronic acid 4 mg IV every 3–4 weeks or denosumab per oncology protocol only, after calcium/vitamin D, renal and dental checks; prostate cancer bisphosphonate for pain only when analgesia/radiotherapy insufficient, per NICE."
+    ],
+    "safety": "Do not start androgen deprivation, chemotherapy or bone-targeted agents without histology, staging, renal/calcium checks and oncology direction. Cord compression, urinary retention/obstruction, uncontrolled pain, hypercalcaemia or bleeding need same-day emergency assessment. NSAID/opioid cautions as usual; review anticoagulant and renal interactions.",
+    "source": "NICE prostate cancer guidance and TA265 denosumab/bisphosphonate discussion; BNF analgesic and zoledronic acid summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Procidentia with ulceration or retention",
+    "title": "Procidentia with ulceration/retention — reduce, drain, topical oestrogen",
+    "lines": [
+      "Urgent gynaecology/urogynaecology: gentle reduction if possible, treat ulceration/infection, pessary or surgery planning — no systemic drug corrects procidentia.",
+      "Urinary retention: indwelling catheter until prolapse addressed; check renal function and for hydronephrosis if prolonged/severe.",
+      "If postmenopausal atrophy/ulceration and no contraindication: estriol 0.1% vaginal cream 1 applicator (500 micrograms) vaginally nightly for 2 weeks, then twice weekly maintenance; alternative estradiol 10 microgram vaginal tablet nightly for 2 weeks, then twice weekly.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day. Treat constipation: macrogol 1 sachet PO once–twice daily in 125 mL water if needed."
+    ],
+    "safety": "Irreducible, necrotic, heavily bleeding or infected prolapse, retention with AKI, or fever needs emergency care. Topical oestrogen: report postmenopausal bleeding; seek specialist advice with hormone-dependent cancer history; some creams damage latex barriers and 0.01% estriol cream may contain arachis oil — check product. Pessary needs regular review for erosion/fistula.",
+    "source": "NICE NG123 urinary incontinence/pelvic organ prolapse principles; BNF vaginal oestrogen summaries; BMJ Best Practice uterine prolapse",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary snoring (no apnoea)",
+    "title": "Primary snoring, no apnoea — no sedative/CPAP drug cure",
+    "lines": [
+      "No drug treats primary snoring itself. Weight loss if overweight, side-sleeping/positional measures, avoid evening alcohol and sedatives, treat nasal congestion.",
+      "Mandibular advancement device fitted by dentist is the main device alternative; nasal dilator strips may help nasal-valve component.",
+      "Only if allergic rhinitis/nasal polyps drive congestion: fluticasone propionate nasal spray 50 micrograms/spray, 1–2 sprays in each nostril once daily, trial up to 3 months; alternatives mometasone 100 micrograms in each nostril once daily or beclometasone nasal per BNF. Saline douche adjunct."
+    ],
+    "safety": "Reassess for obstructive sleep apnoea if witnessed apnoeas, gasping, morning headache, resistant hypertension or daytime sleepiness — CPAP is for OSA, not simple snoring. Avoid hypnotics/opioids/alcohol to 'sleep through' snoring. Intranasal steroids: epistaxis, aim outward, avoid prolonged decongestant sprays (rebound congestion).",
+    "source": "NICE NG202 OSA context; NHS snoring referral guidance; BNF intranasal corticosteroid summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Primary bone tumour (osteosarcoma, Ewing, chondrosarcoma)",
+    "title": "Primary bone tumour — sarcoma centre only, analgesia bridge",
+    "lines": [
+      "Scope: osteosarcoma, Ewing sarcoma and chondrosarcoma differ fundamentally — urgent referral to specialist sarcoma centre before biopsy; do not start chemotherapy from this card.",
+      "For orientation only, specialist protocols may include MAP (high-dose methotrexate/doxorubicin/cisplatin) for osteosarcoma, interval-compressed VDC/IE for Ewing sarcoma, and primarily surgery for conventional chondrosarcoma (often chemo-resistant) — exact drugs, doses and cycles are protocol- and patient-specific.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day; add ibuprofen 400 mg PO every 8 h with food if no contraindication, escalate per cancer-pain ladder if needed.",
+      "Protect the limb, avoid unplanned excision/biopsy outside sarcoma pathway, arrange staging imaging via centre."
+    ],
+    "safety": "Chemotherapy here is high-toxicity (cardiotoxicity, nephro/ototoxicity, myelosuppression, infertility) and needs cardiac/renal/audiology/fertility assessment — never dose from a summary card. Pathological fracture, cord compression or uncontrolled pain is an emergency. NSAID caution with renal impairment, bleeding risk or impending surgery.",
+    "source": "ESMO–EURACAN–GENTURIS–ERN PaedCan bone sarcoma guideline 2021; BNF analgesic summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Presbycusis or noise damage",
+    "exclude": "No drug reverses age-related or noise-induced sensorineural hearing loss. Management is audiology assessment, hearing aids/assistive devices, communication strategies and noise protection; steroids are only for sudden sensorineural hearing loss, a different emergency presentation, and must not be given for gradual presbycusis/noise damage."
+  },
+  {
+    "name": "Pregnant uterus",
+    "title": "Pregnant uterus — physiological, folic acid and safe analgesia",
+    "lines": [
+      "Scope: normal pregnant uterus as cause of pelvic/abdominal mass — no drug shrinks or treats it; confirm intrauterine pregnancy, gestation and antenatal booking/referral.",
+      "Folic acid 400 micrograms PO once daily, ideally from before conception/as early as possible until at least 12 weeks; 5 mg PO once daily until 12 weeks if high neural-tube-defect risk per NICE.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day, is preferred analgesic/antipyretic if needed."
+    ],
+    "safety": "Avoid NSAIDs in pregnancy unless specialist advises (especially ≥20 weeks: oligohydramnios/ductal effects), and avoid ACE inhibitors/ARBs, statins, warfarin, retinoids and other teratogens — check every prescription in pregnancy. Pain, bleeding, reduced fetal movements, headache/visual change or swelling needs urgent obstetric assessment, not reassurance from this card.",
+    "source": "NICE NG247 maternal nutrition/folic acid recommendations; BNF prescribing in pregnancy and paracetamol summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pregnancy-related thyroid change",
+    "title": "Pregnancy-related thyroid change — physiology vs disease",
+    "lines": [
+      "Scope: hCG-related TSH suppression/gestational transient thyrotoxicosis and increased levothyroxine requirement. Use trimester-specific reference ranges; repeat TFTs and involve obstetric/endocrine care.",
+      "Gestational transient thyrotoxicosis (often hyperemesis, no Graves' features): supportive care, antiemetic/fluids as needed — no antithyroid drug.",
+      "Already on levothyroxine: increase dose by about 20–30% as soon as pregnancy confirmed (commonly 2 extra tablets per week of usual daily dose), recheck TSH in ~4 weeks and titrate by 12.5–25 micrograms.",
+      "New overt hypothyroidism: levothyroxine about 1–2 micrograms/kg PO once daily (often ~100 micrograms/day), titrated to trimester TSH target; take on empty stomach, separate iron/calcium/prenatal vitamins by 4 h."
+    ],
+    "safety": "Do not start carbimazole/propylthiouracil for physiological hCG effect; true Graves' disease in pregnancy is specialist-managed (drug choice varies by trimester, agranulocytosis warning: fever/sore throat = urgent FBC). Avoid liothyronine/desiccated thyroid in pregnancy. Postpartum return toward pre-pregnancy levothyroxine dose and recheck TSH ~6 weeks.",
+    "source": "American Thyroid Association thyroid in pregnancy guidance; BNF levothyroxine/antithyroid summaries",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Pregnancy-related bleeding",
+    "title": "Pregnancy-related bleeding — urgent assessment, anti-D by gestation",
+    "lines": [
+      "Scope: any bleeding in pregnancy needs same-day obstetric/early-pregnancy assessment to exclude ectopic, miscarriage, placenta praevia/abruption and infection — no drug at home substitutes for assessment. Resuscitate and group-and-save/crossmatch if heavy or unstable.",
+      "Paracetamol 500 mg–1 g PO every 4–6 h, max 4 g/day, for pain; avoid NSAIDs unless specialist advises.",
+      "Anti-D, RhD-negative non-sensitised: follow current local/NICE NG126 policy by gestation and management — e.g. no anti-D up to 11+6 weeks for ectopic/miscarriage/threatened miscarriage; at 12+0 to 12+6 weeks offer at least 250 IU (50 micrograms) IM with medical/surgical management and consider for threatened miscarriage with heavy/recurrent bleeding; later gestations/sensitising events generally 250 IU before 20 weeks and 500 IU (100 micrograms) from 20 weeks, within 72 h, with Kleihauer/FMH assessment where indicated.",
+      "Progesterone, misoprostol, methotrexate or tranexamic acid only for a specific diagnosed indication under obstetric protocol — not for undifferentiated bleeding."
+    ],
+    "safety": "Shoulder-tip pain, syncope, severe/unilateral pain, heavy bleeding/clots, fever or offensive discharge = emergency. Anti-D is a blood product: consent, check prior sensitisation/antibodies and document; policies differ by country/gestation — verify locally before giving or withholding. Do not perform digital vaginal examination with suspected placenta praevia until placental site known.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage anti-D recommendations; BNF anti-D immunoglobulin and paracetamol summaries",
+    "audience": [
+      "adult"
+    ]
+  }
+]

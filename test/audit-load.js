@@ -70,7 +70,7 @@ for (const v of ['GROUPS', 'GUIDE', 'PLALIAS', 'CCPH', 'FOLLOW', 'PLAN', 'RXCQ',
   const l = lit(main, v);
   if (l !== null) code += 'var ' + v + '=' + l + ';\n';
 }
-/* 3.13.11: CPX split out of index.html into cpx.js. */
+/* 3.13.12: CPX split out of index.html into cpx.js. */
 code += fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n';
 for (const m of main.matchAll(/GUIDE\["([^"]+)"\]=/g)) {
   const i = m.index + m[0].length;
