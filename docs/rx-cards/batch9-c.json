@@ -1,0 +1,135 @@
+[
+ {
+  "exclude": "Compound label spanning unrelated conditions: vasculitis and pyoderma gangrenosum need specialist diagnosis before any immunosuppression, whereas haematoma management depends on site, size, anticoagulation and bleeding risk. A single prescription card would be unsafe and misleading.",
+  "name": "Vasculitis, pyoderma gangrenosum or haematoma"
+ },
+ {
+  "exclude": "Compound label: aortic stenosis has no disease-modifying drug prescription and needs cardiology assessment, while infective endocarditis antibiotics must follow blood cultures, organism, valve type and specialist endocarditis-team advice. No safe generic Rx card can cover both.",
+  "name": "Valve disease (aortic stenosis, endocarditis)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card covers immediate symptomatic treatment only. It does not distinguish transfusion reaction from drug fever and does not replace urgent assessment, stopping the suspected transfusion or culprit drug, and notifying the transfusion laboratory/haematology when blood is implicated.",
+   "Fever/rigors without airway, breathing or circulation compromise: paracetamol 500 mg–1 g orally every 4–6 hours as required, maximum 4 g in 24 hours; reduce dose in low body weight, frailty, malnutrition or liver disease.",
+   "Urticaria/pruritus without anaphylaxis: chlorphenamine 10 mg intramuscularly or by slow intravenous injection as a single dose, repeated only if necessary to a maximum of 4 doses in 24 hours; oral alternative chlorphenamine 4 mg every 4–6 hours.",
+   "Anaphylaxis (airway/breathing/circulation compromise): adrenaline (epinephrine) 500 micrograms intramuscularly into the anterolateral thigh using 1 mg/mL (1:1000) solution; repeat after 5 minutes if life-threatening features persist, with urgent resuscitation help and oxygen/fluids as indicated.",
+   "Duration: single-episode symptomatic treatment with close observation; do not restart a transfusion after a moderate/severe reaction, and do not rechallenge a suspected culprit drug without specialist advice."
+  ],
+  "name": "Transfusion reaction or drug fever",
+  "safety": "Fever with hypotension, dyspnoea, chest/flank pain, dark urine, bleeding or collapse may indicate haemolysis, bacterial contamination, TRALI/TACO or sepsis: stop the transfusion, keep venous access with saline through a new giving set, retain the bag/set for investigation, and escalate immediately. Antihistamine and paracetamol must never delay adrenaline in anaphylaxis or delay stopping the trigger. Avoid aspirin for fever if thrombocytopenic.",
+  "source": "British Society for Haematology guideline on investigation and management of acute transfusion reactions (2023), summarised in NHS transfusion guidance; BNF: adrenaline and chlorphenamine maleate monographs (accessed for this card).",
+  "title": "Safety card — immediate reaction only; identify and stop the trigger"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First action: stop the transfusion and assess airway, breathing and circulation; recheck patient/component identity, inform medical staff and the transfusion laboratory, and do not discard the component or giving set if the reaction is more than mild.",
+   "Mild fever: paracetamol 500 mg–1 g orally every 4–6 hours as required, maximum 4 g in 24 hours; reduce dose in low body weight, frailty, malnutrition or liver disease.",
+   "Urticaria/pruritus: chlorphenamine 10 mg intramuscularly or by slow intravenous injection as a single dose, repeated only if necessary to a maximum of 4 doses in 24 hours; oral alternative chlorphenamine 4 mg every 4–6 hours.",
+   "Anaphylaxis: adrenaline (epinephrine) 500 micrograms intramuscularly into the anterolateral thigh using 1 mg/mL (1:1000) solution; repeat after 5 minutes if life-threatening features persist, with urgent resuscitation help, oxygen and intravenous crystalloid as indicated.",
+   "Bronchospasm without anaphylaxis: salbutamol 2.5–5 mg by nebuliser as required may be used as an adjunct while escalating care; it is not a substitute for adrenaline when anaphylaxis is present.",
+   "Duration: treat the acute episode only and observe closely; restarting any transfusion, and any premedication for future components, requires transfusion-laboratory/haematology advice based on reaction type and severity."
+  ],
+  "name": "Transfusion reaction",
+  "safety": "Hypotension, respiratory distress, chest/flank pain, haemoglobinuria, unexplained bleeding or high/rising fever with rigors are red flags for haemolysis, bacterial contamination, TRALI/TACO or anaphylaxis: do not restart the component, maintain venous access with saline via a new set, send required samples/component for investigation, and seek urgent senior, haematology and critical-care help as indicated. Check allergy, weight, liver disease and interacting sedatives before chlorphenamine/paracetamol; chlorphenamine causes sedation and can worsen urinary retention/glaucoma.",
+  "source": "British Society for Haematology guideline on investigation and management of acute transfusion reactions (2023); BNF: adrenaline, chlorphenamine maleate and paracetamol dosing principles; Resuscitation Council UK anaphylaxis guidance.",
+  "title": "Acute transfusion reaction — stop, assess, treat symptoms"
+ },
+ {
+  "exclude": "Safeguarding and safety-planning issue, not a prescribing diagnosis. Management is private, trauma-informed assessment, immediate safety, consent/confidentiality limits, and referral through local safeguarding, police/social-care and specialist support pathways; an Rx card would be inappropriate.",
+  "name": "Trafficking / exploitation"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: no medicine relieves a tight circumferential burn eschar or substitutes for urgent burns/surgical assessment for escharotomy/fasciotomy, elevation, removal of constricting items and repeated perfusion checks.",
+   "Paracetamol 500 mg–1 g orally or intravenously every 4–6 hours as required, maximum 4 g in 24 hours; reduce dose in low body weight, frailty, malnutrition or liver disease.",
+   "Severe pain in a monitored setting: morphine 1–2 mg intravenously in small titrated boluses every few minutes to effect, with respiratory rate, sedation and blood-pressure monitoring; lower/slower titration in older, frail, opioid-naive or renal-impaired patients.",
+   "Alternative for moderate pain when oral route is available and intravenous titration is not needed: codeine 30–60 mg orally every 4–6 hours as required, maximum 240 mg in 24 hours, with a laxative/antiemetic plan if continued.",
+   "Duration: shortest effective course during emergency assessment and peri-procedure care; reassess pain and limb perfusion frequently rather than simply escalating analgesia."
+  ],
+  "name": "Tight burn (escharotomy)",
+  "safety": "Increasing pain, paraesthesia, pallor/cyanosis, delayed capillary refill, tense compartments or loss of Doppler signal require immediate surgical/burns escalation even if analgesia improves pain. Opioids can cause respiratory depression, sedation, nausea and hypotension, especially with shock, inhalation injury, alcohol/sedatives or renal impairment; have naloxone and monitoring available per local protocol. Avoid NSAIDs unless the burns/renal/bleeding risk has been assessed.",
+  "source": "NICE NG38 Fractures (non-complex) analgesia principles for long-bone/severe pain adapted only for analgesic choice; BNF paracetamol, codeine and morphine dosing principles; specialist burns principle that tight eschar requires urgent surgical release.",
+  "title": "Safety card — analgesia only; escharotomy is urgent surgical treatment"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Mild pain: paracetamol 500 mg–1 g orally every 4–6 hours as required, maximum 4 g in 24 hours; reduce dose in low body weight, frailty, malnutrition or liver disease.",
+   "Moderate pain: add codeine 30–60 mg orally every 4–6 hours as required, maximum 240 mg in 24 hours; prescribe laxative and antiemetic if opioid use continues.",
+   "Severe pain: intravenous paracetamol (same maximum daily limit) plus morphine 1–2 mg intravenously in small titrated boluses every few minutes to effect in a monitored setting; use lower/slower titration in older, frail, opioid-naive or renal-impaired patients.",
+   "Alternative adjunct if not frail/older and no renal, gastrointestinal, cardiac or bleeding contraindication: ibuprofen 400 mg orally three times daily with food for the shortest duration, with gastroprotection when indicated.",
+   "Duration: regular review over the first 24–72 hours and step down as pain settles; definitive care is immobilisation, imaging, neurovascular/compartment checks and orthopaedic management, not analgesia alone."
+  ],
+  "name": "Tibial shaft fracture",
+  "safety": "Pain out of proportion, pain on passive stretch, tense calf, paraesthesia or escalating analgesic need may indicate compartment syndrome and needs urgent orthopaedic review. Open fracture, neurovascular deficit, uncontrolled bleeding or associated major trauma needs emergency trauma care; antibiotics and tetanus prophylaxis for open wounds follow local open-fracture protocol and are not specified here. Avoid NSAIDs in frail/older adults and in renal impairment, heart failure, ulcer/bleeding risk or anticoagulant use unless specialist advice supports them. Opioids require sedation/respiratory monitoring and caution with alcohol/sedatives.",
+  "source": "NICE NG38 Fractures (non-complex): assessment and management — initial pain management in adults with suspected long-bone leg fractures; BNF paracetamol, codeine, morphine and ibuprofen dosing principles.",
+  "title": "Initial analgesia while arranging orthopaedic assessment"
+ },
+ {
+  "exclude": "Compound, cause-specific label: treatment is correction of the underlying thyroid disorder or diabetes/metabolic cause after confirmatory tests and specialist assessment, not a generic myopathy prescription. Thyroid hormone or diabetes therapy must not be started from this label alone.",
+  "name": "Thyroid or diabetic myopathy"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card covers suspected adrenal (Addisonian) crisis only. It does not cover thyroid disease or other endocrine disorders, and it must not be used as routine steroid replacement.",
+   "Hydrocortisone 100 mg intravenously (intramuscularly if no venous access) immediately when adrenal crisis is suspected; do not delay for confirmatory cortisol/ACTH testing, although blood should be taken first if this causes no delay.",
+   "Then hydrocortisone 200 mg over 24 hours by continuous intravenous infusion, or 50 mg intravenously/intramuscularly every 6 hours, until the patient is stable and able to take oral therapy, with endocrine-guided tapering to maintenance.",
+   "Fluids: rapid isotonic crystalloid resuscitation, commonly sodium chloride 0.9% 500 mL over 15 minutes then further replacement guided by blood pressure, electrolytes, glucose and fluid balance; treat hypoglycaemia and the precipitating illness/infection in parallel.",
+   "Duration: emergency treatment for the first 24–48 hours in hospital/high-dependency care, then specialist conversion to oral glucocorticoid (and mineralocorticoid if primary adrenal insufficiency) with sick-day rules, steroid emergency card and injection training."
+  ],
+  "name": "Thyroid / Addison / other endocrine",
+  "safety": "Adrenal crisis can present with hypotension/shock, vomiting, abdominal pain, fever, hyponatraemia, hyperkalaemia and hypoglycaemia; treat on suspicion and seek urgent endocrine/critical-care help. Monitor electrolytes, glucose, blood pressure and fluid overload, especially in cardiac/renal disease. Do not stop steroids abruptly in steroid-dependent patients, and do not let investigation or imaging delay hydrocortisone and fluids.",
+  "source": "Society for Endocrinology adrenal crisis guidance and BMJ/Best Practice primary adrenal insufficiency emergency treatment summary; BNF hydrocortisone principles.",
+  "title": "Safety card — suspected adrenal crisis only"
+ },
+ {
+  "exclude": "Suspected tumour requiring urgent ENT/oral-maxillofacial assessment, imaging and biopsy through the suspected-cancer pathway. No drug treats the tumour at this stage, and symptomatic prescribing must not delay referral or airway assessment.",
+  "name": "Throat or tongue tumour"
+ },
+ {
+  "exclude": "Suspected/confirmed head-and-neck cancer requiring urgent specialist staging, biopsy and multidisciplinary treatment planning. Chemotherapy, radiotherapy, surgery and supportive prescribing are individualised by the cancer team; a generic Rx card would be unsafe.",
+  "name": "Throat or mouth cancer"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card covers oestrogen-deficiency vaginal atrophy/thin vaginal skin in postmenopausal adults only. It does not treat infective urethritis, sexually transmitted infection, urinary tract infection, lichen sclerosus, dermatitis or unexplained bleeding, which need assessment and cause-specific treatment.",
+   "Estradiol 10 micrograms vaginal tablet once daily for 2 weeks, then twice weekly for maintenance; continue for as long as needed to relieve symptoms with periodic review.",
+   "Alternative: estriol vaginal cream 0.5 mg (one applicator of 1 mg/g (one applicator = 0.5 g cream = 0.5 mg estriol) cream) once daily for the first 3 weeks, then twice weekly maintenance; use the lowest effective dose and review ongoing need.",
+   "Non-hormonal adjuncts/alternatives: vaginal moisturiser regularly and lubricant for intercourse may be used alone or alongside vaginal oestrogen according to preference.",
+   "Duration: benefit may take several weeks; symptoms often recur if treatment stops, so maintenance can be continued long term when still needed and reviewed at least annually."
+  ],
+  "name": "Thin vaginal skin or urethritis",
+  "safety": "Seek assessment before starting if there is unexplained vaginal bleeding, a breast lump, previous breast/oestrogen-dependent cancer, untreated endometrial hyperplasia, active liver disease or suspected infection; specialist advice is needed after breast cancer. Low-dose vaginal oestrogen has minimal systemic absorption and a progestogen is not routinely added, but report unscheduled bleeding. Some creams can damage latex condoms/diaphragms. Dysuria, discharge, frequency, haematuria or pelvic pain should prompt urine testing/culture and STI assessment rather than assuming atrophy.",
+  "source": "NICE NG23 Menopause: identification and management — urogenital atrophy recommendations; BNF/NHS formulary dosing for estradiol 10 microgram vaginal tablets and estriol vaginal cream.",
+  "title": "Safety card — postmenopausal atrophic thin vaginal skin only"
+ },
+ {
+  "exclude": "Requires urgent urology/suspected-cancer assessment, scrotal ultrasound, tumour markers and staging; definitive treatment is usually surgery with oncology-directed further therapy. No generic prescription card is appropriate, and antibiotics/analgesia must not delay exclusion of tumour or torsion.",
+  "name": "Testicular tumour"
+ },
+ {
+  "exclude": "Diagnostic-exclusion label requiring urgent suspected-cancer referral and ultrasound, with immediate emergency assessment if torsion is possible. Cancer treatment is specialist and histology/stage dependent, so no safe generic Rx card can be given.",
+  "name": "Testicular cancer / mass needing exclusion"
+ },
+ {
+  "exclude": "Compound injury label requiring urgent hand/plastics/vascular assessment, wound exploration and often operative repair; antibiotic, tetanus, anticoagulant/antiplatelet and analgesic choices depend on wound contamination, ischaemia, repair plan and patient factors. A generic Rx card could delay limb-saving care.",
+  "name": "Tendon, nerve or vessel injury"
+ }
+]

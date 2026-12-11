@@ -14,7 +14,7 @@ function lit(name) {
     else if ('}]'.includes(c)) { d--; if (!d) return s.slice(j, k + 1); }
   }
 }
-/* 3.13.7: CPX moved from index.html to cpx.js (size split). */
+/* 3.13.8: CPX moved from index.html to cpx.js (size split). */
 const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })(); let DXM = {}; try { DXM = JSON.parse(lit('DXM')); } catch (e) {}
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
 Object.assign(CPX, w.CPX2); Object.assign(DXM, w.DXM2);

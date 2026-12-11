@@ -1,0 +1,246 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: toxoplasmic encephalitis, usually in immunocompromise; start only with infectious-diseases/HIV specialist input and do not delay for confirmatory testing if the clinical-radiological picture is typical.",
+   "First line, acute phase for at least 6 weeks: pyrimethamine 200 mg PO loading dose on day 1, then 50 mg PO once daily if <60 kg or 75 mg once daily if ≥60 kg, plus sulfadiazine 1,000 mg PO every 6 hours if <60 kg or 1,500 mg every 6 hours if ≥60 kg, plus folinic acid (leucovorin) 10–25 mg PO once daily.",
+   "Alternative if sulfadiazine is not tolerated: pyrimethamine as above plus clindamycin 600 mg PO/IV every 6 hours plus folinic acid 10–25 mg PO once daily, for at least 6 weeks; add separate Pneumocystis prophylaxis as advised.",
+   "Alternative regimen: co-trimoxazole dosed as trimethoprim 5 mg/kg plus sulfamethoxazole 25 mg/kg PO/IV every 12 hours for at least 6 weeks, specialist-directed.",
+   "After response, maintenance/secondary prophylaxis until immune recovery criteria are met: for example pyrimethamine 25–50 mg PO once daily plus sulfadiazine 2,000–4,000 mg PO daily in divided doses plus folinic acid 10–25 mg PO once daily; coordinate antiretroviral timing with HIV specialists."
+  ],
+  "name": "Toxoplasmosis of the brain",
+  "safety": "Folinic acid is not folic acid. Monitor full blood count, renal function and hydration (sulfadiazine crystalluria), rash and marrow suppression; check sulfonamide allergy, pregnancy status and interactions before starting.",
+  "source": "IDSA opportunistic infections guidance on toxoplasmic encephalitis, summarised; BNF principles for pyrimethamine/sulfadiazine monitoring",
+  "title": "Cerebral toxoplasmosis — induction and maintenance (adult, specialist-led)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: toxin-mediated shock from Staphylococcus aureus or group A Streptococcus. Treat as high-risk sepsis: resuscitation, critical care, urgent source control (remove tampon/packing/device, drain or debride infected tissue) and microbiology advice; do not wait for organism confirmation.",
+   "Add toxin suppression early: clindamycin 1.2 g IV every 6 hours, alongside a bactericidal agent — clindamycin must not be used alone.",
+   "If group A streptococcal disease is confirmed/strongly suspected: benzylpenicillin 2.4 g IV every 4 hours plus clindamycin as above, adjusted for renal function and local protocol.",
+   "If methicillin-susceptible S. aureus is confirmed/strongly suspected: flucloxacillin 2 g IV every 4–6 hours plus clindamycin as above, adjusted for renal/hepatic function and local protocol.",
+   "Undifferentiated, MRSA-risk or penicillin-allergic presentations: use the local severe-sepsis regimen with MRSA-active cover where indicated (for example vancomycin dosed and monitored by local protocol) plus clindamycin; narrow once cultures return and review duration daily with microbiology.",
+   "Consider IV immunoglobulin only on specialist advice in severe streptococcal disease with persistent shock or progressive organ failure despite resuscitation, antibiotics and source control; dose and approval follow local protocol."
+  ],
+  "name": "Toxic shock syndrome (staphylococcal/streptococcal)",
+  "safety": "Check penicillin allergy before beta-lactams; monitor renal/hepatic function and clindamycin-associated diarrhoea/C. difficile. Antibiotics never replace source control or surgical review.",
+  "source": "NICE sepsis guidance; UK invasive group A streptococcal/toxic shock practice and BNF antimicrobial monographs, summarised — local antimicrobial protocol governs empiric choice",
+  "title": "Toxic shock syndrome — staphylococcal or streptococcal (adult emergency)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Refer to endocrinology. Antithyroid drugs control hormone excess but spontaneous remission is not expected; definitive treatment is usually radioactive iodine (first line for multiple nodules under specialist care) or total thyroidectomy, with lifelong antithyroid drugs if neither is suitable.",
+   "While awaiting definitive treatment or if it is unsuitable: carbimazole 15–40 mg PO once daily until euthyroid (usually 4–8 weeks), then titrate to the lowest maintenance dose, commonly 5–15 mg PO once daily, guided by thyroid function tests.",
+   "For adrenergic symptoms while carbimazole takes effect, if no contraindication: propranolol 40 mg PO up to four times daily, reduced/stopped as symptoms and thyroid function settle; a cardioselective beta-blocker is an alternative on specialist advice.",
+   "Alternative antithyroid drug if carbimazole is unsuitable (for example side effects, history of pancreatitis, or pregnancy planning/first trimester): propylthiouracil, dose and switching plan set by endocrinology."
+  ],
+  "name": "Toxic multinodular goitre",
+  "safety": "Before carbimazole check full blood count and liver function. Warn to stop carbimazole and seek urgent blood count if sore throat, mouth ulcers or fever develop (agranulocytosis); also counsel on pancreatitis symptoms and pregnancy/contraception. Avoid propranolol in asthma and check pulse/blood pressure.",
+  "source": "NICE NG145 Thyroid disease; BNF hyperthyroidism treatment summary and carbimazole monograph, summarised",
+  "title": "Toxic multinodular goitre — control then definitive treatment (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: colonic dilatation with systemic toxicity. Admit for joint gastroenterology, colorectal surgery and critical-care care from day one; IV fluids, correct potassium/magnesium, bowel rest, stop opioids/anticholinergics/antidiarrhoeals, serial examination and imaging, and VTE prophylaxis as advised.",
+   "If inflammatory bowel disease is the cause: hydrocortisone 100 mg IV every 6 hours, or methylprednisolone 60 mg IV once daily, with response reviewed daily and formally by day 3.",
+   "If there is no response by day 3 of IV steroids in ulcerative colitis: specialist rescue therapy (for example infliximab or ciclosporin, dosed by gastroenterology) or colectomy — do not let medical therapy delay surgery if there is perforation, peritonism, uncontrolled bleeding or deterioration.",
+   "If fulminant Clostridioides difficile is the cause: stop the inciting antibiotic where possible and, on specialist advice, vancomycin 500 mg PO/nasogastric four times daily plus metronidazole 500 mg IV three times daily, typically for 10 days; steroids are not treatment for infectious toxic megacolon.",
+   "Add broad-spectrum IV antibiotics per local protocol if perforation, sepsis or an infective cause is suspected."
+  ],
+  "name": "Toxic megacolon",
+  "safety": "Steroids can mask peritonism. Escalate immediately for worsening pain, tenderness, dilatation, lactate or organ failure; check glucose, electrolytes and infection screen before immunosuppressive rescue therapy.",
+  "source": "ACG ulcerative colitis guidance and NICE C. difficile guidance (NG199) principles, summarised; BNF corticosteroid/vancomycin/metronidazole dosing",
+  "title": "Toxic megacolon — cause-specific emergency treatment (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: methanol or ethylene glycol poisoning. Contact the poisons service (TOXBASE/NPIS in the UK) and critical care/nephrology immediately; start antidote on suspicion — do not wait for a confirmatory level.",
+   "First-line antidote for either agent: fomepizole 15 mg/kg IV loading dose as a slow infusion over 30 minutes, then 10 mg/kg IV every 12 hours for 4 doses, then 15 mg/kg IV every 12 hours until the toxic alcohol level is <20 mg/dL (200 mg/L), acidosis has resolved and the patient is asymptomatic.",
+   "During haemodialysis fomepizole is removed: increase dosing frequency to every 4 hours during dialysis, following poisons-service advice on timing around the session.",
+   "Arrange urgent haemodialysis assessment for severe/worsening metabolic acidosis, renal failure, visual symptoms (methanol), or high measured levels; correct acidosis and electrolytes with specialist guidance.",
+   "Cofactors on poisons advice — methanol: folinic acid 1 mg/kg IV (maximum 50 mg) every 4 hours until methanol is cleared; ethylene glycol: pyridoxine 100 mg IV every 6 hours plus thiamine 100 mg IV every 6 hours until cleared, and treat symptomatic hypocalcaemia.",
+   "Alternative antidote only if fomepizole is unavailable: ethanol infusion dosed and monitored by the poisons service/critical care, because of CNS depression and hypoglycaemia risk."
+  ],
+  "name": "Toxic alcohol (methanol, glycol)",
+  "safety": "Activated charcoal is not useful for these alcohols. Monitor acid–base status, anion/osmolar gaps, renal function, calcium, glucose and vision; delayed treatment risks blindness (methanol) and renal failure (ethylene glycol).",
+  "source": "TOXBASE/NPIS toxic alcohol principles and fomepizole product labelling, summarised",
+  "title": "Toxic alcohol poisoning — methanol or ethylene glycol (adult emergency)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Offer behavioural support/referral to stop-smoking services alongside pharmacotherapy; agree a quit date and review early after quitting.",
+   "Option 1 — varenicline PO: 0.5 mg once daily on days 1–3, 0.5 mg twice daily on days 4–7, then 1 mg twice daily; start 1–2 weeks before the quit date (or use a flexible quit approach) and treat for 12 weeks, extending on specialist/service advice if it is helping.",
+   "Option 2 — combination nicotine replacement for 8–12 weeks then taper: for >10 cigarettes/day, nicotine patch 21 mg/24 hours daily for 6 weeks, then 14 mg daily for 2 weeks, then 7 mg daily for 2 weeks, plus a short-acting product (for example 2 mg or 4 mg gum/lozenge every 1–2 hours as needed within the labelled maximum; use 4 mg if the first cigarette is within 30 minutes of waking). For ≤10 cigarettes/day start with the 14 mg patch step.",
+   "Option 3 — bupropion modified-release PO: 150 mg once daily for 6 days, then 150 mg twice daily (doses at least 8 hours apart), starting 1–2 weeks before the quit date, for 7–9 weeks.",
+   "Cytisinicline is a further licensed option in some settings; use only the locally licensed product schedule and stop-smoking service protocol."
+  ],
+  "name": "Tobacco use disorder",
+  "safety": "Reduce varenicline dose in severe renal impairment and counsel on nausea, vivid dreams and mood change. Bupropion is contraindicated with seizure disorder, eating disorder or recent MAOI use and lowers seizure threshold. Adjust other medicines whose levels change after stopping smoking (for example clozapine, theophylline) and seek advice in pregnancy — nicotine replacement is preferred over varenicline/bupropion.",
+  "source": "NICE NG209 Tobacco: preventing uptake, promoting quitting and treating dependence; BNF varenicline, bupropion and nicotine replacement monographs, summarised",
+  "title": "Tobacco use disorder — stop-smoking pharmacotherapy (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: this card covers mild and active moderate-to-severe thyroid eye disease only. Sight-threatening disease (dysthyroid optic neuropathy or corneal breakdown) is excluded — that needs same-day ophthalmology/endocrinology assessment and a different, urgent pathway.",
+   "For all severities: restore and maintain euthyroidism with endocrinology, strongly advise smoking cessation, use lubricating eye drops/ointment for exposure symptoms, and arrange ophthalmology follow-up with activity/severity grading.",
+   "Mild disease: usually supportive measures and observation rather than immunosuppression; selenium supplementation may be considered by specialists in selenium-deficient settings.",
+   "Active moderate-to-severe disease, specialist-led: methylprednisolone 500 mg IV once weekly for 6 weeks, then 250 mg IV once weekly for 6 weeks (cumulative 4.5 g over 12 weeks), with response assessed during the course.",
+   "If response is inadequate, steroids are not tolerated, or disease relapses: second-line immunosuppression or other specialist options (for example mycophenolate-containing regimens, orbital radiotherapy in selected patients, or later rehabilitative surgery once inactive) are chosen by the thyroid eye service — do not improvise doses."
+  ],
+  "name": "Thyroid eye disease (sight-threatening to exclude)",
+  "safety": "Before IV methylprednisolone screen for hypertension, diabetes, peptic ulcer, liver disease, infection/TB, glaucoma and psychiatric history, and monitor blood pressure, glucose and liver function; cumulative dose must stay within specialist limits. New visual loss, colour-vision change, severe pain or corneal ulceration means urgent same-day review, not the next weekly dose.",
+  "source": "EUGOGO 2021 thyroid eye disease guideline, summarised",
+  "title": "Thyroid eye disease — excluding sight-threatening disease (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: microangiopathic haemolytic anaemia with thrombocytopenia and organ injury. This is a haematology emergency: send ADAMTS13 activity before plasma therapy if it does not delay treatment, involve haematology/critical care immediately, and avoid platelet transfusion unless there is life-threatening bleeding or a specialist directs it.",
+   "If immune TTP is strongly suspected, do not wait for ADAMTS13: start daily therapeutic plasma exchange urgently (typically 1.5 plasma volumes for the first 2–3 sessions, then 1.0 plasma volume daily until platelet recovery is sustained), with replacement fluid and stopping rules set by the apheresis/haematology team.",
+   "Immune TTP adjuncts, haematology-led: corticosteroid such as methylprednisolone 1 g IV once daily for 3 days or prednisolone 1 mg/kg PO once daily, then taper; caplacizumab 10 mg IV before the first plasma exchange, then 10 mg subcutaneously once daily after each exchange and for 30 days after the last exchange; rituximab 375 mg/m² IV once weekly for 4 doses is commonly added early on specialist advice.",
+   "If Shiga-toxin HUS is likely: mainly supportive care — careful volume management, transfusion as indicated, renal replacement therapy if needed; avoid antimotility agents and do not give antibiotics for typical STEC-HUS unless a specialist advises otherwise.",
+   "If complement-mediated (atypical) HUS is diagnosed by specialists: eculizumab 900 mg IV once weekly for 4 doses, then 1,200 mg IV at week 5 and every 2 weeks thereafter, through the specialist complement service; plasma exchange is not a substitute once this diagnosis is made."
+  ],
+  "name": "Thrombotic microangiopathy (TTP/HUS pattern)",
+  "safety": "Caplacizumab increases bleeding risk — review anticoagulants/antiplatelets and procedures. Before rituximab/eculizumab check hepatitis B and infection risk; eculizumab requires meningococcal vaccination and/or antibiotic prophylaxis per specialist protocol because of meningococcal sepsis risk. Secondary TMA causes (drugs, malignancy, pregnancy, severe hypertension, autoimmune disease) need parallel treatment.",
+  "source": "British Society for Haematology TTP/TMA guideline 2023 and ISTH TTP guidance principles; eculizumab product labelling, summarised",
+  "title": "Thrombotic microangiopathy — TTP/HUS pattern (adult emergency)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Admit to critical care/HDU with a quiet, dark, low-stimulation environment; secure airway planning early because spasms and autonomic instability can progress rapidly.",
+   "Neutralise unbound toxin as soon as possible: human tetanus immunoglobulin 500 units IM as a single dose (preparation-dependent route — follow local/poisons advice), given before wound debridement.",
+   "Stop further toxin production: metronidazole 500 mg IV every 6–8 hours for 7–10 days, plus thorough wound cleaning/debridement after immunoglobulin. Alternative if metronidazole cannot be used: benzylpenicillin on specialist advice.",
+   "Control rigidity/spasms: diazepam IV titrated in 5–10 mg increments to spasm control without hypoventilation; large total daily doses or an infusion may be needed in critical care, with lorazepam or midazolam as alternatives.",
+   "For refractory spasms/autonomic dysfunction, specialist options include magnesium sulfate 5 g (about 75 mg/kg) IV loading dose then 2–3 g/hour infusion with reflex, respiratory and level monitoring, and neuromuscular blockade with ventilation if needed.",
+   "Give tetanus-toxoid-containing vaccine 0.5 mL IM at a separate site from immunoglobulin and complete the primary course afterwards, because tetanus disease does not confer immunity."
+  ],
+  "name": "Tetanus",
+  "safety": "Immunoglobulin only neutralises unbound toxin, so early administration matters. Benzodiazepines and magnesium can cause respiratory depression — continuous monitoring is essential; also monitor for autonomic swings, aspiration and rhabdomyolysis.",
+  "source": "WHO tetanus treatment recommendations and MSF clinical guidelines, summarised",
+  "title": "Tetanus — toxin neutralisation, antibiotic and spasm control (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Acute episode, choose one by preference, comorbidity and adverse-effect risk: paracetamol 1 g PO as a single dose (maximum 4 g in 24 hours), or ibuprofen 400 mg PO as a single dose with food, or aspirin 600–900 mg PO as a single dose; repeat dosing only within the labelled daily maximum.",
+   "Do not offer opioids for acute tension-type headache.",
+   "Limit acute analgesics to no more than 2 days per week where possible and ask about medication-overuse headache if headache is frequent (simple analgesics on ≥15 days/month).",
+   "Chronic tension-type headache: address triggers, sleep, posture, stress and medication overuse; NICE supports considering up to 10 sessions of acupuncture over 5–8 weeks.",
+   "If drug prophylaxis is judged necessary (unlicensed, specialist/GP-supervised): amitriptyline 10 mg PO at night, increased gradually (for example by 10 mg every 1–2 weeks) to the lowest effective dose, commonly 25–75 mg at night, with review of benefit and tolerability after an adequate trial and periodic attempts to reduce."
+  ],
+  "name": "Tension-type headache",
+  "safety": "Check NSAID/aspirin risks (ulcer, renal impairment, asthma, anticoagulants, pregnancy) and paracetamol total dose from combination products. Amitriptyline causes sedation, dry mouth, constipation, urinary retention and QT effects — caution in cardiac disease, glaucoma, prostatic hypertrophy and with other sedating/anticholinergic drugs; exclude secondary headache red flags.",
+  "source": "NICE CG150 Headaches in over 12s; BNF paracetamol, ibuprofen, aspirin and amitriptyline monographs, summarised",
+  "title": "Tension-type headache — acute treatment and prophylaxis (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "If giant cell arteritis is strongly suspected, start glucocorticoids immediately — do not wait for ultrasound or temporal artery biopsy — and arrange same-day rheumatology assessment; any new visual loss or diplopia needs immediate ophthalmology assessment.",
+   "No visual symptoms: prednisolone 40–60 mg PO once daily (not less than about 0.75 mg/kg), continued for about 4 weeks or until symptoms and inflammatory markers settle, then tapered slowly over 12–18 months under specialist supervision.",
+   "Example taper once controlled: reduce by 10 mg every 2 weeks to 20 mg daily, then by 2.5 mg every 2–4 weeks to 10 mg daily, then by 1 mg every 1–2 months, provided there is no relapse; any relapse returns to specialist-directed dosing.",
+   "Acute or intermittent visual loss/threatened vision: methylprednisolone 500 mg–1 g IV once daily for up to 3 days before oral prednisolone, if immediately available; if IV treatment would cause delay, give oral prednisolone 60–100 mg for up to 3 days instead and escalate urgently.",
+   "Steroid-sparing treatment (for example methotrexate or tocilizumab) is considered by rheumatology for relapse or high glucocorticoid-toxicity risk; add bone protection, gastroprotection and diabetes/blood-pressure monitoring as indicated."
+  ],
+  "name": "Temporal arteritis",
+  "safety": "Treatment delay risks irreversible blindness. Monitor glucose, blood pressure, mood/sleep, infection and bone health on high-dose steroids, and warn patients to seek urgent help for visual symptoms or returning headache/jaw claudication during taper.",
+  "source": "British Society for Rheumatology giant cell arteritis guideline 2020; NICE CKS Giant cell arteritis, summarised",
+  "title": "Temporal arteritis (giant cell arteritis) — immediate glucocorticoids (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: first identify the pattern and culprit drug (antipsychotic, metoclopramide or other dopamine blocker) with psychiatry/neurology; do not stop essential psychiatric treatment abruptly without a plan. Fever with rigidity is neuroleptic malignant syndrome until proven otherwise — emergency pathway, not this card.",
+   "Tardive dyskinesia, moderate-to-severe or disabling: a VMAT2 inhibitor is first line where available — valbenazine 40 mg PO once daily, increased to 80 mg once daily after 1 week if tolerated; or deutetrabenazine 6 mg PO twice daily with food, increased by 6 mg/day at weekly intervals to effect, maximum 48 mg/day in divided doses.",
+   "Tardive dyskinesia adjuncts/alternatives are specialist choices; stop anticholinergics such as procyclidine if they are being used for tardive dyskinesia, because they do not help and may worsen it, and review whether the dopamine blocker can be reduced or switched.",
+   "Acute dystonia (hours–days after exposure): procyclidine 5–10 mg IV or IM as a single dose (usually effective within 5–30 minutes), then oral procyclidine for a few days if advised to prevent recurrence, while reviewing the culprit drug.",
+   "Drug-induced parkinsonism: reduce/switch the culprit drug if possible; if an antimuscarinic is needed, procyclidine 2.5 mg PO three times daily, increased in 2.5 mg daily steps to a usual maintenance of 10–30 mg/day in divided doses, with regular review and attempts to withdraw.",
+   "Akathisia: reduce/switch the culprit drug first; propranolol 10 mg PO two to three times daily may help if pulse, blood pressure and airways allow, with benzodiazepine or other adjuncts only on specialist advice."
+  ],
+  "name": "Tardive dyskinesia / drug-induced movement disorder",
+  "safety": "VMAT2 inhibitors can cause sedation, parkinsonism, akathisia and QT prolongation; deutetrabenazine is contraindicated in hepatic impairment and with MAOIs/recent reserpine, and doses need adjustment with strong CYP2D6 inhibitors/poor metabolisers. Procyclidine causes anticholinergic effects and misuse risk, especially in older adults. Availability/licensing of valbenazine and deutetrabenazine varies by country.",
+  "source": "American Academy of Neurology tardive dyskinesia guideline update; APA schizophrenia guideline principles; BNF procyclidine monograph, summarised",
+  "title": "Tardive dyskinesia and other drug-induced movement disorders (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Start treatment on clinical suspicion with TB/infectious-diseases and neurology input — do not wait for culture confirmation. Daily therapy throughout; intermittent regimens are not used for CNS disease.",
+   "Intensive phase, first 2 months, all PO once daily unless specialists direct otherwise: isoniazid 5 mg/kg (maximum 300 mg) plus rifampicin 10 mg/kg (maximum 600 mg) plus pyrazinamide about 25 mg/kg plus ethambutol 15 mg/kg, with pyridoxine 25 mg PO once daily alongside isoniazid.",
+   "Continuation phase: isoniazid 5 mg/kg (maximum 300 mg) PO once daily plus rifampicin 10 mg/kg (maximum 600 mg) PO once daily for a further 10 months — 12 months total — if the isolate is susceptible; drug-resistant disease needs a specialist regimen.",
+   "Adjunctive corticosteroid started with the first anti-TB doses: dexamethasone about 0.4 mg/kg/day IV/PO (adult practice commonly capped around 12 mg daily) initially, then tapered and withdrawn over 4–8 weeks under specialist supervision; prednisolone-based tapers are an alternative on specialist advice.",
+   "Monitor vision/colour vision on ethambutol, liver function, blood count, renal function, sodium and drug interactions; manage hydrocephalus, hyponatraemia and raised intracranial pressure with neurology/neurosurgery as needed."
+  ],
+  "name": "TB meningitis",
+  "safety": "Rifampicin is a potent enzyme inducer (contraceptives, anticoagulants, antiretrovirals, many others) and turns urine orange. Isoniazid/pyrazinamide can cause hepatitis — counsel to report jaundice, vomiting or abdominal pain; check HIV status and baseline liver/renal function and visual acuity.",
+  "source": "NICE NG33 Tuberculosis (CNS disease recommendations) and WHO TB guidance principles, summarised",
+  "title": "TB meningitis — prolonged therapy plus adjunctive steroid (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: general SLE framework under rheumatology; organ-threatening disease (nephritis, neuropsychiatric, severe cytopenias, serositis with compromise) needs urgent specialist regimens beyond this card.",
+   "Background therapy for all patients unless contraindicated: hydroxychloroquine PO at a target of 5 mg/kg real body weight once daily (commonly 200–400 mg daily), continued long term, individualised for flare and retinal-toxicity risk.",
+   "Glucocorticoids are bridging therapy dosed by organ involvement and severity: mild-to-moderate activity commonly prednisolone up to 20 mg PO once daily initially with gradual taper; maintenance should be reduced to ≤5 mg/day prednisone equivalent and withdrawn when possible.",
+   "Moderate-to-severe or organ-threatening flare: methylprednisolone pulses of 125–1,000 mg IV once daily for 1–3 days may be used by specialists, followed by oral glucocorticoid and prompt immunosuppression.",
+   "Start a steroid-sparing agent early when disease activity or steroid burden requires it — methotrexate, azathioprine or mycophenolate, and/or a biologic such as belimumab or anifrolumab, chosen and dosed by rheumatology; cyclophosphamide is reserved for organ-threatening disease and rituximab for refractory disease.",
+   "Active lupus nephritis anchor therapy is glucocorticoid plus mycophenolate or low-dose IV cyclophosphamide, with add-on belimumab or a calcineurin inhibitor considered by specialists; add cardiovascular, bone, infection-prevention and vaccination care."
+  ],
+  "name": "Systemic lupus erythematosus",
+  "safety": "Hydroxychloroquine needs baseline and periodic retinal screening and caution with QT-prolonging drugs/renal impairment. Immunosuppressants require infection screening, blood monitoring and pregnancy planning (mycophenolate and methotrexate are teratogenic); taper steroids rather than stopping abruptly after prolonged use.",
+  "source": "EULAR recommendations for SLE management, 2023 update, summarised",
+  "title": "Systemic lupus erythematosus — background therapy and flare control (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Scope: primary or secondary (early) syphilis without neurological, ocular or otological involvement; those features, and late/latent disease of unknown duration, need different regimens and specialist/sexual-health care.",
+   "First line: benzathine benzylpenicillin (benzathine penicillin G) 2.4 million units IM as a single dose, given by deep intramuscular injection (usually split between both buttocks by local practice).",
+   "Penicillin-allergic, non-pregnant alternative: doxycycline 100 mg PO twice daily for 14 days, with adherence support and close serological follow-up.",
+   "Other alternatives on sexual-health advice include procaine penicillin 600,000 units IM once daily for 10 days, or ceftriaxone 500 mg IM once daily for 10 days if there is no penicillin anaphylaxis history.",
+   "Arrange partner notification/treatment, HIV and other STI testing, abstinence advice until lesions have healed and partners are treated, and follow-up quantitative serology to confirm response."
+  ],
+  "name": "Syphilis (primary / secondary)",
+  "safety": "Benzathine penicillin must never be given IV. Check allergy history before any beta-lactam; warn about Jarisch–Herxheimer reaction (fever/myalgia within 24 hours, usually self-limiting). Doxycycline is avoided in pregnancy — pregnant patients need penicillin-based treatment with specialist allergy/desensitisation advice if allergic.",
+  "source": "BASHH UK national guideline on the management of syphilis; CDC STI treatment guidance principles, summarised",
+  "title": "Syphilis, primary or secondary — early syphilis treatment (adult)"
+ }
+]

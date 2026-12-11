@@ -16,13 +16,13 @@ function has(h, s, m) { ok(h.includes(s), m + ' (missing: ' + s + ')'); }
 function hasnt(h, s, m) { ok(!h.includes(s), m + ' (unexpected: ' + s + ')'); }
 
 /* ---- static wiring ---- */
-has(html, '<script src="planlink.js?v=3.13.7"></script>', 'index loads planlink.js version-stamped');
-has(html, 'var APPV="3.13.7"', 'APPV 3.11.4');
-has(html, 'id="appver" dir="ltr">v3.13.7<', 'header version 3.13.7');
+has(html, '<script src="planlink.js?v=3.13.8"></script>', 'index loads planlink.js version-stamped');
+has(html, 'var APPV="3.13.8"', 'APPV 3.11.4');
+has(html, 'id="appver" dir="ltr">v3.13.8<', 'header version 3.13.8');
 for (const f of ['cpx2', 'r3rx', 'planlink', 'planchoice', 'i18n', 'qin'])
-  has(html, f + '.js?v=3.13.7', f + ' fingerprint 3.13.7');
-has(sw, 'yourlog-3.13.7', 'sw cache 3.13.7');
-has(sw, '"planlink.js?v=3.13.7"', 'sw FILES includes planlink.js');
+  has(html, f + '.js?v=3.13.8', f + ' fingerprint 3.13.8');
+has(sw, 'yourlog-3.13.8', 'sw cache 3.13.8');
+has(sw, '"planlink.js?v=3.13.8"', 'sw FILES includes planlink.js');
 has(html, '{v:"3.11.4",', "what's-new entry 3.11.4");
 has(i18nSrc, '"Smart":"ذكي"', 'i18n Smart');
 has(i18nSrc, '"Old":"قديم"', 'i18n Old');

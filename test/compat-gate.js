@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Saved-case compatibility gate (audit 3.12, merge 3.13.7).
+/* Saved-case compatibility gate (audit 3.12, merge 3.13.8).
    Two baselines:
    - test/compat-baseline.json        = content identifiers as shipped to
      live users on main (122 complaints). Nothing there may disappear.
@@ -69,7 +69,7 @@ function extract(html) {
     try { out[k] = vm.runInContext('(' + literal(main, k) + ')', ctx); }
     catch (e) { out[k] = {}; }
   }
-  // 3.13.7: CPX was split out of index.html into cpx.js; older copies
+  // 3.13.8: CPX was split out of index.html into cpx.js; older copies
   // (e.g. the v3.11.7 baseline) still carry it inline - fall back to main.
   // This must run BEFORE the cpx2 merge below (out.CPX must exist first).
   const cpxFile = path.join(path.dirname(htmlPath), 'cpx.js');

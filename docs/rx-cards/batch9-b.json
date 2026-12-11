@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Syphilis",
+    "title": "Syphilis — stage-directed penicillin",
+    "lines": [
+      "Scope: adults; confirm stage, exclude neuro/ocular/otic disease, test for HIV and other STIs, arrange partner notification and follow-up serology.",
+      "Primary, secondary or early latent: benzathine benzylpenicillin 2.4 million units IM as a single dose (usually split between two sites).",
+      "Late latent, latent of unknown duration, or tertiary with normal CSF: benzathine benzylpenicillin 2.4 million units IM once weekly for 3 doses.",
+      "Neurosyphilis/ocular/otic disease (specialist care): aqueous benzylpenicillin 18-24 million units/day IV, given as 3-4 million units every 4 hours, for 10-14 days.",
+      "Penicillin allergy, non-pregnant alternative: doxycycline 100 mg PO twice daily for 14 days (early disease) or 28 days (late latent); close follow-up essential."
+    ],
+    "safety": "Never give benzathine penicillin IV. In pregnancy penicillin is the only proven fetal treatment — allergy requires specialist desensitisation, not doxycycline. Warn about Jarisch-Herxheimer fever/rigors within 24 h; abstain from sex until lesions healed and partners treated.",
+    "source": "CDC STI Treatment Guidelines (syphilis); BNF benzathine benzylpenicillin / doxycycline (summarised, not copied)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Symptomatic premature ventricular complexes (high PVC burden)",
+    "title": "Symptomatic / high-burden PVCs — beta-blocker first, ablation referral",
+    "lines": [
+      "Scope: symptomatic PVCs or burden roughly >10% after ECG, echo, electrolytes, thyroid function and ischaemia/structural assessment; correct K/Mg and remove stimulants.",
+      "First-line drug (other-origin PVCs, normal LV): metoprolol tartrate 50 mg PO 2-3 times daily, titrated to symptoms, pulse and BP (BNF arrhythmia dose up to 300 mg/day in divided doses).",
+      "Alternative beta-blocker: bisoprolol 5 mg PO once daily, usual maintenance 10 mg once daily if tolerated.",
+      "Alternatives, cardiology-directed: non-dihydropyridine calcium-channel blocker (verapamil/diltiazem) if beta-blocker unsuitable; flecainide only with no structural/ischaemic disease; amiodarone is not first-line for idiopathic PVCs.",
+      "Catheter ablation is first-line for symptomatic RVOT/fascicular PVCs and for suspected PVC-induced cardiomyopathy — refer rather than escalating drugs indefinitely; repeat echo surveillance if burden >10%."
+    ],
+    "safety": "Avoid beta-blockers in asthma, marked bradycardia, AV block, hypotension or decompensated heart failure; do not combine casually with verapamil/diltiazem (heart block). Syncope, sustained VT, family sudden death or abnormal echo need urgent cardiology.",
+    "source": "ESC 2022 ventricular arrhythmias guideline (PVC recommendations); BNF metoprolol / bisoprolol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Sympathomimetic toxicity",
+    "title": "Sympathomimetic toxicity — benzodiazepine first, cool aggressively",
+    "lines": [
+      "Scope: cocaine, amfetamine/methamfetamine, MDMA or cathinone toxicity with agitation, tachycardia, hypertension or hyperthermia; ABCDE, continuous monitoring, check glucose, ECG, temperature, CK and electrolytes; contact poisons centre/TOXBASE.",
+      "First-line: diazepam 5-10 mg IV, repeated every 5-10 minutes and titrated to a calm, rousable patient; large cumulative doses may be needed with airway monitoring.",
+      "Alternative: lorazepam 2-4 mg IV repeated/titrated, or midazolam 5-10 mg IM if no IV access.",
+      "Hyperthermia is the killer: aggressive active cooling plus IV fluids; uncontrolled agitation/hyperthermia needs critical care, intubation and non-depolarising paralysis.",
+      "Refractory hypertension or chest pain after adequate benzodiazepine: specialist-directed nitrate or phentolamine; treat seizures with further benzodiazepine (phenobarbital second-line, specialist)."
+    ],
+    "safety": "Avoid beta-blockers, especially in cocaine toxicity (unopposed alpha stimulation, worsening hypertension/coronary vasospasm). Avoid physical restraint without sedation. Watch for ACS, arrhythmia, rhabdomyolysis, AKI and intracranial bleed.",
+    "source": "TOXBASE/NPIS principles via toxicology references; AHA special-circumstances guidance on sympathomimetic toxicity (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Surgical site infection (superficial)",
+    "title": "Superficial surgical site infection — open/drain, antibiotic only for cellulitis",
+    "lines": [
+      "Scope: superficial (skin/subcutaneous) SSI only, typically clean skin-site surgery. Deep/organ-space infection, prosthetic material, dehiscence or sepsis needs urgent surgical review — this card does not cover it.",
+      "Source control first: open the infected part of the wound, drain pus, send swab/pus for culture, dress and review daily; antibiotics alone do not treat an undrained collection.",
+      "If spreading cellulitis: flucloxacillin 500 mg-1 g PO four times daily for 5-7 days (1-2 g IV four times daily if severely unwell or unable to take oral).",
+      "Penicillin allergy alternative: clarithromycin 500 mg PO twice daily for 5-7 days (erythromycin 500 mg PO four times daily in pregnancy).",
+      "Abdominal/perineal/bite or MRSA-risk sites: flora differ (Gram-negatives, anaerobes, MRSA) — choose cover per local antimicrobial policy/microbiology and culture results, then narrow."
+    ],
+    "safety": "Reassess at 48-72 h; worsening pain, necrosis, crepitus, bullae or systemic upset suggests deep or necrotising infection — escalate surgically, do not just change oral antibiotics. Check allergy, interactions (clarithromycin) and renal/hepatic function.",
+    "source": "NICE NG125 surgical site infections; NICE NG141 cellulitis antimicrobial table for doses (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Suppurative tenosynovitis",
+    "title": "Suppurative (flexor) tenosynovitis — IV antibiotics plus urgent hand surgery",
+    "lines": [
+      "Scope: acute pyogenic flexor tendon sheath infection (Kanavel signs). This is a surgical emergency: admit, elevate, splint, remove rings, nil by mouth, urgent hand-surgery referral; antibiotics do not replace sheath washout when indicated.",
+      "Start IV antibiotics immediately after cultures, covering staphylococci and streptococci: flucloxacillin 1-2 g IV four times daily (adjust for weight/renal function per local policy).",
+      "MRSA risk, severe allergy, immunocompromise, bite, water exposure or injecting-drug use: broaden/change cover only with microbiology/hand-surgery advice (e.g. vancomycin-based or bite-cover regimens, specialist-dosed).",
+      "Very early cases may get a closely observed 12-24 h IV-antibiotic trial; failure to improve, subcutaneous pus or ischaemia means operative irrigation/debridement without delay.",
+      "Step down to oral therapy per cultures and surgical advice; total duration is specialist-directed (often continued 5-14 days after discharge), with hand therapy once drainage settles."
+    ],
+    "safety": "Delay risks tendon necrosis, stiffness and amputation, especially with diabetes or vascular disease. Check tetanus status. Do not aspirate through cellulitic skin outside theatre.",
+    "source": "Pyogenic flexor tenosynovitis reviews / BSSH hand-infection guidance; NICE NG141 IV flucloxacillin dose range (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Transfusion reaction (acute haemolytic / TRALI / TACO)",
+    "title": "Severe transfusion reaction — STOP first, then split haemolytic vs TRALI vs TACO",
+    "lines": [
+      "Scope: this composite card covers only acute haemolytic reaction, TRALI and TACO. For ANY suspected reaction: stop the transfusion immediately, keep IV access with new giving set/saline, check patient/unit identity, inform transfusion laboratory/haematology, keep the unit and send repeat samples.",
+      "Acute haemolytic (minutes: fever, loin pain, dark urine, hypotension, DIC): stop permanently, IV crystalloid to maintain urine output >1 mL/kg/h, vasopressor/critical care if hypotensive, treat DIC with blood components as haematology advises; furosemide 40-80 mg IV only if oliguric despite adequate filling.",
+      "TRALI (within 6 h: hypoxia, bilateral infiltrates, normal/low BP, no overload): stop, oxygen and ARDS-style respiratory support, early critical care; diuretics and steroids are not treatment.",
+      "TACO (within 12 h: breathlessness with hypertension, raised JVP, crackles/oedema): stop or pause, sit up, oxygen, furosemide 20-40 mg IV (higher if already on loop diuretic, per local policy); future units slower with diuretic cover.",
+      "Report every serious reaction through the hospital transfusion committee/national haemovigilance scheme and document the implicated unit."
+    ],
+    "safety": "Never restart a unit after a haemolytic, TRALI or TACO reaction. Hypertension points to TACO (give furosemide); hypotension without overload points to TRALI (do not diurese). Wrong-blood error must be excluded for every other unit issued.",
+    "source": "British Society for Haematology / SHOT transfusion-reaction guidance and severe-reaction reviews (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tractional or exudative detachment (diabetes, inflammation)",
+    "title": "Tractional / exudative retinal detachment — urgent retina referral, cause-directed therapy",
+    "lines": [
+      "Scope: this composite card separates two mechanisms. Neither is treated with a GP/ED prescription; both need same-day ophthalmology/vitreoretinal assessment. Do not delay referral to start drops.",
+      "Tractional (usually proliferative diabetic retinopathy): macula-threatening/involving or combined tractional-rhegmatogenous detachment needs pars plana vitrectomy with membrane dissection and endolaser; extramacular traction may be observed by specialists.",
+      "Pre-operative adjunct, retina-specialist only: intravitreal anti-VEGF (e.g. bevacizumab/aflibercept/ranibizumab, specialist-dosed) typically 3-7 days before diabetic vitrectomy to regress new vessels — surgery must not then be delayed (fibrovascular 'crunch' can worsen traction).",
+      "Exudative/serous (inflammation e.g. Vogt-Koyanagi-Harada, posterior scleritis, infection, tumour, severe hypertension/pre-eclampsia): treat the underlying cause; retina usually reattaches once leakage is controlled. Surgery is generally not the treatment.",
+      "Inflammatory exudative detachment: corticosteroids (topical/periocular/intravitreal or systemic) and steroid-sparing immunosuppression are ophthalmology-directed only, after infection (including syphilis/TB) is considered."
+    ],
+    "safety": "No systemic drug dose is safe to improvise here: intravitreal injections and high-dose steroids are specialist procedures with endophthalmitis, pressure-rise and systemic risks. Optimise diabetes/BP in parallel, protect the fellow eye, and escalate urgently for sudden vision loss.",
+    "source": "AAO diabetic retinopathy preferred practice pattern; EyeWiki/retina reviews on exudative detachment (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Torsion (ovary, testis) / PID",
+    "title": "Torsion vs PID — torsion is theatre, PID is antibiotics; do not confuse them",
+    "lines": [
+      "Scope: this composite card is a safety split. Ovarian or testicular torsion has no drug cure; PID has a defined antibiotic regimen. Pregnancy test in every reproductive-age woman; never let PID antibiotics delay exclusion of torsion or ectopic pregnancy.",
+      "Torsion (ovary or testis): nil by mouth, IV access, urgent gynaecology/urology and theatre for detorsion and conservation (bilateral orchidopexy for testis; ovarian preservation even if dusky). Analgesia: paracetamol 1 g PO/IV every 4-6 h (max 4 g/24 h) plus morphine 5 mg slow IV every 4 h titrated; antiemetic e.g. ondansetron 4 mg IV.",
+      "PID, outpatient (BASHH): ceftriaxone 1 g IM single dose PLUS doxycycline 100 mg PO twice daily AND metronidazole 400 mg PO twice daily, both for 14 days; screen for gonorrhoea/chlamydia, HIV and syphilis, partner notification, review at 72 h.",
+      "PID, severe/inpatient or tubo-ovarian abscess: admit; ceftriaxone 2 g IV once daily plus doxycycline 100 mg PO/IV twice daily, stepping down to oral doxycycline + metronidazole 400 mg twice daily to complete 14 days; drainage/surgery if abscess not improving in 48-72 h or rupture suspected.",
+      "Severe penicillin allergy PID alternative is specialist/microbiology-directed (quinolone-based regimens carry safety warnings)."
+    ],
+    "safety": "Preserved Doppler flow does not exclude torsion; imaging must not delay theatre when suspicion is high. Doxycycline and quinolones are avoided in pregnancy. Advise no alcohol with metronidazole and abstinence until treatment and partner therapy complete.",
+    "source": "BASHH PID guideline 2019 interim update; BAUS acute scrotum / RCOG ovarian-mass guidance; BNF morphine/paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid nodule (mostly benign, cancer to exclude)",
+    "title": "Thyroid nodule — no suppressive drug; risk-stratify and exclude cancer",
+    "lines": [
+      "Scope: euthyroid thyroid nodule, mostly benign. There is no routine drug treatment: do NOT start levothyroxine to shrink a nodule or suppress TSH.",
+      "Check TSH (and free T4 if abnormal); ultrasound risk stratification decides fine-needle aspiration by pattern and size, with cytology guiding surveillance, repeat FNA, molecular testing or diagnostic surgery.",
+      "Benign cytology: ultrasound surveillance at guideline intervals (pattern-dependent, commonly 12-24 months initially), sooner if growth, compressive symptoms or suspicious change.",
+      "Symptomatic benign cystic nodules: specialist options include aspiration/ethanol injection or thermal ablation; malignant, suspicious or compressive nodules: surgery.",
+      "Treat only proven thyroid dysfunction on its own merits (e.g. levothyroxine for hypothyroidism, antithyroid therapy for a toxic nodule) — not the nodule itself."
+    ],
+    "safety": "Levothyroxine suppression risks atrial fibrillation and bone loss without reliably shrinking nodules. Rapid growth, hoarseness, fixation, lymphadenopathy, childhood neck irradiation or family medullary cancer/MEN need urgent endocrine/surgical referral.",
+    "source": "ATA thyroid nodule guideline; AACE/ACE/AME thyroid nodule guideline 2016 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Thyroid cancer",
+    "title": "Thyroid cancer — surgery, selective radioiodine, levothyroxine by target TSH",
+    "lines": [
+      "Scope: differentiated thyroid cancer pathway under endocrine/oncology MDT; medullary and anaplastic cancers follow different specialist pathways and are not covered by radioiodine/TSH-suppression lines below.",
+      "Primary treatment: hemithyroidectomy or total thyroidectomy (± neck dissection) by risk and patient choice; offer semen/fertility and voice/calcium counselling as relevant.",
+      "Radioactive iodine ablation after total thyroidectomy, MDT-selected: 1.1 GBq for most who meet threshold; consider 3.7 GBq for high-risk disease (e.g. T4, N1b, M1, aggressive subtype) or where repeat ablation must be avoided; thyrotropin alfa stimulation per NICE.",
+      "Levothyroxine replacement after total thyroidectomy: about 1.6 micrograms/kg PO once daily initially (lower/slower, 25-50 micrograms daily, if elderly or cardiac disease), taken 30-60 min before breakfast, titrated by TSH.",
+      "TSH suppression only for selected higher-risk patients: thyroid hormone dose titrated to TSH below 0.1 mIU/L; do not suppress if below radioiodine threshold or comorbidity makes low TSH unsafe — MDT sets target and duration."
+    ],
+    "safety": "Radioiodine affects conception, pregnancy, breastfeeding and fertility — specialist precautions mandatory. Over-replacement/suppression risks AF and osteoporosis; under-replacement risks recurrence and hypothyroid symptoms. Calcium/PTH and voice check after surgery.",
+    "source": "NICE NG230 thyroid cancer; BNF levothyroxine (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Threatened miscarriage",
+    "title": "Threatened miscarriage — progesterone only if prior miscarriage criteria met",
+    "lines": [
+      "Scope: vaginal bleeding in early pregnancy with scan-confirmed intrauterine pregnancy. Exclude ectopic pregnancy and miscarriage first; speculum/ultrasound and early-pregnancy-unit pathway.",
+      "If there is bleeding AND at least one previous miscarriage: offer vaginal micronised progesterone 400 mg twice daily (off-label, NICE NG126); if fetal heartbeat is confirmed, continue until 16 completed weeks of pregnancy.",
+      "No previous miscarriage: progesterone is not recommended; advise return if bleeding worsens or persists beyond 14 days, with repeat assessment.",
+      "Analgesia: paracetamol 1 g PO every 4-6 h as needed, max 4 g/24 h (lower if low weight/hepatic risk); avoid NSAIDs in pregnancy unless specialist advises.",
+      "Check blood group and follow local anti-D policy for sensitising events; arrange safety-netting and follow-up scan as the early pregnancy unit directs."
+    ],
+    "safety": "Progesterone benefit is confined to the prior-miscarriage group and the vaginal micronised preparation/dose above — do not substitute other progestogens. Some vaginal capsules contain soya/peanut-related excipients: check allergy and product. Heavy bleeding, pain, dizziness or shoulder-tip pain is an emergency.",
+    "source": "NICE NG126 ectopic pregnancy and miscarriage (progesterone update); BNF paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Testicular torsion",
+    "title": "Testicular torsion — analgesia and immediate theatre, no drug alternative",
+    "lines": [
+      "Scope: acute severe testicular pain is torsion until proven otherwise. No antibiotic or drug detorses the cord; salvage is time-critical (about 90-100% under 6 h, ~50% at 12 h, <10% after 24 h).",
+      "Immediate: senior urology/general surgery referral, nil by mouth, IV access, consent including possible orchidectomy and bilateral fixation; do not delay exploration for imaging when suspicion is high.",
+      "Analgesia while theatre is arranged: paracetamol 1 g PO/IV every 4-6 h (max 4 g/24 h) plus morphine 5 mg slow IV every 4 h titrated to pain (reduce in frailty/renal impairment); antiemetic e.g. ondansetron 4 mg IV.",
+      "At exploration: untwist and assess viability; bilateral orchidopexy if viable, orchidectomy if non-viable (predisposition is usually bilateral).",
+      "Manual detorsion only as a temporising measure by a trained clinician if theatre is delayed — it never replaces exploration and fixation."
+    ],
+    "safety": "Do not be reassured by a present cremasteric reflex, prior similar episodes, or Doppler flow. Epididymo-orchitis antibiotics must not delay exclusion of torsion in a young patient with sudden pain.",
+    "source": "BAUS testicular torsion / acute scrotum guidance; BNF morphine/paracetamol (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Testicular cancer",
+    "title": "Testicular cancer — inguinal orchidectomy, then risk-adapted surveillance or chemotherapy",
+    "lines": [
+      "Scope: suspected germ-cell tumour under urology/oncology MDT. Chemotherapy doses below are regimen-level only; prescribing is specialist, protocol-based and never improvised.",
+      "Before surgery: tumour markers (AFP, beta-hCG, LDH), scrotal ultrasound, staging CT as directed, and offer semen analysis/cryopreservation preferably before orchidectomy.",
+      "Primary treatment: radical inguinal orchidectomy (avoid scrotal violation/biopsy). Urgent chemotherapy before orchidectomy only for life-threatening metastatic disease with clear marker diagnosis, MDT-directed.",
+      "Stage I seminoma after orchidectomy: surveillance for low risk, or 1 cycle adjuvant carboplatin (AUC 7, specialist-dosed) for larger tumours/rete testis involvement by patient choice; routine radiotherapy is not used.",
+      "Stage I non-seminoma: surveillance if low risk, or 1 cycle adjuvant BEP (bleomycin/etoposide/cisplatin, specialist-dosed); metastatic disease: typically 3-4 cycles BEP (or EP/VIP variants to avoid bleomycin) by IGCCCG risk group, ± post-chemotherapy surgery."
+    ],
+    "safety": "Cisplatin/bleomycin toxicities include renal injury, ototoxicity, neuropathy, infertility and pulmonary fibrosis — baseline renal, hearing and lung assessment and long-term follow-up are mandatory. Normal markers do not exclude germ-cell tumour.",
+    "source": "ESMO-EURACAN testicular cancer guideline 2022 (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Tamponade",
+    "title": "Cardiac tamponade — drain urgently; protect preload, avoid diuretics/vasodilators",
+    "lines": [
+      "Scope: pericardial effusion with haemodynamic compromise. Definitive treatment is urgent drainage, not medication: echo-guided pericardiocentesis, or surgical drainage for purulent, haemorrhagic, loculated, post-surgical or dissection/traumatic tamponade.",
+      "While drainage is arranged: ABCDE, oxygen, continuous ECG/BP monitoring, large-bore IV access, sit up if tolerated, urgent cardiology/critical-care/cardiac-surgery involvement.",
+      "Cautious IV crystalloid only as a bridge, especially if hypovolaemic: small boluses (e.g. 250-500 mL) reassessed frequently; excess fluid can worsen intrapericardial pressure.",
+      "Vasopressor (e.g. noradrenaline infusion, critical-care directed) only as a temporising bridge to drainage in shock.",
+      "After drainage: send fluid for culture, cytology and chemistry; treat the cause (infection, malignancy, uraemia, hypothyroidism, post-MI rupture); NSAID/colchicine only for inflammatory pericarditis phenotypes, specialist-directed."
+    ],
+    "safety": "Do NOT give diuretics or vasodilators (including nitrates) — preload reduction can precipitate collapse. Avoid positive-pressure ventilation before decompression where possible. Removing even 30-50 mL can markedly improve haemodynamics, but reaccumulation must be monitored.",
+    "source": "ESC 2015 pericardial diseases guideline and tamponade triage position statement (summarised)",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "TTP (low platelets, haemolysis)",
+    "title": "Immune TTP — plasma exchange plus steroids, caplacizumab and rituximab; do not wait for ADAMTS13",
+    "lines": [
+      "Scope: suspected immune TTP (thrombocytopenia + microangiopathic haemolytic anaemia ± neurology/renal/cardiac injury). Take ADAMTS13 sample before plasma therapy, then treat on suspicion with urgent haematology — do not wait for the result.",
+      "Therapeutic plasma exchange: 1-1.5 plasma volumes daily, started urgently, continued until sustained platelet recovery (≥150 x10^9/L) and clinical response, haematology-directed.",
+      "Corticosteroid with exchange: prednisolone 1 mg/kg PO daily, or methylprednisolone 1 g IV daily for 3 days in severe/high-risk disease, then taper as ADAMTS13 recovers.",
+      "Caplacizumab (adults, with exchange and immunosuppression): 10 mg IV before first plasma exchange, then 10 mg subcutaneously daily after exchange, continued 30 days after last exchange or until ADAMTS13 recovery, per haematology/local approval.",
+      "Rituximab: 375 mg/m2 IV once weekly for 4 doses (timing around exchanges and hepatitis B screening/prophylaxis haematology-directed). Congenital TTP is different — recombinant ADAMTS13/plasma per specialist."
+    ],
+    "safety": "Avoid platelet transfusion unless life-threatening bleeding or essential procedure — it can fuel microthrombosis. Caplacizumab increases bleeding risk; steroids/rituximab need infection, glucose, BP and hepatitis B precautions. Exclude DIC, HUS/complement-mediated TMA, malignant hypertension and sepsis in parallel.",
+    "source": "ISTH TTP guideline 2020 with 2025 focused update (summarised)",
+    "audience": [
+      "adult"
+    ]
+  }
+]
