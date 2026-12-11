@@ -1,0 +1,209 @@
+[
+ {
+  "name": "UTI, hepatitis, otitis",
+  "title": "UTI, hepatitis, otitis — safety card",
+  "lines": [
+   "UTI: Scope: lower UTI only; fever, flank pain, vomiting, pregnancy complications, obstruction, catheter or sepsis need pyelonephritis/complicated-UTI pathway and cultures.",
+   "Non-pregnant women ≥16 years, first choice: nitrofurantoin modified-release 100 mg orally twice daily for 3 days if eGFR ≥45 mL/min (alternative immediate-release 50 mg orally four times daily for 3 days).",
+   "Alternative if low resistance risk: trimethoprim 200 mg orally twice daily for 3 days in non-pregnant women.",
+   "Second choices in non-pregnant women: pivmecillinam 400 mg orally initially then 200 mg three times daily to complete 3 days, or fosfomycin 3 g orally as a single dose, guided by culture/local resistance.",
+   "Men and pregnant women generally need 7 days rather than 3 days for lower UTI; choose agent by culture, pregnancy stage and local guidance, and assess prostate involvement in men.",
+   "hepatitis: Scope: 'hepatitis' alone does not identify viral type, acuity, autoimmune, drug-induced, alcoholic or ischaemic cause, so no antiviral or steroid is started from this card.",
+   "Stop/review potentially hepatotoxic medicines and alcohol; seek urgent hepatology/acute medicine advice, especially with jaundice plus coagulopathy, encephalopathy, hypoglycaemia, vomiting or acute kidney injury.",
+   "Supportive care and monitoring of LFTs, INR, bilirubin, glucose, renal function and mental state; test for hepatitis A–E, HIV and other causes as clinically indicated and notify/isolate per local public-health rules.",
+   "Only after confirmed chronic hepatitis B and specialist eligibility assessment: tenofovir disoproxil 300 mg orally once daily is a WHO-preferred long-term option, with renal/bone monitoring; entecavir is an alternative specialist choice.",
+   "Only after confirmed hepatitis C and specialist assessment: curative direct-acting antiviral combinations are used for a finite course (often 8–12 weeks depending on regimen/cirrhosis); regimen and dose must be specialist-selected after interaction and HBV co-infection checks.",
+   "otitis: Scope: first separate otitis externa (canal inflammation) from acute otitis media (middle ear); treatments are not interchangeable.",
+   "Acute otitis externa, mild: acetic acid 2% ear spray, 1 spray into affected ear three times daily for up to 7 days (age ≥12 years for over-the-counter use), plus analgesia and keeping the ear dry.",
+   "Acute otitis externa needing topical therapy: a topical antibiotic with/without corticosteroid ear preparation for 7–14 days per local formulary and tympanic-membrane status; oral antibiotics only for spreading cellulitis, systemic infection or high-risk host.",
+   "Acute otitis media when antibiotic indicated in children/young people: amoxicillin orally three times daily for 5–7 days — 125 mg (1–11 months), 250 mg (1–4 years), 500 mg (5–17 years).",
+   "Penicillin allergy/intolerance in acute otitis media, or worsening after 2–3 days, needs an alternative such as clarithromycin or co-amoxiclav at age/weight-based BNF-for-children doses, or microbiology/ENT advice."
+  ],
+  "safety": "Do not use nitrofurantoin for suspected pyelonephritis/tissue infection or prostate involvement; avoid at term in pregnancy and use caution/avoidance at low eGFR. Check allergy, renal function, interactions (trimethoprim with hyperkalaemia risk, folate antagonism, warfarin) and prior cultures; safety-net for fever/flank pain or no improvement in 48 hours. Paracetamol and sedatives may need dose reduction or avoidance in significant liver dysfunction—use the lowest effective dose and specialist advice, and count paracetamol in combination products. Do not give corticosteroids for presumed autoimmune hepatitis, or antivirals for acute viral hepatitis, without specialist confirmation; acute liver failure needs early transplant-centre discussion. Many acute otitis media cases are self-limiting; use paracetamol/ibuprofen at correct age/weight doses and consider delayed antibiotics where appropriate. Avoid aminoglycoside-containing ear drops with a perforated tympanic membrane/grommet unless ENT advises (ototoxicity); urgent ENT for mastoid swelling, facial weakness, vertigo, severe headache, immunocompromise/diabetes with severe externa, or uncontrolled pain.",
+  "source": "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing; BNF principles summarised, not copied.; WHO consolidated hepatitis B and C guidance; NICE/BNF liver-impairment principles summarised.; NICE NG91 Otitis media (acute): antimicrobial prescribing; NICE CKS Otitis externa, summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Traumatic effusion, ligament or meniscal injury",
+  "title": "Traumatic effusion, ligament or meniscal injury — safety card",
+  "lines": [
+   "Traumatic effusion: Scope: effusion after trauma without suspected septic arthritis, fracture requiring surgery, neurovascular compromise or compartment syndrome; those need urgent orthopaedic/emergency care.",
+   "Paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g in 24 hours in adults ≥50 kg without liver risk.",
+   "If no contraindication and after food: ibuprofen 200–400 mg orally three times daily for the shortest effective period; alternative NSAID choice per BNF/local formulary.",
+   "Rest/protect, ice, compression if tolerated, elevation, crutches/splint as needed, then early mobilisation/physiotherapy once serious injury is excluded.",
+   "Joint aspiration, intra-articular steroid, arthroscopy or antibiotics are not routine for a traumatic effusion and require specialist assessment, especially if haemarthrosis, locking, instability or infection is possible.",
+   "ligament or meniscal injury: Scope: stable ligament/meniscal injury after fracture, dislocation, neurovascular injury and locked knee have been assessed; definitive repair/rehabilitation is orthopaedic/physiotherapy-led.",
+   "Paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g in 24 hours in adults ≥50 kg without liver risk.",
+   "If suitable: ibuprofen 200–400 mg orally three times daily with food for a short course; topical NSAID gel to the affected joint up to three to four times daily is an alternative for localised pain where the product licence allows.",
+   "Protect/optimal loading, ice, compression, elevation, brace/crutches if needed, and structured rehabilitation for strength, proprioception and return to activity.",
+   "No antibiotic, opioid-first strategy or intra-articular injection is routine; persistent locking, giving way, large haemarthrosis, instability or failure to progress needs orthopaedic/sports-medicine referral and imaging as advised."
+  ],
+  "safety": "A hot, markedly painful joint with fever, inability to bear weight/move, recent penetrating injury or immunosuppression must be treated as possible septic arthritis until proven otherwise. Avoid NSAIDs with kidney impairment, ulcer/bleeding risk, anticoagulation, uncontrolled hypertension/heart failure or NSAID-sensitive asthma; reduce paracetamol dose in low weight/liver disease. Urgent assessment for deformity, inability to bear weight, tense haemarthrosis, foot drop/numbness, pale/cold limb, severe swelling or pain out of proportion. Check NSAID contraindications and interactions; avoid prolonged immobilisation where safe mobilisation is advised.",
+  "source": "BNF analgesic dosing and NICE musculoskeletal/trauma principles summarised.; BNF analgesic dosing; NICE NG226 Osteoarthritis and musculoskeletal injury principles summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Prerenal (hypovolaemia)",
+  "title": "Prerenal AKI from hypovolaemia — fluid challenge",
+  "lines": [
+   "Scope: hypovolaemic prerenal injury without pulmonary oedema/fluid overload; treat the cause of volume loss and review nephrotoxic medicines.",
+   "Balanced crystalloid (for example Hartmann's solution) 500 mL intravenously over less than 15 minutes, then reassess pulse, blood pressure, capillary refill, lung bases, oxygen saturation and urine output.",
+   "Repeat 250–500 mL crystalloid boluses only if hypovolaemia persists and there is no overload; use smaller 250 mL boluses and senior review in heart failure, frailty, low body weight or established AKI.",
+   "Alternative fluid: sodium chloride 0.9% intravenously in the same bolus pattern where balanced crystalloid is unsuitable, recognising large volumes can cause hyperchloraemic acidosis.",
+   "Withhold or review ACE inhibitors/ARBs, diuretics, NSAIDs and other nephrotoxins during hypovolaemia/AKI, then restart only when euvolaemic and renal function is recovering."
+  ],
+  "safety": "Do not fluid-load an oliguric patient who is euvolaemic or overloaded. Seek senior/renal/critical-care help for shock, hyperkalaemia, severe acidosis, pulmonary oedema, obstruction, no urine output, or if about 2 L has been given without adequate response; catheterise/monitor urine output and daily weights/fluid balance.",
+  "source": "NICE NG148 Acute kidney injury; NICE CG174 Intravenous fluid therapy in adults, summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Oesophageal / gastric cancer",
+  "exclude": "Excluded as a prescribing card: oesophageal and gastric cancers differ by site, histology, stage, HER2/biomarkers, resectability and fitness; chemotherapy, immunotherapy, chemoradiotherapy, surgery and stenting are specialist multidisciplinary decisions. A generic drug/dose card would be unsafe and misleading; use urgent upper-GI cancer referral, staging, dietetic and palliative symptom control through the specialist team."
+ },
+ {
+  "name": "Nasopharyngeal carcinoma",
+  "exclude": "Excluded as a prescribing card: treatment is stage- and specialist-dependent, usually radiotherapy with or without platinum-based chemotherapy/immunotherapy in a head-and-neck oncology centre. No safe generic dose can be given without staging, audiology/renal assessment, dental/nutrition planning and oncology protocol selection."
+ },
+ {
+  "name": "Medicine effect",
+  "exclude": "Excluded as a prescribing card: 'medicine effect' does not name the drug, dose, timing, organ system or severity, so no antidote, reversal agent or substitute can be chosen safely. Identify the culprit medicine and reaction, stop/seek toxicology or specialist advice as appropriate, document allergy/intolerance, and treat the specific syndrome under its own diagnosis."
+ },
+ {
+  "name": "Kidney failure (AKI or CKD) with salt and water retention",
+  "title": "Kidney failure with salt/water retention — overload scope",
+  "lines": [
+   "Scope: AKI or CKD with clinical fluid overload (oedema, raised JVP, pulmonary congestion) and adequate perfusion; this is not a card for hypovolaemic prerenal AKI.",
+   "Furosemide 20–40 mg intravenously as a slow bolus in a diuretic-naive adult with overload; if already taking oral furosemide, give an intravenous dose at least equivalent to the usual total daily oral dose, then reassess urine output and breathlessness.",
+   "Titrate further intravenous furosemide boluses/infusion to response under senior/renal guidance; inadequate response, anuria or refractory pulmonary oedema needs urgent renal/critical-care assessment for ultrafiltration/dialysis.",
+   "Restrict salt and fluid as advised, stop/review nephrotoxins and medicines that worsen retention, and treat hyperkalaemia/acidosis under their specific pathways.",
+   "Alternative loop diuretic (for example torasemide or bumetanide) only at BNF/local-formulary equivalent doses where furosemide is unsuitable."
+  ],
+  "safety": "Avoid or seek specialist advice before diuresis if hypotensive, hypovolaemic, anuric or in cardiogenic shock. Monitor blood pressure, urine output, weight, sodium, potassium, magnesium and creatinine; high-dose/rapid furosemide can cause ototoxicity and electrolyte loss, and diuretics must not delay dialysis when there is refractory overload, hyperkalaemia, acidosis or uraemic complications.",
+  "source": "NICE NG148 Acute kidney injury; ESC acute heart-failure diuretic principles and BNF summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Injury from blast or high voltage",
+  "title": "Blast or high-voltage injury — resuscitation safety card",
+  "lines": [
+   "Scope: two different mechanisms sharing urgent trauma/burns assessment; there is no single antidote, and occult lung, ear, eye, brain, bowel, cardiac and deep muscle injury must be sought.",
+   "Ensure scene safety and electrical source isolation; follow ABCDE/trauma primary survey, cardiac monitoring/ECG after electrical injury, and early burns/trauma centre referral.",
+   "Analgesia: paracetamol 500 mg–1 g orally/intravenously every 4–6 hours (maximum 4 g/day in adults ≥50 kg without liver risk), escalating to titrated opioid only in a monitored setting per local protocol.",
+   "High-voltage injury with pigmenturia/rhabdomyolysis: balanced crystalloid intravenously, titrated to urine output about 75–100 mL/hour in adults until urine clears, rather than by visible burn area alone.",
+   "Check tetanus status and give tetanus immunisation/immunoglobulin per local schedule; antibiotics only for a defined infection/contamination indication, not routinely for blast/electrical injury alone."
+  ],
+  "safety": "Surface burns underestimate deep electrical injury: watch for arrhythmia, compartment syndrome, hyperkalaemia, AKI and fractures; blast injury can cause delayed pulmonary/barotrauma and hollow-viscus injury. Avoid NSAIDs where AKI, bleeding or rhabdomyolysis is a concern, and do not delay fasciotomy, surgery, imaging or transfer for drug therapy.",
+  "source": "Specialist electrical-injury/burns and major-trauma guidance summarised; BNF analgesia principles.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Inhaled foreign body",
+  "exclude": "Excluded as a prescribing card: definitive treatment is airway assessment and removal, usually by urgent ENT/respiratory bronchoscopy, not a drug. No antibiotic, steroid or bronchodilator dose should delay emergency airway care; give oxygen if hypoxic, keep nil by mouth, avoid blind finger sweeps, and use choking/ALS manoeuvres only for complete airway obstruction."
+ },
+ {
+  "name": "Infection after eye surgery",
+  "title": "Infection after eye surgery — possible endophthalmitis, ophthalmology-only",
+  "lines": [
+   "Scope: painful red eye, reduced vision, hypopyon or vitritis after eye surgery is presumed infective endophthalmitis until ophthalmology proves otherwise; same-hour emergency referral.",
+   "Definitive treatment is specialist vitreous tap/biopsy followed immediately by intravitreal antibiotics in an ophthalmology setting.",
+   "Typical specialist intravitreal regimen: vancomycin 1 mg in 0.1 mL intravitreally plus ceftazidime 2–2.25 mg in 0.1 mL intravitreally, each in a separate syringe; exact preparation follows local ophthalmology protocol.",
+   "Alternative gram-negative cover where ceftazidime is unsuitable: amikacin 0.4 mg (400 micrograms) in 0.1 mL intravitreally, specialist-selected because of retinal toxicity concerns.",
+   "Systemic, topical fortified and corticosteroid therapy, repeat injection and vitrectomy are ophthalmology-directed; do not start topical steroid first or rely on oral antibiotics alone."
+  ],
+  "safety": "Intravitreal doses are in milligrams/micrograms in 0.1 mL and must never be confused with intravenous doses or given outside specialist care. Delay risks permanent blindness; protect the eye, avoid pressure/rubbing, document vision, allergies and surgery details, and transfer urgently.",
+  "source": "Community Eye Health Journal acute endophthalmitis emergency guidance and specialist endophthalmitis references summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Hypophosphataemia (severe / refeeding)",
+  "title": "Severe hypophosphataemia / refeeding risk — replace and monitor",
+  "lines": [
+   "Scope: severe hypophosphataemia or refeeding risk in adults; management is electrolyte replacement, thiamine, slow feeding and cardiac/electrolyte monitoring, not phosphate alone.",
+   "Before/with feeding in high refeeding risk: thiamine 200–300 mg orally once daily for the first 10 days, plus vitamin B compound strong and a balanced multivitamin/trace-element supplement per NICE CG32; use intravenous B vitamins where oral/enteral route is unavailable or deficiency is suspected.",
+   "Start nutrition cautiously in high risk (commonly no more than 10 kcal/kg/day initially, lower in extreme risk) and increase slowly with dietitian/senior guidance; do not delay feeding solely to normalise electrolytes.",
+   "Phosphate replacement route and dose must follow the local electrolyte protocol by serum level, renal function and route: oral phosphate may be used when mild/asymptomatic and gut works, while severe, symptomatic or falling phosphate in refeeding needs intravenous phosphate in a monitored setting.",
+   "Replace potassium and magnesium in parallel to local protocol and recheck phosphate, potassium, magnesium, calcium and renal function at least daily during early refeeding, more often if severe."
+  ],
+  "safety": "Intravenous phosphate can cause hypocalcaemia, hyperphosphataemia, hypotension and metastatic calcification, especially in renal impairment—infuse only at protocol rate with calcium monitoring. Watch for respiratory/cardiac failure, arrhythmia, seizures, haemolysis and Wernicke encephalopathy; avoid glucose load before thiamine where feasible.",
+  "source": "NICE CG32 Nutrition support for adults (refeeding) and NHS refeeding/electrolyte guidance summarised; phosphate dose intentionally protocol-bound.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Hypercalcaemia / uraemia",
+  "title": "Hypercalcaemia with possible uraemia — fluids caution card",
+  "lines": [
+   "Scope: this card treats acute hypercalcaemia; uraemia itself has no calcium-lowering drug and may need dialysis. If the patient is fluid-overloaded or oliguric, do not apply large-volume saline without senior/renal advice.",
+   "If dehydrated and not overloaded: sodium chloride 0.9% intravenously, typically 4–6 L over 24 hours in adults, tailored to age, cardiac and renal function, aiming for urine output about 100–150 mL/hour where safe.",
+   "After rehydration, if calcium remains high or malignancy-related treatment is needed: zoledronic acid 4 mg intravenously over at least 15 minutes as a single dose, dose-adjusted/slowed or avoided in renal impairment per BNF/SPC and specialist advice.",
+   "Alternative bisphosphonate: pamidronate 30–90 mg intravenously at about 20 mg/hour, dose by severity and renal function, specialist-guided.",
+   "Stop/review thiazides, lithium, vitamin D/calcium supplements and immobility contributors; treat the cause and consider calcitonin, glucocorticoid, denosumab or dialysis only through endocrine/renal/oncology advice for selected causes or refractory disease."
+  ],
+  "safety": "Loop diuretics do not treat hypercalcaemia and are only for fluid overload after rehydration. Monitor adjusted calcium, renal function, potassium, magnesium, phosphate, fluid balance and ECG; bisphosphonates can worsen renal impairment and later cause hypocalcaemia, and severe hypercalcaemia with uraemia/oliguria is a renal/endocrine emergency.",
+  "source": "Society for Endocrinology acute hypercalcaemia guidance and BNF bisphosphonate principles summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "High anion gap metabolic acidosis (pattern)",
+  "title": "High anion gap metabolic acidosis — pattern, treat the cause",
+  "lines": [
+   "Scope: this is an acid–base pattern, not a diagnosis; no bicarbonate dose is prescribed from the pattern alone. Identify lactate, ketones, renal failure/uraemia, salicylate and toxic alcohols in parallel.",
+   "Resuscitate airway, breathing and circulation; check glucose, ketones, lactate, renal function/electrolytes, osmolality/osmolal gap and drug/toxin history, and involve senior, renal and toxicology/critical care early if pH is very low or consciousness is impaired.",
+   "Cause-directed therapy is definitive: perfusion/source control for lactic acidosis, insulin/fluid/potassium pathway for diabetic ketoacidosis, AKI/dialysis pathway for uraemic acidosis, and specific antidote/dialysis pathways for toxic alcohols or salicylate poisoning.",
+   "Sodium bicarbonate intravenously is selective, not routine—consider only with specialist advice for severe acidaemia (for example pH below about 7.1–7.2) with AKI/shock, life-threatening hyperkalaemia, or specific poisonings where alkalinisation is treatment.",
+   "Correct potassium and ionised calcium abnormalities and ensure ventilation can clear generated carbon dioxide before any bicarbonate is given."
+  ],
+  "safety": "Bicarbonate can cause sodium/fluid overload, hyperosmolality, hypokalaemia, reduced ionised calcium and paradoxical intracellular acidosis if ventilation is inadequate. Do not let bicarbonate or repeated gases delay insulin, sepsis care, antidotes, dialysis assessment or treatment of shock.",
+  "source": "KDIGO/specialist metabolic-acidosis and BICAR-ICU-informed guidance summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Haemorrhagic shock (state, not cause)",
+  "title": "Haemorrhagic shock — state: blood, haemorrhage control, tranexamic acid timing",
+  "lines": [
+   "Scope: shock from bleeding, whatever the source; drugs do not replace immediate haemorrhage control, surgical/interventional source control and major-haemorrhage protocol activation.",
+   "Give blood components early under the local major-haemorrhage protocol (initial plasma:red-cell ratio about 1:1 in major trauma, then laboratory/viscoelastic-guided), with warming and repeated calcium, coagulation, haemoglobin and temperature checks.",
+   "Traumatic bleeding within 3 hours of injury: tranexamic acid 1 g intravenously over 10 minutes as soon as possible, followed by 1 g intravenously over 8 hours in adults.",
+   "Use only limited warmed crystalloid while blood is mobilised if needed; avoid large-volume crystalloid and colloid resuscitation that dilutes clotting factors.",
+   "Reverse anticoagulation and give calcium/fibrinogen/platelets only under major-haemorrhage, haematology and local protocol guidance for the specific drug and laboratory results."
+  ],
+  "safety": "Do not start tranexamic acid routinely more than 3 hours after traumatic injury unless hyperfibrinolysis/specialist guidance supports it. Permissive hypotension is inappropriate with traumatic brain injury and must follow trauma-team targets; non-traumatic bleeding (for example gastrointestinal or obstetric) has source-specific tranexamic-acid evidence and protocols.",
+  "source": "NICE NG24 Blood transfusion / major trauma principles and CRASH-2-informed tranexamic acid dosing summarised.",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Generalised weakness (frail, sepsis, anaemia, adrenal)",
+  "title": "Generalised weakness — frailty/sepsis/anaemia/adrenal safety card",
+  "lines": [
+   "Scope: weakness is a syndrome, not a prescription; frailty, sepsis, anaemia and adrenal insufficiency need different treatments and must be separated urgently.",
+   "Assess ABCDE, glucose, temperature, blood pressure/postural change, oxygen saturation, ECG, infection source, bleeding, medicines/sedation, electrolytes, renal function, full blood count and cortisol risk before attributing weakness to frailty.",
+   "If adrenal crisis is suspected (known adrenal insufficiency/steroid dependence, hypotension, vomiting, abdominal pain, hyponatraemia/hyperkalaemia or hypoglycaemia): hydrocortisone 100 mg intravenously or intramuscularly immediately, then 200 mg over 24 hours by infusion or 50 mg every 6 hours, with sodium chloride 0.9% resuscitation and endocrine advice; do not wait for cortisol.",
+   "Sepsis, anaemia and electrolyte causes are treated under their specific pathways; antibiotics, transfusion, iron or electrolyte replacement are not given from weakness alone without source, severity, haemoglobin/bleeding status and local thresholds.",
+   "Review culprit medicines, nutrition, mobility/physiotherapy, falls risk and goals of care in frailty, and arrange follow-up for unexplained or progressive weakness."
+  ],
+  "safety": "Missing adrenal crisis, sepsis, gastrointestinal bleeding, hyperkalaemia, hypoglycaemia or stroke can be fatal. Hydrocortisone should not be delayed for tests in suspected crisis, but long-term steroids must not be started for non-specific weakness without endocrine assessment; transfusion/antibiotic decisions need indication-specific assessment.",
+  "source": "Society for Endocrinology adrenal-crisis guidance; NICE sepsis/AKI and BNF principles summarised.",
+  "audience": [
+   "adult"
+  ]
+ }
+]

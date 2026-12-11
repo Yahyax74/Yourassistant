@@ -78,3 +78,6 @@ uncovered, 143 both.
   Coverage: 546 unique names, 917 of 3,344 positions.
   Adversarial all 60: 1 confirmed error fixed (adult measles
   vitamin A 200,000 units x 2 days, WHO).
+- **3.13.5 batch 6**: 54 cards + 6 exclusions. Coverage: 600
+  unique names, 1,012 of 3,344 positions. Adversarial all 60:
+  no confirmed errors.

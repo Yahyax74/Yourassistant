@@ -1,0 +1,238 @@
+[
+ {
+  "name": "Essential thrombocythaemia",
+  "title": "Essential thrombocythaemia — antiplatelet and cytoreduction (adult)",
+  "lines": [
+   "Scope: haematology-led treatment; risk-stratify by age, prior thrombosis and platelet count before starting cytoreduction.",
+   "Antiplatelet: aspirin 75 mg PO once daily long term unless contraindicated or platelet count is extremely high (above about 1500 x 10^9/L), when acquired von Willebrand syndrome makes aspirin hazardous — seek haematology advice.",
+   "High-risk disease, first-line cytoreduction: hydroxycarbamide 500 mg PO once daily initially, titrated by haematology to platelet response (usual maintenance 500 mg to 2 g PO daily, long term).",
+   "Alternative if hydroxycarbamide is not tolerated or ineffective: anagrelide 500 micrograms PO twice daily for at least 1 week, then titrated in increments of no more than 500 micrograms/day to platelet target, haematology-led.",
+   "Alternative in younger patients or pregnancy planning: interferon alfa, specialist-selected and dosed; do not start in primary care."
+  ],
+  "safety": "Hydroxycarbamide causes myelosuppression and leg ulcers and is teratogenic — regular full blood count monitoring and contraception advice are essential. Anagrelide can cause palpitations, fluid retention and cardiac failure; avoid in significant cardiac disease without specialist review.",
+  "source": "British Society for Haematology essential thrombocythaemia guidance and NHS shared-care protocols for hydroxycarbamide/anagrelide; BNF monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Enteric (typhoid / paratyphoid) fever",
+  "title": "Enteric fever — antibiotic by severity and resistance (adult)",
+  "lines": [
+   "Scope: Salmonella Typhi/Paratyphi infection; take blood cultures before antibiotics if this does not delay treatment, and base the choice on travel origin and local resistance.",
+   "Uncomplicated, oral route possible: azithromycin 1 g PO on day 1, then 500 mg PO once daily to complete 7 days in total (preferred where fluoroquinolone resistance is common).",
+   "Alternative uncomplicated (no third-generation cephalosporin resistance): cefixime 200 mg PO twice daily for 10–14 days.",
+   "Severe, toxic, vomiting or complicated disease: ceftriaxone 2 g IV once daily (twice daily in severe disease per specialist advice), stepping down to oral azithromycin when improving, for 10–14 days in total.",
+   "Suspected extensively drug-resistant (XDR) infection or ceftriaxone resistance: meropenem IV on microbiology advice, then oral azithromycin to complete the course.",
+   "Ciprofloxacin 500 mg PO twice daily for 7 days only if the isolate is proven susceptible — do not use empirically for infection acquired in South/South-East Asia."
+  ],
+  "safety": "Fever often takes 4–5 days to settle on effective treatment; persistent fever, abdominal pain, bleeding or reduced consciousness suggests perforation, haemorrhage or encephalopathy and needs urgent escalation. Notify public health and advise on food-handler exclusion per local rules.",
+  "source": "WHO AWaRe antibiotic guidance for enteric fever; MSF Clinical Guidelines, enteric fevers (2024) (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Endometrial hyperplasia / EIN",
+  "title": "Endometrial hyperplasia / EIN — progestogen by atypia status (adult)",
+  "lines": [
+   "Scope: treatment depends on histology — hyperplasia without atypia is managed medically first; EIN/atypical hyperplasia carries a substantial risk of coexisting cancer and hysterectomy is usually advised if fertility is not required.",
+   "Without atypia, first choice: levonorgestrel-releasing intrauterine system (52 mg device) inserted in clinic, retained for at least 6 months and up to 5 years if tolerated and fertility is not desired.",
+   "Alternative if the intrauterine system is declined: continuous oral progestogen — medroxyprogesterone acetate 10–20 mg PO once daily OR norethisterone 10–15 mg PO once daily — for a minimum of 6 months; cyclical regimens are not effective enough.",
+   "EIN/atypical hyperplasia with fertility preservation desired: levonorgestrel intrauterine system first line, or oral progestogen second line, only under gynaecology/oncology supervision after cancer has been excluded hysteroscopically, with repeat endometrial sampling.",
+   "Review and remove reversible drivers: obesity, unopposed oestrogen/HRT (switch sequential HRT to continuous combined or use the intrauterine system as the progestogen component)."
+  ],
+  "safety": "Surveillance endometrial biopsy is required to confirm regression; failure to regress, progression, or relapse needs gynaecology review and usually hysterectomy. Oral progestogens can cause weight gain, mood change and thrombotic risk — check contraindications before starting.",
+  "source": "RCOG/BSGE Green-top Guideline No. 67, Management of Endometrial Hyperplasia (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Endometrial cancer",
+  "title": "Endometrial cancer — specialist pathway and systemic therapy scope (adult)",
+  "lines": [
+   "Scope: this card does not authorise starting cancer treatment outside the gynaecological oncology multidisciplinary team; surgery (usually total hysterectomy with bilateral salpingo-oophorectomy, with nodal assessment by risk) is the mainstay for early-stage disease.",
+   "Adjuvant treatment after surgery is risk- and molecular-profile-based: observation for low risk; vaginal brachytherapy, external-beam radiotherapy and/or chemotherapy for higher-risk disease, decided by the multidisciplinary team.",
+   "Standard chemotherapy backbone for high-risk, advanced or recurrent disease: paclitaxel 175 mg/m2 IV plus carboplatin AUC 5–6 IV, every 21 days for 6 cycles, prescribed and monitored by oncology (dose adjusted for renal function, neuropathy and blood counts).",
+   "Alternatives/additions by tumour biology and prior therapy, oncology-selected: immune checkpoint inhibitor combinations (notably mismatch-repair-deficient tumours), hormonal therapy for hormone-receptor-positive low-grade disease, or clinical trial entry.",
+   "Fertility-sparing progestogen therapy is exceptional, restricted to carefully selected grade 1 stage IA disease without myometrial invasion, with intensive sampling surveillance."
+  ],
+  "safety": "Carboplatin/paclitaxel cause myelosuppression, nephrotoxicity, peripheral neuropathy and hypersensitivity reactions; pre-treatment renal function, blood counts, audiometry/neuropathy review and antiemetic prophylaxis are oncology responsibilities. New vaginal bleeding after treatment needs urgent review for recurrence.",
+  "source": "ESGO-ESTRO-ESP endometrial carcinoma guidelines; NCCN endometrial cancer guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Eczema herpeticum",
+  "title": "Eczema herpeticum — start antiviral immediately (adult)",
+  "lines": [
+   "Start systemic antiviral on clinical suspicion; take a viral swab/PCR but do not wait for the result.",
+   "Well patient, localised disease: aciclovir 400 mg PO five times daily for 5–10 days, extending until lesions have healed and no new lesions are forming.",
+   "Alternative oral option: valaciclovir 1 g PO twice daily for 5 days, extending if new lesions continue to appear (specialist/dermatology advice).",
+   "Systemically unwell, extensive disease, immunocompromised, or unable to swallow: admit and give aciclovir 5 mg/kg IV every 8 hours (renally adjusted), stepping down to oral therapy as lesions regress, dermatology-led.",
+   "Add antibacterial treatment only if secondary bacterial infection is suspected; continue emollients and eczema care, and withhold topical calcineurin inhibitors on affected skin until reviewed."
+  ],
+  "safety": "Lesions near the eye, eye pain/redness or visual change need same-day ophthalmology and dermatology review — herpetic keratitis can blind. Aciclovir needs dose adjustment in renal impairment and good hydration; deterioration despite oral therapy means admission for IV treatment.",
+  "source": "NHS antimicrobial guidance for herpes simplex/eczema herpeticum; BNF aciclovir and valaciclovir monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Drug-induced liver injury (incl. paracetamol, herbal)",
+  "title": "Drug-induced liver injury — withdraw culprit; acetylcysteine for paracetamol (adult)",
+  "lines": [
+   "Scope: idiosyncratic injury from prescribed drugs, herbal products and dietary supplements, plus paracetamol toxicity; there is no antidote for most culprits — withdrawal is the treatment.",
+   "Stop the suspected drug/herbal/supplement immediately and do not rechallenge, especially with jaundice, coagulopathy or rapidly rising enzymes; document the reaction and report it through pharmacovigilance (e.g. Yellow Card).",
+   "Paracetamol overdose/toxicity: acetylcysteine IV infusion 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours (21-hour regimen; a 12-hour SNAP regimen is used in some centres — follow local protocol). Use a ceiling weight of 110 kg for dose calculation.",
+   "Start acetylcysteine on risk assessment (timed paracetamol level/nomogram, staggered ingestion, or established liver injury) without waiting if presentation is late or timing is unknown; seek poisons-centre/hepatology advice.",
+   "No routine corticosteroids: reserve for autoimmune-like DILI that fails to improve after withdrawal, hepatology-led after biopsy consideration.",
+   "Early acute liver failure from DILI: intravenous acetylcysteine may be considered by hepatology/transplant centre alongside urgent referral."
+  ],
+  "safety": "Jaundice with hepatocellular injury, rising INR, hypoglycaemia or encephalopathy signals possible liver failure — refer early to a liver/transplant centre rather than observing. Acetylcysteine commonly causes flushing/urticaria during the first infusion; slow or pause and treat per local protocol rather than abandoning it.",
+  "source": "ACG Clinical Guideline: Diagnosis and Management of Idiosyncratic Drug-Induced Liver Injury (2021); BNF acetylcysteine monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Drug-induced interstitial lung disease (amiodarone/nitrofurantoin)",
+  "title": "Drug-induced interstitial lung disease — stop culprit, steroids if significant (adult)",
+  "lines": [
+   "Scope: amiodarone and nitrofurantoin lung toxicity; diagnosis is one of exclusion — infection and cardiac failure must be actively ruled out with respiratory input.",
+   "Stop the culprit drug immediately and permanently, record the adverse reaction, and arrange an alternative (rhythm strategy with cardiology for amiodarone; different urinary prophylaxis/treatment for nitrofurantoin). Never rechallenge after significant injury.",
+   "Mild acute nitrofurantoin hypersensitivity often settles with withdrawal and supportive care/oxygen alone, with close follow-up.",
+   "Moderate–severe or progressive pneumonitis (notably amiodarone toxicity): prednisolone 40–60 mg PO once daily under respiratory supervision, continued for about 2 months then tapered slowly, with total treatment commonly at least 6 months because of amiodarone's very long half-life.",
+   "Supportive care: oxygen titrated to target saturations, treat superinfection if present, and monitor symptoms, imaging and lung function/DLCO during taper."
+  ],
+  "safety": "Steroids must not mask untreated infection — exclude infection first where feasible, and add bone protection, glucose monitoring and Pneumocystis prophylaxis assessment for prolonged courses. Amiodarone toxicity can progress or relapse months after stopping; a rushed steroid taper invites relapse.",
+  "source": "Amiodarone pulmonary toxicity literature reviews; MedlinePlus drug-induced pulmonary disease; BNF amiodarone/nitrofurantoin monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Delirium",
+  "title": "Delirium — treat cause; cautious short-term sedation only if needed (adult)",
+  "lines": [
+   "First line is non-drug: find and treat the cause (infection, hypoxia, pain, retention, constipation, electrolytes, drug effects/withdrawal), reorient, mobilise, correct sensory impairments, and review deliriogenic medicines.",
+   "Drug treatment only if the person is severely distressed or a danger to themselves/others and de-escalation has failed: haloperidol 0.5 mg PO as a single starting dose in older/frail adults, reassess before any repeat, keeping total dose low (conservative ceiling 2 mg in 24 hours in older adults without specialist advice) and duration as short as possible, usually under 1 week.",
+   "If oral route is impossible: haloperidol 0.5 mg IM, same cautious ceiling and reassessment.",
+   "Alternative where antipsychotics are contraindicated (Parkinson's disease, Lewy body dementia) or alcohol/benzodiazepine withdrawal is the driver: lorazepam 0.5 mg PO/IM, reassess before repeating, maximum 2 mg in 24 hours in older/frail adults without specialist advice.",
+   "Stop the sedative as delirium resolves; do not continue antipsychotics at discharge without a documented indication and review plan."
+  ],
+  "safety": "Haloperidol prolongs QT and causes extrapyramidal effects — check ECG and potassium/magnesium, avoid other QT-prolonging drugs, and avoid antipsychotics in Parkinson's disease/Lewy body dementia. Sedation increases falls, aspiration and pressure damage; monitor closely after each dose.",
+  "source": "NICE CG103 Delirium in adults; SIGN delirium guidance; MHRA haloperidol safety reminder in older people (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Cystic fibrosis (adult)",
+  "title": "Cystic fibrosis (adult) — maintenance therapies, specialist-led",
+  "lines": [
+   "Scope: adult maintenance care coordinated by a specialist cystic fibrosis centre; exacerbation antibiotics are culture-directed and centre-advised, not covered by this card.",
+   "Mucoactive first choice: dornase alfa 2.5 mg (2500 units) by nebulised inhalation once daily, undiluted via jet nebuliser, usually at least 1 hour before airway clearance; some patients are advised twice daily by the centre.",
+   "Alternative/additional mucoactive: hypertonic sodium chloride nebulised, or both agents, if response to dornase alfa is inadequate (centre-assessed).",
+   "Pancreatic enzyme replacement for exocrine insufficiency: pancreatin capsules PO with all fat-containing meals and snacks, dose titrated by the centre/dietitian to symptoms, stool pattern and nutrition; consider acid suppression if malabsorption persists despite optimised enzymes.",
+   "CFTR modulator where genotype-eligible, centre-initiated only: elexacaftor/tezacaftor/ivacaftor 100 mg/50 mg/75 mg, 2 tablets PO each morning, plus ivacaftor 150 mg PO each evening, taken with fat-containing food.",
+   "Fat-soluble vitamin supplementation and annual screening (lung function, sputum microbiology, diabetes, liver and bone health) per centre protocol."
+  ],
+  "safety": "CFTR modulators interact with CYP3A inhibitors/inducers and need liver-function monitoring; do not start, stop or switch them without the CF centre. Dornase alfa must not be mixed with other nebulised drugs. New haemoptysis, pneumothorax symptoms or a sharp fall in lung function needs urgent centre contact.",
+  "source": "NICE NG78 Cystic fibrosis: diagnosis and management; BNF dornase alfa and CFTR modulator monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Critical limb ischaemia",
+  "title": "Critical limb ischaemia — best medical therapy plus urgent vascular referral (adult)",
+  "lines": [
+   "Scope: chronic limb-threatening ischaemia (rest pain, ulceration or gangrene); drugs do not replace urgent vascular multidisciplinary assessment for revascularisation — refer the same day.",
+   "Antiplatelet: clopidogrel 75 mg PO once daily long term; alternative if not tolerated: aspirin 75 mg PO once daily.",
+   "High-intensity statin: atorvastatin 80 mg PO once daily long term (lower dose if interactions, intolerance or patient preference dictate).",
+   "Selected high-ischaemic-risk patients, vascular-specialist decision: rivaroxaban 2.5 mg PO twice daily plus aspirin 75 mg PO once daily instead of single antiplatelet therapy.",
+   "Analgesia for ischaemic rest pain while awaiting revascularisation: paracetamol regularly, adding an opioid if pain is severe, with laxative/antiemetic cover; treat foot infection promptly with antibiotics per local guidance and microbiology advice.",
+   "Secondary prevention alongside drugs: smoking cessation support, diabetes and blood-pressure control, foot protection and wound care."
+  ],
+  "safety": "Dual-pathway rivaroxaban plus aspirin increases major bleeding — check bleeding risk, renal function and interacting drugs, and do not combine it with clopidogrel unless a specialist directs triple therapy. A suddenly cold, pale, painful, pulseless leg is acute limb ischaemia, not this condition — emergency vascular referral immediately.",
+  "source": "NICE CG147 Peripheral arterial disease; Vascular Society PAD pathway (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Cranial diabetes insipidus",
+  "title": "Cranial diabetes insipidus — desmopressin, never omit (adult)",
+  "lines": [
+   "Scope: arginine vasopressin deficiency (cranial/central diabetes insipidus) under endocrinology; this card does not cover nephrogenic diabetes insipidus.",
+   "Oral tablets: desmopressin 100 micrograms PO three times daily initially, maintenance usually 100–200 micrograms PO three times daily (usual total 0.2–1.2 mg daily), titrated to thirst, urine output and sodium.",
+   "Alternative sublingual lyophilisate: desmopressin 60 micrograms sublingually three times daily initially, usual range 40–240 micrograms three times daily.",
+   "Alternative intranasal spray: desmopressin 10–40 micrograms intranasally daily in 1–2 divided doses (absorption varies with nasal congestion).",
+   "If unable to take oral/intranasal treatment (vomiting, nil by mouth, reduced consciousness): desmopressin 1–4 micrograms SC/IM/IV daily in divided doses on endocrinology advice — parenteral doses are far smaller than oral doses.",
+   "Allow free access to water if thirst is intact; prescribe fluids explicitly if thirst is impaired or the patient cannot drink."
+  ],
+  "safety": "Omitted or delayed desmopressin in cranial diabetes insipidus can cause life-threatening hypernatraemia — never omit doses in hospital, including peri-operatively, without endocrinology advice. Over-treatment plus excess fluid intake causes hyponatraemia; check sodium after dose or route changes and during intercurrent illness.",
+  "source": "BNF desmopressin monograph; Society for Endocrinology diabetes insipidus guidance; NHS patient safety alert on desmopressin omission (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Congenital long QT syndrome",
+  "title": "Congenital long QT syndrome — beta-blocker and trigger avoidance (adult)",
+  "lines": [
+   "Scope: inherited long QT syndrome under inherited-arrhythmia/cardiology care; genotype and QTc determine intensity of therapy and device decisions.",
+   "First-line drug: non-selective beta-blocker, preferably nadolol 1–1.5 mg/kg PO once daily (typical adult total 40–120 mg daily), titrated to tolerance and continued long term.",
+   "Alternative: propranolol PO in divided doses (typical adult total 80–160 mg daily, long-acting preparation once daily where suitable), cardiology-titrated.",
+   "LQT3 with prolonged QTc: add mexiletine PO on specialist advice after a test dose confirms QT shortening; dose is specialist-set.",
+   "For every patient: avoid QT-prolonging drugs (check each new prescription against a current list such as CredibleMeds), and promptly correct/avoid low potassium, magnesium and calcium, especially during vomiting/diarrhoea.",
+   "Adjuncts decided by cardiology: ICD for high-risk or post-arrest patients, left cardiac sympathetic denervation where drugs fail or ICD is declined/contraindicated."
+  ],
+  "safety": "Adherence is protective — abrupt beta-blocker withdrawal can precipitate events; counsel on asthma/bradycardia limits to dose. Metoprolol and atenolol are less effective in this condition and should not be substituted casually. Syncope, seizures or palpitations on treatment need urgent cardiology review.",
+  "source": "2022 ESC Guidelines on ventricular arrhythmias and prevention of sudden cardiac death (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Liver failure",
+  "title": "Liver failure — acute liver failure scope: support and transplant-centre referral (adult)",
+  "lines": [
+   "Scope: this card covers acute liver failure (coagulopathy with encephalopathy in a patient without pre-existing cirrhosis). Decompensated chronic liver disease/cirrhosis is managed differently and is outside this card's scope.",
+   "Immediate actions: critical-care and hepatology involvement, early contact with a liver transplant centre, stop all potentially hepatotoxic drugs/herbals, and treat the identified cause.",
+   "Acetylcysteine IV infusion (paracetamol-related and, on hepatology advice, other causes): 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours, continued beyond the standard course on transplant-centre advice if liver injury is ongoing.",
+   "Prevent hypoglycaemia: hourly capillary glucose with a continuous glucose 10% IV infusion titrated to maintain normoglycaemia.",
+   "Do not correct INR with plasma routinely — it masks prognostic markers; give blood products for active bleeding or before invasive procedures on hepatology/haematology advice. Vitamin K only if deficiency is plausible.",
+   "Cause-specific therapy on specialist advice, e.g. antivirals for hepatitis B reactivation or empiric IV aciclovir where herpes simplex hepatitis is suspected — do not delay referral while arranging these."
+  ],
+  "safety": "Encephalopathy can progress rapidly to cerebral oedema — grade it frequently, avoid sedatives where possible, and escalate airway/ICU care early. Prognostic scores (King's College criteria/MELD) support, but never replace, early transplant-centre discussion.",
+  "source": "ACG Clinical Guideline: Acute Liver Failure (2023); EASL Clinical Practical Guidelines on acute liver failure; BNF acetylcysteine monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Low glucose",
+  "title": "Low glucose (hypoglycaemia) — immediate correction (adult)",
+  "lines": [
+   "Scope: measured low glucose (below 4 mmol/L, or below 3.9 mmol/L alert value) with or without symptoms, most often in diabetes treatment; also identify and treat the underlying cause.",
+   "Conscious and able to swallow: fast-acting carbohydrate 15–20 g PO (e.g. glucose tablets/gel by labelled carbohydrate content, or 150–200 mL fruit juice); recheck capillary glucose after 10–15 minutes and repeat up to 3 cycles if still low.",
+   "Once glucose is above 4 mmol/L and the patient has recovered: longer-acting carbohydrate (e.g. toast, biscuits, milk, or the next meal if due) unless a meal is imminent.",
+   "Conscious but uncooperative yet able to swallow: glucose gel squeezed between teeth and gums; if ineffective or swallowing is unsafe, treat parenterally as below.",
+   "Reduced consciousness, seizure or unsafe swallow: glucose 10% 150–200 mL IV over 10–15 minutes (or glucose 20% 75–100 mL IV); recheck at 10–15 minutes and repeat if still low, then start a glucose 10% infusion if hypoglycaemia recurs or the cause is long-acting (e.g. sulfonylurea, long-acting insulin).",
+   "No IV access: glucagon 1 mg IM once while obtaining access; give oral carbohydrate as soon as swallowing is safe."
+  ],
+  "safety": "Glucagon fails when glycogen stores are depleted (prolonged fasting, malnutrition, heavy alcohol use, severe liver disease) — IV glucose is definitive. Sulfonylurea- or long-acting-insulin hypoglycaemia relapses for many hours: admit for infusion and observation, and review driving safety and the causative regimen before discharge.",
+  "source": "ADA Standards of Care, hypoglycaemia; Joint British Diabetes Societies hospital hypoglycaemia guidance (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "MI / atypical illness",
+  "exclude": "Ambiguous compound label: 'atypical illness' is not a diagnosis with a definable prescription, and 'MI' alone does not distinguish STEMI, NSTEMI, type 2 MI or post-MI secondary prevention, each with different drugs, doses and timing. A single Rx card under this name would risk applying acute coronary treatment to non-cardiac illness or vice versa; it should be split into specific diagnoses (e.g. STEMI, NSTEMI, post-MI secondary prevention) before cards are written."
+ }
+]
