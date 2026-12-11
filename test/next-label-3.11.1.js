@@ -19,11 +19,11 @@ let n = 0, f = 0;
 const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL', m); } };
 
 /* ---- version ---- */
-ok(idx.includes('id="appver" dir="ltr">v3.11.8'), 'header version 3.11.8');
-ok(idx.includes('var APPV="3.11.8"'), 'APPV 3.11.4');
+ok(idx.includes('id="appver" dir="ltr">v3.12.0'), 'header version 3.12.0');
+ok(idx.includes('var APPV="3.12.0"'), 'APPV 3.11.4');
 for (const f2 of ['cpx2', 'r3rx', 'planlink', 'i18n', 'qin'])
-  ok(idx.includes(f2 + '.js?v=3.11.8'), f2 + ' fingerprint 3.11.8');
-ok(sw.includes('yourlog-3.11.8') && sw.includes('qin.js?v=3.11.8'), 'sw 3.11.8');
+  ok(idx.includes(f2 + '.js?v=3.12.0'), f2 + ' fingerprint 3.12.0');
+ok(sw.includes('yourlog-3.12.0') && sw.includes('qin.js?v=3.12.0'), 'sw 3.12.0');
 ok(idx.includes('{v:"3.11.4"'), "what's-new entry 3.11.4");
 ok(idx.includes('{v:"3.11.0"'), "what's-new entry 3.11.0 kept");
 

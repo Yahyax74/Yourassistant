@@ -27,7 +27,8 @@ function lit(name) {
 }
 const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
 const ctx = { window: w, console, IDTEXT: {} }; vm.createContext(ctx);
-vm.runInContext('var CPX=' + lit('CPX') + ';\n' +
+/* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+vm.runInContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n' +
   main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')), ctx);
 const CPX = vm.runInContext('CPX', ctx);
 

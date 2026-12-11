@@ -89,9 +89,9 @@ const full = html.slice(html.indexOf('var TSTEPS_FULL='), html.indexOf('function
 ok(full.includes('«تخطي» يتجاوز سؤالًا') && full.includes('Skip passes it'), 'tour describes Skip both languages');
 ok(html.includes('{v:"3.10.16",') && html.includes('زر «تخطي» يتجاوز') && html.includes('now has a Skip button'), 'whats-new 3.10.16 bilingual');
 ok(html.includes('{v:"3.10.15",'), 'whats-new 3.10.15 entry preserved');
-ok(html.includes('v3.11.8') && html.includes('APPV="3.11.8"'), 'version 3.11.8');
-ok((html.match(/\.js\?v=3\.11\.8/g) || []).length === 7, 'script fingerprints');
-ok(sw.includes('yourlog-3.11.8'), 'service worker cache');
+ok(html.includes('v3.12.0') && html.includes('APPV="3.12.0"'), 'version 3.12.0');
+ok((html.match(/\.js\?v=3\.12\.0/g) || []).length === 8, 'script fingerprints (merge 3.12: cpx.js is the 8th)');
+ok(sw.includes('yourlog-3.12.0'), 'service worker cache');
 
 
 /* ---- Not asked or examined yet: folded by default, count in title ---- */

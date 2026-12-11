@@ -47,8 +47,8 @@ const inline = qinFile;
 /* ---- real Chest pain data ---- */
 const main = scripts.reduce((a, b) => b.length > a.length ? b : a, '');
 function braceEnd(src, i) { let d = 0, s = null, e = false; for (let k = i; k < src.length; k++) { const c = src[k]; if (s) { if (e) e = false; else if (c === '\\') e = true; else if (c === s) s = null; continue; } if (c === '"' || c === "'" || c === '`') { s = c; continue; } if (c === '{' || c === '[' || c === '(') d++; else if (c === '}' || c === ']' || c === ')') { d--; if (!d) return k + 1; } } throw new Error('unbalanced'); }
-const a = main.indexOf('var CPX=') + 8;
-const CPX = eval('(' + main.slice(a, braceEnd(main, a)) + ')');
+/* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const CP2 = CPX['Chest pain'];
 CP2.H.forEach(x => { if (x.gi !== undefined) x.group = CP2.HG[x.gi]; });
 CP2.E.forEach(x => { if (x.gi !== undefined) x.group = CP2.ES[x.gi]; });

@@ -21,7 +21,7 @@ function ok(c, m, d) { checks++; if (!c) { fails++; console.log('FAIL', m, d ? '
 /* ---- version stamps agree ---- */
 const appv = (html.match(/var APPV="([^"]+)"/) || [])[1];
 const swv = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/yourlog-([0-9.]+)/) || [])[1];
-ok(appv === '3.11.8' && swv === appv, 'APPV/sw version 3.11.8', appv + '/' + swv);
+ok(appv === '3.12.0' && swv === appv, 'APPV/sw version 3.12.0', appv + '/' + swv);
 
 /* ---- extractors (same pattern as test/case-render-3.11.3.js) ---- */
 function extractFn(name) {
@@ -63,7 +63,7 @@ ctx.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;
 ctx.today = () => '2026-12-11';
 ctx.cpRank = () => ({ top: [], cant: [] });
 ctx.RXPDE = () => false; ctx.RXNITP = /$^/; ctx.plCondNote = () => '';
-ctx.FLOW = {}; ctx.flowHTML = () => ''; ctx.flowNote = () => '';
+ctx.FLOW = {}; ctx.flowHTML = () => '';
 ctx.resBtnHTML = l => '<button type="button" data-plres="' + l + '">R</button>';
 ctx.cpGateX = () => false; ctx.plExcl = () => false;
 ctx.plNitApply = function () {}; ctx.plWhenApply = function () {};
@@ -71,9 +71,9 @@ ctx.cpHidRender = function () {}; ctx.plRollup = function () {}; ctx.plDoneRende
 ctx.cpRefresh = function () {}; ctx.libBtns = function () {}; ctx.toast = function () {};
 ctx.setTimeout = fn => 1; ctx.clearTimeout = function () {};
 ctx.PLAN = [['Labs', ['CBC']]]; ctx.GUIDE = {};
-const cpxSrc = extractBalanced('var CPX=', '{');
-ok(!!cpxSrc, 'extracted real CPX data');
-vm.runInContext('var CPX=' + cpxSrc + ';', ctx);
+/* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+vm.runInContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), ctx, { filename: 'cpx.js' });
+ok(!!ctx.CPX, 'loaded real CPX data from cpx.js');
 vm.runInContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), ctx, { filename: 'cpx2.js' });
 vm.runInContext('if(window.CPX2)for(var _k in window.CPX2)CPX[_k]=window.CPX2[_k];', ctx);
 const plaliasSrc = extractBalanced('var PLALIAS=', '{');
@@ -88,7 +88,7 @@ const FN = ['sec', 'othBtn', 'orow', 'flatPlan', 'plInfo', 'plMode', 'plModeBtns
   'plStripEmptyGroups', 'plSearchMatch', 'plSearchHTML', 'plSetMode', 'plToggleMore', 'plToggleOther', 'plMoreBtn', 'plOtherBtn',
   'plDxPlan', 'plDxAdds', 'plSmartOn', 'plDxChanged', 'plRowHTML', 'cpPlanHTML', 'planHTML', 'cpNumHTML', 'plAlias', 'cpBlkVis',
   'cpSet', 'cpIs', 'altGroupsFor', 'altNoteHTML', 'plPtCount', 'plAltPlanTarget', 'plAltHeal', 'plAltClearForRemoved',
-  'plAltOrphanLines', 'plHasStepAlt', 'plStepAltHTML', 'plAltDisplay', 'altToggle'];
+  'plAltOrphanLines', 'plHasStepAlt', 'plStepAltHTML', 'plAltDisplay', 'altToggle', 'flowNote'];
 for (const n of FN) {
   const f = extractFn(n);
   ok(!!f, 'extracted real ' + n);
@@ -96,11 +96,24 @@ for (const n of FN) {
 }
 const ALL = ctx.CPX;
 const ALTMAP = ctx.window.ALTMAP;
-ok(Array.isArray(ALTMAP) && ALTMAP.length === 11, 'ALTMAP has 11 entries', ALTMAP && ALTMAP.length);
-ok(Object.keys(ALL).length === 174, '174 complaints in data', Object.keys(ALL).length);
+/* Merge 3.12: ALTMAP 11 (3.11.8) + 22 data-lane entries - 1 dropped
+   duplicate = 32. */
+ok(Array.isArray(ALTMAP) && ALTMAP.length === 32, 'ALTMAP has 32 entries', ALTMAP && ALTMAP.length);
+/* Merge 3.12: build the 73 CCSPLIT sides exactly as the app does, so
+   ALTMAP entries naming a side (e.g. 'Breast lump') resolve. */
+const baseCCs = new Set(Object.keys(ALL)); /* base complaints only; captured before the sides are built */
+const ccSplitSrc = extractBalanced('var CCSPLIT=', '{');
+ok(!!ccSplitSrc, 'extracted real CCSPLIT');
+const CCSPLIT = JSON.parse(ccSplitSrc);
+for (const [old, sides] of Object.entries(CCSPLIT)) {
+  const src = ALL[old];
+  if (!src) continue;
+  for (const sp of sides) if (!ALL[sp[0]]) ALL[sp[0]] = Object.assign({}, src);
+}
+ok(Object.keys(ALL).length === 247, '247 complaints in data (174 + 73 split sides)', Object.keys(ALL).length);
 
-function setCase(cc, plan, alt) {
-  ctx.draft = { cc, plan: (plan || []).slice(), pcs: {}, alt: Object.assign({}, alt || {}), pdone: [], tasks: [], ddx: ['', '', ''], pmode: 'smart', v: {}, sex: '' };
+function setCase(cc, plan, alt, ddx, pmode) {
+  ctx.draft = { cc, plan: (plan || []).slice(), pcs: {}, alt: Object.assign({}, alt || {}), pdone: [], tasks: [], ddx: (ddx || ['', '', '']).slice(), pmode: pmode || 'smart', v: {}, sex: '' };
   ctx.CP2 = ALL[cc];
   ctx.plMore = {}; ctx.plSearchOpen = false; ctx.plSearchQ = '';
 }
@@ -174,12 +187,33 @@ ok(ctx.plAltOrphanLines(ctx.draft).indexOf('Second antiplatelet + LMWH (NSTEMI) 
 ctx.draft.plan.push('Second antiplatelet + LMWH (NSTEMI)');
 ok(ctx.plAltOrphanLines(ctx.draft).length === 0, 'orphan clears once the row is selected');
 ok(ctx.plAltDisplay(ctx.draft, 'Second antiplatelet + LMWH (NSTEMI)').indexOf('enoxaparin') > -1, 'row summary carries the chosen drug');
-/* Cough: the newly covered "choose one" note */
-setCase('Cough', [], { 'Antibiotics for pneumonia||0': 'doxycycline' });
-ok(ctx.plAltOrphanLines(ctx.draft).indexOf('Antibiotics for pneumonia (doxycycline)') > -1, 'Cough alt orphaned before heal');
+/* Cough: the newly covered "choose one" note. Merge 3.12: the data lane
+   renamed the row 'Antibiotics for pneumonia' to the exact regimen below;
+   the alt key, the healed plan entry and the display all use the new label. */
+setCase('Cough', [], { 'Amoxicillin + macrolide or doxycycline for pneumonia||0': 'doxycycline' });
+ok(ctx.plAltOrphanLines(ctx.draft).indexOf('Amoxicillin + macrolide or doxycycline for pneumonia (doxycycline)') > -1, 'Cough alt orphaned before heal');
 ctx.plAltHeal(ctx.draft);
-ok(ctx.draft.plan.indexOf('Antibiotics for pneumonia') > -1, 'heal selects the Cough antibiotic row');
-ok(ctx.plAltDisplay(ctx.draft, 'Antibiotics for pneumonia').indexOf('doxycycline') > -1, 'Cough summary names doxycycline');
+/* Merge 3.12: the renamed row parses into parts, so the heal target is
+   the exact doxycycline part, not the whole row label (the old label
+   parsed as one piece, so the old test expected the whole label). */
+ok(ctx.draft.plan.indexOf('Doxycycline for pneumonia') > -1, 'heal selects the Cough antibiotic row (exact doxycycline part)', ctx.draft.plan);
+ok(ctx.plAltDisplay(ctx.draft, 'Amoxicillin + macrolide or doxycycline for pneumonia').indexOf('doxycycline') > -1, 'Cough summary names doxycycline');
+/* Merge 3.12: a pre-3.12 Cough draft stored its alt under the old row
+   label. The alias must migrate the alt key too, or the drug silently
+   vanishes from the summary (heal/orphan/display all look the entry up
+   by its new label). */
+setCase('Cough', [], { 'Antibiotics for pneumonia||0': 'doxycycline' });
+ok(ctx.plAlias(ctx.draft) === true, 'legacy Cough alt key migrates through the alias');
+ok(ctx.draft.alt['Amoxicillin + macrolide or doxycycline for pneumonia||0'] === 'doxycycline', 'migrated key keeps the drug', JSON.stringify(ctx.draft.alt));
+ok(!('Antibiotics for pneumonia||0' in ctx.draft.alt), 'old alt key gone after migration');
+ctx.plAltHeal(ctx.draft);
+ok(ctx.draft.plan.indexOf('Doxycycline for pneumonia') > -1, 'migrated alt heals into the renamed row (exact doxycycline part)', ctx.draft.plan);
+ok(ctx.plAltDisplay(ctx.draft, 'Amoxicillin + macrolide or doxycycline for pneumonia').indexOf('doxycycline') > -1, 'migrated alt still names doxycycline');
+/* Merge 3.12: a pre-3.12 Chest pain draft stored its alt under the combined
+   'Second antiplatelet + LMWH (NSTEMI)' note, split into two rows in 3.12
+   with no 1:1 alias possible. The orphan net must still print the drug. */
+setCase('Chest pain', [], { 'Second antiplatelet + LMWH (NSTEMI)||0': 'enoxaparin' });
+ok(ctx.plAltOrphanLines(ctx.draft).indexOf('Second antiplatelet + LMWH (NSTEMI) (enoxaparin)') > -1, 'split-note legacy alt still prints its drug', ctx.plAltOrphanLines(ctx.draft));
 
 /* ---- 5. counters, worded so the meaning is plain ---- */
 ok(ctx.plPtCount('sequence', 1, 9) === '1 of 9 selected', 'counter en partial', ctx.plPtCount('sequence', 1, 9));
@@ -192,7 +226,10 @@ ok(ctx.plPtCount('sequence', 9, 9) === 'كلها مختارة (9 من 9)', 'coun
 vm.runInContext("__lang='en'", ctx);
 
 /* ---- 6. the sepsis tree, rendered by the real cpPlanHTML ---- */
-const SEP_STEPS = ['Blood cultures', 'Chest X-ray', 'Urinalysis', 'FBC', 'Lactate',
+/* Merge 3.12: the first step renders under its full renamed label now
+   ('Blood cultures from two sites including any lines' parses as one
+   label, not three parts). */
+const SEP_STEPS = ['Blood cultures from two sites including any lines', 'Chest X-ray', 'Urinalysis', 'FBC', 'Lactate',
   'Antibiotics within 60 minutes', 'Crystalloid 30 mL/kg',
   'Add IV vancomycin if shocked or MRSA risk', 'Source control', 'Reassess after treatment'];
 setCase('Abdominal pain', ['IV antibiotics for sepsis'], {});
@@ -229,8 +266,11 @@ ok(ctx.plHasStepAlt({ l: 'IV antibiotics for sepsis' }) === true, 'plHasStepAlt 
 ok(ctx.plHasStepAlt({ l: 'Local control and first aid' }) === true, 'plHasStepAlt true for Epistaxis parent');
 
 /* ---- 7. data gates: every tree package, every "choose one" note ---- */
+/* Merge 3.12: count distinct packages over the base complaints only; the
+   73 split sides share their parent's PL array by reference, so counting
+   all 247 would count the 'Hives or swelling' package three times. */
 let ptParents = 0, ptKids = 0;
-for (const cc of Object.keys(ALL)) {
+for (const cc of Object.keys(ALL).filter(c => baseCCs.has(c))) {
   const rows = ALL[cc].PL;
   for (const p of rows) {
     if (!p.pt) continue;
@@ -258,7 +298,12 @@ let uncovered = [];
 for (const cc of Object.keys(ALL)) {
   for (const p of ALL[cc].PL) {
     if (p.n && /\bchoose one\b|\bone of\b/i.test(p.n)) {
-      const byAlt = ALTMAP.some(e => e.label === p.l && e.cc === cc);
+      /* Merge 3.12: a step is also covered when a parent ALTMAP entry
+         names it in `step` (the 3.11.8 design: the sepsis beta-lactam
+         choice lives on the parent entry and renders as chips under the
+         step; the data lane added "Choose one beta-lactam" to the step
+         note, so the step row now trips this check). */
+      const byAlt = ALTMAP.some(e => e.cc === cc && (e.label === p.l || e.step === p.l));
       if (!byAlt && p.pt !== 'choice') uncovered.push(cc + ' / ' + p.l);
     }
   }
@@ -276,12 +321,52 @@ for (const l of ['Add IV vancomycin if shocked or MRSA risk', 'Source control', 
   'Amoxicillin with a macrolide', 'Amoxicillin with doxycycline', 'Antibiotics for pneumonia'])
   ok(ctx.plParts(l) === null, 'choice.single keeps "' + l + '" whole');
 
+/* ---- 9. adversarial: a hidden package must not leak its new steps ---- */
+/* The 3 new sepsis rows are in no planlink hide list. For the 4
+   Abdominal-pain diagnoses that hide the sepsis package, they must not
+   come back as flat additions badged for that diagnosis. */
+const NEW3 = ['Add IV vancomycin if shocked or MRSA risk', 'Source control', 'Reassess after treatment'];
+function dxName(cc, id) { const d = (ALL[cc].DX || []).find(q => q.id === id); return d ? d.name : id; }
+for (const dxid of ['dx_appy', 'dx_chole', 'dx_renal', 'dx_divert']) {
+  setCase('Abdominal pain', [], {}, [dxName('Abdominal pain', dxid), '', '']);
+  const r9 = ctx.plDxPlan(ctx.plInfo());
+  for (const l of NEW3) ok(!r9.badge[l], 'hidden package does not badge its new step for ' + dxid + ': ' + l, Object.keys(r9.badge).join(', '));
+  const h9 = ctx.cpPlanHTML();
+  for (const l of NEW3) ok(h9.indexOf('data-cpl="' + l + '"') < 0, 'hidden package does not render its new step for ' + dxid + ': ' + l);
+  ok(h9.indexOf('IV antibiotics for sepsis') < 0, 'sepsis parent stays hidden for ' + dxid);
+}
+
+/* ---- 10. adversarial: Fever "Lactate" is both a parent-label part and a step ---- */
+setCase('Fever', ['Lactate'], { 'Cultures, lactate, then antibiotics||0': 'piperacillin-tazobactam' });
+ok(ctx.plAltDisplay(ctx.draft, 'Lactate') === 'Lactate', 'Fever: the drug does not print on the Lactate line');
+ok(ctx.plAltOrphanLines(ctx.draft).join('').indexOf('piperacillin-tazobactam') > -1, 'Fever: the drug is carried by the orphan line instead');
+
+/* ---- 11. adversarial: Old mode keeps the legacy flat layout ---- */
+setCase('Abdominal pain', ['IV antibiotics for sepsis', 'Lactate'], { 'IV antibiotics for sepsis||0': 'piperacillin-tazobactam' }, [], 'old');
+const h11 = ctx.cpPlanHTML();
+ok(h11.indexOf('class="ptree"') < 0, 'Old mode has no tree container');
+ok((h11.match(/data-alt="IV antibiotics for sepsis\|\|0"/g) || []).length === 3, 'Old mode keeps the beta-lactam chips in the parent note', (h11.match(/data-alt="IV antibiotics for sepsis\|\|0"/g) || []).length);
+ok(h11.indexOf('data-cpl="Lactate"') > -1, 'Old mode shows the step as its own row');
+ok(h11.indexOf('class="ptnum"') < 0, 'Old mode has no numbered steps');
+ok(h11.indexOf('2 of 9 selected') > -1, 'Old mode counter still reads plainly (Lactate + the healed antibiotic step)', h11.match(/2 of 9 selected|[^"]*selected/g) && 'found');
+ok(ctx.plAltDisplay(ctx.draft, 'IV antibiotics for sepsis').indexOf('piperacillin-tazobactam') > -1, 'Old-mode summary still names the drug');
+
+/* ---- 12. the two newly covered "choose one" notes really render chips ---- */
+for (const [cc, label] of [['Cough', 'Amoxicillin + macrolide or doxycycline for pneumonia'], ['Eye injury', 'Antibiotic drops, tetanus cover']]) {
+  setCase(cc, [], {});
+  const row12 = ALL[cc].PL.find(p => p.l === label);
+  const nh12 = ctx.altNoteHTML(label, row12.n || '');
+  ok(nh12.any === true && (nh12.html.match(/data-alt="/g) || []).length >= 2, 'chips render for ' + cc + ' / ' + label);
+}
+
 /* ---- 8. static guards: no ambiguous counter or lost-alt path left ---- */
 ok(!html.includes("'1 of '+_kd.length"), 'no bare "1 of N" counter left in the plan renderer');
 ok(!html.includes("on.length+' of '+kids.length"), 'no bare "N of M" counter left in plRollup');
 ok(!html.includes("st=(on.length===kids.length?'all done'"), 'no "all done" counter left in plRollup');
 ok(html.includes('class="ptree"'), 'ptree container in the renderer');
-ok(html.includes('plAltOrphanLines(draft)'), 'orphan lines wired into the summary paths');
+const _orphCalls = (html.match(/plAltOrphanLines\(/g) || []).length - (html.match(/function plAltOrphanLines\(/g) || []).length;
+ok(_orphCalls === 3, 'orphan net wired into exactly 3 summary paths (finalText, Summary tab, export)', _orphCalls);
+ok(html.indexOf('plAltOrphanLines(c)') > -1, 'finalText path carries the orphan net');
 ok(html.includes('plAltHeal(draft)'), 'heal runs on plan render');
 ok(html.includes('plStepAltHTML(k)'), 'step chips rendered under their step');
 

@@ -82,7 +82,7 @@ ctx.window.window = ctx.window;
 ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.DXM = w.DXM2 || {};
 vm.createContext(ctx);
 
-let code = 'var CPX=' + lit('CPX') + ';\n';
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.12.0: CPX split out of index.html into cpx.js */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
 code += main.slice(main.indexOf('var DXK={}'), main.indexOf('var GPT=')) + '\n';
 code += 'var LIB=' + lit('LIB') + ';\n';
@@ -126,7 +126,7 @@ ok(!html.includes('From the prescription book, as printed'), 'robotic Rx intro g
 ok(!html.includes('honest note when there is none'), 'tour no longer promises an honest-note button');
 ok(html.includes('For learning only') && html.includes('للتعلّم فقط، فتحقق من الجرعة والإرشادات الحالية قبل الوصف'),
   'one natural learning sentence, both languages');
-ok(html.includes('v3.11.8') && html.includes('APPV="3.11.8"') && html.includes('{v:"3.11.8"'), 'version 3.11.8');
+ok(html.includes('v3.12.0') && html.includes('APPV="3.12.0"') && html.includes('{v:"3.12.0"'), 'version 3.12.0');
 ok(html.includes('{v:"3.11.7"'), 'WN history keeps the 3.11.7 entry');
 
 /* ---- inventory over every position, age/sex unknown ---- */
@@ -177,21 +177,40 @@ function sweep(age, sex) {
 let s = sweep('', '');
 console.log('unknown age/sex:', JSON.stringify({ pos: s.pos, rxBtn: s.rxBtn, related: s.related, warnOnly: s.warnOnly,
   nothing: s.nothing, readBtn: s.readBtn, calcBtn: s.calcBtn }));
-ok(s.pos === 3352, '3,352 diagnosis positions, got ' + s.pos);
-ok(s.rxBtn === 304, '304 positions keep a real Rx button, got ' + s.rxBtn);
-ok(s.warnOnly === 33, '33 warning-only positions show warning text, got ' + s.warnOnly);
-ok(s.nothing === 3015, '3,015 positions show no Rx button at all, got ' + s.nothing);
+/* Audit 3.12 (data lane): positions 3,352 -> 3,344, no-button 3,015 -> 3,007,
+ * read buttons 3,188 -> 3,180 after merging 8 duplicate dx names (each removed
+ * position had no Rx button and a reading). calcBtn 156 -> 154 is a harness
+ * artefact (the gate does not apply CXL_HIDE hold, so the two removed held
+ * ldl references counted there; in the app they never rendered a button). */
+ok(s.pos === 3344, '3,344 diagnosis positions, got ' + s.pos);
+/* Audit 3.12 (data lane): 8 materially-wrong Related cards hidden via RXREL.hide
+ * (r3rx.js). 3 positions lost their only (wrong) card and became warning-only;
+ * 5 kept a button via a correct main card and lost only the wrong Related link.
+ * Related positions 88 -> 80, buttons 304 -> 301, warning-only 33 -> 36. */
+/* Audit 3.12 (data lane) Fix 6: 5 more Related cards hidden (r3rx.js).
+ * cq27/cq28_dx_pyelo "UTI" (cystitis regimen for pyelonephritis), cq90_dx_inflam
+ * "Gout and Acute Gouty Arthritis" (gout only, not PMR; + a dangerous unverified
+ * prednisone line), cq77_dx_foll "Pseudofolliculitis" (ingrown-hair treatment),
+ * cq100_dx_warts "Warts and Verruca" (salicylic acid, not for anogenital warts).
+ * Only cq90_dx_inflam lost its button (it had no Rxology content): buttons
+ * 301 -> 300, warning-only 36 -> 37. The two pyelo positions keep a button via
+ * the correct "Acute Pyelonephritis" GP card (ciprofloxacin 500 mg q12h x7d);
+ * the foll/warts positions keep their exact cards. Related positions 80 -> 75,
+ * related unique names 74 -> 70, real names 265 -> 264, warn names 33 -> 34. */
+ok(s.rxBtn === 300, '300 positions keep a real Rx button, got ' + s.rxBtn);
+ok(s.warnOnly === 37, '37 warning-only positions show warning text, got ' + s.warnOnly);
+ok(s.nothing === 3007, '3,007 positions show no Rx button at all, got ' + s.nothing);
 ok(s.emptyRx === 0, 'zero empty Rx buttons (button iff real content)');
-ok(s.related === 88, '88 positions open a Related-labelled card inside the sheet, got ' + s.related);
+ok(s.related === 75, '75 positions open a Related-labelled card inside the sheet, got ' + s.related);
 ok(s.warnLost === 0, 'no real warning lost');
-ok(s.readBtn === 3188 && s.readEmpty === 0, 'Read button only with content: ' + s.readBtn);
+ok(s.readBtn === 3180 && s.readEmpty === 0, 'Read button only with content: ' + s.readBtn);
 ok(s.calcEmpty === 0, 'every Calculator button resolves to a real calculator: ' + s.calcBtn);
 const names = Object.keys(s.byName);
 const nameCat = { real: 0, warn: 0, none: 0 };
 names.forEach(nm => { const b = s.byName[nm]; nameCat[b.real ? 'real' : b.warn ? 'warn' : 'none']++; });
 console.log('unique names:', names.length, JSON.stringify(nameCat), 'relatedNames', names.filter(nm => s.byName[nm].related).length);
-ok(names.length === 2669 && nameCat.real === 268 && nameCat.warn === 30 && nameCat.none === 2371,
-  'unique-name counts 2669 = 268 real + 30 warning-only + 2371 none');
+ok(names.length === 2669 && nameCat.real === 264 && nameCat.warn === 34 && nameCat.none === 2371,
+  'unique-name counts 2669 = 264 real + 34 warning-only + 2371 none');
 
 /* Screenshot example: justification-only diagnosis gets nothing. */
 ctx.draft = { cc: 'Abdominal pain', age: '35', sex: 'F', qa: {}, chk: [], cu: {}, v: {}, ddx: ['', '', ''], plan: [], pcs: {} };

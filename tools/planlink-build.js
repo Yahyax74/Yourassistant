@@ -82,8 +82,10 @@ function loadData() {
   const main = scripts.reduce((a, b) => (b.length > a.length ? b : a), '');
   const ctx = {}; vm.createContext(ctx);
   const get = k => vm.runInContext('(' + literal(main, k) + ')', ctx);
-  const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'), CPX = get('CPX'),
+  const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'),
         PLAN = get('PLAN'), CCSPLIT = get('CCSPLIT'), CCRET = get('CCRET');
+  /* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+  const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
   const w = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w });
   Object.assign(CPX, w.CPX2 || {});
@@ -114,11 +116,11 @@ function loadData() {
 /* ---------- diagnosis-addition purification rules ---------- */
 const TEMPLATE = /^treat the cause|^assess severity and stability; targeted tests for|^urgent senior \/ specialist referral for .*do not miss|^start guideline treatment for|^urgent senior \/ specialist assessment for|^treat the underlying/i;
 const BUNDLE_KIDS = new Set([
-  'Blood cultures, two sites and any lines', 'Chest X-ray and urinalysis',
+  'Chest X-ray and urinalysis',
   'CBC, electrolytes, BUN, creatinine, liver panel', 'Lactate',
   'Antibiotics within 60 minutes', 'Crystalloid 30 mL/kg']);
 const BUNDLE_PARENTS = new Set([
-  'IV antibiotics for sepsis', 'Cultures, lactate, then antibiotics', 'Early antibiotics']);
+  'IV antibiotics for sepsis', 'Cultures, lactate, antibiotics', 'Early antibiotics']);
 /* Sepsis-like = the diagnosis itself is an acute bacterial infection the
  * bundle belongs to. A sepsis word inside a compound name does NOT count
  * when a non-infective alternative shares the position (biliary colic in

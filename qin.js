@@ -37,22 +37,23 @@ var CONCEPTS=[
 [["troponin"],["troponin","تروبونين"]],
 [["sweating","sweat","diaphor"],["sweating","sweat","diaphoretic","تعرق","عرق","يعرق","تعرق شديد"]],
 [["short of breath","shortness of breath","breathless","dyspnoea","dyspnea"],["sob","shortness of breath","breathless","dyspnea","dyspnoea","ضيق نفس","ضيق تنفس","كتمه","كتمة نفس","نهجان","يتنفس بصعوبه"]],
-[["breathless lying","orthopnoea","orthopnea","lying flat"],["orthopnea","orthopnoea","pnd","ضيق عند الاستلقاء","ينام علي مخدات","مخدات","يصحي من النوم مخنوق"]],
+[["breathless lying","orthopnoea","orthopnea","lying flat"],["orthopnea","orthopnoea","pnd","lying flat","cannot lie flat","gasping","wakes up gasping","gasping at night","ضيق عند الاستلقاء","ينام علي مخدات","مخدات","يصحي من النوم مخنوق"]],
 [["nausea"],["nausea","nauseous","غثيان","لوعه","نفسه غامه"]],
 [["vomit"],["vomiting","vomit","emesis","قيء","ترجيع","استفراغ","يرجع","تقيؤ"]],
+[["appendix","appendicitis"],["appendicitis","appendix","زايده","زايده دوديه","الزايده","الزايده الدوديه"]],
 [["fever","febrile","temperature"],["fever","febrile","حمي","سخونيه","حراره","ارتفاع حراره","سخن"]],
 [["chills","rigor","shivering"],["chills","rigors","shivering","قشعريره","رعشه برد","برديه"]],
 [["cough"],["cough","coughing","كحه","سعال","يكح"]],
 [["sputum","phlegm"],["sputum","phlegm","بلغم","نخامه"]],
 [["coughing blood","haemoptysis","hemoptysis"],["haemoptysis","hemoptysis","دم مع الكحه","نفث دم","يكح دم"]],
-[["pressure","tight","squeezing","crushing","-blood pressure"],["pressure","tight","heavy","crushing","squeezing","ضاغط","ثقل","عاصر","ضغط علي الصدر","كابس","خنقه صدر"]],
+[["pressure","tight","squeezing","crushing","-blood pressure"],["pressure","tight","heavy","crushing","squeezing","ضاغط","ثقل","عاصر","ضغط علي الصدر","كابس","خنقه صدر","ذبحه","ذبحه صدريه","ذبحه الصدر"]],
 [["burning","-rash","-skin"],["burning","حارق","حرقه","حرقان","نار"]],
 [["sharp","stabbing"],["sharp","stabbing","حاد","طاعن","واخز","سكين"]],
 [["tearing","ripping"],["tearing","ripping","ممزق","تمزق","يشق"]],
 [["dull","ache"],["dull","ache","الم خفيف مستمر","وجع خفيف"]],
 [["central","behind sternum","retrosternal","-central line","-cyanosis"],["central","retrosternal","وسط الصدر","خلف عظمه الصدر","منتصف الصدر"]],
-[["left arm"],["left arm","اليد اليسري","الذراع الايسر","ايده الشمال","كتفه الشمال"]],
-[["right arm"],["right arm","اليد اليمني","الذراع الايمن","ايده اليمين"]],
+[["left arm"],["left arm","radiation to left arm","radiates to left arm","اليد اليسري","الذراع الايسر","ايده الشمال","كتفه الشمال","يمتد لليد اليسري","يمتد للذراع الايسر"]],
+[["right arm"],["right arm","radiation to right arm","radiates to right arm","اليد اليمني","الذراع الايمن","ايده اليمين","يمتد لليد اليمني","يمتد للذراع الايمن"]],
 [["both arms"],["both arms","اليدين","الذراعين"]],
 [["jaw"],["jaw","فك","الفك"]],
 [["to the back","between shoulder"],["to back","radiates to back","يمتد للظهر","لظهره","بين الكتفين"]],
@@ -643,7 +644,7 @@ function polarityAt(clauseCanon,termStart,termEnd){
   var hasExcept=/(^| )(الا|عدا|سوي|except|only when|only on|only with)( |$)/.test(after)||/(^| )(الا|except)( |$)/.test(toks.slice(Math.max(0,ti-2),te+5).map(function(x){return x.t}).join(" "));
   /* postposed negation within 3 tokens */
   var post=phraseAt(toks,NEGPOST,te,Math.min(toks.length,te+4));
-  if(post&&post.a<=te+1){
+  if(post&&post.a===te){
     if(/ruled out/.test(toks.slice(te,te+4).map(function(x){return x.t}).join(" "))){res.ambiguous=true;res.note="ruled out — diagnosis excluded, check meaning";return res}
     res.neg=true;if(hasExcept){res.ambiguous=true;res.note="exception after negation — check"}return res;
   }
@@ -685,7 +686,7 @@ function canonAr(s){
     var v=w;
     /* split conjunction و/ف into its own token so negation scope can see it,
        except words that genuinely start with و */
-    if(v.length>=4&&v[0]==="و"&&!WSTART[v]){out.push("و");v=v.slice(1)}
+    if(v.length>=3&&v[0]==="و"&&!WSTART[v]){out.push("و");v=v.slice(1)}
     else if(v.length>=5&&v[0]==="ف"&&v.slice(1,3)==="ال"){out.push("ف");v=v.slice(1)}
     if(v.length>4&&v.slice(0,3)==="بال")v=v.slice(3);
     else if(v.length>4&&v.slice(0,3)==="لل")v=v.slice(2);
@@ -726,10 +727,14 @@ function search(items,q){
     if(x.dep||x.hid)return;
     var T=itemTerms(x), score=0;
     qt.forEach(function(t){
-      if(T.hay.split(" ").some(function(w){return w.indexOf(t)===0}))score+=3;
-      else if(T.hay.indexOf(t)>-1)score+=2;
-      else if(T.terms.some(function(term){return term===canonAr(t)||term.split(" ").some(function(w){return w.indexOf(canonAr(t))===0})}))score+=3;
-      else if(T.terms.some(function(term){return term.indexOf(t)>-1}))score+=1;
+      /* short tokens (MI, PE, O2): whole-word match only — a 2-letter
+         prefix matches "minimal"/"mild"/"peripheral" and suggests the
+         wrong finding. Longer tokens keep prefix/substring matching. */
+      var short=t.length<=2;
+      if(T.hay.split(" ").some(function(w){return short?w===t:w.indexOf(t)===0}))score+=3;
+      else if(!short&&T.hay.indexOf(t)>-1)score+=2;
+      else if(T.terms.some(function(term){return term===canonAr(t)||term.split(" ").some(function(w){return short?w===canonAr(t):w.indexOf(canonAr(t))===0})}))score+=3;
+      else if(!short&&T.terms.some(function(term){return term.indexOf(t)>-1}))score+=1;
     });
     /* whole-phrase synonym (Arabic multiword / abbreviation) */
     if(T.terms.indexOf(qc)>-1)score+=6;
@@ -873,9 +878,29 @@ function parseFree(text,items,ccName){
       var pos=hitPos>-1?hitPos:ncl.indexOf(hitTerm.split(" ")[0]);
       var inherent=/^(not|no|none|never)\b/i.test(x.label||"")||/^!/.test(hitTerm);
       var pol=inherent?{neg:false,ambiguous:false,note:""}:polarityAt(ncl,Math.max(0,pos),Math.max(0,pos)+hitTerm.length);
+      var mixedPol=false;
+      if(!inherent&&!pol.ambiguous){
+        var _from=0;
+        while(true){
+          var _k=ncl.indexOf(hitTerm,_from);
+          if(_k<0)break;
+          if(polarityAt(ncl,_k,_k+hitTerm.length).neg!==pol.neg){mixedPol=true;break;}
+          _from=_k+1;
+        }
+      }
       var conf=fuzzy?"low":(score>=7?"high":(score>=5?"medium":"low"));
+      if(hitTerm==="pressure"){
+        var _bp=ncl.indexOf("blood pressure");
+        if(_bp>-1){
+          var _gen=false,_from=0;
+          while(true){var _k=ncl.indexOf("pressure",_from);if(_k<0)break;if(_k<_bp||_k>=_bp+14){_gen=true;break}_from=_k+1;}
+          if(!_gen)return;
+        }
+      }
       cand.push({x:x,id:x.id,label:x.label,group:x.group,score:score,term:hitTerm,polarity:pol.neg?2:1,
-        clause:cl,phrase:cl.trim(),confidence:conf,ambiguous:!!pol.ambiguous,note:pol.note||"",fuzzy:fuzzy});
+        clause:cl,phrase:cl.trim(),confidence:conf,ambiguous:!!pol.ambiguous||mixedPol,
+        note:(mixedPol?"mentioned both ways — check":"")+(pol.note?(mixedPol?" · ":"")+pol.note:""),
+        conflict:mixedPol||undefined,fuzzy:fuzzy});
       matchedSpans.push(hitTerm);
     });
   });
@@ -902,6 +927,51 @@ function parseFree(text,items,ccName){
   Object.keys(byGroup).forEach(function(g){
     var l=byGroup[g].sort(function(a,b){return b.score-a.score});
     for(var i=1;i<l.length;i++)l[i].conflict=true;
+  });
+  /* same finding mentioned both ways ("fever and no fever"): keep the
+     strongest but flag it — the sheet leaves it unchecked instead of
+     silently recording one polarity. */
+  var polSeen={};
+  cand.filter(function(c){return !c.genericDrop}).forEach(function(c){
+    (polSeen[c.id]=polSeen[c.id]||{});
+    polSeen[c.id][c.polarity]=1;
+  });
+  out.forEach(function(o){
+    if(polSeen[o.id]&&polSeen[o.id][1]&&polSeen[o.id][2]){
+      o.conflict=true;o.ambiguous=true;
+      o.note=(o.note?o.note+" · ":"")+"mentioned both ways — check";
+    }
+  });
+  /* a negated qualifier elsewhere ("diarrhoea, no blood") must not leave
+     a compound finding ("Bloody diarrhoea: Yes") unchallenged: if a
+     distinctive word from the item's own label is negated anywhere in
+     the text, flag the suggestion for review. */
+  out.forEach(function(o){
+    if(o.polarity!==1||o.ambiguous)return;
+    var lt=toks((o.x.label||"")+" "+(o.x.phrase_pos||"")).filter(function(t){return t.length>3});
+    var hitToks=toks(o.term||"");
+    var flagged=false;
+    lt.forEach(function(t){
+      if(flagged)return;
+      var st=stemW(t);
+      if((itemDf[st]||99)>3)return;
+      if(hitToks.some(function(h){return stemW(h)===st}))return;
+      var vars=[st],vy=st.replace(/y$/,"");
+      if(vy!==st&&vy.length>=4)vars.push(vy);
+      vars.forEach(function(v){
+        if(flagged)return;
+        cls.forEach(function(cl){
+          if(flagged)return;
+          var nc=canonAr(cl),offs=tokOffsets(nc);
+          offs.forEach(function(tk){
+            if(flagged)return;
+            if(tk.t!==v&&stemW(tk.t)!==v)return;
+            if(polarityAt(nc,tk.i,tk.i+tk.t.length).neg)flagged=true;
+          });
+        });
+      });
+    });
+    if(flagged){o.ambiguous=true;o.note=(o.note?o.note+" · ":"")+"part of this finding was negated — check";}
   });
   var seenTerm={};
   out.slice().sort(function(a,b){return (a.x._part==="E"?1:0)-(b.x._part==="E"?1:0)||b.score-a.score}).forEach(function(o){
@@ -994,19 +1064,19 @@ var CCSYN={
 "Choking":"choking|choked|اختناق|شرق|غص|يختنق",
 "Needlestick":"needlestick|needle stick|وخزه ابره|شكه ابره|ابره",
 "Body-fluid exposure":"body fluid|blood exposure|تعرض لدم|تعرض لسوائل",
-"Chest pain":"cp|pe|chest pain|الم صدر|وجع صدر|الم في الصدر|صدري يوجعني|الم صدري",
-"Shortness of breath":"sob|pe|dyspnea|dyspnoea|breathless|shortness of breath|ضيق نفس|ضيق تنفس|كتمه|نهجان|ضيقه صدر|نفسه ضيق",
+"Chest pain":"cp|pe|mi|acs|angina|heart attack|chest pain|الم صدر|وجع صدر|الم في الصدر|صدري يوجعني|الم صدري|ذبحه|ذبحه صدريه",
+"Shortness of breath":"sob|pe|dyspnea|dyspnoea|breathless|shortness of breath|pneumonia|ضيق نفس|ضيق تنفس|كتمه|نهجان|ضيقه صدر|نفسه ضيق|التهاب رئوي",
 "Blue lips":"cyanosis|blue lips|ازرقاق شفايف|شفايف زرقا|زرقه",
 "Blue fingers":"blue fingers|cyanosis|اصابع زرقا|ازرقاق اصابع",
-"Cough":"cough|coughing|كحه|سعال|يكح|كحة",
+"Cough":"cough|coughing|pneumonia|كحه|سعال|يكح|كحة|التهاب رئوي|ذات الرئه",
 "Wheezing":"wheeze|wheezing|صفير صدر|ازيز|صدره يصفر",
 "Hemoptysis":"haemoptysis|hemoptysis|coughing blood|نفث دم|دم مع الكحه|يكح دم",
 "Palpitations":"palpitations|racing heart|خفقان|رفرفه|قلبه يدق بسرعه",
 "Syncope":"loc|syncope|fainted|blackout|passed out|اغماء|غمي عليه|فقدان وعي|دوخه ووقع",
-"Leg swelling":"leg swelling|swollen leg|تورم رجل|تورم ساق|رجله متورمه",
+"Leg swelling":"leg swelling|swollen leg|dvt|deep vein thrombosis|تورم رجل|تورم ساق|رجله متورمه|جلطه رجل|جلطه في الرجل",
 "High BP":"htn|hypertension|high bp|high blood pressure|ضغط عالي|ارتفاع ضغط|ضغط مرتفع",
 "Low BP":"hypotension|low bp|low blood pressure|ضغط واطي|ضغط منخفض|ضغطه نازل",
-"Abdominal pain":"abdo pain|tummy ache|stomach ache|الم بطن|وجع بطن|مغص|بطني يوجعني",
+"Abdominal pain":"abdo pain|tummy ache|stomach ache|appendix|appendicitis|الم بطن|وجع بطن|مغص|بطني يوجعني|زايده|زايده دوديه|الزايده",
 "Nausea":"nausea|feeling sick|nv|غثيان|لوعه|نفسه غامه",
 "Vomiting":"vomiting|throwing up|being sick|nv|ترجيع|استفراغ|قيء|يرجع",
 "Diarrhea":"diarrhoea|diarrhea|loose stools|اسهال|ليونه|براز لين",
@@ -1020,7 +1090,7 @@ var CCSYN={
 "Abdominal swelling with fluid":"ascites|استسقاء|ماء في البطن|بطنه فيها ماء",
 "Dysphagia":"dysphagia|difficulty swallowing|صعوبه بلع|ما يقدر يبلع",
 "Hiccups":"hiccups|hiccough|زغطه|فواق|حازوقه",
-"Dyspepsia":"indigestion|dyspepsia|heartburn|عسر هضم|حموضه|حرقه معده",
+"Dyspepsia":"indigestion|dyspepsia|heartburn|gerd|gord|reflux|عسر هضم|حموضه|حرقه معده|ارتجاع",
 "Groin lump":"hernia|groin lump|فتق|انتفاخ اربي|كتله اربيه",
 "Perianal pain":"perianal pain|anal pain|الم شرجي|وجع حول الشرج",
 "Perianal lump":"perianal lump|anal lump|كتله شرجيه|بواسير",
@@ -1045,7 +1115,7 @@ var CCSYN={
 "Tremor":"tremor|shaking|رعشه|رجفه|ايده ترتعش",
 "Involuntary movements":"involuntary movements|jerking|حركات لا اراديه|نفضات",
 "Facial pain":"facial pain|trigeminal|الم وجه|وجع وجه",
-"Dysuria":"dysuria|burning urine|burning when peeing|حرقان بول|حرقان عند التبول",
+"Dysuria":"dysuria|uti|urinary tract infection|burning urine|burning when peeing|حرقان بول|حرقان عند التبول|التهاب بول|التهاب مجري البول",
 "Flank pain":"flank pain|loin pain|الم خاصره|وجع جنب|الم في الجنب",
 "Hematuria":"haematuria|hematuria|blood in urine|دم في البول|بوله احمر",
 "Frothy urine":"frothy urine|رغوه في البول|بول برغوه",
@@ -1196,7 +1266,7 @@ function ccSearch(list,q){
     if(nn===nq){score=100;why=name}
     else if(nq.length>=3&&nn.indexOf(nq)===0){score=85;why=name}
     else if(nq.length>=3&&nn.split(" ").some(function(w){return w.indexOf(nq)===0})){score=75;why=name}
-    else if(nq.length>=3&&nn.indexOf(nq)>-1){score=65;why=name}
+    else if(nq.length>=4&&nn.indexOf(nq)>-1){score=65;why=name}
     var syns=(CCSYN[name]||"").split("|");
     var rawQ=String(q||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(rawQ.length>=2&&syns.some(function(syn){return syn.toLowerCase().replace(/[^a-z0-9]/g,"")===rawQ})){if(95>score){score=95;why=rawQ}}
@@ -1204,9 +1274,9 @@ function ccSearch(list,q){
       if(!syn)return;
       var ns=canonAr(syn), sc=0;
       if(ns===nq)sc=95;
-      else if(ns.indexOf(nq)===0&&nq.length>=2)sc=80;
+      else if(ns.indexOf(nq)===0&&nq.length>=3)sc=80;
       else if(nq.length>=3&&ns.split(" ").some(function(w){return w.indexOf(nq)===0}))sc=70;
-      else if(nq.length>=3&&ns.indexOf(nq)>-1)sc=60;
+      else if(nq.length>=4&&ns.indexOf(nq)>-1)sc=60;
       else if(nq.length>=5&&ns.indexOf(" ")<0&&edit1(nq,ns))sc=55;
       else if(nq.indexOf(" ")<0&&nq.length>=4&&ns.split(" ").some(function(w){return w.length>=5&&edit1(nq,w)}))sc=50;
       if(sc>score){score=sc;why=syn}
@@ -1388,13 +1458,12 @@ function qinOpen(part){
   var sh=qinSheet();
   var mic=(QIN_MIC&&(window.SpeechRecognition||window.webkitSpeechRecognition))?'<button type="button" class="btn s mini" data-qinmic="1" aria-label="Dictate">🎙 Dictate</button>':"";
   sh.innerHTML='<div class="qinpanel"><div class="sheethead"><b>Smart entry</b>'+
-    '<button type="button" class="btn mini" data-qinclose="1">Done</button></div>'+
+    '<button type="button" class="btn mini" data-qinclose="1">Close</button></div>'+
     '<div class="sheetbody"><p class="hint">Search, or write one sentence. Nothing is saved until you confirm.</p>'+
     (A().CP2?
     '<textarea id="qintext" rows="3" style="width:100%;box-sizing:border-box" '+
     'placeholder="e.g. ألم صدري ضاغط من ساعتين يمتد لليد اليسرى مع تعرق، مافي ضيق تنفس، بالفحص تعرق وخرخرة، عملنا تخطيط قلب وتروبونين">'+escQ(FREE.text)+'</textarea>'+
-    '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+
-    '<span class="small muted">Nothing is saved until you confirm.</span></div>'+
+    '<div class="qinrow"><button type="button" class="btn s mini" data-qinsuggest="1">Suggest findings</button>'+mic+'</div>'+
     '<div id="qinsug">'+(FREE.res?qinSugHTML():"")+'</div>'
     :'<p class="hint">Pick a complaint first.</p>')+'</div></div>';
   sh.classList.remove("hide");
@@ -1557,7 +1626,7 @@ function qinApply(){
     if(typeof A().syncDur==="function")try{A().syncDur()}catch(e){}
     n++;
   }
-  if(typeof A().toast==="function")A().toast(n?n+" finding(s) added":"Nothing selected");
+  if(typeof A().toast==="function")A().toast(n?(n===1?"1 finding added":n+" findings added"):"Nothing selected");
   FREE.res=null;FREE.checked={};FREE.keep={};FREE.planKeep={};
   if(typeof A().cpHist==="function")A().cpHist();
   if(typeof A().cpExam==="function")A().cpExam();

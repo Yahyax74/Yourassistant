@@ -61,7 +61,7 @@ const ctx = {
 ctx.window.window = ctx.window; ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.plParts = w5.plParts; ctx.plPartParent = w5.plPartParent;
 vm.createContext(ctx);
 
-let code = 'var CPX=' + lit('CPX') + ';\n';
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.12.0: CPX split out of index.html into cpx.js */
 code += 'var CALCS=' + JSON.stringify([...(lit('CALCS') + lit('CXL_RECS')).matchAll(/\{id:"([^"]+)"/g)].map(m => ({ id: m[1] }))) + ';\n';
 /* Runtime init exactly as shipped (CPX2 merge + item normalisation). */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
@@ -95,8 +95,8 @@ const CPX = vm.runInContext('CPX', ctx);
 let n = 0, f = 0;
 function ok(c, msg) { n++; if (!c) { f++; console.error('FAIL', msg); } }
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-ok(html.includes('v3.11.8') && html.includes('APPV="3.11.8"'), 'version 3.11.8');
-ok(html.includes('sexfilter.js?v=3.11.8') && sw.includes('yourlog-3.11.8') && sw.includes('sexfilter.js?v=3.11.8'), 'sexfilter fingerprinted + in sw');
+ok(html.includes('v3.12.0') && html.includes('APPV="3.12.0"'), 'version 3.12.0');
+ok(html.includes('sexfilter.js?v=3.12.0') && sw.includes('yourlog-3.12.0') && sw.includes('sexfilter.js?v=3.12.0'), 'sexfilter fingerprinted + in sw');
 ok(html.includes('{v:"3.11.4"') && html.includes('{v:"3.11.3"'), "what's-new 3.11.4 above 3.11.3");
 
 function scenario(cc, sex, ids, ddx) {
@@ -146,7 +146,10 @@ for (const cc in CPX) { const C = CPX[cc]; if (seen[C.P]) continue; seen[C.P] = 
   vm.runInContext('cpIs({cc:' + JSON.stringify(cc) + '})', ctx);
   for (const d of C.DX) { tot++; const sx = vm.runInContext('dxSex(CP2,' + JSON.stringify({ id: d.id, name: d.name, gate: d.gate || null }) + ')', ctx);
     if (sx === 'f') cF++; else if (sx === 'm') cM++; } }
-ok(tot === 3352 && cF === 229 && cM === 53, `classified positions F=${cF} M=${cM} of ${tot} (want 229/53/3352)`);
+/* Audit 3.12 (data lane): positions 3,352 -> 3,344, female-classified 229 -> 228
+ * after merging 8 duplicate dx names; the one female-classified removal is
+ * Eclampsia (dx_eclampsia_r23, Seizure) merged into dx_eclamp. */
+ok(tot === 3344 && cF === 228 && cM === 53, `classified positions F=${cF} M=${cM} of ${tot} (want 228/53/3344)`);
 ok(Object.keys(w3.SEXF.F).length === 163 && Object.keys(w3.SEXF.M).length === 40, 'unique names 163F/40M');
 ok(w3.SEXF.MIXED.includes('Torsion (ovary, testis) / PID') && w3.SEXF.MIXED.includes('Bladder or prostate cancer'), 'mixed names documented keep-shared');
 /* Shared critical inside sex-specific complaint stays shared. */

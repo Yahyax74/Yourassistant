@@ -66,8 +66,10 @@ const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m =
 const main = scripts.reduce((a, b) => (b.length > a.length ? b : a), '');
 const ctx = {}; vm.createContext(ctx);
 const get = k => vm.runInContext('(' + literal(main, k) + ')', ctx);
-const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'), CPX = get('CPX'),
+const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'),
       PLAN = get('PLAN'), CCSPLIT = get('CCSPLIT'), CCRET = get('CCRET');
+/* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const w2 = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w2 });
 Object.assign(CPX, w2.CPX2 || {});
@@ -112,7 +114,7 @@ for (const k of legacyKeys) if (PL.legacy[k] !== 1) fail('legacy[' + k + '] != 1
 
 /* --- core / ccSide checks --- */
 const planLabels = new Set(PLAN.flatMap(([, labels]) => labels));
-const ANTIBIOTIC = /antibiotic|antibacterial|flucloxacillin|ceftriaxone|doxycycline|amoxicillin|metronidazole|penicillin v\b|eradicate h\. pylori|treat pid without waiting|cystitis: drug/i;
+const ANTIBIOTIC = /antibiotic|antibacterial|flucloxacillin|ceftriaxone|doxycycline|amoxicillin|amoxiclav|co-amoxiclav|metronidazole|penicillin v\b|eradicate h\. pylori|treat pid without waiting|cystitis: drug/i;
 const MENTION_ONLY = /before antibiotics|do not delay antibiotics|no antibiotic|no routine antibiotic|do not use antibacterial|avoid antibiotics|rather than repeated antibiotics|post-antibiotic|swab before antibiotics|sputum before antibiotics|pus culture before antibiotics|aspirate hot joint before antibiotics|cultures before antibiotics|drug timeline review/i;
 const CTRE = /\bct\b|ctpa/i;
 const ANTITHROMBOTIC = /antiplatelet|anticoagulant|anticoagulation|aspirin|heparin|lmwh|clopidogrel|dapt\b/i;
@@ -202,11 +204,15 @@ if (!pneuRow || !pneuDx || !(pneuRow.dx || []).includes(pneuDx.id))
 
 /* --- diagnosis additions: purification + honest empty count --- */
 const BUNDLE = new Set([
-  'Blood cultures, two sites and any lines', 'Chest X-ray and urinalysis',
+  'Chest X-ray and urinalysis',
   'CBC, electrolytes, BUN, creatinine, liver panel', 'Lactate',
   'Antibiotics within 60 minutes', 'Crystalloid 30 mL/kg',
-  'IV antibiotics for sepsis', 'Cultures, lactate, then antibiotics', 'Early antibiotics']);
-/* Keep in sync with isSepsisDx in tools/planlink-build.js. */
+  'IV antibiotics for sepsis', 'Cultures, lactate, antibiotics', 'Early antibiotics']);
+/* Keep in sync with isSepsisDx in tools/planlink-build.js. Audit 3.12 (data lane):
+ * the sepsis-bundle labels were reworded to single complete actions/fragments removed:
+ * 'Blood cultures, two sites and any lines' -> 'Blood cultures from two sites including
+ * any lines' (single action, no longer a bundle kid) and 'Cultures, lactate, then
+ * antibiotics' -> 'Cultures, lactate, antibiotics' (still a bundle parent). */
 const SEPSIS_COMPOUND_EXCLUDE = new Set(['cq2_dx_chole']);
 function isSepsisDx(name, key) {
   if (SEPSIS_COMPOUND_EXCLUDE.has(key)) return false;
@@ -236,7 +242,7 @@ const WRONG_LINKS = [ // review C14/C15 + Hess/BPPV: [P, dx name, label]
   ['cq91', 'Bleeding ulcer or GI bleed', 'Stool blood and parasites'],
   ['cq25', 'Vasovagal faint', 'Ambulatory ECG, tilt test'],
   ['cq59', 'Pain referred from throat or teeth', 'Quinsy/trismus/drooling: urgent ENT, drainage and antibiotics, airway assessment; dental referral for tooth source'],
-  ['cq8', 'Pulmonary embolism', 'Thrombolyse massive PE with hypotension'],
+  ['cq8', 'Pulmonary embolism', 'Alteplase 100 mg IV over 2 h for massive PE'],
   ['cq38', 'Diabetic ketoacidosis', 'Ketones'],
   ['cq32', 'Sepsis or septic shock', 'Stop transfusion'],
 ];
@@ -264,6 +270,11 @@ for (const [P, o] of structures) {
     const adds = new Set();
     for (const p of o.src.PL) {
       if (p.lt === 'proh' || p.hid || p.pt || core.has(p.l) || hide.has(p.l)) continue;
+      /* A step whose package is hidden for this diagnosis is hidden too
+         (3.11.8, same rule as plDxPlan): hiding a package hides all its
+         steps, even rows the hide list does not name. An explicitly
+         added step is the exception, as in plDxPlan. */
+      if (p.par) { const par = byId[p.par]; if (par && hide.has(par.l) && !(ov.add || []).includes(p.l)) continue; }
       if ((ov.add || []).includes(p.l) || (p.dx || []).includes(d.id)) adds.add(p.l);
     }
     for (const l of adds) {
@@ -313,7 +324,9 @@ for (const [P, o] of structures) {
     }
   }
 }
-if (dxPositions !== 3335) fail('diagnosis positions ' + dxPositions + ' != 3335');
+/* Audit 3.12 (data lane): 3,335 -> 3,327 after merging 8 duplicate dx names
+ * (each duplicate was a second id for the same diagnosis in one complaint). */
+if (dxPositions !== 3327) fail('diagnosis positions ' + dxPositions + ' != 3327');
 for (const [P, name, label] of WRONG_LINKS) {
   const o = structures.get(P);
   const d = o.src.DX.find(x => x.name === name);
@@ -370,7 +383,7 @@ for (const [name, key, want] of [
 for (const l of addsByKey.get('cq2_dx_chole') || [])
   if (BUNDLE.has(l)) fail('cq2_dx_chole: bundle row visible for compound biliary name: ' + JSON.stringify(l));
 for (const key of ['cq2_dx_cholangitis_r2', 'cq2_dx_sbp_r2'])
-  for (const need of ['Blood cultures, two sites and any lines', 'Antibiotics within 60 minutes'])
+  for (const need of ['Blood cultures from two sites including any lines', 'Antibiotics within 60 minutes'])
     if (!(addsByKey.get(key) || new Set()).has(need))
       fail(key + ': authored sepsis subset missing ' + JSON.stringify(need));
 if (planlinkBytes > 200000) fail('planlink.js too large: ' + planlinkBytes + ' bytes');

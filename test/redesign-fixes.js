@@ -43,6 +43,6 @@ ok(!idx.includes('سجّلك') && !i18n.includes('سجّلك') && !i18n.includes
 ok(idx.includes('سجلك') && i18n.includes('سجلك'), 'سجلك present');
 
 const V = (idx.match(/var APPV="([^"]+)"/) || [])[1];
-ok(/^3\.(10|11)\.\d+$/.test(V), 'version on 3.10/3.11 line, got ' + V);
+ok(/^3\.(10|11|12)\.\d+$/.test(V), 'version on 3.10/3.11/3.12 line, got ' + V); /* merge 3.12: version line advanced */
 console.log(`redesign-fixes: ${n - f}/${n} passed`);
 process.exit(f ? 1 : 0);

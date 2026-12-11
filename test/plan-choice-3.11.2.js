@@ -21,10 +21,10 @@ const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'planlink.js'),
 const PLANLINK = w.PLANLINK;
 
 /* ---- static: version, More/Other naming, tour/what's-new ---- */
-has(html, 'var APPV="3.11.8"', 'APPV 3.11.4');
+has(html, 'var APPV="3.12.0"', 'APPV 3.11.4');
 has(html, '{v:"3.11.4"', "what's-new 3.11.4 entry");
 has(html, 'More (', 'More button label in code');
-has(html, '<script src="planchoice.js?v=3.11.8"></script>', 'index loads planchoice.js version-stamped');
+has(html, '<script src="planchoice.js?v=3.12.0"></script>', 'index loads planchoice.js version-stamped');
 hasnt(html, 'Other shows the rest', 'no Other-reveals wording');
 hasnt(html, 'Other reveals', 'no Other reveals wording');
 has(i18n, '"More":"المزيد"', 'i18n More');
@@ -53,8 +53,10 @@ const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m =
 const main = scripts.reduce((a, b) => (b.length > a.length ? b : a), '');
 const dctx = {}; vm.createContext(dctx);
 const get = k => vm.runInContext('(' + literal(main, k) + ')', dctx);
-const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'), CPX = get('CPX'),
+const GROUPS = get('GROUPS'), GUIDE = get('GUIDE'),
       PLAN = get('PLAN'), CCSPLIT = get('CCSPLIT'), CCRET = get('CCRET');
+/* 3.12.0: CPX moved from index.html to cpx.js (size split). */
+const CPX = (() => { const s = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx.js'), 'utf8'), s); return s.CPX; })();
 const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'cpx2.js'), 'utf8'), { window: w2 });
 Object.assign(CPX, w2.CPX2 || {});
 let items = [];
@@ -133,9 +135,11 @@ const coreLabels = new Set();
 for (const e of Object.values(PLANLINK.cc)) (e.core || []).forEach(l => coreLabels.add(l));
 for (const e of Object.values(PLANLINK.ccSide || {})) (e.core || []).forEach(l => coreLabels.add(l));
 const split = PLANLINK.choice.split, single = new Set(PLANLINK.choice.single);
-eq(Object.keys(split).length, 493, 'curated split core labels');
-eq(single.size, 402, 'curated single core labels');
-eq(coreLabels.size, 889, 'unique core labels');
+/* Merge 3.12: split 496 (data +3), single 401 (3.11.8 +6, data net -1),
+   coreLabels 891 (data +2) — measured from merged planlink.js/spec. */
+eq(Object.keys(split).length, 496, 'curated split core labels');
+eq(single.size, 401, 'curated single core labels');
+eq(coreLabels.size, 891, 'unique core labels');
 let partCount = 0;
 for (const l of coreLabels)
   ok(!!split[l] !== single.has(l), 'core label covered exactly once: ' + l);
@@ -145,7 +149,7 @@ for (const [l, parts] of Object.entries(split)) {
      'valid exact parts for: ' + l);
   partCount += parts.length;
 }
-eq(partCount, 1675, 'curated exact parts');
+eq(partCount, 1681, 'curated exact parts'); // Audit 3.12 Fix 7: +6 parts (3 new split entries x 2 parts)
 eq(split, spec.choice.split, 'generated choice.split matches spec');
 eq([...single].sort(), [...spec.choice.single].sort(), 'generated choice.single matches spec');
 

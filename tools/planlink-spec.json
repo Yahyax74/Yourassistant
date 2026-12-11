@@ -315,7 +315,7 @@
    "core": [
     "ABCDE, monitor, IV access",
     "ECG within 10 minutes",
-    "Opioid analgesia",
+    "Morphine IV titrated for severe pain",
     "High-sensitivity troponin at 0 and 1-2 h",
     "Chest X-ray",
     "Bloods: FBC, U&E, glucose, lipids",
@@ -413,7 +413,8 @@
     "Lying and standing BP",
     "Capillary glucose",
     "12-lead ECG",
-    "Driving advice"
+    "Driving advice",
+    "CXR"
    ]
   },
   "cq10": {
@@ -460,7 +461,8 @@
     "Analgesia early",
     "Pregnancy test, women",
     "FBC, U&E, CRP, urine, ECG",
-    "Serial examination by the same senior"
+    "Serial examination by the same senior",
+    "Erect CXR"
    ]
   },
   "cq13": {
@@ -912,7 +914,8 @@
     "Urine microscopy and culture",
     "Swabs in suspected STI",
     "Cystitis: drug, dose, duration",
-    "Culture if pregnant, male, recurrent, complicated or not improving; do not use dipstick alone in over-65s/catheterised patients; antibiotic by local guideline/culture, nitrofurantoin only lower UTI (not pyelonephritis/prostatitis)"
+    "Culture if pregnant, male, recurrent, complicated or not improving; do not use dipstick alone in over-65s/catheterised patients; antibiotic by local guideline/culture, nitrofurantoin only lower UTI (not pyelonephritis/prostatitis)",
+    "Dipstick: nitrite, leucocytes, blood"
    ]
   },
   "cq28": {
@@ -1172,7 +1175,7 @@
    "cc": "Bleeding and bruising",
    "family": "haematology",
    "core": [
-    "Shock or major bleeding: resuscitate",
+    "Major haemorrhage protocol + tranexamic acid 10 mg/kg IV",
     "Platelets, PT, APTT",
     "FBC and blood film",
     "Anticoagulant and antiplatelet use"
@@ -1224,7 +1227,7 @@
    "cc": "Low sugar",
    "family": "diabetes-emergency",
    "core": [
-    "Treat",
+    "IV dextrose 25 g or glucagon 1 mg IM for severe hypoglycaemia",
     "Capillary glucose",
     "Look for the cause",
     "Review diabetes treatment"
@@ -1715,7 +1718,7 @@
     "Pulses, nerves, tendons",
     "Closure by site, species and contamination",
     "Safety-net and review by risk",
-    "Antibiotic prophylaxis by risk, not for every trivial bite",
+    "Co-amoxiclav prophylaxis for high-risk bites only",
     "Wash, tetanus and rabies risk assessment, safety-net for infection"
    ]
   },
@@ -1841,7 +1844,7 @@
     },
     "Cold leg": {
      "core": [
-      "Cold, pulseless leg: acute ischaemia, urgent vascular referral",
+      "Acute ischaemia: IV heparin; urgent vascular referral",
       "Heparin and urgent vascular referral, analgesia, nil by mouth for theatre, ECG/AF source search",
       "Stop smoking"
      ]
@@ -1944,7 +1947,7 @@
     "Otoscopy of both ears",
     "Weber and Rinne tests",
     "Audiogram",
-    "Sudden loss: steroids at once"
+    "Prednisone 60 mg daily for 10 days for sudden hearing loss"
    ]
   },
   "cq59": {
@@ -2509,9 +2512,6 @@
   "cq62_dx_vasc_dem": [
    "Reversible-cause screen in subacute/chronic course"
   ],
-  "cq144_dx_diabetic": [
-   "Urine ACR, eye/foot review, BP/RAAS and SGLT2 optimisation specialist-guided; investigate atypical features (haematuria, rapid fall)"
-  ],
   "cq37_dx_cardiac": [
    "Transfuse to 7-8 g/dL",
    "Recurrence safety-net; aortic stenosis/CKD comorbidity review"
@@ -2543,9 +2543,6 @@
   ],
   "cq2_dx_pckd": [
    "Ultrasound: biliary, renal, pelvis"
-  ],
-  "cq42_dx_haemochrom_r22": [
-   "Fasting transferrin saturation/ferritin, HFE genotype if raised, LFT/HbA1c, liver fibrosis assessment; venesection pathway and family screening via specialist"
   ],
   "cq96_dx_sufe": [
    "Urgent orthopaedic referral"
@@ -2618,30 +2615,28 @@
    "CT abdomen / CT angiogram"
   ],
   "cq2_dx_sbp_r2": [
-   "Blood cultures, two sites and any lines",
+   "Blood cultures from two sites including any lines",
    "Lactate",
    "Antibiotics within 60 minutes"
   ],
   "cq2_dx_cholangitis_r2": [
-   "Blood cultures, two sites and any lines",
+   "Blood cultures from two sites including any lines",
    "Lactate",
    "Antibiotics within 60 minutes",
    "Ultrasound: biliary, renal, pelvis",
    "Nil by mouth, IV fluids"
   ],
   "cq2_dx_men1_r22": [
-   "PPI / stop NSAIDs (ulcer)",
-   "CT abdomen / CT angiogram"
+   "PPI / stop NSAIDs (ulcer)"
   ],
   "cq2_dx_pnh_r22": [
-   "CT abdomen / CT angiogram"
+   "FBC, LDH, haptoglobin and reticulocytes, flow cytometry for PNH; haematology referral, thrombosis vigilance"
   ],
   "cq2_dx_igg4_r22": [
-   "CT abdomen / CT angiogram",
    "Ultrasound: biliary, renal, pelvis"
   ],
   "cq2_dx_lead_poisoning": [
-   "CT abdomen / CT angiogram"
+   "Blood lead level, FBC and iron studies; remove the source of exposure, poison-centre advice"
   ],
   "cq13_dx_gastropar": [
    "Endoscopy"
@@ -2733,6 +2728,12 @@
   ],
   "cq13_dx_ca": [
    "Admit"
+  ],
+  "cq42_dx_hereditary_haemochromatosis_r21": [
+   "Fasting transferrin saturation/ferritin, HFE genotype if raised, LFT/HbA1c, liver fibrosis assessment; venesection pathway and family screening via specialist"
+  ],
+  "cq144_dx_dkd_r2": [
+   "Urine ACR, eye/foot review, BP/RAAS and SGLT2 optimisation specialist-guided; investigate atypical features (haematuria, rapid fall)"
   ]
  },
  "dxHide": {
@@ -2798,7 +2799,7 @@
    "Quinsy/trismus/drooling: urgent ENT, drainage and antibiotics, airway assessment; dental referral for tooth source"
   ],
   "cq8_dx_pe": [
-   "Thrombolyse massive PE with hypotension"
+   "Alteplase 100 mg IV over 2 h for massive PE"
   ],
   "cq38_dx_dka": [
    "Ketones"
@@ -2809,96 +2810,12 @@
  },
  "dxExceptions": [
   {
-   "key": "cq2_dx_hip",
-   "reason": "No hip-imaging PL row exists in this complaint; analgesia and serial examination in core are the applicable items. Needs a hip X-ray PL row (content round)."
-  },
-  {
    "key": "cq2_dx_colic",
    "reason": "Paediatric presentation; adult scope only (docs/scope.md)."
   },
   {
    "key": "cq15_dx_neoj",
    "reason": "Paediatric presentation; adult scope only (docs/scope.md)."
-  },
-  {
-   "key": "cq76_dx_short",
-   "reason": "Normal variant: sleep diary in core is the assessment; reassurance needs no order item."
-  },
-  {
-   "key": "cq80_dx_gerd",
-   "reason": "No reflux-specific PL row exists in this complaint; core medicine/alcohol review applies."
-  },
-  {
-   "key": "cq80_dx_cfs",
-   "reason": "No CFS-specific PL row exists in this complaint; core systemic screen applies."
-  },
-  {
-   "key": "cq88_dx_retro",
-   "reason": "No visible retrograde-ejaculation PL row (cause-treatment row is hid); core glucose/HbA1c and history items apply."
-  },
-  {
-   "key": "cq81_dx_inf",
-   "reason": "Post-viral muscle pain: core power testing and CK/ESR apply; no specific visible PL row."
-  },
-  {
-   "key": "cq81_dx_fm",
-   "reason": "No fibromyalgia-specific PL row exists in this complaint; core exclusion tests apply. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq81_dx_cfs",
-   "reason": "No CFS-specific PL row exists in this complaint; core exclusion tests apply. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq81_dx_psy",
-   "reason": "No mood-specific PL row exists in this complaint. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq81_dx_acro",
-   "reason": "No IGF-1 label exists in this complaint PL; core thyroid/glucose/calcium panel applies."
-  },
-  {
-   "key": "cq96_dx_osg",
-   "reason": "Adolescent presentation; core crutches/elevation/cold pack and review apply, no Osgood-specific PL row."
-  },
-  {
-   "key": "cq165_dx_medical_menopause",
-   "reason": "HRT discussion and bone/heart protection labels are in complaint core; no separate addition exists in PL."
-  },
-  {
-   "key": "cq93_dx_cfs",
-   "reason": "No visible CFS-specific PL row (explanation row is hid); core graded activity and mood/sleep review apply."
-  },
-  {
-   "key": "cq87_dx_fib",
-   "reason": "Sole dx-linked row is proh and must not count as coverage; breast ultrasound and breast-clinic referral are in complaint core."
-  },
-  {
-   "key": "cq3_dx_acro_r22",
-   "reason": "No IGF-1 label exists in this complaint PL; the previous MRI/MRV (clot, mass) override was removed as misworded for acromegaly."
-  },
-  {
-   "key": "cq43_dx_scab",
-   "reason": "No scabies treatment/contacts PL row exists in this complaint; the previous biopsy/scraping/patch-test override was removed as not the usual plan. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq125_dx_ckd_mineral_bone_disease_sec_r21",
-   "reason": "Calcium/ALP and vitamin D/PTH/phosphate labels are in complaint core; the previous Paget-disease override (bisphosphonate, hearing/deformity) was removed."
-  },
-  {
-   "key": "cq93_dx_gi",
-   "reason": "No reflux/ulcer/IBS-specific PL row exists in this complaint; core red-flag review and graded activity apply. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq81_dx_over",
-   "reason": "Sole dx-linked row (Rest) is hid and must not count as coverage; core power testing and CK/ESR apply. Needs a visible supportive-care PL row (content round)."
-  },
-  {
-   "key": "cq42_dx_men1_r22",
-   "reason": "No MEN1 screening PL row exists in this complaint (no calcium/PTH, prolactin or gastrin tumour-screen label); the previous vitamin-D replacement override was removed as not a MEN1 plan. Needs a PL row (content round)."
-  },
-  {
-   "key": "cq3_dx_csfleak_r22",
-   "reason": "No honest PL row exists in this complaint: the only MRI label is worded for clot/mass and was removed as misworded for CSF leak. Needs an MRI-brain-with-contrast PL row (content round)."
   }
  ],
  "antibioticExceptions": {
@@ -2912,7 +2829,7 @@
   "cq147": "Fever after an operation: early antibiotics if septic (label states condition).",
   "cq97": "Hand infection: infection is the complaint itself; operation and IV antibiotics are its usual plan.",
   "cq158": "Foot pain: diabetic-foot label only, with same-day assessment; conditional on wound/redness/fever in its own text.",
-  "cq51": "Animal bite: prophylaxis by risk, not for every trivial bite (label states condition).",
+  "cq51": "Animal bite: co-amoxiclav prophylaxis for high-risk bites only (label states condition).",
   "cq104": "Leg ulcer: antibiotics if cellulitis/sepsis (label states condition).",
   "cq59": "Ear pain: acute otitis media label, antibiotics by severity.",
   "cq72": "Facial swelling: antibiotics if bacterial pattern (label states condition).",
@@ -5596,9 +5513,21 @@
    "X-ray of the painful bone; compare with the other side in the young": [
     "X-ray of the painful bone",
     "Compare X-ray with the other side in the young"
+   ],
+   "Major haemorrhage protocol + tranexamic acid 10 mg/kg IV": [
+    "Major haemorrhage protocol",
+    "Tranexamic acid 10 mg/kg IV"
+   ],
+   "IV dextrose 25 g or glucagon 1 mg IM for severe hypoglycaemia": [
+    "IV dextrose 25 g for severe hypoglycaemia",
+    "Glucagon 1 mg IM for severe hypoglycaemia"
+   ],
+   "Acute ischaemia: IV heparin; urgent vascular referral": [
+    "Acute ischaemia: IV heparin",
+    "Urgent vascular referral"
    ]
   },
-    "single": [
+  "single": [
    "12-lead ECG",
    "24-hour urine volume",
    "ABCDE",
@@ -5609,7 +5538,6 @@
    "Acuity in each eye",
    "Acuity, pupils and RAPD, confrontation fields, pressure",
    "Acuity, pupils, fields, fundus",
-   "Add IV vancomycin if shocked or MRSA risk",
    "Admit",
    "Admit all drownings",
    "Admit if malaria, dengue warning signs, jaundice, AKI or unwell",
@@ -5623,14 +5551,10 @@
    "Airway with spine protected",
    "Airway, breathing, circulation",
    "Alcohol, drug, herbal and supplement timeline documented with doses/dates",
-   "Amoxicillin with a macrolide",
-   "Amoxicillin with doxycycline",
    "Analgesia",
    "Analgesia early",
    "Anterior septum, turbinates, nasal bones",
    "Anti-D",
-   "Antibiotic prophylaxis by risk, not for every trivial bite",
-   "Antibiotics for pneumonia",
    "Antibiotics if septic",
    "Antibiotics only if pneumonia / infective exacerbation criteria",
    "Antiemetic",
@@ -5679,7 +5603,6 @@
    "Classify new diabetes; do not label by age alone",
    "Close wound without tension",
    "Closure by site, species and contamination",
-   "Cold, pulseless leg: acute ischaemia, urgent vascular referral",
    "Combined oral contraceptive if appropriate and not seeking pregnancy",
    "Compression only after arterial assessment",
    "Confirm blood by microscopy",
@@ -5813,7 +5736,6 @@
    "No digital vaginal exam in late bleeding until placenta site known",
    "Nothing by mouth",
    "OI prophylaxis by CD4 thresholds",
-   "Opioid analgesia",
    "Opioid review: dose, benefit, harm, taper plan",
    "Orthopaedic referral: OA with failed conservative care, AVN, labral, lesion",
    "Orthopaedic referral: fracture, recurrent instability, full-thickness tear, septic joint",
@@ -5854,7 +5776,6 @@
    "Pulses, sensation, joints",
    "Pupils, limb neurology",
    "Pus culture before antibiotics where possible",
-   "Reassess after treatment",
    "Reassess at 6-12 weeks",
    "Reassess in a few days",
    "Reassure",
@@ -5926,7 +5847,6 @@
    "Secondary PPH: retained tissue/infection pathway",
    "Serial examination by the same senior",
    "Sexual history",
-   "Shock or major bleeding: resuscitate",
    "Shock? Resuscitate first",
    "Simple analgesia only",
    "Sit forward, pinch the soft nose 10 min",
@@ -5935,7 +5855,6 @@
    "Sleep diary",
    "Sleep hygiene advice",
    "Sleep referral: witnessed pauses, sleepiness, resistant HTN/AF, high STOP-Bang, pregnancy with HTN",
-   "Source control",
    "SpO2, BP, pulse, RR",
    "Speech and language therapy referral",
    "Stain both eyes with fluorescein",
@@ -5951,7 +5870,6 @@
    "Stop the precipitating drug",
    "Stroke unit admission",
    "Stroke unit admission if deficit persists",
-   "Sudden loss: steroids at once",
    "Surgical drainage",
    "Swabs in suspected STI",
    "TIA: same-day specialist assessment",
@@ -5966,7 +5884,6 @@
    "Time of onset",
    "Topical vaginal oestrogen where atrophy contributes, after checking contraindications and bleeding",
    "Transvaginal ultrasound: adnexa, free fluid, fibroids",
-   "Treat",
    "Treat constipation actively — it commonly causes bypassing and spasm",
    "Treat every trigger found",
    "Treat life threats first",
@@ -6000,7 +5917,18 @@
    "X-ray before exploring wound",
    "X-ray in two views",
    "X-ray shoulder (AP and axillary) after trauma or deformity",
-   "obstruction signs"
-]
+   "obstruction signs",
+   "Add IV vancomycin if shocked or MRSA risk",
+   "Amoxicillin with a macrolide",
+   "Amoxicillin with doxycycline",
+   "Antibiotics for pneumonia",
+   "Reassess after treatment",
+   "Source control",
+   "Prednisone 60 mg daily for 10 days for sudden hearing loss",
+   "Morphine IV titrated for severe pain",
+   "Co-amoxiclav prophylaxis for high-risk bites only",
+   "Erect CXR",
+   "Dipstick: nitrite, leucocytes, blood"
+  ]
  }
 }

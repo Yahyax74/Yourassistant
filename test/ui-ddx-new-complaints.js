@@ -72,7 +72,7 @@ const ctx = {
 ctx.window.window = ctx.window;
 vm.createContext(ctx);
 
-let code = 'var CPX=' + lit('CPX') + ';\n';
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.12.0: CPX split out of index.html into cpx.js */
 code += 'var CALCS=' + JSON.stringify([...(lit('CALCS') + lit('CXL_RECS')).matchAll(/\{id:"([^"]+)"/g)].map(m => ({ id: m[1] }))) + ';\n';
 /* Runtime init exactly as shipped (CPX2 merge + item normalisation). */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
