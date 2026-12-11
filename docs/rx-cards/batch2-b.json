@@ -1,0 +1,237 @@
+[
+ {
+  "name": "Uterine fibroids",
+  "title": "Uterine fibroids — heavy bleeding and symptom control (women)",
+  "lines": [
+   "Asymptomatic / minor symptoms: no drug treatment needed; review if bleeding, pain, pressure or fertility concerns develop.",
+   "Heavy menstrual bleeding, fibroids <3 cm and no cavity distortion: levonorgestrel intrauterine system 52 mg intrauterine, first-line if long-term use anticipated.",
+   "Non-hormonal alternative, taken only during bleeding: tranexamic acid 1 g PO three times daily from day 1 of period for up to 4 days (max 4 g/day), and/or mefenamic acid 500 mg PO three times daily with food during bleeding.",
+   "Hormonal alternatives if LNG-IUS unsuitable/declined: combined hormonal contraceptive or cyclical oral progestogen, chosen by eligibility and preference.",
+   "Fibroids >=3 cm, pressure symptoms, anaemia or failed medical treatment: refer gynaecology — options include GnRH analogue/antagonist, ulipristal acetate in selected premenopausal women where surgery/embolisation unsuitable or failed, uterine artery embolisation or surgery; specialist-initiated only."
+  ],
+  "safety": "Tranexamic acid: avoid with history of thromboembolism / thrombotic risk; NSAID caution in ulcer, asthma, renal impairment, anticoagulant use. Check FBC/ferritin; large or distorting fibroids reduce drug efficacy. Ulipristal acetate: risk of serious liver injury — contraindicated in liver disease, with mandatory liver-function monitoring before, during and after treatment per MHRA restrictions; specialist only.",
+  "source": "NICE NG88 Heavy menstrual bleeding; BNF Heavy menstrual bleeding treatment summary (summarised)",
+  "audience": [
+   "women"
+  ]
+ },
+ {
+  "name": "Endometriosis",
+  "title": "Endometriosis — pain and hormonal suppression (women)",
+  "lines": [
+   "First-line analgesia trial, e.g. 3 months: paracetamol 1 g PO four times daily (max 4 g/day, reduce if <50 kg / liver risk) and/or NSAID such as naproxen 250-500 mg PO twice daily with food, lowest effective dose.",
+   "Offer hormonal treatment for suspected/confirmed/recurrent disease if pregnancy not sought: combined oral contraceptive pill PO daily (cyclical or continuous per specialist/product guidance) OR a progestogen.",
+   "Progestogen alternatives: dienogest 2 mg PO once daily continuously, or levonorgestrel intrauterine system 52 mg intrauterine, or other progestogen per eligibility/preference.",
+   "Inadequate relief, deep disease, endometrioma, infertility or bowel/bladder involvement: refer gynaecology / specialist endometriosis centre; GnRH agonist/antagonist with add-back where indicated is specialist-initiated."
+  ],
+  "safety": "Hormonal treatment suppresses pain, does not cure, and has no permanent negative effect on later fertility; do not use if trying to conceive. Check contraceptive eligibility, migraine with aura, VTE and breast-cancer risk; NSAID GI/renal caution.",
+  "source": "NICE NG73 Endometriosis: diagnosis and management, updated 2024; ESHRE Endometriosis Guideline 2022 (summarised)",
+  "audience": [
+   "women"
+  ]
+ },
+ {
+  "name": "Cannabis use disorder",
+  "title": "Cannabis use disorder — no approved drug; psychosocial treatment (adult)",
+  "lines": [
+   "No medication is approved for cannabis use disorder or cannabis withdrawal: do not start a drug as primary treatment.",
+   "Core treatment: motivational enhancement therapy + cognitive behavioural therapy, with contingency management where available; agree abstinence or harm-reduction goals and follow-up.",
+   "Treat comorbidity on its own merits (anxiety, depression, insomnia, psychosis risk) and review other substance use; refer addiction/psychiatry services for severe, psychotic or complex cases.",
+   "Off-label agents studied (N-acetylcysteine, gabapentin) have inconsistent evidence and are not routine primary-care treatment — specialist decision only, never as a substitute for psychosocial care."
+  ],
+  "safety": "Ask about pregnancy, driving, psychosis/mania symptoms and suicidality; advise stopping in pregnancy. Avoid substituting sedatives/antidepressants for cannabis dependence itself.",
+  "source": "Cochrane psychosocial interventions for cannabis use disorder; VA/DoD Substance Use Disorders guideline — insufficient evidence for pharmacotherapy (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Temporomandibular disorder",
+  "title": "Temporomandibular disorder — conservative care and analgesia (adult)",
+  "lines": [
+   "First-line is conservative: education, soft diet, jaw rest, avoid gum/wide opening, warm compress, jaw exercises/physiotherapy and dental splint assessment if bruxism.",
+   "Analgesia short course: ibuprofen 400 mg PO three times daily with food for 10-14 days if no contraindication, and/or paracetamol 1 g PO four times daily (max 4 g/day).",
+   "Topical NSAID gel over joint/masticatory muscles may be used as adjunct per product directions.",
+   "Chronic refractory myofascial pain despite conservative care: amitriptyline 10 mg PO at night, titrated slowly to 10-30 mg PO at night as tolerated, reviewed for benefit.",
+   "Locked jaw, trauma, swelling, fever, weight loss or persistent limitation: urgent dental / maxillofacial referral."
+  ],
+  "safety": "NSAID caution in ulcer, renal impairment, heart failure, asthma, anticoagulant use and pregnancy. Amitriptyline: sedation, dry mouth, constipation, urinary retention; caution in cardiac conduction disease, glaucoma and older adults; avoid abrupt stopping after prolonged use.",
+  "source": "AAOP Orofacial Pain Guidelines; BMJ / primary-care TMD reviews and low-dose amitriptyline trials 10-30 mg (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Binge eating disorder",
+  "title": "Binge eating disorder — psychological treatment first; drugs specialist-only (adult)",
+  "lines": [
+   "First-line: eating-disorder-focused psychological treatment (guided self-help, then CBT-E / interpersonal therapy per local pathway); assess weight, metabolic risk, mood and purging behaviours.",
+   "Do not offer medication as sole treatment in primary care.",
+   "Specialist-only option where licensed/appropriate for moderate-severe disease: lisdexamfetamine 30 mg PO once daily in the morning, titrated weekly to 50-70 mg PO once daily (max 70 mg/day) — licensed for this indication in some countries, not a routine UK primary-care prescription.",
+   "Alternatives with evidence but off-label and specialist-guided: SSRI (e.g. fluoxetine) mainly for mood/binge symptoms, or topiramate titrated slowly — choice depends on comorbidity and tolerability."
+  ],
+  "safety": "Lisdexamfetamine: controlled stimulant — screen cardiovascular disease, hypertension, psychosis/bipolar disorder, substance misuse and pregnancy; monitor pulse/BP, sleep, appetite and misuse. Topiramate is teratogenic and interacts with hormonal contraception; requires pregnancy-prevention counselling.",
+  "source": "NICE NG69 Eating disorders; APA Guideline for Eating Disorders 2023; FDA lisdexamfetamine label for moderate-severe binge eating disorder (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Trigger finger",
+  "title": "Trigger finger — splinting and corticosteroid injection (adult)",
+  "lines": [
+   "Mild, no loss of function: reassurance, avoid precipitating grip, splint affected digit for 3-12 weeks; may resolve spontaneously.",
+   "Pain / interference with activities: corticosteroid injection into flexor tendon sheath at A1 pulley by trained clinician, e.g. triamcinolone acetonide 10-20 mg local injection (often with local anaesthetic), single dose; may repeat once if benefit wears off.",
+   "Analgesia adjunct: paracetamol 1 g PO four times daily and/or ibuprofen 400 mg PO three times daily with food short-term if suitable.",
+   "Refer hand surgery if locked digit, persistence/recurrence after 1-2 injections, multiple digits, or diabetes with poor response — open or percutaneous A1 pulley release."
+  ],
+  "safety": "Do not inject into tendon. Risks: infection, skin thinning/depigmentation, transient hyperglycaemia, tendon rupture (rare). Injections less effective and recurrence commoner in diabetes and rheumatoid arthritis.",
+  "source": "NHS Trigger finger treatment; British Society for Surgery of the Hand / NICE-accredited trigger digit guidance; triamcinolone dose trial 5/10/20 mg (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lactose intolerance",
+  "title": "Lactose intolerance — lactose reduction and lactase (adult)",
+  "lines": [
+   "Main treatment is dietary: reduce lactose load, smaller dairy portions with food, lactose-free milk/products; do not exclude dairy completely without dietitian advice.",
+   "Lactase enzyme supplement PO just before/with each lactose-containing meal or drink, at least 4,500 FCC units per meal per product directions; adjust to portion size and tolerance.",
+   "Ensure adequate calcium and vitamin D intake from diet or supplement if dairy intake is low, e.g. vitamin D 10 micrograms PO once daily if insufficient sunlight/intake, per local guidance.",
+   "Investigate secondary causes if diarrhoea, weight loss, anaemia or persistent symptoms — coeliac disease, IBD and other malabsorption can present similarly."
+  ],
+  "safety": "Lactose intolerance is not cow's milk allergy: allergy symptoms (urticaria, wheeze, angioedema) need allergy assessment. Unnecessary dairy exclusion risks calcium/vitamin D deficiency.",
+  "source": "NHS Lactose intolerance; UK/EU authorised lactase claim >=4,500 FCC units with lactose-containing meals (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Hereditary haemochromatosis / raised ferritin",
+  "title": "Hereditary haemochromatosis / raised ferritin — venesection, not iron chelation first-line (adult)",
+  "lines": [
+   "Raised ferritin alone is not a prescription: confirm iron overload with transferrin saturation, LFTs, FBC and HFE testing / specialist assessment; exclude inflammation, alcohol, metabolic and liver causes.",
+   "Confirmed hereditary haemochromatosis with biochemical iron overload, fit patient: therapeutic venesection 400-500 mL per session, typically weekly in induction (interval per Hb and ferritin), specialist-supervised.",
+   "Induction target (BSH): serum ferritin 20-30 micrograms/L and transferrin saturation <50%; check Hb before each session and ferritin at least monthly.",
+   "Maintenance: venesection as needed, often 2-6 times yearly (blood donation if eligible), to keep ferritin <50 micrograms/L and transferrin saturation <50%.",
+   "Iron chelation (e.g. desferrioxamine/deferasirox) is specialist-only when venesection is impossible due to anaemia, cardiac failure or poor venous access."
+  ],
+  "safety": "Never give iron supplements; advise limiting alcohol and avoiding high-dose vitamin C with meals. Ferritin >1,000 micrograms/L or abnormal LFTs needs hepatology assessment for fibrosis/cirrhosis; screen diabetes, arthropathy and family members.",
+  "source": "British Society for Haematology guideline: diagnosis and therapy of genetic haemochromatosis, 2017 update; BSH raised ferritin guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "B12 or folate deficiency",
+  "title": "B12 or folate deficiency — replacement by cause and neurology (adult)",
+  "lines": [
+   "Establish which deficiency and its cause before treatment where possible; do not give folic acid alone if B12 deficiency is possible.",
+   "B12 deficiency with neurological symptoms: urgent haematology advice; hydroxocobalamin 1 mg IM on alternate days until no further improvement, then 1 mg IM every 2 months.",
+   "B12 deficiency without neurology, non-dietary/malabsorption cause: hydroxocobalamin 1 mg IM three times weekly for 2 weeks, then 1 mg IM every 2-3 months, usually for life.",
+   "Dietary B12 deficiency: cyanocobalamin 50-150 micrograms PO once daily, or hydroxocobalamin 1 mg IM twice yearly; dietary advice.",
+   "Folate deficiency: folic acid 5 mg PO once daily, usually for 4 months; longer / higher dose in malabsorption or ongoing loss, and dietary advice."
+  ],
+  "safety": "Folic acid can correct anaemia while B12 neuropathy progresses — exclude/treat B12 deficiency first or concurrently. Check potassium in severe megaloblastic anaemia during early treatment; investigate pernicious anaemia, coeliac disease, drugs (metformin, PPIs, anticonvulsants) and diet.",
+  "source": "NICE NG239 Vitamin B12 deficiency in over 16s; NICE CKS Anaemia — B12 and folate deficiency; BNF megaloblastic anaemia summary (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Acute bacterial rhinosinusitis",
+  "title": "Acute bacterial rhinosinusitis — when an antibiotic is indicated (adult)",
+  "lines": [
+   "Most acute sinusitis is viral: paracetamol 1 g PO four times daily and/or ibuprofen 400 mg PO three times daily with food; no antibiotic if symptoms <=10 days and not severe.",
+   "Consider no-antibiotic or back-up antibiotic if >10 days without improvement; offer immediate antibiotic if systemically very unwell, high complication risk, or worsening after initial improvement.",
+   "First-choice antibiotic: phenoxymethylpenicillin 500 mg PO four times daily for 5 days.",
+   "If systemically very unwell / high risk of complications: co-amoxiclav 500/125 mg PO three times daily for 5 days.",
+   "Penicillin allergy alternatives: doxycycline 200 mg PO on day 1 then 100 mg PO once daily for 4 days (not in pregnancy), or clarithromycin 500 mg PO twice daily for 5 days; in pregnancy erythromycin 250-500 mg PO four times daily for 5 days."
+  ],
+  "safety": "Orbital swelling, visual change, severe headache, neck stiffness, altered consciousness or frontal swelling: emergency referral. Check allergy, QT/interactions with macrolides, and C. difficile / resistance risk; review if worsening after 2-3 days on first-line treatment.",
+  "source": "NICE NG79 Sinusitis (acute): antimicrobial prescribing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Adult ADHD",
+  "title": "Adult ADHD — stimulant first-line, specialist-initiated (adult)",
+  "lines": [
+   "Medication is specialist-initiated and titrated, with shared-care monitoring; combine with environmental/psychological support.",
+   "First-line options: lisdexamfetamine 30 mg PO once daily in the morning, increased by 10-20 mg at weekly intervals to response, max 70 mg PO once daily.",
+   "Alternative first-line: methylphenidate modified-release 18 mg PO once daily in the morning, titrated weekly by 18 mg to response (usual max 72 mg/day for Concerta-type preparations; product-specific limits apply).",
+   "If inadequate response after a 6-week adequate trial of one stimulant, switch to the other stimulant before moving on.",
+   "If stimulants not tolerated or ineffective after separate adequate trials: atomoxetine 40 mg PO once daily, increased after at least 7 days to 80 mg PO once daily (max 100 mg/day), specialist-guided."
+  ],
+  "safety": "Baseline and ongoing pulse, BP, weight, sleep, appetite, mood/psychosis, tics and substance misuse; cardiovascular history and ECG if indicated. Controlled drugs: misuse/diversion risk, do not share; caution in pregnancy, hyperthyroidism, glaucoma and with MAOIs.",
+  "source": "NICE NG87 Attention deficit hyperactivity disorder: diagnosis and management; BNF lisdexamfetamine / methylphenidate / atomoxetine monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Coeliac / malabsorption",
+  "title": "Coeliac disease / malabsorption — gluten-free diet and deficiency correction (adult)",
+  "lines": [
+   "This card covers coeliac disease; other malabsorption needs its own cause-specific treatment and gastroenterology advice.",
+   "Only accepted treatment for coeliac disease: strict lifelong gluten-free diet with specialist dietitian support; do not start before diagnostic testing is complete.",
+   "Check and correct deficiencies: iron, folate, vitamin B12, calcium and vitamin D; treat each deficiency on its own regimen rather than blanket high-dose supplements.",
+   "Bone health: ensure calcium intake about 1,000-1,500 mg/day from diet/supplement in divided doses if intake insufficient, plus vitamin D e.g. colecalciferol 800-1,000 units PO once daily if insufficient/deficient, per levels and local guidance.",
+   "Gluten-free oats may be included if tolerated, with monitoring of symptoms/serology; review adherence, serology, FBC, ferritin, folate, B12, calcium/vitamin D and bone density as indicated.",
+   "Persistent symptoms despite strict diet: gastroenterology referral to exclude refractory coeliac disease, microscopic colitis, pancreatic insufficiency, lactose intolerance and other malabsorption."
+  ],
+  "safety": "Avoid unnecessary iron if not deficient. Calcium/vitamin D dose depends on dietary intake, levels, renal function and stone risk. Offer pneumococcal/influenza vaccination per local coeliac guidance due to hyposplenism risk.",
+  "source": "NICE NG20 Coeliac disease: recognition, assessment and management; BMJ Best Practice Coeliac disease supplementation (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Parkinson disease",
+  "title": "Parkinson disease — levodopa first-line for motor symptoms, specialist-initiated (adult)",
+  "lines": [
+   "Refer untreated to Parkinson specialist for diagnosis and treatment choice; do not start dopaminergic therapy in primary care without specialist advice.",
+   "If motor symptoms affect quality of life, levodopa is most effective: co-careldopa (levodopa/carbidopa) 25/100 mg PO three times daily initially, increased by 50-100 mg levodopa daily or on alternate days to response; maintenance may rise above 800 mg levodopa/day in divided doses (BNF maximum 2000 mg levodopa/day) under specialist care.",
+   "Alternative levodopa preparation: co-beneldopa (levodopa/benserazide) — in older/frail patients start low, e.g. 50/12.5 mg PO once or twice daily, otherwise 50/12.5 mg three to four times daily initially, titrated weekly to response; usual maintenance levodopa 400-800 mg/day in divided doses.",
+   "Alternatives in selected, often younger, patients — dopamine agonist or MAO-B inhibitor — are specialist choices balancing dyskinesia risk against somnolence, hallucinations and impulse-control disorders.",
+   "Give doses strictly on time, including in hospital; review non-motor symptoms, falls, mood, cognition and impulse control at each visit."
+  ],
+  "safety": "Never stop levodopa/dopaminergic drugs abruptly — risk of neuroleptic-malignant-like syndrome. Avoid dopamine blockers such as metoclopramide and typical antipsychotics. Counsel nausea, postural hypotension, hallucinations, dyskinesia and impulse-control disorders, especially with agonists.",
+  "source": "NICE NG71 Parkinson's disease in adults; BNF co-careldopa / co-beneldopa monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Perimenopause",
+  "title": "Perimenopause — HRT for vasomotor symptoms (women)",
+  "lines": [
+   "Offer HRT for vasomotor symptoms after discussing benefits/risks; perimenopause with uterus present needs sequential combined HRT for endometrial protection.",
+   "Preferred where VTE/migraine/BMI risk: transdermal oestradiol patch 25-50 micrograms/24 hours applied twice weekly, titrated to symptoms (range 25-100 micrograms/24 hours), OR oestradiol gel per product measured doses daily.",
+   "Add progestogen if uterus present: micronised progesterone 200 mg PO at night for 12-14 days per 28-day cycle (sequential), OR levonorgestrel intrauterine system 52 mg intrauterine (also contraception).",
+   "Oral alternative if low risk and preferred: oestradiol 1-2 mg PO once daily plus sequential progestogen as above.",
+   "Genitourinary symptoms: vaginal oestradiol 10 micrograms pessary vaginally once daily for 2 weeks, then twice weekly, long-term if needed; systemic HRT is not contraceptive — continue contraception until menopause criteria met."
+  ],
+  "safety": "Review at 3 months then annually: bleeding pattern, BP, migraine, breast symptoms. Unscheduled bleeding, breast lump, VTE symptoms or new migraine with aura need prompt assessment. Transdermal oestrogen has lower VTE risk than oral; combined HRT has small duration-related breast-cancer increase.",
+  "source": "NICE NG23 Menopause: identification and management, updated 2024; British Menopause Society HRT guidance (summarised)",
+  "audience": [
+   "women"
+  ]
+ },
+ {
+  "name": "Plantar fasciitis",
+  "title": "Plantar fasciitis — load management, analgesia, injection last (adult)",
+  "lines": [
+   "Core treatment: plantar-fascia and calf stretching, supportive cushioned footwear/insoles, heel pads, relative rest from prolonged standing/running, ice after activity, weight management.",
+   "Analgesia adjunct: paracetamol 1 g PO four times daily and/or topical NSAID gel to heel/arch per product directions; oral ibuprofen 400 mg PO three times daily with food only short-term if suitable.",
+   "Physiotherapy/podiatry if not improving after about 6 weeks of core measures; consider night splint and shockwave therapy per local pathway.",
+   "Corticosteroid injection only for refractory pain after conservative measures, by skilled clinician preferably ultrasound-guided: e.g. methylprednisolone acetate 20 mg local injection with local anaesthetic, single dose; limit repetition."
+  ],
+  "safety": "Injection gives short-term relief only and risks plantar fascia rupture and heel fat-pad atrophy — counsel and avoid repeated injections. NSAID GI/renal/cardiovascular caution. Atypical, bilateral, inflammatory or traumatic heel pain needs reassessment.",
+  "source": "NICE CKS Plantar fasciitis, revised 2024; NHS Plantar fasciitis treatment (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

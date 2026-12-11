@@ -1,0 +1,250 @@
+[
+ {
+  "name": "Stroke from clot in artery",
+  "title": "Acute ischaemic stroke (arterial thrombosis) — reperfusion and secondary prevention (adult)",
+  "lines": [
+   "Hyperacute, only in a specialist stroke service after CT excludes haemorrhage: consider IV thrombolysis within 4.5 hours of known onset if eligible — alteplase 0.9 mg/kg IV (max 90 mg; 10% bolus, remainder over 60 min) OR tenecteplase 0.25 mg/kg IV single bolus (max 25 mg), per local protocol.",
+   "Thrombectomy: offer/consider urgently for confirmed proximal large-vessel occlusion — within 6 hours, and in selected patients with salvageable tissue up to 24 hours on CTA/CT-perfusion or MRI; give IV thrombolysis first if within window and eligible, do not delay transfer.",
+   "Contraindications/cautions to thrombolysis include intracranial haemorrhage, recent major surgery/trauma or prior intracranial bleed, active bleeding/coagulopathy, therapeutic anticoagulation, uncontrolled BP >185/110 mmHg, and very low platelets — stroke consultant decides; keep BP <180/105 mmHg for 24 h after thrombolysis and withhold antithrombotics for 24 h pending repeat imaging.",
+   "If not thrombolysed and haemorrhage excluded: aspirin 300 mg PO once daily (rectal/enteral if dysphagia) as soon as possible within 24 h, for 14 days, then clopidogrel 75 mg PO once daily long term (alternative: aspirin 75 mg + dipyridamole MR 200 mg twice daily if clopidogrel not tolerated).",
+   "Minor ischaemic stroke (NIHSS 3 or less) or high-risk TIA (ABCD2 4 or more) of non-cardioembolic origin, within 24 h, low bleeding risk and no thrombolysis given: specialist-guided dual antiplatelet therapy, e.g. clopidogrel 300 mg loading then 75 mg daily + aspirin 300 mg loading then 75 mg daily for 21 days, then clopidogrel 75 mg daily.",
+   "Add high-intensity statin, e.g. atorvastatin 80 mg PO once daily, once haemorrhage excluded and swallowing safe, unless contraindicated; arrange carotid imaging and urgent endarterectomy assessment for symptomatic severe carotid stenosis."
+  ],
+  "safety": "Never give aspirin, anticoagulant or thrombolysis before brain imaging excludes haemorrhage; check glucose (hypoglycaemia mimic), swallow before oral drugs, BP, anticoagulant use and time last known well.",
+  "source": "NICE NG128 Stroke and TIA in over 16s; National Clinical Guideline for Stroke 2023; BNF alteplase/tenecteplase (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Stroke from embolus",
+  "title": "Embolic ischaemic stroke — reperfusion and source control (adult)",
+  "lines": [
+   "Hyperacute reperfusion is as for other ischaemic stroke and is time-critical: after CT excludes haemorrhage, consider IV thrombolysis within 4.5 hours of known onset if eligible — alteplase 0.9 mg/kg IV (max 90 mg) OR tenecteplase 0.25 mg/kg IV bolus (max 25 mg) per local stroke protocol.",
+   "Thrombectomy urgently for confirmed proximal large-vessel occlusion within 6 hours, and in selected patients up to 24 hours with salvageable tissue on advanced imaging; do not delay for source work-up.",
+   "Thrombolysis contraindications include haemorrhage on imaging, active bleeding/coagulopathy, therapeutic anticoagulation (recent DOAC/warfarin effect), recent major surgery/trauma, prior intracranial bleed and BP >185/110 mmHg — specialist decision; no antithrombotic for 24 h after thrombolysis pending repeat imaging.",
+   "Find the source: ECG/telemetry for atrial fibrillation, echocardiography and blood cultures if endocarditis suspected. Do NOT start routine immediate full anticoagulation for AF-related stroke.",
+   "AF-related stroke: aspirin 300 mg PO once daily initially; start long-term oral anticoagulation (DOAC preferred if eligible, dose by age/weight/renal function per BNF) only on stroke advice — within 5 days for minor stroke, and 5-14 days for moderate-to-severe stroke, after repeat imaging excludes haemorrhagic transformation.",
+   "If infective endocarditis is the source: urgent cardiology/microbiology/neurology input, targeted IV antibiotics after cultures; avoid thrombolysis and avoid starting anticoagulation because of intracranial bleeding risk, unless specialists advise otherwise."
+  ],
+  "safety": "Embolic source changes secondary prevention: anticoagulating too early, or thrombolysing endocarditis-related stroke, can cause fatal intracranial haemorrhage.",
+  "source": "NICE NG128 Stroke and TIA in over 16s; National Clinical Guideline for Stroke 2023; BNF (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Intracerebral haemorrhage / acute stroke",
+  "title": "Acute intracerebral haemorrhage — BP control and reversal (adult)",
+  "lines": [
+   "Confirmed intracerebral haemorrhage only — this card is not for undifferentiated acute stroke: stop anticoagulant/antiplatelet drugs, urgent CT, stroke/neurosurgery referral, nil by mouth until swallow assessed; do not give aspirin or thrombolysis.",
+   "If presenting within 6 hours with systolic BP 150–220 mmHg: consider rapid BP lowering to systolic ≤140 mmHg within 1 hour (drop ≤60 mmHg in first hour) using IV treatment per local protocol, e.g. labetalol or glyceryl trinitrate infusion, unless GCS <6, massive haematoma with poor prognosis, structural cause, or early neurosurgery planned.",
+   "Warfarin-associated ICH with raised INR: 4-factor prothrombin complex concentrate IV dosed by INR/weight (typically 25–50 units/kg) PLUS phytomenadione (vitamin K) 5 mg IV slowly, as soon as possible; recheck INR.",
+   "Dabigatran-associated ICH: idarucizumab 5 g IV (two 2.5 g doses) if last dose within about 24 h (longer if renal impairment), on haematology/stroke advice.",
+   "Apixaban/rivaroxaban/edoxaban-associated ICH: urgent haematology advice — 4-factor PCC IV (commonly 25-50 units/kg) is the usual pragmatic option in UK practice. Andexanet alfa is NICE-recommended only for life-threatening gastrointestinal bleeding on apixaban/rivaroxaban, not for intracranial bleeding, and does not cover edoxaban.",
+   "Do not give routine platelet transfusion for antiplatelet-associated ICH (harm in PATCH trial); treat seizures, fever, hyperglycaemia and raised intracranial pressure per specialist care."
+  ],
+  "safety": "Reversal and BP lowering are time-critical but prothrombotic/over-lowering risks exist — involve stroke and haematology immediately; check last anticoagulant dose and renal function.",
+  "source": "NICE NG128 Stroke and TIA in over 16s; National Clinical Guideline for Stroke 2023; BNF PCC/vitamin K/idarucizumab (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Seizure / non-convulsive status",
+  "title": "Prolonged seizure and non-convulsive status epilepticus (adult)",
+  "lines": [
+   "Single self-terminating seizure: protect airway, recovery position, check glucose, oxygen if hypoxic; no routine benzodiazepine once seizure has stopped — find cause and arrange neurology/first-seizure assessment before starting long-term anti-seizure medication.",
+   "Convulsive seizure ≥5 min (status epilepticus): lorazepam 4 mg slow IV bolus; repeat once after 5–10 min if seizures continue. If no IV access: midazolam 10 mg buccal (repeat once after 5–10 min) or diazepam 10–20 mg rectal.",
+   "If seizures continue 10 min after second benzodiazepine dose: second-line IV levetiracetam 60 mg/kg (max 4.5 g) over 10–15 min, OR sodium valproate 40 mg/kg (max 3 g) over 10 min, OR phenytoin 20 mg/kg (max 2 g) IV infusion with cardiac monitoring — choice by neurology/local protocol and patient factors.",
+   "Non-convulsive status (prolonged confusion/reduced awareness with epileptiform EEG): urgent neurology and EEG confirmation; treatment is less time-critical than convulsive status — benzodiazepine trial and/or levetiracetam loading as above on specialist advice, avoiding over-sedation/intubation where possible, especially in focal non-convulsive status or post-anoxic patterns.",
+   "Refractory status despite second-line treatment: critical care, general anaesthesia (e.g. propofol/midazolam infusion) with continuous EEG, on neurology advice.",
+   "Correct hypoglycaemia, hyponatraemia, hypocalcaemia/hypomagnesaemia; give thiamine before glucose if alcohol-related; restart usual anti-seizure medication and check adherence/levels where relevant."
+  ],
+  "safety": "Count pre-hospital benzodiazepine doses — maximum two before second-line therapy; monitor airway/respiration. Avoid valproate in pregnancy and phenytoin if already taking it or in cardiac conduction disease; levetiracetam adult status dose is specialist/protocol use.",
+  "source": "NICE NG217 Epilepsies in children, young people and adults (status epilepticus); BNF lorazepam/midazolam/levetiracetam (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Alcohol withdrawal / intoxication",
+  "title": "Alcohol withdrawal and intoxication (adult)",
+  "lines": [
+   "Intoxication: supportive ABCDE care, recovery position/aspiration precautions, check glucose and treat hypoglycaemia, look for head injury, sepsis and other drugs; no specific antidote and no routine sedation or flumazenil.",
+   "Withdrawal risk assessment (dependence, previous seizures/delirium tremens, CIWA-Ar or local score): fixed-dose reducing benzodiazepine in hospital, e.g. chlordiazepoxide PO regimen over 5–7 days starting 20–30 mg four times daily on days 1–2 then tapering, adjusted to severity and sedation score per local protocol; symptom-triggered regimen only where staff can monitor frequently.",
+   "Severe liver impairment, respiratory disease or frailty: use a shorter-acting agent with no active metabolites, e.g. lorazepam PO/IV in divided doses per local protocol, instead of chlordiazepoxide.",
+   "Delirium tremens or withdrawal seizures: urgent senior/critical-care input, higher-dose benzodiazepine per protocol, correct electrolytes (K/Mg/phosphate), treat infection/dehydration; antipsychotic only as adjunct on specialist advice, never alone.",
+   "Thiamine: oral thiamine 100 mg PO three times daily during assisted withdrawal. If Wernicke encephalopathy is suspected: Pabrinex 2-3 pairs of ampoules IV three times daily for 3-5 days, then 1 pair IV once daily for 3-5 days or until improvement plateaus (BNF). If malnourished or at high risk, give prophylactic IV Pabrinex per local protocol. Give thiamine before IV glucose.",
+   "Offer relapse-prevention referral; acamprosate or naltrexone only via specialist alcohol services after withdrawal, not as acute withdrawal treatment."
+  ],
+  "safety": "Under-treatment risks seizures/delirium tremens, over-sedation risks respiratory depression — score sedation, avoid discharge with large benzodiazepine supplies, and never give glucose before thiamine in at-risk patients.",
+  "source": "NICE CG100 Alcohol-use disorders: physical complications; NICE CG115/NG115 alcohol dependence; BNF chlordiazepoxide/thiamine (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Drug intoxication",
+  "title": "Drug intoxication — toxidrome-based supportive care and antidotes (adult)",
+  "lines": [
+   "ABCDE first for every intoxication: airway, oxygen/ventilation, circulation, glucose, temperature, ECG and continuous monitoring; identify drug, dose, time, co-ingestants and intent, and check TOXBASE / local poisons centre early.",
+   "Opioid toxidrome (respiratory depression, miosis, reduced consciousness): naloxone titrated to breathing — 400 micrograms IV/IM initially in apnoea/severe depression (smaller titrated IV doses if breathing but sedated), repeat every 2–3 min as needed; consider infusion and prolonged observation for long-acting opioids.",
+   "Sedative/hypnotic (benzodiazepine/Z-drug) intoxication: supportive airway care is mainstay; flumazenil is rarely indicated and only for pure iatrogenic benzodiazepine over-sedation in non-dependent patients, specialist-directed.",
+   "Sympathomimetic toxicity (cocaine/amphetamines: agitation, tachycardia, hypertension, hyperthermia): benzodiazepine sedation, e.g. lorazepam or diazepam IV titrated per local protocol, active cooling, treat seizures with benzodiazepine; avoid beta-blocker monotherapy for cocaine chest pain — seek cardiology/toxicology advice.",
+   "Anticholinergic toxicity: supportive care, benzodiazepine for agitation, cooling and bladder catheterisation; physostigmine only on toxicology advice.",
+   "Activated charcoal 50 g PO single dose only if within 1 hour of a potentially toxic ingestion, airway protected and TOXBASE advises; never induce vomiting."
+  ],
+  "safety": "Antidotes can harm in mixed overdose: flumazenil can precipitate seizures in benzodiazepine dependence/tricyclic co-ingestion, and full naloxone reversal can precipitate severe withdrawal — titrate to ventilation, not full alertness.",
+  "source": "BNF Emergency treatment of poisoning; TOXBASE/NPIS principles; NICE CKS Poisoning and drug overdose (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Overdose or poisoning",
+  "title": "Overdose or poisoning — cause-specific antidotes, TOXBASE-guided (adult)",
+  "lines": [
+   "Resuscitate and risk-assess first: ABCDE, glucose, ECG, paracetamol and salicylate levels in deliberate overdose, agent/dose/time/staggered ingestion; consult TOXBASE for every significant poisoning — no single antidote covers this label.",
+   "Paracetamol: acetylcysteine IV by weight-based local/TOXBASE regimen (standard total 300 mg/kg over 21 hours in three infusions: 150 mg/kg over 1 h, 50 mg/kg over 4 h, 100 mg/kg over 16 h) if above treatment line on nomogram, staggered/unknown-time ingestion, or TOXBASE advises; start within 8 hours where possible, do not delay beyond 8 hours waiting for levels if indicated.",
+   "Opioid overdose: naloxone 400 micrograms IV/IM, repeated every 2–3 min titrated to respiratory rate/ventilation; infusion if re-sedation (long-acting opioid) and observe for recurrence.",
+   "Tricyclic antidepressant poisoning with wide QRS/arrhythmia/hypotension: sodium bicarbonate 8.4% IV on toxicology advice, correct potassium, benzodiazepine for seizures; avoid flumazenil and phenytoin.",
+   "Salicylate, lithium, digoxin, iron, carbon monoxide, organophosphate and other specific poisonings: antidote/elimination treatment (e.g. urinary alkalinisation, dialysis, digoxin-specific antibody, atropine) only per TOXBASE/toxicology — doses are agent- and level-specific and must not be guessed.",
+   "Activated charcoal 50 g PO only within 1 hour, protected airway and TOXBASE advice; assess self-harm risk, capacity and safeguarding before discharge."
+  ],
+  "safety": "Staggered paracetamol overdose cannot be assessed by nomogram alone; acetylcysteine anaphylactoid reactions are managed by pausing/slowing infusion and antihistamine per protocol, not abandoning treatment without toxicology advice.",
+  "source": "BNF Emergency treatment of poisoning and acetylcysteine monograph; TOXBASE/NPIS; NICE NG225 Self-harm (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Head injury",
+  "title": "Head injury — imaging, tranexamic acid and neuroprotection (adult)",
+  "lines": [
+   "ABCDE, GCS/pupils, glucose, protect airway if GCS ≤8, treat hypoxia/hypotension aggressively (secondary brain injury prevention), C-spine precautions where indicated.",
+   "CT head within 1 hour if GCS <13, GCS <15 at 2 hours, suspected open/depressed/basal skull fracture, post-traumatic seizure, focal neurology or >1 vomit; within 8 hours for loss of consciousness/amnesia with age ≥65, bleeding disorder, dangerous mechanism or >30 min retrograde amnesia, and consider within 8 hours if on anticoagulant/antiplatelet (other than aspirin alone) with no other indication.",
+   "Suspected moderate/severe traumatic brain injury (GCS ≤12) without active extracranial bleeding: consider tranexamic acid 2 g IV bolus within 2 hours of injury, before imaging, per NICE NG232/local major-trauma protocol; do not give >3 hours after injury.",
+   "Reverse anticoagulation immediately if intracranial bleed on CT (see anticoagulant-effect card) and discuss with neurosurgery for haematoma, depressed fracture, CSF leak or deteriorating GCS.",
+   "Analgesia e.g. paracetamol 1 g PO/IV every 6 hours (max 4 g/day, reduce if <50 kg/liver disease); avoid NSAIDs/sedation masking neurology until imaging/senior review where bleeding risk is a concern; antiemetic as needed.",
+   "Admit for neuro-observations if CT abnormal, GCS not back to normal, vomiting, anticoagulant use or unsafe discharge; give written head-injury advice and return precautions if discharged."
+  ],
+  "safety": "Tranexamic acid benefit is time-dependent and for selected moderate/severe TBI — it is not for minor head injury; a normal early CT does not exclude delayed bleed in anticoagulated patients.",
+  "source": "NICE NG232 Head injury: assessment and early management; CRASH-3 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Delirium from infection",
+  "title": "Delirium precipitated by infection — treat cause first (adult)",
+  "lines": [
+   "Delirium is a medical emergency: identify and treat the infection source (cultures, lactate, source-directed antibiotics per local antimicrobial policy/sepsis pathway, fluids/oxygen as indicated) and other precipitants — hypoxia, dehydration, pain, urinary retention, constipation, electrolytes, culprit drugs.",
+   "Non-drug care for all: reorientation, glasses/hearing aids, hydration/nutrition, mobilisation, sleep hygiene, familiar staff/family, avoid catheter/restraint where possible; review and stop anticholinergics and unnecessary sedatives/opioids.",
+   "No antipsychotic for delirium itself, hypoactive delirium, or confusion alone.",
+   "Only if severe distress or risk to patient/others persists despite treating causes and de-escalation: haloperidol 0.5 mg PO (IM if oral route impossible), reassess and titrate cautiously to lowest effective dose, shortest duration, review daily and stop as delirium resolves.",
+   "Parkinson disease/Lewy body dementia, prolonged QTc or haloperidol contraindication: avoid haloperidol — seek geriatrics/psychiatry advice; lorazepam 0.5–1 mg PO/IM may be preferred in alcohol-withdrawal delirium or Lewy body disease, specialist-guided."
+  ],
+  "safety": "Check ECG/QTc, potassium/magnesium and interacting QT-prolonging drugs before haloperidol; antipsychotics increase stroke/mortality risk in older people with dementia and do not shorten delirium.",
+  "source": "NICE CG103 Delirium in hospital and long-term care; SIGN 157 (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Anticoagulant or antiplatelet effect",
+  "title": "Anticoagulant or antiplatelet effect with bleeding — reversal (adult)",
+  "lines": [
+   "Assess bleeding severity/site, stop the drug, ABCDE, large-bore access, group-and-save/crossmatch, FBC/coagulation/renal function, last dose and indication (mechanical valve/stent changes risk); involve haematology early. No reversal is needed for drug effect without bleeding or urgent procedure — withhold and seek advice.",
+   "Warfarin major/life-threatening bleeding: 4-factor PCC IV by INR/weight (typically 25–50 units/kg) PLUS phytomenadione (vitamin K) 5–10 mg slow IV; recheck INR. High INR without bleeding: withhold warfarin ± oral vitamin K 1–5 mg by INR per BNF/local policy, no routine PCC.",
+   "Dabigatran major bleeding/urgent surgery: idarucizumab 5 g IV (two 2.5 g doses).",
+   "Apixaban/rivaroxaban/edoxaban major bleeding: haematology-directed 4-factor PCC IV (commonly 25-50 units/kg) in UK practice. Andexanet alfa is NICE-recommended only for life-threatening gastrointestinal bleeding on apixaban/rivaroxaban — not intracranial bleeding, and not edoxaban. Vitamin K/FFP do not reverse DOACs.",
+   "Unfractionated heparin: protamine sulfate IV, dose falling with time since heparin — about 1 mg per 100 units if within 30 minutes, 0.5-0.75 mg per 100 units at 30-60 minutes, 0.375-0.5 mg per 100 units at 60-120 minutes, 0.25-0.375 mg per 100 units after 2 hours; maximum single dose 50 mg, given slowly at no more than 5 mg/minute. LMWH reversal by protamine is partial — haematology advice.",
+   "Antiplatelet effect (aspirin/clopidogrel/ticagrelor): no specific antidote; stop drug if bleeding outweighs thrombotic risk, local haemostasis/transfusion support; routine platelet transfusion is not recommended in spontaneous ICH and is specialist-directed elsewhere (e.g. urgent neurosurgery). Tranexamic acid 1 g IV over 10 min may be an adjunct in major trauma/mucosal bleeding per protocol, not a platelet antidote."
+  ],
+  "safety": "Reversal is prothrombotic — mechanical valves, recent stents/PE need cardiology/haematology balancing; PCC/andexanet/protamine dosing must be checked against local protocol and product.",
+  "source": "BNF anticoagulant reversal monographs; BSH/UK local reversal practice; NICE NG128 for ICH (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Gambling disorder",
+  "title": "Gambling disorder — psychological treatment first (adult)",
+  "lines": [
+   "No routine drug treatment: refer/self-refer to specialist gambling treatment service; assess gambling harms, debt, mental health, suicide risk, substance use and safeguarding, and offer family/affected-other support.",
+   "First-line treatment is gambling-specific psychological therapy, e.g. group or individual CBT (typically 8–14 sessions) with relapse-prevention work, plus brief/motivational interventions and practical barriers (self-exclusion schemes, bank gambling blocks, limiting access to money).",
+   "Treat comorbid depression/anxiety/substance misuse on their own merits; antidepressants/antipsychotics are not treatments for gambling disorder itself.",
+   "Naltrexone is off-label for gambling and only to be considered by/under an appropriately qualified specialist if psychological therapy has not achieved desired outcomes or repeated relapses occur, with continued psychological therapy; dose, liver-function and safety monitoring are specialist-directed — do not start in general practice/ED."
+  ],
+  "safety": "Ask directly about suicidal thoughts and financial crisis; naltrexone blocks opioid analgesia and can cause nausea/liver injury — specialist supervision and opioid-free status required.",
+  "source": "NICE NG248 Gambling-related harms: identification, assessment and management (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Opioid harm or opioid use disorder",
+  "title": "Opioid harm and opioid use disorder — naloxone and substitution referral (adult)",
+  "lines": [
+   "Overdose/respiratory depression: naloxone titrated to breathing — 400 micrograms IV/IM initially if apnoeic/severely depressed (smaller titrated IV doses if breathing), repeat every 2–3 min as needed, observe for re-sedation and consider infusion for long-acting opioids.",
+   "Offer take-home naloxone (IM or intranasal kit per local supply) with training for patient and family/peers, plus harm reduction: do not use alone, avoid mixing with alcohol/benzodiazepines, safer injecting, BBV testing/vaccination and wound care.",
+   "Opioid substitution treatment only via specialist drug service: methadone PO (typical start 10–30 mg once daily, titrated slowly; usual maintenance 60–120 mg daily) OR buprenorphine sublingual (typical start 4–8 mg once daily when in withdrawal, usual maintenance 12–16 mg daily, max per BNF) — verify existing dose with service/pharmacy before prescribing in hospital.",
+   "Buprenorphine prolonged-release injection and naltrexone relapse prevention are specialist options for selected patients; lofexidine is a specialist option for withdrawal symptoms in people declining/not needing substitution.",
+   "Continue prescribed substitution during admission once verified; treat pain adequately (substitution dose is not analgesia) and plan discharge linkage to community service."
+  ],
+  "safety": "Methadone accumulates over days and prolongs QT — low starting dose, interaction check (CYP inhibitors, QT drugs, sedatives); buprenorphine started too early precipitates withdrawal; never guess a community methadone/buprenorphine dose.",
+  "source": "NICE TA114 Methadone/buprenorphine for opioid dependence; NICE CG52 Opioid detoxification; UK drug misuse clinical guidelines (Orange Book) (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Sodium disorder",
+  "title": "Sodium disorder — safety card: direction, speed and cause (adult)",
+  "lines": [
+   "First establish direction and chronicity: hyponatraemia vs hypernatraemia, acute (<48 h) vs chronic/unknown, symptoms, volume status, glucose (correct sodium for hyperglycaemia), drugs (thiazides, SSRIs, carbamazepine, desmopressin), adrenal/thyroid/renal causes and urine sodium/osmolality — treatment differs completely by cause, so no single prescription fits this label.",
+   "Severe symptomatic hyponatraemia (seizures, coma, severe confusion/vomiting): hypertonic saline 3% 100–150 mL IV over 10–20 min, repeat up to twice with sodium checks, aiming for an initial rise of 4–6 mmol/L and symptom relief, in HDU/ICU with specialist input.",
+   "Correction limits: do not raise sodium by more than 10 mmol/L in first 24 h (8 mmol/L if high osmotic-demyelination risk: alcohol misuse, malnutrition, liver disease, hypokalaemia, very low sodium) and 8 mmol/L in each subsequent 24 h; check sodium every 2–4 hours during active correction.",
+   "Chronic/asymptomatic hyponatraemia: treat cause, stop culprit drugs, fluid restriction for SIADH or isotonic fluids for hypovolaemia per specialist advice; no routine hypertonic saline, vaptan or demeclocycline without specialist input.",
+   "Hypernatraemia: usually water deficit — replace water enterally if possible, otherwise hypotonic IV fluid (e.g. glucose 5%) calculated to water deficit and ongoing losses, lowering sodium by no more than about 10 mmol/L per 24 h in chronic hypernatraemia; treat diabetes insipidus cause-specifically (desmopressin only for central DI, specialist-directed)."
+  ],
+  "safety": "Over-rapid correction of chronic hyponatraemia causes osmotic demyelination; over-rapid lowering of chronic hypernatraemia causes cerebral oedema — frequent sodium checks and specialist advice are mandatory.",
+  "source": "European clinical practice guideline on hyponatraemia; US expert panel recommendations; BNF sodium disorders (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Respiratory acidosis",
+  "title": "Respiratory acidosis — ventilation and cause, not bicarbonate (adult)",
+  "lines": [
+   "Respiratory acidosis means hypoventilation: assess airway/breathing, blood gas (pH, PaCO2, PaO2, bicarbonate), consciousness and cause (COPD/asthma, opioid/sedative overdose, neuromuscular weakness, chest-wall/obesity hypoventilation, pneumonia/pulmonary oedema).",
+   "Controlled oxygen: target SpO2 88–92% if hypercapnia risk/chronic CO2 retention, otherwise 94–98%; recheck blood gas 30–60 min after oxygen changes — excess oxygen can worsen hypercapnia.",
+   "Acute hypercapnic respiratory failure with pH <7.35 and PaCO2 >6.5 kPa persisting after optimal medical therapy (e.g. COPD exacerbation): start non-invasive ventilation (BiPAP) in a monitored area per BTS/ICS criteria, reassess gas at about 1 hour; intubate/ICU if pH worsens, consciousness falls, airway unprotected or NIV fails.",
+   "Treat cause: bronchodilators and systemic corticosteroid/antibiotic only where indicated for COPD/asthma exacerbation, naloxone for opioid-induced hypoventilation, reversal of sedation, treatment of pneumonia/oedema/neuromuscular cause.",
+   "Do not give sodium bicarbonate for respiratory acidosis — it generates CO2 and does not fix ventilation; bicarbonate is only a specialist consideration in severe metabolic/mixed acidosis with effective ventilation."
+  ],
+  "safety": "Drowsiness with rising PaCO2 is an emergency; do not sedate, do not use uncontrolled high-flow oxygen in chronic hypercapnia, and agree escalation/ceiling-of-care early.",
+  "source": "BTS/ICS guideline for ventilatory management of acute hypercapnic respiratory failure; BTS emergency oxygen guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Lactic acidosis",
+  "title": "Lactic acidosis — restore perfusion and treat the cause (adult)",
+  "lines": [
+   "Lactic acidosis is a sign, not a diagnosis: find and treat the cause — sepsis/septic shock, hypovolaemia/haemorrhage, mesenteric/limb ischaemia, seizures, severe asthma/beta-agonists, metformin-associated lactic acidosis, liver failure, toxins (e.g. cyanide, salicylate, toxic alcohols) or thiamine deficiency.",
+   "Resuscitate perfusion: ABCDE, oxygen to target saturation, IV crystalloid boluses titrated to response where hypovolaemic/septic, early antibiotics and source control for sepsis, blood products/surgical referral for bleeding/ischaemia, vasopressors in critical care for shock.",
+   "Stop/Review culprits: withhold metformin in acute illness/AKI, review beta-agonist/theophylline/linezolid/propofol and alcohol use; give thiamine IV/PO if deficiency risk; check glucose, ketones, renal/liver function, electrolytes and repeat lactate/gas to track clearance.",
+   "No routine sodium bicarbonate for lactic acidosis: consider only on critical-care/nephrology advice for severe acidaemia (e.g. pH <7.1) with AKI/shock despite resuscitation, or specific indications such as life-threatening hyperkalaemia or sodium-channel-blocker toxicity.",
+   "Metformin-associated lactic acidosis with severe acidaemia, AKI or shock: urgent nephrology/critical-care discussion for haemodialysis; similarly dialysis may be needed for toxic-alcohol/salicylate poisoning per TOXBASE."
+  ],
+  "safety": "A normalising lactate does not replace source control; bicarbonate can worsen intracellular acidosis, hypernatraemia and CO2 load if ventilation is inadequate.",
+  "source": "Surviving Sepsis Campaign; BNF metformin/lactic acidosis; critical-care acid-base practice (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

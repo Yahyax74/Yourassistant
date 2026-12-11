@@ -1,0 +1,224 @@
+[
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Mild/intermittent: cetirizine 10 mg PO once daily as needed (alternatives: loratadine 10 mg PO once daily or fexofenadine 120 mg PO once daily), plus saline nasal irrigation and allergen avoidance where a trigger is identified.",
+   "Moderate–severe or persistent: mometasone furoate 50 micrograms/spray, 2 sprays into each nostril intranasally once daily, regularly during allergen exposure; reduce to 1 spray into each nostril once daily once controlled. Review after 2–4 weeks if symptoms persist.",
+   "If still uncontrolled despite correct technique and adherence: combination intranasal corticosteroid/antihistamine spray (e.g. fluticasone propionate/azelastine 50/137 micrograms, 1 spray into each nostril twice daily) or specialist/allergy referral; a short oral corticosteroid course only for severe uncontrolled symptoms significantly affecting quality of life."
+  ],
+  "name": "Allergic rhinitis",
+  "safety": "Teach spray technique (aim laterally, away from septum) to reduce epistaxis; maximal intranasal-steroid effect may take up to 2 weeks. Avoid sedating antihistamines and prolonged intranasal decongestants (rebound congestion). Cetirizine can still cause some drowsiness — caution with driving/alcohol.",
+  "source": "NICE CKS Allergic rhinitis; BNF (mometasone nasal, cetirizine)",
+  "title": "Allergic rhinitis — intranasal steroid first for persistent symptoms"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Mild–moderate Alzheimer's disease: donepezil 5 mg PO once daily (usually at bedtime) for at least 1 month, then increase to 10 mg PO once daily if tolerated and beneficial. Start only on the advice of a clinician with dementia expertise; first prescription may then be in primary care.",
+   "Alternatives (specialist choice): galantamine modified-release 8 mg PO once daily in the morning for 4 weeks, then 16 mg once daily (max 24 mg daily); or rivastigmine (oral or patch) per BNF titration.",
+   "Moderate disease intolerant/contraindicated to a cholinesterase inhibitor, or severe disease: memantine 5 mg PO once daily, increased by 5 mg at weekly intervals to 20 mg PO once daily. Memantine may also be added to a cholinesterase inhibitor in moderate disease and should be offered in addition in severe disease.",
+   "Continue long term with regular review of cognition, function, behaviour, weight, pulse and tolerability; do not stop solely because of disease severity."
+  ],
+  "name": "Alzheimer dementia",
+  "safety": "Cholinesterase inhibitors: bradycardia/syncope, nausea, diarrhoea, weight loss, vivid dreams, muscle cramps; caution in sick-sinus/conduction disease, asthma/COPD, peptic ulcer. Minimise anticholinergic burden. Memantine: dizziness, headache, constipation, hypertension; reduce dose in renal impairment and avoid in severe hepatic impairment. These drugs are symptomatic, not disease-modifying.",
+  "source": "NICE NG97 Dementia (incl. TA217 recommendations); BNF (donepezil, galantamine, memantine)",
+  "title": "Alzheimer dementia — cholinesterase inhibitor ± memantine (specialist-advised start)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "If presenting within 72 hours of onset: prednisolone 50 mg PO once daily for 10 days.",
+   "Alternative regimen if a reducing dose is preferred: prednisolone 60 mg PO once daily for 5 days, then reduce by 10 mg daily (total course 10 days).",
+   "Protect the eye on the affected side: lubricating eye drops/ointment, tape or patch the eye closed at night if closure is incomplete, and advise urgent review for eye pain/redness or visual change.",
+   "Do not use an antiviral alone; combined antiviral plus corticosteroid may give small additional benefit only on specialist advice."
+  ],
+  "name": "Bell palsy",
+  "safety": "Confirm a lower-motor-neurone pattern with forehead involvement and exclude stroke, Ramsay Hunt (vesicles), otitis, Lyme disease and other causes before labelling Bell palsy. Steroid cautions: hyperglycaemia/diabetes, hypertension, mood/sleep disturbance, dyspepsia — consider gastroprotection in those at GI risk. Benefit is time-critical; evidence is for treatment started within 72 hours.",
+  "source": "NICE CKS Bell's palsy; AAO-HNSF Bell's palsy guideline",
+  "title": "Bell palsy — early prednisolone plus eye protection"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Acute attack, one accessible joint: rest, cool packs, joint aspiration (send fluid for crystals, Gram stain and culture) with intra-articular corticosteroid injection by a trained clinician once sepsis is excluded — often sufficient alone.",
+   "Systemic option if injection not feasible: an oral NSAID at full anti-inflammatory dose with gastroprotection for the shortest period until the attack settles (e.g. naproxen 500 mg PO twice daily), adjusted to age, renal, GI and cardiovascular risk.",
+   "Alternative if NSAID unsuitable: prednisolone 20–30 mg PO once daily for about 5 days (taper if polyarticular/prolonged), or colchicine 500 micrograms PO 2–4 times daily until symptoms relieve (maximum 6 mg per course; do not repeat within 3 days), with dose reduction in older people and renal/hepatic impairment.",
+   "Recurrent attacks/chronic inflammatory CPPD: low-dose colchicine 0.5–1 mg PO daily and/or oral NSAID with gastroprotection may be used for prophylaxis; low-dose corticosteroid, hydroxychloroquine or methotrexate are specialist options. Asymptomatic chondrocalcinosis needs no treatment."
+  ],
+  "name": "Calcium pyrophosphate (CPPD) arthritis",
+  "safety": "CPPD can mimic septic arthritis and the two can coexist — aspirate and culture if fever, prosthetic joint, immunosuppression or any doubt; never inject steroid into a possibly infected joint. NSAIDs: GI, renal and cardiovascular toxicity, especially in older patients. Colchicine has a narrow therapeutic index: stop for diarrhoea/vomiting, avoid in severe renal/hepatic impairment, and check CYP3A4/P-gp interactions (e.g. clarithromycin). No drug removes CPP crystals; allopurinol has no role unless gout coexists.",
+  "source": "EULAR recommendations for CPPD management (Ann Rheum Dis 2011); BNF (colchicine, NSAIDs, prednisolone)",
+  "title": "Acute CPP crystal arthritis — anti-inflammatory treatment; no crystal-removing drug"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Offer an ACE inhibitor or ARB, titrated to the highest tolerated licensed dose, if hypertension with urine ACR >30 mg/mmol; also if diabetes (type 1 or 2) with ACR ≥3 mg/mmol, or ACR ≥70 mg/mmol without diabetes (with nephrology referral). Monitor potassium and eGFR after starting and after each dose increase.",
+   "Add an SGLT2 inhibitor on top of optimised standard care (highest tolerated ACE inhibitor/ARB unless contraindicated) when NICE criteria are met: dapagliflozin 10 mg PO once daily (eGFR 20 to <45, or 45-90 with urine ACR 22.6 mg/mmol or more or type 2 diabetes) or empagliflozin 10 mg PO once daily (eGFR 20 to <45, or 45-90 with ACR 22.6 mg/mmol or more or type 2 diabetes).",
+   "Offer atorvastatin 20 mg PO once daily for cardiovascular prevention in CKD, unless contraindicated.",
+   "Control blood pressure, optimise diabetes care, advise smoking cessation, weight and exercise; review nephrotoxic drugs and avoid prolonged NSAID use."
+  ],
+  "name": "Chronic kidney disease",
+  "safety": "ACE inhibitor/ARB: cough, angioedema, hyperkalaemia, creatinine rise — recheck U&E/eGFR 1–2 weeks after initiation/titration and during intercurrent illness; contraindicated in pregnancy. SGLT2 inhibitors: genital mycotic infection, volume depletion/hypotension, euglycaemic ketoacidosis during illness/fasting (sick-day rules), not for type 1 diabetes or pregnancy; an early small eGFR dip is expected. Dose-adjust renally cleared drugs and refer per NG203 thresholds (e.g. rapid eGFR decline, ACR ≥70, resistant hypertension, suspected glomerular disease).",
+  "source": "NICE NG203 Chronic kidney disease; NICE TA1075 (dapagliflozin) and TA942 (empagliflozin); BNF",
+  "title": "CKD — renoprotection: ACE inhibitor/ARB, SGLT2 inhibitor, statin (by ACR/eGFR criteria)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Core treatment: reassurance, advice to keep active and avoid bed rest, and a structured group exercise programme (biomechanical, aerobic or mind–body); manual therapy only as part of a package including exercise, with psychological therapy where indicated.",
+   "Consider an oral NSAID at the lowest effective dose for the shortest possible time, e.g. naproxen 250–500 mg PO twice daily with gastroprotection where GI risk exists, with ongoing review of GI, cardiovascular and renal risk.",
+   "Do not offer paracetamol alone, opioids for chronic low back pain, gabapentinoids/antiepileptics, antidepressants, or benzodiazepines for low back pain itself.",
+   "Reassess for red flags and specific causes (inflammatory, infective, malignant, cauda equina) at each review; do not routinely image non-specific back pain."
+  ],
+  "name": "Chronic low back pain",
+  "safety": "NSAIDs: GI bleeding, renal impairment, hypertension/heart failure and cardiovascular events — particular caution in older patients and with anticoagulants, ACE inhibitors/ARBs, diuretics or SSRIs; add a PPI for those at GI risk. Long-term opioids cause dependence, tolerance and hyperalgesia without sustained benefit in chronic back pain — taper and stop if already prescribed, with support. Urgent referral for cauda equina features, progressive neurology or suspected serious pathology.",
+  "source": "NICE NG59 Low back pain and sciatica in over 16s; BNF (naproxen)",
+  "title": "Chronic low back pain — exercise first; NSAID short-term only"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Stroke prevention: offer a DOAC if CHA₂DS₂-VASc ≥2 (consider if score 1 in men; do not offer if under 65 with sex as the only risk factor), taking bleeding risk into account. Example: apixaban 5 mg PO twice daily; reduce to 2.5 mg PO twice daily if at least two of: age ≥80 years, weight ≤60 kg, creatinine ≥133 micromol/L. Also reduce apixaban to 2.5 mg twice daily if CrCl is 15-29 mL/min, regardless of the two-of-three rule.",
+   "Alternatives: rivaroxaban 20 mg PO once daily with food (15 mg daily if CrCl 15–49 mL/min), edoxaban 60 mg PO once daily (30 mg if CrCl 15–50, weight ≤60 kg or certain P-gp inhibitors), or dabigatran 150 mg PO twice daily (110 mg twice daily if age 80 or over or on verapamil; consider 110 mg twice daily if age 75-80, CrCl 30-50 mL/min, gastritis/oesophagitis/reflux, or high bleeding risk). Warfarin (INR 2.0–3.0) if a DOAC is contraindicated, e.g. mechanical valve or moderate–severe mitral stenosis.",
+   "Rate control (first line for most): bisoprolol 2.5–10 mg PO once daily, or a rate-limiting calcium-channel blocker (diltiazem or verapamil); add digoxin if monotherapy is inadequate, or use digoxin monotherapy only if sedentary/non-paroxysmal or other drugs are ruled out. Initial resting rate target <110 bpm.",
+   "Do not offer aspirin alone for stroke prevention, and do not withhold anticoagulation solely because of age or falls risk. Treat underlying causes and cardiovascular risk factors; consider rhythm control/referral if symptomatic despite rate control."
+  ],
+  "name": "Atrial fibrillation",
+  "safety": "Check renal function (CrCl), weight, age and interacting drugs before choosing DOAC dose; review bleeding risk (ORBIT), blood pressure, alcohol, NSAIDs/antiplatelets and adherence, and correct modifiable factors rather than withholding anticoagulation. Beta-blocker/rate-limiting calcium-channel blocker: bradycardia, hypotension, bronchospasm (beta-blocker), worsening heart failure; avoid combining beta-blocker with verapamil/diltiazem without specialist advice, and avoid rate-limiting calcium-channel blockers in HFrEF. Haemodynamic instability needs emergency electrical cardioversion without delaying for anticoagulation. Edoxaban may be less effective at high CrCl (>95 mL/min) — specialist advice.",
+  "source": "NICE NG196 Atrial fibrillation; BNF (apixaban, bisoprolol)",
+  "title": "Atrial fibrillation — anticoagulate by stroke risk; rate control"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Before stepping up: check adherence, inhaler technique, smoking/vaping, triggers, comorbidities and whether the diagnosis is correct. Do not prescribe a SABA without an inhaled corticosteroid.",
+   "If uncontrolled on as-needed low-dose ICS/formoterol (AIR): switch to low-dose MART — the same ICS/formoterol inhaler taken daily plus as reliever, e.g. budesonide/formoterol 200/6 micrograms, 1 inhalation twice daily maintenance plus 1 inhalation as needed for symptoms (max 6 inhalations on one occasion, max 8 inhalations/day; up to 12/day only briefly with medical assessment). Only ICS/formoterol products licensed for AIR/MART may be used this way.",
+   "If still uncontrolled: increase to moderate-dose MART (increase the maintenance element, e.g. budesonide/formoterol 200/6, 2 inhalations twice daily maintenance plus as-needed reliever within the same daily maximum), and review 8–12 weeks after each change.",
+   "If still uncontrolled on moderate-dose MART: check FeNO and blood eosinophils — refer to an asthma specialist if raised; if not raised, trial a leukotriene receptor antagonist or a LAMA for 8–12 weeks, and refer if control remains inadequate."
+  ],
+  "name": "Asthma, suboptimally controlled",
+  "safety": "Frequent reliever use signals poor control and exacerbation risk — give a written asthma action plan and clear thresholds for seeking help/oral steroids. ICS: oral candidiasis and dysphonia (rinse mouth, spacer where appropriate); higher doses add systemic effects. Formoterol: tremor, palpitations, hypokalaemia at high doses. Confirm the patient understands MART dosing and does not also use a separate SABA reliever unless advised. Montelukast carries a neuropsychiatric warning — counsel and review.",
+  "source": "BTS/NICE/SIGN NG245 Asthma (2024); BNF (budesonide with formoterol)",
+  "title": "Asthma suboptimally controlled — step up AIR → MART (never SABA alone)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First choice (oral unless unable to take oral or severely unwell): flucloxacillin 500 mg–1 g PO four times daily for 5–7 days (the 1 g four-times-daily dose is off-label but NICE-recommended).",
+   "Penicillin allergy or flucloxacillin unsuitable (non-pregnant adults): clarithromycin 500 mg PO twice daily for 5–7 days, or doxycycline 200 mg PO on day 1 then 100 mg PO once daily (total 5–7 days); erythromycin 500 mg PO four times daily for 5–7 days in pregnancy.",
+   "Severely unwell/unable to take oral: flucloxacillin 1–2 g IV four times daily, review IV-to-oral switch by 48 hours. Mark the edge, elevate the limb, give analgesia/antipyretics, and review response within 48–72 hours; a longer course (up to 14 days) may be needed, but full skin resolution at 5–7 days is not expected."
+  ],
+  "name": "Cellulitis (non-purulent)",
+  "safety": "Exclude mimics (venous insufficiency, inflammatory reaction, bite, DVT) and look for abscess/pus, necrotising infection (pain out of proportion, bullae, crepitus, rapid spread), sepsis and infection near the eyes/nose — these need urgent referral/specialist advice and different cover. Flucloxacillin: take on an empty stomach; rare cholestatic jaundice/hepatitis (risk higher with longer courses/older age) and interstitial nephritis. Clarithromycin: QT prolongation and many interactions (e.g. statins). Doxycycline: photosensitivity, oesophagitis, avoid in pregnancy.",
+  "source": "NICE NG141 Cellulitis and erysipelas: antimicrobial prescribing; BNF (flucloxacillin)",
+  "title": "Non-purulent cellulitis — flucloxacillin first line"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "For moderate–severe alcohol dependence after successful assisted withdrawal, with psychosocial support and at least monthly supervision for 6 months: acamprosate PO with meals — 666 mg three times daily if ≥60 kg; if <60 kg, 666 mg at breakfast, 333 mg at midday and 333 mg at night. Start as soon as possible after abstinence is achieved; continue up to 6–12 months if benefiting, and maintain through a temporary relapse.",
+   "Alternative: naltrexone 25 mg PO once daily initially, increasing to 50 mg PO once daily if tolerated, for up to 6 months or longer if benefiting; stop if drinking persists 4–6 weeks after starting.",
+   "Alternative for selected, motivated patients aiming for abstinence under supervision: disulfiram 200 mg PO once daily (may increase if alcohol is tolerated without reaction; usual maximum 500 mg daily), started at least 24 hours after the last drink.",
+   "For people drinking at high-risk levels who do not need immediate complete abstinence and have no physical withdrawal: nalmefene 18 mg PO once daily as needed (one tablet, preferably 1–2 hours before anticipated drinking), only with psychosocial support and after reassessment at 2 weeks, per NICE TA325."
+  ],
+  "name": "Alcohol use disorder",
+  "safety": "Check LFTs, U&E and renal function before starting. Acamprosate: diarrhoea; avoid in severe renal impairment. Naltrexone: hepatotoxicity, nausea/headache; contraindicated with current opioid use/dependence and blocks opioid analgesia — issue an alert card. Disulfiram: severe reaction with any alcohol (including in medicines/foods), hepatotoxicity, neuropathy, psychosis; contraindicated in pregnancy, severe cardiac disease, hypertension, stroke and severe mental illness — requires informed consent and supervision. Manage withdrawal, thiamine deficiency risk, liver disease and comorbidity separately; these drugs do not treat withdrawal.",
+  "source": "NICE CG115 Alcohol-use disorders; NICE TA325 (nalmefene); BNF (acamprosate, naltrexone, disulfiram)",
+  "title": "Alcohol dependence — relapse-prevention drugs after withdrawal, with psychosocial support"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Offer high-intensity psychological therapy (e.g. CBT) and/or drug treatment by shared decision; drug treatment is not the only option and low-intensity interventions come first for milder presentations.",
+   "First-line drug: sertraline 50 mg PO once daily (unlicensed for GAD but the NICE-recommended, most cost-effective SSRI; some formularies start 25 mg daily for 1 week to reduce initial jitteriness), titrated by response/tolerability up to 200 mg daily. Review every 2–4 weeks in the first 3 months, then every 3 months.",
+   "If not tolerated or no improvement after a 12-week course: switch to an alternative SSRI (e.g. escitalopram 10 mg PO once daily, max 20 mg daily; max 10 mg daily if over 65) or an SNRI (e.g. venlafaxine MR 75 mg PO once daily (do not exceed 75 mg daily in primary care for GAD without specialist advice); or duloxetine).",
+   "If SSRIs/SNRIs are not tolerated: pregabalin 150 mg PO daily in 2–3 divided doses, increased at weekly intervals to a maximum of 600 mg daily in divided doses (specialist-aware prescribing). Continue effective treatment for at least 12 months after remission before gradual taper."
+  ],
+  "name": "Anxiety",
+  "safety": "Warn about initial increased anxiety/agitation, nausea, sexual dysfunction, hyponatraemia (especially older patients), bleeding risk with NSAIDs/anticoagulants, and discontinuation symptoms — taper slowly, never stop abruptly. Monitor suicidal thoughts, particularly under age 30 and in the first weeks. Do not offer benzodiazepines for GAD except short-term (2–4 weeks maximum) in crisis, and do not use antipsychotics in primary care for GAD. Pregabalin: sedation, dizziness, weight gain, misuse/dependence potential — assess risk and review regularly.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder; BNF (sertraline, escitalopram, pregabalin)",
+  "title": "Generalised anxiety disorder — drug treatment (adult)"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Severity condition: use this card only for MORE SEVERE major depression — moderate–severe symptoms with marked functional impairment (e.g. PHQ-9 ≥16), not for less severe/subthreshold or mild depression, where psychological/self-help options come first and antidepressants are not routinely first line.",
+   "Offer an antidepressant (usually an SSRI) and/or high-intensity psychological therapy (CBT/IPT), frequently combined, by shared decision. Example: sertraline 50 mg PO once daily, titrated by response/tolerability up to 200 mg daily; alternatives include fluoxetine 20 mg PO once daily, citalopram 20 mg PO once daily (max 40 mg; max 20 mg if over 65) or escitalopram 10–20 mg PO once daily.",
+   "Review within 1–2 weeks of starting (weekly if high suicide risk or under 30), then at 2–4 weeks; allow 4–6 weeks at a therapeutic dose before judging response. If inadequate: check adherence/dose, then switch antidepressant or seek specialist advice for combination/augmentation.",
+   "Continue for at least 6 months after remission in a first episode, at least 2 years if recurrent, and consider longer/indefinite treatment after severe or multiple episodes; taper slowly over at least 4 weeks when stopping."
+  ],
+  "name": "Major depression",
+  "safety": "Assess suicide risk, psychotic features, bipolar history (screen for mania before starting), self-neglect and safeguarding at every contact — severe depression with psychosis, high risk or failure to respond needs urgent specialist/crisis referral. SSRIs: initial agitation/anxiety and possible early increase in suicidal thoughts, GI upset, sexual dysfunction, hyponatraemia, bleeding with NSAIDs/anticoagulants, serotonin syndrome with interacting drugs (e.g. tramadol, triptans, MAOIs), and discontinuation symptoms if stopped abruptly. Citalopram/escitalopram prolong QT — respect dose caps and check interactions/ECG where indicated.",
+  "source": "NICE NG222 Depression in adults; BNF (sertraline and other SSRIs)",
+  "title": "Major depression, more severe — antidepressant plus high-intensity therapy"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "No routine antiviral or other specific drug treatment for uncomplicated acute viral hepatitis (hepatitis A and E are self-limiting; most acute hepatitis B in adults resolves spontaneously). Care is supportive: rest as needed, adequate hydration and nutrition, and antiemetics only if required.",
+   "Stop alcohol and review/stop potentially hepatotoxic medicines (including unnecessary paracetamol and herbal supplements); do not restrict protein in uncomplicated disease and do not give vitamins as treatment.",
+   "Test to identify the virus (HAV IgM, HBsAg/anti-HBc IgM, anti-HCV/HCV RNA, HEV where indicated), check LFTs, bilirubin, INR, FBC and renal function, and arrange follow-up to confirm resolution — and, for hepatitis B/C, to detect progression to chronic infection needing specialist antiviral therapy.",
+   "Advise on transmission precautions, notify public health where required, and offer vaccination/post-exposure prophylaxis to contacts as indicated (e.g. hepatitis A/B vaccination; hepatitis B immunoglobulin plus vaccine for the newborn of an HBsAg-positive mother)."
+  ],
+  "name": "Acute viral hepatitis",
+  "safety": "Drowsiness/encephalopathy, coagulopathy (rising INR), hypoglycaemia, persistent vomiting/dehydration or rapidly rising bilirubin suggest acute liver failure — urgent hospital/hepatology referral. Higher-risk groups: older adults, chronic liver disease, immunosuppression, and pregnancy (hepatitis E can be fulminant in pregnancy — exclude HEV urgently). Severe acute hepatitis B and acute hepatitis C need specialist assessment for possible antiviral therapy; do not start antivirals without hepatology advice.",
+  "source": "World Gastroenterology Organisation guideline: Management of acute viral hepatitis; NICE CKS Hepatitis A/B/C (supportive care and referral principles)",
+  "title": "Acute viral hepatitis — supportive care; identify the virus and watch for liver failure"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "First-line for symptoms ≥12 weeks: daily high-volume saline nasal irrigation (e.g. squeeze-bottle rinse) continued long term, plus an intranasal corticosteroid spray, e.g. mometasone furoate 50 micrograms/spray, 2 sprays into each nostril once daily, reducing to the lowest effective dose once controlled.",
+   "Continue for at least 8–12 weeks before judging response; teach correct spray technique (aim laterally) and adherence. Treat contributory allergic rhinitis/asthma and advise smoking cessation.",
+   "Do not use routine or repeated short-course oral antibiotics for chronic rhinosinusitis without an acute bacterial exacerbation; prolonged antibiotics, oral corticosteroids and other add-ons are specialist decisions. Refer to ENT if symptoms persist despite ~12 weeks of saline plus intranasal steroid, for endoscopy/CT and consideration of functional endoscopic sinus surgery."
+  ],
+  "name": "Chronic rhinosinusitis without polyps",
+  "safety": "Intranasal steroids: epistaxis, nasal irritation/crusting, headache; systemic effects are uncommon at licensed doses but use the lowest effective dose long term. Saline irrigation: use sterile/previously boiled water as directed to avoid introducing infection. Red flags needing urgent ENT/ophthalmology assessment: orbital swelling, proptosis, diplopia/vision change, severe headache, neurological signs, or unilateral blood-stained discharge/mass. Check for dental (odontogenic) source in unilateral maxillary disease.",
+  "source": "EPOS 2020 (European Position Paper on Rhinosinusitis and Nasal Polyps); BMJ Best Practice Chronic rhinosinusitis without nasal polyps; BNF (mometasone nasal)",
+  "title": "Chronic rhinosinusitis without polyps — saline irrigation plus intranasal steroid"
+ },
+ {
+  "audience": [
+   "adult"
+  ],
+  "lines": [
+   "Non-septic bursitis or tendon problem: rest from aggravating activity/pressure for 2–3 days (avoid prolonged immobilisation, especially of the shoulder), ice pack wrapped in a towel for 10–20 minutes every 2–3 hours in the first days, support/compression or padding as appropriate, then graduated mobilisation and physiotherapy/loading exercises.",
+   "Analgesia: paracetamol 1 g PO four times daily as needed (max 4 g/day, less if low weight/liver risk), and/or topical diclofenac 1% gel applied to the affected area 3–4 times daily (or ibuprofen 5% gel up to 3 times daily) for up to 1–2 weeks.",
+   "If pain/inflammation persists and no contraindication: a short oral NSAID course at the lowest effective dose, e.g. ibuprofen 400 mg PO three times daily with food (or naproxen 250–500 mg PO twice daily), with gastroprotection where GI risk exists; stop topical NSAID while on oral NSAID.",
+   "Persistent non-septic bursitis despite conservative care: consider aspiration and/or corticosteroid injection into the bursa by a trained clinician, and physiotherapy referral. Do not inject corticosteroid into or around a tendon as routine tendinopathy treatment — loading/physiotherapy first, specialist advice for any peritendinous injection (rupture risk)."
+  ],
+  "name": "Bursitis or tendon problem",
+  "safety": "Exclude septic bursitis (fever, spreading erythema, warmth, wound, immunosuppression) — do not inject steroid if infection is possible; septic bursitis needs antibiotics, e.g. flucloxacillin 500 mg to 1 g PO four times daily for at least 7 days (clarithromycin 500 mg twice daily if penicillin-allergic), adjusted by culture/local policy, and often aspiration/referral. Also exclude gout/crystal disease, fracture and tendon rupture (sudden pop, weakness, palpable gap — urgent referral, especially Achilles). NSAIDs: GI, renal, cardiovascular and asthma cautions, interactions with anticoagulants/ACE inhibitors/diuretics; topical NSAIDs can still cause skin reactions and systemic effects if overused. Avoid repeated steroid injections around weight-bearing tendons (rupture risk).",
+  "source": "NHS Conditions: Bursitis and Tendonitis; American College of Rheumatology Tendinitis (Bursitis); BNF (topical diclofenac, ibuprofen, paracetamol)",
+  "title": "Bursitis/tendinopathy — load modification, ice, topical/oral NSAID"
+ }
+]

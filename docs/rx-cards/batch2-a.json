@@ -1,0 +1,208 @@
+[
+ {
+  "name": "Obstructive sleep apnoea",
+  "exclude": "No drug treatment: management is CPAP (first-line for moderate/severe or symptomatic mild disease), mandibular advancement device, weight/lifestyle measures and sleep-service referral (NICE NG202). Wakefulness-promoting drugs are specialist-only for residual sleepiness despite CPAP, so no general Rx dose card is safe or useful; advise on driving/DVLA rules and avoid sedatives/alcohol."
+ },
+ {
+  "name": "Fibromyalgia",
+  "title": "Fibromyalgia — antidepressant options (adult)",
+  "lines": [
+   "Core treatment is non-drug: explanation, graded exercise, sleep hygiene and psychological therapy; drugs are adjuncts only, as a time-limited trial with agreed goals.",
+   "Option 1 (pain/sleep predominant, off-label): amitriptyline 10 mg PO at night, increased by 10 mg every 1–2 weeks as tolerated to 25–50 mg at night; review benefit/harm and taper/stop if no worthwhile benefit.",
+   "Option 2 (pain with depression/anxiety, off-label for fibromyalgia in the UK): duloxetine 30 mg PO once daily for 1 week, then 60 mg PO once daily if tolerated.",
+   "Alternative SSRI/SNRI at usual BNF depression doses (e.g. sertraline or citalopram) may be considered for chronic primary pain after discussing benefits/harms.",
+   "Do not start opioids, gabapentinoids (pregabalin/gabapentin), NSAIDs, paracetamol, benzodiazepines or antipsychotics for fibromyalgia/chronic primary pain; review and taper legacy prescriptions that are not helping."
+  ],
+  "safety": "Amitriptyline: sedation, dry mouth, constipation, urinary retention, postural hypotension, QT prolongation — caution in older people, cardiac disease, glaucoma and with other serotonergic/QT-prolonging drugs. Duloxetine: nausea, hypertension, hyponatraemia, bleeding risk with NSAIDs/anticoagulants, discontinuation symptoms if stopped abruptly; avoid in severe hepatic impairment and uncontrolled hypertension.",
+  "source": "NICE NG193 Chronic pain (chronic primary pain, including fibromyalgia); BNF amitriptyline and duloxetine monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Diabetic kidney disease",
+  "title": "Diabetic kidney disease — kidney-protective treatment (adult, type 2 diabetes)",
+  "lines": [
+   "ACE inhibitor titrated to highest tolerated licensed dose, e.g. ramipril 1.25 mg PO once daily initially, increased stepwise as tolerated towards 10 mg PO once daily (ARB, e.g. losartan, if ACE inhibitor not tolerated; do not combine ACE inhibitor + ARB).",
+   "Add SGLT2 inhibitor: dapagliflozin 10 mg PO once daily (empagliflozin 10 mg PO once daily is an alternative where eligible), as add-on to optimised ACE inhibitor/ARB, within NICE eGFR/albuminuria criteria.",
+   "Consider finerenone (specialist-initiated) in stage 3-4 CKD (eGFR 25 or more) with albuminuria in type 2 diabetes despite optimised ACE inhibitor/ARB + SGLT2 inhibitor. Starting dose by eGFR: 10 mg PO once daily if eGFR 25 to <60, 20 mg PO once daily if eGFR 60 or more; target 20 mg once daily, adjusted by potassium/eGFR.",
+   "Atorvastatin 20 mg PO once daily for cardiovascular protection in CKD/diabetes, unless contraindicated, and optimise blood pressure, glycaemia, smoking, weight and salt intake."
+  ],
+  "safety": "ACE inhibitor/ARB: check potassium, creatinine/eGFR and blood pressure before and 1-2 weeks after starting/increasing. Finerenone: do not start if potassium >5.0 mmol/L (starting at 4.8-5.0 needs additional monitoring); recheck potassium and eGFR 4 weeks after starting, restarting or increasing the dose; stop if potassium >5.5 and restart at 10 mg once potassium is 5.0 or less. SGLT2 inhibitor: genital infection, volume depletion and euglycaemic ketoacidosis — sick-day rules. ACE inhibitor/ARB and finerenone are fetotoxic — avoid in pregnancy.",
+  "source": "NICE NG203 Chronic kidney disease; NICE TA1075 Dapagliflozin for CKD; NICE TA877 Finerenone for CKD in type 2 diabetes; BNF ramipril/finerenone (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Faecal impaction",
+  "title": "Faecal impaction — disimpaction (adult)",
+  "lines": [
+   "Hard stool, first choice: macrogol 3350 compound (full-strength sachets) 4 sachets PO on day 1, increased by 2 sachets per day up to maximum 8 sachets per day, total daily dose taken within a 6-hour period, usually for up to 3 days; each sachet dissolved in 125 mL water (8 sachets may be made up in 1 litre).",
+   "After disimpaction, switch to maintenance: macrogol full-strength 1 sachet PO 1–3 times daily, adjusted to soft regular stools (usual maintenance 1–2 sachets daily), and treat the underlying cause.",
+   "Soft stool, or still impacted after a few days of macrogol: add/switch to a stimulant, e.g. senna 7.5–15 mg PO at night (maximum 30 mg at night) or bisacodyl 5–10 mg PO at night, short-term.",
+   "Rectal measures (glycerol/bisacodyl suppositories, arachis oil or phosphate enema) may be needed if oral treatment fails or impaction is rectal — seek senior/specialist help if no response, vomiting, severe pain or suspected obstruction."
+  ],
+  "safety": "Exclude bowel obstruction/perforation before high-dose laxatives. In impaired cardiovascular function give no more than 2 full-strength sachets in any 1 hour and monitor fluids/electrolytes. Warn about overflow diarrhoea before impaction clears; review constipating drugs (opioids, anticholinergics, iron).",
+  "source": "BNF macrogol 3350 compound monograph; NICE CKS Constipation (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Osteoarthritis",
+  "title": "Osteoarthritis — analgesia alongside exercise/weight management (adult)",
+  "lines": [
+   "First-line drug for knee OA (consider for other joints): topical NSAID, e.g. ibuprofen 5% gel applied to the affected joint up to 3 times daily, or diclofenac 1% gel applied up to 4 times daily; review after 2–4 weeks.",
+   "Alternative topical if NSAID unsuitable/ineffective (knee/hand): capsaicin 0.025% cream applied sparingly to the affected joint 4 times daily (BNF; not in the NG226 visual summary).",
+   "If topical treatment is ineffective or unsuitable: oral NSAID at lowest effective dose for shortest time, e.g. naproxen 250–500 mg PO twice daily with food, or ibuprofen 400 mg PO three times daily, always with gastroprotection, e.g. omeprazole 20 mg PO once daily while on the NSAID.",
+   "Paracetamol 1 g PO four times daily (maximum 4 g/day, reduce in low body weight/liver disease) and weak opioids are not for routine use; only short-term if other options are unsuitable/ineffective and after discussing limited benefit and harms.",
+   "Intra-articular corticosteroid injection may be considered by a trained clinician if other treatments are ineffective/unsuitable or to support therapeutic exercise (benefit typically 2–10 weeks)."
+  ],
+  "safety": "Oral NSAIDs: gastrointestinal bleeding, renal impairment, hypertension/heart failure and cardiovascular events — check age, ulcer history, kidney function, blood pressure and interacting drugs (anticoagulants, antiplatelets, SSRIs, ACE inhibitors/diuretics); avoid in severe renal/heart failure and active ulcer. Capsaicin causes burning — wash hands, avoid eyes/broken skin. Do not offer glucosamine or strong opioids.",
+  "source": "NICE NG226 Osteoarthritis in over 16s; BNF topical NSAID/capsaicin/naproxen monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Panic disorder",
+  "title": "Panic disorder — drug treatment alongside psychological therapy (adult)",
+  "lines": [
+   "Offer psychological therapy (CBT) first/parallel; if drug treatment is chosen, first-line SSRI, e.g. sertraline 25 mg PO once daily for 1 week, then 50 mg PO once daily, increased in 50 mg steps at intervals of at least 1 week according to response/tolerability, maximum 200 mg once daily.",
+   "Alternative SSRI: citalopram 10 mg PO once daily initially, increased gradually in 10 mg steps to usual 20–30 mg once daily, maximum 40 mg once daily (maximum 20 mg once daily if over 65 years).",
+   "Continue effective treatment for at least 6–12 months after remission, then taper slowly; review within 2–4 weeks of starting and regularly thereafter.",
+   "Do not offer benzodiazepines, sedating antihistamines or antipsychotics for panic disorder (benzodiazepine only, if at all, as a very short-term crisis measure)."
+  ],
+  "safety": "Warn about initial increased anxiety/agitation, nausea and sleep disturbance in the first 1–2 weeks, and discontinuation symptoms if stopped abruptly. SSRIs: hyponatraemia, bleeding risk (especially with NSAIDs/anticoagulants), sexual dysfunction, serotonin syndrome with other serotonergic drugs; citalopram prolongs QT — check interacting drugs/ECG risk. Assess suicide risk, especially in younger adults.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder in adults; BNF sertraline/citalopram monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Generalised anxiety",
+  "title": "Generalised anxiety disorder — drug treatment (adult)",
+  "lines": [
+   "If the person chooses drug treatment (alongside/after psychological therapy): first-line sertraline 50 mg PO once daily (unlicensed for GAD — document informed consent), adjusted according to response/tolerability within the usual 50–200 mg once-daily range.",
+   "If sertraline is ineffective/not tolerated: another SSRI or an SNRI, e.g. venlafaxine modified-release 75 mg PO once daily (for GAD do not exceed 75 mg daily in primary care without specialist advice), or escitalopram 10 mg PO once daily, maximum 20 mg once daily (maximum 10 mg if over 65 years).",
+   "If SSRIs/SNRIs are not tolerated: pregabalin 75 mg PO twice daily initially, increased at weekly intervals according to response, maximum 300 mg twice daily — specialist/secondary-care advice preferred given dependence risk.",
+   "Continue effective treatment for at least 12 months after remission, then taper slowly. Benzodiazepines only as a short-term crisis measure, not for routine GAD; do not offer antipsychotics in primary care for GAD."
+  ],
+  "safety": "SSRIs/SNRIs: initial activation/anxiety, hyponatraemia, bleeding risk, sexual dysfunction, discontinuation symptoms — taper, do not stop abruptly. Venlafaxine: hypertension (check blood pressure), cardiac/QT effects and marked discontinuation syndrome. Pregabalin: sedation, dizziness, weight gain, dependence/misuse and respiratory depression with opioids/sedatives; taper slowly.",
+  "source": "NICE CG113 Generalised anxiety disorder and panic disorder in adults; BNF sertraline/venlafaxine/escitalopram/pregabalin monographs (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "BPPV",
+  "exclude": "No drug treatment: definitive treatment is canalith repositioning (Epley manoeuvre for posterior-canal BPPV, taught self-Epley/Brandt–Daroff as alternatives) after Dix–Hallpike testing (NICE CKS Vertigo; AAO-HNS BPPV guideline). Vestibular suppressants/betahistine are not recommended routinely — they do not treat the mechanical cause and can cause sedation/falls and delay compensation — so no Rx dose card is appropriate; a short-term antiemetic only for severe nausea/vomiting during an episode, and safety-netting/referral if atypical, persistent or with neurological features."
+ },
+ {
+  "name": "Carpal tunnel syndrome",
+  "title": "Carpal tunnel syndrome — conservative treatment (adult)",
+  "lines": [
+   "Mild/moderate symptoms: 6-week trial of conservative treatment — neutral-position night wrist splint and/or hand exercises/median-nerve mobilisation, activity modification, and treatment of underlying causes (e.g. diabetes, hypothyroidism, pregnancy).",
+   "Corticosteroid injection option (trained clinician, aseptic technique): methylprednisolone acetate 20 mg as a single injection into the carpal tunnel (some services use up to 40 mg); benefit is often short-term (weeks to a few months) and recurrence is common.",
+   "Simple analgesia for pain if needed, e.g. paracetamol 1 g PO four times daily (maximum 4 g/day) short-term; oral NSAIDs/steroids and diuretics are not disease-modifying treatments.",
+   "Refer for surgical decompression assessment if severe/progressive symptoms, constant numbness, thenar wasting/weakness, or failure of conservative treatment."
+  ],
+  "safety": "Injection risks: transient pain flare, skin depigmentation/fat atrophy, infection, tendon or median-nerve injury, and transient hyperglycaemia in diabetes. Avoid repeated injections without specialist advice. Do not delay referral in severe disease — permanent nerve damage can occur.",
+  "source": "NICE CKS Carpal tunnel syndrome; INSTINCTS trial (Lancet 2018) methylprednisolone 20 mg vs splinting (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Functional dyspepsia",
+  "title": "Functional dyspepsia — stepwise treatment (adult)",
+  "lines": [
+   "Test for and treat Helicobacter pylori if present (see H. pylori eradication card); review/stop culprits such as NSAIDs, and give lifestyle/dietary advice.",
+   "If H. pylori excluded/eradicated and symptoms persist: low-dose PPI or H2-receptor antagonist for 4 weeks, e.g. omeprazole 10–20 mg PO once daily, then use the lowest dose that controls symptoms, including on-demand/intermittent use; review and step down periodically.",
+   "If symptoms persist despite acid suppression (especially epigastric pain syndrome, specialist/gastroenterology advice): tricyclic neuromodulator off-label, e.g. amitriptyline 10–25 mg PO at night, increased gradually as tolerated towards 50 mg at night, with an 8–12 week trial before judging benefit.",
+   "Avoid long-term frequent antacids/alginates as sole therapy (short-term symptom relief only); prokinetics are not first-line and need specialist advice."
+  ],
+  "safety": "PPIs: headache, diarrhoea, hypomagnesaemia, B12 deficiency, bone fracture and C. difficile risk with long-term use — use lowest effective dose and review. Amitriptyline: sedation, dry mouth, constipation, urinary retention, postural hypotension and QT prolongation — caution in older people and cardiac disease. Alarm features (dysphagia, weight loss, vomiting, anaemia, GI bleeding, age-appropriate cancer risk) need urgent investigation, not empirical treatment.",
+  "source": "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults; ACG/CAG dyspepsia guideline for tricyclic use (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Helicobacter pylori gastritis",
+  "title": "Helicobacter pylori gastritis — eradication therapy (adult)",
+  "lines": [
+   "Confirm infection (urea breath test or stool antigen, off PPI for at least 2 weeks and antibiotics for 4 weeks) and check penicillin allergy and previous clarithromycin/metronidazole exposure before choosing the regimen.",
+   "First-line, no penicillin allergy, 7 days, all twice daily PO: omeprazole 20 mg twice daily (or equivalent PPI twice daily) PLUS amoxicillin 1 g twice daily PLUS clarithromycin 500 mg twice daily OR metronidazole 400 mg twice daily (whichever not previously used / lowest acquisition cost per local policy).",
+   "Penicillin allergy, 7 days, all twice daily PO: omeprazole 20 mg twice daily PLUS clarithromycin 250 mg twice daily PLUS metronidazole 400 mg twice daily.",
+   "If symptoms persist after first-line treatment: second 7-day twice-daily course of PPI plus amoxicillin 1 g twice daily plus whichever of clarithromycin 500 mg twice daily or metronidazole 400 mg twice daily was not used first-line; if both were used, or penicillin allergy with previous clarithromycin, seek gastroenterology/microbiology advice (e.g. bismuth quadruple therapy).",
+   "Confirm eradication where indicated (e.g. peptic ulcer, persistent symptoms) with breath/stool antigen test at least 4 weeks after antibiotics and 2 weeks off PPI."
+  ],
+  "safety": "Check interactions: clarithromycin is a strong CYP3A4 inhibitor (e.g. statins, colchicine, some anticoagulants) and prolongs QT; metronidazole — avoid alcohol during and for 48 hours after, interacts with warfarin. Counsel on taste disturbance, nausea, diarrhoea and completing the course; rising clarithromycin resistance means local antimicrobial policy may prefer 14-day or bismuth-based regimens — follow local guidance where it differs.",
+  "source": "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults, H. pylori testing and eradication (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Impetigo",
+  "title": "Impetigo — antimicrobial treatment (adult)",
+  "lines": [
+   "Localised non-bullous impetigo, not systemically unwell/at high risk: hydrogen peroxide 1% cream applied topically 2–3 times daily for 5 days, plus hygiene measures.",
+   "If hydrogen peroxide unsuitable (e.g. near eyes) or ineffective: fusidic acid 2% cream/ointment applied topically 3 times daily for 5 days; mupirocin 2% ointment 3 times daily for 5 days if fusidic acid resistance suspected/confirmed.",
+   "Widespread non-bullous impetigo: topical treatment as above OR oral antibiotic, by extent/preference. Bullous impetigo, systemically unwell or high risk of complications: flucloxacillin 500 mg PO four times daily for 5 days (extend to 7 days by clinical judgement).",
+   "Penicillin allergy: clarithromycin 250–500 mg PO twice daily for 5 days (500 mg twice daily if severe); in pregnancy use erythromycin instead — check BNF/local policy. Do not combine topical plus oral antibiotics."
+  ],
+  "safety": "Advise on contagion, hand hygiene, not sharing towels, and exclusion from school/work until lesions are crusted/healed or 48 hours after starting antibiotics. Repeated/extended fusidic acid or mupirocin promotes resistance. Seek review if spreading, painful, febrile, or no improvement — consider swab, cellulitis, MRSA and post-streptococcal complications.",
+  "source": "NICE NG153 Impetigo: antimicrobial prescribing (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Migraine aura",
+  "title": "Migraine with aura — acute treatment and contraception safety (adult)",
+  "lines": [
+   "Take acute treatment at the start of the headache phase, not during aura (unless aura and headache start together): sumatriptan 50–100 mg PO as a single dose, may repeat after at least 2 hours if migraine recurs, maximum 300 mg in 24 hours.",
+   "Combine/choose by severity and response: paracetamol 1 g PO (maximum 4 g/day) or an NSAID, e.g. naproxen 500 mg PO or ibuprofen 400 mg PO, with an antiemetic if nauseated, e.g. metoclopramide 10 mg PO (maximum 30 mg/day, short-term) or prochlorperazine 10 mg PO.",
+   "If oral treatment fails due to vomiting/rapid onset: non-oral triptan, e.g. sumatriptan 6 mg subcutaneously (maximum 12 mg/day) or zolmitriptan 5 mg nasal spray (maximum 10 mg/day), specialist/GP advice.",
+   "Offer preventive treatment discussion if attacks are frequent/disabling (e.g. propranolol, topiramate or amitriptyline per NICE NG150/BASH, chosen by comorbidity and pregnancy plans) — not started from this card alone."
+  ],
+  "safety": "Migraine with aura: do not use combined hormonal contraception (increased ischaemic stroke risk) — offer progestogen-only or non-hormonal alternatives and advise on smoking cessation. Triptans: avoid in ischaemic heart disease, previous MI/stroke/TIA, peripheral vascular disease, uncontrolled hypertension and hemiplegic/brainstem migraine; chest/neck tightness is common but seek help if severe. Limit triptans/combination analgesics to <10 days/month and simple analgesics to <15 days/month to avoid medication-overuse headache; do not use opioids. New/prolonged aura, weakness, speech disturbance or aura lasting >60 minutes needs urgent assessment.",
+  "source": "NICE CG150/NG150 Headaches in over 12s; NICE CKS Migraine; BNF sumatriptan monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Vitamin D deficiency / osteomalacia",
+  "title": "Vitamin D deficiency / osteomalacia — replacement (adult)",
+  "lines": [
+   "Deficiency (25-hydroxyvitamin D <25 nmol/L) or osteomalacia needing rapid correction: colecalciferol loading totalling about 300,000 IU PO over 6–10 weeks, e.g. 50,000 IU PO once weekly for 6 weeks, or 40,000 IU PO once weekly for 7 weeks, or 4,000 IU PO once daily for 10 weeks.",
+   "Then maintenance, usually starting about 1 month after loading: colecalciferol 800–2,000 IU PO once daily (occasionally up to 4,000 IU daily), long-term, with sunlight/dietary advice.",
+   "Insufficiency (25–50 nmol/L) with symptoms/risk factors: colecalciferol 800–2,000 IU PO once daily without loading, by clinical judgement.",
+   "Ensure adequate dietary calcium; do not use calcium/vitamin D combination products as the loading source. Ergocalciferol is an alternative if colecalciferol is unsuitable/unacceptable."
+  ],
+  "safety": "Check adjusted calcium, phosphate, alkaline phosphatase, PTH, renal function and 25-hydroxyvitamin D as indicated; seek specialist advice in CKD stage 4–5, hypercalcaemia, primary hyperparathyroidism, granulomatous disease, malabsorption or if no response. Activated vitamin D (alfacalcidol/calcitriol) is not treatment for nutritional deficiency. Excess vitamin D causes hypercalcaemia — do not exceed the loading total without monitoring.",
+  "source": "NICE CKS Vitamin D deficiency in adults; Royal Osteoporosis Society Vitamin D and Bone Health guideline (summarised)",
+  "audience": [
+   "adult"
+  ]
+ },
+ {
+  "name": "Rheumatoid arthritis",
+  "title": "Rheumatoid arthritis — DMARD and bridging treatment (adult, specialist-led)",
+  "lines": [
+   "Urgent rheumatology referral (within 3 weeks of suspected inflammatory arthritis); DMARDs are specialist-initiated with treat-to-target (remission/low disease activity) and shared-care monitoring.",
+   "Anchor DMARD: methotrexate once WEEKLY (same day each week) — BNF oral dose 7.5 mg PO once weekly initially, increased stepwise to a maximum of 20 mg once weekly (25 mg once weekly is the intramuscular/subcutaneous maximum), PLUS folic acid 5 mg PO once weekly on a different day to methotrexate.",
+   "Alternatives/additions by specialist: leflunomide, sulfasalazine or hydroxychloroquine, alone or in combination; biologic/targeted synthetic DMARDs if inadequate response per NICE technology appraisals.",
+   "Bridging/symptom control while DMARD takes effect (6–12 weeks): short-term glucocorticoid, e.g. prednisolone 10–15 mg PO once daily tapered over weeks, or intramuscular/intra-articular methylprednisolone by specialist, plus NSAID at lowest effective dose for shortest time with gastroprotection if needed."
+  ],
+  "safety": "Methotrexate is WEEKLY, never daily — daily use can be fatal; prescribe with patient alert card/booklet. Baseline and regular FBC, liver and renal function; risks include hepatotoxicity, cytopenia, pneumonitis, infection and teratogenicity — avoid in pregnancy, use reliable contraception, limit alcohol, check interactions (trimethoprim, NSAIDs, penicillins). Screen for infection/TB/hepatitis and update vaccinations before immunosuppression; seek urgent help for fever, cough/breathlessness, jaundice, mouth ulcers or bruising.",
+  "source": "NICE NG100 Rheumatoid arthritis in adults; BNF methotrexate monograph (summarised)",
+  "audience": [
+   "adult"
+  ]
+ }
+]

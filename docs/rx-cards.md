@@ -57,3 +57,8 @@ uncovered, 143 both.
   NG28 pathway / emergency warning, diverticulitis watchful
   waiting, depression severity condition, heart-failure EF
   spectrum, TB pyrazinamide cap).
+
+- **3.13.1 batch 2**: 58 more cards + 2 exclusions (Obstructive
+  sleep apnoea, BPPV). Coverage after: 376 unique names, 521 of
+  3,344 positions. Adversarial review read all 60 entries and
+  found 15 confirmed issues (7 important), all fixed before push.
