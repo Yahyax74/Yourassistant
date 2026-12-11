@@ -61,7 +61,7 @@ const ctx = {
 ctx.window.window = ctx.window; ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.plParts = w5.plParts; ctx.plPartParent = w5.plPartParent;
 vm.createContext(ctx);
 
-let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.16: CPX split out of index.html into cpx.js */
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.17: CPX split out of index.html into cpx.js */
 code += 'var CALCS=' + JSON.stringify([...(lit('CALCS') + lit('CXL_RECS')).matchAll(/\{id:"([^"]+)"/g)].map(m => ({ id: m[1] }))) + ';\n';
 /* Runtime init exactly as shipped (CPX2 merge + item normalisation). */
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
@@ -95,8 +95,8 @@ const CPX = vm.runInContext('CPX', ctx);
 let n = 0, f = 0;
 function ok(c, msg) { n++; if (!c) { f++; console.error('FAIL', msg); } }
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-ok(html.includes('v3.13.16') && html.includes('APPV="3.13.16"'), 'version 3.13.16');
-ok(html.includes('sexfilter.js?v=3.13.16') && sw.includes('yourlog-3.13.16') && sw.includes('sexfilter.js?v=3.13.16'), 'sexfilter fingerprinted + in sw');
+ok(html.includes('v3.13.17') && html.includes('APPV="3.13.17"'), 'version 3.13.17');
+ok(html.includes('sexfilter.js?v=3.13.17') && sw.includes('yourlog-3.13.17') && sw.includes('sexfilter.js?v=3.13.17'), 'sexfilter fingerprinted + in sw');
 ok(html.includes('{v:"3.11.4"') && html.includes('{v:"3.11.3"'), "what's-new 3.11.4 above 3.11.3");
 
 function scenario(cc, sex, ids, ddx) {
