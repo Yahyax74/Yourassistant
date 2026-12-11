@@ -121,3 +121,6 @@ uncovered, 143 both.
 - **3.13.17 batch 18**: 52 cards + 8 exclusions. Coverage: 1,182
   unique names, 1,637 of 3,344 positions. Adversarial review all
   60 entries; confirmed errors fixed before push (NG250 pneumonia citation, finerenone potassium thresholds, CKD-MBD binder order, memantine renal dosing).
+- **3.13.18 batch 19**: 48 cards + 12 exclusions. Coverage: 1,228
+  unique names, 1,683 of 3,344 positions. Adversarial review all
+  60 entries; confirmed errors fixed before push (antiseizure, carbimazole, reversal agents checked).
