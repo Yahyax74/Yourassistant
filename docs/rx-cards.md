@@ -124,3 +124,6 @@ uncovered, 143 both.
 - **3.13.18 batch 19**: 48 cards + 12 exclusions. Coverage: 1,228
   unique names, 1,683 of 3,344 positions. Adversarial review all
   60 entries; confirmed errors fixed before push (antiseizure, carbimazole, reversal agents checked).
+- **3.13.19 batch 20**: 96 cards + 24 exclusions. Coverage: 1,228
+  unique names, 1,683 of 3,344 positions. Adversarial review all
+  60 entries; confirmed errors fixed before push (two independent reviews, 120 entries).

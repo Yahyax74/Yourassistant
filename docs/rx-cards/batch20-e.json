@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Muscle overuse or soreness",
+    "title": "Muscle overuse/soreness — load modification and simple analgesia",
+    "lines": [
+      "Scope: delayed-onset muscle soreness or overuse pain after unaccustomed exercise in adults, after excluding rhabdomyolysis (severe pain/swelling, weakness, dark urine), compartment syndrome, fracture, infection and statin/drug-induced myopathy. Relative rest, gentle movement, heat or ice by preference and graded return to activity are the foundation; no drug speeds muscle repair.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a few days.",
+      "Alternative/addition: ibuprofen 400 mg orally three times daily with food for a short course (usually 2-3 days) if pain limits function and NSAIDs are safe, or topical diclofenac 1% gel 2-4 g applied to the affected area three to four times daily (maximum 16 g/day to one area) for a localised muscle group.",
+      "Alternatives/escalation: physiotherapy-guided graded loading for recurrent overuse; avoid routine opioids and muscle relaxants. Urgent assessment, creatine kinase, renal function and fluids if dark/cola urine, marked swelling, weakness or pain out of proportion."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with peptic ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants and dehydration. Reduce paracetamol dose in low body weight, liver disease or chronic alcohol excess.",
+    "source": "BNF paracetamol/ibuprofen/topical diclofenac dosing and exercise-induced muscle soreness reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Muscle/tendon strain, iliopsoas or adductor problem",
+    "title": "Iliopsoas/adductor strain — protected loading, analgesia and rehabilitation",
+    "lines": [
+      "Scope: groin/hip pain from iliopsoas or adductor muscle-tendon strain in adults, after excluding hip joint disease, hernia, stress fracture, infection and referred abdominal/pelvic causes. Brief protection from sprinting, kicking and resisted hip flexion/adduction, then progressive physiotherapy loading; complete prolonged rest delays recovery.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for the first few days.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course (usually up to 5-7 days) if pain/inflammation predominates and NSAIDs are safe; topical NSAID gel is a lower-systemic-risk alternative for superficial adductor pain.",
+      "Alternatives/escalation: crutches short-term if gait is antalgic, ice after activity, and a structured adductor/hip-flexor strengthening programme before return to sport. Refer sports medicine/orthopaedics for a palpable gap, large haematoma, snapping with weakness, or failure to progress; corticosteroid injection around these tendons is specialist-only and not routine."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions as usual, and avoid masking pain to return to full sport early. Anticoagulant use or expanding groin swelling/bruising needs urgent review for bleeding.",
+    "source": "Adductor/iliopsoas strain rehabilitation reviews and BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Musculoskeletal / pelvic floor myofascial pain",
+    "title": "Pelvic floor myofascial pain — pelvic floor physiotherapy first, drugs only as adjuncts",
+    "lines": [
+      "Scope: pelvic pain with pelvic floor hypertonicity/myofascial trigger points in adults, after excluding infection, endometriosis and other gynaecological/urological, bowel and hip causes as appropriate. Specialist pelvic floor physiotherapy (relaxation/down-training, trigger-point release, biofeedback) and pain self-management are first-line; drugs do not correct hypertonicity.",
+      "For flare-ups: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, with or without ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe.",
+      "If pain is persistent with central/neuropathic features despite physiotherapy, a specialist or experienced prescriber may trial amitriptyline 10 mg orally at night (unlicensed for pelvic pain), increased by 10 mg at weekly intervals according to response and tolerability, usually to 30-50 mg at night; review benefit at 6-8 weeks and taper/stop if ineffective.",
+      "Alternatives/escalation: multidisciplinary pelvic pain care (gynaecology/urology, physiotherapy, psychology, pain service); trigger-point injections or botulinum toxin are specialist-only with limited evidence. Avoid opioids and long-term muscle relaxants for this condition."
+    ],
+    "safety": "Amitriptyline causes sedation, dry mouth, constipation, urinary retention (which can worsen pelvic floor symptoms), postural hypotension and QT prolongation; avoid in significant cardiac conduction disease, glaucoma and urinary retention, and taper rather than stopping abruptly. NSAID cautions as usual.",
+    "source": "EAU chronic pelvic pain guideline and pelvic floor myofascial pain reviews; BNF amitriptyline/analgesic dosing principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Musculoskeletal back pain",
+    "title": "Musculoskeletal flank/back pain — stay active, NSAID first-line",
+    "lines": [
+      "Scope: mechanical flank/low back pain in adults after excluding renal colic, pyelonephritis, aortic, spinal infection/fracture/cauda equina and other red-flag causes. Stay active, avoid bed rest, use heat and exercise/physiotherapy; most episodes settle within weeks.",
+      "Ibuprofen 400 mg orally three times daily with food for the shortest effective course (review within a few days), if NSAIDs are safe, is the preferred drug; add a proton-pump inhibitor for GI protection in people at increased GI risk.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, may be used with the NSAID or alone if NSAIDs are unsafe, recognising limited effect alone.",
+      "Alternatives/escalation: a weak opioid such as codeine 30 mg orally every 6 hours as needed (maximum 240 mg/day) only short-term if NSAIDs are contraindicated, ineffective or not tolerated, with a laxative and a stop plan. Do not offer gabapentinoids, benzodiazepines or oral steroids for non-specific back pain; reassess urgently for new leg weakness, saddle anaesthesia, bladder/bowel change, fever or trauma."
+    ],
+    "safety": "NSAIDs: avoid or use great caution with peptic ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma and anticoagulants. Codeine causes constipation, sedation and dependence; avoid driving if drowsy and do not combine with alcohol or other sedatives.",
+    "source": "NICE NG59 low back pain and sciatica and BNF ibuprofen/paracetamol/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Nasal foreign body",
+    "exclude": "No drug treatment removes a nasal foreign body; management is prompt visualisation and removal (urgently for a button battery or paired magnets) with ENT referral if removal fails or the object is not visible."
+  },
+  {
+    "name": "Newborn jaundice (physiological)",
+    "exclude": "No drug treats physiological newborn jaundice; management is feeding support, bilirubin measurement against treatment thresholds, observation and phototherapy or exchange transfusion only if thresholds are reached."
+  },
+  {
+    "name": "Nocturnal enuresis",
+    "title": "Nocturnal enuresis — desmopressin at bedtime with strict fluid restriction",
+    "lines": [
+      "Scope: primary nocturnal enuresis in adults aged 18-65 years with normal urine-concentrating ability, after excluding urinary infection, diabetes mellitus/insipidus, sleep apnoea, constipation, overactive bladder and diuretic/caffeine/alcohol contributors. Evening fluid/caffeine moderation, voiding before bed and, where acceptable, an enuresis alarm are non-drug options; refer urology/continence services for secondary or daytime symptoms.",
+      "Desmopressin 200 micrograms orally once daily at bedtime; increase to 400 micrograms once daily only if the lower dose is ineffective. Limit fluid intake to a minimum from 1 hour before until 8 hours after the dose.",
+      "Alternative formulation: desmopressin 120 micrograms sublingually once daily at bedtime, increased to 240 micrograms only if needed, with the same fluid restriction. Reassess need after 3 months by withdrawing treatment for at least 1 week.",
+      "Alternatives/escalation: treat the underlying cause if found; tricyclics are not routine in adults because of adverse effects and are specialist-only. Do not use desmopressin nasal spray for enuresis."
+    ],
+    "safety": "Desmopressin can cause hyponatraemia and fluid overload: stop during vomiting, diarrhoea or acute illness until fluid balance is normal, avoid excess fluid intake, and seek urgent care for headache, nausea, confusion or seizures. Avoid in hyponatraemia, uncontrolled hypertension, cardiac failure and conditions aggravated by water retention; do not start over age 65 for primary nocturnal enuresis.",
+    "source": "BNF desmopressin primary nocturnal enuresis dosing and NICE NG43 bedwetting principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Rhinosinusitis, local nose disease",
+    "title": "Rhinosinusitis/local nose disease with epistaxis — saline, intranasal steroid and nasal cream for crusting",
+    "lines": [
+      "Scope: epistaxis attributed to rhinosinusitis or local nasal disease (crusting, vestibulitis, inflamed mucosa) in adults, after first aid for active bleeding (sit up, lean forward, pinch the soft nose for 15 minutes), checking blood pressure, anticoagulant/antiplatelet use and excluding a bleeding point needing cautery/packing, tumour and systemic bleeding causes.",
+      "Daily saline irrigation/rinse to clear crusts, plus fluticasone propionate nasal spray 50 micrograms per spray, 2 sprays into each nostril once daily, aimed outwards away from the septum, for rhinosinusitis inflammation; review after 4-12 weeks and step down to the lowest effective dose.",
+      "For crusting/vestibulitis with recurrent minor epistaxis: chlorhexidine 0.1%/neomycin 0.5% nasal cream (Naseptin) applied inside the nostrils four times daily for 10 days (off-label for epistaxis), provided there is no neomycin, peanut or soya allergy and the formulation is checked. Alternative: mupirocin 2% nasal ointment applied to the inner nostrils two to three times daily for 5-7 days, reserving it to limit resistance.",
+      "Alternatives/escalation: antibiotics are not routine for viral rhinosinusitis; if acute bacterial sinusitis criteria are met and an antibiotic is indicated, phenoxymethylpenicillin 500 mg orally four times daily for 5 days is first-line per NICE, with alternatives by allergy/severity. Refer ENT for recurrent, unilateral, posterior or uncontrolled bleeding, a visible lesion, or chronic rhinosinusitis failing intranasal therapy; avoid prolonged topical decongestants."
+    ],
+    "safety": "Intranasal steroids can themselves cause epistaxis and septal irritation — correct aim matters, and stop/review if bleeding worsens. Naseptin formulations have contained arachis (peanut) oil: verify allergy status and formulation before use. Seek urgent care if bleeding does not stop after 15 minutes of pressure, is heavy/posterior, or causes dizziness.",
+    "source": "NICE CKS epistaxis and sinusitis, NICE NG79 antimicrobial prescribing for acute sinusitis, and BNF nasal preparation dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Substance use as coping / involved in incidents",
+    "exclude": "No single drug treats substance use as coping or involvement in incidents without knowing the substance and dependence pattern; management is safety and safeguarding, brief intervention, harm reduction and referral to substance-use and trauma/mental-health services."
+  },
+  {
+    "name": "Teething (eruption stomatitis)",
+    "title": "Teething — comfort measures first, sugar-free paracetamol or ibuprofen if in pain",
+    "lines": [
+      "Scope: teething discomfort in infants/young children with sore gums, drooling and irritability. Teething does not cause high fever, diarrhoea, rash or systemic illness — assess for another cause if these are present. First use a chilled (not frozen) teething ring, gentle gum rubbing with a clean finger and wiping away drool.",
+      "If in pain and aged 3 months or over: sugar-free paracetamol suspension orally every 4-6 hours as needed, maximum 4 doses in 24 hours — 60 mg per dose at 3-5 months, 120 mg per dose at 6-23 months (dose by age/weight per BNFC and product instructions).",
+      "Alternative if aged 3 months or over and weighing at least 5 kg: sugar-free ibuprofen suspension orally with or after food — 50 mg three times daily at 3-5 months, 50 mg three to four times daily at 6-11 months, 100 mg three times daily at 1-3 years. Use one agent at the correct dose; routine alternating is unnecessary.",
+      "Alternatives/escalation: teething gels have a lack of evidence and are not first-line; homeopathic products and amber necklaces are not recommended (choking/strangulation risk). Seek care for fever in a young infant, poor feeding, dehydration, lethargy, non-blanching rash or symptoms persisting beyond a few days."
+    ],
+    "safety": "Never give aspirin under 16 years. Check no other medicine already contains paracetamol or ibuprofen, use the supplied syringe and sugar-free preparations, and avoid ibuprofen if dehydrated, wheezy with NSAID sensitivity, or with renal problems. Adult oral pain gels are not suitable for children.",
+    "source": "NHS teething guidance and BNF for Children paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "child"
+    ]
+  },
+  {
+    "name": "Acromegaly",
+    "title": "Acromegaly — specialist treatment; somatostatin analogue if surgery does not cure",
+    "lines": [
+      "Scope: headache in confirmed acromegaly (GH-secreting pituitary adenoma) in adults. Definitive care is endocrine/neurosurgical: transsphenoidal surgery is usually first-line, with visual-field, pituitary-function, glucose, blood-pressure and sleep-apnoea assessment. Sudden severe headache with visual loss, vomiting or collapse suggests pituitary apoplexy and is an emergency.",
+      "For headache while awaiting definitive treatment: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, with or without ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe.",
+      "If disease persists after surgery, surgery is not curative/possible, or as specialist-directed primary therapy: octreotide long-acting release 20 mg intramuscularly every 4 weeks, adjusted after about 3 months by GH/IGF-1 and symptoms within 10-40 mg every 4 weeks. Alternative: lanreotide autogel 60-120 mg by deep subcutaneous injection every 4 weeks, titrated to biochemical control (interval may be extended in well-controlled patients on specialist advice).",
+      "Alternatives/escalation: pasireotide long-acting release, pegvisomant and cabergoline (alone or in combination) and radiotherapy are specialist options chosen by tumour size, GH/IGF-1, glucose tolerance and patient preference. Monitor IGF-1/GH, tumour imaging, glucose/HbA1c, gallbladder symptoms and pituitary hormones long-term."
+    ],
+    "safety": "Somatostatin analogues cause GI upset, gallstones/biliary sludge, bradycardia and glucose disturbance (hyperglycaemia most with pasireotide); check glucose and seek advice for biliary pain. Analgesia must not delay urgent assessment of visual change or apoplexy symptoms. NSAID cautions as usual.",
+    "source": "Endocrine Society acromegaly guideline principles and somatostatin analogue position-statement dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Eating disorder",
+    "title": "Eating disorder with vomiting — medical stabilisation and specialist therapy; fluoxetine only as bulimia adjunct",
+    "lines": [
+      "Scope: vomiting as part of an eating disorder (e.g. bulimia nervosa or purging in anorexia nervosa) in adults. Assess weight trajectory, pulse/blood pressure, hydration, electrolytes (especially potassium), renal function, ECG where indicated, dental erosion and suicide risk, and refer to specialist eating-disorder care; psychological therapy and nutritional rehabilitation are the core treatment, not an antiemetic to enable purging.",
+      "Correct fluid and electrolyte disturbance, offering oral supplements first unless absorption is impaired or disturbance is severe, in which case admit for monitored correction. Encourage rinsing with non-acid mouthwash after vomiting, not brushing teeth immediately afterwards, and gradual reduction/stopping of laxative or diuretic misuse.",
+      "For adults with bulimia nervosa, fluoxetine 60 mg orally once daily in the morning may be offered as an adjunct to psychological therapy (not as sole treatment) to reduce binge-eating/purging frequency; titrate up if tolerability requires, review benefit and adverse effects, and note long-term efficacy beyond a few months is uncertain.",
+      "Alternatives/escalation: no drug is recommended to produce weight gain in anorexia nervosa; treat coexisting depression/anxiety on their own merits with caution in malnutrition. Emergency admission for severe electrolyte imbalance, dehydration, syncope, arrhythmia, very low weight or refeeding risk, with thiamine/multivitamin and refeeding monitoring per specialist protocol."
+    ],
+    "safety": "Hypokalaemia and other electrolyte disturbance from purging can cause fatal arrhythmia — check before and during prescribing. Fluoxetine: nausea, activation/suicidal thoughts early, hyponatraemia, bleeding risk and serotonergic interactions, with a long half-life when switching. Avoid bupropion in bulimia/purging because of seizure risk.",
+    "source": "NICE NG69 eating disorders and BNF fluoxetine bulimia dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mallory-Weiss tear",
+    "title": "Mallory-Weiss tear — resuscitate, stop retching, acid suppression; endoscopy if bleeding continues",
+    "lines": [
+      "Scope: haematemesis after forceful retching/vomiting from a Mallory-Weiss tear in adults. Most tears stop spontaneously, but manage as acute upper GI bleeding: ABCDE, large-bore IV access, bloods/group-and-save, restrictive transfusion strategy, risk score, and urgent endoscopy if bleeding is ongoing, haemodynamics are unstable or rebleeding risk is high.",
+      "Ondansetron 4 mg orally or IV as needed (up to three times daily) to stop further retching/vomiting, treating the underlying cause of vomiting and reviewing alcohol, NSAID and anticoagulant contributors.",
+      "After endoscopic assessment/haemostasis, or where endoscopy shows a tear without active bleeding: omeprazole 40 mg orally (IV if nil by mouth) once daily, stepping down to a standard oral dose such as 20 mg once daily to complete about 4 weeks for mucosal healing, then review ongoing need and GI-protection indications. High-dose IV PPI regimens are reserved for endoscopic stigmata of recent haemorrhage per local upper-GI-bleed protocol.",
+      "Alternatives/escalation: endoscopic therapy (clips, band ligation or thermal therapy) for active bleeding, interventional radiology or surgery if endoscopy fails. Tranexamic acid is not recommended for GI bleeding; do not delay resuscitation/endoscopy for drug therapy."
+    ],
+    "safety": "Ondansetron prolongs QT and causes headache/constipation — caution with electrolyte disturbance and other QT-prolonging drugs. PPIs interact with clopidogrel and reduce absorption of some drugs; review NSAIDs/anticoagulants with the bleeding team rather than stopping essential therapy unilaterally. Rebleeding, melaena, dizziness or collapse needs emergency care.",
+    "source": "NICE NG141 acute upper gastrointestinal bleeding and Mallory-Weiss syndrome reviews; BNF omeprazole/ondansetron dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Multiple system atrophy",
+    "title": "Multiple system atrophy dizziness — treat neurogenic orthostatic hypotension, no disease-modifying drug",
+    "lines": [
+      "Scope: dizziness/light-headedness in multiple system atrophy, usually from neurogenic orthostatic hypotension, in adults under neurology care. No drug modifies MSA progression. First review culprit drugs (antihypertensives, dopaminergic drugs, alpha-blockers), hydration/salt intake if safe, slow postural change, leg crossing/muscle tensing, compression garments, head-up bed tilt and falls prevention; check lying/standing blood pressure.",
+      "Midodrine 2.5 mg orally three times daily during daytime hours, titrated by standing blood pressure and symptoms up to 10 mg three times daily; take the last dose at least 4 hours before bedtime and avoid lying flat soon after a dose.",
+      "Alternative/addition on specialist advice: fludrocortisone 50-100 micrograms orally once daily (off-label for orthostatic hypotension), titrated cautiously (usually maximum 200 micrograms daily) with monitoring of supine blood pressure, potassium, oedema and heart-failure symptoms.",
+      "Alternatives/escalation: droxidopa or pyridostigmine are specialist options where available. Levodopa may help parkinsonism in some patients but can worsen orthostatic hypotension and is neurology-directed. Refer urgently for syncope with injury, chest pain, or rapidly worsening autonomic failure (urinary retention, stridor, severe dysphagia)."
+    ],
+    "safety": "Midodrine and fludrocortisone can cause dangerous supine hypertension — monitor lying as well as standing blood pressure. Midodrine also causes piloerection, scalp itching, urinary retention and reflex bradycardia; fludrocortisone causes hypokalaemia, fluid retention and heart-failure decompensation. Avoid midodrine in severe hypertension, urinary retention and phaeochromocytoma.",
+    "source": "NICE evidence summary on midodrine for orthostatic hypotension due to autonomic dysfunction and neurogenic orthostatic hypotension reviews; BNF dosing principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Achilles tendon rupture",
+    "title": "Achilles tendon rupture — urgent equinus splint/boot or surgery; analgesia only as adjunct",
+    "lines": [
+      "Scope: acute Achilles tendon rupture in adults (sudden calf pain, weak plantarflexion, palpable gap, positive calf-squeeze test). No drug repairs the tendon: splint below-knee in equinus (toes pointed down), non-weight-bearing with crutches, ice and elevation, and same-day orthopaedic/foot-ankle referral to choose functional boot rehabilitation versus surgical repair.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain/swelling persists and NSAIDs are safe. If pain remains severe despite these, codeine 30 mg orally every 6 hours as needed (maximum 240 mg/day) for a few days only, with a laxative and a stop plan.",
+      "Alternatives/escalation: assess venous thromboembolism risk during immobilisation and give pharmacological prophylaxis per local protocol where indicated. Review and where possible stop tendon-harming drugs (fluoroquinolones, systemic corticosteroids) with the prescriber; never inject corticosteroid into the Achilles tendon. Structured rehabilitation with heel wedges and progressive loading determines outcome after boot or surgery."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular and asthma cautions as usual. Codeine causes constipation, sedation and dependence. Seek urgent review for calf swelling/pain, chest pain or breathlessness (possible VTE), wound infection after surgery, or a new pop/re-rupture sensation.",
+    "source": "Achilles tendon rupture management reviews and BNF paracetamol/ibuprofen/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

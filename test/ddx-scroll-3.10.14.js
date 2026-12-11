@@ -107,8 +107,8 @@ ok(stripEl.scrollLeft === 0, 'visible pick: strip not moved');
 /* tour + version */
 ok(html.includes('مرّر شرائحها جانبيًا في سطرين أو ثلاثة'), 'Arabic tour mentions DDx swipe');
 ok(html.includes('swipe their chips sideways'), 'English tour mentions DDx swipe');
-ok(html.includes('v3.13.18</span>') && html.includes('APPV="3.13.18"'), 'version 3.13.18 in header/APPV');
-ok(sw.includes('yourlog-3.13.18') && sw.includes('qin.js?v=3.13.18'), 'sw cache + fingerprints bumped');
+ok(html.includes('v3.13.19</span>') && html.includes('APPV="3.13.19"'), 'version 3.13.19 in header/APPV');
+ok(sw.includes('yourlog-3.13.19') && sw.includes('qin.js?v=3.13.19'), 'sw cache + fingerprints bumped');
 ok(html.includes('{v:"3.10.16"'), "what's-new entry for 3.10.16");
 
 console.log(checks + ' checks, ' + fails + ' failures');

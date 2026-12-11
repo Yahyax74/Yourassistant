@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Long COVID breathlessness",
+    "exclude": "No specific drug treatment is recommended for long COVID breathlessness; management is assessment for other cardiopulmonary causes, breathing-pattern retraining, pacing/rehabilitation and treating any identified condition by its own guidance."
+  },
+  {
+    "name": "Long-term illness",
+    "title": "Sexual problems in long-term illness — treat the mechanism, review culprit drugs",
+    "lines": [
+      "Scope: sexual dysfunction attributed to a long-term illness (e.g. diabetes, cardiovascular or neurological disease, chronic pain/fatigue) and/or its medicines, after assessing mood, relationship factors, endocrine causes, cardiovascular risk and drug culprits such as SSRIs, beta-blockers or opioids. Optimise the underlying illness and do not stop essential therapy abruptly; psychosexual counselling may help alongside drug treatment.",
+      "Erectile dysfunction: sildenafil 50 mg orally as a single dose about 1 hour before sexual activity, adjusted to 25 mg or 100 mg according to response and tolerability, maximum once daily; take on an empty stomach for faster onset and allow several attempts before judging failure.",
+      "Vaginal dryness/dyspareunia from oestrogen deficiency: estradiol 10 micrograms vaginal tablet once daily for 2 weeks, then twice weekly maintenance, plus regular vaginal moisturiser and lubricant for intercourse; systemic HRT is not needed for this symptom alone.",
+      "Alternatives/escalation: tadalafil 10 mg orally as needed (maximum 20 mg once daily) or 2.5-5 mg once daily may suit some men; low desire, ejaculation or orgasm problems have no single drug and need cause-specific assessment. Refer urology/gynaecology, endocrinology or psychosexual services for persistent, painful or unexplained symptoms, and assess new erectile dysfunction for cardiovascular disease and diabetes."
+    ],
+    "safety": "Never combine sildenafil/tadalafil with nitrates or riociguat, and use caution with alpha-blockers, hypotension and unstable cardiovascular disease; seek urgent care for chest pain or an erection lasting over 4 hours. Vaginal estradiol needs specialist advice after oestrogen-sensitive cancer or with unexplained vaginal bleeding.",
+    "source": "NICE CKS erectile dysfunction and menopause/genitourinary guidance; BNF sildenafil, tadalafil and vaginal estradiol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Low-voltage burn",
+    "title": "Low-voltage electrical burn — analgesia, wound care and cardiac assessment",
+    "lines": [
+      "Scope: burn from a low-voltage source after switching off/removing the source safely. Assess airway, breathing, circulation, ECG/cardiac monitoring where indicated, entry/exit wounds, deep tissue injury, compartment syndrome, fractures from a fall or tetanic contraction, and tetanus status; even a small skin burn can hide deeper damage. Cool the burn with cool running water, cover with a sterile non-adherent dressing and refer to burns/plastics for hand, face, joint, circumferential, full-thickness or deep burns.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe; severe pain may need titrated IV opioid in hospital. Give tetanus vaccination/immunoglobulin only if due under the national schedule for a tetanus-prone wound.",
+      "Alternatives/escalation: IV fluids, wound debridement, escharotomy/fasciotomy or surgery are hospital/burns-centre decisions for deep, circumferential or compartment-syndrome burns. Antibiotics are not routine prophylaxis; treat only clinical infection, e.g. spreading cellulitis, by local antimicrobial guidance."
+    ],
+    "safety": "Do not apply creams, ice or adhesive dressings to the fresh burn. NSAIDs: avoid with renal impairment, GI bleeding risk, heart failure, NSAID-sensitive asthma or anticoagulation. Worsening pain, swelling, numbness, pale/tense limb, dark urine, palpitations or chest pain needs urgent reassessment for deep injury, rhabdomyolysis or arrhythmia.",
+    "source": "British Burn Association/NHS electrical burn first-aid and referral principles; BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lumbar canal stenosis",
+    "title": "Lumbar canal stenosis — activity, short NSAID course; no gabapentinoid or opioid routine",
+    "lines": [
+      "Scope: neurogenic claudication/back and leg pain from lumbar canal stenosis, after excluding cauda equina syndrome, malignancy, infection and vascular claudication. Staying active, flexion-based exercise, physiotherapy, weight management and walking aids are the foundation; no drug widens the canal.",
+      "Ibuprofen 400 mg orally three times daily with food at the lowest effective dose for the shortest course during a flare, if NSAIDs are safe; add a proton-pump inhibitor such as omeprazole 20 mg orally once daily while on the NSAID if at gastrointestinal risk.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) may be an adjunct but should not be the sole analgesic for low back pain. Topical NSAID gel is an alternative when oral NSAIDs are risky.",
+      "Alternatives/escalation: do not offer gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines for sciatica, and avoid opioids for chronic symptoms. Epidural local anaesthetic/steroid injection or spinal decompression is a specialist decision when pain/function remain unacceptable despite conservative care and imaging matches symptoms; urgent referral for bladder/bowel change, saddle anaesthesia or progressive weakness."
+    ],
+    "safety": "NSAIDs can cause GI bleeding, renal impairment, hypertension, heart failure and cardiovascular events, especially in older people and with anticoagulants, ACE inhibitors/diuretics or corticosteroids. Review analgesia regularly and stop the NSAID when the flare settles.",
+    "source": "NICE NG59 low back pain and sciatica; BNF ibuprofen/paracetamol/omeprazole dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Macular degeneration",
+    "title": "Macular degeneration — urgent anti-VEGF injections for wet disease; no drug for dry",
+    "lines": [
+      "Scope: age-related macular degeneration causing visual loss/distortion. New distortion, a central blank patch or rapid visual loss needs urgent ophthalmology/optometry referral the same day or within 24 hours, as wet (neovascular) disease is time-critical; dry disease has no proven drug treatment.",
+      "Wet AMD, ophthalmology only: intravitreal anti-VEGF therapy, e.g. aflibercept 2 mg by intravitreal injection monthly for 3 loading doses, then treat-and-extend intervals guided by vision and retinal imaging; treatment usually continues long term with regular monitoring.",
+      "Alternative anti-VEGF agents chosen by ophthalmology/local pathway include ranibizumab 0.5 mg intravitreally monthly initially, or faricimab/aflibercept 8 mg regimens where commissioned; do not delay referral while choosing between them.",
+      "Dry AMD: smoking cessation, cardiovascular risk control, good lighting/magnification, low-vision and registration support, and prompt self-monitoring of each eye for distortion. Do not start antioxidant/vitamin eye supplements as a substitute for assessment; any supplement use for intermediate dry disease is an ophthalmology decision after discussing uncertain benefit and risks."
+    ],
+    "safety": "Intravitreal injections carry small risks of endophthalmitis, retinal detachment, cataract, raised intraocular pressure and bleeding; increasing pain, redness, light sensitivity or worsening vision after injection needs same-day eye emergency review. Anti-VEGF choice needs caution after recent stroke/myocardial infarction, on specialist advice.",
+    "source": "NICE NG82 age-related macular degeneration and NHS England wet AMD pathway; BNF aflibercept/ranibizumab dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "MASLD / fatty liver",
+    "title": "MASLD/fatty liver — weight and metabolic risk first; liver drugs only for advanced fibrosis/MASH",
+    "lines": [
+      "Scope: metabolic dysfunction-associated steatotic liver disease, usually found with fatigue or abnormal liver tests. Confirm fibrosis risk (e.g. FIB-4 then ELF/elastography), exclude significant alcohol and other liver disease, and treat diabetes, lipids, blood pressure and weight; sustained weight loss of at least 5% reduces liver fat and 7-10% or more improves inflammation/fibrosis. Continue statins where indicated for cardiovascular risk; MASLD alone is not a reason to stop them.",
+      "No liver-specific drug is needed for simple steatosis without advanced fibrosis. In secondary/tertiary care only, for adults with advanced liver fibrosis, NICE advises considering pioglitazone, e.g. 30 mg orally once daily (off-label for MASLD), with retesting of fibrosis, e.g. ELF, after about 2 years and stopping/switching if it has risen.",
+      "Alternative in secondary/tertiary care: vitamin E (alpha-tocopherol) 800 IU orally once daily (off-label for MASLD), particularly where pioglitazone is unsuitable, with the same fibrosis retesting and adverse-effect review.",
+      "Alternatives/escalation: where locally licensed/commissioned, hepatology may consider MASH-directed therapy for non-cirrhotic MASH with significant/advanced fibrosis, e.g. resmetirom 80 mg orally once daily if under 100 kg or 100 mg once daily if 100 kg or more, or GLP-1-based weight/diabetes therapy by its own indication. Refer hepatology for advanced fibrosis/cirrhosis, diagnostic uncertainty or abnormal synthetic function; offer alcohol, dietitian and weight-management support."
+    ],
+    "safety": "Pioglitazone is contraindicated with heart failure history, previous/active bladder cancer or uninvestigated visible haematuria, and can cause weight gain, fluid retention, fractures and macular oedema. High-dose vitamin E can increase bleeding risk and interacts with anticoagulants; resmetirom interacts via CYP2C8 and with statins and needs liver/thyroid monitoring per specialist protocol.",
+    "source": "NICE NG49 MASLD pharmacological treatment; AASLD/EASL MASH dosing summaries for pioglitazone, vitamin E and resmetirom, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Mechanical low back pain",
+    "title": "Mechanical low back pain — stay active, short NSAID course",
+    "lines": [
+      "Scope: non-specific mechanical low back pain without red flags. Reassure, encourage continuing normal activity and exercise, avoid bed rest, and use heat and physiotherapy/manual therapy only as part of an exercise-based package; imaging is not routine.",
+      "Ibuprofen 400 mg orally three times daily with food at the lowest effective dose for the shortest course, if NSAIDs are safe; add omeprazole 20 mg orally once daily while taking it if at gastrointestinal risk. Naproxen 250-500 mg orally twice daily with food is an alternative NSAID.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed (maximum 4 g/day) only as an adjunct, not as sole therapy. Topical NSAID gel may help localised pain with less systemic risk.",
+      "Alternatives/escalation: if NSAIDs are contraindicated, not tolerated or ineffective, a weak opioid such as codeine 30 mg orally up to four times daily for a few days only may be considered, with a laxative if needed and a stop/review date. Do not offer gabapentinoids, benzodiazepines or long-term opioids for mechanical pain; reassess urgently for cauda equina features, fever, trauma, cancer history, unexplained weight loss or progressive neurology."
+    ],
+    "safety": "NSAIDs: GI bleeding, renal, cardiovascular, hypertension, heart-failure and asthma cautions, especially with anticoagulants or interacting antihypertensives. Codeine causes constipation, sedation and dependence; avoid driving if drowsy and do not combine with alcohol or sedatives.",
+    "source": "NICE NG59 low back pain and sciatica; BNF ibuprofen/naproxen/paracetamol/codeine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Medication-overuse headache",
+    "title": "Medication-overuse headache — withdraw the overused drug, add prevention for the primary headache",
+    "lines": [
+      "Scope: headache on 15 or more days/month in someone overusing acute headache medicines (triptans, opioids or combination analgesics on 10 or more days/month, or simple analgesics on 15 or more days/month, for over 3 months), usually on a background of migraine or tension-type headache. Explain the mechanism, keep a headache diary and agree a withdrawal plan with close follow-up.",
+      "Withdraw all overused acute headache drugs abruptly for at least 1 month and warn that headache, nausea and restlessness often worsen for 1-2 weeks before improving; review 4-8 weeks after withdrawal starts. Do not substitute another acute analgesic/triptan during withdrawal except on specialist advice.",
+      "Consider prophylaxis for the underlying headache during/after withdrawal, e.g. for migraine or frequent tension-type headache amitriptyline 10 mg orally at night, increased gradually every 1-2 weeks as tolerated to 25-75 mg at night, reviewed after 6-8 weeks at a tolerated dose.",
+      "Alternatives/escalation: topiramate or propranolol are migraine-prevention alternatives chosen by comorbidity and preference; topiramate is usually titrated from 25 mg orally at night to 50 mg twice daily. Refer neurology/headache services, or consider inpatient withdrawal, for strong-opioid or barbiturate overuse, major comorbidity, pregnancy complexity or repeated failed withdrawal; taper opioids/barbiturates rather than stopping abruptly where dependence is likely."
+    ],
+    "safety": "Amitriptyline causes dry mouth, constipation, urinary retention, sedation, weight gain and QT prolongation; avoid in significant cardiac conduction disease and use caution in older people and glaucoma. Topiramate must not be used for migraine prophylaxis in pregnancy, or in women/girls of childbearing potential unless Pregnancy Prevention Programme conditions are met; it also causes cognitive slowing, paraesthesia, kidney stones and weight loss.",
+    "source": "NICE CG150 headaches including medication-overuse headache and migraine prophylaxis; BNF amitriptyline/topiramate dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Medicine (aspirin, quinine, diuretics)",
+    "exclude": "No drug reliably treats tinnitus caused by aspirin, quinine or a diuretic; management is reviewing, reducing or stopping the culprit with the prescriber, checking hearing and salicylate/quinine toxicity where relevant, and audiology/tinnitus support if it persists."
+  },
+  {
+    "name": "Medicine side effect",
+    "title": "Drug-induced itching — stop the culprit, protect skin, antihistamine only as adjunct",
+    "lines": [
+      "Scope: itching attributed to a medicine (e.g. opioid, ACE inhibitor, statin, antibiotic or other new drug), after examining for rash, urticaria, jaundice, scabies and systemic illness. Stop, reduce or substitute the culprit where safe in agreement with the prescriber and document the reaction; itch without rash may still need liver, renal, thyroid and blood tests if persistent.",
+      "Emollient applied liberally and frequently to dry skin, soap substitutes, lukewarm bathing and loose cotton clothing; avoid fragranced products and scratching. Menthol 0.5-1% in aqueous cream applied to intact itchy skin once or twice daily may give cooling relief.",
+      "Cetirizine 10 mg orally once daily for a short trial may help if there is urticaria or a histamine-mediated component, but benefit is limited for non-histaminergic drug itch; a sedating antihistamine at night is not routine because of next-day sedation and anticholinergic effects.",
+      "Alternatives/escalation: hydrocortisone 1% cream thinly once or twice daily for up to 7 days only if there is eczematous inflammation, avoiding face/flexures/genitals and infected skin. Same-day urgent assessment for blistering, mouth/eye involvement, facial swelling, wheeze, fever, skin pain or jaundice, which may indicate a severe drug reaction or cholestasis."
+    ],
+    "safety": "Do not stop essential medicines (e.g. anticoagulants, antiepileptics, cardiovascular or psychiatric therapy) abruptly without a prescriber plan. Cetirizine can cause drowsiness; topical steroids can thin skin and mask infection. Cholestyramine, rifampicin or other cholestatic-itch drugs are specialist treatments for cholestasis, not routine drug-itch therapy.",
+    "source": "BNF pruritus, emollient, menthol, cetirizine and hydrocortisone guidance; drug-eruption safety principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Medicines causing it",
+    "exclude": "No hypnotic drug is recommended for insomnia caused by a medicine; management is reviewing, retiming, reducing or switching the culprit (e.g. steroids, stimulants, activating antidepressants or late diuretics) with the prescriber, plus sleep-hygiene/CBT-I measures."
+  },
+  {
+    "name": "Melasma",
+    "title": "Melasma — strict photoprotection plus time-limited topical lightening therapy",
+    "lines": [
+      "Scope: symmetrical facial hyperpigmentation, often triggered by sunlight, pregnancy or hormonal contraception. Confirm the diagnosis and exclude other pigmentary disorders; review hormonal triggers without stopping contraception abruptly. Daily broad-spectrum sunscreen SPF 50+ (including tinted iron-oxide sunscreen for visible light), hats/shade and gentle skin care are essential and continue long term, as relapse is common.",
+      "Hydroquinone 4% cream applied thinly to the pigmented patches twice daily for a defined course of up to 8 weeks, then stop and review; use only on intact skin and avoid eyes, lips and broken/irritated skin. Products may be prescription, compounded or unlicensed depending on country.",
+      "Alternative/specialist combination: fluocinolone acetonide 0.01% / hydroquinone 4% / tretinoin 0.05% cream applied thinly once nightly for up to 8 weeks, where available and prescribed by a clinician experienced in melasma, followed by non-hydroquinone maintenance and photoprotection.",
+      "Alternatives/escalation: azelaic acid 20% cream applied twice daily is a slower, better-tolerated option and a maintenance choice; tretinoin 0.05% cream nightly may be used in non-pregnant adults. Oral tranexamic acid, peels and lasers are dermatology-only options with relapse and pigment-worsening risks, not first-line self-treatment."
+    ],
+    "safety": "Hydroquinone and tretinoin cause irritation, peeling and contact dermatitis; prolonged or high-strength hydroquinone can cause exogenous ochronosis (blue-black darkening) — stop and seek dermatology advice if darkening occurs. Avoid tretinoin in pregnancy/planned pregnancy and hydroquinone in pregnancy unless specialist advises; facial steroids can cause atrophy, acne and telangiectasia if overused.",
+    "source": "BMJ Best Practice melasma treatment algorithm and dermatology melasma reviews; product dosing summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Meniscal tear",
+    "title": "Meniscal tear — analgesia, physiotherapy; surgery for locked or persistent mechanical symptoms",
+    "lines": [
+      "Scope: knee pain/catching from a meniscal tear after excluding fracture, ligament rupture, septic arthritis and inflammatory arthritis. Most degenerative tears are managed without surgery: activity modification, ice after activity, elevation, quadriceps/hip strengthening and physiotherapy, with weight management where relevant.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for flare-ups.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain/swelling persists and NSAIDs are safe, or diclofenac 1% gel applied to the knee 2-4 g three to four times daily as a lower-systemic-risk alternative.",
+      "Alternatives/escalation: a corticosteroid injection may occasionally help a painful osteoarthritic/degenerative knee under specialist care but does not heal the tear. Refer orthopaedics/sports medicine urgently for a truly locked knee that cannot fully extend, and routinely for persistent catching, giving way or pain despite 6-12 weeks of rehabilitation, especially traumatic tears in younger active people where repair may be possible."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular, hypertension, heart-failure and asthma cautions, and interactions with anticoagulants. Avoid prolonged immobilisation or crutch dependence without review, as quadriceps wasting worsens function; hot swollen knee with fever needs same-day exclusion of sepsis.",
+    "source": "AAOS/NICE-aligned meniscal tear and knee osteoarthritis conservative-care principles; BNF paracetamol/ibuprofen/diclofenac gel dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Menopausal cognitive symptoms",
+    "exclude": "No drug, including HRT, is recommended solely to treat menopausal cognitive symptoms or prevent dementia; management is assessing sleep, mood, vasomotor symptoms, thyroid/anaemia and other causes, treating those indications on their merits, and CBT/lifestyle measures."
+  },
+  {
+    "name": "Menopause / perimenopause",
+    "title": "Menopause/perimenopause night sweats — offer HRT after risk discussion; progestogen if uterus present",
+    "lines": [
+      "Scope: drenching night sweats/hot flushes from menopause or perimenopause, after considering infection, malignancy, thyrotoxicosis, diabetes/hypoglycaemia and drug causes where the pattern is atypical. Discuss benefits and risks of HRT, blood pressure, migraine, VTE, breast-cancer and cardiovascular history, bleeding pattern and contraception needs; HRT is not contraception.",
+      "Estradiol 50 micrograms/24 hours transdermal patch applied twice weekly (changed every 3-4 days), titrated to the lowest dose controlling symptoms after review at about 3 months; transdermal oestrogen is preferred with obesity, migraine, VTE risk factors or hypertriglyceridaemia. Estradiol gel/spray or oral estradiol 1 mg once daily are alternatives by preference and risk profile.",
+      "If the uterus is present, add endometrial protection: micronised progesterone 100 mg orally at night continuously if postmenopausal, or 200 mg orally at night for 12-14 nights per 28-day cycle if perimenopausal/sequential treatment is used; a levonorgestrel intrauterine system is an alternative that also provides contraception. Oestrogen-only HRT is only for women without a uterus.",
+      "Alternatives/escalation: CBT can help vasomotor symptoms and sleep, alone or with HRT. If HRT is unsuitable or declined, specialist/prescriber options with modest benefit include clonidine 50 micrograms orally twice daily, increased after 2 weeks to 75 micrograms twice daily if needed and tolerated, or an SSRI/SNRI, or fezolinetant 45 mg orally once daily where locally approved/commissioned for moderate-severe vasomotor symptoms when HRT is unsuitable, with liver-function tests before starting and monthly for the first 3 months (then as clinically judged). Review HRT at 3 months, then at least annually, and investigate unscheduled bleeding."
+    ],
+    "safety": "Combined HRT slightly increases breast-cancer risk with duration; oral oestrogen increases VTE and stroke risk more than transdermal. Seek urgent advice for leg swelling/pain, chest pain, breathlessness, sudden headache/visual change or unscheduled vaginal bleeding. Clonidine causes dry mouth, sedation, hypotension and rebound hypertension if stopped abruptly; avoid SSRIs that inhibit tamoxifen metabolism in women taking tamoxifen. Fezolinetant can cause serious liver injury: avoid in known liver disease, do not start if ALT/AST or bilirubin is 2 times the upper limit of normal or more, and stop and seek urgent advice for jaundice, dark urine, pale stools, itching, nausea or unusual tiredness.",
+    "source": "NICE NG23 menopause diagnosis and management; BNF estradiol patch, micronised progesterone and clonidine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult",
+      "women"
+    ]
+  }
+]

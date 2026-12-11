@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Invasive bacterial infection",
+    "title": "Invasive bacterial diarrhoea — rehydrate first; antibiotic only for severe dysentery or high-risk cases",
+    "lines": [
+      "Scope: febrile/bloody or mucoid diarrhoea suggesting invasive bacterial infection (e.g. Shigella, Campylobacter, Salmonella) in an adult. Assess dehydration/sepsis, send stool culture/PCR and bloods as indicated, and notify public health where required. Most uncomplicated cases need no antibiotic.",
+      "Oral rehydration solution little and often (IV fluids if shocked, vomiting or unable to drink); continue eating as tolerated. Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for fever/pain.",
+      "If severe dysentery, sepsis, immunocompromise or other high-risk features and Shiga toxin-producing E. coli is not suspected: azithromycin 500 mg orally once daily for 3 days, adjusted to stool results, local resistance and microbiology advice.",
+      "Alternative: ciprofloxacin 500 mg orally twice daily for 3 days only if the organism is likely susceptible and local guidance supports it. Do not use loperamide or other antimotility drugs with bloody stool, fever or suspected invasive infection. Non-typhoidal Salmonella in a healthy adult usually needs no antibiotic; enteric fever, bacteraemia or severe disease needs hospital/microbiology-directed therapy."
+    ],
+    "safety": "Avoid empiric antibiotics when STEC (e.g. O157) is suspected because of haemolytic uraemic syndrome risk — seek microbiology advice. Azithromycin prolongs QT and interacts with other QT drugs; ciprofloxacin can cause tendon rupture, QT prolongation, seizures, dysglycaemia and aortic complications, so reserve it. Escalate for dehydration, oliguria, severe pain, persistent fever or bloody stool with pallor/bruising.",
+    "source": "IDSA infectious diarrhoea guideline and CDC traveller's diarrhoea antibiotic table; BNF paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Iron deficiency (blood loss, diet)",
+    "title": "Iron deficiency — oral iron once daily and find/treat the source of loss",
+    "lines": [
+      "Scope: confirmed iron deficiency with or without anaemia in an adult from blood loss and/or diet. Iron replaces the deficit but does not treat the cause: assess menstrual/GI blood loss, diet, malabsorption, NSAID/anticoagulant use and red flags, and investigate/refer as indicated. Haemodynamically unstable or actively bleeding patients need urgent resuscitation and transfusion assessment, not oral iron alone.",
+      "Ferrous sulfate 200 mg orally once daily (65 mg elemental iron), preferably on an empty stomach; if not tolerated, take with/after food or reduce to 200 mg once daily on alternate days rather than stopping.",
+      "Alternative salts at similar elemental dose: ferrous fumarate 210 mg orally once daily or ferrous gluconate 600 mg orally once daily, reduced to alternate days if not tolerated. Separate from levothyroxine, calcium, antacids and some antibiotics by several hours; tea/coffee with the dose reduces absorption.",
+      "Recheck haemoglobin in about 2-4 weeks (expect a rise if absorbing and loss has stopped) and continue iron for about 3 months after haemoglobin normalises to replenish stores, then monitor. Alternatives/escalation: IV iron per local protocol if oral iron is not tolerated/absorbed, losses outpace oral replacement, or faster repletion is needed; treat the bleeding source and give dietary advice."
+    ],
+    "safety": "Nausea, constipation/diarrhoea, abdominal pain and black stools are common; black stool from iron must not be assumed if melaena is possible. Keep iron away from children — overdose is dangerous. Failure of haemoglobin/ferritin to rise means ongoing loss, non-adherence, malabsorption or wrong diagnosis and needs review, not simply a higher oral dose.",
+    "source": "BNF ferrous sulfate/fumarate dosing and BSG iron-deficiency anaemia guidance principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Irritant or allergy",
+    "title": "Genital irritant/allergic dermatitis — remove the trigger, emollient and mild topical steroid",
+    "lines": [
+      "Scope: genital/vulval itch, soreness or discharge-like irritation from soaps, fragrances, wipes, spermicides, latex, topical antifungals/antiseptics or other contact irritants/allergens, after excluding infection (candida, BV, trichomoniasis, STI, herpes), lichen sclerosus/planus and other dermatoses. Stopping the trigger is the main treatment.",
+      "Stop the suspected product; wash with water or a bland emollient soap substitute only, pat dry, avoid douching, scented products, wet wipes and tight/occlusive clothing, and use a plain emollient (e.g. white soft paraffin-based ointment) liberally as a barrier/moisturiser.",
+      "For inflamed skin: hydrocortisone 1% ointment applied thinly to the affected external genital skin once daily for up to 7-14 days, then stop or step down to emollient alone; ointment is preferred over cream on genital skin. More severe or lichenified eczema needs clinician/vulval-dermatology advice before a stronger steroid.",
+      "Alternatives/escalation: patch testing if allergic contact dermatitis is suspected or symptoms persist despite avoidance. Do not use antifungal/antibiotic creams, antiseptics or combination steroid-antifungal products unless infection is diagnosed, as they may be the allergen. Refer urgently for ulceration, blistering, swelling with urinary retention, fever or a non-healing lesion."
+    ],
+    "safety": "Genital skin absorbs steroids readily: avoid potent steroids, prolonged use and application inside the vagina/urethra unless specialist-directed, because of skin thinning, burning and masking infection/tinea. Emollients make condoms less reliable if oil-based. Persistent discharge, odour, dyspareunia or bleeding needs examination and swabs rather than repeated steroid.",
+    "source": "BASHH UK guideline on vulval conditions (vulval eczema/contact dermatitis) and NHS hydrocortisone skin guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Isolated bilirubin: Gilbert syndrome / haemolysis",
+    "exclude": "Gilbert syndrome needs no drug treatment, only reassurance; haemolysis has no single bilirubin-lowering drug and needs cause-specific haematology management after confirming haemolysis and its cause."
+  },
+  {
+    "name": "Joint or soft-tissue pain mistaken for bone pain",
+    "title": "Joint/soft-tissue pain — topical NSAID and simple analgesia; exclude septic/inflammatory joint",
+    "lines": [
+      "Scope: pain localised to a joint, tendon, bursa or muscle rather than bone, without trauma suggesting fracture. First exclude septic arthritis (hot swollen joint, fever, inability to move/bear weight), crystal/inflammatory arthritis, referred pain and malignancy red flags; a suspected septic joint needs same-day aspiration and antibiotics, not this card.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for a short course while modifying load and starting graded movement/physiotherapy.",
+      "For an accessible joint (especially knee/hand): topical diclofenac 1% gel applied to the joint four times daily per product directions (typically 4 g per knee or 2 g per hand/wrist/elbow application), for up to 2 weeks then review. Alternative/addition if pain persists and NSAIDs are safe: ibuprofen 400 mg orally three times daily with food for the shortest effective course.",
+      "Alternatives/escalation: ice/heat, supports and physiotherapy for soft-tissue pain; a clinician-administered corticosteroid injection may suit selected bursitis/tendinopathy or an inflamed joint after infection is excluded. Persistent swelling, locking/instability, night pain, weight loss or inflammatory morning stiffness needs imaging/rheumatology or orthopaedic referral rather than escalating analgesia."
+    ],
+    "safety": "NSAIDs (even topical, to a lesser extent): caution with peptic ulcer/GI bleeding, renal impairment, heart failure, uncontrolled hypertension, NSAID-sensitive asthma, anticoagulants and pregnancy; do not combine oral and topical NSAIDs routinely. Avoid opioids for undifferentiated joint pain — they mask deterioration and add falls/dependence risk.",
+    "source": "NICE NG226 osteoarthritis pharmacological management and BNF paracetamol/ibuprofen/topical diclofenac dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Joint pain or arthritis",
+    "title": "Joint pain/arthritis with falls — topical-first analgesia, exercise and falls review; avoid sedating drugs",
+    "lines": [
+      "Scope: joint pain or arthritis (usually osteoarthritis) contributing to falls or unsteady walking in an adult. Treat pain to enable movement, but also assess strength, balance, vision, postural blood pressure, footwear, home hazards and fall-risk medicines; offer strength/balance exercise and physiotherapy/occupational therapy. Hot swollen joint with fever is septic arthritis until proven otherwise; symmetric small-joint swelling with prolonged morning stiffness needs rheumatology assessment for inflammatory arthritis.",
+      "Offer topical NSAID first for knee osteoarthritis and consider it for other accessible joints: diclofenac 1% gel applied four times daily per product directions (typically 4 g per knee application), reviewed after about 2 weeks.",
+      "Add paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours (reduce dose in low body weight, frailty or liver disease), for flare-ups or to support exercise.",
+      "Alternatives/escalation: if topical treatment is ineffective/unsuitable and pain limits mobility, a short course of ibuprofen 400 mg orally three times daily with food may be considered only after GI, renal, cardiac and interacting-drug review, with gastroprotection (e.g. a PPI) while taking it, at the lowest dose for the shortest time. Intra-articular corticosteroid injection by a trained clinician can give short-term relief for a painful knee flare after infection is excluded. Avoid routine opioids, gabapentinoids and muscle relaxants — they worsen unsteadiness and falls. Refer orthopaedics if pain/function remains unacceptable despite conservative care."
+    ],
+    "safety": "Oral NSAIDs increase GI bleeding, renal injury, heart failure, hypertension and cardiovascular events, especially in older fallers and with anticoagulants, ACE inhibitors/diuretics or SSRIs. Paracetamol is hidden in combination products. Any new sedating analgesic needs a falls and driving review.",
+    "source": "NICE NG226 osteoarthritis and NICE falls-prevention principles; BNF topical diclofenac/paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Knee effusion (traumatic / reactive)",
+    "title": "Knee effusion — analgesia, protection and aspiration if tense; steroid only if inflammatory and sepsis excluded",
+    "lines": [
+      "Scope: knee effusion after trauma (possible haemarthrosis/ligament or meniscal injury) or a reactive/inflammatory effusion. Exclude fracture, septic arthritis, crystal arthritis and locked knee; rapid swelling within hours of injury, instability, inability to bear weight or a hot painful joint with fever needs urgent orthopaedic/emergency assessment and, for suspected sepsis, aspiration before antibiotics where this does not delay treatment.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, plus rest from aggravating load, ice, compression if tolerated, elevation and crutches as needed, then early physiotherapy-led mobilisation.",
+      "Add ibuprofen 400 mg orally three times daily with food for a short course if pain/inflammation persists, bleeding/haemarthrosis is not a concern and NSAIDs are safe; topical diclofenac 1% gel four times daily is a lower-systemic-risk alternative.",
+      "Alternatives/escalation: diagnostic/therapeutic aspiration by a trained clinician for a tense, painful effusion or diagnostic doubt, sending fluid for microscopy/culture/crystals. If fluid and assessment support a reactive/inflammatory (non-septic, non-crystal) effusion, methylprednisolone acetate 40 mg intra-articularly once (within the usual 40-80 mg large-joint range) with local anaesthetic may be given by a trained clinician. Do not inject steroid into a traumatic haemarthrosis, suspected septic joint or through infected skin. MRI/orthopaedic referral for instability, locking, recurrent effusion or failure to improve."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiac, asthma and anticoagulant cautions; avoid if active bleeding. Aspiration/injection risks infection, bleeding, post-injection flare, skin depigmentation and transient hyperglycaemia. Worsening pain, fever, redness or inability to move the knee after aspiration/injection needs urgent review for sepsis.",
+    "source": "NICE NG226 osteoarthritis injection principles, BNF methylprednisolone acetate intra-articular dosing (large joint) and BNF analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lateral epicondylalgia (tennis elbow)",
+    "title": "Tennis elbow — load management, topical NSAID and progressive exercise; avoid routine steroid injection",
+    "lines": [
+      "Scope: lateral epicondylalgia (tennis elbow) — activity-related lateral elbow pain with gripping/wrist extension, usually self-limiting over months. Modify aggravating grip, lifting and wrist-extension load, check ergonomics/technique, and start physiotherapy-guided progressive loading; a counterforce brace may help during activity. Exclude fracture, elbow arthritis, radial tunnel/posterior interosseous nerve problems and referred neck pain if atypical.",
+      "Topical NSAID first: diclofenac 1% gel (or ibuprofen gel) applied to the lateral elbow per product directions, typically up to four times daily, for 1-2 weeks then review.",
+      "Add paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for flare-ups. Alternative if topical treatment is unsuitable/insufficient and NSAIDs are safe: ibuprofen 400 mg orally three times daily with food for a short course (about 1-2 weeks), then stop or step down.",
+      "Alternatives/escalation: corticosteroid injection gives only short-term relief and worse long-term outcomes/recurrence, so it is not routine; reserve any injection (e.g. methylprednisolone acetate 20 mg around the common extensor origin with local anaesthetic, by a trained clinician) for exceptional short-term need after shared decision-making. Refer sports medicine/orthopaedics if pain/function remains unacceptable after 6-12 months of conservative care, or sooner for weakness, numbness, swelling or diagnostic doubt."
+    ],
+    "safety": "Oral NSAIDs: GI, renal, cardiovascular, asthma and anticoagulant cautions, and in pregnancy. Injection risks include infection, skin depigmentation/fat atrophy, tendon injury and post-injection flare, and repeated injections should be avoided. Complete rest and prolonged splinting can delay recovery.",
+    "source": "NICE CKS tennis elbow and NHS tennis elbow treatment guidance; BNF topical/oral NSAID and paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Levothyroxine over-replacement (exogenous thyrotoxicosis)",
+    "title": "Levothyroxine over-replacement — reduce the dose in small steps and recheck TFTs",
+    "lines": [
+      "Scope: suppressed TSH with normal/high free T4 (and/or tremor, palpitations, heat intolerance, weight loss, insomnia) in an adult taking levothyroxine, after confirming adherence/timing, recent dose or brand change, interacting drugs, pregnancy, biotin interference and that TSH suppression is not intentional (e.g. thyroid cancer). Antithyroid drugs do not treat exogenous thyrotoxicosis.",
+      "Reduce levothyroxine by 12.5-25 micrograms orally once daily (12.5 micrograms in older people or cardiac disease; a larger reduction only if free T4 is markedly high or symptoms are significant, on endocrine advice). Do not stop levothyroxine altogether unless advised for severe toxicity.",
+      "Recheck TSH and free T4 about 6-8 weeks after the dose change and adjust again in 12.5-25 microgram steps until TSH is in the target range; keep brand/formulation, timing (30-60 minutes before breakfast with water) and relation to food/other medicines consistent.",
+      "Alternatives/escalation: urgent assessment/ECG for chest pain, breathlessness, palpitations with dizziness, or suspected atrial fibrillation; rate control and anticoagulation decisions follow cardiology/endocrine advice. Assess bone health if over-replacement has been prolonged, especially postmenopausal women and older men."
+    ],
+    "safety": "Over-replacement increases atrial fibrillation, angina, heart failure and osteoporosis/fracture risk, so a suppressed TSH should not be left unaddressed. Conversely, over-reduction causes hypothyroid symptoms — titrate by blood tests, not symptoms alone. Levothyroxine increases warfarin effect and insulin/sulfonylurea requirements may change as dose changes.",
+    "source": "NICE NG145 thyroid disease and ATA hypothyroidism levothyroxine titration principles (12.5-25 microgram adjustments, 6-8 week recheck), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Levothyroxine under-replacement or poor absorption",
+    "title": "Levothyroxine under-replacement — fix timing/absorption first, then increase in small steps",
+    "lines": [
+      "Scope: raised TSH with low/normal free T4 and/or hypothyroid symptoms in an adult prescribed levothyroxine. Before simply increasing the dose, check adherence, brand/formulation changes, timing with food/coffee, and interacting medicines (iron, calcium, antacids, bile-acid sequestrants, PPIs), plus coeliac disease, atrophic gastritis, bariatric surgery, pregnancy and weight change. Suspected myxoedema coma (hypothermia, bradycardia, reduced consciousness) is an emergency, not routine titration.",
+      "Correct administration: levothyroxine orally once daily with water 30-60 minutes before breakfast (or consistently at bedtime at least 3-4 hours after food if advised), separated by at least 4 hours from iron, calcium and antacids; keep the same brand where possible.",
+      "If TSH remains above target despite correct taking, increase levothyroxine by 12.5-25 micrograms orally once daily (smaller/slower steps in older people and cardiac disease).",
+      "Recheck TSH (with free T4) about 6-8 weeks after any dose, brand or timing change and titrate in 12.5-25 microgram steps to target; once stable, monitor periodically and after interacting-drug, weight or pregnancy changes. Alternatives/escalation: endocrine referral for persistently high dose requirement, malabsorption, pregnancy planning/pregnancy (dose needs usually rise), or discordant TFTs. Liquid/soft-gel levothyroxine may be considered by specialists where tablet absorption is impaired."
+    ],
+    "safety": "Increasing too fast can precipitate angina, arrhythmia and anxiety/insomnia, especially in older people and ischaemic heart disease. Do not double up after missed doses without advice. Levothyroxine alters warfarin, diabetes and some anticonvulsant requirements as thyroid status normalises — recheck relevant monitoring.",
+    "source": "NICE NG145 thyroid disease and ATA hypothyroidism levothyroxine administration/titration principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Limb fracture",
+    "title": "Limb fracture in multiple injuries — titrated analgesia, splinting and haemorrhage control",
+    "lines": [
+      "Scope: limb fracture as part of multiple injuries in an adult, within trauma-team ABCDE assessment. Analgesia supports splinting, imaging and reduction but must not delay haemorrhage control, pelvic/long-bone stabilisation, neurovascular assessment, open-fracture care (cover, photograph, antibiotics/tetanus per local open-fracture protocol, urgent orthopaedics) or compartment-syndrome vigilance.",
+      "Paracetamol 1 g orally/IV every 6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose if under 50 kg, frail or liver disease), if not contraindicated.",
+      "For moderate-severe pain: morphine sulfate 5 mg by slow IV injection initially in hospital (reduce in older/frail, shocked or head-injured patients), titrated to pain, sedation, respiratory rate and blood pressure, then 5-10 mg orally every 4 hours as needed once stable and absorbing (initially 5 mg every 4 hours in older/frail adults). Add an antiemetic such as ondansetron 4 mg orally/IV as needed and a laxative if opioids continue. Regional anaesthesia/nerve block by trained clinicians is an effective opioid-sparing alternative for limb fractures.",
+      "Alternatives/escalation: ibuprofen 400 mg orally three times daily with food only if there is no active bleeding, hypovolaemia, acute kidney injury, head injury concern or other NSAID contraindication, and the trauma/orthopaedic team agrees. If there is major haemorrhage, tranexamic acid 1 g IV over 10 minutes within 3 hours of injury, followed by 1 g IV over 8 hours, per major-haemorrhage protocol. Escalating pain, tense compartments, pain on passive stretch, pallor or paraesthesia needs urgent surgical review, not more opioid alone."
+    ],
+    "safety": "Opioids cause respiratory depression, sedation, hypotension, nausea, constipation and delirium, and can mask compartment syndrome or head-injury deterioration — monitor and reassess. NSAIDs increase bleeding and renal injury in trauma. Tranexamic acid should not be started more than 3 hours after injury outside specialist/protocol advice.",
+    "source": "NICE NG39 major trauma and BNF morphine/paracetamol/ondansetron dosing; CRASH-2 tranexamic acid regimen, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Lipoma / abdominal wall soft-tissue lump",
+    "exclude": "No drug shrinks or removes a lipoma or abdominal-wall soft-tissue lump; management is reassurance and observation, imaging/referral for atypical or growing lumps, and surgical excision if symptomatic or diagnostically uncertain."
+  },
+  {
+    "name": "Local injury, tendon or lump",
+    "title": "Local muscle/tendon injury or lump — topical NSAID, simple analgesia and graded loading",
+    "lines": [
+      "Scope: localised muscle pain from strain/contusion, tendinopathy or a tender soft-tissue lump in an adult, after excluding fracture, complete tendon rupture (weakness/gap, e.g. Achilles), compartment syndrome, infection/abscess, DVT and a suspicious enlarging mass. A rapidly growing, hard/fixed, deep or >5 cm lump needs imaging/referral rather than analgesia alone.",
+      "Protect/load-manage briefly, ice after acute injury, compression/elevation if swollen, then graded mobilisation and physiotherapy; prolonged complete rest delays tendon/muscle recovery.",
+      "Topical NSAID to the painful area, e.g. diclofenac 1% gel applied per product directions up to four times daily for 1-2 weeks, plus paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, for flare-ups.",
+      "Alternative/addition if pain persists and NSAIDs are safe: ibuprofen 400 mg orally three times daily with food for a short course, then step down to topical/paracetamol. Alternatives/escalation: corticosteroid injection is not routine for tendinopathy and should never be injected into a tendon; selected peritendinous/bursal injections are specialist decisions. Refer for rupture, persistent weakness, recurrent swelling, numbness or a lump that grows, recurs or cannot be confidently diagnosed."
+    ],
+    "safety": "NSAIDs: GI, renal, cardiovascular, asthma, anticoagulant and pregnancy cautions; avoid oral NSAID if there is significant bruising/bleeding risk after injury. Severe pain out of proportion, tense swelling or pain on passive stretch is compartment syndrome until proven otherwise. Topical NSAID on broken skin can irritate.",
+    "source": "NICE CKS sprains/strains and tendinopathy principles; BNF topical diclofenac, ibuprofen and paracetamol dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Local sting only, no systemic envenoming",
+    "title": "Local scorpion sting — cold, simple analgesia and observation; no routine antivenom or antihistamine",
+    "lines": [
+      "Scope: scorpion sting with pain/paraesthesia confined to the sting site and no systemic envenoming in an adult. Wash the site, apply a cold pack wrapped in cloth intermittently, elevate the limb, remove rings/tight items, check tetanus status and observe for progression, with duration and discharge advice set by local toxicology protocol and species risk. Do not apply a tourniquet, cut or suck the wound, or apply herbal/topical remedies.",
+      "Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources, for local pain.",
+      "Add or substitute ibuprofen 400 mg orally three times daily with food for a short course if pain persists and NSAIDs are safe. Severe local pain despite these measures needs emergency/toxicology assessment; local anaesthetic infiltration or opioid analgesia may be used in hospital per protocol.",
+      "Alternatives/escalation: no routine antivenom, antihistamine, corticosteroid or antibiotic for a purely local sting. Antivenom and supportive drugs (e.g. benzodiazepine, antihypertensive/inotrope therapy) are for systemic envenoming under toxicology/critical-care direction. Seek urgent care for spreading pain, vomiting, sweating, salivation, twitching, abnormal eye movements, breathlessness, chest pain, palpitations, drowsiness or reduced urine."
+    ],
+    "safety": "Scorpion venom effects are mainly neurotoxic/autonomic, not allergic — antihistamines/sedatives can mask assessment and delay escalation. NSAIDs carry GI, renal, cardiac, asthma and anticoagulant cautions. Children, pregnancy and cardiorespiratory disease lower the threshold for hospital observation even if initially local.",
+    "source": "MSD Manual scorpion stings and scorpion envenoming management reviews; BNF paracetamol/ibuprofen dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Local sting reaction",
+    "title": "Local sting reaction — cold, antihistamine and mild topical steroid; adrenaline only for anaphylaxis",
+    "lines": [
+      "Scope: local pain, itch, redness and swelling after an insect (e.g. bee/wasp) sting in an adult, without airway, breathing, circulation or widespread allergic features. Remove a retained bee sting promptly by scraping, wash the area, apply a cold pack wrapped in cloth, and elevate a stung limb. Large local reactions can peak at 24-48 hours and still be local.",
+      "Cetirizine 10 mg orally once daily for a few days while itch/swelling settles (reduce dose in significant renal impairment; loratadine 10 mg once daily is an alternative).",
+      "Hydrocortisone 1% cream/ointment applied thinly to the affected skin once or twice daily for up to 7 days, avoiding broken skin, eyes and face/genitals unless advised. Paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours, and/or ibuprofen 400 mg orally three times daily with food for a short course if NSAIDs are safe, for pain.",
+      "Alternatives/escalation: no routine oral corticosteroid or antibiotic for an uncomplicated local reaction. Increasing pain, spreading redness after 48 hours, pus, fever or red streaking suggests cellulitis and needs assessment. Lip/tongue/throat swelling, wheeze, stridor, faintness or collapse is anaphylaxis: adrenaline (epinephrine) 500 micrograms IM (0.5 mL of 1 mg/mL) into the anterolateral thigh immediately, repeated after 5 minutes if needed, with emergency call — antihistamine/steroid must not delay it."
+    ],
+    "safety": "Cetirizine can cause drowsiness in some people — caution with driving, alcohol and sedatives. Topical hydrocortisone can thin skin and mask infection if prolonged or used on the face/genitals. NSAIDs carry GI, renal, cardiac, asthma and anticoagulant cautions. People with prior sting anaphylaxis need allergy referral and an adrenaline auto-injector plan.",
+    "source": "NHS insect bites/stings and hydrocortisone skin guidance, Resuscitation Council UK anaphylaxis adrenaline dosing and BNF cetirizine/analgesic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
