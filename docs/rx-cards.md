@@ -127,3 +127,6 @@ uncovered, 143 both.
 - **3.13.19 batch 20**: 96 cards + 24 exclusions. Coverage: 1,319
   unique names, 1,801 of 3,344 positions. Adversarial review all
   60 entries; confirmed errors fixed before push (two independent reviews, 120 entries).
+- **3.13.20 batch 21**: 104 cards + 16 exclusions. Coverage: 1,423
+  unique names, 1,905 of 3,344 positions. Adversarial review all
+  60 entries; confirmed errors fixed before push (two independent reviews, 120 entries).

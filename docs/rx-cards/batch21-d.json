@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Atypical anorexia nervosa (OSFED) — significant restriction/weight loss at any starting weight",
+    "title": "Atypical anorexia nervosa — nutritional rehabilitation and refeeding precautions; no core drug",
+    "lines": [
+      "Scope: significant dietary restriction and weight loss with anorexia-nervosa psychopathology at any starting weight, including normal/higher weight. Medical risk is driven by rate/extent of loss, intake, purging, vitals, ECG and electrolytes, not BMI alone; assess with MEED criteria and involve eating-disorder, dietetic and medical teams. Psychological therapy and supervised nutritional rehabilitation are the treatment; no drug treats the core disorder.",
+      "Refeeding precautions when intake has been very low, loss is rapid/substantial or electrolytes are low: check phosphate, potassium, magnesium, calcium and glucose before feeding and daily in the first days, correct deficits, and start/increase calories under dietitian/specialist plan — do not underfeed through excessive caution.",
+      "Thiamine 50 mg orally four times daily for 7-10 days (or 100 mg orally three times daily) starting before/with refeeding, plus a balanced multivitamin/trace-element supplement once daily for at least 10 days; use IV Pabrinex per local protocol if malnourished, vomiting or Wernicke risk. Replace potassium, phosphate and magnesium to keep levels in range (typical refeeding requirements: potassium 2-4 mmol/kg/day, phosphate 0.3-0.6 mmol/kg/day, magnesium about 0.2 mmol/kg/day IV), titrated to bloods and renal function.",
+      "Alternatives/escalation: treat coexisting depression/anxiety/OCD by their own guidelines once nutrition allows; olanzapine and other antipsychotics/antidepressants are not routine weight-restoration drugs and are specialist-only for specific indications. Admit/escalate for bradycardia, hypotension, hypothermia, syncope, ECG changes, severe electrolyte disturbance, hypoglycaemia or inability to eat/drink."
+    ],
+    "safety": "Refeeding can cause fatal hypophosphataemia, cardiac failure, arrhythmia and Wernicke encephalopathy — thiamine before carbohydrate load and close electrolyte monitoring are essential. Avoid appetite stimulants and avoid attributing safety to a normal BMI.",
+    "source": "NICE NG69 eating disorders, RCPsych MEED guidance and NICE nutrition-support refeeding principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Autoimmune / vasculitis flare",
+    "title": "Autoimmune/vasculitis flare with night sweats — exclude infection, then disease-specific immunosuppression",
+    "lines": [
+      "Scope: drenching night sweats from a flare of known/suspected autoimmune disease or systemic vasculitis. First exclude infection (including TB/endocarditis), malignancy and drug causes, and define organ involvement — kidney, lung haemorrhage, eye/vision, nerve, gut, skin — with urgent rheumatology/specialist input; do not start or escalate immunosuppression blindly if sepsis is possible.",
+      "Organ- or life-threatening vasculitis flare (e.g. ANCA-associated vasculitis with glomerulonephritis/alveolar haemorrhage, giant cell arteritis with visual symptoms): prednisolone 40-60 mg orally once daily (about 1 mg/kg, maximum 60 mg) started immediately, or methylprednisolone 500 mg-1 g IV once daily for 3 days for the most severe presentations, then oral prednisolone with a specialist taper.",
+      "Add disease-specific induction under specialist care, e.g. rituximab 375 mg/m2 IV once weekly for 4 weeks (or 1 g IV on days 1 and 15) or cyclophosphamide (IV pulses, e.g. 15 mg/kg every 2-3 weeks, dose-adjusted) for severe ANCA-associated vasculitis; tocilizumab or methotrexate as steroid-sparing therapy in giant cell arteritis. Non-organ-threatening flares may need only a temporary prednisolone increase (e.g. back to the last effective dose) and adjustment of maintenance therapy.",
+      "Alternatives/escalation: plasma exchange only for selected indications (e.g. anti-GBM disease, severe renal failure/hypoxaemic haemorrhage) on specialist advice. Add bone protection, gastroprotection where indicated, PJP prophylaxis (e.g. co-trimoxazole) for high-dose steroid plus cytotoxic/biologic regimens per local protocol, and screen for hepatitis B/TB before rituximab/cyclophosphamide."
+    ],
+    "safety": "Immunosuppression can mask and worsen infection; steroids cause hyperglycaemia, hypertension, mood/psychosis, bone loss and avascular necrosis. Cyclophosphamide: cytopenia, infection, infertility, bladder toxicity/malignancy; rituximab: infusion reactions, hepatitis B reactivation, hypogammaglobulinaemia. Never delay steroids for threatened vision while awaiting biopsy.",
+    "source": "EULAR/ACR vasculitis recommendations and KDIGO ANCA-vasculitis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Autoimmune / Wilson / Budd-Chiari",
+    "title": "Jaundice from autoimmune hepatitis, Wilson disease or Budd-Chiari — three different treatments",
+    "lines": [
+      "Scope: jaundice attributed to autoimmune hepatitis (AIH), Wilson disease or Budd-Chiari syndrome (hepatic venous outflow obstruction). These need urgent hepatology assessment, severity scoring (INR, albumin, encephalopathy, ascites) and transplant-centre discussion if acute liver failure; treatment differs completely by cause and must not be interchanged.",
+      "Autoimmune hepatitis: prednisolone 0.5-1 mg/kg orally once daily (usually 30-40 mg, maximum 60 mg) with taper over weeks-months, plus azathioprine 1-2 mg/kg orally once daily (often started at 50 mg daily once jaundice/bilirubin improves and TPMT/tolerance allow) as steroid-sparing maintenance, long-term under hepatology.",
+      "Wilson disease: lifelong anti-copper therapy — trientine 750-1500 mg/day orally in 2-3 divided doses away from food, or penicillamine 750-1500 mg/day orally in divided doses (start low, go slow) with pyridoxine 25-50 mg orally once daily; zinc 150 mg/day elemental zinc orally in 3 divided doses away from food is an alternative/maintenance option, especially for neurological or asymptomatic disease. Acute liver failure with haemolysis/coagulopathy needs urgent transplant assessment, not chelation alone.",
+      "Budd-Chiari syndrome: anticoagulate unless contraindicated — treatment-dose low-molecular-weight heparin (e.g. enoxaparin 1 mg/kg subcutaneously twice daily, renal-adjusted) then long-term warfarin to INR 2-3 (DOAC only on hepatology advice), treat the prothrombotic cause, control ascites (spironolactone/furosemide per cirrhosis practice) and refer for angioplasty/stenting, TIPS or transplant if medical therapy fails."
+    ],
+    "safety": "Azathioprine: cytopenia, hepatotoxicity, pancreatitis — monitor FBC/LFT. Penicillamine/trientine can paradoxically worsen neurology early and cause cytopenia, proteinuria and autoimmune syndromes; never stop Wilson therapy abruptly. Anticoagulation in Budd-Chiari risks variceal bleeding — screen/manage varices and monitor platelets for heparin-induced thrombocytopenia.",
+    "source": "EASL/AASLD autoimmune hepatitis and Wilson disease guidance; AASLD/ACG vascular liver disorder guidance for Budd-Chiari, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Autoimmune hepatitis / PBC / PSC",
+    "title": "Autoimmune hepatitis, PBC and PSC — immunosuppression, UDCA, and no proven PSC drug",
+    "lines": [
+      "Scope: abnormal liver blood tests from autoimmune hepatitis (AIH), primary biliary cholangitis (PBC) or primary sclerosing cholangitis (PSC), including overlap syndromes, after excluding viral, drug, alcohol and biliary obstruction causes. All need hepatology care, fibrosis staging and fat-soluble vitamin/bone-health assessment in cholestasis.",
+      "Autoimmune hepatitis: prednisolone 0.5-1 mg/kg orally once daily (usually 30-40 mg, maximum 60 mg) tapered over weeks-months to the lowest effective dose, plus azathioprine 1-2 mg/kg orally once daily as long-term steroid-sparing maintenance; budesonide 9 mg orally once daily is an alternative only in non-cirrhotic, non-acute-severe AIH (never in cirrhosis or acute severe AIH). Mycophenolate is second-line for azathioprine intolerance/failure, specialist-only.",
+      "PBC: ursodeoxycholic acid (UDCA) 13-15 mg/kg/day orally in 1-2 divided doses, lifelong, with biochemical response assessed at 12 months; inadequate responders need specialist second-line therapy (e.g. fibrate or newer PPAR agonist where available). Treat itch stepwise, e.g. colestyramine 4 g orally once/twice daily separated from other drugs by at least 4 hours.",
+      "PSC: no drug is proven to slow progression — UDCA is not routine and high-dose UDCA (28-30 mg/kg/day) is harmful; management is surveillance for cholangiocarcinoma/colorectal cancer (with IBD care), endoscopic dilatation of dominant strictures, antibiotics for bacterial cholangitis, itch/fat-soluble vitamin treatment and transplant referral for decompensation or recurrent cholangitis. AIH-PSC or AIH-PBC overlap needs immunosuppression for the AIH component plus UDCA 13-15 mg/kg/day for PBC overlap."
+    ],
+    "safety": "Steroids/azathioprine: infection, hyperglycaemia, bone loss, cytopenia and hepatotoxicity — monitor FBC, LFT, glucose, BP and bone health, and give vaccination/PJP prophylaxis per local protocol where indicated. Colestyramine binds other medicines and fat-soluble vitamins. Fever, rigors or worsening jaundice in PSC/PBC may be cholangitis and needs urgent antibiotics/biliary drainage assessment.",
+    "source": "EASL clinical practice guidelines on autoimmune hepatitis, PBC and PSC, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Autonomic storm",
+    "title": "Scorpion autonomic storm — early prazosin, antivenom where indicated, ICU support",
+    "lines": [
+      "Scope: systemic scorpion envenomation with autonomic storm — profuse sweating, salivation/vomiting, priapism, then hypertension, tachycardia, cold peripheries, myocarditis, pulmonary oedema or shock (classically Indian red scorpion, Mesobuthus tamulus). Admit for continuous cardiac/BP monitoring, ECG, troponin, electrolytes/glucose and chest imaging; involve critical care and local toxicology early. Species and antivenom indications vary by region.",
+      "Prazosin 500 micrograms orally as soon as systemic features appear (30 micrograms/kg in smaller adults/children), repeated after 3 hours and then every 6 hours according to response until autonomic features settle, usually 24-72 hours; keep the patient supine and monitor BP closely for first-dose hypotension.",
+      "Add species-appropriate scorpion antivenom IV where available and indicated by local protocol (e.g. 1-3 vials for Indian red scorpion envenomation, with prazosin), with anaphylaxis precautions. Treat sting pain with paracetamol 500 mg-1 g orally every 4-6 hours (maximum 4 g/day) and local lidocaine infiltration if needed.",
+      "Alternatives/escalation: pulmonary oedema/myocardial dysfunction needs oxygen, sitting up, CPAP/NIV and ICU care; dobutamine infusion (e.g. 5-15 micrograms/kg/min IV, titrated) for low-output failure and IV nitrate infusion for hypertensive pulmonary oedema, per critical-care direction. Avoid atropine, steroids and antihistamines as storm treatment; correct electrolytes/glucose and treat arrhythmias by standard protocols."
+    ],
+    "safety": "Prazosin can cause profound first-dose postural hypotension and syncope. Antivenom risks anaphylaxis/serum sickness. Do not give prazosin prophylactically for local pain alone, and do not delay transfer/ICU care for worsening breathlessness, hypotension or arrhythmia.",
+    "source": "Isbister & Bawaskar scorpion envenomation review (NEJM 2014) and Bawaskar antivenom-plus-prazosin trial (BMJ 2011), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "B12 deficiency or cord degeneration",
+    "title": "B12 deficiency with numbness/cord degeneration — urgent IM hydroxocobalamin, do not wait",
+    "lines": [
+      "Scope: numbness/paraesthesia, gait ataxia, proprioception/vibration loss or subacute combined degeneration of the cord from vitamin B12 deficiency (including pernicious anaemia, malabsorption, vegan diet, metformin/PPI use or nitrous oxide misuse). Take bloods (B12, folate, FBC, anti-intrinsic-factor antibody where indicated) but do not delay treatment when neurology is present; arrange neurology/haematology input and MRI if cord signs are atypical.",
+      "Hydroxocobalamin 1 mg intramuscularly on alternate days until no further neurological improvement (review after about 3 weeks), then hydroxocobalamin 1 mg intramuscularly every 2 months as maintenance, lifelong if the cause is irreversible (e.g. pernicious anaemia).",
+      "If there were no neurological involvement the regimen would be hydroxocobalamin 1 mg IM three times a week for 2 weeks, then 1 mg IM every 2-3 months — but numbness/cord features mandate the alternate-day neurological regimen above. Stop nitrous oxide and address the cause; dietary deficiency without neurology may use oral cyanocobalamin, but oral therapy is not appropriate for cord degeneration.",
+      "Alternatives/escalation: check and replace folate only after B12 treatment has started, monitor potassium during early haematological response in severe anaemia, and provide physiotherapy/occupational therapy and falls assessment. Investigate further if neurology progresses despite treatment (copper deficiency, cord compression, demyelination)."
+    ],
+    "safety": "Giving folic acid before B12 can improve anaemia while cord damage progresses. Neurological recovery is slow and may be incomplete — delay risks permanent disability. Hydroxocobalamin can cause hypersensitivity rarely and discolours urine; monitor for hypokalaemia in severe megaloblastic anaemia.",
+    "source": "BNF/NICE vitamin B12 deficiency guidance and NHS B12 pathways, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Back bone injury",
+    "title": "Back bone (vertebral) injury in abdominal/pelvic trauma — analgesia, protect the cord, no steroids",
+    "lines": [
+      "Scope: vertebral fracture/back bone injury found with abdominal and pelvic injury. Follow major-trauma assessment, spinal precautions and urgent CT/MRI and spinal-surgery referral for neurology, instability or canal compromise; look for associated intra-abdominal, pelvic and vascular injuries. No drug repairs the fracture or decompresses the cord.",
+      "Analgesia: paracetamol 1 g IV/orally every 6 hours (maximum 4 g/day, reduce if <50 kg or liver risk) plus titrated IV morphine, e.g. 2.5-5 mg IV every 5-10 minutes to effect with monitoring and naloxone available; ketamine in analgesic doses is a second-line adjunct in monitored settings per local protocol.",
+      "If there is active/suspected major bleeding, tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury, then 1 g IV over 8 hours, alongside major-haemorrhage protocol blood products and surgical/interventional haemorrhage control. Give antiemetic, e.g. ondansetron 4 mg IV/orally as needed.",
+      "Alternatives/escalation: avoid routine NSAIDs where bleeding, renal injury, pelvic/abdominal surgery or spinal surgery is likely; use them only when haemostasis and renal function allow. Start pharmacological VTE prophylaxis (e.g. treatment-appropriate LMWH dosing per local protocol) once bleeding/surgical timing permits, with mechanical prophylaxis meanwhile. Corticosteroids are not recommended for spinal cord injury. Treat bladder/bowel dysfunction, pressure-area care and neuropathic pain (specialist-guided) as part of rehabilitation."
+    ],
+    "safety": "Morphine/ketamine: respiratory depression, hypotension, nausea and delirium, especially with shock or head injury. Tranexamic acid after 3 hours may cause harm in trauma unless hyperfibrinolysis is shown. New weakness, saddle anaesthesia, retention/incontinence or worsening pain needs emergency reassessment for cord/cauda equina compression.",
+    "source": "NICE NG39 major trauma and NG41 spinal injury principles; CRASH-2 tranexamic acid regimen, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bacterial pneumonia",
+    "title": "Bacterial pneumonia in HIV — prompt beta-lactam plus macrolide, check ART interactions",
+    "lines": [
+      "Scope: community-acquired bacterial pneumonia in a person with HIV. Assess severity (CURB-65, oxygen, lactate), CD4 count/viral load and ART, send cultures/sputum and respiratory viral testing, and consider Pneumocystis, TB and influenza in the differential — especially with low CD4, diffuse infiltrates or hypoxaemia out of proportion. Involve HIV/respiratory teams; do not stop ART without specialist advice.",
+      "Non-severe, oral route available: co-amoxiclav 625 mg orally three times daily plus clarithromycin 500 mg orally twice daily for 5-7 days, reviewed against cultures and response (amoxicillin-based regimens per local antimicrobial policy are an alternative where resistance patterns allow).",
+      "Severe or IV route needed: co-amoxiclav 1.2 g IV three times daily plus clarithromycin 500 mg IV/orally twice daily, stepping down to oral therapy when improving, usually 5-7 days total and longer for bacteraemia, empyema, staphylococcal or Gram-negative infection. Penicillin allergy: levofloxacin 500 mg orally/IV twice daily is an alternative, per local policy and QT/tendon risk.",
+      "Alternatives/escalation: broaden cover for Pseudomonas/MRSA only with specific risk factors or prior isolates, on microbiology advice. Add Pneumocystis treatment/prophylaxis, TB therapy or antivirals only if those diagnoses are supported/suspected — they are separate cards. Offer pneumococcal/influenza vaccination after recovery and review ART adherence and prophylaxis by CD4 count."
+    ],
+    "safety": "Clarithromycin interacts with several antiretrovirals and other QT-prolonging drugs — check interactions before prescribing; macrolides/fluoroquinolones prolong QT. Co-amoxiclav: allergy, cholestatic hepatitis and C. difficile risk. Levofloxacin: tendon rupture, neuropathy, dysglycaemia and aortic aneurysm warnings; reserve for when alternatives are unsuitable.",
+    "source": "BHIVA pulmonary opportunistic infection guideline 2024 and HIV opportunistic-infection CAP guidance; BNF dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Behcet uveitis",
+    "title": "Behcet uveitis — urgent ophthalmology, systemic steroids plus azathioprine for posterior disease",
+    "lines": [
+      "Scope: red eye from Behcet uveitis, which may be anterior (hypopyon) or posterior/panuveitis with retinal vasculitis and risk of irreversible visual loss. Same-day ophthalmology and rheumatology assessment, visual acuity, dilated fundus examination and exclusion of infection (including herpetic, TB and syphilis) before escalating immunosuppression.",
+      "Posterior segment inflammation: systemic corticosteroid plus azathioprine — e.g. prednisolone about 1 mg/kg orally once daily (usually 40-60 mg) tapered over 2-3 months to the lowest effective dose, with azathioprine 2.5 mg/kg orally once daily long-term. Severe attacks with major visual loss/retinal vasculitis may need methylprednisolone 500 mg-1 g IV once daily for 3 days first, under specialist direction.",
+      "Severe, refractory or sight-threatening disease: add/switch to infliximab (e.g. 5 mg/kg IV at weeks 0, 2 and 6, then every 8 weeks) or ciclosporin 2-5 mg/kg/day orally in divided doses, specialist-only; interferon-alpha is another specialist option. Topical corticosteroid and cycloplegic drops may be used for anterior inflammation only as ophthalmology directs — they do not treat posterior disease.",
+      "Alternatives/escalation: screen before azathioprine/biologics (FBC, LFT, TPMT where available, hepatitis B/TB for anti-TNF), monitor bloods, BP, glucose and bone health, and add gastro/bone protection and PJP prophylaxis per local protocol for sustained high-dose steroids. Colchicine helps mucocutaneous/joint disease but is not sufficient for posterior uveitis."
+    ],
+    "safety": "Never use systemic corticosteroids alone long-term for posterior Behcet uveitis — relapse and visual loss follow. Azathioprine: cytopenia, hepatotoxicity, pancreatitis. Ciclosporin: renal impairment, hypertension and neurotoxicity (avoid with CNS Behcet). Anti-TNF: infection and hepatitis B/TB reactivation. Eye pain, photophobia or any visual change needs emergency review.",
+    "source": "EULAR Behcet disease recommendations and ophthalmology uveitis guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Belly cause (abscess, gallbladder, pancreas, liver)",
+    "title": "Hiccups from an abdominal cause — treat the source, baclofen/metoclopramide only if persistent",
+    "lines": [
+      "Scope: persistent hiccups (>48 hours) driven by an abdominal cause — subphrenic/intra-abdominal abscess, gallbladder disease/cholecystitis, pancreatitis or liver disease/capsular distension. The definitive treatment is source control: imaging, drainage of abscess, cholecystectomy/biliary drainage or pancreatitis/liver management as indicated, with surgical/gastroenterology input. Hiccup drugs are adjuncts, not substitutes.",
+      "Treat infection/inflammation by cause, e.g. for cholecystitis/intra-abdominal abscess give broad-spectrum antibiotics per local policy such as co-amoxiclav 1.2 g IV three times daily (plus gentamicin per local dosing/monitoring where advised) pending drainage/surgery and cultures; pancreatitis needs fluids, analgesia, antiemetics and nutrition support rather than routine antibiotics.",
+      "If hiccups persist despite treating the cause and simple measures: baclofen 5-10 mg orally three times daily (unlicensed for hiccups), titrated to effect and tapered before stopping after regular use, is a preferred option with limited evidence.",
+      "Alternatives: metoclopramide 10 mg orally three times daily for a maximum of 5 days (unlicensed for hiccups; avoid if obstruction/perforation is possible), or chlorpromazine 25 mg orally three times daily for intractable hiccups (licensed for this use) chosen by comorbidity and specialist advice. Gabapentin is a specialist alternative where neuropathic features coexist."
+    ],
+    "safety": "Baclofen/chlorpromazine/metoclopramide cause sedation, hypotension, falls and extrapyramidal effects; chlorpromazine and metoclopramide prolong QT. Do not use prokinetics with bowel obstruction/perforation, and do not let symptomatic hiccup treatment delay drainage or surgery for abscess, gangrenous gallbladder or infected pancreatic necrosis.",
+    "source": "Persistent hiccup systematic reviews and BNF baclofen/metoclopramide/chlorpromazine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Belly organ injury",
+    "title": "Abdominal organ injury in multiple injuries — TXA, blood, analgesia; surgery/IR for bleeding",
+    "lines": [
+      "Scope: liver, spleen, bowel, mesenteric, kidney or bladder injury within multiple injuries. Follow major-trauma primary survey, activate major-haemorrhage protocol for active bleeding, and obtain urgent trauma surgery/interventional radiology input — haemodynamically unstable patients need theatre/IR, stable patients usually CT to grade injury and plan non-operative management.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury if active/suspected major bleeding, then 1 g IV over 8 hours, with balanced blood products (plasma:red cells about 1:1 to 1:2 initially), calcium monitoring/replacement and minimal crystalloid per local major-haemorrhage protocol.",
+      "Analgesia: paracetamol 1 g IV/orally every 6 hours (maximum 4 g/day, weight/liver-adjusted) plus titrated IV morphine 2.5-5 mg every 5-10 minutes to effect; ketamine in analgesic doses is a monitored second-line adjunct. Ondansetron 4 mg IV/orally as needed for nausea.",
+      "Alternatives/escalation: antibiotics only for hollow-viscus perforation, open/contaminated wounds or established infection — e.g. co-amoxiclav 1.2 g IV three times daily plus gentamicin per local dosing/monitoring, narrowed by cultures and surgical advice; solid-organ injury alone does not need routine antibiotics. Reverse anticoagulation per agent/local protocol, give tetanus cover where indicated, and start VTE prophylaxis once bleeding and operative plans allow."
+    ],
+    "safety": "Tranexamic acid beyond 3 hours may increase mortality in trauma unless hyperfibrinolysis is proven. Morphine can worsen hypotension/respiratory depression in shock. Watch for missed bowel injury — worsening pain, tachycardia, fever, rising lactate/CRP or peritonism needs urgent surgical review even after an initially reassuring scan.",
+    "source": "NICE NG39 major trauma and CRASH-2 tranexamic acid regimen, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Belly organ injury with chest injury",
+    "title": "Combined abdominal and chest injury — oxygen, analgesia, TXA; drain/treat chest injury first",
+    "lines": [
+      "Scope: abdominal organ injury together with chest injury (rib fractures, pneumo/haemothorax, lung contusion, diaphragmatic injury). Airway/breathing threats take priority: high-flow oxygen to target saturations, chest decompression/drainage for tension pneumothorax or significant haemothorax, and urgent trauma surgery/critical-care involvement alongside abdominal assessment and major-haemorrhage management.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury if active/suspected major bleeding, then 1 g IV over 8 hours, with balanced blood products and calcium monitoring per major-haemorrhage protocol.",
+      "Analgesia is respiratory treatment: paracetamol 1 g IV/orally every 6 hours (maximum 4 g/day, weight/liver-adjusted) plus titrated IV morphine 2.5-5 mg every 5-10 minutes to effect, with early regional anaesthesia (e.g. paravertebral/erector spinae catheter) or ketamine adjunct in monitored settings for rib-fracture pain so the patient can breathe deeply and cough. Avoid routine NSAIDs while bleeding/renal injury/surgery risk persists.",
+      "Alternatives/escalation: antibiotics only for perforated hollow viscus, open chest/abdominal wounds, retained contamination or established infection — e.g. co-amoxiclav 1.2 g IV three times daily plus gentamicin per local dosing/monitoring, per surgical/microbiology advice. Diaphragmatic rupture and unstable combined injuries need theatre; ventilatory support/NIV and VTE prophylaxis timing are critical-care/surgical decisions."
+    ],
+    "safety": "Undertreated pain causes splinting, atelectasis and pneumonia; over-sedation causes hypoventilation, especially with lung contusion/head injury. Rising oxygen need, falling saturations, surgical emphysema or drain bubbling/bleeding needs immediate reassessment. Tranexamic acid after 3 hours may cause harm unless hyperfibrinolysis is shown.",
+    "source": "NICE NG39 major trauma (chest and haemorrhage sections) and CRASH-2 regimen, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Benzodiazepine / sedative withdrawal seizure",
+    "title": "Benzodiazepine/sedative withdrawal seizure — benzodiazepine now, then reinstate and taper",
+    "lines": [
+      "Scope: seizure after abrupt reduction/stopping of benzodiazepines, Z-drugs or other sedative-hypnotics (including barbiturates), typically 1-2 days after short-acting agents and later after long-acting ones. Protect airway, check glucose/electrolytes, exclude head injury, alcohol withdrawal, infection and other causes, and admit for monitored withdrawal management with addiction/psychiatry input.",
+      "If actively seizing for 5 minutes or recurrent without regaining consciousness: lorazepam 4 mg IV slowly (maximum 2 mg/min), repeated once after 5-10 minutes if seizures continue; if no IV access, buccal midazolam 10 mg or rectal diazepam 10 mg. Count any pre-hospital benzodiazepine dose toward the two-dose first-line limit.",
+      "If seizures continue after two benzodiazepine doses, give a second-line agent and call critical care/neurology, e.g. levetiracetam 60 mg/kg IV (maximum 4500 mg) over about 15 minutes. Phenytoin is relatively ineffective for sedative-withdrawal seizures and should not replace benzodiazepine reinstatement.",
+      "Once seizures stop, reinstate a long-acting benzodiazepine at a dose sufficient to suppress withdrawal — usually diazepam converted from the prior daily dose (approximate equivalents to diazepam 5 mg: lorazepam 0.5 mg, temazepam 10 mg, chlordiazepoxide 12.5 mg, zopiclone 7.5 mg) — then taper gradually, typically by about one-eighth of the daily dose every 2 weeks, slower at the end and adjusted to symptoms. Correct electrolytes, give thiamine if alcohol use/malnutrition coexists, and arrange driving/safety advice."
+    ],
+    "safety": "Do not use flumazenil — it can precipitate seizures in dependence. Abrupt re-withdrawal risks further seizures, delirium and death; high-dose or polysubstance dependence needs inpatient/specialist detox. Benzodiazepines cause sedation, respiratory depression (especially with opioids/alcohol), falls and dependence if the taper stalls.",
+    "source": "NICE NG217 status epilepticus dosing and BNF benzodiazepine dependence/withdrawal guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Benzodiazepine / Z-drug dependence",
+    "title": "Benzodiazepine/Z-drug dependence — switch to diazepam and taper slowly, with support",
+    "lines": [
+      "Scope: dependence on benzodiazepines or Z-drugs (zopiclone, zolpidem), which can develop after about 4 weeks of regular use. Agree a withdrawal plan, assess dose/duration, other substance use, mental health, pregnancy, falls/cognition and driving, and offer psychological support/CBT for insomnia or anxiety. Do not stop abruptly, especially at high dose or with short-acting agents.",
+      "Switch the total daily dose to an equivalent dose of diazepam (long half-life, smoother levels), taken once daily at night or in divided doses. Approximate equivalents to diazepam 5 mg: lorazepam 0.5 mg, temazepam 10 mg, nitrazepam 5 mg, oxazepam 15 mg, chlordiazepoxide 12.5 mg, zopiclone 7.5 mg, zolpidem 10 mg. Verify equivalents and cap the starting dose with specialist advice in high-dose dependence.",
+      "Reduce diazepam by about one-eighth to one-tenth of the daily dose every 2 weeks, slowing further at low doses (e.g. 1 mg steps or liquid preparation) and pausing if withdrawal is severe; the taper commonly takes months. Review regularly, prescribe limited quantities, and treat underlying anxiety/depression/insomnia by guideline rather than substituting another sedative.",
+      "Alternatives/escalation: inpatient/specialist detox for very high doses, previous withdrawal seizures, polysubstance/alcohol dependence, pregnancy, severe comorbidity or failed community taper. Carbamazepine, gabapentinoids, antipsychotics and sedating antihistamines are not routine substitutes and carry their own dependence/harm risks; any adjunct is specialist-led."
+    ],
+    "safety": "Withdrawal can cause rebound anxiety/insomnia, perceptual symptoms, seizures and delirium if too fast. Diazepam accumulates in older people and liver disease — use lower doses/slower taper and monitor sedation, falls and cognition. Combining with alcohol/opioids risks fatal respiratory depression.",
+    "source": "BNF benzodiazepine dependence and withdrawal guidance (diazepam substitution and taper), summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Benzodiazepine or sedative withdrawal as well",
+    "title": "Alcohol withdrawal plus benzodiazepine/sedative withdrawal — inpatient, one long-acting benzodiazepine",
+    "lines": [
+      "Scope: shaking/sweating after stopping alcohol where benzodiazepine, Z-drug or other sedative dependence coexists. Combined withdrawal compounds seizure and delirium risk — admit for inpatient medically assisted withdrawal with addiction-team input, frequent withdrawal scoring (e.g. CIWA-Ar/GMAWS), electrolytes/glucose checks and exclusion of sepsis, head injury and hepatic encephalopathy. Do not use a standard alcohol-only regimen that under-replaces the baseline sedative dose.",
+      "Use a single long-acting benzodiazepine to cover both withdrawals, symptom-triggered or fixed-dose reducing per local protocol — e.g. chlordiazepoxide starting at 20-30 mg orally four times daily on days 1-2 for severe alcohol dependence, then reducing over about 7 days, with additional doses for breakthrough symptoms; the total must also account for the usual benzodiazepine dose (approximate equivalents to diazepam 5 mg: lorazepam 0.5 mg, temazepam 10 mg, chlordiazepoxide 12.5 mg), set by the specialist team. Diazepam is an alternative; lorazepam is preferred in severe liver disease, older/frail patients or respiratory compromise, in smaller titrated doses.",
+      "Thiamine before/with glucose: Pabrinex 2 pairs IV three times daily if Wernicke encephalopathy is suspected or the patient is malnourished/high risk, otherwise oral thiamine 100 mg three times daily during withdrawal, plus multivitamin and correction of potassium, magnesium, phosphate and glucose.",
+      "Alternatives/escalation: after acute alcohol withdrawal settles, do not stop the benzodiazepine abruptly if dependence predated admission — convert to a diazepam taper (about one-eighth reduction every 2 weeks) with community addiction follow-up. Seizures: lorazepam 4 mg IV (repeat once if needed) and critical-care/neurology input if prolonged. Haloperidol only as a specialist adjunct for severe agitation/hallucinations once benzodiazepine cover is adequate, as it lowers seizure threshold and prolongs QT."
+    ],
+    "safety": "Under-dosing risks seizures/delirium tremens; over-sedation risks respiratory depression, aspiration and falls, especially with liver disease or opioids. Monitor sedation score, respiratory rate and electrolytes. Flumazenil must not be used. Plan relapse-prevention and sedative-taper follow-up before discharge — discharge on an open-ended benzodiazepine prescription perpetuates dependence.",
+    "source": "NICE NG115/CG100 alcohol withdrawal guidance and BNF benzodiazepine dependence guidance, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

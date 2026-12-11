@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 3.13.19: tapping a Most likely / DO NOT MISS card toggles that diagnosis
+/* 3.13.20: tapping a Most likely / DO NOT MISS card toggles that diagnosis
  * in the chosen list.
  *
  * Before, a card was a plain div: the only delegated click handler
@@ -82,7 +82,7 @@ const ctx = {
 ctx.window.window = ctx.window; ctx.SEXF = w3.SEXF; ctx.PLANLINK = w4.PLANLINK; ctx.plParts = w5.plParts; ctx.plPartParent = w5.plPartParent;
 vm.createContext(ctx);
 
-let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.19: CPX split out of index.html into cpx.js */
+let code = fs.readFileSync(path.join(root, 'cpx.js'), 'utf8') + '\n'; /* 3.13.20: CPX split out of index.html into cpx.js */
 code += 'var CALCS=' + JSON.stringify([...(lit('CALCS') + lit('CXL_RECS')).matchAll(/\{id:"([^"]+)"/g)].map(m => ({ id: m[1] }))) + ';\n';
 code += main.slice(main.indexOf('if(window.CPX2)for(var _k in window.CPX2)'), main.indexOf('function cpSet(')) + '\n';
 code += main.slice(main.indexOf('var DXK={}'), main.indexOf('var GPT=')) + '\n';
@@ -112,8 +112,8 @@ const CPX = vm.runInContext('CPX', ctx);
 let n = 0, f = 0;
 function ok(c, msg) { n++; if (!c) { f++; console.error('FAIL', msg); } }
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-ok(html.includes('v3.13.19') && html.includes('APPV="3.13.19"'), 'version 3.13.19');
-ok(sw.includes('yourlog-3.13.19'), 'sw cache 3.13.19');
+ok(html.includes('v3.13.20') && html.includes('APPV="3.13.20"'), 'version 3.13.20');
+ok(sw.includes('yourlog-3.13.20'), 'sw cache 3.13.20');
 ok(html.indexOf('{v:"3.11.9"') > -1 && html.indexOf('{v:"3.11.9"') < html.indexOf('{v:"3.11.8"'), "what's-new 3.11.9 above 3.11.8");
 
 /* ---- static: card carries the toggle, listeners registered, CSS state ---- */
@@ -361,5 +361,5 @@ ok(ctx.draft.ddx[0] === acsName, 'chest pain: top card tap adds ' + acsName);
 h = render();
 ok(h.includes(' picked"') && h.includes('✓ 1'), 'chest pain: picked card shows ✓1');
 
-console.log('\ndxcard-pick-3.13.19: ' + (n - f) + '/' + n + ' checks passed');
+console.log('\ndxcard-pick-3.13.20: ' + (n - f) + '/' + n + ' checks passed');
 process.exit(f ? 1 : 0);

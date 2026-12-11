@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Alcoholic ketoacidosis",
+    "title": "Alcoholic ketoacidosis — dextrose, thiamine and fluids; insulin is not routine",
+    "lines": [
+      "Scope: high-anion-gap metabolic acidosis with ketosis after a binge then vomiting/starvation in chronic alcohol use, glucose low, normal or mildly raised. Admit, check glucose, ketones, gases, electrolytes, magnesium/phosphate, liver/renal function and exclude diabetic ketoacidosis, sepsis, pancreatitis, GI bleeding and toxic-alcohol ingestion.",
+      "Thiamine 100 mg intravenously before or with dextrose (do not delay dextrose in hypoglycaemia to wait for it), then continue thiamine/multivitamin replacement per local alcohol-withdrawal policy; use high-dose parenteral thiamine instead if Wernicke encephalopathy is suspected.",
+      "Give 5% dextrose-containing isotonic crystalloid intravenously, rate and volume titrated to volume status, glucose and electrolytes, until acidosis resolves and oral carbohydrate is tolerated; dextrose suppresses ketogenesis even when glucose is not low. Replace potassium, magnesium and phosphate to keep them in range, checking frequently as they fall with treatment/refeeding.",
+      "Alternatives/escalation: ondansetron 4 mg orally/intravenously as needed for vomiting, and a benzodiazepine reducing regimen for alcohol withdrawal by local protocol. Do not give routine insulin or bicarbonate; insulin is for coexisting diabetic ketoacidosis/significant hyperglycaemia and bicarbonate only for life-threatening acidaemia unresponsive to fluids, both with critical-care/specialist advice."
+    ],
+    "safety": "Dextrose can worsen hypokalaemia/hypophosphataemia and precipitate refeeding shifts; monitor electrolytes, glucose and fluid overload, especially in liver/cardiac disease. Watch for alcohol withdrawal, aspiration and Wernicke features (confusion, ataxia, ophthalmoplegia).",
+    "source": "Alcoholic ketoacidosis reviews (StatPearls/Medscape) and BNF thiamine/ondansetron dosing principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Amyloidosis / myeloma overflow proteinuria",
+    "exclude": "No drug treats overflow (light-chain) proteinuria itself; it falls only when the underlying plasma-cell clone is treated. AL amyloidosis and myeloma need urgent haematology/nephrology typing, staging and clone-directed therapy chosen by organ involvement and fitness, so a generic dose card would be unsafe. Stop nephrotoxins such as NSAIDs, correct volume/hypercalcaemia and refer urgently, especially with AKI."
+  },
+  {
+    "name": "Anal cancer / perianal Crohn",
+    "title": "Anal cancer or perianal Crohn — separate the two: MDT for cancer, drainage plus Crohn therapy for fistula",
+    "lines": [
+      "Scope: this composite must be split. Suspected anal cancer needs urgent colorectal/oncology MDT referral, biopsy and staging; chemoradiotherapy or surgery is stage/histology-specific and is not prescribed from this card. Perianal Crohn below assumes Crohn is already confirmed and cancer/abscess have been assessed, ideally with pelvic MRI and colorectal/gastroenterology input.",
+      "Perianal fistulising Crohn, adjunct antibiotic in a specialist care plan: metronidazole 400 mg orally three times daily, usually for about 1 month and no longer than 3 months because of peripheral neuropathy risk. Drain any abscess first; antibiotics alone do not close complex fistulas.",
+      "Alternative adjunct: ciprofloxacin 500 mg orally twice daily for a defined short course in the specialist plan, alone or combined, only where benefits outweigh fluoroquinolone harms. For complex/refractory fistula, gastroenterology may use infliximab 5 mg/kg intravenously at weeks 0, 2 and 6, then every 8 weeks, usually with seton drainage and often an immunomodulator, after TB/hepatitis screening.",
+      "Analgesia: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g in 24 hours from all sources. Avoid constipating opioids where possible and treat sepsis/abscess as a surgical emergency rather than escalating antibiotics alone."
+    ],
+    "safety": "Metronidazole: nausea, metallic taste, alcohol intolerance, neuropathy and interactions (e.g. warfarin). Ciprofloxacin: tendon rupture, QT prolongation, CNS effects, dysglycaemia and aortic aneurysm risk — MHRA advises use only when other antibiotics are inappropriate. Infliximab: serious infection, TB/hepatitis B reactivation, infusion reactions and malignancy screening; never start over an undrained abscess or possible cancer without specialists.",
+    "source": "NICE NG129 Crohn's disease, BNF/NI formulary fistulising Crohn antibiotic dosing and anal-cancer MDT/chemoradiotherapy summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "ANCA-associated vasculitis (pulmonary-renal)",
+    "title": "ANCA vasculitis with lung/kidney involvement — pulse steroid plus rituximab or cyclophosphamide, specialist-led",
+    "lines": [
+      "Scope: organ/life-threatening ANCA-associated vasculitis with alveolar haemorrhage and/or rapidly progressive glomerulonephritis. This is an inpatient rheumatology/nephrology/respiratory emergency: secure airway/oxygenation, send ANCA, anti-GBM, infection screen and urinalysis, arrange renal biopsy when safe, but do not delay immunosuppression in a deteriorating patient for biopsy alone.",
+      "Methylprednisolone 500 mg to 1 g intravenously once daily for 3 days, then prednisolone about 1 mg/kg orally once daily (usually maximum 60-80 mg) with a reduced-dose taper over months by specialist protocol.",
+      "Remission induction, specialist choice: rituximab 375 mg/m2 intravenously once weekly for 4 doses, or 1 g intravenously on days 1 and 15; alternative cyclophosphamide 15 mg/kg intravenously (maximum 1.2 g) every 2-3 weeks for 3-6 months, dose-reduced for age and renal function, with mesna/hydration and blood monitoring per protocol.",
+      "Alternatives/escalation: plasma exchange is specialist-selected, e.g. severe alveolar haemorrhage with hypoxaemia, dialysis-dependent/rapidly rising creatinine or anti-GBM overlap. Add infection prophylaxis, bone/gastroprotection, vaccination planning and maintenance immunosuppression per specialist; treat hypoxaemia, AKI, hypertension and anaemia supportively, including dialysis/ventilation if needed."
+    ],
+    "safety": "High-dose steroids and rituximab/cyclophosphamide cause serious infection, hyperglycaemia, hypertension, mood/psychosis, cytopenias and infertility (cyclophosphamide, plus haemorrhagic cystitis and malignancy risk). Screen for TB, hepatitis B/C and HIV, check pregnancy status, FBC, renal/liver function and immunoglobulins, and counsel on urgent fever assessment.",
+    "source": "ACR 2021 ANCA-associated vasculitis guideline dosing summary and KDIGO glomerular disease principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Androgen-secreting tumour (ovary / adrenal)",
+    "exclude": "No antiandrogen, contraceptive or hirsutism drug treats an androgen-secreting ovarian or adrenal tumour, and starting one can mask virilisation and delay diagnosis. Management is urgent endocrine/gynaecology or adrenal referral, androgen profiling, imaging to localise the tumour and surgical removal; mitotane or chemotherapy is only for selected adrenocortical carcinoma under specialist oncology care."
+  },
+  {
+    "name": "Aneurysm or compressive third nerve lesion",
+    "exclude": "No drug decompresses a third nerve or secures an aneurysm. A pupil-involving or painful third nerve palsy is a neurosurgical emergency until proven otherwise: same-day emergency assessment, urgent CT/MR angiography and neurosurgery/neurointerventional referral for clipping or coiling if an aneurysm is found. Eye patching or prisms for diplopia come only after the compressive cause is excluded or treated."
+  },
+  {
+    "name": "Angio-oedema without hives",
+    "title": "Angio-oedema without hives — think bradykinin: stop ACE inhibitor, protect airway, specific therapy",
+    "lines": [
+      "Scope: swelling of lips/tongue/face/larynx without urticaria or itch suggests bradykinin-mediated angio-oedema (ACE inhibitor, hereditary or acquired C1-inhibitor deficiency) rather than allergy. Assess airway first, call anaesthetics/ENT early for tongue, floor-of-mouth or laryngeal swelling, and admit for observation even if initially stable.",
+      "Stop the ACE inhibitor permanently and document it; review other culprits (e.g. ARB, gliptin, neprilysin inhibitor) with specialists. Do not rely on antihistamines, corticosteroids or adrenaline to reverse bradykinin-mediated swelling, but give adrenaline 500 micrograms intramuscularly (0.5 mL of 1 mg/mL) and repeat after 5 minutes if anaphylaxis is possible or the mechanism is uncertain with airway/breathing/circulation compromise.",
+      "For known hereditary C1-inhibitor deficiency, give on-demand treatment early by the patient's specialist plan: icatibant 30 mg subcutaneously once, or plasma-derived C1-inhibitor concentrate 20 units/kg intravenously once. For severe ACE-inhibitor angio-oedema, icatibant/C1-inhibitor or plasma are specialist, off-label options where available and must not delay airway intervention.",
+      "Alternatives/escalation: early awake fibreoptic intubation or front-of-neck access by experts if swelling progresses; observe until clearly resolving, arrange immunology referral, C4/C1-inhibitor testing where indicated, trigger counselling and an emergency plan."
+    ],
+    "safety": "Swelling can progress for hours and recur after ACE-inhibitor withdrawal; discharge only when the airway is safe and swelling is resolving. Icatibant commonly causes injection-site reactions and needs caution in acute coronary/cerebrovascular disease; C1-inhibitor concentrate carries hypersensitivity and thrombosis cautions. Never rechallenge with an ACE inhibitor.",
+    "source": "BNF adrenaline dosing, hereditary angio-oedema consensus dosing for icatibant/C1-inhibitor and ACE-inhibitor angio-oedema reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Angioedema",
+    "title": "Angioedema — adrenaline if airway/breathing/circulation threatened; otherwise treat by mechanism",
+    "lines": [
+      "Scope: acute angioedema with generalised swelling. First decide severity and mechanism: urticaria/itch/flushing suggests histamine-mediated allergy; no hives, ACE-inhibitor use or family history suggests bradykinin-mediated disease, which needs the without-hives approach and specialist therapy.",
+      "If there is airway swelling, stridor, wheeze, hypoxia or hypotension, treat as anaphylaxis: adrenaline 500 micrograms intramuscularly into the anterolateral thigh (0.5 mL of 1 mg/mL), repeat after 5 minutes if life-threatening features persist, call emergency help, give oxygen and a 500-1000 mL crystalloid bolus if circulation is compromised.",
+      "If histamine-mediated and airway/breathing/circulation are safe: cetirizine 10 mg orally once daily for a few days until swelling settles, stop/avoid the trigger, and observe for progression. Severe urticaria/angioedema may add prednisolone 40 mg orally once daily for up to 7 days, but steroids are not emergency airway treatment.",
+      "Alternatives/escalation: chlorphenamine 10 mg intramuscularly/intravenously once as an adjunct in hospital after adrenaline/stabilisation, not instead of it. Refer allergy/immunology after anaphylaxis, recurrent episodes, no clear trigger or suspected hereditary disease; provide adrenaline auto-injectors and a plan where indicated."
+    ],
+    "safety": "Antihistamines and steroids do not reliably treat bradykinin-mediated angio-oedema or prevent airway obstruction. Sedating antihistamines impair driving and cause urinary retention/confusion in older people; steroids worsen glucose, blood pressure and mood. Any tongue/throat swelling, voice change, drooling or breathing difficulty is an emergency.",
+    "source": "BNF adrenaline/chlorphenamine dosing and NICE CKS urticaria/angio-oedema principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Angioedema or allergy",
+    "title": "Facial swelling from angioedema/allergy — antihistamine if safe, adrenaline at the first airway sign",
+    "lines": [
+      "Scope: facial/lip swelling attributed to allergy. Examine mouth, tongue and airway, ask about triggers, new drugs (especially ACE inhibitors), urticaria, wheeze and previous anaphylaxis, and observe because facial swelling can extend to the tongue/larynx.",
+      "If swelling is mild, histamine-mediated (itch/urticaria) and airway, breathing and circulation are normal: cetirizine 10 mg orally once daily for a few days, remove the trigger, and safety-net explicitly. A short prednisolone course, 40 mg orally once daily for up to 7 days, is an option only for severe/persistent urticaria with angio-oedema, not a substitute for observation.",
+      "If there is tongue/throat swelling, stridor, hoarseness, wheeze, hypoxia or hypotension: adrenaline 500 micrograms intramuscularly (0.5 mL of 1 mg/mL) immediately, repeat after 5 minutes if needed, and emergency transfer. In hospital, chlorphenamine 10 mg intramuscularly/intravenously once may be added after adrenaline/stabilisation.",
+      "Alternatives/escalation: no hives, ACE-inhibitor use, recurrent attacks or abdominal pain attacks point to bradykinin-mediated disease — stop the ACE inhibitor and seek immunology/anaesthetic help early for icatibant/C1-inhibitor options. Document the culprit and refer allergy/immunology after severe or unexplained reactions."
+    ],
+    "safety": "Do not send home a patient with progressing lip/tongue swelling on antihistamine alone. Cetirizine can sedate some people; chlorphenamine is sedating and anticholinergic. Steroids do not protect the airway and can mask deterioration if observation is shortened because of them.",
+    "source": "BNF adrenaline/chlorphenamine dosing and NICE CKS urticaria and angio-oedema principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Angioedema with airway risk",
+    "title": "Angioedema with airway risk and hives — intramuscular adrenaline first, adjuncts after",
+    "lines": [
+      "Scope: hives/swelling with any airway risk (tongue/throat swelling, hoarseness, stridor, drooling) or breathing/circulation compromise is anaphylaxis until proven otherwise. Call emergency help/resuscitation team and anaesthetics early; do not wait for antihistamine or steroid effect.",
+      "Adrenaline 500 micrograms intramuscularly into the anterolateral thigh (0.5 mL of 1 mg/mL) immediately; repeat after 5 minutes if life-threatening features persist, and continue every 5 minutes until specialist critical care takes over. Position supine with legs raised if hypotensive, sitting up if breathing is difficult, and do not stand the patient up.",
+      "Give high-flow oxygen to target saturations and, if circulation is compromised, crystalloid 500-1000 mL intravenously, repeated by response. Only after adrenaline and stabilisation, add chlorphenamine 10 mg intramuscularly/intravenously once for skin symptoms; corticosteroids are not a substitute and should not delay adrenaline, fluids or airway help.",
+      "Alternatives/escalation: refractory anaphylaxis needs critical-care intravenous adrenaline infusion and expert airway management. If there are actually no hives and an ACE inhibitor/hereditary cause is likely, also stop the ACE inhibitor and seek immunology help for bradykinin-specific therapy. Observe for biphasic reaction, document triggers, refer allergy and provide auto-injectors/training where indicated."
+    ],
+    "safety": "Adrenaline adverse effects (tremor, palpitations, hypertension, arrhythmia) do not justify withholding intramuscular adrenaline in anaphylaxis. Intravenous adrenaline boluses are specialist-only because of fatal dosing errors. Chlorphenamine can cause sedation and hypotension if given rapidly intravenously.",
+    "source": "Resuscitation Council UK anaphylaxis principles and BNF adrenaline/chlorphenamine dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Ankle dislocation",
+    "title": "Ankle dislocation — analgesia, prompt reduction and splinting; drugs do not relocate the joint",
+    "lines": [
+      "Scope: dislocated ankle, usually with fracture, is an orthopaedic emergency. Assess neurovascular status, skin tension/open injury and compartment signs, keep nil by mouth if sedation/theatre is likely, and reduce promptly — before imaging if perfusion or skin is threatened — then splint, recheck neurovascular status and image.",
+      "Paracetamol 500 mg to 1 g orally/intravenously every 4-6 hours as needed, maximum 4 g in 24 hours from all sources (reduce dose in low body weight/liver disease). For severe pain, morphine about 0.1 mg/kg intravenously titrated in small increments with monitoring, using a lower starting dose in older/frail patients; Entonox may help during reduction where available and not contraindicated.",
+      "Procedural sedation or a regional/haematoma block is by a trained clinician with airway monitoring and resuscitation equipment, per local protocol; do not delay reduction of a threatened limb to arrange perfect sedation. After reduction, ibuprofen 400 mg orally three times daily with food for a short course may be added only if NSAIDs are safe and the orthopaedic plan allows.",
+      "Alternatives/escalation: open dislocation, irreducible joint, vascular compromise or compartment syndrome needs emergency theatre/vascular input, wound care, tetanus update and antibiotics by local open-fracture protocol. Admit for elevation, neurovascular observation and definitive fixation planning."
+    ],
+    "safety": "Morphine/sedation: respiratory depression, hypotension, nausea and aspiration — monitor, have naloxone available and avoid extra sedatives/alcohol. NSAIDs: GI bleeding, renal injury and asthma cautions, and avoid if surgery/bleeding risk makes them unsuitable. Increasing pain, tense swelling or pain on passive stretch after reduction suggests compartment syndrome.",
+    "source": "Ankle dislocation/fracture-dislocation emergency management reviews and BNF paracetamol/ibuprofen principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anorectal cancer",
+    "exclude": "No generic prescription treats anorectal cancer: anal squamous cancer is usually MDT-led chemoradiotherapy, rectal/adenocarcinoma follows a different surgical/systemic pathway, and both depend on histology, stage, HIV/immune status and fitness. A dose card would be misleading; the correct action is urgent suspected-cancer/colorectal referral, biopsy and staging, with analgesia, bowel and bleeding symptom control prescribed individually alongside referral."
+  },
+  {
+    "name": "Anorexia nervosa",
+    "title": "Anorexia nervosa — no core drug; psychological treatment, nutrition and refeeding safeguards",
+    "lines": [
+      "Scope: anorexia nervosa presenting with weight loss, after excluding other causes of weight loss as appropriate. NICE advises not to offer medication as the sole treatment; first-line care is specialist eating-disorder psychological therapy, dietitian-led nutritional rehabilitation, medical monitoring and treatment of comorbidity. Assess MEED medical risk (BMI, pulse, blood pressure, temperature, ECG, electrolytes, muscle power) rather than BMI alone.",
+      "During nutritional rehabilitation/refeeding, give thiamine 100 mg orally twice daily and a complete multivitamin/multimineral tablet orally once daily, started before or with feeding where refeeding risk exists, and continue while intake remains inadequate, per local MEED protocol.",
+      "Check and replace potassium, magnesium and phosphate before feeding and daily in early refeeding, dosing replacement by level, route and local protocol; correct calcium/vitamin D only if deficient or dietitian/specialist advises. Feed at a planned rate that avoids both underfeeding and refeeding syndrome, with specialist/dietitian supervision.",
+      "Alternatives/escalation: antidepressants/antipsychotics are not routine weight-restoration drugs; any olanzapine or antidepressant use is specialist-led for a defined comorbidity or exceptional adjunct indication, with ECG/metabolic monitoring. Admit urgently for bradycardia, hypotension, hypothermia, syncope, electrolyte disturbance, hypoglycaemia or rapid loss."
+    ],
+    "safety": "Refeeding can cause fatal falls in phosphate, potassium and magnesium, cardiac failure and Wernicke encephalopathy. Malnutrition increases drug adverse effects and QT risk; review QT-prolonging, hypoglycaemic and blood-pressure-lowering medicines. Do not use appetite stimulants, laxatives or diuretics to manage weight.",
+    "source": "NICE NG69 eating disorders and RCPsych MEED/NHS refeeding supplement practice, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anorexia nervosa, binge-eating/purging type",
+    "title": "Anorexia nervosa, binge-eating/purging type — electrolytes and purging cessation; no routine anti-binge drug",
+    "lines": [
+      "Scope: anorexia nervosa with binge eating and/or purging (vomiting, laxatives, diuretics, insulin omission or excessive exercise). Care is specialist eating-disorder psychological therapy plus nutritional rehabilitation; medication is not sole treatment and fluoxetine for bulimia nervosa must not be assumed to treat underweight anorexia nervosa.",
+      "Stop the purging cycle safely: agree a plan to gradually reduce and stop laxative/diuretic misuse, advise not to induce vomiting, and arrange dental review. Check ECG and electrolytes including potassium, magnesium, phosphate, bicarbonate/chloride and renal function, and replace deficits by level and local protocol, intravenously if severe, symptomatic or ECG changes are present.",
+      "During refeeding/nutritional rehabilitation give thiamine 100 mg orally twice daily and a complete multivitamin/multimineral tablet orally once daily while intake is inadequate, with daily potassium/magnesium/phosphate monitoring in early refeeding per MEED/local protocol.",
+      "Alternatives/escalation: treat coexisting depression, anxiety, OCD or substance use by their own guidelines with specialist input, allowing for malnutrition and QT/electrolyte risk. Admit urgently for hypokalaemia, metabolic alkalosis with dehydration, haematemesis, chest pain, syncope, arrhythmia or other MEED red features."
+    ],
+    "safety": "Purging causes hypokalaemic metabolic alkalosis, hypomagnesaemia, dehydration, AKI, dental erosion and arrhythmia; abrupt laxative/diuretic cessation can cause rebound oedema and distress, so taper with support. Avoid QT-prolonging antiemetics/antidepressants until electrolytes and ECG are reviewed. Insulin omission in diabetes is a ketoacidosis emergency.",
+    "source": "NICE NG69 eating disorders (including laxative/diuretic reduction) and RCPsych MEED principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Anorexia nervosa, restricting type",
+    "title": "Anorexia nervosa, restricting type — nutrition and therapy; supplements only, no appetite drug",
+    "lines": [
+      "Scope: restricting anorexia nervosa without regular binge/purge behaviour. First-line treatment is specialist psychological therapy and dietitian-led weight restoration with medical monitoring; NICE advises against medication as sole treatment, and no appetite stimulant is recommended.",
+      "During nutritional rehabilitation give thiamine 100 mg orally twice daily and a complete multivitamin/multimineral tablet orally once daily while intake is inadequate, starting before or with refeeding where risk exists and following local MEED protocol.",
+      "Monitor and replace phosphate, potassium and magnesium before and daily during early refeeding, dosing by level/local protocol. Assess bone health after sustained underweight/amenorrhoea; correct vitamin D/calcium deficiency if present, but do not use oestrogen or bisphosphonates routinely to restore bone density in place of weight recovery, except on specialist advice.",
+      "Alternatives/escalation: review and often reduce/stop medicines made unsafe by starvation (e.g. hypoglycaemics, antihypertensives, QT-prolonging drugs) with prescribers. Specialist-only adjuncts for severe anxiety/obsessional symptoms or comorbidity require ECG, electrolyte and metabolic monitoring. Admit for MEED red features or failure of outpatient weight restoration."
+    ],
+    "safety": "Main drug risks are refeeding electrolyte collapse, Wernicke encephalopathy without thiamine, and adverse effects of psychotropics in a malnourished, bradycardic patient. Laxatives, diuretics, thyroid hormone and stimulants must not be used for weight control; constipation usually improves with nutrition and hydration.",
+    "source": "NICE NG69 eating disorders and RCPsych MEED/NHS refeeding supplement practice, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]

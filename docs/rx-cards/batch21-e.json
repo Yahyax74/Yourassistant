@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Beta-blocker or calcium-channel-blocker toxicity",
+    "title": "Beta-blocker/CCB toxicity — atropine, calcium/glucagon, high-dose insulin and vasopressors",
+    "lines": [
+      "Scope: symptomatic bradycardia, AV block or shock after beta-blocker and/or calcium-channel-blocker overdose in an adult. Call toxicology/poisons centre and critical care early, secure ABC, continuous ECG/BP monitoring, IV access, glucose, potassium, lactate and blood gas; modified-release preparations can deteriorate late, so observe at least 24 hours. Activated charcoal only if toxicology advises, usually within 1-2 hours and with a protected airway.",
+      "Atropine 500 micrograms to 1 mg IV every 3-5 minutes as needed, maximum 3 mg, for symptomatic bradycardia, plus cautious IV crystalloid if hypotensive; lack of response is common and must not delay specific therapy.",
+      "Beta-blocker-predominant: glucagon 5 mg IV over about 1 minute, repeated after 10 minutes if needed; if it works, infuse 2-5 mg/hour IV, with an antiemetic such as ondansetron 4 mg IV because vomiting is common. CCB-predominant (and often combined toxicity): calcium gluconate 10% 30-60 mL IV slowly (3-6 g), repeated on toxicology advice, or calcium chloride 10% 10-20 mL IV via central/large vein in critical illness.",
+      "Alternatives/escalation: start high-dose insulin euglycaemia early for cardiogenic shock — soluble insulin 1 unit/kg IV bolus (with glucose about 0.5 g/kg IV unless significantly hyperglycaemic), then 0.5-1 unit/kg/hour IV titrated by toxicology/critical care, with a dextrose infusion to maintain euglycaemia and frequent glucose/potassium checks and potassium replacement. Add noradrenaline/adrenaline infusion titrated to perfusion, pacing for refractory bradycardia, and consider lipid emulsion and VA-ECMO only on specialist advice for refractory arrest/shock."
+    ],
+    "safety": "Glucagon causes vomiting/aspiration risk; calcium extravasation causes tissue injury (especially chloride) and hypercalcaemia needs monitoring. High-dose insulin commonly causes hypoglycaemia and hypokalaemia during and after the infusion — monitor glucose and potassium for at least 24 hours after stopping. Do not rely on atropine, fluids or pacing alone in established shock.",
+    "source": "TOXBASE/NPIS-aligned beta-blocker and CCB overdose summaries and high-dose insulin toxicology reviews, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bilateral obstruction",
+    "title": "Bilateral urinary obstruction — decompress urgently, treat hyperkalaemia and infection",
+    "lines": [
+      "Scope: bilateral upper-tract obstruction (or obstruction of a solitary kidney / bladder outlet causing bilateral hydronephrosis) with flank pain, oliguria/anuria, AKI, hyperkalaemia or infection. No drug relieves the blockage: urgent urology for urethral/suprapubic catheter if outlet obstruction, or ureteric stent/percutaneous nephrostomy for upper-tract obstruction; infected obstruction is an emergency requiring drainage plus antibiotics.",
+      "Hyperkalaemia with ECG changes: calcium gluconate 10% 30 mL IV over 10 minutes (calcium chloride 10% 10 mL IV over 5 minutes in arrest/peri-arrest). For potassium 6.0 mmol/L or above, soluble insulin 10 units IV with 25 g glucose by infusion over 15-30 minutes, plus nebulised salbutamol 10-20 mg as an adjunct, never alone; follow with 10% glucose 50 mL/hour for 5 hours if pre-treatment glucose was below 7.0 mmol/L, and monitor glucose/potassium.",
+      "If infected/septic, take cultures without delaying antibiotics and give IV therapy per local policy, e.g. gentamicin 5 mg/kg IV once (dose/interval adjusted for renal function and levels) plus amoxicillin 1 g IV three times daily, narrowed by culture and specialist advice; antibiotics do not sterilise an undrained system.",
+      "Alternatives/supportive: paracetamol 500 mg to 1 g orally/IV every 4-6 hours, maximum 4 g/day, and titrated opioid for severe colic; avoid NSAIDs in AKI/obstruction. Tamsulosin 400 micrograms orally once daily only if prostatic outlet obstruction coexists and a trial without catheter is planned. After relief, monitor hourly urine output, fluid balance and electrolytes for post-obstructive diuresis and replace losses judiciously."
+    ],
+    "safety": "Calcium does not lower potassium; insulin-glucose can cause delayed hypoglycaemia, especially in renal impairment, and salbutamol causes tachycardia/tremor. Gentamicin risks nephro- and ototoxicity — check levels and renal function. Delay to decompression risks irreversible renal loss and septic shock.",
+    "source": "UK Kidney Association acute hyperkalaemia guideline and obstructive uropathy/urology emergency summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Biliary atresia",
+    "exclude": "No adult drug treatment cures biliary atresia, a neonatal cholestatic disease; management is urgent paediatric hepatology/surgery (Kasai portoenterostomy and possible liver transplantation) with specialist nutritional and fat-soluble vitamin support."
+  },
+  {
+    "name": "Bipolar mania / hypomania",
+    "title": "Acute mania/hypomania — stop antidepressant, offer an antimanic antipsychotic",
+    "lines": [
+      "Scope: acute mania or hypomania in an adult, including after deliberate self-harm — first ensure safety, remove means of harm, assess risk/capacity and involve psychiatry/liaison and crisis services; exclude delirium, substances, steroids and thyrotoxicosis. If mania developed on an antidepressant, consider stopping the antidepressant. Check baseline weight, BP, glucose/lipids, ECG and prolactin as indicated before/soon after starting an antipsychotic.",
+      "Offer one of haloperidol, olanzapine, quetiapine or risperidone by preference, previous response and comorbidity, e.g. olanzapine 10-15 mg orally once daily, adjusted within the usual 10-20 mg daily range, or risperidone 2 mg orally once daily, increased by 1 mg/day as needed within the usual 2-6 mg daily range. Quetiapine is titrated over several days towards 400-800 mg/day in divided doses; haloperidol is effective but has more extrapyramidal effects.",
+      "Short-term lorazepam 1-2 mg orally/IM as needed may be used for severe agitation or insomnia under psychiatric supervision, for the shortest time possible, alongside de-escalation; avoid routine long-term benzodiazepines.",
+      "Alternatives/escalation: if the first antipsychotic is ineffective at a tolerated licensed dose or not tolerated, switch to another of the four; if still inadequate, psychiatry may add lithium (with level, renal and thyroid monitoring) or, where appropriate, valproate titrated for rapid effect. Optimise existing lithium/valproate levels in relapse. ECT is a specialist option for severe, treatment-resistant or life-threatening mania. Do not offer lamotrigine to treat mania."
+    ],
+    "safety": "Antipsychotics: sedation, postural hypotension, extrapyramidal effects/akathisia, QT prolongation, weight gain, diabetes and dyslipidaemia (greatest with olanzapine/quetiapine) and raised prolactin (risperidone/haloperidol). Valproate is highly teratogenic and must not be used in girls/women who could become pregnant unless pregnancy-prevention programme conditions are met and specialists agree. Lithium has a narrow therapeutic index — dehydration, NSAIDs, ACE inhibitors and diuretics can precipitate toxicity. Suicide/self-harm risk can rise as energy returns or in mixed states; arrange close follow-up.",
+    "source": "NICE CG185 bipolar disorder (mania/hypomania) and BNF mania/hypomania treatment summary and antipsychotic dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bite wound infection",
+    "title": "Infected animal bite — irrigate, co-amoxiclav, assess tetanus/rabies and deep injury",
+    "lines": [
+      "Scope: infected human, cat, dog or other traditional-pet bite in an adult (increasing pain, inflammation, fever, discharge or odour), or high-risk bite needing prophylaxis. Irrigate thoroughly, remove foreign material, assess tendon/joint/bone involvement (especially hand and clenched-fist injuries), neurovascular status, tetanus immunity and rabies risk by country/animal; seek surgical/hand advice for deep, hand, joint, face or immunocompromised-host bites, and microbiology advice for wild/exotic animals.",
+      "First choice: co-amoxiclav 500/125 mg orally three times daily for 5 days for treatment (3 days for prophylaxis), reviewing at 24-48 hours and extending to 7 days only after clinical review if needed. Use the lower 250/125 mg three-times-daily strength only where local policy/severity allows.",
+      "If severely unwell or unable to take oral therapy: co-amoxiclav 1.2 g IV three times daily initially, switching to oral when improving, with total duration guided by response and source control (drainage/debridement where needed).",
+      "Alternatives: for penicillin allergy or co-amoxiclav unsuitability, doxycycline 200 mg orally on day 1 then 100-200 mg once daily plus metronidazole 400 mg orally three times daily, for 5 days' treatment (3 days' prophylaxis); in pregnancy seek specialist advice (NICE lists azithromycin plus metronidazole as the pregnancy alternative). Give tetanus booster/immunoglobulin and rabies post-exposure prophylaxis strictly by immunisation history and risk assessment."
+    ],
+    "safety": "Co-amoxiclav: allergy/anaphylaxis, diarrhoea, cholestatic hepatitis and C. difficile risk; adjust in severe renal impairment. Doxycycline: photosensitivity, oesophagitis and avoidance in pregnancy; metronidazole: nausea, metallic taste, neuropathy with prolonged use and alcohol avoidance. Failure to improve in 24-48 hours, spreading cellulitis, lymphangitis, fever or hand involvement needs urgent reassessment for abscess, septic arthritis or necrotising infection.",
+    "source": "NICE NG184 human and animal bites: antimicrobial prescribing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Blackout or fainting",
+    "exclude": "No drug treats undifferentiated blackout/fainting or falls; management is cause-finding (cardiac, orthostatic, reflex, drug-induced, neurological), medication review, injury and driving-safety advice, and treatment of the specific cause once identified."
+  },
+  {
+    "name": "Bladder or prostate cancer",
+    "exclude": "No single drug card can treat bladder or prostate cancer presenting with dysuria; management is urgent urology/oncology staging with surgery, radiotherapy and/or systemic therapy chosen by cancer type, stage and fitness, plus catheter relief of retention if present."
+  },
+  {
+    "name": "Bladder rupture",
+    "exclude": "No drug repairs a ruptured bladder; management is trauma/urology care with catheter drainage for selected extraperitoneal rupture and surgical repair for intraperitoneal rupture, alongside treatment of associated injuries."
+  },
+  {
+    "name": "Bleeding / shock",
+    "title": "Bleeding with shock/syncope — major-haemorrhage resuscitation and source control; TXA for trauma",
+    "lines": [
+      "Scope: syncope or shock from acute bleeding in an adult — call for help, activate the local major-haemorrhage protocol, control external bleeding (pressure, tourniquet, pelvic binder as appropriate), secure large-bore IV/IO access, give oxygen if hypoxic, take group-and-crossmatch, FBC, coagulation, fibrinogen, lactate, calcium and blood gas, and move rapidly to definitive source control (surgery, interventional radiology or endoscopy).",
+      "Transfuse blood components early per major-haemorrhage protocol rather than large-volume crystalloid; use small crystalloid boluses only as a bridge, keep the patient warm, and correct ionised calcium, acidosis and coagulopathy guided by laboratory/viscoelastic tests and transfusion advice. Permissive hypotension until bleeding is controlled may be used in trauma without traumatic brain injury, on senior/trauma-team direction.",
+      "If bleeding is due to trauma and within 3 hours of injury: tranexamic acid 1 g IV over 10 minutes as soon as possible, followed by 1 g IV infused over 8 hours. Do not start tranexamic acid more than 3 hours after injury, and do not use it routinely for gastrointestinal bleeding.",
+      "Alternatives/escalation: reverse anticoagulation where relevant on haematology advice (see bleeding-disorder cards), treat the specific source (e.g. ruptured aneurysm, ectopic pregnancy, GI bleed) by its emergency pathway, and use vasopressors only as a temporary bridge in extremis — they do not replace blood and haemostasis."
+    ],
+    "safety": "Tranexamic acid after 3 hours in trauma may increase mortality; rapid IV injection can cause hypotension, and high doses increase seizure risk, especially in renal impairment. Over-transfusion and excess crystalloid worsen dilution, hypothermia and coagulopathy. Syncope with ongoing bleeding, chest/abdominal pain or pregnancy needs emergency assessment even if blood pressure recovers.",
+    "source": "NICE NG39 major trauma, CRASH-2 tranexamic acid regimen and major-haemorrhage principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding disorder / anticoagulant",
+    "title": "Rectal bleeding on anticoagulant/with bleeding disorder — resuscitate, hold and reverse if major",
+    "lines": [
+      "Scope: rectal bleeding in an adult with a bleeding disorder or taking an anticoagulant/antiplatelet drug. Assess haemodynamics, haemoglobin, platelets, coagulation and renal function, establish IV access, group-and-save/crossmatch, hold the anticoagulant and seek haematology plus gastroenterology/surgery advice; most minor bleeds need source investigation and drug review rather than reversal. Reversal is for major, life-threatening or uncontrolled bleeding or emergency surgery.",
+      "Warfarin with major bleeding: four-factor prothrombin complex concentrate 25-50 units/kg IV (dose by INR and weight per local protocol) plus phytomenadione (vitamin K) 5-10 mg by slow IV injection; recheck INR and do not delay PCC while awaiting it in life-threatening bleeding.",
+      "Dabigatran with major bleeding: idarucizumab 5 g IV (two 2.5 g doses). Apixaban/rivaroxaban (and edoxaban off-label in some settings) with major bleeding: andexanet alfa IV where approved/available, dosed by agent, last dose and timing, or four-factor PCC about 50 units/kg IV if andexanet is unavailable — haematology-directed. Unfractionated heparin: protamine sulfate about 1 mg IV per 100 units of heparin given in the previous 2-3 hours, maximum about 50 mg, given slowly.",
+      "Alternatives/escalation: transfuse red cells/platelets/plasma per major-haemorrhage protocol and laboratory results; platelet transfusion or desmopressin for antiplatelet/bleeding-disorder bleeding is haematology-guided, not automatic. Definitive control may need endoscopy, CT angiography with embolisation or surgery. Do not give tranexamic acid routinely for gastrointestinal bleeding. Plan when to restart anticoagulation with haematology and the prescribing team once haemostasis is secure."
+    ],
+    "safety": "Reversal agents carry thrombotic risk, including stroke, MI and venous thromboembolism, and PCC/andexanet can cause hypersensitivity; protamine can cause severe hypotension and pulmonary hypertension. Vitamin K alone is too slow for major warfarin bleeding. Restarting anticoagulation too early risks rebleeding, too late risks thrombosis — document a specialist plan.",
+    "source": "BNF-aligned anticoagulant reversal summaries (warfarin PCC/vitamin K, idarucizumab, andexanet alfa/PCC, protamine) and major-haemorrhage principles, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding disorder / anticoagulants",
+    "title": "Haemoptysis on anticoagulants/with bleeding disorder — protect airway, reverse if major, embolise",
+    "lines": [
+      "Scope: haemoptysis in an adult with a bleeding disorder or taking anticoagulants. Airway and breathing come first: sit upright if tolerated, or lie with the known bleeding side down, give oxygen if hypoxic, suction if needed, secure IV access, check FBC/coagulation/group-and-save, hold the anticoagulant and involve respiratory, interventional radiology, critical care and haematology early. Massive haemoptysis needs immediate airway expertise, bronchoscopy and/or bronchial artery embolisation — drugs are only a bridge.",
+      "For major or life-threatening bleeding, reverse as for other major bleeding, haematology-directed: warfarin — four-factor PCC 25-50 units/kg IV plus vitamin K 5-10 mg slow IV; dabigatran — idarucizumab 5 g IV; apixaban/rivaroxaban — andexanet alfa IV where approved/available (dose by agent, dose and timing) or four-factor PCC about 50 units/kg IV if unavailable.",
+      "Adjunct for non-massive haemoptysis while arranging investigation/definitive treatment: tranexamic acid 500 mg nebulised three times daily for up to 5 days (off-label; seek local formulary/specialist approval), stopping and seeking alternative treatment if no improvement after about 3 days. Evidence is limited and it must never delay bronchoscopy, CT angiography or embolisation.",
+      "Alternatives/escalation: transfuse per major-haemorrhage protocol if shocked or anaemic; platelet transfusion/desmopressin only on haematology advice for thrombocytopenia or a responsive bleeding disorder. Treat the underlying cause (infection, bronchiectasis, malignancy, vasculitis, pulmonary embolism) by its own pathway, and agree a plan for restarting anticoagulation once bleeding is controlled."
+    ],
+    "safety": "Nebulised tranexamic acid can cause bronchospasm and has uncertain benefit in massive bleeding; systemic tranexamic acid and reversal agents increase thrombotic risk. Avoid cough suppression that impairs clearance in large-volume bleeding unless specialists advise. Recurrent or large-volume haemoptysis, hypoxia or haemodynamic instability is an emergency even if bleeding temporarily stops.",
+    "source": "Anticoagulant reversal summaries and nebulised tranexamic acid haemoptysis formulary/trial summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding disorder or low platelets",
+    "title": "Epistaxis with bleeding disorder/low platelets — pressure and packing, topical TXA, haematology help",
+    "lines": [
+      "Scope: epistaxis in an adult with a bleeding disorder, thrombocytopenia or antiplatelet/anticoagulant therapy. Sit leaning forward, pinch the soft part of the nose firmly for 15 minutes, spit out blood, check pulse/BP, FBC, platelets and coagulation, review culprit drugs (NSAIDs, antiplatelets, anticoagulants, intranasal steroids/cocaine) and involve ENT and haematology if bleeding is heavy, posterior, recurrent or the platelet count is very low.",
+      "Local treatment is primary: cautery of a visible anterior bleeding point or anterior nasal packing by a trained clinician; posterior bleeding needs ENT, posterior packing/balloon and admission. As an adjunct, tranexamic acid 500 mg (up to 1 g) applied topically on gauze/packing to the bleeding nostril may be used where local policy allows (off-label topical use).",
+      "Haematology-directed systemic treatment for ongoing significant bleeding: platelet transfusion if severe thrombocytopenia or platelet dysfunction is driving bleeding; desmopressin 0.3 micrograms/kg IV over 30 minutes only for known desmopressin-responsive type 1 von Willebrand disease or mild haemophilia A. Von Willebrand factor/factor concentrates are specialist treatment for non-responsive or severe disease.",
+      "Alternatives/escalation: correct anticoagulant excess/reverse only if bleeding is major or uncontrolled, on haematology advice (see bleeding-disorder cards); transfuse red cells if shocked or significantly anaemic. After control, use saline spray/emollient, avoid nose-blowing, heavy lifting and NSAIDs for several days, and arrange investigation of recurrent epistaxis and the underlying platelet/bleeding disorder."
+    ],
+    "safety": "Desmopressin can cause hyponatraemia, fluid retention, headache, flushing and hypotension, and must be avoided in type 2B von Willebrand disease (worsens thrombocytopenia) and is ineffective in type 3. Topical tranexamic acid evidence is limited; systemic tranexamic acid increases thrombotic risk and is not routine for epistaxis. Packing risks hypoxia, sinusitis, toxic shock and pressure necrosis — document pack type/time and removal plan.",
+    "source": "Epistaxis local-haemostasis practice, topical tranexamic acid summaries and von Willebrand disease desmopressin dosing, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding into the belly",
+    "title": "Bleeding into the abdomen after injury — blood, TXA within 3 hours, surgery/IR control",
+    "lines": [
+      "Scope: suspected intraperitoneal bleeding after abdominal/pelvic injury in an adult, with pain, distension, shoulder-tip pain, tachycardia or hypotension. Activate the trauma/major-haemorrhage pathway, secure large-bore IV/IO access, FAST/CT as stability allows, group-and-crossmatch, FBC, coagulation, fibrinogen, lactate, calcium and blood gas, keep nil by mouth and involve trauma surgery and interventional radiology immediately; unstable patients may go straight to theatre.",
+      "Transfuse blood components early per major-haemorrhage protocol, minimising crystalloid, keeping the patient warm and correcting calcium/coagulopathy guided by tests and transfusion advice. Permissive hypotension until surgical control may be used without traumatic brain injury, on trauma-team direction.",
+      "Tranexamic acid 1 g IV over 10 minutes as soon as possible and within 3 hours of injury, followed by 1 g IV infused over 8 hours, if there is significant bleeding or risk of significant haemorrhage. Do not start it more than 3 hours after injury.",
+      "Alternatives/escalation: definitive haemostasis is operative packing/repair, pelvic stabilisation/binder for pelvic fracture bleeding, or angioembolisation for suitable arterial bleeding; reverse anticoagulation on haematology advice where relevant. Vasopressors are only a bridge and must not delay blood and source control. Non-traumatic intra-abdominal bleeding (e.g. ruptured aneurysm or ectopic pregnancy) follows its own emergency pathway and tranexamic acid is not a substitute for immediate surgery."
+    ],
+    "safety": "Tranexamic acid given after 3 hours may increase mortality; rapid injection can cause hypotension and high doses seizures in renal impairment. Excess crystalloid, hypothermia and delayed source control worsen coagulopathy and mortality. A normal initial BP does not exclude major intraperitoneal bleeding — reassess serially.",
+    "source": "NICE NG39 major trauma and CRASH-2 tranexamic acid regimen, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding into the joint",
+    "title": "Bleeding into a joint — replace factor early in haemophilia, protect joint, avoid NSAIDs",
+    "lines": [
+      "Scope: acute haemarthrosis in an adult, most importantly in known haemophilia A/B or another bleeding disorder, versus traumatic haemarthrosis with fracture/ligament injury who cannot bear weight. Contact the haemophilia centre/haematology immediately for known bleeding disorders and treat on clinical suspicion — do not wait for imaging or factor levels. Exclude fracture, septic arthritis and compartment syndrome; rest, ice, elevation and splinting/non-weight-bearing protect the joint.",
+      "Haemophilia A joint bleed: factor VIII concentrate IV, typically 20-30 IU/kg for a mild/moderate joint bleed and 30-50 IU/kg for a severe joint bleed, repeated about every 12 hours until pain/swelling resolve, haematology-directed. Haemophilia B: factor IX concentrate IV, typically 20-40 IU/kg for mild/moderate and 40-60 IU/kg for severe joint bleeding, repeated about every 24 hours until resolution. People with inhibitors need bypassing therapy only from the haemophilia centre.",
+      "Analgesia: paracetamol 500 mg to 1 g orally every 4-6 hours as needed, maximum 4 g/day; add a titrated opioid for severe pain in hospital if needed. Avoid NSAIDs, aspirin and intramuscular injections in bleeding disorders.",
+      "Alternatives/escalation: desmopressin 0.3 micrograms/kg IV over 30 minutes is an option only for known responsive mild haemophilia A/type 1 von Willebrand disease on haematology advice. Joint aspiration is generally avoided in haemophilia and done only by specialists with factor cover, e.g. if septic arthritis is suspected. Traumatic haemarthrosis without a bleeding disorder needs orthopaedic assessment, imaging and physiotherapy/rehabilitation once fracture and instability are excluded."
+    ],
+    "safety": "Delayed factor replacement increases joint damage and chronic arthropathy. Factor concentrates can cause hypersensitivity and inhibitor development; desmopressin can cause hyponatraemia and hypotension. Worsening pain, tense swelling, neurovascular compromise, fever or inability to move the joint needs urgent reassessment for compartment syndrome, fracture or septic arthritis.",
+    "source": "World Federation of Hemophilia-aligned factor concentrate dosing for joint bleeds and desmopressin summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  },
+  {
+    "name": "Bleeding peristomal varices",
+    "title": "Bleeding peristomal varices — pressure/suture, resuscitate, specialist portal-pressure treatment",
+    "lines": [
+      "Scope: bleeding from peristomal (parastomal) varices in an adult with portal hypertension/cirrhosis and a stoma. Assess haemodynamics and haemoglobin, secure IV access, group-and-save/crossmatch, check platelets/coagulation and liver function, remove/check the appliance for trauma, and involve stoma care, hepatology, interventional radiology and colorectal surgery early. Recurrence is common without portal-pressure reduction.",
+      "Immediate local control: firm direct pressure with gauze, then clinician-applied silver nitrate/cautery or an under-running suture of the bleeding varix if identifiable. Transfuse red cells restrictively per local major-haemorrhage/hepatology guidance and correct significant coagulopathy/thrombocytopenia on specialist advice; avoid over-transfusion, which can raise portal pressure.",
+      "Specialist vasoactive adjunct, extrapolated from acute variceal bleeding and supported only by case reports for peristomal varices: octreotide 50 micrograms IV bolus followed by 25-50 micrograms/hour IV infusion, hepatology-directed and time-limited, while arranging definitive treatment. There is no established peristomal-varices drug regimen and this must not delay local control or intervention.",
+      "Alternatives/escalation: definitive options are transjugular intrahepatic portosystemic shunt (TIPS), percutaneous/transhepatic embolisation or sclerotherapy of the feeding varix, and occasionally stoma revision/re-siting or liver transplantation assessment. Non-selective beta-blockade for portal hypertension is a hepatology decision after the acute bleed, not acute haemostasis. Give written pressure/first-aid and appliance-fitting advice and a clear rebleed plan."
+    ],
+    "safety": "Octreotide can cause bradycardia, hypo/hyperglycaemia, abdominal pain and gallstones with prolonged use; evidence for peristomal varices is anecdotal. Suture/cautery can injure the stoma and bleeding often recurs. TIPS risks encephalopathy and liver failure and needs specialist selection. Heavy or recurrent bleeding, dizziness or black stoma output needs emergency care.",
+    "source": "Parastomal variceal bleeding case series/reviews and acute variceal octreotide dosing summaries, summarised — checked 2026-12-11",
+    "audience": [
+      "adult"
+    ]
+  }
+]
